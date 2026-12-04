@@ -20,7 +20,7 @@
 - [x] `msp` | `09-uji-hipotesis-satu-sampel` | `uji-t-satu-rataan` (9.3) — Selesai (`d690cae`)
 - [x] `msp` | `09-uji-hipotesis-satu-sampel` | `uji-satu-proporsi` (9.4) — Selesai (Bab 9 MSP 100% tuntas!)
 - [x] `msp` | `10-uji-dua-sampel` | `dua-rataan-ragam-diketahui` (10.1) — Selesai
-- [ ] `msp` | `10-uji-dua-sampel` | `dua-rataan-ragam-tidak-diketahui` (10.2) | Sumber: `MSP/Chapter 10.pdf` hlm. 12–21, `MSP/Pengujian Hipotesis.pptx` slide 20 & 24, `MSP/UAS MSP 2025.xlsx` Soal 1d
+- [x] `msp` | `10-uji-dua-sampel` | `dua-rataan-ragam-tidak-diketahui` (10.2) — Selesai
 - [ ] `msp` | `10-uji-dua-sampel` | `data-berpasangan` (10.3) | Sumber: `MSP/Chapter 10.pdf` hlm. 22–33, `MSP/Pengujian Hipotesis.pptx` slide 22 & 25–26, `MSP/UAS MSP 2025.xlsx` Soal 1b–1c
 - [ ] `msp` | `10-uji-dua-sampel` | `dua-proporsi-independen` (10.4) | Sumber: `MSP/Chapter 10.pdf` hlm. 34–42, `MSP/Pendugaan parameter.ppt` slide 29–33
 - [ ] `msp` | `10-uji-dua-sampel` | `uji-kesamaan-ragam` (10.5) | Sumber: `MSP/Chapter 10.pdf` hlm. 43–53, `MSP/Pengujian Hipotesis.pptx` slide 21
