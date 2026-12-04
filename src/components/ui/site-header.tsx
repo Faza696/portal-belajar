@@ -4,7 +4,27 @@ import { getUasChapters } from '@/config/curriculum';
 import { site } from '@/config/sites';
 import { ThemeButton } from './theme-button';
 
-export function SiteHeader() {
+export function SiteHeader({ variant = 'app' }: { variant?: 'app' | 'landing' }) {
+  if (variant === 'landing') {
+    return (
+      <header className="masthead masthead-landing">
+        <div className="shell head-inner">
+          <Link className="brand" href="/">
+            <span className="brand-mark brand-mark-editorial" aria-hidden><BookOpen size={17} /></span>
+            <span>{site.name}</span>
+          </Link>
+          <nav aria-label="Navigasi beranda">
+            <a className="nav-anchor-landing" href="#manfaat">Manfaat</a>
+            <a className="nav-anchor-landing" href="#mata-kuliah">Mata Kuliah</a>
+            <a className="nav-anchor-landing" href="#cara-beli">Cara Beli</a>
+            <Link className="nav-login-landing" href="/masuk">Masuk</Link>
+            <ThemeButton />
+          </nav>
+        </div>
+      </header>
+    );
+  }
+
   const hasUas = site.courses.some((course) => getUasChapters(course.slug).length > 0);
   return <header className="masthead">
     <div className="shell head-inner">

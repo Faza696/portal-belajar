@@ -1,298 +1,341 @@
 import Link from 'next/link';
 import {
-  ArrowRight, ArrowUpRight, BookOpen, BookOpenText, CheckCircle2,
-  ChevronDown, ClipboardList, Flame, GraduationCap, ListChecks,
-  Mail, QrCode, Sparkles, Upload,
+  ArrowRight, BookOpen, CheckCircle2, ChevronDown,
+  FileCheck2, GraduationCap, KeyRound, ListChecks,
+  Mail, QrCode, Upload,
 } from 'lucide-react';
+import { HeroVisual } from '@/components/home/HeroVisual';
 import { SiteHeader } from '@/components/ui/site-header';
-import { CourseSyllabusExplorer, type ChapterGroup, type CourseDashboardItem } from '@/components/ui/reading-progress';
-import { getChapterMeta, getUasChapters, humanizeChapterSlug } from '@/config/curriculum';
+import { CHAPTERS, getUasChapters } from '@/config/curriculum';
 import { formatRupiah, SITE, site } from '@/config/sites';
-import { getQuestions } from '@/lib/questions';
-import { source } from '@/lib/source';
-import styles from './learning-workspace.module.css';
+import styles from './home.module.css';
 
-export default async function Home() {
-  const pages = source.getPages();
-  const first = pages[0];
+export default function Home() {
+  const price = formatRupiah(site.price);
   const hasUas = site.courses.some((course) => getUasChapters(course.slug).length > 0);
+  const totalUasChapters = site.courses.reduce(
+    (sum, course) => sum + getUasChapters(course.slug).length,
+    0,
+  );
 
-  const courses: (CourseDashboardItem & { chapterCount: number })[] = await Promise.all(site.courses.map(async (course) => {
-    const coursePages = pages.filter((page) => page.slugs[0] === course.slug);
-    const questionCount = (await getQuestions(course.slug, { publicOnly: true })).length;
-
-    const grouped = new Map<string, typeof coursePages>();
-    for (const lesson of coursePages) {
-      const chapterSlug = lesson.slugs[2] ?? lesson.slugs[1] ?? '';
-      const group = grouped.get(chapterSlug);
-      if (group) group.push(lesson);
-      else grouped.set(chapterSlug, [lesson]);
-    }
-
-    const chapters: ChapterGroup[] = [...grouped.entries()]
-      .map(([chapterSlug, lessons]) => {
-        const meta = getChapterMeta(course.slug, chapterSlug);
-        const parsedNum = Number.parseInt(chapterSlug, 10);
-        const number = meta?.number ?? (Number.isInteger(parsedNum) && parsedNum > 0 ? parsedNum : undefined);
-        const sortedLessons = [...lessons].sort((a, b) => (a.data.urutan ?? 999) - (b.data.urutan ?? 999));
-        return {
-          slug: chapterSlug,
-          number,
-          title: meta ? meta.title : humanizeChapterSlug(chapterSlug).replace(/^Bab \d+\s*·\s*/, ''),
-          ujian: meta?.ujian ?? sortedLessons[0]?.data.ujian,
-          lessons: sortedLessons.map((lesson) => ({
-            title: lesson.data.title,
-            url: lesson.url,
-            urutan: lesson.data.urutan,
-            estimasiMenit: lesson.data.estimasi_menit,
-            ujian: lesson.data.ujian ?? meta?.ujian,
-          })),
-        };
-      })
-      .sort((a, b) => (a.number ?? 999) - (b.number ?? 999));
-
-    const orderedPages = chapters.flatMap((chapter) => chapter.lessons);
-
+  const courseSummaries = site.courses.map((course) => {
+    const syllabus = CHAPTERS[course.slug] ?? [];
+    const uasList = getUasChapters(course.slug);
+    const previewChapters = uasList.length > 0 ? uasList.slice(0, 3) : syllabus.slice(0, 3);
     return {
       ...course,
-      pages: orderedPages,
-      chapters,
-      chapterCount: chapters.length,
-      hasQuestions: questionCount > 0,
-      questionCount,
-      uasChapters: getUasChapters(course.slug).length,
+      totalChapters: syllabus.length,
+      uasCount: uasList.length,
+      previewChapters,
     };
-  }));
-
-  const totalFreeLessons = courses.reduce((sum, c) => sum + c.pages.length, 0);
-  const totalFreeQuestions = courses.reduce((sum, c) => sum + (c.questionCount ?? 0), 0);
-  const totalUasChapters = courses.reduce((sum, c) => sum + (c.uasChapters ?? 0), 0);
-  const price = formatRupiah(site.price);
+  });
 
   return (
     <>
-      <SiteHeader />
-      <main className={`shell ${styles.workspace}`}>
-        {/* Pintarly-inspired vibrant teal/emerald gradient hero */}
-        <section className={styles.heroBanner} aria-labelledby="portal-title">
-          <div className={styles.heroGlow} aria-hidden />
-          <div className={styles.heroText}>
-            <span className={styles.heroBadge}>
-              <Sparkles size={14} aria-hidden /> Materi kuliah &amp; persiapan UAS
-            </span>
-            <h1 id="portal-title">{site.name}</h1>
-            <p className={styles.heroDescription}>
-              Pahami konsep dengan bahasa yang masuk akal, ikuti hitungan baris demi baris tanpa melompat, lalu uji diri dengan soal latihan terverifikasi dan arsip UAS.
-            </p>
-            <div className={styles.actionRow}>
-              <Link className={`action warm ${styles.button}`} href={first?.url ?? '/belajar'}>
-                Mulai coba gratis <ArrowRight size={17} aria-hidden />
-              </Link>
-              {hasUas && (
-                <Link className={styles.heroGhostBtn} href="/uas">
-                  <Flame size={16} aria-hidden /> Jalur Cepat UAS
-                </Link>
-              )}
-              <a className={styles.heroGhostBtn} href="#cara-beli">
-                Beli akses {price}
-              </a>
-            </div>
-          </div>
+      <SiteHeader variant="landing" />
+      <main className={styles.landing}>
+        {/* 1. Hero Ringkas Fokus Konversi */}
+        <section className={styles.heroSection} aria-labelledby="portal-title">
+          <div className={`shell ${styles.heroGrid}`}>
+            <div className={styles.heroCopy}>
+              <p className={styles.eyebrow}>
+                <span className={styles.eyebrowDot} aria-hidden />
+                <span>{site.name} · Satu Paket Akses Penuh</span>
+              </p>
 
-          {first && (
-            <aside className={styles.preview}>
-              <div className={styles.previewHeader}>
-                <span className={styles.previewPill}>
-                  <BookOpenText size={14} aria-hidden /> Contoh gratis
-                </span>
-                <span className={styles.previewDuration}>{first.data.estimasi_menit} menit</span>
-              </div>
-              <div>
-                <h2 className={styles.previewTitle}>{first.data.title}</h2>
-                {first.data.description && <p className={styles.previewDescription}>{first.data.description}</p>}
-              </div>
-              <div className={styles.previewLinks}>
-                <Link href={first.url}>
-                  <span>Baca materi sekarang</span>
-                  <ArrowUpRight size={16} aria-hidden />
+              <h1 id="portal-title" className={styles.heroTitle}>
+                Paham konsep lebih cepat, siap hadapi latihan dan UAS.
+              </h1>
+
+              <p className={styles.heroLead}>
+                Catatan kuliah berbahasa jernih, pembahasan hitungan langkah demi langkah tanpa melompat, serta bank soal terverifikasi{hasUas ? ' dan arsip persiapan UAS' : ''} — semuanya terbuka dalam satu akses.
+              </p>
+
+              <div className={styles.heroActions}>
+                <Link className={styles.primaryCta} href="/beli">
+                  <span>Beli akses {price}</span>
+                  <ArrowRight size={18} aria-hidden />
                 </Link>
-                <Link href={`/latihan/${first.slugs[0]}`}>
-                  <span>Coba latihan soal</span>
-                  <ArrowUpRight size={16} aria-hidden />
+                <Link className={styles.secondaryLink} href="/masuk">
+                  <KeyRound size={15} aria-hidden />
+                  <span>Masuk / Cek akses</span>
                 </Link>
+              </div>
+
+              <ul className={styles.heroTrustRow} aria-label="Ringkasan ketentuan akses">
+                <li>
+                  <CheckCircle2 size={15} aria-hidden />
+                  <span>Sekali bayar {price} lewat QRIS</span>
+                </li>
+                <li>
+                  <CheckCircle2 size={15} aria-hidden />
+                  <span>Mencakup semua {site.courses.length} mata kuliah</span>
+                </li>
                 {hasUas && (
-                  <Link href="/uas">
-                    <span>Buka peta materi UAS</span>
-                    <ArrowUpRight size={16} aria-hidden />
-                  </Link>
+                  <li>
+                    <CheckCircle2 size={15} aria-hidden />
+                    <span>Termasuk peta &amp; arsip soal UAS</span>
+                  </li>
                 )}
-              </div>
-            </aside>
-          )}
+              </ul>
+            </div>
+
+            <HeroVisual
+              siteKey={SITE}
+              courseCount={site.courses.length}
+              uasChapterCount={totalUasChapters}
+            />
+          </div>
         </section>
 
-        {/* Quick stats strip so home feels rich & structured */}
-        <section className={styles.statsStrip} aria-label="Ringkasan portal">
-          <div className={styles.statCard}>
-            <span className={styles.statIcon} data-tone="teal"><GraduationCap size={19} aria-hidden /></span>
-            <div>
-              <strong>{courses.length} Mata Kuliah</strong>
-              <span>Terstruktur dari awal semester sampai UAS</span>
+        {/* 2. Section Manfaat & Alur Belajar */}
+        <section id="manfaat" className={`${styles.band} ${styles.bandTinted}`} aria-labelledby="manfaat-title">
+          <div className="shell">
+            <header className={styles.sectionHead}>
+              <p className={styles.sectionEyebrow}>Apa yang kamu dapat</p>
+              <h2 id="manfaat-title">Satu paket belajar utuh, tanpa lompat-lompat sumber.</h2>
+              <p>
+                Seluruh materi disusun mengikuti silabus kuliah dan diperiksa ulang agar kamu bisa fokus memahami alur pengerjaan, bukan menebak langkah yang hilang.
+              </p>
+            </header>
+
+            <div className={styles.benefitGrid}>
+              <article className={styles.benefitCard}>
+                <span className={styles.benefitIcon} aria-hidden>
+                  <BookOpen size={20} />
+                </span>
+                <h3>Pemahaman konsep bertahap</h3>
+                <p>
+                  Setiap subbab dibuka dari intuisi nyata, dilengkapi kamus simbol, kotak rumus utama yang menonjol, serta contoh soal maksimal 4–5 langkah ringkas.
+                </p>
+                <span className={styles.benefitFoot}>
+                  <CheckCircle2 size={14} aria-hidden />
+                  <span>Bahasa tutor sebaya &amp; anti jebakan umum</span>
+                </span>
+              </article>
+
+              <article className={styles.benefitCard}>
+                <span className={styles.benefitIcon} aria-hidden>
+                  <ListChecks size={20} />
+                </span>
+                <h3>Bank soal terverifikasi otomatis</h3>
+                <p>
+                  Uji pemahaman lewat soal pilihan ganda, isian numerik, dan benar-salah dengan pemeriksaan langsung, petunjuk bertahap, dan pembahasan lengkap.
+                </p>
+                <span className={styles.benefitFoot}>
+                  <CheckCircle2 size={14} aria-hidden />
+                  <span>Progres &amp; ulang soal salah tersimpan</span>
+                </span>
+              </article>
+
+              <article className={styles.benefitCard}>
+                <span className={`${styles.benefitIcon} ${styles.benefitIconAccent}`} aria-hidden>
+                  <GraduationCap size={20} />
+                </span>
+                <h3>{hasUas ? 'Persiapan & arsip UAS terpadu' : 'Struktur belajar siap ujian'}</h3>
+                <p>
+                  {hasUas
+                    ? 'Setelah akses aktif, kamu langsung mendapatkan peta bab sesudah UTS, penanda Fokus UAS di tiap materi, dan adaptasi arsip soal UAS tahun lalu.'
+                    : 'Setelah akses aktif, seluruh bab dan latihan tersusun berurutan sehingga mudah dipakai untuk review rutin maupun persiapan ujian akhir.'}
+                </p>
+                <span className={styles.benefitFoot}>
+                  <CheckCircle2 size={14} aria-hidden />
+                  <span>{hasUas ? `Mencakup ${totalUasChapters} bab fokus UAS` : 'Terbuka penuh dalam 1 kode akses'}</span>
+                </span>
+              </article>
             </div>
-          </div>
-          <div className={styles.statCard}>
-            <span className={styles.statIcon} data-tone="emerald"><BookOpen size={19} aria-hidden /></span>
-            <div>
-              <strong>{totalFreeLessons} Subbab Gratis</strong>
-              <span>Bisa langsung dicoba tanpa login</span>
-            </div>
-          </div>
-          <div className={styles.statCard}>
-            <span className={styles.statIcon} data-tone="sky"><ListChecks size={19} aria-hidden /></span>
-            <div>
-              <strong>{totalFreeQuestions} Soal Gratis</strong>
-              <span>Periksa otomatis + pembahasan lengkap</span>
-            </div>
-          </div>
-          {hasUas && (
-            <div className={styles.statCard}>
-              <span className={styles.statIcon} data-tone="amber"><Flame size={19} aria-hidden /></span>
-              <div>
-                <strong>{totalUasChapters} Bab Fokus UAS</strong>
-                <span>Lengkap dengan adaptasi arsip soal UAS</span>
+
+            <div className={styles.flowStrip} aria-label="Alur belajar di dalam portal">
+              <div className={styles.flowStripHead}>
+                <strong>Alur belajar di setiap subbab</strong>
+                <span>Dirancang agar cepat dipindai sebelum kuis &amp; ujian</span>
               </div>
+              <ol className={styles.flowSteps}>
+                <li className={styles.flowStep}>
+                  <span className={styles.flowNum}>01</span>
+                  <strong>Tangkap intuisi</strong>
+                  <p>Pahami konteks masalah nyata sebelum masuk ke simbol formal.</p>
+                </li>
+                <li className={styles.flowStep}>
+                  <span className={styles.flowNum}>02</span>
+                  <strong>Bedah rumus utama</strong>
+                  <p>Pahami arti tiap notasi dan syarat pakainya dalam satu kotak jelas.</p>
+                </li>
+                <li className={styles.flowStep}>
+                  <span className={styles.flowNum}>03</span>
+                  <strong>Ikuti contoh soal</strong>
+                  <p>Pelajari langkah perhitungan utuh dan bandingkan jebakan keliru vs tepat.</p>
+                </li>
+                <li className={styles.flowStep}>
+                  <span className={styles.flowNum}>04</span>
+                  <strong>Latihan &amp; siap UAS</strong>
+                  <p>Kerjakan bank soal otomatis untuk memastikan konsep benar-benar nempel.</p>
+                </li>
+              </ol>
             </div>
-          )}
+          </div>
         </section>
 
-        {hasUas && (
-          <section className={styles.uasBanner} aria-labelledby="uas-shortcut">
-            <div>
-              <p className="uas-pill"><Flame size={14} aria-hidden /> Fokus UAS</p>
-              <h2 id="uas-shortcut">Sedang mengejar materi UAS?</h2>
-              <p>Lihat langsung daftar bab sesudah UTS beserta arsip soal UAS tahun lalu agar belajarmu langsung tepat sasaran.</p>
-            </div>
-            <Link className="action primary" href="/uas">Buka Peta UAS <ArrowRight size={16} aria-hidden /></Link>
-          </section>
-        )}
+        {/* 3. Cakupan Mata Kuliah dalam Paket */}
+        <section id="mata-kuliah" className={styles.band} aria-labelledby="matkul-title">
+          <div className="shell">
+            <header className={styles.sectionHead}>
+              <p className={styles.sectionEyebrow}>Cakupan paket</p>
+              <h2 id="matkul-title">{site.courses.length} mata kuliah dalam satu akses {price}.</h2>
+              <p>
+                Tidak perlu membeli per bab atau per mata kuliah. Satu kode akses membuka seluruh modul dan latihan di {site.name}.
+              </p>
+            </header>
 
-        <section className={styles.section} aria-labelledby="matkul">
-          <header className={styles.sectionHeader}>
-            <div>
-              <h2 id="matkul">Mata kuliah</h2>
-              <p className={styles.sectionSub}>Pilih mata kuliah untuk melihat materi dan latihan soalnya.</p>
-            </div>
-            <Link className={styles.textLink} href="/belajar">Dashboard belajar <ArrowRight size={16} aria-hidden /></Link>
-          </header>
-          <div className={styles.courseGrid}>
-            {courses.map((course) => (
-              <article key={course.slug} className={styles.course} data-color={course.color}>
-                <div className={styles.courseCardTop}>
-                  <div className={styles.iconTile}><BookOpen size={21} aria-hidden /></div>
-                  <div className={styles.courseBadges}>
-                    {Boolean(course.uasChapters) && (
-                      <span className="uas-pill"><Flame size={12} aria-hidden /> {course.uasChapters} bab UAS</span>
+            <div className={styles.courseGrid}>
+              {courseSummaries.map((course) => (
+                <article key={course.slug} className={styles.courseCard} data-color={course.color}>
+                  <div className={styles.courseTop}>
+                    <span className={styles.courseMarker}>
+                      <span className={styles.courseDot} aria-hidden />
+                      <span>Termasuk paket</span>
+                    </span>
+                    {course.totalChapters > 0 && (
+                      <span className={styles.courseCount}>
+                        {course.totalChapters} bab{course.uasCount > 0 ? ` · ${course.uasCount} UAS` : ''}
+                      </span>
                     )}
                   </div>
-                </div>
-                <h3>{course.title}</h3>
-                {course.pages.length || course.questionCount ? (
-                  <div className={styles.courseMetaPills}>
-                    <span>{course.chapterCount} bab contoh</span>
-                    <span>{course.pages.length} subbab gratis</span>
-                    <span>{course.questionCount ?? 0} soal gratis</span>
-                  </div>
-                ) : <p>Materi contoh belum tersedia.</p>}
-                <div className={styles.courseLinks}>
-                  {course.pages[0] && (
-                    <Link className={styles.courseBtnPrimary} href={course.pages[0].url}>
-                      Buka materi <ArrowRight size={15} aria-hidden />
-                    </Link>
+
+                  <h3>{course.title}</h3>
+
+                  <p className={styles.courseSummary}>
+                    {course.uasCount > 0
+                      ? `Materi lengkap dari awal semester hingga ${course.uasCount} bab fokus UAS, dilengkapi latihan terverifikasi.`
+                      : 'Materi tersusun per bab dengan penjelasan jernih, ringkasan inti, dan latihan evaluasi otomatis.'}
+                  </p>
+
+                  {course.previewChapters.length > 0 && (
+                    <ul className={styles.chapterPreview} aria-label={`Contoh cakupan bab ${course.title}`}>
+                      {course.previewChapters.map((chapter) => (
+                        <li key={chapter.slug}>
+                          <span>Bab {chapter.number} · {chapter.title}</span>
+                          {chapter.ujian === 'uas' && <span className={styles.uasMiniTag}>UAS</span>}
+                        </li>
+                      ))}
+                    </ul>
                   )}
-                  {course.hasQuestions && (
-                    <Link className={styles.courseBtnSecondary} href={`/latihan/${course.slug}`}>
-                      <ListChecks size={15} aria-hidden /> Latihan
-                    </Link>
-                  )}
-                </div>
-              </article>
-            ))}
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
-        {/* SainsIn-style chapter & subbab path explorer for free lessons */}
-        <CourseSyllabusExplorer
-          site={SITE}
-          courses={courses}
-          heading="Daftar materi gratis"
-          subheading="Jelajahi subbab contoh per bab tanpa login. Progres bacaanmu tetap tersimpan di perangkat ini."
-        />
+        {/* 4. Cara Beli Akses & Pertanyaan Singkat */}
+        <section id="cara-beli" className={`${styles.band} ${styles.bandTinted}`} aria-labelledby="beli-title">
+          <div className="shell">
+            <header className={styles.sectionHead}>
+              <p className={styles.sectionEyebrow}>Aktivasi cepat</p>
+              <h2 id="beli-title">Tiga langkah membuka akses penuh.</h2>
+              <p>
+                Pembayaran dilakukan satu kali via QRIS sebesar {price}, diverifikasi admin, lalu kode akses langsung dikirim ke emailmu.
+              </p>
+            </header>
 
-        <section className={styles.section} id="cara-beli" aria-labelledby="beli-title">
-          <header className={styles.sectionHeader}>
-            <div>
-              <h2 id="beli-title">Cara beli akses penuh</h2>
-              <p className={styles.sectionSub}>Satu kali bayar {price} untuk membuka seluruh bab, pembahasan langkah demi langkah, dan bank soal.</p>
+            <div className={styles.purchaseSplit}>
+              <ol className={styles.buySteps}>
+                <li className={styles.buyStep}>
+                  <span className={styles.buyStepIcon} aria-hidden><QrCode size={19} /></span>
+                  <div>
+                    <span className={styles.buyStepNum}>LANGKAH 01</span>
+                    <strong>Bayar {price} lewat QRIS</strong>
+                    <p>Buka halaman pembelian, scan QRIS resmi, lalu simpan tangkapan layar bukti bayar.</p>
+                  </div>
+                </li>
+                <li className={styles.buyStep}>
+                  <span className={styles.buyStepIcon} aria-hidden><Upload size={19} /></span>
+                  <div>
+                    <span className={styles.buyStepNum}>LANGKAH 02</span>
+                    <strong>Unggah bukti &amp; isi email</strong>
+                    <p>Kirim bukti pembayaran agar admin memverifikasi pesanan dan menyiapkan kode aksesmu.</p>
+                  </div>
+                </li>
+                <li className={styles.buyStep}>
+                  <span className={styles.buyStepIcon} aria-hidden><Mail size={19} /></span>
+                  <div>
+                    <span className={styles.buyStepNum}>LANGKAH 03</span>
+                    <strong>Masuk dengan kode akses</strong>
+                    <p>Masukkan email dan kode akses dari emailmu di halaman Masuk untuk membuka semua materi &amp; soal.</p>
+                  </div>
+                </li>
+              </ol>
+
+              <aside className={styles.faqCard} aria-labelledby="faq-title">
+                <h3 id="faq-title" className={styles.faqHeading}>Pertanyaan sebelum membeli</h3>
+                <div className={styles.faqList}>
+                  <details open>
+                    <summary>
+                      <span>Apa saja yang dibuka dengan akses {price}?</span>
+                      <ChevronDown size={17} aria-hidden />
+                    </summary>
+                    <p>
+                      Kamu mendapatkan akses penuh ke seluruh {site.courses.length} mata kuliah di {site.name}, lengkap dengan pembahasan contoh langkah demi langkah, bank soal otomatis{hasUas ? ', serta peta materi dan arsip soal UAS' : ''}.
+                    </p>
+                  </details>
+                  <details>
+                    <summary>
+                      <span>Sudah punya kode akses, masuk lewat mana?</span>
+                      <ChevronDown size={17} aria-hidden />
+                    </summary>
+                    <p>
+                      Langsung buka halaman <Link href="/masuk">Masuk / Cek akses</Link> lalu masukkan email pembelian dan kode akses yang kamu terima.
+                    </p>
+                  </details>
+                  <details>
+                    <summary>
+                      <span>Bagaimana cara memantau status pembayaran saya?</span>
+                      <ChevronDown size={17} aria-hidden />
+                    </summary>
+                    <p>
+                      Setelah mengunggah bukti QRIS, kamu akan menerima nomor pesanan yang bisa dicek kapan saja melalui halaman <Link href="/status">Status pesanan</Link>.
+                    </p>
+                  </details>
+                </div>
+              </aside>
             </div>
-            <Link className="action primary" href="/beli">Beli akses {price} <ArrowRight size={16} aria-hidden /></Link>
-          </header>
-          <ol className={styles.steps}>
-            <li>
-              <span className={styles.stepNum}>1</span>
-              <div className={styles.stepIcon}><QrCode size={22} aria-hidden /></div>
-              <div>
-                <strong>Bayar lewat QRIS</strong>
-                <p>Scan QRIS resmi lalu simpan tangkapan layar bukti pembayaran.</p>
-              </div>
-            </li>
-            <li>
-              <span className={styles.stepNum}>2</span>
-              <div className={styles.stepIcon}><Upload size={22} aria-hidden /></div>
-              <div>
-                <strong>Unggah bukti pembayaran</strong>
-                <p>Isi form singkat dan unggah bukti agar admin segera memverifikasi.</p>
-              </div>
-            </li>
-            <li>
-              <span className={styles.stepNum}>3</span>
-              <div className={styles.stepIcon}><Mail size={22} aria-hidden /></div>
-              <div>
-                <strong>Masuk dengan kode akses</strong>
-                <p>Masukkan kode yang dikirim ke emailmu untuk membuka seluruh materi.</p>
-              </div>
-            </li>
-          </ol>
+          </div>
         </section>
 
-        <section className={styles.index} aria-labelledby="faq-title">
-          <header className={styles.indexIntro}>
-            <h2 id="faq-title">Pertanyaan umum</h2>
-            <p>Hal yang paling sering ditanyakan sebelum mulai belajar.</p>
-          </header>
-          <div className={styles.detailsList}>
-            <details open>
-              <summary>
-                <span className={styles.faqIcon}><ClipboardList size={17} aria-hidden /></span>
-                <span>Bisakah saya mencoba secara gratis sebelum membeli?</span>
-                <ChevronDown size={19} aria-hidden />
-              </summary>
-              <p>Ya. Kamu bisa langsung membaca subbab contoh gratis dan mengerjakan latihan soal contoh tanpa perlu login atau mendaftar dulu.</p>
-            </details>
-            <details>
-              <summary>
-                <span className={styles.faqIcon}><CheckCircle2 size={17} aria-hidden /></span>
-                <span>Apakah progres bacaan dan latihan soal tersimpan otomatis?</span>
-                <ChevronDown size={19} aria-hidden />
-              </summary>
-              <p>Ya. Setiap subbab yang kamu tandai selesai dan setiap soal yang kamu periksa otomatis tersimpan di browsermu, lengkap dengan fitur kerjakan ulang soal yang masih salah.</p>
-            </details>
+        {/* 5. Section Penutup / Final Conversion CTA */}
+        <section className={styles.closingBand} aria-labelledby="closing-cta-title">
+          <div className="shell">
+            <div className={styles.closingCard}>
+              <div className={styles.closingCopy}>
+                <p className={styles.closingEyebrow}>Akses penuh {site.name}</p>
+                <h2 id="closing-cta-title">
+                  Buka seluruh materi, bank soal, dan persiapan UAS hari ini.
+                </h2>
+                <p>
+                  Cukup {price} sekali bayar untuk belajar lebih tenang dan terstruktur sepanjang semester tanpa pusing mencari catatan terpisah.
+                </p>
+              </div>
+              <div className={styles.closingActions}>
+                <Link className={styles.primaryCta} href="/beli">
+                  <FileCheck2 size={18} aria-hidden />
+                  <span>Beli akses {price}</span>
+                </Link>
+                <Link className={styles.closingSecondary} href="/masuk">
+                  Sudah punya kode? Masuk / Cek akses
+                </Link>
+              </div>
+            </div>
           </div>
         </section>
       </main>
+
       <footer className="site-footer">
         <div className={`shell ${styles.footer}`}>
           <span>{site.name}</span>
-          <Link href="/ketentuan">Ketentuan akses</Link>
+          <div className={styles.footerLinks}>
+            <Link href="/masuk">Masuk</Link>
+            <Link href="/status">Status pesanan</Link>
+            <Link href="/ketentuan">Ketentuan akses</Link>
+          </div>
         </div>
       </footer>
     </>
