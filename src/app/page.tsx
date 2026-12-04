@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {
   ArrowRight, BookOpen, CheckCircle2, ChevronDown, ChevronRight,
-  GraduationCap, KeyRound, Lightbulb, ListChecks, Mail, QrCode, Upload,
+  GraduationCap, KeyRound, Lightbulb, ListChecks, QrCode, Upload,
 } from 'lucide-react';
 import { SiteHeader } from '@/components/ui/site-header';
 import { CHAPTERS, getUasChapters } from '@/config/curriculum';
@@ -92,7 +92,7 @@ export default function Home() {
     },
     {
       num: '3',
-      Icon: Mail,
+      Icon: BookOpen,
       title: `Buka ${site.courses.length} mata kuliah`,
       body: 'Masuk dan mulai baca semua materi.',
     },
@@ -225,14 +225,12 @@ export default function Home() {
                   </div>
 
                   <div className={styles.courseBody}>
-                    <div className={styles.courseTitleRow}>
-                      <h3>{course.title}</h3>
-                      {course.totalChapters > 0 && (
-                        <span className={styles.courseCountPill} data-color={course.color}>
-                          {course.totalChapters} bab{course.uasCount > 0 ? ` · ${course.uasCount} UAS` : ''}
-                        </span>
-                      )}
-                    </div>
+                    <h3>{course.title}</h3>
+                    {course.totalChapters > 0 && (
+                      <span className={styles.courseCountPill} data-color={course.color}>
+                        {course.totalChapters} bab{course.uasCount > 0 ? ` · ${course.uasCount} UAS` : ''}
+                      </span>
+                    )}
 
                     <p className={styles.courseSummary}>{course.summary}</p>
 
