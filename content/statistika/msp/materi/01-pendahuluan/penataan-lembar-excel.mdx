@@ -27,29 +27,47 @@ Setelah halaman ini kamu bisa melakukan empat hal berikut.
 
 ## Prasyarat
 
-Baca [Populasi, sampel, dan asal data](./populasi-sampel-dan-asal-data) dan [Jenis variabel dan skala pengukuran](./jenis-variabel-dan-skala-pengukuran). Tentukan unit yang dicatat, arti tiap variabel, dan satuannya sebelum memilih kolom di Excel.
+Baca [Populasi, sampel, dan asal data](./populasi-sampel-dan-asal-data) dan [Jenis variabel dan skala pengukuran](./jenis-variabel-dan-skala-pengukuran). Pastikan unit, arti tiap variabel, dan satuannya sudah jelas sebelum membuat kolom di Excel.
 
 ## Gambaran dan intuisi
 
-Kamu sedang mencatat waktu tunggu di loket. Agar setiap angka bisa ditelusuri kembali, susun satu kunjungan per baris. Letakkan identitas kunjungan di satu kolom dan durasi dalam menit di kolom lain. Ketika satu durasi belum terukur, barisnya masih memuat identitas kunjungan. Pertahankan kunjungan tersebut dan tandai durasi sebagai nilai hilang sesuai aturan pencatatan.
+Bayangkan kamu mencatat waktu tunggu di loket. Agar setiap angka bisa ditelusuri balik, susun **satu kunjungan per baris**: identitas di satu kolom dan durasi (menit) di kolom lain.
 
-Jika kamu ingin menaruh rataan waktu tunggu di lembar hasil, buat rumus yang menunjuk ke lembar data. Pembaca bisa menemukan pengamatan yang dipakai, melihat jumlah pengamatan yang tercatat, lalu memeriksa hasilnya.
+Bila satu durasi belum terukur, baris kunjungannya tetap dipertahankan dan ditandai sebagai **nilai hilang** — bukan dihapus dan bukan diisi angka nol.
+
+<BahasaGampang judul="Kenapa lembar Data dan lembar Hasil harus dipisah?">
+
+Kalau rumus rataan di lembar **Hasil** menunjuk langsung ke rentang sel di lembar **Data**, siapa pun yang memeriksa file Excel-mu bisa melacak data asalnya, melihat jumlah data tercatat, dan memverifikasi ulang hasilnya tanpa merusak data mentah.
+
+</BahasaGampang>
+
+<AlurVisual
+  judul="Alur Kerja Buku Kerja Excel yang Rapi"
+  langkah={[
+    { label: "1. Lembar Data", judul: "1 Kolom = 1 Variabel", ringkas: "Susun 1 unit per baris berurutan tanpa baris pemisah kosong.", warna: "sky" },
+    { label: "2. Rumus Antara", judul: "SUM & COUNT", ringkas: "Rujuk rentang Data (mis. Data!B2:B4) untuk jumlah S dan cacah n.", warna: "teal" },
+    { label: "3. Lembar Hasil", judul: "Rataan & Audit", ringkas: "Hitung B2/B3 (n > 0), cek nilai hilang, lalu rapikan versi layar & cetak.", warna: "emerald" },
+  ]}
+/>
 
 ## Definisi formal
 
 <Definisi judul="Buku kerja, lembar, sel, dan rentang">
 
-**Buku kerja** (workbook) adalah berkas Excel yang dapat berisi beberapa jenis lembar. **Lembar kerja** (worksheet) adalah kisi baris dan kolom untuk menyimpan data atau hasil. **Lembar grafik** (chart sheet) memuat grafik pada lembar khusus untuk memvisualisasikan data.
-
-**Sel** (cell) adalah satu kotak pada perpotongan kolom dan baris. Alamat A2 menunjuk kolom A dan baris kedua. **Rentang sel** (cell range) pada materi ini adalah sekumpulan sel yang berdampingan dan membentuk persegi panjang. Tulis alamat sudut kiri atas dan kanan bawah dengan tanda titik dua, misalnya A2:B3 untuk kotak yang berisi A2, B2, A3, dan B3.
+- **Buku kerja** (*workbook*): berkas Excel yang memuat beberapa lembar.
+- **Lembar kerja** (*worksheet*): kisi baris dan kolom untuk menyimpan data atau hasil.
+- **Lembar grafik** (*chart sheet*): lembar khusus untuk memvisualisasikan grafik data.
+- **Sel** (*cell*): satu kotak perpotongan kolom dan baris (misalnya `A2` = kolom A, baris 2).
+- **Rentang sel** (*cell range*): blok sel berdampingan berbentuk persegi panjang, ditulis dari sudut kiri atas ke kanan bawah dengan tanda titik dua (misalnya `A2:B3` mencakup `A2`, `B2`, `A3`, `B3`).
 
 </Definisi>
 
 <Definisi judul="Baris pengamatan dan nilai hilang">
 
-**Baris yang terlewati** adalah baris kosong yang tersisip di antara baris data tanpa mewakili satu unit. Catat unit pada baris berurutan agar rentang setiap variabel mencakup pengamatan yang sesuai.
+- **Baris yang terlewati**: baris kosong yang tersisip di antara data tanpa mewakili satu unit. Catat semua unit pada baris berurutan agar rentang variabel tetap utuh.
+- **Nilai hilang** (*missing value*): unitnya ada, tetapi nilainya belum terukur. Pertahankan baris unit tersebut, biarkan sel numeriknya kosong, dan catat statusnya di kolom terpisah.
 
-**Nilai hilang** berarti suatu unit ada, sedangkan nilai variabelnya belum diketahui atau tidak tercatat. Pertahankan baris unit tersebut. Kamu bisa membiarkan sel numerik kosong dan mencatat statusnya di kolom terpisah. Gunakan angka nol hanya untuk pengukuran yang memang bernilai nol. Nol yang sah ikut dihitung dalam jumlah data numerik.
+Gunakan angka **$0$** hanya bila hasil pengukuran memang bernilai nol — karena nol yang sah ikut dihitung dalam jumlah data numerik (`COUNT`).
 
 </Definisi>
 
@@ -57,82 +75,118 @@ Jika kamu ingin menaruh rataan waktu tunggu di lembar hasil, buat rumus yang men
 
 <Rumus judul="Rataan dari nilai numerik yang tersedia" latex={'\\bar{x}=S/n\\quad(n>0)'}>
 
-$S$ adalah jumlah nilai numerik yang tercatat untuk variabel tersebut. $n$ adalah banyaknya nilai numerik yang tercatat, termasuk nol yang sah. Rataan $\bar{x}$ memiliki satuan yang sama dengan variabel. Jika seluruh nilai variabel hilang, $n=0$ dan rataan belum bisa dihitung. Rataan nilai yang tersedia merangkum nilai yang tercatat. Jika sebagian pengamatan hilang, laporkan juga jumlah nilai yang hilang agar pembaca tahu cakupan hasil.
+$$
+\bar{x} = \frac{S}{n} \qquad (n > 0)
+$$
+
+**Arti simbol dan aturan lapor:**
+
+- $S$: **jumlah seluruh nilai numerik** yang tercatat untuk variabel tersebut (`=SUM(...)`).
+- $n$: **banyaknya nilai numerik tercatat**, termasuk angka $0$ yang sah (`=COUNT(...)`).
+- $\bar{x}$: **rataan nilai yang tersedia**, bersatuan sama dengan variabel.
+- **Syarat $n > 0$**: jika semua nilai hilang ($n = 0$), rataan belum dapat dihitung. Jika sebagian nilai hilang, laporkan jumlah nilai yang hilang agar pembaca tahu cakupan hasil.
 
 </Rumus>
 
-Dalam buku kerja contoh, simpan data pada lembar Data dan hasil pada lembar Hasil. Di lembar Hasil, masukkan =SUM(Data!B2:B4) untuk menjumlahkan angka dan =COUNT(Data!B2:B4) untuk menghitung banyaknya sel numerik. Tanda seru memisahkan nama lembar dari alamat rentangnya. Jika jumlah ada di B2 dan banyaknya nilai ada di B3 pada lembar Hasil serta B3 lebih besar dari nol, masukkan =B2/B3 pada B4. Jika B3 bernilai nol, laporkan bahwa rataan belum tersedia.
+<Tips judul="Rumus lintas lembar di Microsoft Excel">
+
+Simpan data mentah di lembar `Data` dan ringkasan di lembar `Hasil` (tanda `!` memisahkan nama lembar dan rentang):
+
+- **Jumlah ($S$) di `Hasil!B2`:** `=SUM(Data!B2:B4)`
+- **Banyak nilai ($n$) di `Hasil!B3`:** `=COUNT(Data!B2:B4)`
+- **Rataan ($\bar{x}$) di `Hasil!B4`:** `=B2/B3` (hanya bila `B3 > 0`; jika `B3 = 0`, laporkan rataan belum tersedia).
+
+</Tips>
 
 ## Prosedur langkah demi langkah
 
-1. Buat lembar Data untuk semua variabel dan lembar Hasil untuk ringkasan statistik. Gunakan nama lembar yang menunjukkan isinya.
-2. Tulis nama variabel dan satuan di kepala kolom. Petakan satu variabel ke satu rentang kolom dan satu unit ke satu baris dengan identitas yang jelas.
-3. Masukkan unit pada baris berurutan. Jika ada baris pemisah kosong, pindahkan seluruh baris pengamatan agar semua kolom tetap sejajar. Pertahankan baris milik unit dengan nilai yang hilang.
-4. Di lembar Hasil, tuliskan label untuk data asal, hasil antara, dan hasil akhir. Gunakan rujukan ke rentang data dan ke sel hasil antara supaya alur penghitungan terlihat.
-5. Siapkan dua salinan lembar sesuai keperluan dosen. Atur salinan layar agar kepala kolom, data, dan rumus mudah ditinjau. Atur salinan cetak agar judul, satuan, dan bagian tabel yang penting terbaca pada pratinjau cetak. Cocokkan data serta hasil keduanya dengan sumber yang sama.
-6. Periksa rentang untuk memastikan baris judul tidak ikut terhitung. Cocokkan besar rentang dengan daftar unit, hitung nilai tercatat, dan periksa bahwa nilai hilang serta nol tidak tertukar.
+1. **Pisahkan lembar.** Buat lembar `Data` untuk data mentah dan lembar `Hasil` untuk ringkasan statistik dengan nama lembar yang jelas.
+2. **Tata kepala kolom dan baris.** Tulis nama variabel beserta satuan di baris 1; petakan satu variabel ke satu kolom dan satu unit ke satu baris.
+3. **Hilangkan baris pemisah kosong.** Susun unit pada baris berurutan agar semua kolom sejajar, namun tetap pertahankan baris unit yang nilainya hilang.
+4. **Susun alur di lembar Hasil.** Beri label untuk data asal, hasil antara (`SUM`, `COUNT`), dan hasil akhir dengan rujukan sel langsung.
+5. **Siapkan versi layar dan cetak.** Atur salinan layar agar rumus mudah ditinjau, dan atur salinan cetak agar judul, satuan, serta tabel terbaca rapi pada pratinjau cetak.
+6. **Audit rentang dan data hilang.** Pastikan baris judul tidak ikut terhitung, besar rentang cocok dengan jumlah unit, dan nilai hilang tidak tertukar dengan angka nol.
 
 ## Contoh soal
 
 <Contoh judul="Membaca alamat dan rentang" tingkat="mudah" id="ex-msp-01-04-001" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Lembar Data memuat identitas pengamatan pada kolom A dan metode layanan pada kolom B. Judul ada di baris 1. Pengamatan dimulai di baris 2 dan berakhir di baris 4.
+**Diketahui.** Lembar `Data` memuat identitas di kolom `A` dan metode layanan di kolom `B`. Judul ada di baris `1`, sedangkan pengamatan berada di baris `2` sampai baris `4`.
 
-**Ditanya.** Tunjukkan sel untuk metode layanan pada baris 3, rentang metode layanan, dan rentang lengkap pengamatan.
+**Ditanya.** Tunjukkan alamat sel metode layanan pada baris 3, rentang variabel metode layanan, dan rentang lengkap pengamatan.
 
-**Langkah 1.** Gabungkan huruf kolom metode layanan, B, dengan nomor baris 3. Alamatnya B3.
+</Langkah>
+<Langkah judul="Langkah 1 · Tentukan alamat sel dan kedua rentang">
 
-**Langkah 2.** Ambil sel awal dan akhir pada kolom B, yaitu B2 dan B4. Rentangnya B2:B4.
+- **Sel metode layanan baris 3:** gabungkan kolom `B` dan baris `3` → **`B3`**.
+- **Rentang metode layanan:** dari sel awal `B2` hingga sel akhir `B4` → **`B2:B4`**.
+- **Rentang pengamatan lengkap:** sudut kiri atas `A2` hingga kanan bawah `B4` → **`A2:B4`**.
 
-**Langkah 3.** Untuk data lengkap, ambil sudut kiri atas A2 dan sudut kanan bawah B4. Rentangnya A2:B4.
+</Langkah>
+<Langkah judul="Langkah 2 · Cek dan jawaban akhir">
 
-**Cek.** Sel B3 masuk ke kedua rentang. Kepala kolom di baris 1 berada di luar keduanya.
+**Cek.** Sel `B3` termasuk di dalam kedua rentang, sedangkan baris judul (`baris 1`) berada di luar keduanya.
 
-**Jawaban akhir.** Sel B3, rentang variabel B2:B4, dan rentang pengamatan A2:B4.
+**Jawaban akhir.** Sel **`B3`**, rentang variabel **`B2:B4`**, dan rentang pengamatan **`A2:B4`**.
 
+</Langkah>
 </Contoh>
 
 <Contoh judul="Menelusuri rataan ke data awal" tingkat="sedang" id="ex-msp-01-04-002" hasil="18, 3, 6">
+<Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Lembar Data memuat waktu tunggu $4$, $6$, dan $8$ menit dalam B2:B4.
+**Diketahui.** Lembar `Data` memuat waktu tunggu $4$, $6$, dan $8$ menit pada rentang `B2:B4`.
 
-**Ditanya.** Tentukan jumlah, banyak nilai terukur, dan rataan. Tunjukkan cara menata hasil di lembar Hasil.
+**Ditanya.** Tentukan jumlah, banyak nilai terukur, dan rataan, serta cara menatanya di lembar `Hasil`.
 
-**Langkah 1.** Di Hasil!B2, tulis =SUM(Data!B2:B4). Periksa jumlahnya dengan menjumlahkan nilai satu per satu.
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung hasil antara (SUM dan COUNT)">
+
+Di `Hasil!B2`, tulis `=SUM(Data!B2:B4)`:
 
 $$
 \begin{aligned}
 S &= 4+6+8 &&\text{(ambil nilai dari rentang)}\\
-  &= 10+8 &&\text{(tambahkan 4 dan 6)}\\
-  &= 18 &&\text{(tambahkan 8)}.
+  &= 10+8 = 18 &&\text{(jumlahkan bertahap)}.
 \end{aligned}
 $$
 
-**Langkah 2.** Di Hasil!B3, tulis =COUNT(Data!B2:B4). Rentang berisi tiga sel numerik, sehingga $n=3$.
+Di `Hasil!B3`, tulis `=COUNT(Data!B2:B4)` → terdapat $3$ sel numerik, sehingga $n = 3$.
 
-**Langkah 3.** Di Hasil!B4, tulis =B2/B3. Tampilkan label jumlah, banyak nilai, dan rataan di kolom A.
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung rataan di lembar Hasil">
+
+Di `Hasil!B4`, tulis `=B2/B3` (dengan label keterangan di kolom `A`):
 
 $$
 \begin{aligned}
-\bar{x} &= S/n\\
-        &= 18/3 &&\text{(ambil nilai dari dua sel hasil antara)}\\
+\bar{x} &= \frac{S}{n} = \frac{18}{3} &&\text{(ambil dari dua sel hasil antara)}\\
         &= \boxed{6} &&\text{(bagi)}.
 \end{aligned}
 $$
 
-**Cek.** Rataan $6$ menit berada di antara $4$ dan $8$ menit. Ketiga nilai tercatat dan masing-masing masuk ke rumus satu kali.
+</Langkah>
+<Langkah judul="Langkah 3 · Cek dan jawaban akhir">
 
-**Jawaban akhir.** Jumlah $18$ menit, banyak nilai $3$, dan rataan $6$ menit.
+**Cek.** Rataan $6$ menit berada di antara $4$ dan $8$ menit, dan ketiga nilai tercatat masuk tepat satu kali.
 
+**Jawaban akhir.** Jumlah **$18$ menit**, banyak nilai **$3$**, dan rataan **$6$ menit**.
+
+</Langkah>
 </Contoh>
 
 <Contoh judul="Audit tabel dengan baris terlewati dan nilai hilang" tingkat="ujian" id="ex-msp-01-04-003" hasil="12, 3, 1, 4">
+<Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Pada lembar Data, kolom A adalah identitas dan kolom B adalah waktu tunggu dalam menit. Baris 2 berisi K-A dengan waktu $0$. Baris 3 kosong sebagai pemisah. Baris 4 berisi K-B dengan waktu $5$. Baris 5 berisi K-C dengan waktu yang belum diketahui. Baris 6 berisi K-D dengan waktu $7$.
+**Diketahui.** Pada lembar `Data`, kolom `A` adalah identitas dan kolom `B` waktu tunggu (menit). Baris 2: `K-A` ($0$); Baris 3: kosong sebagai pemisah; Baris 4: `K-B` ($5$); Baris 5: `K-C` (belum diketahui); Baris 6: `K-D` ($7$).
 
-**Ditanya.** Susun kembali tabel dan tentukan jumlah, banyak nilai terukur, banyak nilai hilang, serta rataan pengamatan yang terukur.
+**Ditanya.** Susun kembali tabel dan tentukan jumlah, banyak nilai terukur, banyak nilai hilang, serta rataan pengamatan terukur.
 
-**Langkah 1.** Hapus baris pemisah dari tabel sehingga keempat unit mengisi baris 2 sampai 5. Pindahkan identitas bersama nilainya. Biarkan waktu K-C kosong dan beri status belum diukur pada kolom C. Waktu K-A tetap $0$ karena memang tercatat tanpa waktu tunggu.
+</Langkah>
+<Langkah judul="Langkah 1 · Rapikan tabel (hapus pemisah, pertahankan nilai hilang)">
+
+Hapus baris pemisah kosong sehingga keempat unit mengisi baris 2–5. Biarkan waktu `K-C` kosong dengan status *Belum diukur*, sementara `K-A` tetap $0$ karena memang terukur nol.
 
 <TabelGeser judul="Lembar Data setelah baris pemisah dikeluarkan">
 
@@ -145,63 +199,107 @@ $$
 
 </TabelGeser>
 
-**Langkah 2.** Jumlahkan angka pada B2:B5 dengan =SUM(Data!B2:B5) di lembar Hasil.
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung jumlah, banyak terukur, dan banyak nilai hilang">
+
+Gunakan `=SUM(Data!B2:B5)` dan `=COUNT(Data!B2:B5)` pada lembar `Hasil`:
 
 $$
 \begin{aligned}
-S &= 0+5+7 &&\text{(ambil ketiga nilai numerik)}\\
-  &= 5+7 &&\text{(tambahkan 0 dan 5)}\\
-  &= 12 &&\text{(tambahkan 7)}.
+S &= 0 + 5 + 7 = 5 + 7 = 12 &&\text{(jumlah tiga nilai numerik)},\\[4pt]
+n &= 3 &&\text{(tiga sel numerik tercatat, termasuk } 0\text{)},\\[4pt]
+m &= N_{\text{unit}} - n = 4 - 3 = 1 &&\text{(banyak nilai hilang)}.
 \end{aligned}
 $$
 
-**Langkah 3.** Hitung banyak nilai terukur dengan =COUNT(Data!B2:B5). Tiga angka tercatat, jadi $n=3$. Kurangkan nilai terukur dari jumlah unit untuk menghitung nilai hilang.
+</Langkah>
+<Langkah judul="Langkah 3 · Hitung rataan terukur dan cek akhir">
+
+Bagi jumlah terukur dengan banyaknya nilai terukur ($n = 3$):
 
 $$
 \begin{aligned}
-m &= N_{\text{unit}}-n\\
-  &= 4-3 &&\text{(substitusi jumlah unit dan nilai terukur)}\\
-  &= 1 &&\text{(kurangkan)}.
+\bar{x} &= \frac{S}{n} = \frac{12}{3} = \boxed{4} &&\text{(rataan terukur)}.
 \end{aligned}
 $$
 
-Di sini $m$ menyatakan banyak nilai hilang dan $N_{\text{unit}}$ menyatakan jumlah unit dalam tabel.
+**Cek.** $3$ terukur $+ 1$ hilang $= 4$ unit; rataan $4$ menit berada di antara $0$ dan $7$ menit.
 
-**Langkah 4.** Gunakan jumlah terukur sebagai pembilang dan banyak nilai terukur sebagai penyebut.
+**Jawaban akhir.** Jumlah **$12$ menit**, **$3$ nilai terukur**, **$1$ nilai hilang**, dan rataan terukur **$4$ menit**.
 
-$$
-\begin{aligned}
-\bar{x} &= S/n\\
-        &= 12/3 &&\text{(substitusi)}\\
-        &= \boxed{4} &&\text{(bagi)}.
-\end{aligned}
-$$
-
-**Cek.** Tiga nilai terukur ditambah satu nilai hilang sama dengan empat unit. Rataan $4$ menit berada di antara $0$ dan $7$ menit. Rataan itu merangkum kunjungan yang waktunya terukur.
-
-**Jawaban akhir.** Jumlah $12$ menit, $3$ nilai terukur, $1$ nilai hilang, dan rataan terukur $4$ menit.
-
+</Langkah>
 </Contoh>
 
 ## Kesalahan umum
 
 <KesalahanUmum>
 
-1. **Menyisipkan pemisah kosong antarunit.** Salah meninggalkan baris kosong di tengah daftar agar tampak renggang. Gunakan format sel dan catat unit pada baris berurutan.
-2. **Menggeser nilai tanpa identitasnya.** Salah memindah sebagian sel pada satu kolom dan tetap membiarkan label unit di tempat lama. Pindahkan seluruh baris pengamatan agar tiap nilai tetap milik unit yang sama.
-3. **Menulis nol untuk data yang belum diukur.** Nol akan dihitung sebagai pengamatan numerik. Pertahankan nilai yang hilang sebagai sel kosong dan beri keterangan status.
-4. **Menimpa data awal dengan hasil.** Salah mengganti sel sumber dengan rataan. Gunakan lembar Hasil dan rujuk sel di lembar Data.
-5. **Mencetak tanpa memeriksa hasil.** Salah mengandalkan tata letak layar untuk cetak. Periksa pratinjau salinan cetak dan pastikan nama variabel serta satuannya terbaca.
+<Salah>
+
+**Menyisipkan baris kosong antarunit.** Meninggalkan baris kosong di tengah daftar supaya tampak renggang.
+
+</Salah>
+<Benar>
+
+**Catat unit berurutan.** Atur tampilan lewat tinggi baris/format sel, jangan menyelipkan baris kosong di tengah rentang data.
+
+</Benar>
+
+<Salah>
+
+**Menggeser nilai tanpa identitasnya.** Memindahkan sebagian sel di satu kolom sementara label unit tetap di tempat lama.
+
+</Salah>
+<Benar>
+
+**Pindahkan satu baris utuh.** Geser identitas bersama seluruh nilai variabelnya agar data tetap milik unit yang benar.
+
+</Benar>
+
+<Salah>
+
+**Menulis angka nol untuk data hilang.** Mengisi $0$ pada pengamatan yang belum diukur sehingga ikut masuk hitungan `COUNT`.
+
+</Salah>
+<Benar>
+
+**Kosongkan sel nilai hilang.** Biarkan sel numerik kosong, beri keterangan di kolom status, dan pakai $0$ hanya jika benar-benar terukur nol.
+
+</Benar>
+
+<Salah>
+
+**Menimpa data awal dengan hasil.** Mengganti sel data mentah dengan angka rataan.
+
+</Salah>
+<Benar>
+
+**Pisahkan lembar Data dan Hasil.** Tulis rumus di lembar `Hasil` yang merujuk ke rentang lembar `Data`.
+
+</Benar>
+
+<Salah>
+
+**Mencetak tanpa pratinjau cetak.** Mengandalkan tampilan layar begitu saja untuk versi cetak.
+
+</Salah>
+<Benar>
+
+**Periksa salinan cetak terpisah.** Cek pratinjau cetak untuk memastikan judul, satuan, dan kolom tabel tidak terpotong.
+
+</Benar>
 
 </KesalahanUmum>
 
 ## Ringkasan
 
-- Manajer memakai statistika untuk menyajikan informasi, mengambil kesimpulan dari sampel, membuat prakiraan, dan memperbaiki proses.
-- Populasi mencakup seluruh unit sasaran, sedangkan sampel adalah bagian yang dipilih. Data primer dikumpulkan oleh pihak yang menganalisisnya. Data sekunder berasal dari pengumpul lain.
-- Statistika deskriptif meringkas data yang tersedia. Statistika inferensial memakai sampel untuk menduga atau menguji klaim tentang populasi.
-- Data kategorik berisi kategori nominal atau ordinal. Data numerik dapat diskret atau kontinu. Selisih bermakna pada skala interval dan rasio. Skala rasio juga memiliki nol yang menyatakan besaran nihil.
-- Buku kerja memuat lembar kerja dan dapat memuat lembar grafik. Rentang adalah blok sel berdampingan. Petakan variabel ke kolom, susun unit berurutan, pertahankan nilai hilang sesuai keadaan pengamatan, dan telusuri rumus dari lembar Hasil ke lembar Data. Siapkan salinan layar dan salinan cetak sesuai kebutuhan masing-masing.
+<Ringkasan>
+
+- **Buku kerja** berisi lembar kerja dan lembar grafik; **rentang sel** menandai blok sel berdampingan (mis. `A2:B4`).
+- Susun **1 variabel per kolom** dan **1 unit per baris berurutan** tanpa baris pemisah; bedakan **nilai hilang** (kosong) dari **nol sah**.
+- Hitung ringkasan di lembar `Hasil` dengan rujukan rentang (`SUM`, `COUNT`, $\bar{x} = S/n$ untuk $n > 0$), serta rapikan salinan layar dan cetak secara terpisah.
+
+</Ringkasan>
 
 ## Latihan
 

@@ -1,9 +1,9 @@
 .box {
-  padding: clamp(1rem, 2.6vw, 1.35rem);
+  padding: clamp(1rem, 2.6vw, 1.4rem);
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--panel);
-  margin-block: 1.35rem;
+  margin-block: 1.45rem;
   min-width: 0;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
@@ -46,6 +46,8 @@
 
 .boxBody > :first-child { margin-block-start: 0; }
 .boxBody > :last-child { margin-block-end: 0; }
+.boxBody p { margin-block: 0 .85rem; }
+.boxBody p:last-child { margin-block-end: 0; }
 
 /* Tujuan belajar */
 .goals {
@@ -90,39 +92,210 @@
   --pill-border: rgba(167, 139, 250, 0.35);
 }
 
-/* Formula box: header bar + centered math well + strictly left-aligned explanation below */
+/* =========================================================
+   Prominent Formula Card & Scannable Symbol Legend
+   ========================================================= */
 .formula {
+  padding: 0;
+  overflow: hidden;
   text-align: left;
   background: var(--panel);
-  border-color: color-mix(in srgb, var(--primary) 28%, var(--border));
-  border-top: 4px solid var(--primary);
-  --pill-bg: color-mix(in srgb, var(--primary) 12%, var(--panel));
-  --pill-fg: var(--primary-deep);
+  border: 1.5px solid color-mix(in srgb, var(--primary) 36%, var(--border));
+  border-top: 4px solid #0d9488;
+  box-shadow: 0 8px 24px -14px rgba(13, 148, 136, 0.28);
+  --pill-bg: #0d9488;
+  --pill-fg: #ffffff;
+  --pill-border: transparent;
 }
+:global(.dark) .formula {
+  border-color: rgba(45, 212, 191, 0.36);
+  border-top-color: #2dd4bf;
+  --pill-bg: rgba(13, 148, 136, 0.45);
+  --pill-fg: #ccfbf1;
+}
+
+.formulaTopBand {
+  padding: .9rem clamp(1rem, 2.6vw, 1.4rem);
+  background: linear-gradient(135deg, #f0fdfa 0%, #ecfdf5 100%);
+  border-bottom: 1px solid #ccfbf1;
+}
+:global(.dark) .formulaTopBand {
+  background: linear-gradient(135deg, rgba(13, 148, 136, 0.18) 0%, rgba(5, 150, 105, 0.12) 100%);
+  border-bottom-color: rgba(45, 212, 191, 0.22);
+}
+
 .formulaHeader {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: .5rem 1rem;
-  margin-bottom: .75rem;
 }
 .formulaHeader .boxHeader { margin-bottom: 0; }
+
 .formulaBody {
+  padding: clamp(1rem, 2.6vw, 1.4rem);
   text-align: left;
   min-width: 0;
 }
+.formulaBody > :first-child { margin-block-start: 0; }
+.formulaBody > :last-child { margin-block-end: 0; }
+
 .formulaBody :global(.katex-display) {
-  padding: .95rem 1.1rem;
-  margin-block: .4rem .95rem;
-  border-radius: 12px;
-  border: 1px solid color-mix(in srgb, var(--primary) 20%, var(--border));
-  background: color-mix(in srgb, var(--primary) 5%, var(--panel-subtle));
+  padding: 1.15rem 1.25rem;
+  margin-block: .35rem 1.1rem;
+  border-radius: 14px;
+  border: 1.5px solid color-mix(in srgb, var(--primary) 26%, var(--border));
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 14px -10px rgba(15, 23, 42, 0.15);
   text-align: center;
+  font-size: 1.12em;
 }
-.formulaBody ul, .formulaBody ol {
+:global(.dark) .formulaBody :global(.katex-display) {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(45, 212, 191, 0.28);
+  box-shadow: none;
+}
+
+/* Symbol / notation legend rows inside <Rumus> */
+.formulaBody ul {
+  list-style: none;
+  margin-block: .65rem 0;
+  padding-inline-start: 0;
+  display: grid;
+  gap: .5rem;
+}
+.formulaBody ul > li {
+  position: relative;
+  padding: .6rem .85rem .6rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid color-mix(in srgb, var(--primary) 55%, var(--border));
+  background: var(--paper);
+  font-size: .94rem;
+  line-height: 1.6;
+}
+.formulaBody ul > li > p {
+  margin: 0;
+}
+.formulaBody ol {
   margin-block: .45rem 0;
   padding-inline-start: 1.35rem;
+}
+
+/* =========================================================
+   Visual Concept Flow Diagram (<AlurVisual>)
+   ========================================================= */
+.flowCard {
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border-color: var(--border);
+  --pill-bg: #e0f2fe;
+  --pill-fg: #0369a1;
+  --pill-border: #bae6fd;
+}
+:global(.dark) .flowCard {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.65) 0%, rgba(17, 24, 39, 0.9) 100%);
+  --pill-bg: rgba(2, 132, 199, 0.25);
+  --pill-fg: #7dd3fc;
+}
+
+.flowGrid {
+  list-style: none;
+  margin: .3rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
+  gap: .65rem;
+}
+
+.flowStepWrap {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-width: 0;
+}
+
+.flowNode {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: grid;
+  align-content: start;
+  gap: .25rem;
+  padding: .8rem .85rem;
+  border-radius: 13px;
+  border: 1px solid var(--node-border, var(--border));
+  border-top: 3px solid var(--node-accent, #0d9488);
+  background: var(--node-bg, var(--panel));
+}
+
+.flowNode[data-tone="teal"] {
+  --node-accent: #0d9488;
+  --node-bg: #f0fdfa;
+  --node-border: #99f6e4;
+  --node-pill-bg: #ccfbf1;
+  --node-pill-fg: #0f766e;
+}
+.flowNode[data-tone="sky"] {
+  --node-accent: #0284c7;
+  --node-bg: #f0f9ff;
+  --node-border: #bae6fd;
+  --node-pill-bg: #e0f2fe;
+  --node-pill-fg: #0369a1;
+}
+.flowNode[data-tone="emerald"] {
+  --node-accent: #059669;
+  --node-bg: #ecfdf5;
+  --node-border: #a7f3d0;
+  --node-pill-bg: #d1fae5;
+  --node-pill-fg: #047857;
+}
+.flowNode[data-tone="amber"] {
+  --node-accent: #d97706;
+  --node-bg: #fffbeb;
+  --node-border: #fde68a;
+  --node-pill-bg: #fef3c7;
+  --node-pill-fg: #b45309;
+}
+
+:global(.dark) .flowNode[data-tone="teal"] { --node-bg: rgba(13, 148, 136, 0.14); --node-border: rgba(45, 212, 191, 0.3); --node-pill-bg: rgba(13, 148, 136, 0.3); --node-pill-fg: #5eead4; }
+:global(.dark) .flowNode[data-tone="sky"] { --node-bg: rgba(2, 132, 199, 0.14); --node-border: rgba(56, 189, 248, 0.3); --node-pill-bg: rgba(2, 132, 199, 0.3); --node-pill-fg: #7dd3fc; }
+:global(.dark) .flowNode[data-tone="emerald"] { --node-bg: rgba(5, 150, 105, 0.14); --node-border: rgba(52, 211, 153, 0.3); --node-pill-bg: rgba(5, 150, 105, 0.3); --node-pill-fg: #6ee7b7; }
+:global(.dark) .flowNode[data-tone="amber"] { --node-bg: rgba(217, 119, 6, 0.15); --node-border: rgba(251, 191, 36, 0.3); --node-pill-bg: rgba(217, 119, 6, 0.3); --node-pill-fg: #fcd34d; }
+
+.flowBadge {
+  display: inline-block;
+  width: fit-content;
+  padding: .1rem .48rem;
+  border-radius: 999px;
+  background: var(--node-pill-bg);
+  color: var(--node-pill-fg);
+  font-family: var(--font-jakarta, system-ui);
+  font-size: .68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+
+.flowNodeTitle {
+  font-family: var(--font-jakarta, system-ui);
+  font-size: .88rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.flowNodeDesc {
+  font-size: .8rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.flowArrow {
+  flex-shrink: 0;
+  color: var(--border-strong);
+  display: inline-grid;
+  place-items: center;
 }
 
 /* Bukti / penurunan */
@@ -212,7 +385,7 @@
   --pill-border: rgba(251, 191, 36, 0.35);
 }
 
-/* 4. KesalahanUmum — Amber / Orange wrapper with 2-col Salah vs Benar grid */
+/* 4. KesalahanUmum — Spacious Paired Comparison Rows */
 .mistakesWrap {
   background: #fffbeb;
   border-color: #fed7aa;
@@ -222,7 +395,7 @@
   --pill-border: #fdba74;
 }
 :global(.dark) .mistakesWrap {
-  background: rgba(234, 88, 12, 0.11);
+  background: rgba(234, 88, 12, 0.1);
   border-color: rgba(251, 146, 60, 0.28);
   border-inline-start-color: #fb923c;
   --pill-bg: rgba(234, 88, 12, 0.25);
@@ -230,16 +403,64 @@
   --pill-border: rgba(251, 146, 60, 0.35);
 }
 
-.mistakes {
+.mistakeList {
+  display: grid;
+  gap: 1.15rem;
+  margin-top: .75rem;
+}
+
+.mistakeRow {
+  padding: .85rem;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, #fdba74 55%, var(--border));
+  background: var(--panel);
+  box-shadow: 0 2px 10px -6px rgba(15, 23, 42, 0.08);
+  display: grid;
+  gap: .65rem;
+}
+:global(.dark) .mistakeRow {
+  border-color: rgba(251, 146, 60, 0.25);
+}
+
+.mistakeRowHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mistakeIndex {
+  display: inline-flex;
+  align-items: center;
+  padding: .15rem .58rem;
+  border-radius: 999px;
+  background: var(--panel-subtle);
+  color: var(--muted);
+  font-family: var(--font-jakarta, system-ui);
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.mistakeColumns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .8rem;
-  margin-top: .4rem;
+  gap: .75rem;
 }
-.mistakes .box {
+
+.mistakeColumns .box {
   margin: 0;
   border-radius: 12px;
-  padding: .9rem 1rem;
+  padding: .85rem .95rem;
+  box-shadow: none;
+  height: 100%;
+}
+
+.mistakeSingle {
+  padding: .85rem 1rem;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
 }
 
 /* 5. KamusSimbol — Clean structured grid look */
@@ -371,7 +592,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: .55rem;
-  margin-top: .9rem;
+  margin-top: .95rem;
 }
 
 .primaryButton,
@@ -430,13 +651,13 @@
   min-height: 34px;
   padding: .28rem .72rem;
   font-size: .78rem;
-  background: var(--panel-subtle);
-  border: 1px solid var(--border);
-  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
+  color: var(--primary-deep);
 }
 .copyButton:hover {
   border-color: var(--primary);
-  color: var(--primary-deep);
+  background: color-mix(in srgb, var(--primary) 10%, var(--panel));
 }
 
 .statusText {
@@ -445,7 +666,9 @@
   color: var(--primary-deep);
 }
 
-/* Interactive Contoh card */
+/* =========================================================
+   Interactive Contoh Card (Streamlined 1-Click & Numbered Steps)
+   ========================================================= */
 .example {
   background: var(--panel);
   border: 1px solid var(--border);
@@ -492,18 +715,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-.level_easy {
-  background: #d1fae5;
-  color: #047857;
-}
-.level_medium {
-  background: #fef3c7;
-  color: #b45309;
-}
-.level_exam {
-  background: #ffe4e6;
-  color: #be123c;
-}
+.level_easy { background: #d1fae5; color: #047857; }
+.level_medium { background: #fef3c7; color: #b45309; }
+.level_exam { background: #ffe4e6; color: #be123c; }
 :global(.dark) .level_easy { background: rgba(5, 150, 105, 0.25); color: #6ee7b7; }
 :global(.dark) .level_medium { background: rgba(217, 119, 6, 0.26); color: #fcd34d; }
 :global(.dark) .level_exam { background: rgba(225, 29, 72, 0.26); color: #fda4af; }
@@ -526,22 +740,52 @@
   margin-block: 0;
   background: var(--paper);
   border: 1px solid var(--border);
-  border-inline-start: 3px solid var(--border-strong);
+  border-inline-start: 3.5px solid var(--border-strong);
 }
 
 .solutionSteps {
-  margin-top: 1rem;
-  padding-top: .85rem;
+  margin-top: 1.05rem;
+  padding-top: 1rem;
   border-top: 1px dashed var(--border-strong);
   display: grid;
-  gap: .75rem;
+  gap: .85rem;
+}
+
+.solutionStepItem {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: .65rem;
+  align-items: start;
+}
+
+.solutionStepItem[hidden] {
+  display: none;
+}
+
+.stepNumBadge {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: .75rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0d9488 0%, #059669 100%);
+  color: #ffffff;
+  font-family: var(--font-jakarta, system-ui);
+  font-size: .78rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.solutionStepWrap {
+  min-width: 0;
 }
 
 .step {
   margin-block: .6rem;
-  padding: .85rem 1rem;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--primary) 5%, var(--panel));
+  padding: .9rem 1.05rem;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--primary) 4%, var(--panel));
   border: 1px solid color-mix(in srgb, var(--primary) 16%, var(--border));
   border-inline-start: 3.5px solid var(--primary);
 }
@@ -549,13 +793,22 @@
 .stepBody > :first-child { margin-block-start: 0; }
 .stepBody > :last-child { margin-block-end: 0; }
 .stepLabel {
-  margin: 0 0 .45rem !important;
+  margin: 0 0 .5rem !important;
   font-family: var(--font-jakarta, system-ui), sans-serif;
-  font-size: .84rem;
+  font-size: .86rem;
   font-weight: 800;
   color: var(--primary-deep);
   letter-spacing: .01em;
 }
+
+.solutionFooterToggle {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: .25rem;
+}
+
+.legacyExampleBody > :first-child { margin-top: 0; }
+.legacyExampleBody > :last-child { margin-bottom: 0; }
 
 /* Interactive CekPaham card */
 .checkCard {
@@ -665,5 +918,8 @@
 }
 
 @media (max-width: 640px) {
-  .mistakes { grid-template-columns: minmax(0, 1fr); }
+  .mistakeColumns { grid-template-columns: minmax(0, 1fr); }
+  .flowArrow { display: none; }
+  .solutionStepItem { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
+  .stepNumBadge { margin-top: 0; width: 24px; height: 24px; font-size: .72rem; }
 }

@@ -1,10 +1,10 @@
 import Image from "next/image";
-import type { ComponentType, ReactNode } from "react";
+import { Children, isValidElement, type ComponentType, type ReactNode } from "react";
 import {
-  AlertTriangle, BookMarked, CheckCircle2, Compass, Flame,
-  Info, Lightbulb, ListTree, Sigma, Sparkles, Target, XCircle,
+  AlertTriangle, ArrowRight, BookMarked, CheckCircle2, Compass, Flame,
+  GitBranch, Info, Lightbulb, ListTree, Sigma, Sparkles, Target, XCircle,
 } from "lucide-react";
-import { CekPaham, Contoh, SalinRumus } from "./Interaksi";
+import { CekPaham, Contoh, Langkah, SalinRumus } from "./Interaksi";
 import styles from "./materi.module.css";
 
 type Konten = { children: ReactNode };
@@ -52,15 +52,17 @@ export const Teorema = (props: Berjudul) => (
 
 export const Rumus = ({ latex, judul, children }: Berjudul & { latex: string }) => (
   <section className={`${styles.box} ${styles.formula}`} aria-label={judul || "Rumus"}>
-    <div className={styles.formulaHeader}>
-      <div className={styles.boxHeader}>
-        <span className={styles.pillHeader}>
-          <Sigma size={15} aria-hidden />
-          <span>Rumus kunci</span>
-        </span>
-        {judul && <p className={styles.boxTitle}>{judul}</p>}
+    <div className={styles.formulaTopBand}>
+      <div className={styles.formulaHeader}>
+        <div className={styles.boxHeader}>
+          <span className={styles.pillHeader}>
+            <Sigma size={15} aria-hidden />
+            <span>Rumus Utama</span>
+          </span>
+          {judul && <p className={styles.boxTitle}>{judul}</p>}
+        </div>
+        <SalinRumus latex={latex} compact />
       </div>
-      <SalinRumus latex={latex} compact />
     </div>
     <div className={styles.formulaBody}>{children}</div>
   </section>
@@ -77,13 +79,6 @@ export const Bukti = ({ judul = "Bukti atau penurunan", children }: Berjudul) =>
     </summary>
     <div className={styles.proofBody}>{children}</div>
   </details>
-);
-
-export const Langkah = ({ judul, children }: Berjudul) => (
-  <section className={styles.step}>
-    {judul && <p className={styles.stepLabel}>{judul}</p>}
-    <div className={styles.stepBody}>{children}</div>
-  </section>
 );
 
 export const BahasaGampang = (props: Berjudul) => (
@@ -114,26 +109,117 @@ export const Peringatan = (props: Berjudul) => (
   <Kotak {...props} label="Peringatan" Icon={AlertTriangle} className={styles.warning} />
 );
 
-export const KesalahanUmum = ({ children }: Konten) => (
-  <section className={`${styles.box} ${styles.mistakesWrap}`} aria-label="Kesalahan umum">
-    <div className={styles.boxHeader}>
-      <span className={styles.pillHeader}>
-        <AlertTriangle size={15} aria-hidden />
-        <span>Jebakan &amp; Kesalahan Umum</span>
-      </span>
-      <p className={styles.boxTitle}>Bandingkan pola yang keliru dengan langkah yang tepat</p>
-    </div>
-    <div className={styles.mistakes}>{children}</div>
-  </section>
-);
+export type AlurItem = {
+  label: string;
+  judul: string;
+  ringkas: string;
+  warna?: "teal" | "sky" | "emerald" | "amber";
+};
+
+export function AlurVisual({ judul = "Alur konsep cepat", langkah }: {
+  judul?: string;
+  langkah: readonly AlurItem[];
+}) {
+  return (
+    <section className={`${styles.box} ${styles.flowCard}`} aria-label={judul}>
+      <div className={styles.boxHeader}>
+        <span className={styles.pillHeader}>
+          <GitBranch size={15} aria-hidden />
+          <span>Peta Visual</span>
+        </span>
+        <p className={styles.boxTitle}>{judul}</p>
+      </div>
+      <ol className={styles.flowGrid}>
+        {langkah.map((item, idx) => (
+          <li key={`${item.label}-${idx}`} className={styles.flowStepWrap}>
+            <div className={styles.flowNode} data-tone={item.warna ?? "teal"}>
+              <span className={styles.flowBadge}>{item.label}</span>
+              <strong className={styles.flowNodeTitle}>{item.judul}</strong>
+              <span className={styles.flowNodeDesc}>{item.ringkas}</span>
+            </div>
+            {idx < langkah.length - 1 && (
+              <span className={styles.flowArrow} aria-hidden>
+                <ArrowRight size={16} />
+              </span>
+            )}
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
 
 export const Salah = ({ children }: Konten) => (
-  <Kotak label="Hindari (Salah)" Icon={XCircle} className={styles.incorrect}>{children}</Kotak>
+  <Kotak label="Keliru / Jebakan" Icon={XCircle} className={styles.incorrect}>{children}</Kotak>
 );
+Salah.displayName = "Salah";
 
 export const Benar = ({ children }: Konten) => (
-  <Kotak label="Lakukan (Benar)" Icon={CheckCircle2} className={styles.correctCard}>{children}</Kotak>
+  <Kotak label="Yang Tepat" Icon={CheckCircle2} className={styles.correctCard}>{children}</Kotak>
 );
+Benar.displayName = "Benar";
+
+function isNamedComponent(node: ReactNode, target: unknown, name: string): boolean {
+  if (!isValidElement(node)) return false;
+  if (node.type === target) return true;
+  if (typeof node.type === "function") {
+    const fn = node.type as { displayName?: string; name?: string };
+    return fn.displayName === name || fn.name === name;
+  }
+  return false;
+}
+
+export const KesalahanUmum = ({ children }: Konten) => {
+  const items = Children.toArray(children);
+  const rows: Array<
+    | { kind: "pair"; num: number; salah: ReactNode; benar: ReactNode }
+    | { kind: "single"; node: ReactNode }
+  > = [];
+
+  let pairNum = 0;
+  for (let i = 0; i < items.length; i++) {
+    const current = items[i];
+    const next = items[i + 1];
+    if (isNamedComponent(current, Salah, "Salah") && isNamedComponent(next, Benar, "Benar")) {
+      pairNum += 1;
+      rows.push({ kind: "pair", num: pairNum, salah: current, benar: next });
+      i += 1;
+    } else {
+      rows.push({ kind: "single", node: current });
+    }
+  }
+
+  return (
+    <section className={`${styles.box} ${styles.mistakesWrap}`} aria-label="Kesalahan umum">
+      <div className={styles.boxHeader}>
+        <span className={styles.pillHeader}>
+          <AlertTriangle size={15} aria-hidden />
+          <span>Jebakan &amp; Kesalahan Umum</span>
+        </span>
+        <p className={styles.boxTitle}>Kenali pola yang keliru, lalu ikuti langkah yang tepat</p>
+      </div>
+      <div className={styles.mistakeList}>
+        {rows.map((row, index) =>
+          row.kind === "pair" ? (
+            <div key={`pair-${row.num}`} className={styles.mistakeRow}>
+              <div className={styles.mistakeRowHead}>
+                <span className={styles.mistakeIndex}>Jebakan #{row.num}</span>
+              </div>
+              <div className={styles.mistakeColumns}>
+                {row.salah}
+                {row.benar}
+              </div>
+            </div>
+          ) : (
+            <div key={`single-${index}`} className={styles.mistakeSingle}>
+              {row.node}
+            </div>
+          ),
+        )}
+      </div>
+    </section>
+  );
+};
 
 export const Ringkasan = ({ children }: Konten) => (
   <section className={`${styles.box} ${styles.summaryBox}`} aria-label="Ringkasan">
@@ -165,10 +251,10 @@ export function Gambar({ src, alt, caption, width = 720, height = 400 }: {
   );
 }
 
-export { CekPaham, Contoh };
+export { CekPaham, Contoh, Langkah };
 
 export const materiComponents = {
   TujuanBelajar, Definisi, Teorema, Rumus, Bukti, Contoh, Langkah,
-  BahasaGampang, KapanDipakai, KamusSimbol, FokusUAS, CekPaham,
+  BahasaGampang, KapanDipakai, KamusSimbol, FokusUAS, CekPaham, AlurVisual,
   Catatan, Tips, Peringatan, KesalahanUmum, Salah, Benar, Ringkasan, Gambar, TabelGeser,
 };

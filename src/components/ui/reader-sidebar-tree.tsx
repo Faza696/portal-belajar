@@ -1,0 +1,177 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import type * as PageTree from 'fumadocs-core/page-tree';
+import { BookOpen, CheckCircle2, ChevronDown, Flame, FolderOpen } from 'lucide-react';
+import { useEffect, useState, type ReactNode } from 'react';
+import { SITE, site } from '@/config/sites';
+
+function normalizePath(url: string): string {
+  return url.length > 1 && url.endsWith('/') ? url.slice(0, -1) : url;
+}
+
+function folderContainsPath(node: PageTree.Folder, pathname: string): boolean {
+  const target = normalizePath(pathname);
+  if (node.index && normalizePath(node.index.url) === target) return true;
+  for (const child of node.children) {
+    if (child.type === 'page' && normalizePath(child.url) === target) return true;
+    if (child.type === 'folder' && folderContainsPath(child, target)) return true;
+  }
+  return false;
+}
+
+function parseChapterTitle(rawName: string): {
+  badge?: string;
+  title: string;
+  isUas: boolean;
+} {
+  const isUas = /\[UAS\]\s*$/i.test(rawName);
+  const cleaned = rawName.replace(/\s*\[UAS\]\s*$/i, '').trim();
+  const match = /^(Bab\s+\d+)\s*·\s*(.+)$/i.exec(cleaned);
+  if (match) {
+    return { badge: match[1], title: match[2].trim(), isUas };
+  }
+  return { title: cleaned, isUas };
+}
+
+function useCompletedLessons(): ReadonlySet<string> {
+  const [done, setDone] = useState<ReadonlySet<string>>(() => new Set());
+
+  useEffect(() => {
+    const key = `bacaan:${SITE}`;
+    const load = () => {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) ?? 'null') as { complete?: unknown } | null;
+        if (parsed && Array.isArray(parsed.complete)) {
+          setDone(new Set(parsed.complete.filter((v): v is string => typeof v === 'string')));
+        }
+      } catch {
+        // Ignore storage read issues.
+      }
+    };
+    load();
+    window.addEventListener('storage', load);
+    return () => window.removeEventListener('storage', load);
+  }, []);
+
+  return done;
+}
+
+export function ReaderSidebarFolder({
+  item,
+  children,
+}: {
+  item: PageTree.Folder;
+  children: ReactNode;
+}) {
+  const pathname = usePathname() ?? '';
+  const hasActive = folderContainsPath(item, pathname);
+  const nameStr = typeof item.name === 'string' ? item.name : '';
+  const matchedCourse = site.courses.find((course) => course.title === nameStr);
+  const isCourse = Boolean(matchedCourse) || item.children.some((child) => child.type === 'folder');
+  const [open, setOpen] = useState(() => hasActive || isCourse || Boolean(item.defaultOpen));
+
+  useEffect(() => {
+    if (hasActive) setOpen(true);
+  }, [hasActive]);
+
+  if (isCourse) {
+    return (
+      <div
+        className="sb-course"
+        data-color={matchedCourse?.color}
+        data-active-branch={hasActive ? 'true' : 'false'}
+      >
+        <button
+          type="button"
+          className="sb-course-trigger"
+          aria-expanded={open}
+          onClick={() => setOpen((prev) => !prev)}
+        >
+          <span className="sb-course-icon" aria-hidden>
+            <BookOpen size={15} />
+          </span>
+          <span className="sb-course-name">{item.name}</span>
+          {hasActive && <span className="sb-active-dot" aria-label="Mata kuliah aktif" />}
+          <ChevronDown
+            size={15}
+            className={`sb-chevron ${open ? 'sb-chevron-open' : ''}`}
+            aria-hidden
+          />
+        </button>
+        {open && <div className="sb-course-children">{children}</div>}
+      </div>
+    );
+  }
+
+  const parsed = parseChapterTitle(nameStr);
+
+  return (
+    <div
+      className="sb-chapter"
+      data-active-branch={hasActive ? 'true' : 'false'}
+    >
+      <button
+        type="button"
+        className="sb-chapter-trigger"
+        aria-expanded={open}
+        onClick={() => setOpen((prev) => !prev)}
+      >
+        <span className="sb-chapter-main">
+          <span className="sb-chapter-meta">
+            {parsed.badge ? (
+              <span className="sb-chapter-badge">{parsed.badge}</span>
+            ) : (
+              <FolderOpen size={13} aria-hidden />
+            )}
+            {parsed.isUas && (
+              <span className="sb-uas-badge">
+                <Flame size={10} aria-hidden /> UAS
+              </span>
+            )}
+          </span>
+          <span className="sb-chapter-title">{parsed.title || item.name}</span>
+        </span>
+        <ChevronDown
+          size={14}
+          className={`sb-chevron ${open ? 'sb-chevron-open' : ''}`}
+          aria-hidden
+        />
+      </button>
+      {open && <div className="sb-chapter-children">{children}</div>}
+    </div>
+  );
+}
+
+export function ReaderSidebarItem({ item }: { item: PageTree.Item }) {
+  const pathname = usePathname() ?? '';
+  const active = normalizePath(pathname) === normalizePath(item.url);
+  const completed = useCompletedLessons();
+  const isDone = completed.has(item.url);
+  const subLabel = typeof item.description === 'string' && item.description.startsWith('Subbab ')
+    ? item.description.replace(/^Subbab\s+/, '')
+    : undefined;
+
+  return (
+    <Link
+      href={item.url}
+      className="sb-lesson"
+      data-active={active ? 'true' : 'false'}
+      data-done={isDone ? 'true' : 'false'}
+      aria-current={active ? 'page' : undefined}
+    >
+      <span className="sb-lesson-indicator" aria-hidden>
+        {isDone ? (
+          <CheckCircle2 size={14} />
+        ) : (
+          <span className="sb-lesson-dot" />
+        )}
+      </span>
+      <span className="sb-lesson-text">
+        {subLabel && <span className="sb-lesson-code">{subLabel}</span>}
+        <span className="sb-lesson-title">{item.name}</span>
+      </span>
+    </Link>
+  );
+}

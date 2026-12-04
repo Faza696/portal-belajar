@@ -1,8 +1,31 @@
 "use client";
 
-import { Children, useState, type ReactNode } from "react";
-import { BookOpenCheck, Check, ChevronDown, ChevronUp, Copy, Eye, EyeOff, HelpCircle, Layers } from "lucide-react";
+import { Children, isValidElement, useState, type ReactNode } from "react";
+import {
+  BookOpenCheck, Check, ChevronDown, ChevronUp,
+  Copy, Eye, EyeOff, HelpCircle, Layers, ListOrdered,
+} from "lucide-react";
 import styles from "./materi.module.css";
+
+export function Langkah({ judul, children }: { judul?: string; children: ReactNode }) {
+  return (
+    <section className={styles.step}>
+      {judul && <p className={styles.stepLabel}>{judul}</p>}
+      <div className={styles.stepBody}>{children}</div>
+    </section>
+  );
+}
+Langkah.displayName = "Langkah";
+
+function isLangkahNode(node: ReactNode): boolean {
+  if (!isValidElement(node)) return false;
+  if (node.type === Langkah) return true;
+  if (typeof node.type === "function") {
+    const fn = node.type as { displayName?: string; name?: string };
+    return fn.displayName === "Langkah" || fn.name === "Langkah";
+  }
+  return false;
+}
 
 export function Contoh({ children, judul, tingkat, id }: {
   children: ReactNode;
@@ -13,11 +36,18 @@ export function Contoh({ children, judul, tingkat, id }: {
   hitungan?: string;
 }) {
   const [shown, setShown] = useState(0);
-  const steps = Children.toArray(children);
+  const rawChildren = Children.toArray(children);
+  const langkahNodes = rawChildren.filter(isLangkahNode);
+  const hasLangkahStructure = langkahNodes.length > 0;
+
   const levelKey = ({ mudah: "easy", sedang: "medium", ujian: "exam", 1: "easy", 2: "medium", 3: "exam" } as const)[tingkat];
   const level = { mudah: "Mudah", sedang: "Sedang", ujian: "Setara Ujian", 1: "Mudah", 2: "Sedang", 3: "Setara Ujian" }[tingkat];
-  const solutionCount = Math.max(0, steps.length - 1);
-  const openedSolutions = Math.min(shown, solutionCount);
+
+  const promptNode = hasLangkahStructure ? langkahNodes[0] : null;
+  const solutionSteps = hasLangkahStructure ? langkahNodes.slice(1) : [];
+  const solutionCount = solutionSteps.length;
+  const isAllOpen = hasLangkahStructure ? shown >= solutionCount && solutionCount > 0 : shown > 0;
+  const isPartiallyOpen = hasLangkahStructure && shown > 0 && shown < solutionCount;
 
   return (
     <section id={id} className={`${styles.box} ${styles.example}`} aria-label={judul}>
@@ -29,13 +59,15 @@ export function Contoh({ children, judul, tingkat, id }: {
           </span>
           <span className={`${styles.levelBadge} ${styles[`level_${levelKey}`]}`}>{level}</span>
         </div>
-        {solutionCount > 0 && (
+        {hasLangkahStructure && solutionCount > 0 && (
           <span className={styles.stepCounter}>
             <Layers size={13} aria-hidden />
             <span>
-              {openedSolutions === 0
-                ? `${solutionCount} langkah pembahasan`
-                : `${openedSolutions} / ${solutionCount} langkah dibuka`}
+              {shown === 0
+                ? `${solutionCount} langkah ringkas`
+                : isAllOpen
+                  ? `Semua ${solutionCount} langkah terbuka`
+                  : `${shown} / ${solutionCount} langkah dibuka`}
             </span>
           </span>
         )}
@@ -43,78 +75,99 @@ export function Contoh({ children, judul, tingkat, id }: {
 
       <h3 className={styles.exampleTitle}>{judul}</h3>
 
-      {steps.length > 0 && (
-        <div className={styles.examplePrompt}>{steps[0]}</div>
-      )}
+      {hasLangkahStructure ? (
+        <>
+          {promptNode && <div className={styles.examplePrompt}>{promptNode}</div>}
 
-      {solutionCount > 0 && (
-        <div className={styles.solutionControls}>
-          {shown === 0 ? (
-            <>
-              <button
-                type="button"
-                className={styles.primaryButton}
-                aria-expanded={false}
-                onClick={() => setShown(1)}
-              >
-                <ChevronDown size={16} aria-hidden />
-                <span>Buka pembahasan (Langkah 1/{solutionCount})</span>
-              </button>
-              {solutionCount > 1 && (
-                <button
-                  type="button"
-                  className={styles.secondaryButton}
-                  onClick={() => setShown(steps.length - 1)}
-                >
-                  <Eye size={15} aria-hidden />
-                  <span>Buka semua ({solutionCount} langkah)</span>
-                </button>
+          {solutionCount > 0 && (
+            <div className={styles.solutionControls}>
+              {shown === 0 ? (
+                <>
+                  <button
+                    type="button"
+                    className={styles.primaryButton}
+                    aria-expanded={false}
+                    onClick={() => setShown(solutionCount)}
+                  >
+                    <Eye size={16} aria-hidden />
+                    <span>Lihat pembahasan lengkap ({solutionCount} langkah)</span>
+                  </button>
+                  {solutionCount > 1 && (
+                    <button
+                      type="button"
+                      className={styles.secondaryButton}
+                      onClick={() => setShown(1)}
+                    >
+                      <ListOrdered size={15} aria-hidden />
+                      <span>Buka bertahap</span>
+                    </button>
+                  )}
+                </>
+              ) : (
+                <>
+                  {isPartiallyOpen && (
+                    <>
+                      <button
+                        type="button"
+                        className={styles.primaryButton}
+                        onClick={() => setShown(shown + 1)}
+                      >
+                        <ChevronDown size={16} aria-hidden />
+                        <span>Langkah berikutnya ({shown + 1}/{solutionCount})</span>
+                      </button>
+                      <button
+                        type="button"
+                        className={styles.secondaryButton}
+                        onClick={() => setShown(solutionCount)}
+                      >
+                        <Eye size={15} aria-hidden />
+                        <span>Tampilkan semua</span>
+                      </button>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    className={styles.ghostButton}
+                    aria-expanded={true}
+                    onClick={() => setShown(0)}
+                  >
+                    <ChevronUp size={16} aria-hidden />
+                    <span>Tutup pembahasan</span>
+                  </button>
+                </>
               )}
-            </>
-          ) : (
-            <>
-              {shown < steps.length - 1 && (
-                <button
-                  type="button"
-                  className={styles.primaryButton}
-                  onClick={() => setShown(shown + 1)}
-                >
-                  <ChevronDown size={16} aria-hidden />
-                  <span>Langkah berikutnya ({openedSolutions + 1}/{solutionCount})</span>
-                </button>
-              )}
-              {shown + 1 < steps.length - 1 && (
-                <button
-                  type="button"
-                  className={styles.secondaryButton}
-                  onClick={() => setShown(steps.length - 1)}
-                >
-                  <Eye size={15} aria-hidden />
-                  <span>Buka semua</span>
-                </button>
-              )}
-              <button
-                type="button"
-                className={styles.ghostButton}
-                aria-expanded={true}
-                onClick={() => setShown(0)}
-              >
-                <ChevronUp size={16} aria-hidden />
-                <span>Tutup pembahasan</span>
-              </button>
-            </>
-          )}
-        </div>
-      )}
-
-      {shown > 0 && solutionCount > 0 && (
-        <div className={styles.solutionSteps}>
-          {steps.slice(1).map((step, index) => (
-            <div key={index} hidden={index + 1 > shown} className={styles.solutionStepWrap}>
-              {step}
             </div>
-          ))}
-        </div>
+          )}
+
+          {shown > 0 && solutionCount > 0 && (
+            <div className={styles.solutionSteps}>
+              {solutionSteps.map((step, index) => (
+                <div
+                  key={index}
+                  hidden={index + 1 > shown}
+                  className={styles.solutionStepItem}
+                >
+                  <span className={styles.stepNumBadge} aria-hidden>{index + 1}</span>
+                  <div className={styles.solutionStepWrap}>{step}</div>
+                </div>
+              ))}
+              {isAllOpen && solutionCount >= 3 && (
+                <div className={styles.solutionFooterToggle}>
+                  <button
+                    type="button"
+                    className={styles.ghostButton}
+                    onClick={() => setShown(0)}
+                  >
+                    <ChevronUp size={15} aria-hidden />
+                    <span>Ringkas kembali pembahasan</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </>
+      ) : (
+        <div className={styles.legacyExampleBody}>{rawChildren}</div>
       )}
     </section>
   );

@@ -30,30 +30,42 @@ Setelah halaman ini kamu bisa melakukan lima hal berikut:
 
 ## Prasyarat
 
-Pastikan kamu sudah memahami [Konsep dan prosedur pengujian hipotesis](./konsep-dan-prosedur-pengujian) (terutama cara menyusun $H_0$ dan $H_1$, arti $\alpha$, dan tujuh langkah pengujian) serta [Teorema Limit Pusat](../07-penarikan-sampel/teorema-limit-pusat) (bahwa rataan sampel $\bar{X}$ menyebar mendekati normal dengan pusat $\mu$ dan galat baku $\sigma/\sqrt{n}$). Intinya sederhana: kita sedang mengukur seberapa jauh hasil sampel menyimpang dari klaim populasi dalam satuan variasi acak yang masih wajar.
+Pastikan kamu sudah memahami [Konsep dan prosedur pengujian hipotesis](./konsep-dan-prosedur-pengujian) (cara menyusun $H_0$/$H_1$, arti $\alpha$, dan tujuh langkah uji) serta [Teorema Limit Pusat](../07-penarikan-sampel/teorema-limit-pusat) (sebaran $\bar{X}$ dengan galat baku $\sigma/\sqrt{n}$).
+
+Intinya sederhana: kita sedang mengukur seberapa jauh hasil sampel menyimpang dari klaim populasi dalam satuan variasi acak yang masih wajar.
 
 ## Gambaran dan intuisi
 
-Bayangkan sebuah pabrik cokelat mengklaim rata-rata berat setiap batang cokelat buatannya adalah $3$ ons. Kamu mengambil sampel acak sebanyak $100$ batang, menimbangnya satu per satu, lalu mendapati rata-ratanya ternyata hanya $2{,}84$ ons. Selisihnya adalah $0{,}16$ ons lebih ringan dari klaim pabrik.
+Bayangkan sebuah pabrik cokelat mengklaim rata-rata berat setiap batang cokelat buatannya adalah $3$ ons. Kamu menimbang sampel acak $100$ batang dan mendapati rata-ratanya hanya $2{,}84$ ons (selisih $0{,}16$ ons lebih ringan).
 
-Pertanyaan besarnya: apakah selisih $0{,}16$ ons itu tergolong **"besar"** sehingga kita layak menuduh pabrik meleset dari klaimnya, atau masih **"kecil"** dan wajar terjadi karena kebetulan saja saat mengambil sampel?
+Pertanyaan besarnya: apakah selisih $0{,}16$ ons itu cukup **"besar"** untuk menuduh pabrik meleset dari klaimnya, atau masih **"kecil"** dan wajar karena kebetulan sampel?
 
 <BahasaGampang judul="Membandingkan selisih mentah pakai 'penggaris goyangan wajar'">
 
-Angka $0{,}16$ ons sendirian belum bercerita apa-apa sebelum kita tahu seberapa besar "goyangan wajar" berat cokelat dari satu sampel ke sampel lain.
+Angka $0{,}16$ ons sendirian belum bercerita apa-apa sebelum kita tahu seberapa besar "goyangan wajar" rataan sampel (**galat baku** $\frac{\sigma}{\sqrt{n}}$):
 
-- Jika setiap batang cokelat beratnya sangat seragam (simpangan baku populasi $\sigma$ kecil sekali), selisih $0{,}16$ ons di rata-rata $100$ batang terasa sangat mencolok.
-- Sebaliknya, jika berat cokelat memang sangat beragam dari awal, selisih $0{,}16$ ons bisa jadi cuma fluktuasi acak biasa.
+- Jika berat tiap batang sangat seragam ($\sigma$ kecil), selisih $0{,}16$ ons pada $100$ batang terasa sangat mencolok.
+- Jika berat tiap batang sangat beragam ($\sigma$ besar), selisih $0{,}16$ ons bisa jadi cuma fluktuasi acak biasa.
 
-Dalam statistika, ukuran "goyangan wajar" rataan sampel disebut **galat baku** (*standard error*), yaitu $\frac{\sigma}{\sqrt{n}}$. Untuk pabrik cokelat tadi, catatan lama perusahaan menunjukkan $\sigma = 0{,}8$ ons. Dengan $n = 100$ batang, ukuran penggaris goyangan wajarnya adalah:
+Catatan lama pabrik memberi $\sigma = 0{,}8$ ons. Untuk $n = 100$ batang, ukuran penggarisnya adalah:
 
 $$
 \frac{0{,}8}{\sqrt{100}} = \frac{0{,}8}{10} = 0{,}08\text{ ons}.
 $$
 
-Sekarang kita ukur selisih mentah $(2{,}84 - 3 = -0{,}16\text{ ons})$ memakai penggaris $0{,}08$ ons tersebut: $\frac{-0{,}16}{0{,}08} = -2{,}0$. Artinya, rata-rata sampel kita meleset **dua kali lipat** goyangan wajar ke arah lebih ringan. Apakah meleset sejauh $2{,}0$ kali penggaris itu sudah cukup mengejutkan untuk menolak klaim pabrik? Nah, di sinilah Uji $Z$ satu rataan bekerja dengan membandingkannya terhadap batas kurva normal baku.
+Mengukur selisih mentah $(2{,}84 - 3 = -0{,}16\text{ ons})$ memakai penggaris $0{,}08$ ons menghasilkan $\frac{-0{,}16}{0{,}08} = -2{,}0$ — artinya rataan sampel meleset **dua kali lipat** goyangan wajar ke arah lebih ringan. Nah, Uji $Z$ membandingkan skor $-2{,}0$ ini terhadap batas kurva normal baku.
 
 </BahasaGampang>
+
+<AlurVisual
+  judul="4 Tahap Cepat Menjalankan Uji Z Satu Rataan"
+  langkah={[
+    { label: "1. Syarat", judul: "Cek σ Diketahui", ringkas: "Pastikan σ populasi ada dan populasi normal (atau n > 30).", warna: "sky" },
+    { label: "2. Penggaris", judul: "Hitung Galat Baku", ringkas: "Hitung σ / √n sebagai satuan variasi acak rataan sampel.", warna: "teal" },
+    { label: "3. Statistik", judul: "Hitung Z_hitung", ringkas: "Bagi selisih (X̄ − μ₀) dengan galat baku σ / √n.", warna: "amber" },
+    { label: "4. Putusan", judul: "Kritis / p-value / SK", ringkas: "Tolak H₀ jika masuk wilayah kritik, p-value < α, atau μ₀ di luar SK.", warna: "emerald" },
+  ]}
+/>
 
 <CekPaham
   judul="Uji intuisi penggaris galat baku"
@@ -156,20 +168,29 @@ $$
 \bar{X} - z_{\alpha/2}\frac{\sigma}{\sqrt{n}} \;\le\; \mu \;\le\; \bar{X} + z_{\alpha/2}\frac{\sigma}{\sqrt{n}}
 $$
 
+**Ringkasan cepat simbol di dalam rumus:**
+
+- $\bar{X}$ dan $\mu_0$: **rataan sampel** dibandingkan terhadap **nilai patokan $H_0$**.
+- $\sigma / \sqrt{n}$: **galat baku rataan** (memerlukan simpangan baku populasi $\sigma$ yang diketahui).
+- $A(z)$: **luas tabel $0\text{–}z$ MSP**, yaitu $P(0 \le Z \le z)$ untuk $z \ge 0$.
+- $z_{\alpha}$ / $z_{\alpha/2}$: **nilai kritis** satu sisi (luas ekor $\alpha$) atau dua sisi (luas tiap ekor $\alpha/2$).
+
 </Rumus>
 
 ### Cara membaca tabel luas 0–z MSP vs tabel kumulatif di slide buku
 
-Saat ujian MSP di kelas, tabel normal baku yang dibagikan adalah **tabel luas $0\text{–}z$**, yaitu luas daerah dari pusat $0$ sampai $z$ ($A(z) = P(0 \le Z \le z)$). Sementara itu, slide `Chapter 9.pdf` (hlm. 33 dan 36) memakai **tabel kumulatif** $\Phi(z) = P(Z \le z)$ yang menghitung luas dari $-\infty$ sampai $z$. Keduanya sebenarnya memuat kurva yang sama persis, hanya titik awalnya bergeser $0{,}5$:
+Tabel normal baku ujian MSP memakai **tabel luas $0\text{–}z$**, yaitu $A(z) = P(0 \le Z \le z)$. Sementara itu, slide `Chapter 9.pdf` (hlm. 33 & 36) memakai **tabel kumulatif** $\Phi(z) = P(Z \le z)$ yang dihitung dari $-\infty$ sampai $z$.
+
+Keduanya berasal dari kurva yang sama, hanya bergeser $0{,}5$:
 
 $$
 A(z) = \Phi(z) - 0{,}5 \quad \Longleftrightarrow \quad \Phi(z) = 0{,}5 + A(z) \quad (\text{untuk } z \ge 0).
 $$
 
-Jadi, saat mencari nilai kritis pada **tabel luas $0\text{–}z$ MSP**:
+Panduan membaca nilai kritis di **tabel luas $0\text{–}z$ MSP**:
 
-- Untuk **uji satu sisi** dengan taraf nyata $\alpha$, luas yang dicari di dalam isi tabel adalah $A(z_\alpha) = 0{,}5 - \alpha$. Misalnya, untuk $\alpha = 0{,}10$, cari $0{,}5 - 0{,}10 = 0{,}4000$ (di tabel kumulatif slide nilainya $0{,}5 + 0{,}4000 = 0{,}9000$), yang mengarah ke $z_{0{,}10} = 1{,}28$.
-- Untuk **uji dua sisi** dengan taraf nyata $\alpha$, luas yang dicari di dalam isi tabel adalah $A(z_{\alpha/2}) = 0{,}5 - \frac{\alpha}{2}$. Misalnya, untuk $\alpha = 0{,}05$, cari $0{,}5 - 0{,}025 = 0{,}4750$, yang tepat berada di $z_{0{,}025} = 1{,}96$.
+- **Uji satu sisi** ($\alpha$ utuh di satu ekor): cari $A(z_\alpha) = 0{,}5 - \alpha$. Contoh: untuk $\alpha = 0{,}10$, cari $0{,}4000$ (setara $0{,}9000$ di tabel kumulatif slide) → $z_{0{,}10} = 1{,}28$.
+- **Uji dua sisi** ($\alpha/2$ di tiap ekor): cari $A(z_{\alpha/2}) = 0{,}5 - \frac{\alpha}{2}$. Contoh: untuk $\alpha = 0{,}05$, cari $0{,}4750$ → $z_{0{,}025} = 1{,}96$.
 
 <KapanDipakai judul="Kapan memakai Uji Z (9.2) vs pindah ke Uji t (9.3)?">
 
@@ -226,32 +247,22 @@ Ada empat variasi soal Uji $Z$ yang paling sering muncul di kuliah dan ujian MSP
 3. Bangun selang kepercayaan $95\%$ bagi $\mu$ dan tunjukkan konsistensinya dengan hasil uji.
 
 </Langkah>
-<Langkah judul="Langkah 1–3 · Rumuskan hipotesis, taraf nyata, dan pilih statistik uji">
+<Langkah judul="Langkah 1 · Susun hipotesis, pilih uji Z, dan tentukan nilai kritis">
 
-- **Langkah 1 (Hipotesis):** Klaim pabrik menyatakan berat rata-rata "adalah $3$ ons" tanpa arah khusus lebih berat atau lebih ringan, sehingga dipakai **uji dua sisi**:
+- **Hipotesis (Langkah 1):** Klaim pabrik menyatakan berat rata-rata "adalah $3$ ons" tanpa arah khusus, sehingga dipakai **uji dua sisi**:
 
 $$
 H_0: \mu = 3 \quad \text{melawan} \quad H_1: \mu \ne 3.
 $$
 
-- **Langkah 2 (Taraf nyata):** $\alpha = 0{,}05$ (dengan ukuran sampel $n = 100$).
-- **Langkah 3 (Statistik uji dan alasan):** Karena menguji rataan satu populasi, $\sigma = 0{,}8$ **diketahui**, dan $n = 100 > 30$, maka digunakan **Uji $Z$ satu rataan**.
+- **Taraf nyata & statistik uji (Langkah 2–3):** $\alpha = 0{,}05$, $n = 100 > 30$, dan $\sigma = 0{,}8$ **diketahui** → pakai **Uji $Z$ satu rataan**.
+- **Nilai kritis (Langkah 4):** Luas tiap ekor $\alpha/2 = 0{,}025$, sehingga pada tabel $0\text{–}z$ dicari $A(z_{\alpha/2}) = 0{,}5 - 0{,}025 = 0{,}4750 \Rightarrow z_{\text{kritis}} = \pm 1{,}96$.
+- **Aturan penolakan:** tolak $H_0$ jika $Z_{\text{hitung}} < -1{,}96$ atau $Z_{\text{hitung}} > 1{,}96$.
 
 </Langkah>
-<Langkah judul="Langkah 4 · Tentukan daerah kritis dan nilai kritis">
+<Langkah judul="Langkah 2 · Hitung galat baku dan statistik uji Z (Langkah 5)">
 
-Karena uji dua sisi, taraf nyata $\alpha = 0{,}05$ dibelah dua sama besar menjadi $\alpha/2 = 0{,}025$ di ekor kiri dan $0{,}025$ di ekor kanan. Pada tabel $0\text{–}z$ MSP, kita mencari luas dari pusat $0$ sampai batas kritis:
-
-$$
-A(z_{\alpha/2}) = 0{,}5 - 0{,}025 = 0{,}4750.
-$$
-
-Di isi tabel $0\text{–}z$, angka $0{,}4750$ berada tepat pada $z = 1{,}96$. Karena dua sisi, nilai kritisnya adalah $\pm 1{,}96$. Aturan penolakannya: **tolak $H_0$ jika $Z_{\text{hitung}} < -1{,}96$ atau $Z_{\text{hitung}} > 1{,}96$**; selain itu gagal menolak $H_0$.
-
-</Langkah>
-<Langkah judul="Langkah 5 · Hitung galat baku dan statistik uji Z">
-
-Pertama kita hitung galat baku (penggaris goyangan wajar untuk $n = 100$ batang), lalu hitung jarak $\bar{X}$ dari $\mu_0$ dalam satuan galat baku:
+Hitung galat baku untuk $n = 100$ batang, lalu ukur jarak $\bar{X}$ dari $\mu_0$ dalam satuan galat baku:
 
 $$
 \begin{aligned}
@@ -263,12 +274,12 @@ Z_{\text{hitung}} &= \frac{\bar{X} - \mu_0}{\sigma / \sqrt{n}} = \frac{2{,}84 - 
 $$
 
 </Langkah>
-<Langkah judul="Langkah 6–7 · Keputusan nilai kritis, pendekatan p-value, dan kesimpulan">
+<Langkah judul="Langkah 3 · Keputusan nilai kritis, p-value, dan kesimpulan (Langkah 6–7)">
 
 <Gambar src="/materi-berbayar/msp/uji-z-dua-sisi-cokelat.png" alt="Dua panel uji Z dua sisi berat cokelat: panel kiri menunjukkan Z hitung minus 2,0 jatuh di sebelah kiri nilai kritis minus 1,96 pada daerah tolak H0; panel kanan menunjukkan p-value dua ekor luar plus minus 2,0 sebesar 0,0456." width={1760} height={720} caption="Visualisasi Contoh 1 (adaptasi hlm. 19 & 25): perbandingan pendekatan nilai kritis (kiri) dan pendekatan p-value (kanan)." />
 
-- **Keputusan nilai kritis:** Karena $Z_{\text{hitung}} = -2{,}0 < -1{,}96$, statistik uji jatuh di dalam daerah penolakan ekor kiri. Maka **tolak $H_0$**.
-- **Pendekatan *p-value*:** Pada tabel $0\text{–}z$ MSP, luas untuk $z = 2{,}00$ adalah $A(2{,}00) = 0{,}4772$. Luas satu ekor di luar $2{,}00$ adalah $0{,}5 - 0{,}4772 = 0{,}0228$. Karena uji dua sisi mempertimbangkan penyimpangan seekstrem ini ke **kedua arah** ($\le -2{,}0$ atau $\ge +2{,}0$), kita kalikan dua:
+- **Keputusan nilai kritis:** Karena $Z_{\text{hitung}} = -2{,}0 < -1{,}96$, statistik uji masuk daerah penolakan ekor kiri → **tolak $H_0$**.
+- **Pendekatan *p-value*:** Dari tabel $0\text{–}z$ MSP, $A(2{,}00) = 0{,}4772$, sehingga luas satu ekor di luar $2{,}00$ adalah $0{,}5 - 0{,}4772 = 0{,}0228$. Karena uji dua sisi, kalikan dua:
 
 $$
 \begin{aligned}
@@ -278,12 +289,12 @@ p\text{-value} &= P(Z \le -2{,}0) + P(Z \ge 2{,}0) &&\text{(dua ekor pada uji du
 \end{aligned}
 $$
 
-Karena $p\text{-value} = 0{,}0456 < \alpha = 0{,}05$, keputusannya sama: **tolak $H_0$**. *(Catatan: jika dihitung dengan Excel atau SciPy tanpa pembulatan tabel 4 desimal, nilai eksaknya $0{,}0455$; pada pengerjaan manual dengan tabel dosen, ikuti $0{,}0456$).*
+Karena $p\text{-value} = 0{,}0456 < \alpha = 0{,}05$, keputusannya tetap **tolak $H_0$**. *(Nilai eksak Excel/SciPy tanpa pembulatan tabel 4 desimal adalah $0{,}0455$; untuk pengerjaan manual tabel dosen, gunakan $0{,}0456$).*
 
-- **Langkah 7 (Kesimpulan kontekstual):** Pada taraf nyata $5\%$, terdapat cukup bukti statistik untuk menyimpulkan bahwa rata-rata berat cokelat batangan produksi pabrik tersebut **tidak sama dengan $3$ ons**.
+- **Kesimpulan (Langkah 7):** Pada taraf nyata $5\%$, terdapat cukup bukti statistik bahwa rata-rata berat cokelat batangan produksi pabrik tersebut **tidak sama dengan $3$ ons**.
 
 </Langkah>
-<Langkah judul="Kaitan selang kepercayaan 95% dan pengecekan akhir">
+<Langkah judul="Langkah 4 · Kaitan selang kepercayaan 95% dan pengecekan akhir">
 
 Dengan $\bar{X} = 2{,}84$, $z_{0{,}025} = 1{,}96$, dan galat baku $0{,}08$, margin kesalahannya adalah $1{,}96 \times 0{,}08 = 0{,}1568$:
 
