@@ -1,0 +1,316 @@
+---
+title: "Uji satu proporsi"
+description: "Menguji klaim proporsi populasi pada data kategorik dua hasil memakai pendekatan Normal (uji Z), syarat nπ ≥ 5, dan wilayah kritik."
+matkul: msp
+bab: 9
+urutan: 4
+ujian: uas
+gratis: false
+sumber:
+  - "Chapter 9.pdf hlm. 44–49, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+  - "Chapter09.ppt slide 44–49"
+  - "Pengujian Hipotesis.pptx slide 12–15 (Tim Pengajar Departemen Statistika UNPAD)"
+  - "UAS MSP 2025.xlsx Soal 3 (Departemen Statistika UNPAD)"
+prasyarat: ["konsep-dan-prosedur-pengujian", "uji-z-satu-rataan"]
+estimasi_menit: 35
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah halaman ini kamu bisa melakukan empat hal berikut:
+
+- Mengenali kapan suatu kasus memakai **uji satu proporsi** (variabel kategorik dua hasil: *sukses* vs. *gagal*).
+- Memeriksa syarat kecukupan sampel untuk pendekatan normal, yaitu $n\pi_0 \ge 5$ dan $n(1 - \pi_0) \ge 5$.
+- Menghitung statistik uji $Z_{\text{hit}}$ satu proporsi dan memahami mengapa galat bakunya memakai $\pi_0$ (bukan $\hat{p}$).
+- Menentukan keputusan lewat **nilai kritis** ($Z_{\alpha}$ / $Z_{\alpha/2}$) maupun ***p-value*** untuk uji dua sisi, ekor kanan, dan ekor kiri.
+
+</TujuanBelajar>
+
+## Prasyarat
+
+Kamu sudah menguasai alur tujuh langkah pada [Konsep dan prosedur pengujian hipotesis](./konsep-dan-prosedur-pengujian) serta pembacaan tabel $Z$ pada [Uji Z satu rataan](./uji-z-satu-rataan). Bedanya, di sini data kita berupa **persentase / hitungan kejadian**, bukan rata-rata angka kontinu.
+
+## Gambaran dan intuisi
+
+Tidak semua klaim berbicara soal rata-rata berat atau biaya. Sering kali pertanyaannya berbentuk **proporsi atau persentase**:
+
+- Perusahaan pemasaran mengklaim tingkat respons surat promosinya sebesar **$8\%$**. Dari $500$ penerima acak, ternyata hanya $30$ orang ($6\%$) yang membalas. Apakah selisih $2\%$ ini bukti kuat bahwa klaim $8\%$ keliru, atau masih sekadar kebetulan sampel?
+- Survei terhadap $500$ balita di Kota Bandung menemukan $30$ balita ($6\%$) terinfeksi Hepatitis B. Apakah ini membuktikan persentasenya kurang dari $5\%$?
+
+<BahasaGampang judul="Kenapa uji proporsi selalu memakai tabel Z (bukan tabel t)?">
+
+Pada uji rataan, kita butuh menaksir dua hal terpisah: rataan ($\mu$) dan ragam ($\sigma^2$), sehingga ketidaktahuan $\sigma$ memaksa kita beralih ke distribusi $t$. Pada uji proporsi, begitu hipotesis nol menetapkan nilai $\pi_0$, ragam di bawah $H_0$ langsung ikut terkunci sebesar $\pi_0(1 - \pi_0)$. Tidak ada parameter ragam tambahan yang perlu ditaksir, jadi selama sampelnya cukup besar, statistik ujinya langsung mengikuti **Normal baku $Z$**.
+
+</BahasaGampang>
+
+<AlurVisual
+  judul="Alur Cepat Uji Satu Proporsi"
+  langkah={[
+    { label: "1. Cek Data", judul: "Kategorik 2 Hasil", ringkas: "Hitung cacah sukses X dari n pengamatan sehingga p̂ = X/n.", warna: "sky" },
+    { label: "2. Cek Syarat", judul: "nπ₀ ≥ 5 & n(1−π₀) ≥ 5", ringkas: "Pastikan pendekatan normal sah memakai π₀ dari H₀.", warna: "teal" },
+    { label: "3. Uji Z", judul: "Hitung Z & Putuskan", ringkas: "Gunakan galat baku √(π₀(1−π₀)/n) lalu bandingkan dengan batas Z.", warna: "emerald" },
+  ]}
+/>
+
+## Definisi formal
+
+<Definisi judul="Proporsi populasi, proporsi sampel, dan syarat aproksimasi normal">
+
+**Uji satu proporsi** digunakan untuk variabel **kategorik dua hasil** (*Chapter 9.pdf* hlm. 44–45):
+
+- **Sukses (*success*)**: pengamatan yang memiliki karakteristik yang sedang diamati (istilah teknis—tidak selalu berarti hal positif; misalnya balita terinfeksi atau ibu hamil mengalami sakit kepala bisa ditetapkan sebagai *sukses*).
+- **Gagal (*failure*)**: pengamatan yang tidak memiliki karakteristik tersebut.
+- **Proporsi populasi** dilambangkan **$\pi$** (buku teks *Chapter 9.pdf*) atau **$p$** (slide UNPAD *Pengujian Hipotesis.pptx*), sedangkan nilai patokan di $H_0$ ditulis **$\pi_0$** atau **$p_0$**.
+- **Proporsi sampel** adalah rasio banyaknya sukses ($X$) terhadap ukuran sampel ($n$):
+
+$$\hat{p} = \frac{X}{n} \qquad \text{(pada buku teks juga ditulis } p = \frac{X}{n}\text{)}.$$
+
+**Syarat aproksimasi normal** (*Chapter 9.pdf* hlm. 45): jika **$n\pi_0 \ge 5$** dan **$n(1 - \pi_0) \ge 5$**, sebaran penarikan sampel $\hat{p}$ di bawah $H_0$ mendekati distribusi normal dengan rataan $\mu_{\hat{p}} = \pi_0$ dan simpangan baku $\sigma_{\hat{p}} = \sqrt{\frac{\pi_0(1 - \pi_0)}{n}}$.
+
+</Definisi>
+
+<Catatan judul="Jembatan notasi buku teks vs. slide dosen UNPAD">
+
+Jangan bingung bila melihat dua gaya simbol di kuliah:
+
+- **Buku teks (*Chapter 9.pdf* hlm. 44–49):** proporsi populasi = $\pi$ (bukan konstanta lingkaran $3{,}14$!), proporsi sampel = $p$.
+- **Slide UNPAD (*Pengujian Hipotesis.pptx* slide 12–14):** proporsi populasi di $H_0$ = $p_0$, proporsi sampel = $\hat{p}$ (*p-hat*).
+
+Keduanya bermakna **sama persis**. Di halaman ini kita memakai **$\pi_0$** untuk patokan populasi dan **$\hat{p}$** untuk proporsi sampel agar tidak pernah tertukar.
+
+</Catatan>
+
+<FokusUAS judul="Kaitan langsung dengan UAS MSP 2025 No. 3">
+
+Pada **UAS MSP 2025 No. 3**, soal menguji apakah pemberian obat *erythromycin* pada $n = 200$ ibu hamil memicu efek samping sakit kepala melampaui angka acuan $30\%$ ($\pi_0 = 0{,}30$). Karena variabelnya kategorik (mengalami sakit kepala vs. tidak) dan $n\pi_0 = 60 \ge 5$ serta $n(1 - \pi_0) = 140 \ge 5$, pola soalnya adalah **uji $Z$ satu proporsi ekor kanan**.
+
+</FokusUAS>
+
+## Rumus
+
+<Rumus judul="Statistik uji Z satu proporsi" latex={'Z_{\\text{hit}} = \\frac{\\hat{p} - \\pi_0}{\\sqrt{\\dfrac{\\pi_0(1 - \\pi_0)}{n}}}, \\quad \\text{dengan } \\hat{p} = \\frac{X}{n}'}>
+
+$$Z_{\text{hit}} = \frac{\hat{p} - \pi_0}{\sqrt{\dfrac{\pi_0(1 - \pi_0)}{n}}}, \qquad \text{dengan } \hat{p} = \frac{X}{n}$$
+
+**Arti simbol dan syarat berlaku** (*Chapter 9.pdf* hlm. 45–46; *Pengujian Hipotesis.pptx* slide 13):
+
+- $Z_{\text{hit}}$: **statistik uji $Z$ hitung** yang mengikuti distribusi Normal baku $N(0,1)$ saat $H_0$ benar.
+- $\hat{p} = X/n$: **proporsi sampel**, yaitu jumlah kejadian sukses ($X$) dibagi ukuran sampel ($n$).
+- $\pi_0$ (atau $p_0$): **proporsi populasi patokan** yang tercantum di hipotesis nol $H_0$.
+- $n$: **ukuran sampel**, wajib memenuhi syarat aproksimasi normal **$n\pi_0 \ge 5$** dan **$n(1 - \pi_0) \ge 5$**.
+- $\sqrt{\frac{\pi_0(1 - \pi_0)}{n}}$: **galat baku proporsi di bawah $H_0$**—wajib memakai **$\pi_0$**, bukan $\hat{p}$, karena seluruh uji hipotesis dimulai dari asumsi $H_0$ benar.
+
+</Rumus>
+
+<KapanDipakai judul="Wilayah kritik tiga arah uji (Pengujian Hipotesis.pptx slide 14)">
+
+- **Ekor kanan** ($H_0: \pi \le \pi_0$ vs. $H_1: \pi > \pi_0$): tolak $H_0$ bila $Z_{\text{hit}} > Z_{\alpha}$ (mis. $> 1{,}645$ untuk $\alpha = 5\%$).
+- **Ekor kiri** ($H_0: \pi \ge \pi_0$ vs. $H_1: \pi < \pi_0$): tolak $H_0$ bila $Z_{\text{hit}} < -Z_{\alpha}$ (mis. $< -1{,}645$ untuk $\alpha = 5\%$).
+- **Dua sisi** ($H_0: \pi = \pi_0$ vs. $H_1: \pi \neq \pi_0$): tolak $H_0$ bila $|Z_{\text{hit}}| > Z_{\alpha/2}$ (mis. $< -1{,}96$ atau $> 1{,}96$ untuk $\alpha = 5\%$).
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+1. **Tetapkan kategori sukses dan rumuskan $H_0$ serta $H_1$** memakai proporsi populasi $\pi$ (ubah persen ke desimal, mis. $8\% \to 0{,}08$).
+2. **Periksa syarat aproksimasi normal** dengan menghitung $n\pi_0$ dan $n(1 - \pi_0)$; keduanya minimal $5$.
+3. **Hitung proporsi sampel** $\hat{p} = X / n$.
+4. **Tentukan wilayah kritik** dari tabel $Z$ sesuai arah $H_1$ dan taraf nyata $\alpha$.
+5. **Hitung galat baku memakai $\pi_0$**, lalu hitung $Z_{\text{hit}}$, bandingkan dengan batas wilayah kritik (atau hitung *p-value*), dan tulis simpulan dalam konteks soal.
+
+## Contoh soal
+
+<Gambar
+  src="/materi-berbayar/msp/uji-proporsi-dua-kasus.png"
+  alt="Dua panel uji Z satu proporsi: Contoh 1 dua sisi pemasaran gagal menolak H0 dan Contoh 3 ekor kanan pola UAS 2025 menolak H0"
+  width={1696}
+  height={696}
+  caption="Perbandingan dua keputusan Uji Z satu proporsi pada α = 0,05: Contoh 1 (kiri, Z = −1,65 di dalam ±1,96 → gagal menolak H0) dan Contoh 3 pola UAS 2025 No. 3 (kanan, Z = +2,47 > 1,645 → tolak H0)."
+/>
+
+<Contoh judul="Tingkat respons surat pemasaran (dua sisi)" tingkat="mudah" id="ex-msp-09-04-001" hasil="-1.6485" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+*Sumber: Chapter 9.pdf hlm. 47–49.*
+
+**Diketahui.** Sebuah perusahaan pemasaran mengklaim menerima tingkat respons sebesar $8\%$ dari surat promosinya. Dalam sampel acak $n = 500$ penerima, tercatat $X = 30$ respons.
+
+**Ditanya.** Ujilah klaim perusahaan pada taraf nyata $\alpha = 0{,}05$.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Rumuskan hipotesis, cek syarat normal, dan wilayah kritik">
+
+Karena tidak ada arah lebih besar atau lebih kecil pada klaim $8\%$, dipakai **uji dua sisi**:
+
+$$H_0: \pi = 0{,}08 \qquad \text{vs.} \qquad H_1: \pi \neq 0{,}08.$$
+
+Periksa syarat pendekatan normal memakai $\pi_0 = 0{,}08$:
+
+$$n\pi_0 = 500(0{,}08) = 40 \ge 5, \qquad n(1 - \pi_0) = 500(0{,}92) = 460 \ge 5.$$
+
+Kedua syarat terpenuhi, sehingga Uji $Z$ sah dipakai. Pada uji dua sisi dengan $\alpha = 0{,}05$ ($\alpha/2 = 0{,}025$ di tiap ekor), nilai kritisnya $\pm 1{,}96$. Wilayah kritik: **tolak $H_0$** bila $Z_{\text{hit}} < -1{,}96$ atau $Z_{\text{hit}} > 1{,}96$.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung proporsi sampel, galat baku, dan Z hitung">
+
+Hitung proporsi sampel $\hat{p}$ dan substitusikan bersama $\pi_0 = 0{,}08$:
+
+$$
+\begin{aligned}
+\hat{p} &= \frac{X}{n} = \frac{30}{500} = 0{,}06,\\
+\text{Galat baku} &= \sqrt{\frac{\pi_0(1 - \pi_0)}{n}} = \sqrt{\frac{0{,}08(0{,}92)}{500}} = \sqrt{0{,}0001472} \approx 0{,}012133,\\
+Z_{\text{hit}} &= \frac{0{,}06 - 0{,}08}{0{,}012133} = \frac{-0{,}02}{0{,}012133} \approx \boxed{-1{,}6485}.
+\end{aligned}
+$$
+
+*(Catatan ketelitian sumber: kotak rumus di `Chapter 9.pdf` hlm. 49 menulis $-1{,}648$, sedangkan label panah grafik di slide yang sama salah ketik $-1{,}646$; keduanya tetap berada di dalam $[-1{,}96;\; 1{,}96]$.)*
+
+</Langkah>
+<Langkah judul="Langkah 3 · Cek hasil dan simpulkan">
+
+**Cek.** Selisih $-0{,}02$ hanya sekitar $1{,}65$ galat baku di bawah $0{,}08$ ($p\text{-value} \approx 0{,}0993 > 0{,}05$), belum cukup ekstrem untuk melampaui $-1{,}96$.
+
+**Jawaban akhir.** Karena $-1{,}96 \le -1{,}6485 \le 1{,}96$, maka **gagal menolak $H_0$**. Pada $\alpha = 0{,}05$, belum ada bukti yang cukup untuk menolak klaim perusahaan bahwa tingkat responsnya $8\%$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Survei Hepatitis B balita Kota Bandung (UNPAD ekor kiri)" tingkat="sedang" id="ex-msp-09-04-002" hasil="1.0260" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+*Sumber: Pengujian Hipotesis.pptx slide 15 (Contoh Kasus 4, Tim Pengajar Departemen Statistika UNPAD).*
+
+**Diketahui.** Hasil survei terhadap $n = 500$ balita di Kota Bandung menemukan sebanyak $X = 30$ balita terinfeksi Hepatitis B.
+
+**Ditanya.** Ujilah apakah benar **kurang dari $5\%$** balita di Kota Bandung terkena Hepatitis B pada taraf nyata $\alpha = 5\%$.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Rumuskan hipotesis ekor kiri, cek syarat, dan wilayah kritik">
+
+Kata kunci *"kurang dari $5\%$"* masuk ke $H_1$ (**uji ekor kiri**):
+
+$$H_0: \pi \ge 0{,}05 \qquad \text{vs.} \qquad H_1: \pi < 0{,}05.$$
+
+Cek syarat aproksimasi normal: $n\pi_0 = 500(0{,}05) = 25 \ge 5$ dan $n(1 - \pi_0) = 500(0{,}95) = 475 \ge 5$ (terpenuhi). Untuk uji ekor kiri pada $\alpha = 0{,}05$, nilai kritisnya $-Z_{0{,}05} = -1{,}645$. Wilayah kritik: **tolak $H_0$** bila $Z_{\text{hit}} < -1{,}645$.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung proporsi sampel dan statistik uji Z">
+
+$$
+\begin{aligned}
+\hat{p} &= \frac{30}{500} = 0{,}06,\\
+\text{Galat baku} &= \sqrt{\frac{0{,}05(0{,}95)}{500}} = \sqrt{0{,}000095} \approx 0{,}009747,\\
+Z_{\text{hit}} &= \frac{0{,}06 - 0{,}05}{0{,}009747} = \frac{+0{,}01}{0{,}009747} \approx \boxed{1{,}0260}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 3 · Cek kewajaran arah dan simpulkan">
+
+**Cek.** Proporsi sampel justru $6\%$ (lebih *tinggi* dari $5\%$), sehingga $Z_{\text{hit}}$ bertanda positif ($+1{,}0260$), berlawanan arah dengan klaim $H_1$ ($< 5\%$) dan menghasilkan *p-value* ekor kiri sebesar $0{,}8475 \gg 0{,}05$.
+
+**Jawaban akhir.** Karena $Z_{\text{hit}} = \mathbf{1{,}0260} > -1{,}645$, maka **gagal menolak $H_0$**. Pada $\alpha = 5\%$, tidak ada bukti bahwa proporsi balita terinfeksi Hepatitis B di Kota Bandung kurang dari $5\%$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Adaptasi pola UAS MSP 2025 No. 3: Efek samping erythromycin" tingkat="ujian" id="ex-msp-09-04-003" hasil="2.4689" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+*Konteks sumber: UAS MSP 2025.xlsx Soal 3 (Departemen Statistika UNPAD; karena angka cacah kasus sakit kepala tidak tercetak pada berkas arsip soal, di sini dipakai angka ilustrasi $X = 76$ agar seluruh langkah hitung dapat dilatih tuntas).*
+
+**Diketahui.** Secara umum diketahui $30\%$ ibu hamil pada usia kehamilan 24–28 minggu mengalami sakit kepala ($\pi_0 = 0{,}30$). Dalam studi pemberian obat *erythromycin* terhadap $n = 200$ ibu hamil pada usia kehamilan yang sama, misalkan tercatat $X = 76$ ibu hamil mengalami sakit kepala.
+
+**Ditanya.** Pada taraf nyata $\alpha = 0{,}05$, ujilah apakah pemberian *erythromycin* memicu efek samping sakit kepala (yakni proporsi sakit kepala meningkat melebihi $30\%$).
+
+</Langkah>
+<Langkah judul="Langkah 1 · Susun hipotesis ekor kanan, cek syarat, dan batas kritis">
+
+Efek samping berarti kejadian sakit kepala *lebih tinggi* dari dasar $30\%$ (**uji ekor kanan**):
+
+$$H_0: \pi \le 0{,}30 \qquad \text{vs.} \qquad H_1: \pi > 0{,}30.$$
+
+Cek syarat aproksimasi normal: $n\pi_0 = 200(0{,}30) = 60 \ge 5$ dan $n(1 - \pi_0) = 200(0{,}70) = 140 \ge 5$ (keduanya terpenuhi). Pada $\alpha = 0{,}05$ ekor kanan, nilai kritisnya $Z_{0{,}05} = 1{,}645$, sehingga **tolak $H_0$** bila $Z_{\text{hit}} > 1{,}645$.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung proporsi sampel, galat baku, dan Z hitung">
+
+$$
+\begin{aligned}
+\hat{p} &= \frac{76}{200} = 0{,}38,\\
+\text{Galat baku} &= \sqrt{\frac{0{,}30(0{,}70)}{200}} = \sqrt{\frac{0{,}21}{200}} = \sqrt{0{,}00105} \approx 0{,}032404,\\
+Z_{\text{hit}} &= \frac{0{,}38 - 0{,}30}{0{,}032404} = \frac{0{,}08}{0{,}032404} \approx \boxed{2{,}4689}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 3 · Cek dan tulis kesimpulan">
+
+**Cek.** Proporsi sampel $38\%$ berada $8$ poin persentase di atas acuan $30\%$—hampir $2{,}5$ kali galat bakunya ($p\text{-value} \approx 0{,}0068 < 0{,}05$).
+
+**Jawaban akhir.** Karena $Z_{\text{hit}} = \mathbf{2{,}4689} > 1{,}645$, maka **tolak $H_0$**. Pada $\alpha = 5\%$, terdapat cukup bukti statistik bahwa pemberian *erythromycin* meningkatkan proporsi kejadian sakit kepala melampaui $30\%$.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Memakai $\hat{p}$ (proporsi sampel) di dalam galat baku uji hipotesis.** Menghitung penyebut $\sqrt{\hat{p}(1-\hat{p})/n}$ seperti pada rumus selang kepercayaan.
+
+</Salah>
+<Benar>
+
+**Selalu pakai $\pi_0$ dari $H_0$ di dalam penyebut uji hipotesis.** Galat baku uji proporsi adalah $\sqrt{\pi_0(1-\pi_0)/n}$, karena kita menghitung peluang seandainya $H_0$ benar.
+
+</Benar>
+
+<Salah>
+
+**Memakai tabel $t$ untuk uji proporsi.** Mengira karena $n$ berasal dari sampel maka harus mencari $\text{db} = n - 1$ di tabel $t$.
+
+</Salah>
+<Benar>
+
+**Uji satu proporsi (saat $n\pi_0 \ge 5$ dan $n(1-\pi_0) \ge 5$) memakai tabel $Z$.** Tidak ada derajat bebas $n - 1$ pada uji proporsi normal.
+
+</Benar>
+
+<Salah>
+
+**Memasukkan angka persen mentah tanpa diubah ke desimal.** Menulis $\hat{p} = 6$ dan $\pi_0 = 8$ sehingga $1 - \pi_0$ bernilai negatif.
+
+</Salah>
+<Benar>
+
+**Selalu ubah persen ke proporsi desimal antara $0$ dan $1$.** Tulis $8\% = 0{,}08$ dan $6\% = 0{,}06$ sebelum substitusi.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Fungsi:** Uji satu proporsi dipakai untuk variabel kategorik dua hasil (sukses/gagal) dengan proporsi sampel $\hat{p} = X/n$.
+- **Syarat aproksimasi normal:** $n\pi_0 \ge 5$ dan $n(1 - \pi_0) \ge 5$.
+- **Statistik uji:** $Z_{\text{hit}} = \dfrac{\hat{p} - \pi_0}{\sqrt{\pi_0(1-\pi_0)/n}}$ (penyebut wajib memakai $\pi_0$, bukan $\hat{p}$).
+- **Keputusan:** bandingkan $Z_{\text{hit}}$ dengan batas kritis $Z$ ($\pm Z_{\alpha/2}$ untuk dua sisi, $+Z_{\alpha}$ untuk ekor kanan, $-Z_{\alpha}$ untuk ekor kiri).
+
+</Ringkasan>
+
+<CekPaham
+  judul="Cek cepat: syarat pendekatan normal"
+  pertanyaan="Suatu survei hanya mengambil n = 40 responden untuk menguji klaim proporsi populasi π₀ = 0,08. Apakah pendekatan Normal (Uji Z satu proporsi) sudah sah digunakan?"
+  jawaban="Belum sah. Nilai n·π₀ = 40 × 0,08 = 3,2 < 5, sehingga syarat minimal n·π₀ ≥ 5 tidak terpenuhi (perlu memperbesar ukuran sampel atau memakai uji eksak binomial)."
+/>
+
+## Latihan
+
+<Latihan bab="09-uji-hipotesis-satu-sampel" subbab="uji-satu-proporsi" />
