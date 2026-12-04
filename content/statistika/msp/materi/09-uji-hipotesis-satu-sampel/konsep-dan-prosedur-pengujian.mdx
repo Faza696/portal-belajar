@@ -1,0 +1,451 @@
+---
+title: "Konsep dan prosedur pengujian hipotesis"
+description: "Memahami logika H0 dan H1, galat Tipe I dan II, arah uji, tujuh langkah uji hipotesis, serta pola soal UAS."
+matkul: msp
+bab: 9
+urutan: 1
+ujian: uas
+gratis: false
+sumber:
+  - "Chapter 9.pdf hlm. 1–14, 50–51, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+  - "Pengujian Hipotesis.pptx slide 1–5 (Tim Pengajar Departemen Statistika UNPAD)"
+  - "Pendugaan parameter.ppt slide 34–35 (Tim Pengajar Departemen Statistika UNPAD)"
+  - "UAS MSP 2025.xlsx (Soal 1a dan Soal 3)"
+prasyarat: ["teorema-limit-pusat"]
+estimasi_menit: 35
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah halaman ini kamu bisa melakukan lima hal berikut:
+
+- Merumuskan hipotesis nol ($H_0$) dan hipotesis alternatif ($H_1$) secara benar memakai parameter populasi.
+- Menjelaskan logika penolakan $H_0$ lewat perbandingan hasil sampel terhadap sebaran di bawah $H_0$.
+- Membedakan Galat Tipe I ($\alpha$), Galat Tipe II ($\beta$), tingkat kepercayaan ($1-\alpha$), dan daya uji ($1-\beta$).
+- Menentukan arah uji (dua sisi, ekor kanan, atau ekor kiri) serta membaca wilayah kritisnya.
+- Menyusun kerangka tujuh langkah uji hipotesis untuk soal kuliah dan soal UAS, sekaligus menghindari *data snooping*.
+
+</TujuanBelajar>
+
+Bab 9 (**Pengujian Hipotesis Satu Sampel** / *Fundamentals of Hypothesis Testing: One Sample Tests*) membuka kelompok materi inti UAS MSP. Menurut hlm. 2 sumber dosen, bab ini membahas prinsip dasar pengujian hipotesis, uji rataan dan proporsi satu sampel, pemeriksaan asumsi beserta dampak pelanggarannya, jebakan umum, dan etika pengujian. Subbab 9.1 membangun seluruh fondasi konsep dan prosedurnya sebelum masuk ke hitungan penuh uji $Z$ dan uji $t$ di subbab berikutnya.
+
+## Prasyarat
+
+Pelajari kembali [Teorema Limit Pusat](../07-penarikan-sampel/teorema-limit-pusat), terutama cara rataan sampel $\bar{X}$ membentuk kurva lonceng di sekitar $\mu$ dengan simpangan baku $\sigma/\sqrt{n}$, serta cara membaca luas $0\text{–}z$ pada tabel normal baku. Kalau konsep standardisasi masih terasa kabur, ingat intinya: $Z$ hanya menghitung berapa kali simpangan baku suatu hasil sampel menyimpang dari nilai yang diduga.
+
+## Gambaran dan intuisi
+
+<BahasaGampang judul="Analogi ruang sidang: jangan langsung menuduh tanpa bukti kuat">
+
+Bayangkan sistem pengadilan dengan asas **praduga tak bersalah**. Sebelum persidangan dimulai, terdakwa dianggap tidak bersalah ($H_0$). Jaksa ($H_1$) harus membawa bukti yang cukup kuat untuk mematahkan anggapan awal itu.
+
+Kalau bukti yang terkumpul masih wajar terjadi secara kebetulan saat terdakwa tidak bersalah, hakim tidak menolak anggapan awal (gagal menolak $H_0$). Sebaliknya, jika bukti itu kelewat mustahil muncul secara kebetulan, barulah hakim menolak $H_0$ dan memenangkan klaim $H_1$.
+
+Dalam statistika, anggapan awal itu adalah $H_0$. Misalkan sebuah laporan mengklaim rata-rata usia warga suatu kota $\mu = 50$ tahun (hlm. 7–9). Kamu mengambil sampel acak, ternyata rataan sampelnya $\bar{X} = 20$ tahun. Secara akal sehat, kalau benar rata-rata seluruh warga adalah $50$, peluang mendapatkan rataan sampel serendah $20$ nyaris nol. Karena bukti sampelnya terlalu bertentangan dengan anggapan awal, kita menolak $H_0: \mu = 50$.
+
+</BahasaGampang>
+
+<CekPaham
+  judul="Uji logika awal"
+  pertanyaan="Jika rataan sampel yang didapat ternyata 49,2 tahun untuk klaim populasi 50 tahun, apakah kita langsung menolak H0?"
+  jawaban="Belum tentu, dan biasanya tidak. Nilai 49,2 masih dekat dengan 50 sehingga perbedaan 0,8 tahun sangat mungkin muncul akibat variasi acak pemilihan sampel, bukan karena klaim populasi 50 tahun salah."
+/>
+
+## Definisi formal
+
+### Kamus simbol bab ini
+
+<KamusSimbol judul="Jangan sampai tertukar simbol populasi dan sampel">
+
+<TabelGeser judul="Daftar simbol dasar pengujian hipotesis">
+
+| Simbol | Arti dalam bahasa biasa | Catatan penting di ujian |
+| --- | --- | --- |
+| $H_0$ | **Hipotesis nol** (*null hypothesis*) | Anggapan awal (*status quo*), selalu memuat tanda $=$, $\le$, atau $\ge$. |
+| $H_1$ | **Hipotesis alternatif** (*alternative hypothesis*) | Dugaan/klaim yang ingin dibuktikan, memuat $\ne$, $>$, atau $<$. |
+| $\mu$ dan $\pi$ | Rataan populasi dan proporsi populasi | Simbol inilah yang wajib muncul di dalam $H_0$ dan $H_1$. |
+| $\mu_0$ dan $\pi_0$ | Angka patokan di dalam $H_0$ | Misalnya $50$ tahun pada $H_0: \mu = 50$, atau $0{,}25$ pada $H_0: \pi \le 0{,}25$. |
+| $\bar{X}$ dan $p$ | Rataan sampel dan proporsi sampel | Dihitung dari data sampel untuk menguji $H_0$, **tidak boleh** ditulis di $H_0$/$H_1$. |
+| $\alpha$ | **Taraf nyata** (*level of significance*) / peluang Galat Tipe I | Batas risiko salah menolak $H_0$ yang ditetapkan peneliti di awal (mis. $0{,}05$). |
+| $\beta$ | Peluang Galat Tipe II | Risiko gagal menolak $H_0$ padahal $H_0$ sebenarnya salah. |
+| $1-\beta$ | **Daya uji** (*power of the test*) | Peluang berhasil menolak $H_0$ ketika $H_0$ memang salah (makin besar makin baik). |
+
+</TabelGeser>
+
+</KamusSimbol>
+
+### Hipotesis penelitian, hipotesis nol, dan hipotesis alternatif
+
+<Definisi judul="Hipotesis statistik: H0 dan H1 (hlm. 3–6 & slide 3)">
+
+**Hipotesis** adalah anggapan atau klaim sementara tentang suatu **parameter populasi**, seperti rataan populasi ($\mu$) atau proporsi populasi ($\pi$). Pada sumber kuliah, dibedakan antara **hipotesis penelitian** (pernyataan dugaan dalam kalimat masalah) dan **hipotesis statistik** (pernyataan matematis yang dirumuskan dalam $H_0$ dan $H_1$). Contoh klaim populasi dari slide hlm. 3:
+
+- Rata-rata tagihan ponsel bulanan di kota ini adalah $\mu = \$52$.
+- Proporsi penduduk dewasa yang memiliki ponsel di kota ini adalah $\pi = 0{,}68$.
+
+**Hipotesis nol ($H_0$)** menyatakan anggapan awal atau kondisi *status quo* yang akan diuji kebenarannya:
+
+- Pengujian selalu berangkat dengan menganggap $H_0$ benar sampai ada bukti sampel yang cukup kuat untuk menolaknya.
+- $H_0$ selalu berbicara tentang **parameter populasi** ($\mu$ atau $\pi$), bukan statistik sampel ($\bar{X}$ atau $p$).
+- $H_0$ **wajib mengandung tanda kesamaan**, yaitu $=$, $\le$, atau $\ge$. Contohnya $H_0: \mu = 3$ untuk klaim bahwa rata-rata jumlah TV di rumah tangga adalah 3 unit (hlm. 4).
+
+**Hipotesis alternatif ($H_1$)** adalah pernyataan lawan dari $H_0$ dan mewakili dugaan yang ingin dibuktikan dari data. $H_1$ memuat tanda ketaksamaan ($\ne$, $>$, atau $<$) dan tidak pernah memuat tanda sama dengan. Misalnya $H_1: \mu \ne 3$ untuk menyatakan bahwa rata-rata jumlah TV tidak sama dengan 3 unit (hlm. 6).
+
+</Definisi>
+
+### Statistik uji, nilai kritis, dan nilai-p
+
+<Definisi judul="Statistik uji, nilai kritis, dan daerah penolakan (hlm. 10–11)">
+
+**Statistik uji** (*test statistic*) adalah angka ringkasan dari data sampel (seperti $Z$ atau $t$) yang mengukur seberapa jauh hasil sampel menyimpang dari nilai patokan di $H_0$ dalam satuan galat baku:
+
+- Jika hasil sampel dekat dengan parameter yang diduga pada $H_0$, nilai statistik uji dekat ke nol sehingga $H_0$ **gagal ditolak** (sering ditulis "terima $H_0$" pada slide pengantar).
+- Jika hasil sampel jauh dari dugaan $H_0$, nilai statistik uji jatuh jauh ke ekor distribusi sehingga $H_0$ **ditolak**.
+
+**Nilai kritis** (*critical value*) adalah angka batas ("garis batas di pasir" / *line in the sand*) yang memisahkan **daerah penolakan** (*rejection region* / wilayah kritik) dari **daerah penerimaan** (*non-rejection region*). Nilai ini bergantung pada distribusi statistik uji yang dipakai serta taraf nyata $\alpha$.
+
+<Gambar src="/materi-berbayar/msp/hipotesis-proses-dan-kritis.png" alt="Dua panel konsep pengujian hipotesis: panel kiri memperlihatkan X-bar sama dengan 20 jauh di ekor kiri distribusi jika mu sama dengan 50 sehingga H0 ditolak; panel kanan memperlihatkan statistik uji Z dengan dua daerah penolakan di ekor kiri dan ekor kanan dibatasi nilai kritis." width={1680} height={688} caption="Adaptasi hlm. 9 & 11: panel kiri menunjukkan logika penolakan saat hasil sampel terlalu ekstrem, panel kanan menunjukkan pembagian daerah gagal tolak dan daerah tolak oleh nilai kritis." />
+
+</Definisi>
+
+### Galat Tipe I, Galat Tipe II, dan daya uji
+
+<Definisi judul="Matriks hasil keputusan dan dua jenis galat (hlm. 12–13 & slide 4)">
+
+Karena kesimpulan diambil dari sampel (bukan seluruh populasi), ada dua jenis kesalahan yang mungkin terjadi:
+
+- **Galat Tipe I** (*Type I Error*): **menolak $H_0$ padahal $H_0$ sebenarnya benar**. Diibaratkan menghukum orang yang tidak bersalah, kesalahan ini dipandang serius. Peluang terjadinya adalah **$\alpha$** (taraf nyata), yang ditetapkan peneliti sebelum mengumpulkan data.
+- **Galat Tipe II** (*Type II Error*): **gagal menolak $H_0$ padahal $H_0$ sebenarnya salah**. Diibaratkan membebaskan pelaku yang bersalah. Peluang terjadinya adalah **$\beta$**.
+
+Keempat kemungkinan hasil pengujian dirangkum pada matriks $2 \times 2$ berikut:
+
+<TabelGeser judul="Matriks kemungkinan hasil uji hipotesis">
+
+| Keputusan penguji | Kondisi sebenarnya: $H_0$ Benar | Kondisi sebenarnya: $H_0$ Salah |
+| --- | --- | --- |
+| **Gagal menolak $H_0$** | Keputusan tepat (peluang $1 - \alpha$) | **Galat Tipe II** (peluang $\beta$) |
+| **Menolak $H_0$** | **Galat Tipe I** (peluang $\alpha$) | Keputusan tepat / **Daya uji** (peluang $1 - \beta$) |
+
+</TabelGeser>
+
+</Definisi>
+
+<CekPaham
+  judul="Kenapa tidak buat alfa = 0 saja biar tidak pernah salah?"
+  pertanyaan="Kalau Galat Tipe I (alfa) dianggap paling serius, kenapa kita tidak menurunkannya sampai nol?"
+  jawaban="Jika alfa diperkecil drastis (misalnya dari 0,05 ke 0,0001), garis batas penolakan bergeser sangat jauh ke ujung ekor. Akibatnya kita hampir tidak pernah menolak H0 walaupun H0 sebenarnya salah, sehingga peluang Galat Tipe II (beta) langsung melonjak naik."
+/>
+
+### Taraf nyata dan tiga arah uji
+
+<Definisi judul="Uji dua sisi, ekor kanan, dan ekor kiri (hlm. 14)">
+
+Arah ketaksamaan pada **$H_1$** menentukan letak daerah penolakan sebesar $\alpha$:
+
+1. **Uji dua sisi** (*two-tail test*): $H_0: \mu = \mu_0$ melawan $H_1: \mu \ne \mu_0$. Karena penyimpangan bisa ke arah lebih kecil maupun lebih besar, luas penolakan $\alpha$ dibelah dua sama besar menjadi **$\alpha/2$ di ekor kiri** dan **$\alpha/2$ di ekor kanan**.
+2. **Uji ekor kanan** (*upper-tail test*): $H_0: \mu \le \mu_0$ melawan $H_1: \mu > \mu_0$. Seluruh luas $\alpha$ diletakkan di **ekor kanan**. Kata kunci di soal: "lebih dari", "meningkat", "melebihi", atau "di atas".
+3. **Uji ekor kiri** (*lower-tail test*): $H_0: \mu \ge \mu_0$ melawan $H_1: \mu < \mu_0$. Seluruh luas $\alpha$ diletakkan di **ekor kiri**. Kata kunci di soal: "kurang dari", "menurun", "lebih rendah", atau "di bawah".
+
+<Gambar src="/materi-berbayar/msp/hipotesis-tiga-arah-uji.png" alt="Tiga panel arah uji untuk alfa 0,05 pada kurva normal baku: uji dua sisi dengan nilai kritis minus 1,96 dan plus 1,96; uji ekor kanan dengan nilai kritis plus 1,645; dan uji ekor kiri dengan nilai kritis minus 1,645." width={1728} height={592} caption="Adaptasi hlm. 14: letak daerah penolakan dan nilai kritis baku Z pada tiga arah pengujian untuk taraf nyata 0,05." />
+
+</Definisi>
+
+## Rumus
+
+<Rumus judul="Hubungan peluang keputusan, belahan ekor, dan statistik uji dasar" latex={'\\text{Tingkat kepercayaan} = 1 - \\alpha, \\quad \\text{Daya uji} = 1 - \\beta, \\quad Z_{\\text{hitung}} = \\frac{\\bar{X} - \\mu_0}{\\sigma / \\sqrt{n}}, \\quad t_{\\text{hitung}} = \\frac{\\bar{X} - \\mu_0}{S / \\sqrt{n}}'}>
+
+$$
+\begin{aligned}
+\text{Tingkat kepercayaan} &= 1 - \alpha \\[4pt]
+\text{Daya uji (Power)} &= 1 - \beta \\[4pt]
+\text{Luas tiap ekor (dua sisi)} &= \frac{\alpha}{2} \\[4pt]
+\text{Luas } 0\text{–}z \text{ (tabel)} &= 0{,}5 - \text{luas satu ekor}
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+Z_{\text{hitung}} &= \frac{\bar{X} - \mu_0}{\sigma / \sqrt{n}} \quad (\sigma\text{ diketahui}) \\[6pt]
+t_{\text{hitung}} &= \frac{\bar{X} - \mu_0}{S / \sqrt{n}} \quad (\sigma\text{ tidak diketahui, db} = n - 1)
+\end{aligned}
+$$
+
+**Cara membaca rumus dengan kata-kata dan syarat berlakunya:**
+
+- Rumus $Z_{\text{hitung}}$ dan $t_{\text{hitung}}$ sama-sama menghitung jarak antara rataan sampel $\bar{X}$ dan patokan hipotesis nol $\mu_0$, lalu membaginya dengan galat baku agar dapat dibandingkan langsung dengan nilai kritis tabel.
+- Jika populasi asal tidak normal, pendekatan $Z$ atau $t$ membutuhkan ukuran sampel cukup besar ($n > 30$). Jika $\sigma$ populasi tidak diketahui dan $n$ kecil, populasi asal harus dapat dianggap normal agar sebaran $t$ dengan $\text{db} = n - 1$ sah dipakai.
+- Pada tabel normal baku MSP yang menyajikan luas dari $0$ sampai $z$ ($A(z) = P(0 < Z < z)$), cari nilai $0{,}5 - \alpha$ untuk uji satu sisi atau $0{,}5 - \frac{\alpha}{2}$ untuk uji dua sisi guna menemukan $z_{\text{kritis}}$.
+
+</Rumus>
+
+<KapanDipakai judul="Peta cepat memilih prosedur di UAS (slide 34–35 Pendugaan Parameter)">
+
+Perhatikan dua pertanyaan kunci saat membaca soal cerita:
+
+1. **Apa jenis datanya?**
+   - **Data kuantitatif / numerik** (rata-rata berat, skor, BMI, kadar kelembaban): sasarannya parameter **$\mu$** (rataan). Pilih uji $Z$ (jika $\sigma$ diketahui) atau uji $t$ (jika $\sigma$ tidak diketahui, pakai $S$ sampel).
+   - **Data kategorik biner / persentase sukses** (proporsi pembeli, persentase pasien sakit kepala): sasarannya parameter **$\pi$** (atau $p$ pada beberapa slide). Gunakan uji $Z$ proporsi jika syarat ukuran sampel memadai.
+2. **Berapa kelompok sampel yang dibandingkan?**
+   - **Satu kelompok** dibanding angka patokan tertentu: masuk **Bab 9** (satu sampel).
+   - **Dua kelompok** (independen atau berpasangan sebelum–sesudah): masuk **Bab 10** (dua sampel).
+   - **Tiga kelompok atau lebih**: masuk **Bab 11** (ANOVA).
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+Ikuti **7 langkah baku** ini setiap kali mengerjakan soal uji hipotesis (disatukan dari `Pengujian Hipotesis.pptx` slide 5 dan standar mata kuliah MSP):
+
+1. **Rumuskan $H_0$ dan $H_1$.** Tentukan parameter populasi ($\mu$ atau $\pi$), kenali arah uji dari kata kunci soal ($= / \ne$, $\le / >$, atau $\ge / <$), dan tulis maknanya sesuai konteks.
+2. **Tetapkan taraf nyata $\alpha$.** Gunakan $\alpha$ yang diberikan soal (umumnya $0{,}05$, $0{,}01$, atau $0{,}10$), dan pastikan $\alpha$ ditentukan sebelum menganalisis data.
+3. **Pilih statistik uji beserta alasannya.** Jelaskan mengapa memilih $Z$ atau $t$ (apakah $\sigma$ diketahui atau tidak, bagaimana ukuran sampel $n$, dan apakah asumsi normalitas terpenuhi).
+4. **Tentukan daerah kritis dan nilai kritis.** Gambar kurva lonceng, arsir ekor penolakan ($\alpha$ atau $\alpha/2$), lalu baca nilai kritis dari tabel $Z$ ($0\text{–}z$) atau tabel $t$ (dengan $\text{db} = n - 1$).
+5. **Hitung statistik uji dari data sampel.** Substitusikan angka lengkap beserta nilai antara (galat baku, pembilang selisih) sebelum memperoleh nilai akhir $Z_{\text{hitung}}$ atau $t_{\text{hitung}}$.
+6. **Ambil keputusan.** Tolak $H_0$ jika statistik uji jatuh di dalam daerah penolakan (atau jika *p-value* $< \alpha$); jika berada di luar daerah penolakan, gagal menolak $H_0$.
+7. **Tulis kesimpulan dalam kalimat kontekstual.** Jawab pertanyaan penelitian dengan jelas dalam bahasa masalah ("Pada taraf nyata $5\%$, terdapat cukup bukti bahwa..."), bukan sekadar menulis "Tolak $H_0$".
+
+<Catatan judul="Etika dan jebakan yang wajib dihindari (hlm. 50)">
+
+Sumber kuliah menekankan enam aturan agar hasil pengujian tidak manipulatif: (1) kumpulkan data secara acak untuk menekan bias seleksi, (2) minta persetujuan (*informed consent*) untuk subjek manusia, (3) tetapkan $\alpha$ sebelum mengambil data, (4) dilarang melakukan *data snooping* (mengubah uji dua sisi menjadi satu sisi atau mengganti $\alpha$ setelah melihat data), (5) dilarang melakukan *data cleansing* untuk menyembunyikan pengamatan yang tidak mendukung dugaan, dan (6) laporkan seluruh temuan yang relevan secara jujur.
+
+</Catatan>
+
+## Contoh soal
+
+<Contoh judul="Menentukan hipotesis, luas ekor, dan nilai kritis tabel 0-z" tingkat="mudah" id="ex-msp-09-01-001" hasil="0.025, 0.95, 0.475, 1.96">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Mengikuti contoh di hlm. 7–14, seorang peneliti ingin menguji klaim bahwa rata-rata usia populasi adalah $50$ tahun tanpa mengarahkan apakah lebih tua atau lebih muda. Taraf nyata ditetapkan $\alpha = 0{,}05$, dan uji memakai sebaran normal baku $Z$.
+
+**Ditanya.** Tuliskan $H_0$ dan $H_1$, hitung luas masing-masing ekor penolakan ($\alpha/2$), tingkat kepercayaan ($1-\alpha$), luas $0\text{–}z$ yang harus dicari di tabel, serta nilai kritis $z_{\text{kritis}}$.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Rumuskan H0 dan H1">
+
+Karena pertanyaan tidak menyebut "lebih dari" maupun "kurang dari", gunakan uji **dua sisi**:
+
+$$
+H_0: \mu = 50 \quad \text{melawan} \quad H_1: \mu \ne 50.
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung luas tiap ekor dan tingkat kepercayaan">
+
+Bagi $\alpha = 0{,}05$ sama rata ke ekor kiri dan ekor kanan, lalu hitung komplemennya untuk tingkat kepercayaan:
+
+$$
+\begin{aligned}
+\text{Luas tiap ekor} &= \frac{\alpha}{2} &&\text{(rumus uji dua sisi)}\\
+  &= \frac{0{,}05}{2} &&\text{(substitusi }\alpha=0{,}05\text{)}\\
+  &= \boxed{0{,}025} &&\text{(bagi 0,05 dengan 2)},\\[6pt]
+\text{Tingkat kepercayaan} &= 1 - \alpha &&\text{(rumus tingkat kepercayaan)}\\
+  &= 1 - 0{,}05 &&\text{(substitusi }\alpha=0{,}05\text{)}\\
+  &= \boxed{0{,}95} &&\text{(kurangkan)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 3 · Baca nilai kritis Z dari tabel luas 0 sampai z">
+
+Pada tabel normal baku MSP, nilai tabel adalah luas dari $0$ sampai $z$. Separuh kurva di kanan bernilai $0{,}5000$, sehingga luas dari $0$ sampai batas kritis adalah:
+
+$$
+\begin{aligned}
+A(z_{\text{kritis}}) &= 0{,}5 - \frac{\alpha}{2} &&\text{(separuh luas kurva dikurangi satu ekor)}\\
+  &= 0{,}5 - 0{,}025 &&\text{(substitusi luas ekor kanan 0,025)}\\
+  &= \boxed{0{,}475} &&\text{(kurangkan)}.
+\end{aligned}
+$$
+
+Cari angka $0{,}4750$ di bagian isi tabel $0\text{–}z$: angka tersebut terletak persis pada baris $1{,}9$ dan kolom $0{,}06$. Karena uji dua sisi, nilai kritisnya simetris di kiri dan kanan, yaitu $z_{\text{kritis}} = \pm \boxed{1{,}96}$.
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Jumlah dua ekor $0{,}025 + 0{,}025 = 0{,}05 = \alpha$, dan $0{,}95 + 0{,}05 = 1$. Pada tabel, $2 \times A(1{,}96) = 2 \times 0{,}4750 = 0{,}95$.
+
+**Jawaban akhir.** $H_0: \mu = 50$, $H_1: \mu \ne 50$; luas tiap ekor $0{,}025$; tingkat kepercayaan $0{,}95$; luas tabel $0\text{–}z$ sebesar $0{,}475$; nilai kritis $\pm 1{,}96$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Menghitung dan menafsirkan Galat Tipe I, Tipe II, dan Daya Uji" tingkat="sedang" id="ex-msp-09-01-002" hasil="0.95, 0.82">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Sebuah perusahaan farmasi menguji apakah obat baru mempercepat kesembuhan dibanding obat standar ($H_0$: efek obat baru sama saja; $H_1$: obat baru lebih efektif). Peneliti menetapkan taraf nyata $\alpha = 0{,}05$. Untuk selisih klinis tertentu, analisis perancangan uji memberikan peluang Galat Tipe II sebesar $\beta = 0{,}18$.
+
+**Ditanya.** Hitung tingkat kepercayaan ($1-\alpha$) dan daya uji ($1-\beta$), lalu jelaskan arti Galat Tipe I dan Galat Tipe II dalam kasus obat ini.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung tingkat kepercayaan dan daya uji">
+
+$$
+\begin{aligned}
+1 - \alpha &= 1 - 0{,}05 &&\text{(substitusi }\alpha = 0{,}05\text{)}\\
+  &= \boxed{0{,}95} &&\text{(kurangkan)},\\[6pt]
+1 - \beta &= 1 - 0{,}18 &&\text{(substitusi }\beta = 0{,}18\text{)}\\
+  &= \boxed{0{,}82} &&\text{(kurangkan)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Tafsirkan masing-masing kemungkinan keputusan">
+
+- **Galat Tipe I ($\alpha = 0{,}05 = 5\%$):** menyimpulkan obat baru lebih efektif padahal sebenarnya khasiatnya sama saja dengan obat standar. Akibatnya obat dipasarkan dengan klaim palsu.
+- **Tingkat kepercayaan ($1 - \alpha = 0{,}95 = 95\%$):** peluang tetap menyimpulkan obat tidak lebih efektif ketika memang benar obat itu tidak unggul.
+- **Galat Tipe II ($\beta = 0{,}18 = 18\%$):** gagal menyimpulkan obat baru lebih efektif padahal obat tersebut sebenarnya benar-benar manjur. Akibatnya penemuan obat bermanfaat terlewatkan.
+- **Daya uji ($1 - \beta = 0{,}82 = 82\%$):** peluang uji berhasil mendeteksi keampuhan obat ketika obat memang benar-benar lebih efektif.
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Jumlah peluang pada kolom $H_0$ benar adalah $0{,}05 + 0{,}95 = 1$, dan pada kolom $H_0$ salah adalah $0{,}18 + 0{,}82 = 1$.
+
+**Jawaban akhir.** Tingkat kepercayaan $0{,}95$ ($95\%$) dan daya uji $0{,}82$ ($82\%$).
+
+</Langkah>
+</Contoh>
+
+<FokusUAS judul="Pola Soal UAS MSP 2025: Menyusun Kerangka Uji Sebelum Menghitung">
+
+Pada berkas **UAS MSP 2025.xlsx**, soal pengujian hipotesis muncul sebagai studi kasus terstruktur (misalnya Soal 1a tentang Body Mass Index wanita bukan perokok dan Soal 3 tentang efek samping obat). Kunci utama agar tidak kehilangan poin di UAS adalah **tepat merumuskan $H_0/H_1$, memilih uji $Z$ vs uji $t$, serta menetapkan arah dan nilai kritis** di Langkah 1–4 sebelum menghitung angka.
+
+</FokusUAS>
+
+<Contoh judul="Bedah pra-uji Soal UAS MSP 2025 No. 1a: BMI wanita bukan perokok" tingkat="ujian" id="ex-msp-09-01-003" hasil="9, 1.8331">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Diadaptasi langsung dari **UAS MSP 2025 Soal 1a**: peneliti mengukur indeks massa tubuh (BMI) dari $n = 10$ wanita bukan perokok yang dipilih secara acak. Hasil uji normalitas memastikan data BMI berasal dari populasi normal, tetapi simpangan baku populasi ($\sigma$) tidak diketahui. Menurut kriteria WHO, seseorang dikatakan kelebihan berat badan jika BMI di atas $25\text{ kg/m}^2$. Pada taraf nyata $\alpha = 0{,}05$, peneliti ingin menguji dugaan bahwa wanita bukan perokok di awal percobaan pada umumnya kelebihan berat badan.
+
+**Ditanya.** Susun Langkah 1 sampai Langkah 4 kerangka uji hipotesisnya: rumusan $H_0$ dan $H_1$, alasan pemilihan statistik uji, derajat bebas ($\text{db}$), dan nilai kritisnya. Jelaskan pula apakah peneliti boleh mengubah arah uji menjadi dua sisi setelah melihat rataan sampel.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Rumuskan H0 dan H1 dari kata kunci 'di atas 25'">
+
+Klaim yang ingin dibuktikan adalah "umumnya kelebihan berat badan", artinya rata-rata BMI populasi **lebih besar dari $25$**. Klaim dengan tanda $>$ ini masuk ke $H_1$, sedangkan lawannya ($\le$) masuk ke $H_0$:
+
+$$
+H_0: \mu \le 25 \quad \text{melawan} \quad H_1: \mu > 25.
+$$
+
+Karena $H_1$ bertanda $>$, ini adalah **uji ekor kanan** (*upper-tail test*).
+
+</Langkah>
+<Langkah judul="Langkah 2 · Tetapkan taraf nyata dan pilih statistik uji">
+
+Taraf nyata ditetapkan $\alpha = 0{,}05$. Data merupakan variabel kuantitatif satu sampel dan sasarannya parameter rataan $\mu$. Karena simpangan baku populasi **$\sigma$ tidak diketahui** dan populasi diketahui **berdistribusi normal**, statistik uji yang tepat adalah **uji-$t$ satu sampel** ($t_{\text{hitung}} = \frac{\bar{X} - 25}{S / \sqrt{n}}$).
+
+</Langkah>
+<Langkah judul="Langkah 3 · Hitung derajat bebas dan tentukan nilai kritis t">
+
+Untuk uji-$t$ satu sampel, derajat bebasnya adalah:
+
+$$
+\begin{aligned}
+\text{db} &= n - 1 &&\text{(rumus derajat bebas satu sampel)}\\
+  &= 10 - 1 &&\text{(substitusi }n = 10\text{)}\\
+  &= \boxed{9} &&\text{(kurangkan)}.
+\end{aligned}
+$$
+
+Karena uji ekor kanan dengan $\alpha = 0{,}05$ pada $\text{db} = 9$, seluruh luas penolakan $0{,}05$ diletakkan di ekor kanan. Dari tabel $t$ (baris $\text{db} = 9$, kolom luas ekor atas $0{,}05$), diperoleh batas kritis:
+
+$$
+t_{\text{kritis}} = t_{0{,}05;\,9} = \boxed{1{,}8331}.
+$$
+
+Aturan keputusannya: tolak $H_0$ jika $t_{\text{hitung}} > 1{,}8331$; jika tidak, gagal menolak $H_0$.
+
+</Langkah>
+<Langkah judul="Langkah 4 · Cek dan etika (larangan data snooping)">
+
+**Cek etika.** Peneliti **tidak boleh** mengubah uji satu sisi menjadi dua sisi (atau mengganti $\alpha$) setelah melihat nilai $\bar{X}$ dari sampel. Tindakan memilih arah uji atau $\alpha$ berdasarkan data yang sudah dilihat disebut *data snooping* dan melanggar etika statistika (hlm. 50).
+
+**Cek hitungan.** Nilai $\text{db} = 9$ lebih kecil satu dari $n = 10$, dan $t_{0{,}05;\,9} = 1{,}8331$ sedikit lebih besar dari $z_{0{,}05} = 1{,}645$ karena sebaran $t$ berekor lebih tebal pada sampel kecil.
+
+**Jawaban akhir.** $H_0: \mu \le 25$, $H_1: \mu > 25$ (uji-$t$ ekor kanan), $\text{db} = 9$, dan $t_{\text{kritis}} = 1{,}8331$. Mengubah desain uji setelah melihat data dilarang (*data snooping*).
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Menulis statistik sampel di dalam hipotesis.** Menuliskan $H_0: \bar{X} = 50$ atau $H_1: \bar{X} \ne 50$.
+
+</Salah>
+<Benar>
+
+**Selalu gunakan parameter populasi.** Hipotesis menguji nilai populasi yang tidak diketahui, sehingga wajib ditulis dengan $\mu$ (rataan) atau $\pi$ (proporsi), misalnya $H_0: \mu = 50$ dan $H_1: \mu \ne 50$.
+
+</Benar>
+
+<Salah>
+
+**Menaruh tanda sama dengan di $H_1$ atau tanda $\ne$ di $H_0$.** Misalnya menulis $H_0: \mu \ne 25$ dan $H_1: \mu = 25$.
+
+</Salah>
+<Benar>
+
+**$H_0$ wajib memuat $=$, $\le$, atau $\ge$.** Pernyataan kesamaan atau status awal selalu diletakkan di $H_0$, sedangkan tanda $\ne$, $>$, atau $<$ selalu masuk ke $H_1$.
+
+</Benar>
+
+<Salah>
+
+**Menyamakan "gagal menolak $H_0$" dengan "membuktikan $H_0$ benar".** Menyimpulkan bahwa bukti sampel sudah membuktikan $H_0$ pasti benar $100\%$.
+
+</Salah>
+<Benar>
+
+**Pahami makna gagal tolak $H_0$.** Gagal menolak $H_0$ hanya berarti bukti sampel belum cukup kuat untuk membantah $H_0$ pada taraf nyata $\alpha$ yang dipilih, masih ada kemungkinan Galat Tipe II ($\beta$).
+
+</Benar>
+
+<Salah>
+
+**Lupa membelah $\alpha$ pada uji dua sisi.** Menggunakan luas ekor kanan $0{,}05$ padahal hipotesis alternatifnya $H_1: \mu \ne \mu_0$.
+
+</Salah>
+<Benar>
+
+**Cocokkan pembagian $\alpha$ dengan $H_1$.** Jika $H_1$ memakai tanda $\ne$, bagi dua $\alpha$ menjadi $\frac{\alpha}{2}$ di masing-masing ekor. Gunakan $\alpha$ utuh di satu ekor hanya bila $H_1$ memakai $>$ atau $<$.
+
+</Benar>
+
+<Salah>
+
+**Mengganti arah uji atau $\alpha$ setelah melihat data sampel.** Melihat $\bar{X}$ lebih kecil dari $\mu_0$ lalu buru-buru mengubah $H_1: \mu \ne \mu_0$ menjadi $H_1: \mu < \mu_0$ supaya signifikan.
+
+</Salah>
+<Benar>
+
+**Tetapkan $H_0$, $H_1$, dan $\alpha$ sebelum mengolah data.** Mengubah arah uji atau taraf nyata setelah mengintip hasil sampel adalah *data snooping* dan membuat peluang Galat Tipe I melampaui batas $\alpha$ yang dilaporkan.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Pengujian hipotesis** menilai apakah data sampel cukup kuat untuk menolak anggapan awal tentang parameter populasi ($H_0$) demi mendukung dugaan alternatif ($H_1$).
+- **$H_0$** selalu memakai parameter populasi ($\mu$ atau $\pi$) dan memuat tanda $=$, $\le$, atau $\ge$; **$H_1$** memuat $\ne$ (dua sisi), $>$ (ekor kanan), atau $<$ (ekor kiri).
+- **Galat Tipe I ($\alpha$)** terjadi bila menolak $H_0$ yang benar; **Galat Tipe II ($\beta$)** terjadi bila gagal menolak $H_0$ yang salah. **Daya uji** adalah $1 - \beta$.
+- **Tujuh langkah uji hipotesis:** (1) $H_0$ dan $H_1$, (2) $\alpha$, (3) statistik uji dan alasannya, (4) daerah kritis dan nilai kritis, (5) hitung statistik uji, (6) keputusan, (7) kesimpulan kontekstual.
+
+$$
+\text{Tingkat kepercayaan} = 1 - \alpha, \qquad \text{Daya uji} = 1 - \beta, \qquad Z = \frac{\bar{X}-\mu_0}{\sigma/\sqrt{n}}, \qquad t = \frac{\bar{X}-\mu_0}{S/\sqrt{n}}.
+$$
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="09-uji-hipotesis-satu-sampel" subbab="konsep-dan-prosedur-pengujian" />

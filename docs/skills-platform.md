@@ -1,0 +1,18 @@
+# Skill platform Portal Belajar
+
+Skill berikut tersedia di `.agents/skills`. Gunakan sesuai tugas dan aturan proyek di [AGENTS.md](../AGENTS.md). Panduan aksesibilitas ada di [web-design-guidelines](../.agents/skills/web-design-guidelines/SKILL.md).
+
+| Skill | Gunakan untuk | Berkas | Lisensi | Sumber pada commit tetap |
+| --- | --- | ---: | --- | --- |
+| [supabase](../.agents/skills/supabase/SKILL.md) | Integrasi Supabase, sesi SSR, dan konfigurasi akses | 5 | [MIT](../.agents/skills/supabase/LICENSE) | [supabase/agent-skills](https://github.com/supabase/agent-skills/tree/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase) |
+| [supabase-postgres-best-practices](../.agents/skills/supabase-postgres-best-practices/SKILL.md) | Desain skema PostgreSQL, indeks, RLS, dan optimasi kueri | 37 | [MIT](../.agents/skills/supabase-postgres-best-practices/LICENSE) | [supabase/agent-skills](https://github.com/supabase/agent-skills/tree/c9be0e931b7930f7d02126d04774d904c381e7d7/skills/supabase-postgres-best-practices) |
+| [docker-project-foundations](../.agents/skills/docker-project-foundations/SKILL.md) | Struktur proyek dan Dockerfile untuk build peti kemas | 11 | [Apache-2.0](../.agents/skills/docker-project-foundations/LICENSE) | [docker/skills](https://github.com/docker/skills/tree/19943770ff36bcc38582d7df221e9c3679072705/skills/docker-project-foundations) |
+| [docker-build-strategies](../.agents/skills/docker-build-strategies/SKILL.md) | Strategi build multi-stage, cache, dan image | 13 | [Apache-2.0](../.agents/skills/docker-build-strategies/LICENSE) | [docker/skills](https://github.com/docker/skills/tree/19943770ff36bcc38582d7df221e9c3679072705/skills/docker-build-strategies) |
+| [next-bundle-optimizer](../.agents/skills/next-bundle-optimizer/SKILL.md) | Analisis ukuran dan sumber bundel Next.js | 5 | [MIT](../.agents/skills/next-bundle-optimizer/LICENSE) | [vercel/next.js](https://github.com/vercel/next.js/tree/b21ccf2babd93895829ae67b865011a323bce0b8/skills/next-bundle-optimizer) |
+| [git-commit](../.agents/skills/git-commit/SKILL.md) | Menyiapkan pesan commit dan memeriksa perubahan yang akan dicatat | 2 | [MIT](../.agents/skills/git-commit/LICENSE) | [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/c6c7ee0fccacd621aa968a4aa2a486caafe6e794/skills/git-commit) |
+| [github-actions-efficiency](../.agents/skills/github-actions-efficiency/SKILL.md) | Meninjau cache, penggunaan runner, dan waktu eksekusi workflow | 6 | [MIT](../.agents/skills/github-actions-efficiency/LICENSE) | [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/c6c7ee0fccacd621aa968a4aa2a486caafe6e794/skills/github-actions-efficiency) |
+| [architecture-blueprint-generator](../.agents/skills/architecture-blueprint-generator/SKILL.md) | Memetakan arsitektur dan batas komponen portal | 2 | [MIT](../.agents/skills/architecture-blueprint-generator/LICENSE) | [github/awesome-copilot](https://github.com/github/awesome-copilot/tree/c6c7ee0fccacd621aa968a4aa2a486caafe6e794/skills/architecture-blueprint-generator) |
+
+Setiap folder disalin utuh sesuai daftar berkas GitHub pada commit di tabel. Salinan lisensi repositori ikut disimpan sebagai `LICENSE` di setiap folder. Isi 81 berkas diverifikasi dengan `git hash-object --no-filters` terhadap SHA blob GitHub. Instalasi ini menyalin panduan, referensi, templat, dan skrip pendukung. Skrip bawaan, contoh Docker, dan alur kerja GitHub tersedia untuk ditinjau sebelum digunakan.
+
+`next-bundle-optimizer` berasal dari cabang canary Next.js. Cocokkan opsi analisis dengan versi yang terpasang di proyek sebelum menjalankannya. Tindakan penulisan ke GitHub seperti membuat commit atau mengirim laporan umpan balik Supabase tetap mengikuti instruksi pemilik proyek.
