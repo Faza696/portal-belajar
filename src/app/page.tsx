@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import {
-  ArrowRight, BookOpen, CheckCircle2, ChevronDown, ChevronRight,
+  ArrowRight, BookOpen, CheckCircle2, ChevronDown,
   GraduationCap, KeyRound, Lightbulb, ListChecks, QrCode, Upload,
 } from 'lucide-react';
 import { SiteHeader } from '@/components/ui/site-header';
@@ -54,6 +54,16 @@ export default function Home() {
     };
   });
 
+  // For Ruang Statistika (3 courses), highlight MSP as a full-width horizontal lead feature
+  // and pair Kalkulus I + Aljabar Linear side-by-side for dynamic editorial rhythm.
+  const featuredCourse =
+    SITE === 'statistika'
+      ? courseSummaries.find((course) => course.slug === 'msp') ?? null
+      : null;
+  const secondaryCourses = featuredCourse
+    ? courseSummaries.filter((course) => course.slug !== featuredCourse.slug)
+    : courseSummaries;
+
   const highlights = [
     {
       tone: 'emerald' as const,
@@ -64,7 +74,7 @@ export default function Home() {
     {
       tone: 'blue' as const,
       Icon: ListChecks,
-      title: 'Bank latihan soal auto-cek',
+      title: 'Latihan soal auto-cek',
       body: 'Pilihan ganda, isian numerik, dan benar-salah dengan koreksi instan, petunjuk bertahap, dan ulang soal salah.',
     },
     {
@@ -73,7 +83,7 @@ export default function Home() {
       title: hasUas ? 'Terarah ke persiapan UAS' : 'Siap evaluasi ujian',
       body: hasUas
         ? `Peta ${totalUasChapters} bab sesudah UTS, penanda topik yang sering keluar, dan adaptasi arsip soal UAS tahun lalu.`
-        : 'Seluruh bab dan latihan tersusun berurutan dengan pencatatan progres otomatis untuk review sebelum ujian.',
+        : 'Seluruh bab dan latihan tersusun berurutan dengan pencatatan progres otomatis sebelum ujian.',
     },
   ];
 
@@ -82,19 +92,19 @@ export default function Home() {
       num: '1',
       Icon: QrCode,
       title: `Scan QRIS ${price}`,
-      body: 'Bayar sekali di halaman pembelian.',
+      body: 'Selesaikan transfer sekali bayar di halaman pembelian.',
     },
     {
       num: '2',
       Icon: Upload,
       title: 'Unggah bukti bayar',
-      body: 'Kode akses dikirim langsung ke email.',
+      body: 'Verifikasi cepat, kode akses dikirim langsung ke email.',
     },
     {
       num: '3',
       Icon: BookOpen,
       title: `Buka ${site.courses.length} mata kuliah`,
-      body: 'Masuk dan mulai baca semua materi.',
+      body: 'Masuk dengan kode dan baca seluruh catatan serta latihan.',
     },
   ];
 
@@ -102,7 +112,7 @@ export default function Home() {
     <>
       <SiteHeader variant="landing" />
       <main id="konten-utama" className={styles.landing}>
-        {/* 1. Signature Deep Forest Emerald Hero + Clean Mascot */}
+        {/* 1. Editorial Warm Hero + Expressive Deep Emerald Arch Stage for Mascot */}
         <section className={styles.heroSection} aria-labelledby="portal-title">
           <div className={`shell ${styles.heroGrid}`}>
             <div className={styles.heroCopy}>
@@ -139,7 +149,9 @@ export default function Home() {
               </p>
             </div>
 
-            <div className={styles.heroMascotWrap}>
+            <div className={styles.heroStage}>
+              <div className={styles.heroArch} aria-hidden="true" />
+              <div className={styles.heroAccentDisk} aria-hidden="true" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/home/mascot-hero.png"
@@ -155,30 +167,30 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 2. Warm Editorial Value Band (Asymmetric Split — Zero Cards) */}
+        {/* 2. Open Editorial Value Columns (No Boxes, Color-Keyed Top Rules) */}
         <section id="keunggulan" className={styles.valueBand} aria-labelledby="keunggulan-title">
-          <div className={`shell ${styles.valueSplit}`}>
-            <div className={styles.valueIntro}>
+          <div className="shell">
+            <div className={styles.valueLeadRow}>
               <h2 id="keunggulan-title">
-                Dirancang khusus buat ritme belajar mahasiswa {SITE === 'statistika' ? 'statistika' : 'kuliah'}.
+                Dirancang buat ritme belajar mahasiswa {SITE === 'statistika' ? 'statistika' : 'kuliah'}.
               </h2>
               <p>
-                Bukan sekadar ringkasan slide dosen—setiap subbab disusun agar kamu paham logika di balik rumus sebelum masuk ke latihan.
+                Bukan sekadar ringkasan slide dosen—setiap subbab dibangun supaya kamu paham logika di balik rumus sebelum mengerjakan soal.
               </p>
             </div>
 
-            <ul className={styles.valueList}>
+            <ul className={styles.valueColumns}>
               {highlights.map((item) => {
                 const Icon = item.Icon;
                 return (
-                  <li key={item.title} className={styles.valueItem}>
-                    <span className={styles.valueIcon} data-tone={item.tone} aria-hidden="true">
-                      <Icon size={20} />
-                    </span>
-                    <div className={styles.valueText}>
+                  <li key={item.title} className={styles.valueCol} data-tone={item.tone}>
+                    <div className={styles.valueColHead}>
+                      <span className={styles.valueIcon} data-tone={item.tone} aria-hidden="true">
+                        <Icon size={19} />
+                      </span>
                       <h3>{item.title}</h3>
-                      <p>{item.body}</p>
                     </div>
+                    <p>{item.body}</p>
                   </li>
                 );
               })}
@@ -186,116 +198,151 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 3. Featured Course Catalog (Crisp White Band + Real 2D Vector Icons) */}
+        {/* 3. Dynamic Editorial Course Showcase (1 Wide Spotlight + 2 Tinted Pair) */}
         <section id="mata-kuliah" className={styles.catalogBand} aria-labelledby="matkul-title">
           <div className="shell">
             <header className={styles.catalogHead}>
-              <div>
-                <h2 id="matkul-title">Semua mata kuliah terbuka dalam satu akses.</h2>
-                <p>
-                  Tidak dijual terpisah per bab. Satu kode langsung membuka catatan kuliah, contoh pembahasan, dan latihan di bawah ini.
-                </p>
-              </div>
-              <Link className={styles.catalogInlineCta} href="/beli">
-                <span>Lihat cara beli ({price})</span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
+              <h2 id="matkul-title">Semua mata kuliah terbuka dalam satu akses.</h2>
+              <p>
+                Tidak dijual terpisah per bab. Satu kode langsung membuka catatan, pembahasan contoh, dan bank latihan di bawah ini.
+              </p>
             </header>
 
-            <div className={styles.courseGrid}>
-              {courseSummaries.map((course) => (
-                <article key={course.slug} className={styles.courseCard} data-color={course.color}>
-                  <div className={styles.courseStage} data-color={course.color}>
-                    {course.iconAsset ? (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
-                        src={course.iconAsset.src}
-                        alt={course.iconAsset.alt}
-                        width={course.iconAsset.width}
-                        height={course.iconAsset.height}
-                        className={styles.courseIconImg}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    ) : (
-                      <span className={styles.courseFallbackIcon} aria-hidden="true">
-                        <BookOpen size={44} />
-                      </span>
-                    )}
+            {/* Full-width Horizontal Spotlight for MSP (Primary Core Course) */}
+            {featuredCourse && (
+              <article className={styles.spotlightCourse} data-color={featuredCourse.color}>
+                <div className={styles.spotlightArt}>
+                  {featuredCourse.iconAsset && (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={featuredCourse.iconAsset.src}
+                      alt={featuredCourse.iconAsset.alt}
+                      width={featuredCourse.iconAsset.width}
+                      height={featuredCourse.iconAsset.height}
+                      className={styles.spotlightImg}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  )}
+                </div>
+
+                <div className={styles.spotlightBody}>
+                  <div className={styles.spotlightMeta}>
+                    <h3>{featuredCourse.title}</h3>
+                    <span className={styles.courseMetaText} data-color={featuredCourse.color}>
+                      {featuredCourse.totalChapters} bab &middot; {featuredCourse.uasCount} fokus UAS
+                    </span>
                   </div>
 
-                  <div className={styles.courseBody}>
-                    <h3>{course.title}</h3>
-                    {course.totalChapters > 0 && (
-                      <span className={styles.courseCountPill} data-color={course.color}>
-                        {course.totalChapters} bab{course.uasCount > 0 ? ` · ${course.uasCount} UAS` : ''}
-                      </span>
-                    )}
+                  <p className={styles.courseSummary}>{featuredCourse.summary}</p>
 
-                    <p className={styles.courseSummary}>{course.summary}</p>
+                  {featuredCourse.previewChapters.length > 0 && (
+                    <div className={styles.spotlightChapters}>
+                      <p className={styles.chapterHeading}>Fokus bab UAS</p>
+                      <ul className={styles.chapterInlineList} aria-label={`Cakupan bab ${featuredCourse.title}`}>
+                        {featuredCourse.previewChapters.map((chapter) => (
+                          <li key={chapter.slug}>
+                            <span className={styles.chapterNum}>Bab {chapter.number}</span>
+                            <span className={styles.chapterTitle}>{chapter.title}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </article>
+            )}
 
-                    {course.previewChapters.length > 0 && (
-                      <div className={styles.chapterBlock}>
-                        <p className={styles.chapterLabel}>
-                          {course.uasCount > 0 ? 'Sorotan bab fokus UAS' : 'Sorotan cakupan bab'}
+            {/* Asymmetric Paired Subject Panels */}
+            <div className={featuredCourse ? styles.pairedCourses : styles.multiCourses}>
+              {secondaryCourses.map((course) => (
+                <article key={course.slug} className={styles.subjectPanel} data-color={course.color}>
+                  <div className={styles.subjectTop}>
+                    <div className={styles.subjectTitleGroup}>
+                      <h3>{course.title}</h3>
+                      {course.totalChapters > 0 && (
+                        <p className={styles.courseMetaText} data-color={course.color}>
+                          {course.totalChapters} bab{course.uasCount > 0 ? ` · ${course.uasCount} fokus UAS` : ''}
                         </p>
-                        <ul className={styles.chapterList} aria-label={`Cakupan bab ${course.title}`}>
-                          {course.previewChapters.map((chapter) => (
-                            <li key={chapter.slug}>
-                              <span className={styles.chapterNum}>Bab {chapter.number}</span>
-                              <span className={styles.chapterTitle}>{chapter.title}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
+                      )}
+                    </div>
+
+                    <div className={styles.subjectArt}>
+                      {course.iconAsset ? (
+                        /* eslint-disable-next-line @next/next/no-img-element */
+                        <img
+                          src={course.iconAsset.src}
+                          alt={course.iconAsset.alt}
+                          width={course.iconAsset.width}
+                          height={course.iconAsset.height}
+                          className={styles.subjectImg}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <span className={styles.subjectFallback} aria-hidden="true">
+                          <BookOpen size={36} />
+                        </span>
+                      )}
+                    </div>
                   </div>
+
+                  <p className={styles.courseSummary}>{course.summary}</p>
+
+                  {course.previewChapters.length > 0 && (
+                    <div className={styles.chapterBlock}>
+                      <p className={styles.chapterHeading}>
+                        {course.uasCount > 0 ? 'Fokus bab UAS' : 'Cakupan bab'}
+                      </p>
+                      <ul className={styles.chapterList} aria-label={`Cakupan bab ${course.title}`}>
+                        {course.previewChapters.map((chapter) => (
+                          <li key={chapter.slug}>
+                            <span className={styles.chapterNum}>Bab {chapter.number}</span>
+                            <span className={styles.chapterTitle}>{chapter.title}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        {/* 4. Compact Horizontal QRIS Flow + Clean 2-Column FAQ */}
-        <section id="cara-beli" className={styles.activationBand} aria-labelledby="beli-title">
+        {/* 4. Open Horizontal QRIS Activation Ribbon (No Boxed Steps or Dashed Lines) */}
+        <section id="cara-beli" className={styles.qrisRibbon} aria-labelledby="beli-title">
           <div className="shell">
-            <div className={styles.activationBox}>
-              <div className={styles.activationHeader}>
-                <h2 id="beli-title">Tiga langkah cepat aktivasi lewat QRIS.</h2>
-                <Link className={styles.activationAction} href="/beli">
-                  <span>Beli akses {price}</span>
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              </div>
-
-              <ol className={styles.flowStrip}>
-                {activationSteps.map((step, index) => {
-                  const Icon = step.Icon;
-                  return (
-                    <li key={step.num} className={styles.flowStep}>
-                      <div className={styles.flowContent}>
-                        <span className={styles.flowIcon} aria-hidden="true">
-                          <Icon size={18} />
-                        </span>
-                        <div className={styles.flowText}>
-                          <strong>{step.title}</strong>
-                          <span>{step.body}</span>
-                        </div>
-                      </div>
-                      {index < activationSteps.length - 1 && (
-                        <ChevronRight size={18} className={styles.flowArrow} aria-hidden="true" />
-                      )}
-                    </li>
-                  );
-                })}
-              </ol>
+            <div className={styles.qrisHeader}>
+              <h2 id="beli-title">Aktivasi cepat lewat QRIS dalam 3 langkah.</h2>
+              <p>Bayar sekali sebesar {price}, tanpa langganan bulanan.</p>
             </div>
 
-            <div className={styles.faqSection} aria-labelledby="faq-title">
-              <div className={styles.faqHeaderCol}>
-                <h2 id="faq-title" className={styles.faqHeading}>Pertanyaan sebelum membeli</h2>
-                <p className={styles.faqLead}>Ringkasan hal penting soal pembayaran QRIS, pengiriman kode, dan masa aktif akses.</p>
-              </div>
+            <ol className={styles.qrisSteps}>
+              {activationSteps.map((step) => {
+                const Icon = step.Icon;
+                return (
+                  <li key={step.num} className={styles.qrisStep}>
+                    <div className={styles.qrisStepMark}>
+                      <span className={styles.qrisStepNum}>{step.num}</span>
+                      <span className={styles.qrisStepIcon} aria-hidden="true">
+                        <Icon size={18} />
+                      </span>
+                    </div>
+                    <h3>{step.title}</h3>
+                    <p>{step.body}</p>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </section>
+
+        {/* 5. Integrated Two-Zone Finale: FAQ (Left) + Deep Emerald Closing CTA (Right) */}
+        <section className={styles.finaleBand} aria-labelledby="faq-title">
+          <div className={`shell ${styles.finaleGrid}`}>
+            <div className={styles.faqColumn}>
+              <h2 id="faq-title" className={styles.faqHeading}>Pertanyaan sebelum membeli</h2>
 
               <div className={styles.faqList}>
                 <details open>
@@ -328,32 +375,24 @@ export default function Home() {
                 </details>
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* 5. High-Contrast Forest Emerald Closing CTA Banner */}
-        <section className={styles.closingBand} aria-labelledby="closing-cta-title">
-          <div className="shell">
-            <div className={styles.closingCard}>
-              <div className={styles.closingCopy}>
-                <h2 id="closing-cta-title">
-                  Belajar lebih tenang, runtut, dan siap hadapi ujian.
-                </h2>
-                <p>
-                  Buka seluruh catatan kuliah, latihan auto-cek, dan persiapan UAS dalam satu akses penuh tanpa biaya langganan bulanan.
-                </p>
-              </div>
-
-              <div className={styles.closingActions}>
-                <Link className={styles.heroPrimaryCta} href="/beli">
+            <aside className={styles.finaleCta} aria-labelledby="closing-cta-title">
+              <h2 id="closing-cta-title">
+                Siap belajar lebih tenang dan terarah?
+              </h2>
+              <p>
+                Buka catatan kuliah, contoh pembahasan, dan latihan auto-cek untuk seluruh mata kuliah dalam satu akses penuh.
+              </p>
+              <div className={styles.finaleActions}>
+                <Link className={styles.finalePrimaryCta} href="/beli">
                   <span>Beli akses {price}</span>
                   <ArrowRight size={18} aria-hidden="true" />
                 </Link>
-                <Link className={styles.closingSecondary} href="/masuk">
+                <Link className={styles.finaleSecondary} href="/masuk">
                   Sudah punya kode? Masuk / Cek akses
                 </Link>
               </div>
-            </div>
+            </aside>
           </div>
         </section>
       </main>
