@@ -22,7 +22,13 @@ function isLangkahNode(node: ReactNode): boolean {
   if (node.type === Langkah) return true;
   if (typeof node.type === "function") {
     const fn = node.type as { displayName?: string; name?: string };
-    return fn.displayName === "Langkah" || fn.name === "Langkah";
+    if (fn.displayName === "Langkah" || fn.name === "Langkah") return true;
+  }
+  // When MDX (Server Component) passes <Langkah> into client <Contoh>,
+  // Next.js serializes it as a lazy/client-reference element whose type is an object.
+  if (typeof node.type !== "string" && node.props && typeof node.props === "object") {
+    const props = node.props as Record<string, unknown>;
+    if (typeof props.judul === "string") return true;
   }
   return false;
 }

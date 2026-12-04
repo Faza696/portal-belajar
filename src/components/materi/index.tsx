@@ -11,13 +11,14 @@ type Konten = { children: ReactNode };
 type Berjudul = Konten & { judul?: string };
 type IconType = ComponentType<{ size?: number; "aria-hidden"?: boolean }>;
 
-function Kotak({ children, label, judul, Icon, className = "" }: Berjudul & {
+function Kotak({ children, label, judul, Icon, className = "", open = false }: Berjudul & {
   label: string;
   Icon?: IconType;
   className?: string;
+  open?: boolean;
 }) {
   return (
-    <section className={`${styles.box} ${className}`} aria-label={judul || label}>
+    <section className={`${styles.box} ${open ? styles.boxOpen : ''} ${className}`} aria-label={judul || label}>
       <div className={styles.boxHeader}>
         <span className={styles.pillHeader}>
           {Icon && <Icon size={15} aria-hidden />}
@@ -31,7 +32,7 @@ function Kotak({ children, label, judul, Icon, className = "" }: Berjudul & {
 }
 
 export const TujuanBelajar = ({ children }: Konten) => (
-  <section className={`${styles.box} ${styles.goals}`} aria-label="Tujuan belajar">
+  <section className={`${styles.box} ${styles.goals} ${styles.boxOpen}`} aria-label="Tujuan belajar">
     <div className={styles.boxHeader}>
       <span className={styles.pillHeader}>
         <Target size={15} aria-hidden />
@@ -82,15 +83,15 @@ export const Bukti = ({ judul = "Bukti atau penurunan", children }: Berjudul) =>
 );
 
 export const BahasaGampang = (props: Berjudul) => (
-  <Kotak {...props} label="Bahasa Gampang" Icon={Lightbulb} className={styles.plain} />
+  <Kotak {...props} label="Bahasa Gampang" Icon={Lightbulb} className={styles.plain} open />
 );
 
 export const KapanDipakai = (props: Berjudul) => (
-  <Kotak {...props} label="Kapan Dipakai?" Icon={Compass} className={styles.whenUsed} />
+  <Kotak {...props} label="Kapan Dipakai?" Icon={Compass} className={styles.whenUsed} open />
 );
 
 export const KamusSimbol = (props: Berjudul) => (
-  <Kotak {...props} label="Kamus Simbol" Icon={ListTree} className={styles.symbolDict} />
+  <Kotak {...props} label="Kamus Simbol" Icon={ListTree} className={styles.symbolDict} open />
 );
 
 export const FokusUAS = (props: Berjudul) => (
@@ -98,15 +99,15 @@ export const FokusUAS = (props: Berjudul) => (
 );
 
 export const Catatan = (props: Berjudul) => (
-  <Kotak {...props} label="Catatan" Icon={Info} className={styles.note} />
+  <Kotak {...props} label="Catatan" Icon={Info} className={styles.note} open />
 );
 
 export const Tips = (props: Berjudul) => (
-  <Kotak {...props} label="Tips Cepat" Icon={CheckCircle2} className={styles.tip} />
+  <Kotak {...props} label="Tips Cepat" Icon={CheckCircle2} className={styles.tip} open />
 );
 
 export const Peringatan = (props: Berjudul) => (
-  <Kotak {...props} label="Peringatan" Icon={AlertTriangle} className={styles.warning} />
+  <Kotak {...props} label="Peringatan" Icon={AlertTriangle} className={styles.warning} open />
 );
 
 export type AlurItem = {

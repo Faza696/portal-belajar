@@ -1,21 +1,41 @@
+/* Base block — light structure, no drop shadow so stacked blocks don't pile up */
 .box {
-  padding: clamp(1rem, 2.6vw, 1.4rem);
+  padding: clamp(.95rem, 2.4vw, 1.25rem);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 14px;
   background: var(--panel);
-  margin-block: 1.45rem;
+  margin-block: 1.15rem;
   min-width: 0;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 }
 .box > :first-child { margin-block-start: 0; }
 .box > :last-child { margin-block-end: 0; }
+
+/* Tier 2 (Supporting notes): flat left accent bar + soft tint, no full card border or pill chrome */
+.boxOpen {
+  border: 0;
+  border-inline-start: 3.5px solid var(--primary);
+  border-radius: 3px 12px 12px 3px;
+  background: var(--panel-subtle);
+  box-shadow: none;
+  padding: clamp(.85rem, 2.2vw, 1.1rem) clamp(.95rem, 2.4vw, 1.25rem);
+}
+
+.boxOpen .pillHeader {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: .74rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
 
 .boxHeader {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: .45rem .7rem;
-  margin-bottom: .75rem;
+  gap: .4rem .65rem;
+  margin-bottom: .55rem;
 }
 
 .pillHeader {
@@ -52,41 +72,48 @@
 /* Tujuan belajar */
 .goals {
   background: #f0fdfa;
-  border-color: #99f6e4;
-  border-inline-start: 4px solid #0d9488;
+  border-inline-start-color: #0d9488;
   --pill-bg: #ccfbf1;
   --pill-fg: #0f766e;
   --pill-border: #99f6e4;
 }
 :global(.dark) .goals {
   background: rgba(13, 148, 136, 0.11);
-  border-color: rgba(45, 212, 191, 0.25);
   border-inline-start-color: #2dd4bf;
   --pill-bg: rgba(13, 148, 136, 0.24);
   --pill-fg: #5eead4;
   --pill-border: rgba(45, 212, 191, 0.35);
 }
 
-/* Definisi & Teorema */
+/* Tier 1 (Core concepts): Definisi & Teorema — structured surface + crisp top accent bar */
 .definition {
-  background: var(--panel);
-  border-color: var(--border);
-  border-inline-start: 4px solid var(--primary);
-  --pill-bg: color-mix(in srgb, var(--primary) 12%, var(--panel));
+  background: #f8fafc;
+  border-color: color-mix(in srgb, var(--primary) 24%, var(--border));
+  border-top: 3.5px solid var(--primary);
+  --pill-bg: color-mix(in srgb, var(--primary) 13%, var(--panel));
   --pill-fg: var(--primary-deep);
+  --pill-border: color-mix(in srgb, var(--primary) 26%, transparent);
+}
+:global(.dark) .definition {
+  background: rgba(15, 23, 42, 0.55);
+  border-color: rgba(45, 212, 191, 0.24);
+  border-top-color: #2dd4bf;
+  --pill-bg: rgba(13, 148, 136, 0.22);
+  --pill-fg: #5eead4;
+  --pill-border: rgba(45, 212, 191, 0.32);
 }
 .theorem {
   background: #f5f3ff;
   border-color: #ddd6fe;
-  border-inline-start: 4px solid #7c3aed;
+  border-top: 3.5px solid #7c3aed;
   --pill-bg: #ede9fe;
   --pill-fg: #6d28d9;
   --pill-border: #ddd6fe;
 }
 :global(.dark) .theorem {
   background: rgba(124, 58, 237, 0.11);
-  border-color: rgba(167, 139, 250, 0.25);
-  border-inline-start-color: #a78bfa;
+  border-color: rgba(167, 139, 250, 0.28);
+  border-top-color: #a78bfa;
   --pill-bg: rgba(124, 58, 237, 0.25);
   --pill-fg: #c4b5fd;
   --pill-border: rgba(167, 139, 250, 0.35);
@@ -143,37 +170,47 @@
 
 .formulaBody :global(.katex-display) {
   padding: 1.15rem 1.25rem;
-  margin-block: .35rem 1.1rem;
-  border-radius: 14px;
-  border: 1.5px solid color-mix(in srgb, var(--primary) 26%, var(--border));
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 14px -10px rgba(15, 23, 42, 0.15);
+  margin-block: .25rem 1rem;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--border));
+  background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
   text-align: center;
-  font-size: 1.12em;
+  font-size: 1.18em;
 }
 :global(.dark) .formulaBody :global(.katex-display) {
-  background: rgba(15, 23, 42, 0.72);
-  border-color: rgba(45, 212, 191, 0.28);
-  box-shadow: none;
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(45, 212, 191, 0.3);
 }
 
-/* Symbol / notation legend rows inside <Rumus> */
+/* Symbol / notation legend rows inside <Rumus> — clean divided list (no nested boxed cards) */
 .formulaBody ul {
   list-style: none;
-  margin-block: .65rem 0;
-  padding-inline-start: 0;
+  margin-block: .5rem 0;
+  padding-inline-start: 0 !important;
   display: grid;
-  gap: .5rem;
+  gap: 0;
+  border-top: 1px solid var(--border);
 }
 .formulaBody ul > li {
   position: relative;
-  padding: .6rem .85rem .6rem 1rem;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  border-inline-start: 3px solid color-mix(in srgb, var(--primary) 55%, var(--border));
-  background: var(--paper);
+  padding: .55rem .25rem .55rem .95rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
   font-size: .94rem;
   line-height: 1.6;
+}
+.formulaBody ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.02rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--primary);
+}
+.formulaBody ul > li:last-child {
+  border-bottom: 0;
+  padding-bottom: .15rem;
 }
 .formulaBody ul > li > p {
   margin: 0;
@@ -202,7 +239,7 @@
 .flowGrid {
   list-style: none;
   margin: .3rem 0 0;
-  padding: 0;
+  padding: 0 !important;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr));
   gap: .65rem;
@@ -367,11 +404,11 @@
   --pill-border: rgba(52, 211, 153, 0.35);
 }
 
-/* 3. FokusUAS — Amber / Orange */
+/* 3. FokusUAS — Amber / Orange (Core exam callout: top bar, no left corner hook) */
 .uasBox {
   background: #fffbeb;
   border-color: #fde68a;
-  border-inline-start: 4px solid #d97706;
+  border-top: 3.5px solid #d97706;
   --pill-bg: #fef3c7;
   --pill-fg: #b45309;
   --pill-border: #fcd34d;
@@ -379,25 +416,25 @@
 :global(.dark) .uasBox {
   background: rgba(217, 119, 6, 0.13);
   border-color: rgba(251, 191, 36, 0.28);
-  border-inline-start-color: #f59e0b;
+  border-top-color: #f59e0b;
   --pill-bg: rgba(217, 119, 6, 0.26);
   --pill-fg: #fcd34d;
   --pill-border: rgba(251, 191, 36, 0.35);
 }
 
-/* 4. KesalahanUmum — Spacious Paired Comparison Rows */
+/* 4. KesalahanUmum — Clean outer container with top accent (prevents nested left-bar clutter) */
 .mistakesWrap {
   background: #fffbeb;
   border-color: #fed7aa;
-  border-inline-start: 4px solid #ea580c;
+  border-top: 3.5px solid #ea580c;
   --pill-bg: #ffedd5;
   --pill-fg: #c2410c;
   --pill-border: #fdba74;
 }
 :global(.dark) .mistakesWrap {
-  background: rgba(234, 88, 12, 0.1);
-  border-color: rgba(251, 146, 60, 0.28);
-  border-inline-start-color: #fb923c;
+  background: rgba(234, 88, 12, 0.09);
+  border-color: rgba(251, 146, 60, 0.26);
+  border-top-color: #fb923c;
   --pill-bg: rgba(234, 88, 12, 0.25);
   --pill-fg: #fdba74;
   --pill-border: rgba(251, 146, 60, 0.35);
@@ -739,16 +776,37 @@
 .examplePrompt .step {
   margin-block: 0;
   background: var(--paper);
+  border: 0;
+  border-inline-start: 3px solid var(--border-strong);
+  border-radius: 3px 10px 10px 3px;
+  padding: .8rem 1rem;
+}
+.examplePrompt .stepLabel {
+  color: var(--muted);
+  text-transform: uppercase;
+  font-size: .75rem;
+  letter-spacing: .04em;
+}
+.example :global(table) {
+  margin-block: .65rem !important;
+  width: auto;
+  min-width: min(100%, 20rem);
+  max-width: 100%;
   border: 1px solid var(--border);
-  border-inline-start: 3.5px solid var(--border-strong);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.example :global(th),
+.example :global(td) {
+  padding: .42rem .75rem !important;
 }
 
 .solutionSteps {
-  margin-top: 1.05rem;
-  padding-top: 1rem;
+  margin-top: .95rem;
+  padding-top: .9rem;
   border-top: 1px dashed var(--border-strong);
   display: grid;
-  gap: .85rem;
+  gap: .75rem;
 }
 
 .solutionStepItem {
@@ -782,12 +840,12 @@
 }
 
 .step {
-  margin-block: .6rem;
-  padding: .9rem 1.05rem;
-  border-radius: 13px;
+  margin-block: .55rem;
+  padding: .8rem 1rem;
+  border-radius: 3px 12px 12px 3px;
   background: color-mix(in srgb, var(--primary) 4%, var(--panel));
-  border: 1px solid color-mix(in srgb, var(--primary) 16%, var(--border));
-  border-inline-start: 3.5px solid var(--primary);
+  border: 0;
+  border-inline-start: 3px solid var(--primary);
 }
 .solutionStepWrap .step { margin-block: 0; }
 .stepBody > :first-child { margin-block-start: 0; }
@@ -810,19 +868,19 @@
 .legacyExampleBody > :first-child { margin-top: 0; }
 .legacyExampleBody > :last-child { margin-bottom: 0; }
 
-/* Interactive CekPaham card */
+/* Interactive CekPaham card — clearly interactive tier */
 .checkCard {
   background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 100%);
-  border: 1.5px dashed #5eead4;
-  border-inline-start: 4px solid #0d9488;
+  border: 1px solid #99f6e4;
+  border-top: 3.5px solid #0d9488;
   --pill-bg: #ccfbf1;
   --pill-fg: #0f766e;
   --pill-border: #99f6e4;
 }
 :global(.dark) .checkCard {
   background: linear-gradient(180deg, rgba(13, 148, 136, 0.14) 0%, rgba(17, 24, 39, 0.9) 100%);
-  border-color: rgba(45, 212, 191, 0.35);
-  border-inline-start-color: #2dd4bf;
+  border-color: rgba(45, 212, 191, 0.3);
+  border-top-color: #2dd4bf;
   --pill-bg: rgba(13, 148, 136, 0.28);
   --pill-fg: #5eead4;
 }
@@ -854,16 +912,15 @@
 }
 
 .checkAnswer {
-  margin-top: .95rem;
-  padding: .9rem 1rem;
-  border-radius: 12px;
+  margin-top: .85rem;
+  padding: .8rem .95rem;
+  border-radius: 3px 10px 10px 3px;
   background: #ecfdf5;
-  border: 1px solid #a7f3d0;
-  border-inline-start: 4px solid #059669;
+  border: 0;
+  border-inline-start: 3.5px solid #059669;
 }
 :global(.dark) .checkAnswer {
   background: rgba(5, 150, 105, 0.14);
-  border-color: rgba(52, 211, 153, 0.3);
   border-inline-start-color: #34d399;
 }
 .checkAnswerTag {
@@ -887,7 +944,7 @@
 .summaryBox {
   background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);
   border-color: #99f6e4;
-  border-inline-start: 4px solid #059669;
+  border-top: 3.5px solid #059669;
   --pill-bg: #d1fae5;
   --pill-fg: #047857;
   --pill-border: #a7f3d0;
@@ -895,7 +952,7 @@
 :global(.dark) .summaryBox {
   background: linear-gradient(135deg, rgba(5, 150, 105, 0.14) 0%, rgba(15, 23, 42, 0.85) 100%);
   border-color: rgba(52, 211, 153, 0.28);
-  border-inline-start-color: #34d399;
+  border-top-color: #34d399;
   --pill-bg: rgba(5, 150, 105, 0.25);
   --pill-fg: #6ee7b7;
 }
