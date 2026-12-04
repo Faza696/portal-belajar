@@ -65,9 +65,9 @@ export const CHAPTERS: Readonly<Record<string, readonly ChapterMeta[]>> = {
     {
       slug: '03-kombinasi-pembangun-dan-basis',
       number: 3,
-      title: 'Kombinasi Linier, Span & Basis',
+      title: 'Kombinasi Linear, Span & Basis',
       ujian: 'uas',
-      uasTopics: 'Kombinasi linier, span, bebas/bergantung linier, basis, & dimensi (termasuk pola Kuis II).',
+      uasTopics: 'Kombinasi linear, span, bebas/bergantung linear, basis, & dimensi (termasuk pola Kuis II).',
     },
     {
       slug: '04-ruang-terkait-matriks',

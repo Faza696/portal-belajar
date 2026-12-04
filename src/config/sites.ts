@@ -12,9 +12,9 @@ export const SITES = {
       },
       {
         slug: 'aljabar-linier',
-        title: 'Aljabar Linier',
+        title: 'Aljabar Linear',
         color: 'violet',
-        summary: 'Pendalaman ruang vektor, kombinasi linier dan basis, rank serta nullitas matriks, hingga transformasi linear dan nilai eigen.',
+        summary: 'Pendalaman ruang vektor, kombinasi linear dan basis, rank serta nullitas matriks, hingga transformasi linear dan nilai eigen.',
       },
       {
         slug: 'msp',
