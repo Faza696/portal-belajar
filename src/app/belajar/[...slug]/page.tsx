@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { BookOpen, Clock, Flame } from 'lucide-react';
+import { BookOpen, Clock, Flame, ListChecks, ArrowRight } from 'lucide-react';
 import type { MDXComponents } from 'mdx/types';
 import defaultComponents from 'fumadocs-ui/mdx';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
@@ -93,7 +93,16 @@ export default async function Material({ params }: Params) {
                 <strong>Selesai mempelajari subbab ini?</strong>
                 <span>Tandai selesai agar progres belajarmu tercatat di dashboard.</span>
               </div>
-              <MarkRead path={page.url} site={SITE} />
+              <div className="reader-completion-actions">
+                <MarkRead path={page.url} site={SITE} />
+                {course && (
+                  <Link href={`/latihan/${course.slug}`} className="reader-completion-practice">
+                    <ListChecks size={15} aria-hidden />
+                    <span>Latihan {course.title}</span>
+                    <ArrowRight size={14} aria-hidden />
+                  </Link>
+                )}
+              </div>
             </div>
           </DocsBody>
         </div>

@@ -17,6 +17,7 @@ export function SiteHeader({ variant = 'app' }: { variant?: 'app' | 'landing' })
             <a className="nav-anchor-landing" href="#keunggulan">Keunggulan</a>
             <a className="nav-anchor-landing" href="#mata-kuliah">Mata Kuliah</a>
             <a className="nav-anchor-landing" href="#cara-beli">Cara Beli</a>
+            <Link className="nav-learn-landing" href="/belajar">Belajar</Link>
             <Link className="nav-login-landing" href="/masuk">Masuk</Link>
             <Link className="nav-cta-landing" href="/beli">Beli Akses</Link>
             <ThemeButton />

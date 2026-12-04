@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import {
   ArrowRight, BookOpen, CheckCircle2, ChevronDown,
-  GraduationCap, KeyRound, Lightbulb, ListChecks, QrCode, Upload,
+  Flame, GraduationCap, KeyRound, Lightbulb, ListChecks, QrCode, Upload,
 } from 'lucide-react';
 import { SiteHeader } from '@/components/ui/site-header';
 import { CHAPTERS, getUasChapters } from '@/config/curriculum';
@@ -144,7 +144,14 @@ export default function Home() {
                 <span>
                   Sekali bayar via QRIS &middot; {site.courses.length} mata kuliah
                   {totalChapters > 0 ? ` (${totalChapters} bab)` : ''}
-                  {hasUas ? ` · ${totalUasChapters} fokus UAS` : ''}
+                  {hasUas ? (
+                    <>
+                      {' · '}
+                      <Link href="/uas" className={styles.heroFootnoteLink}>
+                        {totalUasChapters} fokus UAS
+                      </Link>
+                    </>
+                  ) : ''}
                 </span>
               </p>
             </div>
@@ -252,6 +259,21 @@ export default function Home() {
                 </div>
               </article>
             )}
+
+            {/* Bridge row: clear next-step actions toward the study dashboard & UAS map */}
+            <div className={styles.catalogLinks}>
+              <Link className={styles.catalogLink} href="/belajar">
+                <BookOpen size={15} aria-hidden="true" />
+                <span>Lanjutkan di dashboard belajar</span>
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
+              {hasUas && (
+                <Link className={styles.catalogLinkUas} href="/uas">
+                  <Flame size={14} aria-hidden="true" />
+                  <span>Jalur cepat UAS</span>
+                </Link>
+              )}
+            </div>
 
             {/* Asymmetric Paired Subject Panels */}
             <div className={featuredCourse ? styles.pairedCourses : styles.multiCourses}>

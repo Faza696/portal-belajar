@@ -326,9 +326,21 @@
 .reader-page {
   color: var(--ink);
   max-width: 56rem;
-  gap: 1.5rem;
-  padding-top: clamp(1rem, 2.5vw, 1.75rem) !important;
-  padding-bottom: clamp(2.5rem, 5vw, 4rem) !important;
+  gap: 1.25rem;
+  padding-top: clamp(.9rem, 2vw, 1.5rem) !important;
+  padding-bottom: clamp(2rem, 4.5vw, 3.25rem) !important;
+}
+
+/* Smooth cross-page entrance on the changing DocsPage (opacity/transform only — no layout shift) */
+@media (prefers-reduced-motion: no-preference) {
+  .reader-page {
+    animation: reader-enter 260ms ease-out both;
+  }
+
+  @keyframes reader-enter {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: none; }
+  }
 }
 
 .reader-card {
@@ -342,8 +354,8 @@
 
 .reader-intro {
   border-block-end: 1px solid var(--border);
-  padding-block-end: clamp(1.15rem, 3vw, 1.75rem);
-  margin-block-end: clamp(1.5rem, 3.2vw, 2.25rem);
+  padding-block-end: clamp(1rem, 2.6vw, 1.5rem);
+  margin-block-end: clamp(1.25rem, 2.8vw, 1.85rem);
 }
 
 .reader-crumb ol {
@@ -440,11 +452,11 @@
 
 .reader-body h2 {
   position: relative;
-  margin-block: 3rem 1.1rem;
-  padding-block-start: 1.35rem;
+  margin-block: 2.3rem .95rem;
+  padding-block-start: 1.2rem;
   padding-inline-start: .9rem;
   border-block-start: 1px solid var(--border);
-  font-size: clamp(1.34rem, 2.4vw, 1.65rem);
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
   font-weight: 800;
   line-height: 1.3;
   letter-spacing: -.025em;
@@ -456,8 +468,8 @@
   content: "";
   position: absolute;
   inset-inline-start: 0;
-  top: 1.52rem;
-  bottom: .18rem;
+  top: 1.42rem;
+  bottom: .14rem;
   width: 4px;
   border-radius: 999px;
   background: linear-gradient(180deg, #0d9488 0%, #10b981 100%);
@@ -470,14 +482,14 @@
 }
 
 .reader-body h2:first-child::before {
-  top: .18rem;
+  top: .14rem;
 }
 
 .reader-body h3 {
-  margin-block: 1.85rem .65rem;
-  font-size: 1.15rem;
+  margin-block: 1.5rem .55rem;
+  font-size: 1.12rem;
   font-weight: 750;
-  line-height: 1.4;
+  line-height: 1.38;
   color: var(--emerald);
 }
 
@@ -654,6 +666,37 @@
   border-color: var(--emerald);
   background: var(--emerald);
   color: #ffffff;
+}
+
+.reader-completion-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+}
+
+.reader-completion-practice {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  min-height: 40px;
+  padding: .4rem .85rem;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-size: .84rem;
+  font-weight: 750;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.reader-completion-practice:hover {
+  border-color: var(--primary);
+  color: var(--primary-deep);
+  background: color-mix(in srgb, var(--primary) 7%, var(--panel));
+  transform: translateY(-1px);
 }
 
 .reader-pagination a {
