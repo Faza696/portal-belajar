@@ -10,14 +10,15 @@ export function SiteHeader({ variant = 'app' }: { variant?: 'app' | 'landing' })
       <header className="masthead masthead-landing">
         <div className="shell head-inner">
           <Link className="brand" href="/">
-            <span className="brand-mark" aria-hidden><BookOpen size={18} /></span>
-            <span>{site.name}</span>
+            <span className="brand-mark" aria-hidden="true"><BookOpen size={18} /></span>
+            <span translate="no">{site.name}</span>
           </Link>
           <nav aria-label="Navigasi beranda">
-            <a className="nav-anchor-landing" href="#manfaat">Manfaat</a>
+            <a className="nav-anchor-landing" href="#keunggulan">Keunggulan</a>
             <a className="nav-anchor-landing" href="#mata-kuliah">Mata Kuliah</a>
             <a className="nav-anchor-landing" href="#cara-beli">Cara Beli</a>
             <Link className="nav-login-landing" href="/masuk">Masuk</Link>
+            <Link className="nav-cta-landing" href="/beli">Beli Akses</Link>
             <ThemeButton />
           </nav>
         </div>

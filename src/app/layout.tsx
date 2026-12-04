@@ -17,6 +17,7 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: ReactNode }) {
   return <html lang="id" suppressHydrationWarning>
     <body className="portal flex min-h-screen flex-col">
+      <a className="skip-link" href="#konten-utama">Lewati ke konten utama</a>
       <RootProvider search={{ enabled: false }}>{children}</RootProvider>
     </body>
   </html>;

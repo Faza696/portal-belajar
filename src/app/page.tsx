@@ -8,24 +8,34 @@ import { CHAPTERS, getUasChapters } from '@/config/curriculum';
 import { formatRupiah, SITE, site } from '@/config/sites';
 import styles from './home.module.css';
 
-const COURSE_ICONS: Record<string, { src: string; alt: string }> = {
+const COURSE_ICONS: Record<string, { src: string; alt: string; width: number; height: number }> = {
   kalkulus: {
     src: '/images/home/icon-kalkulus.png',
     alt: 'Ilustrasi kurva integral dan pensil untuk Kalkulus I',
+    width: 512,
+    height: 483,
   },
   'aljabar-linier': {
     src: '/images/home/icon-aljabar.png',
     alt: 'Ilustrasi bidang vektor dan matriks untuk Aljabar Linear',
+    width: 512,
+    height: 476,
   },
   msp: {
     src: '/images/home/icon-msp.png',
     alt: 'Ilustrasi kurva distribusi normal untuk Metode Statistika Parametrik',
+    width: 512,
+    height: 391,
   },
 };
 
 export default function Home() {
   const price = formatRupiah(site.price);
   const hasUas = site.courses.some((course) => getUasChapters(course.slug).length > 0);
+  const totalChapters = site.courses.reduce(
+    (sum, course) => sum + (CHAPTERS[course.slug]?.length ?? 0),
+    0,
+  );
   const totalUasChapters = site.courses.reduce(
     (sum, course) => sum + getUasChapters(course.slug).length,
     0,
@@ -46,24 +56,24 @@ export default function Home() {
 
   const highlights = [
     {
-      tone: 'teal' as const,
+      tone: 'emerald' as const,
       Icon: Lightbulb,
       title: 'Bahasa jernih & runtut',
-      body: 'Analogi sederhana, arti simbol jelas, dan contoh pembahasan langkah demi langkah tanpa lompatan.',
+      body: 'Analogi konkret, kamus simbol yang langsung terbaca, serta pembahasan contoh tanpa lompatan hitungan.',
     },
     {
       tone: 'blue' as const,
       Icon: ListChecks,
-      title: 'Latihan soal auto-cek',
-      body: 'Pilihan ganda, isian numerik, dan benar-salah dengan pemeriksaan instan serta fitur ulang soal salah.',
+      title: 'Bank latihan soal auto-cek',
+      body: 'Pilihan ganda, isian numerik, dan benar-salah dengan koreksi instan, petunjuk bertahap, dan ulang soal salah.',
     },
     {
       tone: 'amber' as const,
       Icon: GraduationCap,
       title: hasUas ? 'Terarah ke persiapan UAS' : 'Siap evaluasi ujian',
       body: hasUas
-        ? `Peta ${totalUasChapters} bab sesudah UTS, penanda topik kunci, dan adaptasi arsip soal UAS dalam satu akun.`
-        : 'Seluruh bab dan latihan tersusun berurutan dengan pencatatan progres otomatis untuk review ujian.',
+        ? `Peta ${totalUasChapters} bab sesudah UTS, penanda topik yang sering keluar, dan adaptasi arsip soal UAS tahun lalu.`
+        : 'Seluruh bab dan latihan tersusun berurutan dengan pencatatan progres otomatis untuk review sebelum ujian.',
     },
   ];
 
@@ -72,27 +82,27 @@ export default function Home() {
       num: '1',
       Icon: QrCode,
       title: `Scan QRIS ${price}`,
-      body: 'Transfer sekali di halaman pembelian.',
+      body: 'Bayar sekali di halaman pembelian.',
     },
     {
       num: '2',
       Icon: Upload,
-      title: 'Verifikasi & kode akses',
-      body: 'Unggah bukti, kode langsung dikirim ke email.',
+      title: 'Unggah bukti bayar',
+      body: 'Kode akses dikirim langsung ke email.',
     },
     {
       num: '3',
       Icon: Mail,
-      title: `Akses penuh ${site.courses.length} matkul`,
-      body: 'Masuk & buka semua catatan serta latihan.',
+      title: `Buka ${site.courses.length} mata kuliah`,
+      body: 'Masuk dan mulai baca semua materi.',
     },
   ];
 
   return (
     <>
       <SiteHeader variant="landing" />
-      <main className={styles.landing}>
-        {/* 1. Fresh Deep Teal Hero + Clean Mascot */}
+      <main id="konten-utama" className={styles.landing}>
+        {/* 1. Signature Deep Forest Emerald Hero + Clean Mascot */}
         <section className={styles.heroSection} aria-labelledby="portal-title">
           <div className={`shell ${styles.heroGrid}`}>
             <div className={styles.heroCopy}>
@@ -111,19 +121,20 @@ export default function Home() {
               <div className={styles.heroActions}>
                 <Link className={styles.heroPrimaryCta} href="/beli">
                   <span>Beli akses {price}</span>
-                  <ArrowRight size={18} aria-hidden />
+                  <ArrowRight size={18} aria-hidden="true" />
                 </Link>
                 <Link className={styles.heroSecondaryLink} href="/masuk">
-                  <KeyRound size={15} aria-hidden />
+                  <KeyRound size={15} aria-hidden="true" />
                   <span>Masuk / Cek akses</span>
                 </Link>
               </div>
 
               <p className={styles.heroFootnote}>
-                <CheckCircle2 size={15} aria-hidden />
+                <CheckCircle2 size={16} aria-hidden="true" />
                 <span>
-                  Sekali bayar via QRIS &middot; Buka semua {site.courses.length} mata kuliah
-                  {hasUas ? ` · ${totalUasChapters} bab fokus UAS` : ''}
+                  Sekali bayar via QRIS &middot; {site.courses.length} mata kuliah
+                  {totalChapters > 0 ? ` (${totalChapters} bab)` : ''}
+                  {hasUas ? ` · ${totalUasChapters} fokus UAS` : ''}
                 </span>
               </p>
             </div>
@@ -137,25 +148,35 @@ export default function Home() {
                 height={916}
                 className={styles.heroMascot}
                 loading="eager"
+                fetchPriority="high"
                 decoding="async"
               />
             </div>
           </div>
         </section>
 
-        {/* 2. Clean 3-Point Value Strip (No Card Boxes, No 01-04 Clutter) */}
-        <section id="manfaat" className={styles.valueBand} aria-label="Keunggulan utama belajar">
-          <div className="shell">
-            <ul className={styles.valueRow}>
+        {/* 2. Warm Editorial Value Band (Asymmetric Split — Zero Cards) */}
+        <section id="keunggulan" className={styles.valueBand} aria-labelledby="keunggulan-title">
+          <div className={`shell ${styles.valueSplit}`}>
+            <div className={styles.valueIntro}>
+              <h2 id="keunggulan-title">
+                Dirancang khusus buat ritme belajar mahasiswa {SITE === 'statistika' ? 'statistika' : 'kuliah'}.
+              </h2>
+              <p>
+                Bukan sekadar ringkasan slide dosen—setiap subbab disusun agar kamu paham logika di balik rumus sebelum masuk ke latihan.
+              </p>
+            </div>
+
+            <ul className={styles.valueList}>
               {highlights.map((item) => {
                 const Icon = item.Icon;
                 return (
                   <li key={item.title} className={styles.valueItem}>
-                    <span className={styles.valueIcon} data-tone={item.tone} aria-hidden>
+                    <span className={styles.valueIcon} data-tone={item.tone} aria-hidden="true">
                       <Icon size={20} />
                     </span>
                     <div className={styles.valueText}>
-                      <h2>{item.title}</h2>
+                      <h3>{item.title}</h3>
                       <p>{item.body}</p>
                     </div>
                   </li>
@@ -165,15 +186,20 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 3. Featured Course Catalog (Main Focus with 2D Vector Icons) */}
+        {/* 3. Featured Course Catalog (Crisp White Band + Real 2D Vector Icons) */}
         <section id="mata-kuliah" className={styles.catalogBand} aria-labelledby="matkul-title">
           <div className="shell">
-            <header className={styles.sectionHead}>
-              <p className={styles.sectionEyebrow}>Katalog mata kuliah</p>
-              <h2 id="matkul-title">Semua mata kuliah terbuka dalam satu akses.</h2>
-              <p>
-                Tidak dijual terpisah per bab. Satu kode langsung membuka catatan, pembahasan contoh, dan bank latihan berikut.
-              </p>
+            <header className={styles.catalogHead}>
+              <div>
+                <h2 id="matkul-title">Semua mata kuliah terbuka dalam satu akses.</h2>
+                <p>
+                  Tidak dijual terpisah per bab. Satu kode langsung membuka catatan kuliah, contoh pembahasan, dan latihan di bawah ini.
+                </p>
+              </div>
+              <Link className={styles.catalogInlineCta} href="/beli">
+                <span>Lihat cara beli ({price})</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </header>
 
             <div className={styles.courseGrid}>
@@ -185,33 +211,35 @@ export default function Home() {
                       <img
                         src={course.iconAsset.src}
                         alt={course.iconAsset.alt}
-                        width={512}
-                        height={480}
+                        width={course.iconAsset.width}
+                        height={course.iconAsset.height}
                         className={styles.courseIconImg}
                         loading="lazy"
                         decoding="async"
                       />
                     ) : (
-                      <span className={styles.courseFallbackIcon} aria-hidden>
+                      <span className={styles.courseFallbackIcon} aria-hidden="true">
                         <BookOpen size={44} />
                       </span>
                     )}
                   </div>
 
                   <div className={styles.courseBody}>
-                    {course.totalChapters > 0 && (
-                      <p className={styles.courseMeta} data-color={course.color}>
-                        {course.totalChapters} bab{course.uasCount > 0 ? ` · ${course.uasCount} fokus UAS` : ''}
-                      </p>
-                    )}
+                    <div className={styles.courseTitleRow}>
+                      <h3>{course.title}</h3>
+                      {course.totalChapters > 0 && (
+                        <span className={styles.courseCountPill} data-color={course.color}>
+                          {course.totalChapters} bab{course.uasCount > 0 ? ` · ${course.uasCount} UAS` : ''}
+                        </span>
+                      )}
+                    </div>
 
-                    <h3>{course.title}</h3>
                     <p className={styles.courseSummary}>{course.summary}</p>
 
                     {course.previewChapters.length > 0 && (
                       <div className={styles.chapterBlock}>
                         <p className={styles.chapterLabel}>
-                          {course.uasCount > 0 ? 'Fokus bab UAS' : 'Cakupan bab'}
+                          {course.uasCount > 0 ? 'Sorotan bab fokus UAS' : 'Sorotan cakupan bab'}
                         </p>
                         <ul className={styles.chapterList} aria-label={`Cakupan bab ${course.title}`}>
                           {course.previewChapters.map((chapter) => (
@@ -234,9 +262,12 @@ export default function Home() {
         <section id="cara-beli" className={styles.activationBand} aria-labelledby="beli-title">
           <div className="shell">
             <div className={styles.activationBox}>
-              <div className={styles.activationIntro}>
-                <p className={styles.sectionEyebrow}>Aktivasi akses</p>
-                <h2 id="beli-title">Tiga langkah cepat lewat QRIS.</h2>
+              <div className={styles.activationHeader}>
+                <h2 id="beli-title">Tiga langkah cepat aktivasi lewat QRIS.</h2>
+                <Link className={styles.activationAction} href="/beli">
+                  <span>Beli akses {price}</span>
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
               </div>
 
               <ol className={styles.flowStrip}>
@@ -245,7 +276,7 @@ export default function Home() {
                   return (
                     <li key={step.num} className={styles.flowStep}>
                       <div className={styles.flowContent}>
-                        <span className={styles.flowIcon} aria-hidden>
+                        <span className={styles.flowIcon} aria-hidden="true">
                           <Icon size={18} />
                         </span>
                         <div className={styles.flowText}>
@@ -254,7 +285,7 @@ export default function Home() {
                         </div>
                       </div>
                       {index < activationSteps.length - 1 && (
-                        <ChevronRight size={18} className={styles.flowArrow} aria-hidden />
+                        <ChevronRight size={18} className={styles.flowArrow} aria-hidden="true" />
                       )}
                     </li>
                   );
@@ -264,25 +295,25 @@ export default function Home() {
 
             <div className={styles.faqSection} aria-labelledby="faq-title">
               <div className={styles.faqHeaderCol}>
-                <p className={styles.sectionEyebrow}>Tanya jawab</p>
-                <h3 id="faq-title" className={styles.faqHeading}>Pertanyaan sebelum membeli</h3>
-                <p className={styles.faqLead}>Ringkasan hal penting soal pembayaran QRIS dan aktivasi kode akses.</p>
+                <h2 id="faq-title" className={styles.faqHeading}>Pertanyaan sebelum membeli</h2>
+                <p className={styles.faqLead}>Ringkasan hal penting soal pembayaran QRIS, pengiriman kode, dan masa aktif akses.</p>
               </div>
 
               <div className={styles.faqList}>
                 <details open>
                   <summary>
                     <span>Apakah satu kode berlaku untuk semua mata kuliah?</span>
-                    <ChevronDown size={17} aria-hidden />
+                    <ChevronDown size={17} aria-hidden="true" />
                   </summary>
                   <p>
-                    Ya. Satu kode akses langsung membuka seluruh catatan kuliah, latihan soal otomatis{hasUas ? ', dan peta persiapan UAS' : ''} di {site.name}.
+                    Ya. Satu kode akses langsung membuka seluruh catatan kuliah, latihan soal otomatis{hasUas ? ', dan peta persiapan UAS' : ''} di{' '}
+                    <span translate="no">{site.name}</span>.
                   </p>
                 </details>
                 <details>
                   <summary>
                     <span>Sudah punya kode akses, masuk lewat mana?</span>
-                    <ChevronDown size={17} aria-hidden />
+                    <ChevronDown size={17} aria-hidden="true" />
                   </summary>
                   <p>
                     Buka halaman <Link href="/masuk">Masuk / Cek akses</Link> lalu masukkan email pembelian beserta kode aksesmu.
@@ -291,7 +322,7 @@ export default function Home() {
                 <details>
                   <summary>
                     <span>Bagaimana cara mengecek status verifikasi pembayaran?</span>
-                    <ChevronDown size={17} aria-hidden />
+                    <ChevronDown size={17} aria-hidden="true" />
                   </summary>
                   <p>
                     Setelah mengunggah bukti QRIS, kamu mendapat nomor pesanan yang bisa dipantau kapan saja melalui <Link href="/status">Status pesanan</Link>.
@@ -302,7 +333,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 5. Clean, Bold Closing CTA Banner */}
+        {/* 5. High-Contrast Forest Emerald Closing CTA Banner */}
         <section className={styles.closingBand} aria-labelledby="closing-cta-title">
           <div className="shell">
             <div className={styles.closingCard}>
@@ -311,14 +342,14 @@ export default function Home() {
                   Belajar lebih tenang, runtut, dan siap hadapi ujian.
                 </h2>
                 <p>
-                  Buka seluruh catatan kuliah, latihan auto-cek, dan persiapan UAS dalam satu akses penuh.
+                  Buka seluruh catatan kuliah, latihan auto-cek, dan persiapan UAS dalam satu akses penuh tanpa biaya langganan bulanan.
                 </p>
               </div>
 
               <div className={styles.closingActions}>
                 <Link className={styles.heroPrimaryCta} href="/beli">
                   <span>Beli akses {price}</span>
-                  <ArrowRight size={18} aria-hidden />
+                  <ArrowRight size={18} aria-hidden="true" />
                 </Link>
                 <Link className={styles.closingSecondary} href="/masuk">
                   Sudah punya kode? Masuk / Cek akses
@@ -331,7 +362,7 @@ export default function Home() {
 
       <footer className="site-footer">
         <div className={`shell ${styles.footer}`}>
-          <span>{site.name}</span>
+          <span translate="no">{site.name}</span>
           <div className={styles.footerLinks}>
             <Link href="/masuk">Masuk</Link>
             <Link href="/status">Status pesanan</Link>

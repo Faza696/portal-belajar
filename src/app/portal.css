@@ -47,12 +47,42 @@
   --shadow-hover: 0 8px 24px -8px rgba(0, 0, 0, 0.45);
 }
 *, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body.portal {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
   font: 400 1rem/1.65 var(--font-jakarta, system-ui), sans-serif;
   -webkit-font-smoothing: antialiased;
+  caret-color: var(--primary-deep);
+}
+body.portal ::selection {
+  background: #fde68a;
+  color: #0f172a;
+}
+.dark body.portal ::selection {
+  background: rgba(251, 191, 36, 0.35);
+  color: #f8fafc;
+}
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: .65rem 1.1rem;
+  border-radius: 10px;
+  background: #053b2f;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: .9rem;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: top 140ms ease;
+}
+.skip-link:focus-visible {
+  top: 14px;
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
 }
 .portal :focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .shell { width: min(1160px, calc(100% - 2 * clamp(16px, 4vw, 40px))); margin-inline: auto; }
@@ -95,14 +125,42 @@ body.portal {
   color: var(--ink) !important;
   font-weight: 700;
   padding: .35rem .95rem !important;
+  touch-action: manipulation;
 }
 .masthead-landing .nav-login-landing:hover {
   border-color: var(--primary);
   color: var(--primary-deep) !important;
   background: color-mix(in srgb, var(--primary) 8%, var(--panel));
 }
-@media (max-width: 640px) {
+.masthead-landing .nav-cta-landing {
+  background: #064e3b;
+  color: #ffffff !important;
+  font-weight: 750;
+  padding: .35rem 1rem !important;
+  border-radius: 999px;
+  touch-action: manipulation;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+.masthead-landing .nav-cta-landing:hover {
+  background: #047857 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+.dark .masthead-landing .nav-cta-landing {
+  background: #fbbf24;
+  color: #0f172a !important;
+}
+.dark .masthead-landing .nav-cta-landing:hover {
+  background: #fcd34d !important;
+  color: #0f172a !important;
+}
+@media (max-width: 720px) {
   .masthead-landing .nav-anchor-landing {
+    display: none;
+  }
+}
+@media (max-width: 440px) {
+  .masthead-landing .nav-cta-landing {
     display: none;
   }
 }
@@ -290,5 +348,6 @@ body.portal {
 }
 @media (max-width: 480px) { .material { font-size: 1rem; } }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
