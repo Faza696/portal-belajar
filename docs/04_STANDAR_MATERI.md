@@ -7,8 +7,8 @@
 2. **Lengkap > ringkas.** Tidak ada batas panjang. Subbab yang terlalu panjang dipecah menjadi beberapa halaman (mis. "Invers Matriks (1): Metode Adjoin" dan "Invers Matriks (2): Metode OBE").
 3. **Tidak ada langkah yang dilompati.** Pembaca yang baru pertama kali belajar harus bisa mengikuti setiap baris tanpa perlu mencoret-coret sendiri untuk mengisi celah.
 4. **Benar.** Semua angka diverifikasi dengan skrip. Notasi dan istilah mengikuti dosen.
-5. **Bertahap.** Intuisi → definisi formal → rumus → prosedur → contoh mudah → sedang → setara ujian → kesalahan umum → latihan.
-6. **Ditulis untuk mahasiswa, bukan untuk dosen.** Bahasa Indonesia baku yang ramah, kalimat pendek, dan setiap simbol dijelaskan artinya saat pertama kali muncul. Istilah Inggris ditulis dalam kurung saat pertama kali disebut.
+5. **Konkret dulu, abstrak belakangan.** Mulai dari situasi nyata yang memunculkan pertanyaan di kepala pembaca → intuisi akal sehat → definisi formal → rumus (dibedah maknanya dengan bahasa lisan) → prosedur → contoh mudah → sedang → setara ujian → kesalahan umum → latihan.
+6. **Ditulis dengan suara tutor sebaya, bukan diktat atau salinan PPT.** Sumber dosen adalah jangkar isi, notasi, dan angka — BUKAN gaya bahasa. Bangun ulang penjelasan dari nol untuk mahasiswa semester 1 dengan sapaan "kamu"/"kita", kalimat aktif, transisi natural, dan penjelasan arti simbol saat pertama muncul. Istilah Inggris ditulis dalam kurung saat pertama kali disebut.
 
 ## 2. Struktur wajib setiap subbab (file MDX)
 Frontmatter:
@@ -82,7 +82,8 @@ Khusus **MSP**:
 
 ## 5. Aturan anti-ringkas untuk agent (baca ulang tiap sesi)
 - Jangan pernah menulis lebih dari satu subbab dalam satu respons.
-- Jangan "merangkum" sumber; tugasmu "menerjemahkan & menjelaskan ulang secara lengkap".
+- Jangan "merangkum" sumber dan jangan pula sekadar menyalin/menerjemahkan kaku kalimat slide PPT; tugasmu membangun ulang penjelasan secara utuh dari nol dengan bahasa tutor sebaya sambil menjaga seluruh isi, notasi, dan angka sumber dosen.
+- Bedah "kenapa", bukan cuma "berapa": setiap rumus wajib diterjemahkan ke bahasa lisan sebelum dipakai menghitung, dan setiap langkah contoh wajib menyertakan alasan singkat mengapa langkah itu diambil.
 - Kalau respons terasa akan terlalu panjang, BERHENTI di batas bagian (mis. setelah Contoh 2) dan lanjutkan di langkah berikutnya. Jangan memangkas isi.
 - Dilarang memakai frasa terlarang (lihat AGENTS.md A.4). Kalau `lint:materi` gagal, wajib diperbaiki.
 - Dilarang menghapus contoh dari sumber dengan alasan "mirip" dengan contoh lain.
