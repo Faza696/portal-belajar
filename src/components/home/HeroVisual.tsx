@@ -1,3 +1,4 @@
+import { BarChart3, Layers } from 'lucide-react';
 import styles from '@/app/home.module.css';
 
 export function HeroVisual({ siteKey, courseCount, uasChapterCount }: {
@@ -6,122 +7,112 @@ export function HeroVisual({ siteKey, courseCount, uasChapterCount }: {
   uasChapterCount: number;
 }) {
   if (siteKey === 'statistika') {
+    const bars = [
+      { x: 46, y: 146, h: 16, peak: false },
+      { x: 84, y: 132, h: 30, peak: false },
+      { x: 122, y: 108, h: 54, peak: false },
+      { x: 160, y: 74, h: 88, peak: true },
+      { x: 198, y: 48, h: 114, peak: true },
+      { x: 236, y: 74, h: 88, peak: true },
+      { x: 274, y: 108, h: 54, peak: false },
+      { x: 312, y: 132, h: 30, peak: false },
+      { x: 350, y: 146, h: 16, peak: false },
+    ];
+
     return (
-      <figure className={styles.visualFrame} aria-label="Pratinjau visual struktur modul dan kurva uji hipotesis Ruang Statistika">
-        <div className={styles.visualTopBar}>
-          <div className={styles.visualDots} aria-hidden>
-            <span />
-            <span />
-            <span />
+      <figure className={styles.visualFrame} aria-label="Ilustrasi distribusi data, kurva normal, dan boxplot Ruang Statistika">
+        <div className={styles.visualHeader}>
+          <div className={styles.visualTitleGroup}>
+            <span className={styles.visualIcon} aria-hidden>
+              <BarChart3 size={16} />
+            </span>
+            <span className={styles.visualTitle}>Visualisasi Distribusi Data</span>
           </div>
-          <span className={styles.visualCaptionTop}>Modul 9.2 · Uji Z Satu Rataan</span>
-          <span className={styles.visualTag}>Paket Penuh</span>
+          <span className={styles.visualSubtleTag}>Statistika · Kalkulus · Aljabar</span>
         </div>
 
         <div className={styles.visualCanvas}>
-          <div className={styles.visualMetaRow}>
-            <span>Kurva Normal Baku N(0, 1)</span>
-            <span className={styles.visualMono}>α = 0,05 · Dua Sisi</span>
-          </div>
-
           <svg
             className={styles.visualSvg}
-            viewBox="0 0 440 205"
+            viewBox="0 0 430 236"
             role="img"
-            aria-label="Diagram kurva normal baku dengan daerah penolakan ekor kiri dan kanan di batas minus 1,96 dan plus 1,96 serta titik Z hitung minus 2,00"
+            aria-label="Histogram distribusi frekuensi dengan kurva kepadatan normal di atasnya dan diagram boxplot di bawah sumbu"
           >
-            {/* Subtle horizontal reference grid */}
+            {/* Subtle horizontal guide lines */}
             <g className={styles.svgGrid}>
-              <line x1="24" y1="36" x2="416" y2="36" />
-              <line x1="24" y1="78" x2="416" y2="78" />
-              <line x1="24" y1="120" x2="416" y2="120" />
+              <line x1="28" y1="42" x2="402" y2="42" />
+              <line x1="28" y1="82" x2="402" y2="82" />
+              <line x1="28" y1="122" x2="402" y2="122" />
             </g>
 
-            {/* Left rejection tail (z < -1.96) */}
+            {/* Histogram bars */}
+            {bars.map((bar, idx) => (
+              <rect
+                key={idx}
+                x={bar.x}
+                y={bar.y}
+                width="30"
+                height={bar.h}
+                rx="6"
+                className={bar.peak ? styles.svgBarPeak : styles.svgBarBase}
+              />
+            ))}
+
+            {/* Soft density area under curve */}
             <path
-              className={styles.svgTailFill}
-              d="M 28 162 C 52 162, 74 159, 96 146 L 116 130 L 116 162 Z"
-            />
-            {/* Right rejection tail (z > +1.96) */}
-            <path
-              className={styles.svgTailFill}
-              d="M 324 130 L 344 146 C 366 159, 388 162, 412 162 L 324 162 Z"
+              className={styles.svgCurveFill}
+              d="M 34 162 C 88 162, 126 124, 162 76 C 182 50, 198 34, 213 34 C 228 34, 244 50, 264 76 C 300 124, 338 162, 392 162 Z"
             />
 
-            {/* Main acceptance area subtle fill */}
-            <path
-              className={styles.svgBodyFill}
-              d="M 116 162 L 116 130 C 148 96, 178 36, 220 36 C 262 36, 292 96, 324 130 L 324 162 Z"
-            />
-
-            {/* Bell curve stroke */}
+            {/* Smooth normal density curve */}
             <path
               className={styles.svgCurve}
-              d="M 28 162 C 60 162, 84 156, 116 130 C 148 96, 178 36, 220 36 C 262 36, 292 96, 324 130 C 356 156, 380 162, 412 162"
+              d="M 34 162 C 88 162, 126 124, 162 76 C 182 50, 198 34, 213 34 C 228 34, 244 50, 264 76 C 300 124, 338 162, 392 162"
             />
 
+            {/* Center mean vertical dashed guide */}
+            <line className={styles.svgCenterLine} x1="213" y1="26" x2="213" y2="162" />
+            <circle className={styles.svgPeakDot} cx="213" cy="34" r="4.5" />
+
             {/* Baseline axis */}
-            <line className={styles.svgAxis} x1="20" y1="162" x2="420" y2="162" />
+            <line className={styles.svgAxis} x1="24" y1="162" x2="406" y2="162" />
 
-            {/* Mean center line */}
-            <line className={styles.svgCenterLine} x1="220" y1="30" x2="220" y2="162" />
+            {/* Clean standard deviation ticks */}
+            <text className={styles.svgTick} x="99" y="179" textAnchor="middle">−2σ</text>
+            <text className={styles.svgTick} x="156" y="179" textAnchor="middle">−1σ</text>
+            <text className={styles.svgTickStrong} x="213" y="179" textAnchor="middle">μ</text>
+            <text className={styles.svgTick} x="270" y="179" textAnchor="middle">+1σ</text>
+            <text className={styles.svgTick} x="327" y="179" textAnchor="middle">+2σ</text>
 
-            {/* Critical value vertical lines */}
-            <line className={styles.svgCritLine} x1="116" y1="112" x2="116" y2="162" />
-            <line className={styles.svgCritLine} x1="324" y1="112" x2="324" y2="162" />
-
-            {/* Observed Z_hitung = -2.00 marker inside left tail */}
-            <line className={styles.svgObsLine} x1="100" y1="74" x2="100" y2="162" />
-            <circle className={styles.svgObsDot} cx="100" cy="144" r="4.5" />
-
-            {/* Callout badge for Z_hitung */}
-            <g transform="translate(36, 48)">
-              <rect className={styles.svgCalloutBg} x="0" y="0" width="108" height="24" rx="6" />
-              <text className={styles.svgCalloutText} x="54" y="15.5" textAnchor="middle">
-                Z = −2,00 (Tolak H₀)
-              </text>
+            {/* Boxplot summary aligned below the distribution */}
+            <g transform="translate(0, 196)">
+              {/* Whisker horizontal line */}
+              <line className={styles.svgBoxWhisker} x1="80" y1="14" x2="346" y2="14" />
+              {/* Whisker end caps */}
+              <line className={styles.svgBoxWhisker} x1="80" y1="7" x2="80" y2="21" />
+              <line className={styles.svgBoxWhisker} x1="346" y1="7" x2="346" y2="21" />
+              {/* IQR box (Q1 to Q3) */}
+              <rect className={styles.svgBoxIqr} x="156" y="4" width="114" height="20" rx="5" />
+              {/* Median line */}
+              <line className={styles.svgBoxMedian} x1="213" y1="4" x2="213" y2="24" />
+              {/* Subtle labels */}
+              <text className={styles.svgBoxLabel} x="156" y="36" textAnchor="middle">Q1</text>
+              <text className={styles.svgBoxLabelStrong} x="213" y="36" textAnchor="middle">Median</text>
+              <text className={styles.svgBoxLabel} x="270" y="36" textAnchor="middle">Q3</text>
             </g>
-
-            {/* Center region label */}
-            <text className={styles.svgRegionLabel} x="220" y="114" textAnchor="middle">
-              1 − α = 95%
-            </text>
-            <text className={styles.svgRegionSub} x="220" y="130" textAnchor="middle">
-              Daerah gagal tolak H₀
-            </text>
-
-            {/* Tail labels */}
-            <text className={styles.svgTailLabel} x="68" y="151" textAnchor="middle">α/2</text>
-            <text className={styles.svgTailLabel} x="366" y="151" textAnchor="middle">α/2</text>
-
-            {/* Axis labels */}
-            <text className={styles.svgTickText} x="116" y="180" textAnchor="middle">−1,96</text>
-            <text className={styles.svgTickTextBold} x="220" y="180" textAnchor="middle">0 (μ₀)</text>
-            <text className={styles.svgTickText} x="324" y="180" textAnchor="middle">+1,96</text>
-            <text className={styles.svgAxisHint} x="220" y="197" textAnchor="middle">
-              Statistik Uji Z = (X̄ − μ₀) / (σ / √n)
-            </text>
           </svg>
         </div>
 
-        <div className={styles.visualFormulaRow}>
-          <div className={styles.visualFormulaCode}>
-            <span className={styles.visualFormulaLabel}>Langkah 5 · Hitungan Terverifikasi</span>
-            <code>Z = (2,84 − 3,00) / (0,8 / √100) = −2,00</code>
+        <div className={styles.visualFooter}>
+          <div className={styles.visualMetric}>
+            <strong>{courseCount} Mata Kuliah</strong>
+            <span>Materi runtut per subbab</span>
           </div>
-          <span className={styles.visualResultBadge}>p = 0,0456</span>
-        </div>
-
-        <div className={styles.visualFooterGrid}>
-          <div className={styles.visualFootStat}>
-            <strong>{courseCount} Matkul</strong>
-            <span>Kalkulus, Aljabar, MSP</span>
-          </div>
-          <div className={styles.visualFootStat}>
+          <div className={styles.visualMetric}>
             <strong>{uasChapterCount} Bab UAS</strong>
             <span>Peta &amp; arsip soal UAS</span>
           </div>
-          <div className={styles.visualFootStat}>
+          <div className={styles.visualMetric}>
             <strong>Auto-Cek</strong>
             <span>Latihan + pembahasan</span>
           </div>
@@ -130,65 +121,74 @@ export function HeroVisual({ siteKey, courseCount, uasChapterCount }: {
     );
   }
 
+  const progressBars = [
+    { x: 58, y: 120, h: 52, label: 'Bab 1', active: false },
+    { x: 136, y: 94, h: 78, label: 'Bab 2', active: false },
+    { x: 214, y: 68, h: 104, label: 'Bab 3', active: true },
+    { x: 292, y: 44, h: 128, label: 'Bab 4', active: true },
+  ];
+
   return (
-    <figure className={styles.visualFrame} aria-label="Pratinjau visual struktur modul belajar terstruktur">
-      <div className={styles.visualTopBar}>
-        <div className={styles.visualDots} aria-hidden>
-          <span />
-          <span />
-          <span />
+    <figure className={styles.visualFrame} aria-label="Ilustrasi alur progres pembelajaran terstruktur">
+      <div className={styles.visualHeader}>
+        <div className={styles.visualTitleGroup}>
+          <span className={styles.visualIcon} aria-hidden>
+            <Layers size={16} />
+          </span>
+          <span className={styles.visualTitle}>Struktur Progres Belajar</span>
         </div>
-        <span className={styles.visualCaptionTop}>Alur Modul Terstruktur</span>
-        <span className={styles.visualTag}>Paket Penuh</span>
+        <span className={styles.visualSubtleTag}>{courseCount} Mata Kuliah</span>
       </div>
 
       <div className={styles.visualCanvas}>
-        <div className={styles.visualMetaRow}>
-          <span>Kerangka Belajar Per Subbab</span>
-          <span className={styles.visualMono}>4 Tahap Terukur</span>
-        </div>
-
         <svg
           className={styles.visualSvg}
-          viewBox="0 0 440 205"
+          viewBox="0 0 430 220"
           role="img"
-          aria-label="Diagram alur belajar empat tahap: pemetaan konsep, ringkasan inti, latihan soal otomatis, dan kesiapan ujian"
+          aria-label="Diagram batang kenaikan penguasaan materi dari bab awal hingga kesiapan ujian"
         >
           <g className={styles.svgGrid}>
-            <line x1="24" y1="54" x2="416" y2="54" />
-            <line x1="24" y1="106" x2="416" y2="106" />
-            <line x1="24" y1="158" x2="416" y2="158" />
+            <line x1="32" y1="48" x2="398" y2="48" />
+            <line x1="32" y1="92" x2="398" y2="92" />
+            <line x1="32" y1="136" x2="398" y2="136" />
           </g>
 
-          {/* Connecting path */}
+          {progressBars.map((bar) => (
+            <g key={bar.label}>
+              <rect
+                x={bar.x}
+                y={bar.y}
+                width="54"
+                height={bar.h}
+                rx="8"
+                className={bar.active ? styles.svgBarPeak : styles.svgBarBase}
+              />
+              <text className={styles.svgTickStrong} x={bar.x + 27} y="192" textAnchor="middle">
+                {bar.label}
+              </text>
+            </g>
+          ))}
+
           <path
             className={styles.svgCurve}
-            d="M 64 148 C 120 148, 134 114, 174 114 C 214 114, 230 78, 276 78 C 322 78, 336 48, 384 48"
+            d="M 85 110 C 122 104, 134 90, 163 84 C 194 77, 212 64, 241 58 C 272 52, 290 38, 319 34"
           />
+          <circle className={styles.svgPeakDot} cx="319" cy="34" r="5" />
 
-          {/* Step nodes */}
-          <circle className={styles.svgObsDot} cx="64" cy="148" r="7" />
-          <circle className={styles.svgObsDot} cx="174" cy="114" r="7" />
-          <circle className={styles.svgObsDot} cx="276" cy="78" r="7" />
-          <circle className={styles.svgObsDot} cx="384" cy="48" r="8" />
-
-          <text className={styles.svgTickTextBold} x="64" y="176" textAnchor="middle">1. Konsep</text>
-          <text className={styles.svgTickTextBold} x="174" y="142" textAnchor="middle">2. Inti Materi</text>
-          <text className={styles.svgTickTextBold} x="276" y="106" textAnchor="middle">3. Latihan</text>
-          <text className={styles.svgTickTextBold} x="384" y="76" textAnchor="middle">4. Siap Ujian</text>
+          <line className={styles.svgAxis} x1="28" y1="172" x2="402" y2="172" />
         </svg>
       </div>
 
-      <div className={styles.visualFooterGrid}>
-        <div className={styles.visualFootStat}>
-          <strong>{courseCount} Matkul</strong>
-          <span>Tersusun rapi per bab</span>
+      <div className={styles.visualFooter}>
+        <div className={styles.visualMetric}>
+          <strong>{courseCount} Mata Kuliah</strong>
+          <span>Runtut per bab &amp; subbab</span>
         </div>
-        <div className={styles.visualFootStat}>
+        <div className={styles.visualMetric}>
           <strong>Ringkas</strong>
-          <span>Mudah dipindai mata</span>
+          <span>Mudah dipindai cepat</span>
         </div>
-        <div className={styles.visualFootStat}>
+        <div className={styles.visualMetric}>
           <strong>Auto-Cek</strong>
           <span>Latihan + pembahasan</span>
         </div>

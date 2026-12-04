@@ -10,7 +10,7 @@ export function SiteHeader({ variant = 'app' }: { variant?: 'app' | 'landing' })
       <header className="masthead masthead-landing">
         <div className="shell head-inner">
           <Link className="brand" href="/">
-            <span className="brand-mark brand-mark-editorial" aria-hidden><BookOpen size={17} /></span>
+            <span className="brand-mark" aria-hidden><BookOpen size={18} /></span>
             <span>{site.name}</span>
           </Link>
           <nav aria-label="Navigasi beranda">
