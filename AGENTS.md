@@ -39,7 +39,7 @@ Sumber dosen adalah jangkar isi, notasi, dan angka — BUKAN gaya bahasa. Dilara
 18. Berhenti di setiap CHECKPOINT PEMILIK (docs/08).
 19. Perbarui `docs/PROGRESS.md` di akhir setiap sesi.
 20. Sebelum menyatakan tugas selesai: build lolos (`npm.cmd run build`), lint lolos, skrip verifikasi lolos, dan tampilan sudah dicek di lebar 360px dan 1280px.
-21. Wajib membuat `git commit` tersendiri setiap selesai 1 subbab yang lolos seluruh verifikasi.
+21. Wajib membuat `git commit` tersendiri setiap selesai 1 subbab atau fitur yang lolos seluruh verifikasi, lalu WAJIB langsung `git push` ke remote `origin` (`git@github.com:Faza696/portal-belajar.git`) sebagai backup otomatis.
 22. Windows/PowerShell: pakai `npm.cmd`/`npx.cmd`.
 
 ## E. Instalasi dan pembagian kerja agen
@@ -56,3 +56,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

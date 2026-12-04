@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, BookOpen, CheckCircle2, Flame, Lock } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, Flame, Lock, Sparkles } from 'lucide-react';
 import { SiteHeader } from '@/components/ui/site-header';
 import { getUasChapters } from '@/config/curriculum';
 import { formatRupiah, site } from '@/config/sites';
@@ -48,8 +48,9 @@ export default async function UasHubPage() {
       <SiteHeader />
       <main className={`shell ${styles.page}`}>
         <section className={styles.hero} aria-labelledby="uas-title">
-          <div>
-            <p className={styles.kicker}><Flame size={15} aria-hidden /> Jalur Cepat UAS</p>
+          <div className={styles.heroGlow} aria-hidden />
+          <div className={styles.heroContent}>
+            <span className={styles.kicker}><Flame size={14} aria-hidden /> Jalur Cepat UAS</span>
             <h1 id="uas-title">Fokus Materi Sesudah UTS</h1>
             <p className={styles.lead}>
               Seluruh bab dari awal semester tetap tersedia lengkap, sedangkan halaman ini mengumpulkan bab yang diujikan di UAS beserta arsip soal UAS tahun lalu agar kamu bisa langsung belajar ke sasaran.
@@ -58,7 +59,8 @@ export default async function UasHubPage() {
           <aside className={styles.accessCard}>
             {authorized ? (
               <>
-                <h2>Akses penuh aktif</h2>
+                <span className={styles.accessBadge}><Sparkles size={13} aria-hidden /> Akses penuh aktif</span>
+                <h2>Semua materi UAS terbuka</h2>
                 <p>Semua subbab UAS yang sudah terbit dan latihan arsip UAS bisa langsung kamu buka.</p>
                 <div className={styles.actions}>
                   <Link className="action primary" href="/belajar">Dashboard belajar <ArrowRight size={16} aria-hidden /></Link>
@@ -67,11 +69,12 @@ export default async function UasHubPage() {
               </>
             ) : (
               <>
+                <span className={styles.accessBadge}><Flame size={13} aria-hidden /> Paket lengkap UAS</span>
                 <h2>Buka seluruh materi &amp; soal UAS</h2>
                 <p>Aktifkan akses {site.name} ({price}) untuk membuka pembahasan langkah demi langkah dan soal arsip UAS.</p>
                 <div className={styles.actions}>
-                  <Link className="action primary" href="/beli">Beli akses {price} <ArrowRight size={16} aria-hidden /></Link>
-                  <Link className="action" href="/masuk">Sudah punya kode? Masuk</Link>
+                  <Link className="action warm" href="/beli">Beli akses {price} <ArrowRight size={16} aria-hidden /></Link>
+                  <Link className="action" href="/masuk">Punya kode? Masuk</Link>
                 </div>
               </>
             )}
@@ -98,7 +101,7 @@ export default async function UasHubPage() {
                   </div>
                 </div>
                 {course.uasQuestionCount > 0 && (
-                  <Link className="action" href={`/latihan/${course.slug}?fokus=uas`}>
+                  <Link className="action primary" href={`/latihan/${course.slug}?fokus=uas`}>
                     Latihan UAS {course.title} <ArrowRight size={16} aria-hidden />
                   </Link>
                 )}
@@ -109,7 +112,12 @@ export default async function UasHubPage() {
                   <article key={chapter.slug} className={styles.chapterCard}>
                     <div className={styles.chapterTop}>
                       <span className={styles.chapterNum}>Bab {chapter.number}</span>
-                      <span className="uas-pill">Fokus UAS</span>
+                      <div className={styles.chapterPills}>
+                        {chapter.lessons.length > 0 && (
+                          <span className={styles.readyPill}>{chapter.lessons.length} subbab siap</span>
+                        )}
+                        <span className="uas-pill"><Flame size={11} aria-hidden /> Fokus UAS</span>
+                      </div>
                     </div>
                     <h3>{chapter.title}</h3>
                     {chapter.uasTopics && <p className={styles.topics}>{chapter.uasTopics}</p>}
@@ -119,8 +127,9 @@ export default async function UasHubPage() {
                         {chapter.lessons.map((lesson) => (
                           <li key={lesson.url}>
                             <Link href={lesson.url}>
-                              <CheckCircle2 size={15} aria-hidden />
+                              <span className={styles.lessonDot} aria-hidden><CheckCircle2 size={14} /></span>
                               <span>{lesson.data.urutan ? `${chapter.number}.${lesson.data.urutan} ` : ''}{lesson.data.title}</span>
+                              <ArrowRight size={14} className={styles.lessonArrow} aria-hidden />
                             </Link>
                           </li>
                         ))}

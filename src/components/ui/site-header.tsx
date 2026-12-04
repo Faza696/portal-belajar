@@ -8,7 +8,10 @@ export function SiteHeader() {
   const hasUas = site.courses.some((course) => getUasChapters(course.slug).length > 0);
   return <header className="masthead">
     <div className="shell head-inner">
-      <Link className="brand" href="/"><BookOpen aria-hidden size={20} /> {site.name}</Link>
+      <Link className="brand" href="/">
+        <span className="brand-mark" aria-hidden><BookOpen size={18} /></span>
+        <span>{site.name}</span>
+      </Link>
       <nav aria-label="Navigasi utama">
         {hasUas && <Link className="nav-uas" href="/uas"><Flame size={15} aria-hidden /> Fokus UAS</Link>}
         <Link href="/belajar">Belajar</Link>

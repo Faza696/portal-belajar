@@ -1,11 +1,13 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import { BookOpen, Clock, Flame } from 'lucide-react';
 import type { MDXComponents } from 'mdx/types';
 import defaultComponents from 'fumadocs-ui/mdx';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
 import { materiComponents } from '@/components/materi';
 import { Latihan } from '@/components/latihan/BankSoal';
 import { MarkRead } from '@/components/ui/reading-progress';
+import { ScrollProgressBar } from '@/components/ui/scroll-progress';
 import { getChapterMeta } from '@/config/curriculum';
 import { SITE, site } from '@/config/sites';
 import { getQuestions } from '@/lib/questions';
@@ -40,38 +42,62 @@ export default async function Material({ params }: Params) {
     ),
   } satisfies MDXComponents;
 
-  return <DocsPage
-    toc={page.data.toc}
-    breadcrumb={{ enabled: false }}
-    className="reader-page"
-    data-color={course?.color}
-    footer={{ className: 'reader-pagination' }}
-    tableOfContent={{ style: 'clerk', container: { className: 'reader-toc' } }}
-  >
-    <header className="reader-intro">
-      <nav className="reader-crumb" aria-label="Lokasi materi">
-        <ol>
-          <li><Link href="/belajar">Belajar</Link></li>
-          {course && <li>{course.title}</li>}
-          {chapterMeta ? (
-            <li>Bab {chapterMeta.number} · {chapterMeta.title}</li>
-          ) : (
-            chapter !== undefined && <li>Bab {chapter}</li>
-          )}
-        </ol>
-      </nav>
-      <DocsTitle>{page.data.title}</DocsTitle>
-      {page.data.description && <DocsDescription>{page.data.description}</DocsDescription>}
-      <p className="reader-meta">
-        {ujian === 'uas' && <Link href="/uas" className="uas-pill">Fokus UAS</Link>}
-        {ujian === 'pra-uts' && <span className="pra-uts-pill">Materi Pra-UTS</span>}
-        {chapter !== undefined && page.data.urutan !== undefined && <span>Subbab {chapter}.{page.data.urutan}</span>}
-        <span className="reader-meta-detail">{page.data.estimasi_menit} menit baca</span>
-      </p>
-    </header>
-    <DocsBody className="material reader-body">
-      <Body components={components} />
-      <div className="reader-completion"><MarkRead path={page.url} site={SITE} /></div>
-    </DocsBody>
-  </DocsPage>;
+  return (
+    <>
+      <ScrollProgressBar />
+      <DocsPage
+        toc={page.data.toc}
+        breadcrumb={{ enabled: false }}
+        className="reader-page"
+        data-color={course?.color}
+        footer={{ className: 'reader-pagination' }}
+        tableOfContent={{ style: 'clerk', container: { className: 'reader-toc' } }}
+        tableOfContentPopover={{ style: 'clerk' }}
+      >
+        <div className="reader-card">
+          <header className="reader-intro">
+            <nav className="reader-crumb" aria-label="Lokasi materi">
+              <ol>
+                <li><Link href="/belajar">Belajar</Link></li>
+                {course && <li>{course.title}</li>}
+                {chapterMeta ? (
+                  <li>Bab {chapterMeta.number} · {chapterMeta.title}</li>
+                ) : (
+                  chapter !== undefined && <li>Bab {chapter}</li>
+                )}
+              </ol>
+            </nav>
+            <DocsTitle>{page.data.title}</DocsTitle>
+            {page.data.description && <DocsDescription>{page.data.description}</DocsDescription>}
+            <div className="reader-meta">
+              {ujian === 'uas' && (
+                <Link href="/uas" className="uas-pill">
+                  <Flame size={13} aria-hidden /> Fokus UAS
+                </Link>
+              )}
+              {ujian === 'pra-uts' && <span className="pra-uts-pill">Materi Pra-UTS</span>}
+              {chapter !== undefined && page.data.urutan !== undefined && (
+                <span className="reader-sub-pill">
+                  <BookOpen size={13} aria-hidden /> Subbab {chapter}.{page.data.urutan}
+                </span>
+              )}
+              <span className="reader-time-pill">
+                <Clock size={13} aria-hidden /> {page.data.estimasi_menit} menit baca
+              </span>
+            </div>
+          </header>
+          <DocsBody className="material reader-body">
+            <Body components={components} />
+            <div className="reader-completion">
+              <div className="reader-completion-text">
+                <strong>Selesai mempelajari subbab ini?</strong>
+                <span>Tandai selesai agar progres belajarmu tercatat di dashboard.</span>
+              </div>
+              <MarkRead path={page.url} site={SITE} />
+            </div>
+          </DocsBody>
+        </div>
+      </DocsPage>
+    </>
+  );
 }

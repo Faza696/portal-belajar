@@ -18,20 +18,28 @@ function Kotak({ children, label, judul, Icon, className = "" }: Berjudul & {
 }) {
   return (
     <section className={`${styles.box} ${className}`} aria-label={judul || label}>
-      <p className={styles.label}>
-        {Icon && <Icon size={17} aria-hidden />}
-        <span>{label}{judul ? ` · ${judul}` : ""}</span>
-      </p>
-      {children}
+      <div className={styles.boxHeader}>
+        <span className={styles.pillHeader}>
+          {Icon && <Icon size={15} aria-hidden />}
+          <span>{label}</span>
+        </span>
+        {judul && <p className={styles.boxTitle}>{judul}</p>}
+      </div>
+      <div className={styles.boxBody}>{children}</div>
     </section>
   );
 }
 
 export const TujuanBelajar = ({ children }: Konten) => (
-  <div className={`${styles.box} ${styles.goals}`}>
-    <span className={styles.icon} aria-hidden><Target size={18} aria-hidden /></span>
-    <div>{children}</div>
-  </div>
+  <section className={`${styles.box} ${styles.goals}`} aria-label="Tujuan belajar">
+    <div className={styles.boxHeader}>
+      <span className={styles.pillHeader}>
+        <Target size={15} aria-hidden />
+        <span>Target capaian subbab</span>
+      </span>
+    </div>
+    <div className={styles.boxBody}>{children}</div>
+  </section>
 );
 
 export const Definisi = (props: Berjudul) => (
@@ -45,10 +53,13 @@ export const Teorema = (props: Berjudul) => (
 export const Rumus = ({ latex, judul, children }: Berjudul & { latex: string }) => (
   <section className={`${styles.box} ${styles.formula}`} aria-label={judul || "Rumus"}>
     <div className={styles.formulaHeader}>
-      <p className={styles.label}>
-        <Sigma size={17} aria-hidden />
-        <span>Rumus{judul ? ` · ${judul}` : ""}</span>
-      </p>
+      <div className={styles.boxHeader}>
+        <span className={styles.pillHeader}>
+          <Sigma size={15} aria-hidden />
+          <span>Rumus kunci</span>
+        </span>
+        {judul && <p className={styles.boxTitle}>{judul}</p>}
+      </div>
       <SalinRumus latex={latex} compact />
     </div>
     <div className={styles.formulaBody}>{children}</div>
@@ -56,26 +67,35 @@ export const Rumus = ({ latex, judul, children }: Berjudul & { latex: string }) 
 );
 
 export const Bukti = ({ judul = "Bukti atau penurunan", children }: Berjudul) => (
-  <details className={styles.box}><summary>{judul}</summary>{children}</details>
+  <details className={`${styles.box} ${styles.proofBox}`}>
+    <summary>
+      <span className={styles.pillHeader}>
+        <BookMarked size={14} aria-hidden />
+        <span>Bukti / Penurunan</span>
+      </span>
+      <span className={styles.proofTitle}>{judul}</span>
+    </summary>
+    <div className={styles.proofBody}>{children}</div>
+  </details>
 );
 
 export const Langkah = ({ judul, children }: Berjudul) => (
   <section className={styles.step}>
     {judul && <p className={styles.stepLabel}>{judul}</p>}
-    {children}
+    <div className={styles.stepBody}>{children}</div>
   </section>
 );
 
 export const BahasaGampang = (props: Berjudul) => (
-  <Kotak {...props} label="Intinya gini (bahasa gampang)" Icon={Lightbulb} className={styles.plain} />
+  <Kotak {...props} label="Bahasa Gampang" Icon={Lightbulb} className={styles.plain} />
 );
 
 export const KapanDipakai = (props: Berjudul) => (
-  <Kotak {...props} label="Kapan pakai ini di soal?" Icon={Compass} className={styles.whenUsed} />
+  <Kotak {...props} label="Kapan Dipakai?" Icon={Compass} className={styles.whenUsed} />
 );
 
 export const KamusSimbol = (props: Berjudul) => (
-  <Kotak {...props} label="Kenali simbolnya dulu" Icon={ListTree} className={styles.symbolDict} />
+  <Kotak {...props} label="Kamus Simbol" Icon={ListTree} className={styles.symbolDict} />
 );
 
 export const FokusUAS = (props: Berjudul) => (
@@ -87,7 +107,7 @@ export const Catatan = (props: Berjudul) => (
 );
 
 export const Tips = (props: Berjudul) => (
-  <Kotak {...props} label="Tips" Icon={CheckCircle2} className={styles.tip} />
+  <Kotak {...props} label="Tips Cepat" Icon={CheckCircle2} className={styles.tip} />
 );
 
 export const Peringatan = (props: Berjudul) => (
@@ -95,19 +115,36 @@ export const Peringatan = (props: Berjudul) => (
 );
 
 export const KesalahanUmum = ({ children }: Konten) => (
-  <div className={styles.mistakes}>{children}</div>
+  <section className={`${styles.box} ${styles.mistakesWrap}`} aria-label="Kesalahan umum">
+    <div className={styles.boxHeader}>
+      <span className={styles.pillHeader}>
+        <AlertTriangle size={15} aria-hidden />
+        <span>Jebakan &amp; Kesalahan Umum</span>
+      </span>
+      <p className={styles.boxTitle}>Bandingkan pola yang keliru dengan langkah yang tepat</p>
+    </div>
+    <div className={styles.mistakes}>{children}</div>
+  </section>
 );
 
 export const Salah = ({ children }: Konten) => (
-  <Kotak label="Salah" Icon={XCircle} className={styles.incorrect}>{children}</Kotak>
+  <Kotak label="Hindari (Salah)" Icon={XCircle} className={styles.incorrect}>{children}</Kotak>
 );
 
 export const Benar = ({ children }: Konten) => (
-  <Kotak label="Benar" Icon={CheckCircle2} className={styles.tip}>{children}</Kotak>
+  <Kotak label="Lakukan (Benar)" Icon={CheckCircle2} className={styles.correctCard}>{children}</Kotak>
 );
 
 export const Ringkasan = ({ children }: Konten) => (
-  <div className={`${styles.box} ${styles.summaryBox}`}>{children}</div>
+  <section className={`${styles.box} ${styles.summaryBox}`} aria-label="Ringkasan">
+    <div className={styles.boxHeader}>
+      <span className={styles.pillHeader}>
+        <Sparkles size={15} aria-hidden />
+        <span>Inti Materi Subbab Ini</span>
+      </span>
+    </div>
+    <div className={styles.boxBody}>{children}</div>
+  </section>
 );
 
 export const TabelGeser = ({ children, judul = "Tabel yang dapat digeser" }: Berjudul) => (

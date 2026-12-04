@@ -1,7 +1,7 @@
 "use client";
 
 import { Children, useState, type ReactNode } from "react";
-import { Check, Copy, HelpCircle } from "lucide-react";
+import { BookOpenCheck, Check, ChevronDown, ChevronUp, Copy, Eye, EyeOff, HelpCircle, Layers } from "lucide-react";
 import styles from "./materi.module.css";
 
 export function Contoh({ children, judul, tingkat, id }: {
@@ -14,37 +14,106 @@ export function Contoh({ children, judul, tingkat, id }: {
 }) {
   const [shown, setShown] = useState(0);
   const steps = Children.toArray(children);
+  const levelKey = ({ mudah: "easy", sedang: "medium", ujian: "exam", 1: "easy", 2: "medium", 3: "exam" } as const)[tingkat];
   const level = { mudah: "Mudah", sedang: "Sedang", ujian: "Setara Ujian", 1: "Mudah", 2: "Sedang", 3: "Setara Ujian" }[tingkat];
+  const solutionCount = Math.max(0, steps.length - 1);
+  const openedSolutions = Math.min(shown, solutionCount);
 
   return (
     <section id={id} className={`${styles.box} ${styles.example}`} aria-label={judul}>
       <div className={styles.exampleHead}>
-        <span className={styles.levelBadge}>{level}</span>
-        {steps.length > 1 && (
+        <div className={styles.exampleBadges}>
+          <span className={styles.examplePill}>
+            <BookOpenCheck size={14} aria-hidden />
+            <span>Contoh Soal</span>
+          </span>
+          <span className={`${styles.levelBadge} ${styles[`level_${levelKey}`]}`}>{level}</span>
+        </div>
+        {solutionCount > 0 && (
           <span className={styles.stepCounter}>
-            Bagian {Math.min(shown + 1, steps.length)} / {steps.length}
+            <Layers size={13} aria-hidden />
+            <span>
+              {openedSolutions === 0
+                ? `${solutionCount} langkah pembahasan`
+                : `${openedSolutions} / ${solutionCount} langkah dibuka`}
+            </span>
           </span>
         )}
       </div>
-      <h3>{judul}</h3>
-      {steps.map((step, index) => <div key={index} hidden={index > shown}>{step}</div>)}
-      {steps.length > 1 && (
-        <div className={styles.actions}>
-          {shown < steps.length - 1 && (
-            <button type="button" className={styles.primaryButton} onClick={() => setShown(shown + 1)}>
-              Tampilkan langkah berikutnya
-            </button>
+
+      <h3 className={styles.exampleTitle}>{judul}</h3>
+
+      {steps.length > 0 && (
+        <div className={styles.examplePrompt}>{steps[0]}</div>
+      )}
+
+      {solutionCount > 0 && (
+        <div className={styles.solutionControls}>
+          {shown === 0 ? (
+            <>
+              <button
+                type="button"
+                className={styles.primaryButton}
+                aria-expanded={false}
+                onClick={() => setShown(1)}
+              >
+                <ChevronDown size={16} aria-hidden />
+                <span>Buka pembahasan (Langkah 1/{solutionCount})</span>
+              </button>
+              {solutionCount > 1 && (
+                <button
+                  type="button"
+                  className={styles.secondaryButton}
+                  onClick={() => setShown(steps.length - 1)}
+                >
+                  <Eye size={15} aria-hidden />
+                  <span>Buka semua ({solutionCount} langkah)</span>
+                </button>
+              )}
+            </>
+          ) : (
+            <>
+              {shown < steps.length - 1 && (
+                <button
+                  type="button"
+                  className={styles.primaryButton}
+                  onClick={() => setShown(shown + 1)}
+                >
+                  <ChevronDown size={16} aria-hidden />
+                  <span>Langkah berikutnya ({openedSolutions + 1}/{solutionCount})</span>
+                </button>
+              )}
+              {shown + 1 < steps.length - 1 && (
+                <button
+                  type="button"
+                  className={styles.secondaryButton}
+                  onClick={() => setShown(steps.length - 1)}
+                >
+                  <Eye size={15} aria-hidden />
+                  <span>Buka semua</span>
+                </button>
+              )}
+              <button
+                type="button"
+                className={styles.ghostButton}
+                aria-expanded={true}
+                onClick={() => setShown(0)}
+              >
+                <ChevronUp size={16} aria-hidden />
+                <span>Tutup pembahasan</span>
+              </button>
+            </>
           )}
-          {shown + 1 < steps.length - 1 && (
-            <button type="button" onClick={() => setShown(steps.length - 1)}>
-              Tampilkan semua
-            </button>
-          )}
-          {shown > 0 && shown >= steps.length - 1 && (
-            <button type="button" onClick={() => setShown(0)}>
-              Ringkas langkah
-            </button>
-          )}
+        </div>
+      )}
+
+      {shown > 0 && solutionCount > 0 && (
+        <div className={styles.solutionSteps}>
+          {steps.slice(1).map((step, index) => (
+            <div key={index} hidden={index + 1 > shown} className={styles.solutionStepWrap}>
+              {step}
+            </div>
+          ))}
         </div>
       )}
     </section>
@@ -59,7 +128,7 @@ export function SalinRumus({ latex, compact = false }: { latex: string; compact?
     <div className={compact ? undefined : styles.actions}>
       <button
         type="button"
-        className={compact ? styles.copyButton : undefined}
+        className={compact ? styles.copyButton : styles.secondaryButton}
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(latex);
@@ -87,14 +156,32 @@ export function CekPaham({ pertanyaan, jawaban, judul = "Cek: sudah masuk akal?"
   const [open, setOpen] = useState(false);
   return (
     <section className={`${styles.box} ${styles.checkCard}`} aria-label={judul}>
-      <p className={styles.label}><HelpCircle size={17} aria-hidden /> {judul}</p>
-      <p>{pertanyaan}</p>
+      <div className={styles.boxHeader}>
+        <span className={styles.pillHeader}>
+          <HelpCircle size={15} aria-hidden />
+          <span>Cek Pemahaman</span>
+        </span>
+        <p className={styles.boxTitle}>{judul}</p>
+      </div>
+      <p className={styles.checkQuestion}>{pertanyaan}</p>
       <div className={styles.actions}>
-        <button type="button" aria-expanded={open} onClick={() => setOpen(!open)}>
-          {open ? "Tutup penjelasan" : "Lihat penjelasannya"}
+        <button
+          type="button"
+          className={open ? styles.ghostButton : styles.checkToggleBtn}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <EyeOff size={15} aria-hidden /> : <Eye size={15} aria-hidden />}
+          <span>{open ? "Tutup jawaban & penjelasan" : "Lihat jawaban & penjelasan"}</span>
+          {open ? <ChevronUp size={15} aria-hidden /> : <ChevronDown size={15} aria-hidden />}
         </button>
       </div>
-      {open && <div className={styles.checkAnswer}>{jawaban}</div>}
+      {open && (
+        <div className={styles.checkAnswer}>
+          <span className={styles.checkAnswerTag}>Penjelasan</span>
+          <p>{jawaban}</p>
+        </div>
+      )}
     </section>
   );
 }

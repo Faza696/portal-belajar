@@ -1,5 +1,6 @@
 import type { Node as SidebarNode } from 'fumadocs-core/page-tree';
 import { DocsLayout } from 'fumadocs-ui/layouts/docs';
+import { BookOpen } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { formatChapterSidebarLabel } from '@/config/curriculum';
 import { site } from '@/config/sites';
@@ -79,8 +80,20 @@ export default async function MaterialLayout({ children }: { children: ReactNode
     tree={{ ...tree, children: sortLessons(tree.children, order) }}
     containerProps={{ className: 'reader-layout' }}
     sidebar={{ className: 'reader-sidebar', 'aria-label': 'Navigasi materi' }}
-    nav={{ title: site.name, url: '/' }}
-    links={[{ text: 'Dashboard belajar', url: '/belajar' }, { text: 'Fokus UAS', url: '/uas' }, { text: 'Latihan', url: '/latihan' }]}
+    nav={{
+      title: (
+        <span className="reader-brand">
+          <span className="brand-mark" aria-hidden><BookOpen size={15} /></span>
+          <span>{site.name}</span>
+        </span>
+      ),
+      url: '/',
+    }}
+    links={[
+      { text: 'Dashboard belajar', url: '/belajar' },
+      { text: 'Fokus UAS', url: '/uas' },
+      { text: 'Bank soal', url: '/latihan' },
+    ]}
     searchToggle={{ enabled: false }}
   >{children}</DocsLayout>;
 }

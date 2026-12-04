@@ -1,6 +1,10 @@
 'use client';
+
 import Link from 'next/link';
-import { ArrowRight, Bookmark, BookOpen } from 'lucide-react';
+import {
+  ArrowRight, Bookmark, BookOpen, CheckCircle2, Circle,
+  Clock, Flame, ListChecks, Play, Sparkles,
+} from 'lucide-react';
 import styles from '@/app/learning-workspace.module.css';
 import { useEffect, useState } from 'react';
 
@@ -25,63 +29,320 @@ export function MarkRead({ site, path }: { site: string; path: string }) {
     localStorage.setItem(key, JSON.stringify({ ...progress, last: path }));
   }, [key, path]);
 
-  return <button className="action" type="button" aria-pressed={complete} onClick={() => {
-    const progress = read(key);
-    const next = complete ? progress.complete.filter((url) => url !== path) : [...new Set([...progress.complete, path])];
-    localStorage.setItem(key, JSON.stringify({ last: path, complete: next }));
-    setComplete(!complete);
-  }}>{complete ? 'Selesai dibaca' : 'Tandai selesai'}</button>;
+  return (
+    <button
+      className="action"
+      type="button"
+      aria-pressed={complete}
+      onClick={() => {
+        const progress = read(key);
+        const next = complete ? progress.complete.filter((url) => url !== path) : [...new Set([...progress.complete, path])];
+        localStorage.setItem(key, JSON.stringify({ last: path, complete: next }));
+        setComplete(!complete);
+      }}
+    >
+      {complete ? <CheckCircle2 size={17} aria-hidden /> : <Circle size={17} aria-hidden />}
+      <span>{complete ? 'Selesai dibaca' : 'Tandai selesai'}</span>
+    </button>
+  );
 }
 
-type ReadingPage = { title: string; url: string };
-type Course = { slug: string; title: string; color: string; pages: ReadingPage[]; hasQuestions: boolean; uasChapters?: number };
+export type LessonItem = {
+  title: string;
+  url: string;
+  urutan?: number;
+  estimasiMenit?: number;
+  ujian?: 'pra-uts' | 'uas';
+};
 
-export function ReadingDashboard({ site, courses }: { site: string; courses: Course[] }) {
+export type ChapterGroup = {
+  slug: string;
+  number?: number;
+  title: string;
+  ujian?: 'pra-uts' | 'uas';
+  lessons: LessonItem[];
+};
+
+export type CourseDashboardItem = {
+  slug: string;
+  title: string;
+  color: string;
+  pages: LessonItem[];
+  chapters: ChapterGroup[];
+  hasQuestions: boolean;
+  questionCount?: number;
+  uasChapters?: number;
+};
+
+function ChapterModules({
+  chapters,
+  color,
+  completed,
+  lastUrl,
+}: {
+  chapters: ChapterGroup[];
+  color: string;
+  completed: Set<string>;
+  lastUrl?: string;
+}) {
+  if (chapters.length === 0) {
+    return (
+      <div className={styles.emptyChapterBox}>
+        <p>Belum ada bab yang diterbitkan untuk mata kuliah ini.</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.chapterStack} data-color={color}>
+      {chapters.map((chapter) => {
+        const doneCount = chapter.lessons.filter((l) => completed.has(l.url)).length;
+        const total = chapter.lessons.length;
+        const totalMinutes = chapter.lessons.reduce((sum, l) => sum + (l.estimasiMenit ?? 0), 0);
+        const nextIdx = chapter.lessons.findIndex((l) => !completed.has(l.url));
+        const activeIdx = nextIdx === -1 ? -1 : nextIdx;
+
+        return (
+          <article key={chapter.slug} className={styles.moduleCard}>
+            <header className={styles.moduleHeader}>
+              <div className={styles.moduleTitleGroup}>
+                <div className={styles.moduleBadges}>
+                  {chapter.number !== undefined && (
+                    <span className={styles.chapterNumPill}>Bab {chapter.number}</span>
+                  )}
+                  {chapter.ujian === 'uas' && (
+                    <span className="uas-pill"><Flame size={12} aria-hidden /> Fokus UAS</span>
+                  )}
+                  {chapter.ujian === 'pra-uts' && (
+                    <span className="pra-uts-pill">Pra-UTS</span>
+                  )}
+                  {total > 0 && doneCount === total && (
+                    <span className={styles.donePill}><CheckCircle2 size={12} aria-hidden /> Tuntas</span>
+                  )}
+                </div>
+                <h3>{chapter.title}</h3>
+                <p className={styles.moduleMeta}>
+                  <span>{doneCount} dari {total} selesai</span>
+                  {totalMinutes > 0 && <span>· ±{totalMinutes} menit</span>}
+                </p>
+              </div>
+              {total > 0 && (
+                <div className={styles.segmentedBar} aria-label={`Progres ${chapter.title}: ${doneCount} dari ${total}`}>
+                  {chapter.lessons.map((lesson) => {
+                    const isDone = completed.has(lesson.url);
+                    return (
+                      <span
+                        key={lesson.url}
+                        className={`${styles.segment} ${isDone ? styles.segmentDone : ''}`}
+                      />
+                    );
+                  })}
+                </div>
+              )}
+            </header>
+
+            <ol className={styles.learningPath}>
+              {chapter.lessons.map((lesson, idx) => {
+                const isDone = completed.has(lesson.url);
+                const isActive = idx === activeIdx;
+                const isLastVisited = lesson.url === lastUrl;
+                const subLabel = chapter.number !== undefined && lesson.urutan !== undefined
+                  ? `${chapter.number}.${lesson.urutan}`
+                  : `${idx + 1}`;
+
+                return (
+                  <li
+                    key={lesson.url}
+                    className={`${styles.pathItem} ${isDone ? styles.pathDone : ''} ${isActive ? styles.pathActive : ''}`}
+                  >
+                    <span className={styles.pathNode} aria-hidden>
+                      {isDone ? (
+                        <CheckCircle2 size={16} />
+                      ) : isActive ? (
+                        <Play size={13} fill="currentColor" />
+                      ) : (
+                        <span>{idx + 1}</span>
+                      )}
+                    </span>
+
+                    <div className={styles.pathCard}>
+                      <div className={styles.pathInfo}>
+                        <div className={styles.pathTopMeta}>
+                          <span className={styles.pathSubCode}>Subbab {subLabel}</span>
+                          {lesson.estimasiMenit && (
+                            <span className={styles.pathTime}>
+                              <Clock size={12} aria-hidden /> {lesson.estimasiMenit} mnt
+                            </span>
+                          )}
+                          {isDone && <span className={styles.statusDoneTag}>Selesai</span>}
+                          {!isDone && isLastVisited && <span className={styles.statusResumeTag}>Terakhir dibuka</span>}
+                          {!isDone && !isLastVisited && isActive && <span className={styles.statusNextTag}>Lanjut berikutnya</span>}
+                        </div>
+                        <Link href={lesson.url} className={styles.pathTitleLink}>
+                          {lesson.title}
+                        </Link>
+                      </div>
+
+                      <Link
+                        href={lesson.url}
+                        className={isActive ? styles.pathCtaActive : styles.pathCta}
+                      >
+                        <span>{isDone ? 'Baca ulang' : isActive ? 'Mulai belajar' : 'Buka'}</span>
+                        <ArrowRight size={14} aria-hidden />
+                      </Link>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </article>
+        );
+      })}
+    </div>
+  );
+}
+
+export function CourseSyllabusExplorer({
+  site,
+  courses,
+  heading,
+  subheading,
+}: {
+  site: string;
+  courses: CourseDashboardItem[];
+  heading: string;
+  subheading?: string;
+}) {
+  const [progress, setProgress] = useState<Progress>(empty);
+  const availableCourses = courses.filter((c) => c.chapters.length > 0);
+  const [selectedSlug, setSelectedSlug] = useState(availableCourses[0]?.slug ?? '');
+
+  useEffect(() => setProgress(read(`bacaan:${site}`)), [site]);
+
+  if (availableCourses.length === 0) return null;
+
+  const completed = new Set(progress.complete);
+  const activeCourse = availableCourses.find((c) => c.slug === selectedSlug) ?? availableCourses[0];
+
+  return (
+    <section className={styles.section} aria-labelledby="syllabus-heading">
+      <header className={styles.sectionHeader}>
+        <div>
+          <h2 id="syllabus-heading">{heading}</h2>
+          {subheading && <p className={styles.sectionSub}>{subheading}</p>}
+        </div>
+        {activeCourse.hasQuestions && (
+          <Link className={styles.textLink} href={`/latihan/${activeCourse.slug}`}>
+            Latihan {activeCourse.title} <ArrowRight size={16} aria-hidden />
+          </Link>
+        )}
+      </header>
+
+      <div className={styles.courseTabs} role="tablist" aria-label="Pilih mata kuliah">
+        {availableCourses.map((course) => {
+          const isSelected = course.slug === activeCourse.slug;
+          const doneCount = course.pages.filter((p) => completed.has(p.url)).length;
+          return (
+            <button
+              key={course.slug}
+              type="button"
+              role="tab"
+              aria-selected={isSelected}
+              data-color={course.color}
+              className={`${styles.courseTab} ${isSelected ? styles.courseTabActive : ''}`}
+              onClick={() => setSelectedSlug(course.slug)}
+            >
+              <span className={styles.courseDot} aria-hidden />
+              <span>{course.title}</span>
+              <span className={styles.tabCount}>{doneCount}/{course.pages.length}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <ChapterModules
+        chapters={activeCourse.chapters}
+        color={activeCourse.color}
+        completed={completed}
+        lastUrl={progress.last}
+      />
+    </section>
+  );
+}
+
+export function ReadingDashboard({ site, courses }: { site: string; courses: CourseDashboardItem[] }) {
   const [progress, setProgress] = useState<Progress>(empty);
   useEffect(() => setProgress(read(`bacaan:${site}`)), [site]);
   const completed = new Set(progress.complete);
   const lastCourse = courses.find((course) => course.pages.some(({ url }) => url === progress.last));
   const last = lastCourse?.pages.find(({ url }) => url === progress.last);
 
+  const totalPages = courses.reduce((sum, c) => sum + c.pages.length, 0);
+  const totalDone = courses.reduce((sum, c) => sum + c.pages.filter((p) => completed.has(p.url)).length, 0);
+
   return (
     <>
       {last && lastCourse && (
         <section className={styles.resume} aria-labelledby="resume-title" data-color={lastCourse.color}>
           <div className={styles.iconTile}><Bookmark size={21} aria-hidden /></div>
-          <div>
-            <h2 id="resume-title">Lanjutkan bacaan</h2>
-            <p>{lastCourse.title} · {last.title}</p>
+          <div className={styles.resumeInfo}>
+            <span className={styles.resumeKicker}><Sparkles size={13} aria-hidden /> Lanjutkan bacaan terakhir</span>
+            <h2 id="resume-title">{last.title}</h2>
+            <p>{lastCourse.title}</p>
           </div>
-          <Link className={`action ${styles.button}`} href={last.url}>Lanjutkan <ArrowRight size={16} aria-hidden /></Link>
+          <Link className={`action primary ${styles.button}`} href={last.url}>Lanjutkan <ArrowRight size={16} aria-hidden /></Link>
         </section>
       )}
+
       <section className={styles.section} aria-labelledby="dashboard-courses">
         <header className={styles.sectionHeader}>
-          <h2 id="dashboard-courses">Mata kuliah</h2>
-          <Link className={styles.textLink} href="/latihan">Semua latihan <ArrowRight size={16} aria-hidden /></Link>
+          <div>
+            <h2 id="dashboard-courses">Progres mata kuliah</h2>
+            <p className={styles.sectionSub}>{totalDone} dari {totalPages} subbab ditandai selesai</p>
+          </div>
+          <Link className={styles.textLink} href="/latihan">Semua bank soal <ArrowRight size={16} aria-hidden /></Link>
         </header>
+
         <div className={styles.courseGrid}>
           {courses.map((course) => {
             const finished = course.pages.filter(({ url }) => completed.has(url)).length;
+            const total = course.pages.length;
+            const pct = total > 0 ? Math.round((finished / total) * 100) : 0;
             const first = course.pages.find(({ url }) => !completed.has(url)) ?? course.pages[0];
 
             return (
               <article className={styles.course} key={course.slug} data-color={course.color}>
                 <div className={styles.courseCardTop}>
                   <div className={styles.iconTile}><BookOpen size={21} aria-hidden /></div>
-                  {Boolean(course.uasChapters) && <span className="uas-pill">{course.uasChapters} bab UAS</span>}
+                  <div className={styles.courseBadges}>
+                    {Boolean(course.uasChapters) && <span className="uas-pill"><Flame size={12} aria-hidden /> {course.uasChapters} bab UAS</span>}
+                    {total > 0 && finished === total && <span className={styles.donePill}><CheckCircle2 size={12} aria-hidden /> Tuntas</span>}
+                  </div>
                 </div>
                 <h3>{course.title}</h3>
                 {first ? (
                   <div className={styles.courseProgress}>
-                    <p>{finished} dari {course.pages.length} subbab selesai</p>
-                    <progress aria-label={`Progres ${course.title}`} value={finished} max={course.pages.length} />
+                    <div className={styles.progressLabelRow}>
+                      <span>{finished} dari {total} subbab selesai</span>
+                      <strong>{pct}%</strong>
+                    </div>
+                    <div className={styles.progressTrack} aria-hidden>
+                      <div className={styles.progressFill} style={{ width: `${pct}%` }} />
+                    </div>
                   </div>
                 ) : <p>Belum ada materi yang bisa dibuka.</p>}
                 {(first || course.hasQuestions) && (
                   <div className={styles.courseLinks}>
-                    {first && <Link className={styles.textLink} href={first.url}>Buka materi <ArrowRight size={16} aria-hidden /></Link>}
-                    {course.hasQuestions && <Link className={styles.textLink} href={`/latihan/${course.slug}`}>Bank soal <ArrowRight size={16} aria-hidden /></Link>}
+                    {first && (
+                      <Link className={styles.courseBtnPrimary} href={first.url}>
+                        {finished > 0 ? 'Lanjut belajar' : 'Mulai belajar'} <ArrowRight size={15} aria-hidden />
+                      </Link>
+                    )}
+                    {course.hasQuestions && (
+                      <Link className={styles.courseBtnSecondary} href={`/latihan/${course.slug}`}>
+                        <ListChecks size={15} aria-hidden /> Bank soal
+                      </Link>
+                    )}
                   </div>
                 )}
               </article>
@@ -89,6 +350,13 @@ export function ReadingDashboard({ site, courses }: { site: string; courses: Cou
           })}
         </div>
       </section>
+
+      <CourseSyllabusExplorer
+        site={site}
+        courses={courses}
+        heading="Daftar bab & jalur belajar"
+        subheading="Ikuti urutan subbab per bab. Subbab yang sudah selesai otomatis tercentang hijau."
+      />
     </>
   );
 }
