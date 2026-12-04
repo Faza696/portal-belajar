@@ -22,7 +22,7 @@ export function CourseArt({ slug }: { slug: string }) {
           </g>
           {/* Shaded area under curve [a, b] */}
           <path
-            d="M 96 100 L 96 64 C 128 32, 166 26, 200 48 C 224 64, 242 54, 260 36 L 260 100 Z"
+            d="M 96 100 L 96 64 C 128 32, 166 26, 200 48 C 224 64, 242 56, 260 44 L 260 100 Z"
             fill="url(#calcFill)"
           />
           {/* Integral slice bars inside shaded area */}
@@ -30,14 +30,14 @@ export function CourseArt({ slug }: { slug: string }) {
             <line x1="130" y1="42" x2="130" y2="100" />
             <line x1="164" y1="35" x2="164" y2="100" />
             <line x1="198" y1="47" x2="198" y2="100" />
-            <line x1="232" y1="53" x2="232" y2="100" />
+            <line x1="232" y1="56" x2="232" y2="100" />
           </g>
           {/* Bound lines a & b */}
           <line x1="96" y1="62" x2="96" y2="100" stroke="#1d4ed8" strokeWidth="1.8" />
-          <line x1="260" y1="35" x2="260" y2="100" stroke="#1d4ed8" strokeWidth="1.8" />
+          <line x1="260" y1="44" x2="260" y2="100" stroke="#1d4ed8" strokeWidth="1.8" />
           {/* Main smooth curve y = f(x) */}
           <path
-            d="M 28 92 C 58 88, 76 80, 96 64 C 128 32, 166 26, 200 48 C 224 64, 242 54, 260 36 C 282 18, 308 18, 334 30"
+            d="M 28 92 C 58 88, 76 80, 96 64 C 128 32, 166 26, 200 48 C 224 64, 242 56, 260 44 C 282 32, 308 38, 334 54"
             fill="none"
             stroke="#1d4ed8"
             strokeWidth="2.6"
@@ -48,7 +48,7 @@ export function CourseArt({ slug }: { slug: string }) {
           <line x1="42" y1="14" x2="42" y2="108" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.5" />
           {/* Points & labels */}
           <circle cx="96" cy="64" r="3.8" fill="#1d4ed8" />
-          <circle cx="260" cy="36" r="3.8" fill="#1d4ed8" />
+          <circle cx="260" cy="44" r="3.8" fill="#1d4ed8" />
           <text x="96" y="114" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1d4ed8">a</text>
           <text x="260" y="114" textAnchor="middle" fontSize="10" fontWeight="700" fill="#1d4ed8">b</text>
           <text x="178" y="80" textAnchor="middle" fontSize="11" fontWeight="800" fill="#1e40af">∫ f(x) dx</text>
@@ -96,14 +96,14 @@ export function CourseArt({ slug }: { slug: string }) {
           <text x="82" y="42" fontSize="10" fontWeight="800" fill="#7c3aed">v</text>
 
           {/* Clean Matrix Card on right */}
-          <g transform="translate(232, 24)">
-            <rect x="0" y="0" width="104" height="76" rx="10" fill="currentColor" fillOpacity="0.05" stroke="#7c3aed" strokeOpacity="0.28" />
-            <path d="M 22 16 H 15 V 60 H 22" fill="none" stroke="#6d28d9" strokeWidth="2" strokeLinecap="round" />
-            <path d="M 82 16 H 89 V 60 H 82" fill="none" stroke="#6d28d9" strokeWidth="2" strokeLinecap="round" />
-            <text x="36" y="34" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#4f46e5">1</text>
-            <text x="68" y="34" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="currentColor" opacity="0.65">0</text>
-            <text x="36" y="54" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="currentColor" opacity="0.65">0</text>
-            <text x="68" y="54" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#7c3aed">λ</text>
+          <g transform="translate(232, 34)">
+            <rect x="0" y="0" width="104" height="72" rx="10" fill="currentColor" fillOpacity="0.05" stroke="#7c3aed" strokeOpacity="0.28" />
+            <path d="M 22 15 H 15 V 57 H 22" fill="none" stroke="#6d28d9" strokeWidth="2" strokeLinecap="round" />
+            <path d="M 82 15 H 89 V 57 H 82" fill="none" stroke="#6d28d9" strokeWidth="2" strokeLinecap="round" />
+            <text x="36" y="33" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#4f46e5">1</text>
+            <text x="68" y="33" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="currentColor" opacity="0.65">0</text>
+            <text x="36" y="52" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="currentColor" opacity="0.65">0</text>
+            <text x="68" y="52" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#7c3aed">λ</text>
           </g>
         </svg>
       </div>
@@ -127,31 +127,31 @@ export function CourseArt({ slug }: { slug: string }) {
             <line x1="24" y1="82" x2="336" y2="82" />
           </g>
           {/* Tail rejection regions in soft amber */}
-          <path d="M 28 96 C 52 96, 72 92, 92 78 L 106 66 L 106 96 Z" fill="#f59e0b" fillOpacity="0.28" />
-          <path d="M 254 66 L 268 78 C 288 92, 308 96, 332 96 L 254 96 Z" fill="#f59e0b" fillOpacity="0.28" />
+          <path d="M 28 88 C 52 88, 72 84, 92 71 L 106 59 L 106 88 Z" fill="#f59e0b" fillOpacity="0.28" />
+          <path d="M 254 59 L 268 71 C 288 84, 308 88, 332 88 L 254 88 Z" fill="#f59e0b" fillOpacity="0.28" />
           {/* Central 1-alpha confidence interval fill */}
           <path
-            d="M 106 96 L 106 66 C 132 42, 154 20, 180 20 C 206 20, 228 42, 254 66 L 254 96 Z"
+            d="M 106 88 L 106 59 C 132 36, 154 16, 180 16 C 206 16, 228 36, 254 59 L 254 88 Z"
             fill="url(#mspCenter)"
           />
           {/* Bell curve */}
           <path
-            d="M 28 96 C 58 96, 78 90, 106 66 C 132 42, 154 20, 180 20 C 206 20, 228 42, 254 66 C 282 90, 302 96, 332 96"
+            d="M 28 88 C 58 88, 78 82, 106 59 C 132 36, 154 16, 180 16 C 206 16, 228 36, 254 59 C 282 82, 302 88, 332 88"
             fill="none"
             stroke="#0f766e"
             strokeWidth="2.6"
             strokeLinecap="round"
           />
           {/* Mean center line & critical bounds */}
-          <line x1="180" y1="16" x2="180" y2="96" stroke="#0f766e" strokeWidth="1.4" strokeDasharray="3 3" />
-          <line x1="106" y1="64" x2="106" y2="96" stroke="#d97706" strokeWidth="1.6" />
-          <line x1="254" y1="64" x2="254" y2="96" stroke="#d97706" strokeWidth="1.6" />
+          <line x1="180" y1="12" x2="180" y2="88" stroke="#0f766e" strokeWidth="1.4" strokeDasharray="3 3" />
+          <line x1="106" y1="57" x2="106" y2="88" stroke="#d97706" strokeWidth="1.6" />
+          <line x1="254" y1="57" x2="254" y2="88" stroke="#d97706" strokeWidth="1.6" />
           {/* Baseline */}
-          <line x1="22" y1="96" x2="338" y2="96" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.4" />
+          <line x1="22" y1="88" x2="338" y2="88" stroke="currentColor" strokeOpacity="0.35" strokeWidth="1.4" />
           {/* Confidence interval bracket */}
-          <path d="M 108 106 V 111 H 252 V 106" fill="none" stroke="#0f766e" strokeWidth="1.6" />
-          <text x="180" y="76" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#0f766e">1 − α</text>
-          <text x="180" y="119" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0f766e">Selang Kepercayaan (μ)</text>
+          <path d="M 108 96 V 101 H 252 V 96" fill="none" stroke="#0f766e" strokeWidth="1.6" />
+          <text x="180" y="69" textAnchor="middle" fontSize="10.5" fontWeight="800" fill="#0f766e">1 − α</text>
+          <text x="180" y="114" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0f766e">Selang Kepercayaan (μ)</text>
         </svg>
       </div>
     );
