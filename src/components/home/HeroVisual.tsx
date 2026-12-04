@@ -1,198 +1,152 @@
-import { BarChart3, Layers } from 'lucide-react';
+import { BookOpen, CheckCircle2, Flame, Lightbulb, ListChecks } from 'lucide-react';
 import styles from '@/app/home.module.css';
 
-export function HeroVisual({ siteKey, courseCount, uasChapterCount }: {
-  siteKey: 'statistika' | 'umum';
-  courseCount: number;
-  uasChapterCount: number;
-}) {
+export function HeroVisual({ siteKey }: { siteKey: 'statistika' | 'umum' }) {
   if (siteKey === 'statistika') {
-    const bars = [
-      { x: 46, y: 146, h: 16, peak: false },
-      { x: 84, y: 132, h: 30, peak: false },
-      { x: 122, y: 108, h: 54, peak: false },
-      { x: 160, y: 74, h: 88, peak: true },
-      { x: 198, y: 48, h: 114, peak: true },
-      { x: 236, y: 74, h: 88, peak: true },
-      { x: 274, y: 108, h: 54, peak: false },
-      { x: 312, y: 132, h: 30, peak: false },
-      { x: 350, y: 146, h: 16, peak: false },
-    ];
-
     return (
-      <figure className={styles.visualFrame} aria-label="Ilustrasi distribusi data, kurva normal, dan boxplot Ruang Statistika">
-        <div className={styles.visualHeader}>
-          <div className={styles.visualTitleGroup}>
-            <span className={styles.visualIcon} aria-hidden>
-              <BarChart3 size={16} />
+      <div className={styles.previewStack} aria-label="Cuplikan tampilan catatan kuliah dan latihan soal otomatis">
+        {/* Top Card: Realistic Mini Lesson Note Preview */}
+        <article className={styles.previewNote}>
+          <div className={styles.previewNoteBar}>
+            <span className={styles.previewCrumb}>
+              <BookOpen size={13} aria-hidden />
+              <span>MSP · Subbab 9.2</span>
             </span>
-            <span className={styles.visualTitle}>Visualisasi Distribusi Data</span>
+            <span className={styles.previewUasPill}>
+              <Flame size={11} aria-hidden />
+              <span>Fokus UAS</span>
+            </span>
           </div>
-          <span className={styles.visualSubtleTag}>Statistika · Kalkulus · Aljabar</span>
-        </div>
 
-        <div className={styles.visualCanvas}>
-          <svg
-            className={styles.visualSvg}
-            viewBox="0 0 430 236"
-            role="img"
-            aria-label="Histogram distribusi frekuensi dengan kurva kepadatan normal di atasnya dan diagram boxplot di bawah sumbu"
-          >
-            {/* Subtle horizontal guide lines */}
-            <g className={styles.svgGrid}>
-              <line x1="28" y1="42" x2="402" y2="42" />
-              <line x1="28" y1="82" x2="402" y2="82" />
-              <line x1="28" y1="122" x2="402" y2="122" />
-            </g>
+          <h2 className={styles.previewNoteTitle}>Uji Z Satu Rataan</h2>
 
-            {/* Histogram bars */}
-            {bars.map((bar, idx) => (
-              <rect
-                key={idx}
-                x={bar.x}
-                y={bar.y}
-                width="30"
-                height={bar.h}
-                rx="6"
-                className={bar.peak ? styles.svgBarPeak : styles.svgBarBase}
-              />
-            ))}
-
-            {/* Soft density area under curve */}
-            <path
-              className={styles.svgCurveFill}
-              d="M 34 162 C 88 162, 126 124, 162 76 C 182 50, 198 34, 213 34 C 228 34, 244 50, 264 76 C 300 124, 338 162, 392 162 Z"
-            />
-
-            {/* Smooth normal density curve */}
-            <path
-              className={styles.svgCurve}
-              d="M 34 162 C 88 162, 126 124, 162 76 C 182 50, 198 34, 213 34 C 228 34, 244 50, 264 76 C 300 124, 338 162, 392 162"
-            />
-
-            {/* Center mean vertical dashed guide */}
-            <line className={styles.svgCenterLine} x1="213" y1="26" x2="213" y2="162" />
-            <circle className={styles.svgPeakDot} cx="213" cy="34" r="4.5" />
-
-            {/* Baseline axis */}
-            <line className={styles.svgAxis} x1="24" y1="162" x2="406" y2="162" />
-
-            {/* Clean standard deviation ticks */}
-            <text className={styles.svgTick} x="99" y="179" textAnchor="middle">−2σ</text>
-            <text className={styles.svgTick} x="156" y="179" textAnchor="middle">−1σ</text>
-            <text className={styles.svgTickStrong} x="213" y="179" textAnchor="middle">μ</text>
-            <text className={styles.svgTick} x="270" y="179" textAnchor="middle">+1σ</text>
-            <text className={styles.svgTick} x="327" y="179" textAnchor="middle">+2σ</text>
-
-            {/* Boxplot summary aligned below the distribution */}
-            <g transform="translate(0, 196)">
-              {/* Whisker horizontal line */}
-              <line className={styles.svgBoxWhisker} x1="80" y1="14" x2="346" y2="14" />
-              {/* Whisker end caps */}
-              <line className={styles.svgBoxWhisker} x1="80" y1="7" x2="80" y2="21" />
-              <line className={styles.svgBoxWhisker} x1="346" y1="7" x2="346" y2="21" />
-              {/* IQR box (Q1 to Q3) */}
-              <rect className={styles.svgBoxIqr} x="156" y="4" width="114" height="20" rx="5" />
-              {/* Median line */}
-              <line className={styles.svgBoxMedian} x1="213" y1="4" x2="213" y2="24" />
-              {/* Subtle labels */}
-              <text className={styles.svgBoxLabel} x="156" y="36" textAnchor="middle">Q1</text>
-              <text className={styles.svgBoxLabelStrong} x="213" y="36" textAnchor="middle">Median</text>
-              <text className={styles.svgBoxLabel} x="270" y="36" textAnchor="middle">Q3</text>
-            </g>
-          </svg>
-        </div>
-
-        <div className={styles.visualFooter}>
-          <div className={styles.visualMetric}>
-            <strong>{courseCount} Mata Kuliah</strong>
-            <span>Materi runtut per subbab</span>
+          <div className={styles.previewCallout}>
+            <span className={styles.previewCalloutPill}>
+              <Lightbulb size={12} aria-hidden />
+              <span>Bahasa Gampang</span>
+            </span>
+            <p>
+              Sebelum menolak klaim pabrik, ukur dulu selisih sampel memakai &ldquo;penggaris&rdquo; galat baku{' '}
+              <span className={styles.previewInlineMath}>&sigma; / &radic;n</span>.
+            </p>
           </div>
-          <div className={styles.visualMetric}>
-            <strong>{uasChapterCount} Bab UAS</strong>
-            <span>Peta &amp; arsip soal UAS</span>
+
+          <div className={styles.previewCompare}>
+            <div className={styles.previewCompareWrong}>
+              <strong>Keliru</strong>
+              <span>Langsung membagi selisih dengan &sigma; populasi saja.</span>
+            </div>
+            <div className={styles.previewCompareRight}>
+              <strong>Tepat</strong>
+              <span>Gunakan &sigma;/&radic;n karena yang diuji adalah rataan sampel.</span>
+            </div>
           </div>
-          <div className={styles.visualMetric}>
-            <strong>Auto-Cek</strong>
-            <span>Latihan + pembahasan</span>
+        </article>
+
+        {/* Bottom Card: Realistic Auto-Check Exercise Preview */}
+        <article className={styles.previewQuiz}>
+          <div className={styles.previewQuizHead}>
+            <span className={styles.previewQuizBadge}>
+              <ListChecks size={13} aria-hidden />
+              <span>Latihan No. 3</span>
+            </span>
+            <span className={styles.previewQuizMeta}>Pilihan ganda · Auto-cek</span>
           </div>
-        </div>
-      </figure>
+
+          <p className={styles.previewQuizQuestion}>
+            Simpangan baku populasi &sigma; diketahui dan ukuran sampel n = 100. Uji mana yang tepat untuk menguji rataan?
+          </p>
+
+          <div className={styles.previewOptions} aria-hidden>
+            <div className={styles.previewOption}>
+              <span className={styles.previewOptKey}>A</span>
+              <span>Uji t satu rataan</span>
+            </div>
+            <div className={`${styles.previewOption} ${styles.previewOptionCorrect}`}>
+              <span className={styles.previewOptKey}>B</span>
+              <span>Uji Z satu rataan</span>
+              <CheckCircle2 size={15} className={styles.previewOptCheck} />
+            </div>
+          </div>
+
+          <div className={styles.previewFeedback}>
+            <CheckCircle2 size={14} aria-hidden />
+            <span>
+              <strong>Jawaban benar.</strong> &sigma; diketahui dan n &gt; 30 memenuhi syarat Uji Z.
+            </span>
+          </div>
+        </article>
+      </div>
     );
   }
 
-  const progressBars = [
-    { x: 58, y: 120, h: 52, label: 'Bab 1', active: false },
-    { x: 136, y: 94, h: 78, label: 'Bab 2', active: false },
-    { x: 214, y: 68, h: 104, label: 'Bab 3', active: true },
-    { x: 292, y: 44, h: 128, label: 'Bab 4', active: true },
-  ];
-
   return (
-    <figure className={styles.visualFrame} aria-label="Ilustrasi alur progres pembelajaran terstruktur">
-      <div className={styles.visualHeader}>
-        <div className={styles.visualTitleGroup}>
-          <span className={styles.visualIcon} aria-hidden>
-            <Layers size={16} />
+    <div className={styles.previewStack} aria-label="Cuplikan tampilan catatan kuliah dan latihan soal otomatis">
+      <article className={styles.previewNote}>
+        <div className={styles.previewNoteBar}>
+          <span className={styles.previewCrumb}>
+            <BookOpen size={13} aria-hidden />
+            <span>Bahasa Indonesia · Bab 2</span>
           </span>
-          <span className={styles.visualTitle}>Struktur Progres Belajar</span>
+          <span className={styles.previewReadyPill}>Ringkasan Inti</span>
         </div>
-        <span className={styles.visualSubtleTag}>{courseCount} Mata Kuliah</span>
-      </div>
 
-      <div className={styles.visualCanvas}>
-        <svg
-          className={styles.visualSvg}
-          viewBox="0 0 430 220"
-          role="img"
-          aria-label="Diagram batang kenaikan penguasaan materi dari bab awal hingga kesiapan ujian"
-        >
-          <g className={styles.svgGrid}>
-            <line x1="32" y1="48" x2="398" y2="48" />
-            <line x1="32" y1="92" x2="398" y2="92" />
-            <line x1="32" y1="136" x2="398" y2="136" />
-          </g>
+        <h2 className={styles.previewNoteTitle}>Kalimat Efektif dalam Karya Ilmiah</h2>
 
-          {progressBars.map((bar) => (
-            <g key={bar.label}>
-              <rect
-                x={bar.x}
-                y={bar.y}
-                width="54"
-                height={bar.h}
-                rx="8"
-                className={bar.active ? styles.svgBarPeak : styles.svgBarBase}
-              />
-              <text className={styles.svgTickStrong} x={bar.x + 27} y="192" textAnchor="middle">
-                {bar.label}
-              </text>
-            </g>
-          ))}
-
-          <path
-            className={styles.svgCurve}
-            d="M 85 110 C 122 104, 134 90, 163 84 C 194 77, 212 64, 241 58 C 272 52, 290 38, 319 34"
-          />
-          <circle className={styles.svgPeakDot} cx="319" cy="34" r="5" />
-
-          <line className={styles.svgAxis} x1="28" y1="172" x2="402" y2="172" />
-        </svg>
-      </div>
-
-      <div className={styles.visualFooter}>
-        <div className={styles.visualMetric}>
-          <strong>{courseCount} Mata Kuliah</strong>
-          <span>Runtut per bab &amp; subbab</span>
+        <div className={styles.previewCallout}>
+          <span className={styles.previewCalloutPill}>
+            <Lightbulb size={12} aria-hidden />
+            <span>Inti Konsep</span>
+          </span>
+          <p>
+            Kalimat efektif memiliki subjek-predikat jelas, hemat kata, dan menjaga kesejajaran bentuk di tiap rincian.
+          </p>
         </div>
-        <div className={styles.visualMetric}>
-          <strong>Ringkas</strong>
-          <span>Mudah dipindai cepat</span>
+
+        <div className={styles.previewCompare}>
+          <div className={styles.previewCompareWrong}>
+            <strong>Keliru</strong>
+            <span>&ldquo;Bagi mahasiswa diharapkan mengumpulkan laporan.&rdquo;</span>
+          </div>
+          <div className={styles.previewCompareRight}>
+            <strong>Tepat</strong>
+            <span>&ldquo;Mahasiswa diharapkan mengumpulkan laporan.&rdquo;</span>
+          </div>
         </div>
-        <div className={styles.visualMetric}>
-          <strong>Auto-Cek</strong>
-          <span>Latihan + pembahasan</span>
+      </article>
+
+      <article className={styles.previewQuiz}>
+        <div className={styles.previewQuizHead}>
+          <span className={styles.previewQuizBadge}>
+            <ListChecks size={13} aria-hidden />
+            <span>Latihan No. 2</span>
+          </span>
+          <span className={styles.previewQuizMeta}>Pilihan ganda · Auto-cek</span>
         </div>
-      </div>
-    </figure>
+
+        <p className={styles.previewQuizQuestion}>
+          Unsur apa yang hilang bila kalimat diawali kata depan sebelum subjek?
+        </p>
+
+        <div className={styles.previewOptions} aria-hidden>
+          <div className={styles.previewOption}>
+            <span className={styles.previewOptKey}>A</span>
+            <span>Keterangan waktu</span>
+          </div>
+          <div className={`${styles.previewOption} ${styles.previewOptionCorrect}`}>
+            <span className={styles.previewOptKey}>B</span>
+            <span>Kejelasan subjek kalimat</span>
+            <CheckCircle2 size={15} className={styles.previewOptCheck} />
+          </div>
+        </div>
+
+        <div className={styles.previewFeedback}>
+          <CheckCircle2 size={14} aria-hidden />
+          <span>
+            <strong>Jawaban benar.</strong> Kata depan mengubah subjek menjadi keterangan.
+          </span>
+        </div>
+      </article>
+    </div>
   );
 }
