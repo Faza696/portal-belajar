@@ -1,0 +1,400 @@
+---
+title: "Uji t satu rataan"
+description: "Menguji klaim rataan populasi saat simpangan baku populasi tidak diketahui lewat distribusi t, derajat bebas, dan kaitan selang kepercayaan."
+matkul: msp
+bab: 9
+urutan: 3
+ujian: uas
+gratis: false
+sumber:
+  - "Chapter 9.pdf hlm. 37–43, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+  - "Chapter09.ppt slide 37–43"
+  - "Pengujian Hipotesis.pptx slide 6–8, 11, 17 (Tim Pengajar Departemen Statistika UNPAD)"
+  - "UAS MSP 2025.xlsx Soal 1a (Departemen Statistika UNPAD)"
+prasyarat: ["konsep-dan-prosedur-pengujian", "uji-z-satu-rataan"]
+estimasi_menit: 40
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah halaman ini kamu bisa melakukan lima hal berikut:
+
+- Menentukan kapan **Uji $t$ satu rataan** dipakai menggantikan Uji $Z$ saat simpangan baku populasi ($\sigma$) tidak diketahui.
+- Memeriksa asumsi normalitas untuk sampel kecil ($n < 30$) dan memahami peran Teorema Limit Pusat saat sampel besar ($n \ge 30$).
+- Menghitung statistik uji $t_{\text{hit}}$ beserta **derajat bebas** ($\text{db} = n - 1$), baik dari ringkasan data ($\bar{X}, S$) maupun langsung dari data mentah.
+- Membaca nilai kritis tabel $t$ untuk uji dua sisi ($t_{\text{db};\,\alpha/2}$) maupun satu sisi ($t_{\text{db};\,\alpha}$), lalu mengambil keputusan yang tepat.
+- Menghubungkan hasil uji $t$ dua sisi pada taraf nyata $\alpha$ dengan **selang kepercayaan** $(1 - \alpha)100\%$.
+
+</TujuanBelajar>
+
+## Prasyarat
+
+Pastikan kamu sudah memahami [Konsep dan prosedur pengujian hipotesis](./konsep-dan-prosedur-pengujian) dan [Uji Z satu rataan](./uji-z-satu-rataan). Seluruh alur tujuh langkahnya tetap sama persis—yang berubah hanya penaksir simpangan baku ($\sigma \to S$) dan tabel sebarannya ($Z \to t_{n-1}$).
+
+## Gambaran dan intuisi
+
+Bayangkan kamu sedang mengecek klaim rata-rata tarif hotel di New York sebesar \$168 per malam. Kamu mengambil sampel acak $25$ hotel dan mencatat tarifnya. Di dunia nyata, hampir tidak pernah ada orang yang tahu simpangan baku tarif *seluruh* hotel di kota itu ($\sigma$) sementara rata-ratanya ($\mu$) sendiri masih kita pertanyakan.
+
+Karena $\sigma$ tidak diketahui, kita terpaksa menghitung simpangan baku dari data sampel sendiri, yaitu **$S$**.
+
+<BahasaGampang judul="Kenapa ganti σ ke S membuat tabelnya ikut berubah?">
+
+Saat $\sigma$ diketahui, penyebut galat baku ($\sigma/\sqrt{n}$) adalah angka tetap. Begitu kita menggantinya dengan $S/\sqrt{n}$, penyebut itu ikut naik-turun setiap kali kita mengambil sampel baru. Ketidakpastian tambahan inilah yang membuat kurva sebarannya punya **ekor lebih tebal** daripada kurva Normal baku $Z$—dan sebaran berekor lebih tebal inilah **distribusi $t$-Student**.
+
+</BahasaGampang>
+
+<AlurVisual
+  judul="Kapan Pakai Uji Z vs. Uji t Satu Rataan?"
+  langkah={[
+    { label: "1. Cek σ", judul: "Apakah σ diketahui?", ringkas: "Kalau simpangan baku populasi (σ) diketahui, pakai Uji Z.", warna: "sky" },
+    { label: "2. Pakai S", judul: "σ tidak diketahui → Uji t", ringkas: "Ganti σ dengan simpangan baku sampel S dan hitung db = n − 1.", warna: "teal" },
+    { label: "3. Cek Asumsi", judul: "Normalitas & ukuran n", ringkas: "Jika n < 30 pastikan data mendekati normal; jika n ≥ 30 TLP membantu.", warna: "emerald" },
+  ]}
+/>
+
+<Gambar
+  src="/materi-berbayar/msp/uji-t-vs-z-ekor.png"
+  alt="Perbandingan kurva distribusi t dengan derajat bebas 4 dan 24 melawan kurva Normal baku Z"
+  width={1376}
+  height={688}
+  caption="Distribusi t dengan derajat bebas kecil (db = 4) memiliki ekor lebih tebal sehingga nilai kritis α/2 = 0,025 bergeser jauh ke 2,776 dibanding 1,960 pada kurva Z. Saat db membesar (db = 24), kurva t makin mendekati kurva Z."
+/>
+
+## Definisi formal
+
+<Definisi judul="Uji t satu rataan (σ tidak diketahui) dan asumsinya">
+
+**Uji $t$ satu rataan** (*one-sample $t$-test*) adalah pengujian hipotesis untuk rataan satu populasi ($\mu$) ketika simpangan baku populasi ($\sigma$) **tidak diketahui** dan ditaksir memakai simpangan baku sampel ($S$). (*Chapter 9.pdf* hlm. 37; *Pengujian Hipotesis.pptx* slide 7.)
+
+**Syarat dan asumsi berlaku** (*Chapter 9.pdf* hlm. 43):
+
+- **Sampel acak:** pengamatan diambil secara acak dan saling bebas dari populasi.
+- **Asumsi normalitas:** data sampel berasal dari populasi yang berdistribusi normal.
+  - Jika **ukuran sampel kecil ($n < 30$)**, periksa kewajaran asumsi normalitas terlebih dahulu—misalnya memakai *box-and-whisker plot*, *stem-and-leaf display*, *normal probability plot*, atau uji normalitas formal (seperti uji *chi-square* pada soal UAS).
+  - Jika **ukuran sampel besar ($n \ge 30$)**, Teorema Limit Pusat (*Central Limit Theorem*) menjamin sebaran penarikan sampel $\bar{X}$ mendekati normal sehingga uji $t$ tetap tahan terhadap penyimpangan ringan dari normalitas.
+
+**Derajat bebas (*degrees of freedom*, $\text{db}$ atau $\text{df}$):** banyaknya informasi bebas untuk menaksir ragam sampel, yaitu $\text{db} = n - 1$ (berkurang satu karena $\bar{X}$ sudah dihitung dari data yang sama).
+
+</Definisi>
+
+<FokusUAS judul="Pola yang langsung keluar di UAS MSP 2025">
+
+Pada **UAS MSP 2025 No. 1a**, soal menyajikan $n = 10$ data mentah BMI wanita bukan perokok (dengan keterangan lolos uji normalitas *chi-square*) dan meminta menguji dugaan bahwa rataan BMI mereka di atas $25\text{ kg/m}^2$ pada $\alpha = 0{,}05$. Pola ini menggabungkan **hitung $\bar{X}$ dan $S$ dari data mentah** + **Uji $t$ ekor kanan** ($\text{db} = 9$).
+
+</FokusUAS>
+
+## Rumus
+
+<Rumus judul="Statistik uji t satu rataan" latex={'t_{\\text{hit}} = \\frac{\\bar{X} - \\mu_0}{S / \\sqrt{n}}, \\quad \\text{db} = n - 1'}>
+
+$$t_{\text{hit}} = \frac{\bar{X} - \mu_0}{S / \sqrt{n}}, \qquad \text{db} = n - 1$$
+
+**Arti simbol dan syarat berlaku** (*Chapter 9.pdf* hlm. 38; *Pengujian Hipotesis.pptx* slide 7):
+
+- $t_{\text{hit}}$ (atau $t_{n-1}$): **nilai statistik uji $t$ hitung** yang mengikuti distribusi $t$-Student dengan derajat bebas $\text{db} = n - 1$ saat $H_0$ benar.
+- $\bar{X}$: **rataan sampel**, dihitung dengan $\bar{X} = \frac{1}{n}\sum_{i=1}^{n} X_i$.
+- $\mu_0$: **nilai patokan rataan populasi** yang tercantum dalam hipotesis nol ($H_0$).
+- $S$: **simpangan baku sampel** (penaksir $\sigma$), dengan rumus dari data mentah $S = \sqrt{\frac{\sum_{i=1}^{n}(X_i - \bar{X})^2}{n - 1}}$.
+- $n$: **ukuran sampel** ($n \ge 2$ agar $S$ dan $\text{db} = n - 1 \ge 1$ terdefinisi).
+- $S / \sqrt{n}$: **taksiran galat baku rataan** (*estimated standard error*).
+
+</Rumus>
+
+<Catatan judul="Wilayah kritik (aturan penolakan H0) — Pengujian Hipotesis.pptx slide 8">
+
+Dengan derajat bebas $\text{db} = n - 1$ dan taraf nyata $\alpha$ (notasi tabel $t_{(\text{db};\,\text{luas ekor kanan})}$):
+
+- **Uji ekor kanan** ($H_0: \mu \le \mu_0$ vs. $H_1: \mu > \mu_0$): tolak $H_0$ apabila $t_{\text{hit}} > t_{(n-1;\,\alpha)}$.
+- **Uji ekor kiri** ($H_0: \mu \ge \mu_0$ vs. $H_1: \mu < \mu_0$): tolak $H_0$ apabila $t_{\text{hit}} < -t_{(n-1;\,\alpha)}$.
+- **Uji dua sisi** ($H_0: \mu = \mu_0$ vs. $H_1: \mu \neq \mu_0$): tolak $H_0$ apabila $|t_{\text{hit}}| > t_{(n-1;\,\alpha/2)}$ (yakni $t_{\text{hit}} < -t_{(n-1;\,\alpha/2)}$ atau $t_{\text{hit}} > t_{(n-1;\,\alpha/2)}$).
+
+</Catatan>
+
+<KapanDipakai judul="Kaitan uji t dua sisi dengan selang kepercayaan (Chapter 9.pdf hlm. 42)">
+
+Untuk uji **dua sisi** ($H_0: \mu = \mu_0$ vs. $H_1: \mu \neq \mu_0$) pada taraf nyata $\alpha$, selang kepercayaan $(1 - \alpha)100\%$ bagi $\mu$ adalah:
+
+$$\bar{X} - t_{(n-1;\,\alpha/2)} \cdot \frac{S}{\sqrt{n}} \;\le\; \mu \;\le\; \bar{X} + t_{(n-1;\,\alpha/2)} \cdot \frac{S}{\sqrt{n}}$$
+
+- Jika $\mu_0$ **berada di dalam selang**, keputusannya pasti **gagal menolak $H_0$** pada taraf $\alpha$.
+- Jika $\mu_0$ **berada di luar selang**, keputusannya pasti **tolak $H_0$** pada taraf $\alpha$.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+1. **Susun $H_0$ dan $H_1$** sesuai kata kunci klaim (*berbeda* $\to \neq$, *lebih dari/di atas* $\to >$, *kurang dari/di bawah* $\to <$). Pastikan tanda sama dengan selalu berada di $H_0$.
+2. **Pastikan syarat Uji $t$**: $\sigma$ tidak diketahui, lalu cek normalitas bila $n < 30$ (atau gunakan TLP bila $n \ge 30$).
+3. **Tetapkan $\alpha$, derajat bebas, dan wilayah kritik**: hitung $\text{db} = n - 1$, lalu baca nilai kritis tabel $t$—pakai kolom $\alpha/2$ untuk dua sisi dan kolom $\alpha$ untuk satu sisi.
+4. **Hitung $\bar{X}$, $S$ (bila data masih mentah), dan $t_{\text{hit}}$**: hitung galat baku $S/\sqrt{n}$ lebih dulu agar tidak salah kurung, lalu hitung $t_{\text{hit}} = (\bar{X} - \mu_0)/(S/\sqrt{n})$.
+5. **Ambil keputusan dan tulis simpulan kontekstual**: bandingkan $t_{\text{hit}}$ terhadap batas wilayah kritik (dan cocokkan dengan selang kepercayaan bila uji dua sisi), lalu terjemahkan keputusan ke bahasa kasus soal.
+
+## Contoh soal
+
+<Gambar
+  src="/materi-berbayar/msp/uji-t-hotel-dan-uas.png"
+  alt="Visualisasi daerah kritis dan posisi t hitung untuk Contoh 1 Hotel New York dan Contoh 3 UAS 2025 No. 1a"
+  width={1696}
+  height={704}
+  caption="Perbandingan dua keputusan Uji t: pada Contoh 1 (kiri) t_hit = 1,46 jatuh di dalam batas ±2,064 sehingga gagal menolak H0; pada Contoh 3 UAS 2025 (kanan) t_hit = 3,72 jauh melewati batas 1,833 sehingga H0 ditolak."
+/>
+
+<Contoh judul="Biaya kamar hotel New York dan kaitan selang kepercayaan" tingkat="mudah" id="ex-msp-09-03-001" hasil="1.4610" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+*Sumber: Chapter 9.pdf hlm. 39–42.*
+
+**Diketahui.** Rata-rata biaya kamar hotel di New York dikatakan sebesar \$168 per malam ($\mu_0 = 168$). Dari sampel acak $n = 25$ hotel diperoleh rataan sampel \$172,50 ($\bar{X} = 172{,}50$) dan simpangan baku sampel $S = 15{,}40$. *Stem-and-leaf display* dan *normal probability plot* menunjukkan data mendekati distribusi normal.
+
+**Ditanya.** Ujilah klaim tersebut pada taraf nyata $\alpha = 0{,}05$ menggunakan Uji $t$, lalu verifikasi keputusannya memakai selang kepercayaan $95\%$.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Susun hipotesis, cek asumsi, dan tentukan nilai kritis">
+
+Karena klaim hanya menyatakan rataan biaya sebesar \$168 tanpa arah lebih besar/kecil, kita gunakan **uji dua sisi**:
+
+$$H_0: \mu = 168 \qquad \text{vs.} \qquad H_1: \mu \neq 168.$$
+
+Simpangan baku populasi ($\sigma$) tidak diketahui dan $n = 25 < 30$, namun plot kenormalan mengonfirmasi populasi mendekati normal, sehingga **Uji $t$ satu rataan** sah dipakai dengan derajat bebas:
+
+$$\text{db} = n - 1 = 25 - 1 = 24.$$
+
+Untuk uji dua sisi dengan $\alpha = 0{,}05$, luas masing-masing ekor adalah $\alpha/2 = 0{,}025$. Dari tabel $t$ pada $\text{db} = 24$ dan ekor $0{,}025$ diperoleh nilai kritis $\pm t_{(24;\,0{,}025)} = \pm 2{,}0639$. Maka **tolak $H_0$** bila $t_{\text{hit}} < -2{,}0639$ atau $t_{\text{hit}} > 2{,}0639$.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung galat baku dan statistik uji t">
+
+Hitung taksiran galat baku terlebih dahulu, lalu substitusikan ke rumus $t_{\text{hit}}$:
+
+$$
+\begin{aligned}
+\text{Galat baku} &= \frac{S}{\sqrt{n}} = \frac{15{,}40}{\sqrt{25}} &&\text{(substitusi } S = 15{,}40,\; n = 25\text{)}\\
+&= \frac{15{,}40}{5} = 3{,}08 &&\text{(akar } 25 \text{ adalah } 5\text{)},\\[6pt]
+t_{\text{hit}} &= \frac{\bar{X} - \mu_0}{S / \sqrt{n}} = \frac{172{,}50 - 168}{3{,}08} &&\text{(substitusi } \bar{X} = 172{,}50,\; \mu_0 = 168\text{)}\\
+&= \frac{4{,}50}{3{,}08} \approx \boxed{1{,}4610} &&\text{(dibulatkan } 1{,}46 \text{ pada slide)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 3 · Keputusan uji dan verifikasi via selang kepercayaan 95%">
+
+Karena $-2{,}0639 \le 1{,}4610 \le 2{,}0639$ (di luar wilayah kritik, dengan $p\text{-value} \approx 0{,}1570 > 0{,}05$), keputusannya **gagal menolak $H_0$**.
+
+**Cek lewat selang kepercayaan $95\%$** (*Chapter 9.pdf* hlm. 42):
+
+$$
+\begin{aligned}
+\text{Margin galat} &= t_{(24;\,0{,}025)} \cdot \frac{S}{\sqrt{n}} = 2{,}0639 \times 3{,}08 \approx 6{,}3568,\\
+\text{Batas bawah} &= 172{,}50 - 6{,}3568 \approx 166{,}14,\\
+\text{Batas atas} &= 172{,}50 + 6{,}3568 \approx 178{,}86.
+\end{aligned}
+$$
+
+Selang kepercayaan $95\%$ adalah $166{,}14 \le \mu \le 178{,}86$. Nilai patokan $\mu_0 = 168$ **termuat di dalam selang**, sehingga konsisten dengan keputusan **gagal menolak $H_0$**.
+
+**Jawaban akhir.** Statistik uji $t_{\text{hit}} = \mathbf{1{,}4610}$ ($1{,}46$). Pada $\alpha = 0{,}05$, **gagal menolak $H_0$**: belum ada bukti yang cukup untuk menyimpulkan bahwa rata-rata biaya kamar hotel di New York berbeda dari \$168 per malam.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Produktivitas karyawan farmasi dari data mentah (UNPAD)" tingkat="sedang" id="ex-msp-09-03-002" hasil="1.1188" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+*Sumber: Pengujian Hipotesis.pptx slide 11 (Contoh Kasus 3, Tim Pengajar Departemen Statistika UNPAD).*
+
+**Diketahui.** Sebuah perusahaan farmasi memilih acak $n = 18$ karyawan dan mencatat produktivitas harian (unit barang/hari):
+
+`5, 6, 8, 4, 7, 5, 6, 7, 4, 6, 7, 7, 5, 6, 7, 5, 6, 7`
+
+**Ditanya.** Dengan asumsi populasi menyebar normal, ujilah apakah benar rata-rata produktivitas karyawan adalah $5{,}7$ unit per hari pada taraf nyata $\alpha = 5\%$.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Susun hipotesis dan tentukan wilayah kritik">
+
+Kalimat *"apakah benar ... adalah $5{,}7$ unit per hari"* mengarah ke **uji dua sisi**:
+
+$$H_0: \mu = 5{,}7 \qquad \text{vs.} \qquad H_1: \mu \neq 5{,}7.$$
+
+Karena $\sigma$ tidak diketahui, dipakai Uji $t$ dengan $\text{db} = 18 - 1 = 17$ dan $\alpha/2 = 0{,}025$. Dari tabel $t$ diperoleh nilai kritis $t_{(17;\,0{,}025)} = 2{,}1098$. Wilayah kritik: tolak $H_0$ jika $|t_{\text{hit}}| > 2{,}1098$.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung rataan sampel dan simpangan baku S dari data mentah">
+
+Jumlahkan ke-18 pengamatan: dua angka $4$, empat angka $5$, lima angka $6$, enam angka $7$, dan satu angka $8$:
+
+$$
+\begin{aligned}
+\sum_{i=1}^{18} X_i &= 2(4) + 4(5) + 5(6) + 6(7) + 1(8) = 8 + 20 + 30 + 42 + 8 = 108,\\
+\bar{X} &= \frac{108}{18} = 6{,}0\text{ unit/hari}.
+\end{aligned}
+$$
+
+Hitung jumlah kuadrat simpangan dari $\bar{X} = 6{,}0$, lalu ragam dan simpangan baku sampel (pembagi $n - 1 = 17$):
+
+$$
+\begin{aligned}
+\sum_{i=1}^{18}(X_i - 6)^2 &= 2(-2)^2 + 4(-1)^2 + 5(0)^2 + 6(1)^2 + 1(2)^2 \\
+&= 8 + 4 + 0 + 6 + 4 = 22,\\
+S^2 &= \frac{22}{17} \approx 1{,}2941, \qquad S = \sqrt{\frac{22}{17}} \approx 1{,}1376.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 3 · Hitung t hitung, cek, dan simpulkan">
+
+Substitusikan $\bar{X} = 6{,}0$, $\mu_0 = 5{,}7$, $S \approx 1{,}1376$, dan $n = 18$:
+
+$$
+\begin{aligned}
+\text{Galat baku} &= \frac{1{,}1376}{\sqrt{18}} \approx \frac{1{,}1376}{4{,}2426} \approx 0{,}2681,\\
+t_{\text{hit}} &= \frac{6{,}0 - 5{,}7}{0{,}2681} = \frac{0{,}3}{0{,}2681} \approx \boxed{1{,}1188}.
+\end{aligned}
+$$
+
+**Cek.** Selisih rataan sampel dari klaim hanya $+0{,}3$ unit—sekitar $1{,}12$ kali galat bakunya—jauh di bawah batas $2{,}1098$ ($p\text{-value} \approx 0{,}2788$).
+
+**Jawaban akhir.** Karena $|1{,}1188| \le 2{,}1098$, maka **gagal menolak $H_0$**. Pada $\alpha = 5\%$, tidak ada bukti yang cukup untuk menolak pernyataan bahwa rata-rata produktivitas karyawan adalah $5{,}7$ unit per hari.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Pola UAS MSP 2025 No. 1a: Uji BMI awal wanita bukan perokok" tingkat="ujian" id="ex-msp-09-03-003" hasil="3.7225" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+*Sumber: UAS MSP 2025.xlsx Soal 1a (Departemen Statistika UNPAD).*
+
+**Diketahui.** Sepuluh wanita bukan perokok dipilih secara acak dan diukur *Body Mass Index* (BMI, $\text{kg/m}^2$) pada awal percobaan:
+
+<TabelGeser judul="Data BMI awal 10 wanita bukan perokok (UAS MSP 2025)">
+
+| ID | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| BMI ($\text{kg/m}^2$) | 26,5 | 33,8 | 27,6 | 24,4 | 25,6 | 32,3 | 31,9 | 27,0 | 31,2 | 36,3 |
+
+</TabelGeser>
+
+Berdasarkan uji normalitas *chi-square*, data BMI awal berasal dari populasi normal. Menurut WHO, seseorang dikatakan kelebihan berat badan jika BMI-nya **di atas $25\text{ kg/m}^2$**.
+
+**Ditanya.** Pada taraf signifikansi $\alpha = 0{,}05$, ujilah dugaan peneliti bahwa wanita bukan perokok pada awal percobaan pada umumnya kelebihan berat badan.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Rumuskan hipotesis ekor kanan dan wilayah kritik">
+
+Kata kunci *"di atas $25\text{ kg/m}^2$"* masuk ke hipotesis alternatif $H_1$ (**uji ekor kanan**):
+
+$$H_0: \mu \le 25 \qquad \text{vs.} \qquad H_1: \mu > 25.$$
+
+Simpangan baku populasi ($\sigma$) tidak diketahui, sampel kecil ($n = 10 < 30$), dan populasi diketahui berdistribusi normal, sehingga tepat memakai **Uji $t$ satu rataan** dengan derajat bebas $\text{db} = 10 - 1 = 9$.
+
+Karena ini **uji satu sisi** pada $\alpha = 0{,}05$, kita pakai luas ekor kanan penuh $\alpha = 0{,}05$ (bukan $\alpha/2$). Dari tabel $t$ diperoleh $t_{(9;\,0{,}05)} = 1{,}8331$. Wilayah kritik: **tolak $H_0$** jika $t_{\text{hit}} > 1{,}8331$.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung rataan sampel dan simpangan baku S">
+
+Jumlahkan seluruh 10 nilai BMI:
+
+$$
+\begin{aligned}
+\sum_{i=1}^{10} X_i &= 26{,}5 + 33{,}8 + 27{,}6 + 24{,}4 + 25{,}6 + 32{,}3 + 31{,}9 + 27{,}0 + 31{,}2 + 36{,}3 = 296{,}6,\\
+\bar{X} &= \frac{296{,}6}{10} = 29{,}66\text{ kg/m}^2.
+\end{aligned}
+$$
+
+Hitung jumlah kuadrat simpangan dari $\bar{X} = 29{,}66$:
+
+$$
+\begin{aligned}
+\sum_{i=1}^{10}(X_i - 29{,}66)^2 &= (-3{,}16)^2 + (4{,}14)^2 + (-2{,}06)^2 + (-5{,}26)^2 + (-4{,}06)^2 \\
+&\quad + (2{,}64)^2 + (2{,}24)^2 + (-2{,}66)^2 + (1{,}54)^2 + (6{,}64)^2 \\
+&= 9{,}9856 + 17{,}1396 + 4{,}2436 + 27{,}6676 + 16{,}4836 \\
+&\quad + 6{,}9696 + 5{,}0176 + 7{,}0756 + 2{,}3716 + 44{,}0896 \\
+&= 141{,}044.
+\end{aligned}
+$$
+
+Bagi dengan $n - 1 = 9$ untuk mendapatkan $S^2$ dan $S$:
+
+$$
+S^2 = \frac{141{,}044}{9} \approx 15{,}6716, \qquad S = \sqrt{15{,}6716} \approx 3{,}9587\text{ kg/m}^2.
+$$
+
+</Langkah>
+<Langkah judul="Langkah 3 · Hitung t hitung, cek, dan tulis kesimpulan UAS">
+
+Hitung galat baku lalu statistik $t_{\text{hit}}$:
+
+$$
+\begin{aligned}
+\text{Galat baku} &= \frac{3{,}9587}{\sqrt{10}} \approx \frac{3{,}9587}{3{,}1623} \approx 1{,}2519,\\
+t_{\text{hit}} &= \frac{29{,}66 - 25}{1{,}2519} = \frac{4{,}66}{1{,}2519} \approx \boxed{3{,}7225}.
+\end{aligned}
+$$
+
+**Cek.** Sembilan dari sepuluh responden memiliki BMI di atas $25$, rataannya $29{,}66$ terpaut $+4{,}66$ atau hampir $4$ kali galat bakunya dari batas $25$ ($p\text{-value} \approx 0{,}0024 \ll 0{,}05$), sehingga hasil penolakan sangat masuk akal.
+
+**Jawaban akhir.** Karena $t_{\text{hit}} = \mathbf{3{,}7225} > t_{(9;\,0{,}05)} = 1{,}8331$, maka **tolak $H_0$**. Pada taraf signifikansi $5\%$, terdapat cukup bukti statistik bahwa wanita bukan perokok pada awal percobaan pada umumnya kelebihan berat badan (rata-rata BMI $> 25\text{ kg/m}^2$).
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Tetap memakai Uji $Z$ padahal hanya $S$ yang diketahui.** Menggunakan nilai kritis $1{,}96$ saat simpangan baku dihitung dari sampel kecil ($n < 30$).
+
+</Salah>
+<Benar>
+
+**Gunakan Uji $t$ setiap kali $\sigma$ tidak diketahui.** Hitung $\text{db} = n - 1$ dan baca nilai kritis dari tabel $t$, karena ekor sebaran $t$ lebih tebal daripada kurva $Z$.
+
+</Benar>
+
+<Salah>
+
+**Salah membaca derajat bebas atau kolom tabel $t$.** Memakai $\text{db} = n$ (bukan $n - 1$), atau memakai kolom $\alpha/2$ padahal soalnya uji satu sisi.
+
+</Salah>
+<Benar>
+
+**Selalu kunci dua angka sebelum buka tabel $t$:** $\text{db} = n - 1$, lalu cek arah $H_1$ ($\neq \to \alpha/2$, sedangkan $>$ atau $< \to \alpha$).
+
+</Benar>
+
+<Salah>
+
+**Membagi jumlah kuadrat simpangan dengan $n$ saat menghitung $S$.** Menggunakan $S^2 = \sum (X_i - \bar{X})^2 / n$ dari data mentah sehingga $S$ terlalu kecil dan $t_{\text{hit}}$ membesar semu.
+
+</Salah>
+<Benar>
+
+**Pakai pembagi $n - 1$ untuk ragam sampel.** Selalu hitung $S = \sqrt{\frac{\sum(X_i - \bar{X})^2}{n - 1}}$ agar taksiran ragam tidak bias.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Kapan dipakai:** Uji $t$ satu rataan digunakan saat menguji rataan populasi $\mu$ ketika **$\sigma$ tidak diketahui** dan diganti simpangan baku sampel $S$.
+- **Rumus inti:** $t_{\text{hit}} = \frac{\bar{X} - \mu_0}{S / \sqrt{n}}$ dengan derajat bebas **$\text{db} = n - 1$**.
+- **Syarat utama:** sampel acak dari populasi normal (wajib dicek untuk $n < 30$; dibantu TLP bila $n \ge 30$).
+- **Kaitan selang kepercayaan:** pada uji dua sisi taraf $\alpha$, $H_0: \mu = \mu_0$ gagal ditolak jika dan hanya jika $\mu_0$ berada di dalam selang kepercayaan $(1 - \alpha)100\%$.
+
+</Ringkasan>
+
+<CekPaham
+  judul="Uji cepat: pilih tabel & derajat bebas"
+  pertanyaan="Sebuah survei mengambil 15 mahasiswa acak dari populasi berdistribusi normal dan menemukan rata-rata jam tidur 6,4 jam dengan simpangan baku sampel 1,2 jam. Jika kita menguji apakah rata-rata jam tidur kurang dari 7 jam pada α = 0,05, nilai kritis tabel mana yang dipakai?"
+  jawaban="Dipakai Uji t ekor kiri dengan derajat bebas db = 15 − 1 = 14 dan luas ekor kiri penuh α = 0,05 (bukan α/2), yakni batas kritis −t_(14; 0,05) = −1,7613."
+/>
+
+## Latihan
+
+<Latihan bab="09-uji-hipotesis-satu-sampel" subbab="uji-t-satu-rataan" />
