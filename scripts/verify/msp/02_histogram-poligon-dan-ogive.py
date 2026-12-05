@@ -13,6 +13,15 @@ INSULATION_TEMPS = (
 # hlm. 12-13 / 15 / 19: 5 classes, width 10, boundaries 10, 20, 30, 40, 50, 60.
 CLASS_BOUNDARIES = (10, 20, 30, 40, 50, 60)
 
+# Latihan Bagian II (blueprint): waktu pengiriman 20 pesanan e-commerce (jam),
+# data yang sama dengan Latihan Bagian II subbab 2.2, dalam urutan mentah.
+DELIVERY_HOURS = (
+    8, 15, 22, 31, 12, 40, 18, 27, 35, 9,
+    24, 29, 33, 14, 38, 21, 26, 44, 17, 30,
+)
+# 5 kelas, lebar 10, batas 0, 10, 20, 30, 40, 50.
+DELIVERY_BOUNDARIES = (0, 10, 20, 30, 40, 50)
+
 
 def class_table(data, boundaries):
     """Count data into [lower, upper) classes; return rows of exact values."""
@@ -108,6 +117,42 @@ def verify():
     between20_40 = less_by_boundary[40] - less_by_boundary[20]
     assert between20_40 == 55
 
+    # Latihan Bagian II (blueprint): waktu pengiriman 20 pesanan.
+    assert sorted(DELIVERY_HOURS) == [
+        8, 9, 12, 14, 15, 17, 18, 21, 22, 24,
+        26, 27, 29, 30, 31, 33, 35, 38, 40, 44,
+    ]
+    delivery_rows = class_table(DELIVERY_HOURS, DELIVERY_BOUNDARIES)
+    assert [row["freq"] for row in delivery_rows] == [2, 5, 6, 5, 2]
+    assert [row["midpoint"] for row in delivery_rows] == [5, 15, 25, 35, 45]
+    assert [row["percent"] for row in delivery_rows] == [10, 25, 30, 25, 10]
+
+    # (a) Tallest histogram bar: class 20-<30 hours.
+    delivery_tallest = max(delivery_rows, key=lambda row: row["freq"])
+    assert (delivery_tallest["lower"], delivery_tallest["upper"]) == (20, 30)
+    assert delivery_tallest["freq"] == 6 and delivery_tallest["percent"] == 30
+
+    # (b) Polygon point of class 30-<40: midpoint 35, frequency 5.
+    assert delivery_rows[3]["midpoint"] == 35 and delivery_rows[3]["freq"] == 5
+
+    # (c)-(e) Delivery ogive: % less than lower boundary 0..50.
+    delivery_less = less_than_ogive_points(delivery_rows, DELIVERY_BOUNDARIES)
+    assert delivery_less == [
+        (0, 0), (10, 10), (20, 35), (30, 65), (40, 90), (50, 100),
+    ]
+    delivery_by_boundary = dict(delivery_less)
+    delivery_below30_pct = delivery_by_boundary[30]
+    delivery_below30_count = delivery_rows[2]["cumulative_freq"]
+    assert delivery_below30_pct == 65 and delivery_below30_count == 13
+    delivery_at_least40_pct = Fraction(100) - delivery_by_boundary[40]
+    delivery_at_least40_count = len(DELIVERY_HOURS) - delivery_rows[3]["cumulative_freq"]
+    assert delivery_at_least40_pct == 10 and delivery_at_least40_count == 2
+    delivery_between20_40 = delivery_by_boundary[40] - delivery_by_boundary[20]
+    delivery_between20_40_count = (
+        delivery_rows[3]["cumulative_freq"] - delivery_rows[1]["cumulative_freq"]
+    )
+    assert delivery_between20_40 == 55 and delivery_between20_40_count == 11
+
     return {
         # Contoh 1 (mudah): tallest histogram bar, frequency and percent.
         "ex-msp-02-03-001": formatted((tallest["freq"], tallest["percent"])),
@@ -119,6 +164,16 @@ def verify():
         "ex-msp-02-03-004": formatted((at_least40_pct, at_least40_count)),
         "msp-02-03-003": formatted((below30_pct,)),
         "msp-02-03-005": formatted((between20_40,)),
+        # Latihan Bagian II (blueprint): batang tertinggi (frekuensi & %);
+        # titik poligon kelas 30-<40; ogive < 30 jam (% & cacah);
+        # komplemen >= 40 jam (% & cacah); antara 20 dan 40 jam (% & cacah).
+        "ex-msp-02-03-007": (
+            f"{formatted((delivery_tallest['freq'], delivery_tallest['percent']))}; "
+            f"{formatted((delivery_rows[3]['midpoint'], delivery_rows[3]['freq']))}; "
+            f"{formatted((delivery_below30_pct, delivery_below30_count))}; "
+            f"{formatted((delivery_at_least40_pct, delivery_at_least40_count))}; "
+            f"{formatted((delivery_between20_40, delivery_between20_40_count))}"
+        ),
     }
 
 
