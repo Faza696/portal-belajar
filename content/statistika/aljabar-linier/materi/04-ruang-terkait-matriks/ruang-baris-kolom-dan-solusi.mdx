@@ -1,0 +1,450 @@
+---
+title: "Ruang Baris, Kolom, dan Solusi"
+description: "Cara membaca tiga ruang dari satu matriks: basis ruang baris dan ruang kolom dari pivot, basis ruang solusi dari peubah bebas, serta teorema rank ditambah nullitas sama dengan banyak kolom."
+matkul: aljabar-linier
+bab: 4
+urutan: 1
+gratis: false
+ujian: uas
+sumber:
+  - "04112026.pdf hlm. 8–14"
+  - "11112026.pdf hlm. 1–7, 24, 31"
+  - "materi tambahan.pdf hlm. 4–8"
+  - "materi dan bahas kuis tahun lalu.pdf hlm. 15–18"
+  - "ilovepdf_merged (10).pdf hlm. 75"
+  - "14102026.pdf hlm. 1 (Kuis II B.1)"
+prasyarat: ["basis-dan-dimensi", "kombinasi-linier"]
+estimasi_menit: 75
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Menjelaskan tiga ruang yang melekat pada matriks $A_{m\times n}$: ruang baris $\operatorname{Row}(A)$ di $\mathbb R^n$, ruang kolom $\operatorname{Col}(A)$ di $\mathbb R^m$, dan ruang solusi (null) $\operatorname{Null}(A) = \{x : Ax = 0\}$ di $\mathbb R^n$.
+- Menentukan basis ruang baris dari baris tak nol bentuk eselon (atau baris awal yang menjadi baris pivot, termasuk lewat $A^{\mathsf T}$), dan basis ruang kolom dari kolom **awal** pada posisi pivot.
+- Menentukan basis ruang solusi dari peubah bebas: satu vektor arah untuk setiap peubah bebas.
+- Menghitung rank dan nullitas, lalu memakai teorema $\operatorname{rank}(A) + \operatorname{nullitas}(A) = n$ (banyak kolom) sebagai alat cek.
+- Menjelaskan mengapa OBE mempertahankan ruang baris dan ruang solusi, tetapi **tidak** mempertahankan ruang kolom.
+
+## Prasyarat
+
+Buka [daftar materi dan prasyarat](/belajar) untuk subbab basis dan dimensi serta kombinasi linier. Tiga bekal yang dipakai terus di sini: basis adalah himpunan yang membangun dan bebas linier, dan dimensi adalah banyak vektor pada basisnya; OBE pada matriks kolom membaca membangun dari pivot di setiap baris dan bebas dari pivot di setiap kolom; dan SPL homogen $Ax = 0$ selalu konsisten, dengan solusi trivial saja bila setiap kolom mempunyai pivot, atau solusi berparameter bila ada kolom tanpa pivot. Halaman ini tidak menambah uji baru: ketiga ruang di bawah hanyalah tiga cara membaca satu bentuk eselon yang sama.
+
+## Gambaran dan intuisi
+
+Satu matriks menyimpan tiga pertanyaan sekaligus. Bayangkan matriks $A$ sebagai mesin yang mengubah vektor $x$ menjadi $Ax$. Pertanyaan pertama: hasil apa saja yang bisa keluar dari mesin itu? Himpunan semua hasil yang mungkin adalah ruang kolom, karena $Ax$ selalu merupakan kombinasi linier kolom-kolom $A$. Pertanyaan kedua: masukan apa saja yang mesin itu kirim ke nol? Himpunan semua masukan itu adalah ruang solusi atau ruang null. Pertanyaan ketiga: baris-baris $A$ sendiri membangun ruang apa? Itulah ruang baris, dan ia ternyata selalu berdimensi sama dengan ruang kolom.
+
+Ambil contoh $A_{3\times 4}$ dosen yang akan dibahas tuntas pada Contoh 2:
+
+$$
+A = \begin{bmatrix} -1 & -2 & -1 & 1 \\ 1 & 2 & 3 & -1 \\ 1 & 2 & 2 & -1 \end{bmatrix}.
+$$
+
+Baris-barisnya adalah vektor berkoordinat empat, jadi ruang barisnya hidup di $\mathbb R^4$. Kolom-kolomnya adalah vektor berkoordinat tiga, jadi ruang kolomnya hidup di $\mathbb R^3$ dan berbentuk bidang melalui titik asal yang dibangun oleh kolom pertama $c_1 = (-1, 1, 1)$ dan kolom ketiga $c_3 = (-1, 3, 2)$, persis seperti Gambar pertama panel kiri. Ruang solusinya juga hidup di $\mathbb R^4$: semua $x$ dengan $Ax = 0$ ternyata membentuk bidang berdimensi dua. Panel kanan gambar yang sama memperlihatkan jebakan terbesar bab ini: setelah OBE, kolom pivot bentuk eselon adalah $e_1$ dan $e_2$ yang membangun bidang $z = 0$, padahal $c_1$ awal tidak terletak pada bidang itu. OBE mengubah ruang kolom.
+
+<Gambar
+  src="/materi-berbayar/aljabar-linier/ruang-baris-kolom-peta.png"
+  alt="Dua panel ruang kolom di R3: panel kiri bidang span c1 sama dengan (-1, 1, 1) dan c3 sama dengan (-1, 3, 2) sebagai Col(A), panel kanan bidang z sama dengan 0 span e1 dan e2 sebagai Col bentuk eselon dengan c1 awal di luar bidang itu"
+  width={1680}
+  height={735}
+  caption="Panel kiri: Col(A) untuk A3x4 dosen adalah bidang di R3 yang dibangun oleh kolom awal c1 = (-1, 1, 1) dan c3 = (-1, 3, 2). Panel kanan: setelah OBE, kolom pivot bentuk eselon adalah e1 dan e2 yang membangun bidang z = 0, sedangkan c1 awal terletak di luar bidang itu. OBE mempertahankan ruang baris dan ruang solusi, tetapi mengubah ruang kolom (Contoh 2)."
+/>
+
+Ada satu hitungan yang mengikat ketiga ruang itu. Banyak pivot bentuk eselon disebut rank, dan banyak peubah bebas disebut nullitas. Setiap kolom matriks entah menjadi kolom pivot atau kolom bebas, tidak keduanya, sehingga rank ditambah nullitas selalu sama dengan banyak kolom. Gambar kedua memperlihatkan hitungan itu pada keempat contoh halaman ini: dua pivot dan dua peubah bebas pada matriks berkolom empat, dua pivot dan satu peubah bebas pada matriks berkolom tiga.
+
+<Gambar
+  src="/materi-berbayar/aljabar-linier/rank-nullitas.png"
+  alt="Diagram batang bertumpuk rank ditambah nullitas untuk empat contoh: Contoh 1 rank 2 nullitas 1 jumlah 3, Contoh 2 rank 2 nullitas 2 jumlah 4, Contoh 3 rank 2 nullitas 2 jumlah 4, Contoh 4 rank 2 nullitas 1 jumlah 3"
+  width={1680}
+  height={735}
+  caption="Teorema rank–nullitas pada keempat contoh: rank(A) + nullitas(A) = n, dengan n banyak kolom A. Setiap kolom entah kolom pivot (menyumbang rank) atau kolom bebas (menyumbang nullitas), sehingga jumlah keduanya selalu tepat n."
+/>
+
+## Definisi formal
+
+<Definisi judul="Ruang baris, ruang kolom, dan ruang solusi">
+
+Misalkan $A$ matriks $m\times n$ dengan baris $r_1, \ldots, r_m$ dan kolom $c_1, \ldots, c_n$.
+
+1. **Ruang baris** $\operatorname{Row}(A)$ adalah span baris-baris $A$. Karena setiap baris berkoordinat $n$, $\operatorname{Row}(A)$ adalah subruang dari $\mathbb R^n$.
+2. **Ruang kolom** $\operatorname{Col}(A)$ adalah span kolom-kolom $A$. Karena setiap kolom berkoordinat $m$, $\operatorname{Col}(A)$ adalah subruang dari $\mathbb R^m$.
+3. **Ruang solusi** atau **ruang null** $\operatorname{Null}(A)$ adalah himpunan semua solusi SPL homogen $Ax = 0$. Karena $x$ berkoordinat $n$, $\operatorname{Null}(A)$ adalah subruang dari $\mathbb R^n$.
+
+</Definisi>
+
+Perhatikan tempat hidupnya baik-baik, karena di sinilah kesalahan pertama biasanya terjadi. Ruang baris dan ruang solusi sama-sama hidup di $\mathbb R^n$, ruang tempat $x$ tinggal, sedangkan ruang kolom hidup di $\mathbb R^m$, ruang tempat $Ax$ tinggal. Untuk $A_{3\times 4}$ dosen: baris $r_i \in \mathbb R^4$ dan kolom $c_j \in \mathbb R^3$, persis seperti dicatat pada papan dosen.
+
+Ketiga ruang itu dibaca dari satu bentuk eselon, tetapi dengan aturan ambil yang berbeda. Baris tak nol pada bentuk eselon adalah basis ruang baris. Kolom **awal** (sebelum OBE) yang posisinya menjadi kolom pivot adalah basis ruang kolom. Dan setiap peubah bebas pada solusi $Ax = 0$ menyumbang satu vektor arah basis ruang solusi. Alasan aturan ambilnya berbeda adalah isi teorema berikutnya.
+
+<Teorema judul="Apa yang dipertahankan OBE, dan teorema rank–nullitas">
+
+Misalkan $E$ bentuk eselon dari $A$ yang diperoleh dengan OBE. Maka:
+
+1. $\operatorname{Row}(E) = \operatorname{Row}(A)$: OBE tidak mengubah ruang baris, karena setiap baris baru adalah kombinasi baris lama dan operasi itu dapat dibalik.
+2. $\operatorname{Null}(E) = \operatorname{Null}(A)$: OBE tidak mengubah himpunan solusi $Ax = 0$, karena OBE mempertahankan himpunan solusi SPL.
+3. $\operatorname{Col}(E)$ pada umumnya **berbeda** dari $\operatorname{Col}(A)$: OBE mengubah kolom-kolomnya, jadi basis ruang kolom harus diambil dari kolom awal $A$, bukan kolom $E$.
+4. $\dim \operatorname{Row}(A) = \dim \operatorname{Col}(A)$. Bilangan bersama ini disebut **rank** $A$, sama dengan banyak pivot bentuk eselon.
+5. $\dim \operatorname{Null}(A)$ disebut **nullitas** $A$, sama dengan banyak peubah bebas. Berlaku $\operatorname{rank}(A) + \operatorname{nullitas}(A) = n$.
+
+</Teorema>
+
+Bedah makna teorema itu sebelum dipakai. Butir pertama dan kedua adalah alasan kita boleh mengerjakan OBE dengan tenang untuk ruang baris dan ruang solusi: ruangnya tidak berubah, jadi basis yang dibaca dari bentuk eselon adalah basis ruang yang sama. Butir ketiga adalah peringatan sebaliknya: untuk ruang kolom, bentuk eselon hanya memberi tahu **posisi** pivotnya, bukan vektor basisnya. Vektor basisnya tetap kolom awal $A$ pada posisi itu, karena kolom awal itulah yang membangun semua hasil $Ax$.
+
+Butir keempat mengatakan ruang baris dan ruang kolom selalu berdimensi sama walaupun hidup di ruang yang berbeda ($\mathbb R^n$ melawan $\mathbb R^m$). Keduanya sama-sama menghitung banyak pivot: pivot dihitung per baris untuk ruang baris dan per kolom untuk ruang kolom, dan pivotnya adalah pivot yang sama. Butir kelima adalah hitungan Gambar kedua: $n$ kolom terbagi habis menjadi kolom pivot dan kolom bebas, jadi rank ditambah nullitas selalu $n$. Inilah alat cek tercepat di bab ini: bila rank dan nullitas yang kamu hitung tidak berjumlah $n$, salah satunya pasti keliru.
+
+Satu akibat langsung dari definisi ruang kolom: SPL $Ax = b$ konsisten jika dan hanya jika $b \in \operatorname{Col}(A)$, karena $Ax$ persis adalah kombinasi linier kolom-kolom $A$ dengan koefisien komponen $x$. Pada Contoh 2, $c_1 + c_3$ tentu anggota $\operatorname{Col}(A)$, sedangkan $e_3 = (0, 0, 1)$ bukan, karena bidang $\operatorname{Col}(A)$ pada Gambar pertama tidak memuatnya.
+
+<KamusSimbol judul="Simbol pada halaman ini">
+
+| Simbol | Arti | Contoh |
+|---|---|---|
+| $A_{m\times n}$ | matriks $m$ baris dan $n$ kolom | $A_{3\times 4}$ pada Contoh 2 |
+| $r_i$, $c_j$ | baris ke-$i$ dan kolom ke-$j$ dari $A$ | $c_1 = (-1, 1, 1)$, $c_3 = (-1, 3, 2)$ |
+| $\operatorname{Row}(A)$ | span baris-baris $A$, subruang $\mathbb R^n$ | $\dim \operatorname{Row}(A) = 2$ pada Contoh 2 |
+| $\operatorname{Col}(A)$ | span kolom-kolom $A$, subruang $\mathbb R^m$ | bidang span$\{c_1, c_3\}$ pada Gambar pertama |
+| $\operatorname{Null}(A)$ | $\{x : Ax = 0\}$, subruang $\mathbb R^n$ | bidang berdimensi $2$ pada Contoh 2 |
+| $\operatorname{rank}(A)$ | banyak pivot $=$ $\dim \operatorname{Row}(A)$ $=$ $\dim \operatorname{Col}(A)$ | $\operatorname{rank}(A) = 2$ pada Contoh 2 |
+| $\operatorname{nullitas}(A)$ | $\dim \operatorname{Null}(A)$ $=$ banyak peubah bebas | $2$ pada Contoh 2 dan 3 |
+| $A^{\mathsf T}$ | transpos $A$; $\operatorname{Row}(A) = \operatorname{Col}(A^{\mathsf T})$ | cara papan dosen membaca basis baris |
+
+</KamusSimbol>
+
+## Rumus
+
+<Teorema judul="Resep membaca ketiga basis dari satu bentuk eselon">
+
+Reduksi $A$ ke bentuk eselon tereduksi $E$ dengan OBE, lalu:
+
+1. **Basis $\operatorname{Row}(A)$:** baris-baris tak nol dari $E$. Pilihan lain yang setara: baris-baris **awal** $A$ yang menjadi baris pivot, atau kolom-kolom pivot dari $A^{\mathsf T}$ dibaca sebagai baris, karena $\operatorname{Row}(A) = \operatorname{Col}(A^{\mathsf T})$.
+2. **Basis $\operatorname{Col}(A)$:** kolom-kolom **awal** $A$ pada posisi kolom pivot $E$.
+3. **Basis $\operatorname{Null}(A)$:** tulis solusi umum $Ax = 0$ dari $E$; untuk setiap peubah bebas, satu vektor arah diperoleh dengan memberi peubah bebas itu nilai $1$ dan peubah bebas lain $0$.
+4. **Rank dan nullitas:** $\operatorname{rank}(A)$ adalah banyak pivot, $\operatorname{nullitas}(A)$ adalah banyak peubah bebas, dan $\operatorname{rank}(A) + \operatorname{nullitas}(A) = n$.
+
+</Teorema>
+
+Bedah makna resep itu. Satu kali OBE cukup untuk ketiganya, karena ketiga ruang dibaca dari pivot yang sama: pivot menandai baris basis, kolom basis, dan peubah terikat sekaligus. Yang berbeda hanyalah dari mana vektor basisnya diambil. Untuk ruang baris, vektor basis boleh diambil dari bentuk eselon, karena OBE tidak mengubah ruang baris; baris awal yang menjadi baris pivot juga boleh, karena baris-baris itu bebas linier dan membangun ruang yang sama. Untuk ruang kolom, vektor basis **wajib** dari matriks awal, karena OBE mengubah ruang kolom; bentuk eselon hanya menunjukkan kolom mana yang diambil. Untuk ruang solusi, vektor basis dibangun dari persamaan eselon: peubah terikat dinyatakan dalam peubah bebas, lalu setiap peubah bebas digerakkan sendirian.
+
+Cara lewat $A^{\mathsf T}$ yang dipakai pada papan dosen adalah wajah lain dari resep yang sama. Baris-baris $A$ menjadi kolom-kolom $A^{\mathsf T}$, jadi $\operatorname{Row}(A) = \operatorname{Col}(A^{\mathsf T})$, dan basis ruang baris dapat dibaca sebagai basis ruang kolom dari $A^{\mathsf T}$: kolom awal $A^{\mathsf T}$ pada posisi pivotnya, yaitu baris awal $A$ yang menjadi baris pivot. Pada Contoh 2, cara ini memberi basis $\operatorname{Row}(A) = \{r_1, r_2\} = \{(-1, -2, -1, 1), (1, 2, 3, -1)\}$, setara dengan basis dari baris eselon $\{(1, 2, 0, -1), (0, 0, 1, 0)\}$.
+
+<KapanDipakai judul="Sinyal kata kunci soal">
+
+- Kata **"ruang baris"** atau **"Row"** berarti ambil baris tak nol bentuk eselon (atau baris awal pivot). Ruang ini hidup di $\mathbb R^n$.
+- Kata **"ruang kolom"** atau **"Col"** berarti ambil kolom **awal** pada posisi pivot. Jangan pernah mengambil kolom bentuk eselon.
+- Kata **"ruang solusi"**, **"ruang null"**, atau **"basis solusi"** berarti selesaikan $Ax = 0$ dan ambil satu vektor arah per peubah bebas.
+- Kata **"rank"** berarti hitung pivot. Kata **"nullitas"** berarti hitung peubah bebas. Keduanya harus berjumlah $n$; pakai itu sebagai cek.
+- Soal **"$Ax = b$ konsisten?"** berarti periksa apakah $b$ anggota $\operatorname{Col}(A)$, yaitu apakah $b$ kombinasi linier kolom-kolom awal $A$.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+**Basis ketiga ruang, rank, dan nullitas** (diberikan $A_{m\times n}$):
+
+1. **Langkah 1.** Tulis $A$ dan catat ukurannya: ruang baris dan ruang solusi akan hidup di $\mathbb R^n$, ruang kolom di $\mathbb R^m$. Simpan salinan $A$ awal, karena basis ruang kolom diambil dari sana.
+2. **Langkah 2.** Lakukan OBE sampai bentuk eselon tereduksi $E$. Tandai posisi pivot dan peubah bebasnya.
+3. **Langkah 3.** Basis $\operatorname{Row}(A)$ adalah baris-baris tak nol dari $E$. Bila soal meminta baris awal, ambil baris-baris $A$ yang menjadi baris pivot (sama dengan kolom pivot $A^{\mathsf T}$ dibaca sebagai baris).
+4. **Langkah 4.** Basis $\operatorname{Col}(A)$ adalah kolom-kolom awal $A$ pada posisi pivot $E$.
+5. **Langkah 5.** Tulis persamaan dari $E$ untuk $Ax = 0$: nyatakan setiap peubah terikat dalam peubah bebas. Untuk setiap peubah bebas, bentuk satu vektor arah dengan memberi peubah itu $1$ dan peubah bebas lain $0$; himpunan vektor arah itu adalah basis $\operatorname{Null}(A)$.
+6. **Langkah 6.** Hitung rank sebagai banyak pivot dan nullitas sebagai banyak peubah bebas, lalu cek $\operatorname{rank}(A) + \operatorname{nullitas}(A) = n$. Periksa setiap vektor basis null dengan menghitung $A$ kali vektor itu dan memastikan hasilnya nol.
+
+**Memeriksa $Ax = b$** (konsisten atau tidak):
+
+1. **Langkah 1.** Bentuk matriks diperbesar $[A \mid b]$ dan lakukan OBE.
+2. **Langkah 2.** Bila muncul baris $[0\ \cdots\ 0 \mid c]$ dengan $c \ne 0$, SPL tidak konsisten, artinya $b \notin \operatorname{Col}(A)$. Bila tidak, SPL konsisten dan $b \in \operatorname{Col}(A)$; koefisien kombinasinya adalah solusi $x$.
+
+## Contoh soal
+
+<FokusUAS judul="Pola soal ruang terkait matriks di Kuis II dan latihan dosen">
+
+Arsip Kuis II memuat pola B.1: untuk matriks $3\times 3$ tertentu, tentukan basis ruang kolom, basis ruang baris, basis ruang solusi, dan rank. Kunci pola ini adalah satu kali OBE yang dibaca tiga kali: pivot memberi rank, kolom awal pivot memberi basis kolom, baris tak nol eselon memberi basis baris, dan peubah bebas memberi basis solusi (Contoh 4). Pola kedua adalah Latihan 6 dan 7 dosen: basis dan dimensi ruang solusi SPL homogen tiga peubah, serta rank matriks $A_{3\times 4}$ (Contoh 2 dan 4). Pada kedua pola, teorema rank–nullitas adalah cek terakhir: rank ditambah nullitas harus sama dengan banyak kolom.
+</FokusUAS>
+
+### Tiga ruang dari matriks yang sudah eselon
+
+<Contoh id="ex-al-04-01-001" tingkat="mudah" hasil="1">
+
+Contoh ini adalah adaptasi untuk memperlihatkan cara membaca ketiga basis ketika bentuk eselonnya sudah tersedia.
+
+**Diketahui.** Matriks
+
+$$
+A = \begin{bmatrix} 1 & 0 & 2 \\ 0 & 1 & 3 \end{bmatrix},
+$$
+
+yang sudah berbentuk eselon tereduksi, dengan pivot pada kolom pertama dan kedua.
+
+**Ditanya.** Tentukan basis $\operatorname{Row}(A)$, basis $\operatorname{Col}(A)$, basis $\operatorname{Null}(A)$, rank, dan nullitas.
+
+**Jawab.** Matriksnya berukuran $2\times 3$, jadi ruang baris dan ruang solusi hidup di $\mathbb R^3$, sedangkan ruang kolom hidup di $\mathbb R^2$.
+
+**Basis ruang baris.** Kedua baris bentuk eselon tak nol, jadi keduanya basis ruang baris: $\operatorname{Row}(A) = \operatorname{Span}\{(1, 0, 2), (0, 1, 3)\}$, berdimensi $2$.
+
+**Basis ruang kolom.** Pivot berada pada kolom pertama dan kedua, jadi basis ruang kolom adalah kolom awal pertama dan kedua: $c_1 = (1, 0)$ dan $c_2 = (0, 1)$. Jadi $\operatorname{Col}(A) = \mathbb R^2$, berdimensi $2$, sama dengan dimensi ruang baris seperti dijanjikan teorema.
+
+**Basis ruang solusi.** Persamaan dari bentuk eselon untuk $Ax = 0$ adalah
+
+$$
+\begin{aligned}
+x_1 + 2x_3 &= 0 && \text{(baris pertama)}\\
+x_2 + 3x_3 &= 0 && \text{(baris kedua)}.
+\end{aligned}
+$$
+
+Peubah $x_3$ bebas; peubah terikatnya $x_1 = -2x_3$ dan $x_2 = -3x_3$. Beri peubah bebas itu nilai $1$: diperoleh vektor arah $(-2, -3, 1)$. Jadi $\operatorname{Null}(A) = \operatorname{Span}\{(-2, -3, 1)\}$.
+
+**Rank dan nullitas.** Banyak pivot adalah $2$, jadi $\operatorname{rank}(A) = 2$. Banyak peubah bebas adalah $1$, jadi nullitasnya $\boxed{1}$. Cek teorema: $2 + 1 = 3 = n$, banyak kolom $A$.
+
+**Cek.** Periksa vektor arahnya: $A(-2, -3, 1) = (-2 + 2, -3 + 3) = (0, 0)$, jadi memang anggota ruang solusi. Perhatikan juga bahwa $\operatorname{Col}(A) = \mathbb R^2$ berarti $Ax = b$ konsisten untuk setiap $b \in \mathbb R^2$.
+
+</Contoh>
+
+### Matriks $A_{3\times 4}$ dosen: basis Row, Col, Null, dan rank
+
+<Contoh id="ex-al-04-01-002" tingkat="sedang" hasil="2">
+
+Contoh ini adalah matriks $A_{3\times 4}$ pada papan dosen dan Latihan 7: tentukan basis ruang baris, basis ruang kolom, basis ruang solusi, rank, dan nullitas.
+
+**Diketahui.**
+
+$$
+A = \begin{bmatrix} -1 & -2 & -1 & 1 \\ 1 & 2 & 3 & -1 \\ 1 & 2 & 2 & -1 \end{bmatrix}.
+$$
+
+**Ditanya.** Basis $\operatorname{Row}(A)$, basis $\operatorname{Col}(A)$, basis $\operatorname{Null}(A)$, $\operatorname{rank}(A)$, dan $\operatorname{nullitas}(A)$.
+
+**Jawab.** Matriksnya berukuran $3\times 4$, jadi ruang baris dan ruang solusi hidup di $\mathbb R^4$, ruang kolom di $\mathbb R^3$. Reduksi $A$ ke bentuk eselon tereduksi.
+
+**Langkah 1.** Siapkan kelipatan baris sumber $(1)B_1 = (-1, -2, -1, 1)$. Tambahkan pada baris target melalui $B_2 \leftarrow B_2 + (1)B_1$. Hasil barisnya $(1, 2, 3, -1) + (-1, -2, -1, 1) = (0, 0, 2, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} -1 & -2 & -1 & 1 \\ 0 & 0 & 2 & 0 \\ 1 & 2 & 2 & -1 \end{bmatrix}
+$$
+
+**Langkah 2.** Siapkan kelipatan baris sumber $(1)B_1 = (-1, -2, -1, 1)$. Tambahkan pada baris target melalui $B_3 \leftarrow B_3 + (1)B_1$. Hasil barisnya $(1, 2, 2, -1) + (-1, -2, -1, 1) = (0, 0, 1, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} -1 & -2 & -1 & 1 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 1 & 0 \end{bmatrix}
+$$
+
+**Langkah 3.** Kalikan baris target dengan $\tfrac12$ agar entri pivot menjadi $1$, yaitu $B_2 \leftarrow (\tfrac12)B_2$.
+
+$$
+\begin{bmatrix} -1 & -2 & -1 & 1 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 1 & 0 \end{bmatrix}
+$$
+
+**Langkah 4.** Siapkan kelipatan baris sumber $(-1)B_2 = (0, 0, -1, 0)$. Tambahkan pada baris target melalui $B_3 \leftarrow B_3 + (-1)B_2$. Hasil barisnya $(0, 0, 1, 0) + (0, 0, -1, 0) = (0, 0, 0, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} -1 & -2 & -1 & 1 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}
+$$
+
+**Langkah 5.** Kalikan baris target dengan $-1$ agar entri pivot menjadi $1$, yaitu $B_1 \leftarrow (-1)B_1$.
+
+$$
+\begin{bmatrix} 1 & 2 & 1 & -1 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}
+$$
+
+**Langkah 6.** Siapkan kelipatan baris sumber $(-1)B_2 = (0, 0, -1, 0)$. Tambahkan pada baris target melalui $B_1 \leftarrow B_1 + (-1)B_2$. Hasil barisnya $(1, 2, 1, -1) + (0, 0, -1, 0) = (1, 2, 0, -1)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & 2 & 0 & -1 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}
+$$
+
+**Baca eselon.** Pivot berada pada kolom pertama dan ketiga; peubah bebasnya $x_2$ dan $x_4$. Banyak pivot adalah $2$, jadi $\operatorname{rank}(A) = \boxed{2}$, persis seperti dicatat pada papan dosen.
+
+**Basis ruang baris.** Baris tak nol bentuk eselon adalah $(1, 2, 0, -1)$ dan $(0, 0, 1, 0)$, jadi $\operatorname{Row}(A) = \operatorname{Span}\{(1, 2, 0, -1), (0, 0, 1, 0)\}$. Cara papan dosen lewat $A^{\mathsf T}$ memberi pilihan setara dari baris awal yang menjadi baris pivot, yaitu $r_1 = (-1, -2, -1, 1)$ dan $r_2 = (1, 2, 3, -1)$; kedua pilihan membangun ruang baris yang sama karena OBE tidak mengubah ruang baris.
+
+**Basis ruang kolom.** Pivot pada kolom pertama dan ketiga berarti basis ruang kolom adalah kolom **awal** pertama dan ketiga: $c_1 = (-1, 1, 1)$ dan $c_3 = (-1, 3, 2)$. Jadi $\operatorname{Col}(A) = \operatorname{Span}\{(-1, 1, 1), (-1, 3, 2)\}$, bidang pada Gambar pertama panel kiri. Perhatikan bahwa kolom pivot bentuk eselon, $(1, 0, 0)$ dan $(0, 1, 0)$, membangun bidang $z = 0$ yang berbeda: itulah $\operatorname{Col}(E)$, bukan $\operatorname{Col}(A)$.
+
+**Basis ruang solusi.** Persamaan dari bentuk eselon untuk $Ax = 0$ adalah
+
+$$
+\begin{aligned}
+x_1 + 2x_2 - x_4 &= 0 && \text{(baris pertama)}\\
+x_3 &= 0 && \text{(baris kedua)}.
+\end{aligned}
+$$
+
+Peubah terikatnya $x_1 = -2x_2 + x_4$ dan $x_3 = 0$, dengan $x_2$ dan $x_4$ bebas. Beri $x_2 = 1, x_4 = 0$: diperoleh vektor arah $(-2, 1, 0, 0)$. Beri $x_2 = 0, x_4 = 1$: diperoleh vektor arah $(1, 0, 0, 1)$. Jadi $\operatorname{Null}(A) = \operatorname{Span}\{(-2, 1, 0, 0), (1, 0, 0, 1)\}$, berdimensi $2$. Nullitasnya $2$, dan cek teorema terpenuhi: $2 + 2 = 4 = n$.
+
+**Cek.** Periksa kedua vektor arah: $A(-2, 1, 0, 0) = (2 - 2, -2 + 2, -2 + 2) = (0, 0, 0)$ dan $A(1, 0, 0, 1) = (-1 + 1, 1 - 1, 1 - 1) = (0, 0, 0)$. Keduanya memang anggota ruang solusi, dan karena bebas linier (komponen bebasnya membentuk pola identitas), keduanya basis. Sebagai uji ruang kolom: $c_1 + c_3 = (-2, 4, 3)$ adalah anggota $\operatorname{Col}(A)$ sehingga $Ax = (-2, 4, 3)$ konsisten, sedangkan $e_3 = (0, 0, 1)$ bukan anggota bidang itu sehingga $Ax = e_3$ tidak konsisten.
+
+</Contoh>
+
+### Basis solusi SPL homogen $p, q, r, s$ (Contoh 2 dosen)
+
+<Contoh id="ex-al-04-01-003" tingkat="sedang" hasil="2">
+
+Contoh ini adalah Contoh 2 pada papan dosen: susun matriks diperbesar SPL homogen berikut dan cari basis solusinya.
+
+**Diketahui.** SPL homogen
+
+$$
+\begin{aligned}
+2p + q - 2r - 2s &= 0\\
+p - q + 2r - s &= 0\\
+-p + 2q - 4r + s &= 0\\
+3p - 3s &= 0.
+\end{aligned}
+$$
+
+**Ditanya.** Basis ruang solusi, rank, dan nullitas matriks koefisiennya.
+
+**Jawab.** Matriks koefisiennya
+
+$$
+A = \begin{bmatrix} 2 & 1 & -2 & -2 \\ 1 & -1 & 2 & -1 \\ -1 & 2 & -4 & 1 \\ 3 & 0 & 0 & -3 \end{bmatrix},
+$$
+
+dan ruas kanannya nol, jadi matriks diperbesarnya adalah $A$ dengan kolom nol yang tidak berubah oleh OBE. Reduksi $A$.
+
+**Langkah 1.** Tukar baris pertama dan kedua agar entri pivot menjadi $1$, yaitu $B_1 \leftrightarrow B_2$.
+
+$$
+\begin{bmatrix} 1 & -1 & 2 & -1 \\ 2 & 1 & -2 & -2 \\ -1 & 2 & -4 & 1 \\ 3 & 0 & 0 & -3 \end{bmatrix}
+$$
+
+**Langkah 2.** Siapkan kelipatan baris sumber $(-2)B_1 = (-2, 2, -4, 2)$. Tambahkan pada baris target melalui $B_2 \leftarrow B_2 + (-2)B_1$. Hasil barisnya $(2, 1, -2, -2) + (-2, 2, -4, 2) = (0, 3, -6, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & -1 & 2 & -1 \\ 0 & 3 & -6 & 0 \\ -1 & 2 & -4 & 1 \\ 3 & 0 & 0 & -3 \end{bmatrix}
+$$
+
+**Langkah 3.** Siapkan kelipatan baris sumber $(1)B_1 = (1, -1, 2, -1)$. Tambahkan pada baris target melalui $B_3 \leftarrow B_3 + (1)B_1$. Hasil barisnya $(-1, 2, -4, 1) + (1, -1, 2, -1) = (0, 1, -2, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & -1 & 2 & -1 \\ 0 & 3 & -6 & 0 \\ 0 & 1 & -2 & 0 \\ 3 & 0 & 0 & -3 \end{bmatrix}
+$$
+
+**Langkah 4.** Siapkan kelipatan baris sumber $(-3)B_1 = (-3, 3, -6, 3)$. Tambahkan pada baris target melalui $B_4 \leftarrow B_4 + (-3)B_1$. Hasil barisnya $(3, 0, 0, -3) + (-3, 3, -6, 3) = (0, 3, -6, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & -1 & 2 & -1 \\ 0 & 3 & -6 & 0 \\ 0 & 1 & -2 & 0 \\ 0 & 3 & -6 & 0 \end{bmatrix}
+$$
+
+**Langkah 5.** Tukar baris kedua dan ketiga agar entri pivot menjadi $1$, yaitu $B_2 \leftrightarrow B_3$.
+
+$$
+\begin{bmatrix} 1 & -1 & 2 & -1 \\ 0 & 1 & -2 & 0 \\ 0 & 3 & -6 & 0 \\ 0 & 3 & -6 & 0 \end{bmatrix}
+$$
+
+**Langkah 6.** Siapkan kelipatan baris sumber $(-3)B_2 = (0, -3, 6, 0)$. Tambahkan pada baris target melalui $B_3 \leftarrow B_3 + (-3)B_2$. Hasil barisnya $(0, 3, -6, 0) + (0, -3, 6, 0) = (0, 0, 0, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & -1 & 2 & -1 \\ 0 & 1 & -2 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 3 & -6 & 0 \end{bmatrix}
+$$
+
+**Langkah 7.** Siapkan kelipatan baris sumber $(-3)B_2 = (0, -3, 6, 0)$. Tambahkan pada baris target melalui $B_4 \leftarrow B_4 + (-3)B_2$. Hasil barisnya $(0, 3, -6, 0) + (0, -3, 6, 0) = (0, 0, 0, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & -1 & 2 & -1 \\ 0 & 1 & -2 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}
+$$
+
+**Langkah 8.** Siapkan kelipatan baris sumber $(1)B_2 = (0, 1, -2, 0)$. Tambahkan pada baris target melalui $B_1 \leftarrow B_1 + (1)B_2$. Hasil barisnya $(1, -1, 2, -1) + (0, 1, -2, 0) = (1, 0, 0, -1)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & 0 & 0 & -1 \\ 0 & 1 & -2 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}
+$$
+
+**Baca eselon.** Pivot berada pada kolom pertama dan kedua; peubah bebasnya $r$ dan $s$. Persamaannya $p - s = 0$ dan $q - 2r = 0$, jadi $p = s$ dan $q = 2r$. Beri $r = 1, s = 0$: diperoleh vektor arah $(0, 2, 1, 0)$. Beri $r = 0, s = 1$: diperoleh vektor arah $(1, 0, 0, 1)$. Jadi basis ruang solusinya $\{(0, 2, 1, 0), (1, 0, 0, 1)\}$ dan solusi umumnya
+
+$$
+(p, q, r, s) = r(0, 2, 1, 0) + s(1, 0, 0, 1) = (s, 2r, r, s).
+$$
+
+Ranknya $2$ (dua pivot) dan nullitasnya $\boxed{2}$ (dua peubah bebas); cek teorema: $2 + 2 = 4 = n$.
+
+**Cek.** Substitusikan solusi umum $(s, 2r, r, s)$ ke persamaan awal: $2s + 2r - 2r - 2s = 0$; $s - 2r + 2r - s = 0$; $-s + 4r - 4r + s = 0$; $3s - 3s = 0$. Keempatnya terpenuhi untuk setiap $r$ dan $s$. Perhatikan bahwa dua persamaan awal ternyata tidak memberi syarat baru: keduanya sudah terkandung dalam dua persamaan pertama, dan itulah sebabnya ranknya hanya $2$ walaupun persamaannya empat.
+
+</Contoh>
+
+### Pola Kuis B.1 dan Latihan 6: tiga basis sekaligus
+
+<Contoh id="ex-al-04-01-004" tingkat="ujian" hasil="-3">
+
+Contoh ini menggabungkan pola Kuis II B.1 (basis Col, Row, Null, dan rank satu matriks) dengan Latihan 6 dosen (basis dan dimensi ruang solusi).
+
+**Diketahui.** (a) Matriks Kuis II B.1
+
+$$
+A = \begin{bmatrix} 1 & 2 & 3 \\ -2 & 1 & 0 \\ -1 & 3 & 3 \end{bmatrix}.
+$$
+
+(b) SPL homogen Latihan 6: $p + 2q + 3r = 0$, $p + 2q - 3r = 0$, $p + 2q + 3r = 0$.
+
+**Ditanya.** (a) Basis $\operatorname{Col}(A)$, basis $\operatorname{Row}(A)$, basis $\operatorname{Null}(A)$, dan $\operatorname{rank}(A)$. (b) Basis dan dimensi ruang solusi Latihan 6.
+
+**Jawab.** Bagian (a) dulu. Reduksi $A$.
+
+**Langkah 1.** Siapkan kelipatan baris sumber $(2)B_1 = (2, 4, 6)$. Tambahkan pada baris target melalui $B_2 \leftarrow B_2 + (2)B_1$. Hasil barisnya $(-2, 1, 0) + (2, 4, 6) = (0, 5, 6)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & 2 & 3 \\ 0 & 5 & 6 \\ -1 & 3 & 3 \end{bmatrix}
+$$
+
+**Langkah 2.** Siapkan kelipatan baris sumber $(1)B_1 = (1, 2, 3)$. Tambahkan pada baris target melalui $B_3 \leftarrow B_3 + (1)B_1$. Hasil barisnya $(-1, 3, 3) + (1, 2, 3) = (0, 5, 6)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & 2 & 3 \\ 0 & 5 & 6 \\ 0 & 5 & 6 \end{bmatrix}
+$$
+
+**Langkah 3.** Kalikan baris target dengan $\tfrac15$ agar entri pivot menjadi $1$, yaitu $B_2 \leftarrow (\tfrac15)B_2$.
+
+$$
+\begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & \tfrac65 \\ 0 & 5 & 6 \end{bmatrix}
+$$
+
+**Langkah 4.** Siapkan kelipatan baris sumber $(-5)B_2 = (0, -5, -6)$. Tambahkan pada baris target melalui $B_3 \leftarrow B_3 + (-5)B_2$. Hasil barisnya $(0, 5, 6) + (0, -5, -6) = (0, 0, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & \tfrac65 \\ 0 & 0 & 0 \end{bmatrix}
+$$
+
+**Langkah 5.** Siapkan kelipatan baris sumber $(-2)B_2 = (0, -2, -\tfrac{12}{5})$. Tambahkan pada baris target melalui $B_1 \leftarrow B_1 + (-2)B_2$. Hasil barisnya $(1, 2, 3) + (0, -2, -\tfrac{12}{5}) = (1, 0, \tfrac35)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & 0 & \tfrac35 \\ 0 & 1 & \tfrac65 \\ 0 & 0 & 0 \end{bmatrix}
+$$
+
+**Baca eselon.** Pivot pada kolom pertama dan kedua; peubah bebasnya $x_3$. Ranknya $2$.
+
+- **Basis $\operatorname{Col}(A)$:** kolom awal pertama dan kedua, $\{(1, -2, -1), (2, 1, 3)\}$.
+- **Basis $\operatorname{Row}(A)$:** baris tak nol eselon, $\{(1, 0, \tfrac35), (0, 1, \tfrac65)\}$, atau baris awal pivot $\{(1, 2, 3), (-2, 1, 0)\}$.
+- **Basis $\operatorname{Null}(A)$:** dari $x_1 = -\tfrac35 x_3$ dan $x_2 = -\tfrac65 x_3$, beri $x_3 = 5$ agar bulat: vektor arah $(-3, -6, 5)$, yang komponen pertamanya $\boxed{-3}$.
+
+Nullitasnya $1$, dan $2 + 1 = 3 = n$.
+
+Bagian (b): perhatikan persamaan pertama dan ketiga Latihan 6 sama persis, jadi syaratnya tinggal dua. Kurangkan persamaan kedua dari persamaan pertama: $(p + 2q + 3r) - (p + 2q - 3r) = 6r = 0$, jadi $r = 0$. Substitusikan ke persamaan pertama: $p + 2q = 0$, jadi $p = -2q$ dengan $q$ bebas. Beri $q = 1$: vektor arah $(-2, 1, 0)$. Basis ruang solusinya $\{(-2, 1, 0)\}$ dan dimensinya $1$. Rank matriks koefisiennya $2$ (dua persamaan yang benar-benar berbeda), dan $2 + 1 = 3 = n$.
+
+**Cek.** Untuk bagian (a): $A(-3, -6, 5) = (-3 - 12 + 15, 6 - 6 + 0, 3 - 18 + 15) = (0, 0, 0)$. Untuk bagian (b): $(-2, 1, 0)$ memenuhi $-2 + 2 + 0 = 0$ dan $-2 + 2 - 0 = 0$. Keduanya benar, dan pada kedua bagian rank ditambah nullitas sama dengan banyak kolom, sebagaimana dituntut teorema.
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum judul="Jebakan ruang baris, kolom, dan solusi">
+
+- **Mengambil basis ruang kolom dari bentuk eselon.** Kolom pivot bentuk eselon pada Contoh 2 adalah $(1, 0, 0)$ dan $(0, 1, 0)$, tetapi basis $\operatorname{Col}(A)$ adalah kolom awal $c_1 = (-1, 1, 1)$ dan $c_3 = (-1, 3, 2)$. OBE mengubah ruang kolom; bentuk eselon hanya menunjukkan posisi pivotnya.
+- **Mengira rank ditambah nullitas sama dengan banyak baris.** Jumlah itu selalu $n$, banyak **kolom**, karena kolom terbagi menjadi kolom pivot dan kolom bebas. Pada $A_{3\times 4}$ dosen jumlahnya $4$, bukan $3$.
+- **Tertukar tempat hidup ketiga ruang.** Ruang baris dan ruang solusi hidup di $\mathbb R^n$ (ruang $x$), ruang kolom hidup di $\mathbb R^m$ (ruang $Ax$). Untuk $A_{3\times 4}$: Row dan Null di $\mathbb R^4$, Col di $\mathbb R^3$.
+- **Mengira dimensi Row dan Col sama berarti ruangnya sama.** Keduanya berdimensi sama (rank), tetapi hidup di ruang berbeda dan berisi vektor berbeda: bidang Row di $\mathbb R^4$ pada Contoh 2 tidak sama dengan bidang Col di $\mathbb R^3$.
+- **Lupa mengskalakan vektor arah null atau salah tanda.** Dari $x_1 = -\tfrac35 x_3$ dan $x_2 = -\tfrac65 x_3$, vektor arahnya $(-3, -6, 5)$ setelah diberi $x_3 = 5$, bukan $(3, 6, 5)$ dan bukan $(\tfrac35, \tfrac65, 1)$. Selalu cek dengan menghitung $A$ kali vektor itu.
+- **Mengira $Ax = b$ konsisten berarti $b$ anggota ruang baris.** Konsistensi $Ax = b$ berarti $b$ kombinasi linier kolom-kolom $A$, yaitu $b \in \operatorname{Col}(A)$. Ruang baris tidak berperan di sini.
+
+</KesalahanUmum>
+
+## Ringkasan
+
+- Satu matriks $A_{m\times n}$ membawa tiga ruang: $\operatorname{Row}(A)$ dan $\operatorname{Null}(A)$ di $\mathbb R^n$, serta $\operatorname{Col}(A)$ di $\mathbb R^m$. Ketiganya dibaca dari satu bentuk eselon.
+- Basis $\operatorname{Row}(A)$ adalah baris tak nol bentuk eselon, atau baris awal yang menjadi baris pivot (lewat $A^{\mathsf T}$: $\operatorname{Row}(A) = \operatorname{Col}(A^{\mathsf T})$). Basis $\operatorname{Col}(A)$ adalah kolom **awal** pada posisi pivot. Basis $\operatorname{Null}(A)$ terdiri dari satu vektor arah per peubah bebas.
+- OBE mempertahankan ruang baris dan ruang solusi, tetapi mengubah ruang kolom. Itulah sebabnya aturan ambil untuk Col berbeda dari Row.
+- Rank adalah banyak pivot, sama dengan $\dim \operatorname{Row}(A)$ dan $\dim \operatorname{Col}(A)$; pada $A_{3\times 4}$ dosen ranknya $2$ dengan basis Col $\{c_1, c_3\}$. Nullitas adalah banyak peubah bebas, sama dengan $\dim \operatorname{Null}(A)$.
+- Teorema rank–nullitas: $\operatorname{rank}(A) + \operatorname{nullitas}(A) = n$. Contoh 2 dan 3 memberi $2 + 2 = 4$; Contoh 1 dan 4 memberi $2 + 1 = 3$.
+- $Ax = b$ konsisten jika dan hanya jika $b \in \operatorname{Col}(A)$. Bab 4 membuka jalan ke transformasi linear: ruang kolom adalah himpunan semua hasil yang mungkin, dan ruang null adalah himpunan masukan yang dikirim ke nol.
+
+## Latihan
+
+Kerjakan enam soal berikut untuk menguji basis ruang baris, kolom, dan solusi, rank, dan nullitas, termasuk pola Kuis II B.1 serta Latihan 6 dan 7 dari dosen.
+
+<Latihan bab="04-ruang-terkait-matriks" subbab="ruang-baris-kolom-dan-solusi" />
