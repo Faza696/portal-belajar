@@ -43,7 +43,7 @@
 - [x] `aljabar-linier` | `04-ruang-terkait-matriks` | `ruang-baris-kolom-dan-solusi` (4.1–4.2) | Sumber: `aljabar linier/P11. Ruang kolom, baris, dan ruang solusi..pdf` — Selesai
 - [x] `aljabar-linier` | `05-transformasi-linear` | `transformasi-linear-kernel-range` (5.1–5.2) | Sumber: `aljabar linier/P13. Transformasi linear.pdf`, `aljabar linier/UAS ALIN 2025 (BU ANIT).jpg` — Selesai
 - [x] `aljabar-linier` | `06-ruang-hasil-kali-dalam` | `hasil-kali-dalam-dan-gram-schmidt` (6.1) | Sumber: `aljabar linier/P12. Ruang Hasilkali Dalam.pdf`, `aljabar linier/UAS ALIN 2025 (BU ANIT).jpg` — Selesai
-- [ ] `aljabar-linier` | `07-nilai-eigen-dan-diagonalisasi` | `nilai-eigen-vektor-eigen-diagonalisasi` (7.1) | Sumber: `aljabar linier/P15. Nilai dan Vektor Eigen.pdf`, `aljabar linier/UAS ALIN 2025 (BU ANIT).jpg`
+- [x] `aljabar-linier` | `07-nilai-eigen-dan-diagonalisasi` | `nilai-eigen-vektor-eigen-diagonalisasi` (7.1) | Sumber: `aljabar linier/P15. Nilai dan Vektor Eigen.pdf`, `aljabar linier/UAS ALIN 2025 (BU ANIT).jpg` — Selesai
 
 ## Prioritas 3 — Fokus UAS: Kalkulus I
 
