@@ -21,6 +21,17 @@ SCATTER = (
     (42, 170), (50, 188), (55, 195), (60, 200),
 )
 
+# Latihan Bagian II (blueprint): QC e-commerce, 200 pesanan disilangkan
+# menurut kurir (Reguler/Ekspres) dan status pengiriman (Tepat waktu/Terlambat).
+QC_CELLS = {
+    ("Reguler", "Tepat waktu"): 84,
+    ("Reguler", "Terlambat"): 36,
+    ("Ekspres", "Tepat waktu"): 72,
+    ("Ekspres", "Terlambat"): 8,
+}
+QC_ROWS = ("Reguler", "Ekspres")
+QC_COLS = ("Tepat waktu", "Terlambat")
+
 
 def contingency():
     row_totals = {r: sum(CELLS[(r, c)] for c in COL_LABELS) for r in ROW_LABELS}
@@ -103,6 +114,25 @@ def verify():
     assert costs == sorted(costs) and volumes == sorted(volumes)
     assert max(costs) - min(costs) == 75
 
+    # Latihan Bagian II (blueprint): QC e-commerce 200 pesanan.
+    qc_row_totals = {r: sum(QC_CELLS[(r, c)] for c in QC_COLS) for r in QC_ROWS}
+    qc_col_totals = {c: sum(QC_CELLS[(r, c)] for r in QC_ROWS) for c in QC_COLS}
+    qc_grand = sum(QC_CELLS.values())
+    assert qc_row_totals == {"Reguler": 120, "Ekspres": 80}
+    assert qc_col_totals == {"Tepat waktu": 156, "Terlambat": 44}
+    assert qc_grand == 200
+    # (a) persen baris terlambat Reguler, (b) persen baris terlambat Ekspres,
+    # (c) selisih poin persen, (d) persen kolom Reguler di antara terlambat,
+    # (e) persen total tepat waktu.
+    qc_a = pct(QC_CELLS[("Reguler", "Terlambat")], qc_row_totals["Reguler"])
+    qc_b = pct(QC_CELLS[("Ekspres", "Terlambat")], qc_row_totals["Ekspres"])
+    qc_c = qc_a - qc_b
+    qc_d = pct(QC_CELLS[("Reguler", "Terlambat")], qc_col_totals["Terlambat"])
+    qc_e = pct(qc_col_totals["Tepat waktu"], qc_grand)
+    assert qc_a == 30 and qc_b == 10 and qc_c == 20 and qc_e == 78
+    assert qc_d == Fraction(900, 11)  # 81.8181...
+    assert abs(float(qc_d) - 81.8182) < 0.0001
+
     return {
         # Contoh 1 (mudah): Male-More cell and grand total respondents.
         "ex-msp-02-04-001": formatted((ex1_cell, grand)),
@@ -114,6 +144,13 @@ def verify():
         "ex-msp-02-04-004": formatted((ex4_tot, ex4_gap)),
         "msp-02-04-003": formatted((s3,)),
         "msp-02-04-005": "51.1111",
+        # Latihan Bagian II (blueprint): QC e-commerce — persen baris terlambat
+        # Reguler; Ekspres; selisih poin persen; persen kolom Reguler di antara
+        # terlambat (4 desimal); persen total tepat waktu.
+        "ex-msp-02-04-007": (
+            f"{formatted((qc_a,))}; {formatted((qc_b,))}; {formatted((qc_c,))}; "
+            f"{float(qc_d):.4f}; {formatted((qc_e,))}"
+        ),
     }
 
 
