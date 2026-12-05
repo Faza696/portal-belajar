@@ -17,6 +17,15 @@ INSULATION_TEMPS = (
 # hlm. 12-13: 5 classes, width 10, boundaries 10, 20, 30, 40, 50, 60.
 CLASS_BOUNDARIES = (10, 20, 30, 40, 50, 60)
 
+# Latihan Bagian II (blueprint): waktu pengiriman 20 pesanan e-commerce (jam),
+# dalam urutan mentah seperti dicatat tim QC.
+DELIVERY_HOURS = (
+    8, 15, 22, 31, 12, 40, 18, 27, 35, 9,
+    24, 29, 33, 14, 38, 21, 26, 44, 17, 30,
+)
+# 5 kelas, lebar 10, batas 0, 10, 20, 30, 40, 50.
+DELIVERY_BOUNDARIES = (0, 10, 20, 30, 40, 50)
+
 
 def stem_leaf(data):
     """Return {stem: [leaves]} using tens as stem and units as leaf."""
@@ -92,6 +101,28 @@ def verify():
     soal_width = Fraction(45 - 5, 8)
     assert soal_width == 5
 
+    # Latihan Bagian II (blueprint): waktu pengiriman 20 pesanan.
+    assert sorted(DELIVERY_HOURS) == [
+        8, 9, 12, 14, 15, 17, 18, 21, 22, 24,
+        26, 27, 29, 30, 31, 33, 35, 38, 40, 44,
+    ]
+    delivery_range = max(DELIVERY_HOURS) - min(DELIVERY_HOURS)
+    assert delivery_range == 36
+    delivery_raw_width = Fraction(delivery_range, 5)
+    assert delivery_raw_width == Fraction(36, 5)
+    # 7,2 dibulatkan ke atas ke bilangan rapi terdekat (kelipatan 10) -> 10.
+    delivery_width = -(-delivery_raw_width.numerator // (delivery_raw_width.denominator * 10)) * 10
+    assert delivery_width == 10
+    delivery_rows = class_table(DELIVERY_HOURS, DELIVERY_BOUNDARIES)
+    assert [row["freq"] for row in delivery_rows] == [2, 5, 6, 5, 2]
+    assert [row["midpoint"] for row in delivery_rows] == [5, 15, 25, 35, 45]
+    assert [row["relative"] for row in delivery_rows] == [
+        Fraction(2, 20), Fraction(5, 20), Fraction(6, 20),
+        Fraction(5, 20), Fraction(2, 20),
+    ]
+    assert [row["cumulative_freq"] for row in delivery_rows] == [2, 7, 13, 18, 20]
+    assert delivery_rows[2]["cumulative_percent"] == 65
+
     return {
         # Contoh 1 (mudah): range of the day-student ordered array.
         "ex-msp-02-02-001": formatted((day_range,)),
@@ -106,6 +137,13 @@ def verify():
         "msp-02-02-003": formatted((soal_width,)),
         # Soal 005 (isian): cumulative percent below 30 degrees.
         "msp-02-02-005": formatted((rows[1]["cumulative_percent"],)),
+        # Latihan Bagian II (blueprint): rentang & lebar kelas; frekuensi &
+        # relatif kelas 20-<30; kumulatif & persen di bawah 30 jam.
+        "ex-msp-02-02-007": (
+            f"{formatted((delivery_range, delivery_width))}; "
+            f"{formatted((delivery_rows[2]['freq'], delivery_rows[2]['relative']))}; "
+            f"{formatted((delivery_rows[2]['cumulative_freq'], delivery_rows[2]['cumulative_percent']))}"
+        ),
     }
 
 
