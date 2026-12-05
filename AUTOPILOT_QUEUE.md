@@ -31,7 +31,7 @@
 - [x] `msp` | `13-regresi-linear-sederhana` | `variasi-determinasi-dan-diagnostik` (13.2–13.3) — Selesai
 - [x] Selesai — `msp` | `13-regresi-linear-sederhana` | `inferensi-slope-dan-korelasi` (13.4) | Sumber: `MSP/Chapter13 fix.ppt` slide 48–59
 - [x] `msp` | `08-selang-kepercayaan` | `selang-kepercayaan-rataan` (8.1–8.3) | Sumber: `MSP/Chapter 7 (1)_merged.pdf` hlm. 40–58, `MSP/Chapter08.ppt` slide 1–21, `MSP/UAS MSP 2025.xlsx` Soal 1c — Selesai
-- [ ] `msp` | `08-selang-kepercayaan` | `selang-proporsi-dan-ukuran-sampel` (8.4–8.5) | Sumber: `MSP/Chapter 7 (1)_merged.pdf` hlm. 59–70, `MSP/Chapter08.ppt` slide 22–33
+- [x] `msp` | `08-selang-kepercayaan` | `selang-proporsi-dan-ukuran-sampel` (8.4–8.5) | Sumber: `MSP/Chapter 7 (1)_merged.pdf` hlm. 59–70, `MSP/Chapter08.ppt` slide 22–33 — Selesai
 
 ## Prioritas 2 — Fokus UAS: Aljabar Linear
 
