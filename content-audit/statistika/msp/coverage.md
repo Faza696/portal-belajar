@@ -420,20 +420,20 @@ BELUM menandai materi yang sudah dipetakan dan belum terbit di web. PERLU_CEK me
 | [hlm-32](<../../../research/msp/sumber/Chapter 11.pdf/hlm-32.md>) | The Tukey-Kramer Procedure — 5. All of the absolute mean differences are greater than critical range. Therefore there is a significant difference between each pair of means at the 5% level of… (12 blok sumber) | [11.3](../../../content/statistika/msp/materi/11-analisis-ragam/uji-lanjut-tukey-dan-asumsi.mdx#ex-msp-11-02-002) | SELESAI |
 | [hlm-33](<../../../research/msp/sumber/Chapter 11.pdf/hlm-33.md>) | ANOVA Assumptions — Randomness and Independence (10 blok sumber) | [11.3](../../../content/statistika/msp/materi/11-analisis-ragam/uji-lanjut-tukey-dan-asumsi.mdx#definisi-formal) | SELESAI |
 | [hlm-34](<../../../research/msp/sumber/Chapter 11.pdf/hlm-34.md>) | ANOVA Assumptions Levene’s Test — Tests the assumption that the variances of each (12 blok sumber) | [11.3](../../../content/statistika/msp/materi/11-analisis-ragam/uji-lanjut-tukey-dan-asumsi.mdx#rumus) | SELESAI |
-| [hlm-35](<../../../research/msp/sumber/Chapter 11.pdf/hlm-35.md>) | Two-Way ANOVA — Examines the effect of (11 blok sumber) | 11.4 | BELUM |
-| [hlm-36](<../../../research/msp/sumber/Chapter 11.pdf/hlm-36.md>) | Two-Way ANOVA — Assumptions (6 blok sumber) | 11.4 | BELUM |
-| [hlm-37](<../../../research/msp/sumber/Chapter 11.pdf/hlm-37.md>) | Two-Way ANOVA Sources of Variation — Two Factors of interest: A and B (6 blok sumber) | 11.4 | BELUM |
-| [hlm-38](<../../../research/msp/sumber/Chapter 11.pdf/hlm-38.md>) | Two-Way ANOVA Sources of Variation — SST Total Variation (15 blok sumber) | 11.4 | BELUM |
-| [hlm-39](<../../../research/msp/sumber/Chapter 11.pdf/hlm-39.md>) | Two-Way ANOVA Equations — r (25 blok sumber) | 11.4 | BELUM |
-| [hlm-40](<../../../research/msp/sumber/Chapter 11.pdf/hlm-40.md>) | Two-Way ANOVA Equations — 1 1 (25 blok sumber) | 11.4 | BELUM |
-| [hlm-41](<../../../research/msp/sumber/Chapter 11.pdf/hlm-41.md>) | Two-Way ANOVA Equations — Mean Grand n rc (31 blok sumber) | 11.4 | BELUM |
-| [hlm-42](<../../../research/msp/sumber/Chapter 11.pdf/hlm-42.md>) | Two-Way ANOVA Equations — ij cell of Mean n (23 blok sumber) | 11.4 | BELUM |
-| [hlm-43](<../../../research/msp/sumber/Chapter 11.pdf/hlm-43.md>) | Two-Way ANOVA Equations — 1 r SSA A factor square Mean MSA (8 blok sumber) | 11.4 | BELUM |
-| [hlm-44](<../../../research/msp/sumber/Chapter 11.pdf/hlm-44.md>) | Two-Way ANOVA: The F Test Statistic — F Test for Factor B Effect (20 blok sumber) | 11.4 | BELUM |
-| [hlm-45](<../../../research/msp/sumber/Chapter 11.pdf/hlm-45.md>) | Two-Way ANOVA: Summary Table — Source of Variation (19 blok sumber) | 11.4 | BELUM |
-| [hlm-46](<../../../research/msp/sumber/Chapter 11.pdf/hlm-46.md>) | Two-Way ANOVA: Features — Degrees of freedom always add up (10 blok sumber) | 11.4 | BELUM |
-| [hlm-47](<../../../research/msp/sumber/Chapter 11.pdf/hlm-47.md>) | Two-Way ANOVA: Interaction — No Significant Interaction: (14 blok sumber) | 11.4 | BELUM |
-| [hlm-48](<../../../research/msp/sumber/Chapter 11.pdf/hlm-48.md>) | Chapter Summary — Described one-way analysis of variance (11 blok sumber) | 11.4 | BELUM |
+| [hlm-35](<../../../research/msp/sumber/Chapter 11.pdf/hlm-35.md>) | Two-Way ANOVA — Examines the effect of (11 blok sumber) | [11.4](../../../content/statistika/msp/materi/11-analisis-ragam/anova-dua-arah.mdx#gambaran-dan-intuisi) | SELESAI |
+| [hlm-36](<../../../research/msp/sumber/Chapter 11.pdf/hlm-36.md>) | Two-Way ANOVA — Assumptions (6 blok sumber) | [11.4](../../../content/statistika/msp/materi/11-analisis-ragam/anova-dua-arah.mdx#definisi-formal) | SELESAI |
+| [hlm-37](<../../../research/msp/sumber/Chapter 11.pdf/hlm-37.md>) | Two-Way ANOVA Sources of Variation — Two Factors of interest: A and B (6 blok sumber) | [11.4](../../../content/statistika/msp/materi/11-analisis-ragam/anova-dua-arah.mdx#definisi-formal) | SELESAI |
+| [hlm-38](<../../../research/msp/sumber/Chapter 11.pdf/hlm-38.md>) | Two-Way ANOVA Sources of Variation — SST Total Variation (15 blok sumber) | [11.4](../../../content/statistika/msp/materi/11-analisis-ragam/anova-dua-arah.mdx#rumus) | SELESAI |
+| [hlm-39](<../../../research/msp/sumber/Chapter 11.pdf/hlm-39.md>) | Two-Way ANOVA Equations — r (25 blok sumber) | [11.4](../../../content/statistika/msp/materi/11-analisis-ragam/anova-dua-arah.mdx#rumus) | SELESAI |
+| [hlm-40](<../../../research/msp/sumber/Chapter 11.pdf/hlm-40.md>) | Two-Way ANOVA Equations — 1 1 (25 blok sumber) | [11.4](../../../content/statistika/msp/materi/11-analisis-ragam/anova-dua-arah.mdx#rumus) | SELESAI |
+| [hlm-41](<../../../research/msp/sumber/Chapter 11.pdf/hlm-41.md>) | Two-Way ANOVA Equations — Mean Grand n rc (31 blok sumber) | [11.4](../../../content/statistika/msp/materi/11-analisis-ragam/anova-dua-arah.mdx#rumus) | SELESAI |
+| [hlm-42](<../../../research/msp/sumber/Chapter 11.pdf/hlm-42.md>) | Two-Way ANOVA Equations — ij cell of Mean n (23 blok sumber) | [11.4](../../../content/statistika/msp/materi/11-analisis-ragam/anova-dua-arah.mdx#rumus) | SELESAI |
+| [hlm-43](<../../../research/msp/sumber/Chapter 11.pdf/hlm-43.md>) | Two-Way ANOVA Equations — 1 r SSA A factor square Mean MSA (8 blok sumber) | [11.4](../../../content/statistika/msp/materi/11-analisis-ragam/anova-dua-arah.mdx#rumus) | SELESAI |
+| [hlm-44](<../../../research/msp/sumber/Chapter 11.pdf/hlm-44.md>) | Two-Way ANOVA: The F Test Statistic — F Test for Factor B Effect (20 blok sumber) | [11.4](../../../content/statistika/msp/materi/11-analisis-ragam/anova-dua-arah.mdx#rumus) | SELESAI |
+| [hlm-45](<../../../research/msp/sumber/Chapter 11.pdf/hlm-45.md>) | Two-Way ANOVA: Summary Table — Source of Variation (19 blok sumber) | [11.4](../../../content/statistika/msp/materi/11-analisis-ragam/anova-dua-arah.mdx#rumus) | SELESAI |
+| [hlm-46](<../../../research/msp/sumber/Chapter 11.pdf/hlm-46.md>) | Two-Way ANOVA: Features — Degrees of freedom always add up (10 blok sumber) | [11.4](../../../content/statistika/msp/materi/11-analisis-ragam/anova-dua-arah.mdx#rumus) | SELESAI |
+| [hlm-47](<../../../research/msp/sumber/Chapter 11.pdf/hlm-47.md>) | Two-Way ANOVA: Interaction — No Significant Interaction: (14 blok sumber) | [11.4](../../../content/statistika/msp/materi/11-analisis-ragam/anova-dua-arah.mdx#gambaran-dan-intuisi) | SELESAI |
+| [hlm-48](<../../../research/msp/sumber/Chapter 11.pdf/hlm-48.md>) | Chapter Summary — Described one-way analysis of variance (11 blok sumber) | [11.4](../../../content/statistika/msp/materi/11-analisis-ragam/anova-dua-arah.mdx#ringkasan) | SELESAI |
 
 ## Chapter07.ppt
 

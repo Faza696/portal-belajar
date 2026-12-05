@@ -26,7 +26,7 @@
 - [x] `msp` | `10-uji-dua-sampel` | `uji-kesamaan-ragam` (10.5) — Selesai
 - [x] `msp` | `11-analisis-ragam` | `anova-satu-arah` (11.1–11.2) — Selesai
 - [x] `msp` | `11-analisis-ragam` | `uji-lanjut-tukey-dan-asumsi` (11.3) — Selesai
-- [ ] `msp` | `11-analisis-ragam` | `anova-dua-arah` (11.4) | Sumber: `MSP/Chapter 11.pdf` hlm. 35–48
+- [x] `msp` | `11-analisis-ragam` | `anova-dua-arah` (11.4) — Selesai
 - [ ] `msp` | `13-regresi-linear-sederhana` | `model-dan-estimasi-ols` (13.1) | Sumber: `MSP/Chapter13 fix.ppt` slide 1–23
 - [ ] `msp` | `13-regresi-linear-sederhana` | `variasi-determinasi-dan-diagnostik` (13.2–13.3) | Sumber: `MSP/Chapter13 fix.ppt` slide 24–47
 - [ ] `msp` | `13-regresi-linear-sederhana` | `inferensi-slope-dan-korelasi` (13.4) | Sumber: `MSP/Chapter13 fix.ppt` slide 48–59
