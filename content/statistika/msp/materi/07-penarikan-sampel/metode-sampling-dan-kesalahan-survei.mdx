@@ -1,0 +1,404 @@
+---
+title: "Metode Sampling dan Kesalahan Survei"
+description: "Memilih teknik penarikan sampel peluang (acak sederhana, sistematis, stratifikasi, klaster) dan mengenali empat jenis kesalahan survei sebelum menggeneralisasi hasil sampel ke populasi."
+matkul: msp
+bab: 7
+urutan: 1
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Chapter 7 (1)_merged.pdf hlm. 1–13, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+  - "Chapter07.ppt slide 1–13"
+  - "docs/MSP_EXAM_BLUEPRINT.md §2.2–2.3 (distribusi sampling sebagai fondasi inferensi UAS)"
+prasyarat: ["populasi-sampel-dan-asal-data"]
+estimasi_menit: 40
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah halaman ini kamu bisa melakukan hal-hal berikut.
+
+- Menjelaskan tiga alasan memilih sampel daripada sensus (hlm. 3).
+- Membedakan sampel peluang dari sampel nonpeluang dan menyebutkan anggotanya masing-masing (hlm. 4–6).
+- Menjalankan empat teknik sampel peluang: acak sederhana, sistematis dengan interval $k = N/n$, stratifikasi proporsional, dan klaster (hlm. 7–10).
+- Membandingkan keempat teknik itu dari sisi kemudahan, keterwakilan, biaya, dan efisiensi (hlm. 11).
+- Menilai kelayakan sebuah survei dan mengenali empat jenis kesalahan survei: cakupan, nonrespons, sampling, dan pengukuran (hlm. 12–13).
+
+</TujuanBelajar>
+
+<Catatan judul="Peta Bab 7 dan posisi bab (Chapter 7 hlm. 1–13)">
+
+Bab 1 memperkenalkan populasi dan sampel sebagai konsep; bab ini mengubahnya menjadi prosedur. Empat subbabnya berjalan berurutan: halaman ini (7.1) membahas **cara mengambil** sampel, 7.2 membahas **distribusi rataan sampel**, 7.3 membahas **teorema limit pusat**, dan 7.4 membahas **distribusi proporsi sampel**. Tujuan bab menurut deck (hlm. 2): membedakan metode sampling survei, memahami konsep distribusi sampling, menghitung peluang yang berkaitan dengan rataan dan proporsi sampel, dan memahami pentingnya teorema limit pusat.
+
+**Tag posisi bab: Fondasi Wajib UAS.** Sesuai `docs/MSP_EXAM_BLUEPRINT.md` §2.2–2.3, distribusi sampling dan teorema limit pusat adalah materi pasca-UTS yang menjadi fondasi langsung seluruh inferensi UAS (selang kepercayaan Bab 8, uji hipotesis Bab 9–10, ANOVA Bab 11, regresi Bab 13). Tanpa cara mengambil sampel yang benar di halaman ini, semua rumus inferensi berikutnya kehilangan pijakan: peluang yang dihitung di Bab 8–13 hanya sah bila sampelnya diambil dengan metode peluang.
+
+</Catatan>
+
+## Prasyarat
+
+Pelajari [Populasi, sampel, dan asal data](../01-pendahuluan/populasi-sampel-dan-asal-data) terlebih dahulu.
+
+Ingat: dari 1.2 kamu membawa perbedaan populasi (seluruh kelompok yang ingin dipelajari), sampel (sebagian yang benar-benar diamati), dan kerangka sampel atau *frame* (daftar anggota populasi yang bisa dijangkau). Halaman ini menjawab pertanyaan lanjutannya: dari kerangka itu, **bagaimana** memilih siapa yang masuk sampel supaya kesimpulannya bisa dipercaya?
+
+## Gambaran dan intuisi
+
+Bayangkan sebuah perusahaan e-commerce ingin tahu rata-rata waktu pengiriman 2400 paket yang keluar dari gudangnya hari ini. Menimbang dan mencatat semua paket satu per satu (sensus) memakan waktu berjam-jam dan menunda pengiriman. Deck memberi tiga alasan memilih sampel (hlm. 3): mengambil sampel **lebih hemat waktu** daripada mengambil semua anggota populasi, **lebih hemat biaya**, dan analisisnya **lebih praktis** daripada menganalisis seluruh populasi.
+
+Tetapi ada syaratnya: sampel hanya berguna bila cara memilihnya tidak memihak. Kalau petugas gudang hanya memeriksa paket yang paling dekat dengan pintu, hasilnya bisa jauh dari keadaan 2400 paket. Seluruh halaman ini adalah tentang satu gagasan: **keacakan yang terencana** — setiap anggota populasi diberi peluang terpilih yang diketahui, sehingga penyimpangan sampel dari populasi bisa diukur, bukan ditebak.
+
+<BahasaGampang judul="Sampel peluang itu seperti undian yang adil">
+
+Pada sampel peluang, setiap anggota kerangka punya peluang terpilih yang **diketahui** sebelum pengambilan dilakukan (hlm. 6) — seperti undian dengan nomor yang jelas. Pada sampel nonpeluang, anggota dipilih tanpa memedulikan peluangnya (hlm. 5) — seperti memilih siapa pun yang kebetulan lewat. Undian yang adil bisa dianalisis dengan teori peluang; pilihan kebetulan tidak, karena kita tidak tahu seberapa besar biasnya.
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Sebuah survei kepuasan diisi hanya oleh pelanggan yang membuka aplikasi pada hari Senin pagi. Peluang atau nonpeluang?" jawaban="Nonpeluang (kemudahan/convenience): responden dipilih hanya karena mudah dijangkau (hlm. 5), bukan berdasarkan peluang terpilih yang diketahui. Hasilnya tidak bisa digeneralisasi ke semua pelanggan." judul="Cek cepat sebelum masuk definisi" />
+
+## Definisi formal
+
+<Definisi judul="Sampel nonpeluang (hlm. 5)">
+
+Pada **sampel nonpeluang** (*nonprobability sample*), anggota yang masuk sampel dipilih tanpa memedulikan peluang kemunculannya. Dua bentuk yang didefinisikan deck:
+
+- **Sampling kemudahan** (*convenience sampling*): anggota dipilih hanya karena mudah, murah, atau praktis untuk diambil.
+- **Sampling pertimbangan** (*judgment sample*): pendapat diambil dari para ahli yang dipilih sebelumnya karena keahliannya pada subjek yang diteliti.
+
+Diagram jenis sampel pada hlm. 4 juga menempatkan **kuota** (*quota*) dan **chunk** di kelompok nonpeluang: kuota mengisi jumlah tertentu per kelompok tanpa pengacakan di dalamnya, chunk mengambil blok yang tersedia.
+
+</Definisi>
+
+<Definisi judul="Sampel peluang (hlm. 6–7)">
+
+Pada **sampel peluang** (*probability sample*), anggota sampel dipilih berdasarkan peluang yang diketahui. Bentuk paling dasarnya adalah **sampel acak sederhana** (*simple random sampling*, SRS): setiap individu atau item dari kerangka mempunyai peluang yang sama untuk terpilih. Pemilihan bisa **dengan pengembalian** (individu terpilih dikembalikan ke kerangka dan bisa terpilih lagi) atau **tanpa pengembalian** (individu terpilih tidak dikembalikan). Sampel acak diperoleh dari tabel bilangan acak atau pembangkit bilangan acak komputer.
+
+</Definisi>
+
+<Definisi judul="Tiga teknik sampel peluang lain (hlm. 8–10)">
+
+- **Sampling sistematis**: tentukan ukuran sampel $n$, bagi kerangka berisi $N$ individu menjadi kelompok-kelompok berisi $k = N/n$ individu, pilih satu individu secara acak dari kelompok pertama, lalu ambil setiap individu ke-$k$ berikutnya.
+- **Sampling stratifikasi**: bagi populasi menjadi dua subkelompok atau lebih (disebut **strata**) menurut karakteristik yang sama, ambil sampel acak sederhana dari setiap strata dengan ukuran sebanding dengan ukuran strata, lalu gabungkan sampel-sampel itu menjadi satu. Teknik ini lazim untuk populasi pemilih, dengan strata menurut garis rasial atau sosio-ekonomi.
+- **Sampling klaster**: bagi populasi menjadi beberapa **klaster** yang masing-masing mewakili populasi, ambil sampel acak sederhana atas klaster, lalu gunakan semua item dalam klaster terpilih — atau pilih item dari klaster dengan teknik peluang lain. Aplikasi lazimnya adalah jajak pendapat keluar (*exit poll*), dengan distrik pemilihan tertentu yang dipilih dan disampel.
+
+</Definisi>
+
+<KamusSimbol judul="Kamus simbol subbab ini">
+
+| Simbol | Arti | Contoh pada halaman ini |
+| --- | --- | --- |
+| $N$ | Ukuran populasi (banyaknya anggota kerangka) | $N = 72$ pada contoh sistematis deck |
+| $n$ | Ukuran sampel | $n = 9$ pada contoh yang sama |
+| $k = N/n$ | Interval sampling sistematis | $k = 72/9 = 8$ |
+| $n/N$ | Peluang satu anggota terpilih pada sampel peluang berukuran $n$ | $75/1500 = 0{,}05$ |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Interval sistematis dan peluang terpilih (hlm. 7–8)" latex={'k = \\frac{N}{n}, \\quad P(\\text{satu anggota terpilih}) = \\frac{n}{N}'}>
+
+$$
+k = \frac{N}{n},
+\qquad
+P(\text{satu anggota terpilih}) = \frac{n}{N}.
+$$
+
+**Cara membaca rumus ini.** Interval $k$ menyatakan "ambil satu dari setiap $k$ anggota": kerangka sepanjang $N$ dipotong menjadi $n$ kelompok berurutan yang masing-masing berisi $k$ anggota, satu posisi awal dipilih acak dari kelompok pertama, dan posisi yang sama diambil dari setiap kelompok berikutnya. Karena awalnya acak, setiap anggota mempunyai peluang $1/k = n/N$ untuk menjadi posisi terpilih di kelompoknya — inilah yang membuat sampling sistematis tetap sampel peluang, bukan sekadar mengambil berurutan. Rumus peluang yang sama berlaku untuk SRS: dari $N$ anggota yang berpeluang sama dan $n$ kursi sampel, peluang satu anggota tertentu mengisi salah satu kursi adalah $n/N$.
+
+**Syarat berlaku.** Rumus $k = N/n$ paling bersih bila $N$ habis dibagi $n$; bila tidak, interval dibulatkan dan ukuran sampel akhir bisa bergeser satu-dua anggota. Peluang $n/N$ berlaku untuk SRS dan sistematis dengan awal acak; pada stratifikasi proporsional peluangnya sama di semua strata karena alokasi mengikuti ukuran strata.
+
+</Rumus>
+
+<KapanDipakai judul="Sinyal kata kunci di soal">
+
+- Frasa **"setiap anggota mempunyai peluang yang sama untuk terpilih"** menunjuk SRS.
+- Frasa **"setiap ke-$k$"** atau **"interval"** menunjuk sampling sistematis; hitung $k = N/n$ lebih dulu.
+- Frasa **"dibagi menurut karakteristik"** (fakultas, wilayah, golongan) lalu **"diambil acak dari tiap kelompok sebanding ukurannya"** menunjuk stratifikasi.
+- Frasa **"beberapa distrik/gudang/cabang dipilih acak, lalu semua isinya diamati"** menunjuk klaster.
+- Frasa **"yang mudah dijangkau"** atau **"ahli yang dipilih"** menunjuk nonpeluang — kesimpulannya tidak boleh digeneralisasi.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+1. **Tetapkan kerangka dan ukuran sampel.** Tulis $N$ (banyaknya anggota kerangka) dan $n$ (ukuran sampel yang diinginkan). Kenapa: semua teknik peluang bekerja di atas kerangka yang jelas; kerangka yang tidak mencakup sebagian populasi menimbulkan kesalahan cakupan (hlm. 13).
+2. **Pilih teknik berdasarkan struktur populasi.** Tanpa struktur khusus pakai SRS; daftar berurutan yang panjang pakai sistematis; populasi yang terbagi jelas menurut karakteristik penting pakai stratifikasi; populasi yang tersebar dalam kelompok alami (distrik, cabang) pakai klaster. Kenapa: deck membandingkan teknik dari sisi keterwakilan, biaya, dan efisiensi (hlm. 11) — tidak ada satu teknik yang terbaik untuk semua keadaan.
+3. **Untuk sistematis, hitung $k = N/n$ lalu acak posisi awalnya** dari $1$ sampai $k$, dan ambil posisi awal, awal $+k$, awal $+2k$, dan seterusnya. Kenapa: awal yang acak adalah satu-satunya sumber keacakan teknik ini; tanpa itu sampelnya bukan sampel peluang.
+4. **Untuk stratifikasi, alokasikan $n$ sebanding ukuran strata** ($n_h = n \times N_h/N$ untuk strata $h$), lalu ambil SRS di dalam setiap strata. Kenapa: alokasi proporsional menjaga peluang terpilih sama di seluruh populasi sambil menjamin setiap strata terwakili.
+5. **Untuk klaster, acak klasternya, bukan anggotanya.** Pilih klaster dengan SRS, lalu amati semua anggota klaster terpilih atau subsampel di dalamnya. Kenapa: penghematan biaya klaster datang dari mengonsentrasikan pengamatan pada sedikit lokasi (hlm. 11).
+6. **Nilai kelayakan survei sebelum percaya hasilnya** dengan pertanyaan deck (hlm. 12): apa tujuan survei, apakah datanya dari sampel peluang atau nonpeluang, apakah kerangkanya tepat (kesalahan cakupan), apakah nonrespons ditindaklanjuti, apakah pertanyaannya baik (kesalahan pengukuran), dan ingat kesalahan sampling selalu ada.
+
+<Gambar src="/materi-berbayar/msp/metode-sampling-peta.png" alt="Diagram dua cabang: sampel peluang berisi SRS, sistematis, stratifikasi, dan klaster; sampel nonpeluang berisi kemudahan, pertimbangan, kuota, dan chunk." width={1600} height={736} caption="Peta jenis sampel dari diagram deck (hlm. 4): hanya cabang peluang yang peluang terpilihnya diketahui, sehingga hanya cabang itu yang bisa digeneralisasi ke populasi." />
+
+## Contoh soal
+
+<Contoh judul="Sampling sistematis dari populasi 72 (contoh deck)" tingkat="mudah" id="ex-msp-07-01-001" hasil="8; 3, 11, 19, 27, 35, 43, 51, 59, 67">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Contoh deck pada hlm. 8: populasi $N = 72$ individu, ukuran sampel yang diinginkan $n = 9$, dan anggota yang terpilih acak dari kelompok pertama adalah individu nomor $3$.
+
+**Ditanya.** Interval $k$ dan daftar lengkap anggota sampelnya.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Tekniknya sistematis, jadi urutannya tetap: hitung $k = N/n$ lebih dulu, baru bangun daftarnya dari posisi awal dengan langkah $k$. Jangan memilih anggota satu per satu secara acak — itu SRS, bukan sistematis.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung interval k">
+
+$$
+\begin{aligned}
+k &= \frac{N}{n} &&\text{(rumus interval sistematis)}\\
+&= \frac{72}{9} &&\text{(substitusi)}\\
+&= \boxed{8}. &&\text{(pembagian)}
+\end{aligned}
+$$
+
+Artinya populasi terbagi menjadi $9$ kelompok berurutan yang masing-masing berisi $8$ individu.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Bangun daftar dari posisi awal 3">
+
+Tambahkan $k = 8$ berulang kali dari posisi awal sampai diperoleh $9$ anggota:
+
+$$
+3,\quad 3+8=11,\quad 11+8=19,\quad 27,\quad 35,\quad 43,\quad 51,\quad 59,\quad 67.
+$$
+
+Jadi sampelnya adalah $\boxed{3, 11, 19, 27, 35, 43, 51, 59, 67}$ — persis daftar pada deck.
+
+</Langkah>
+<Langkah judul="Cek">
+
+Banyaknya anggota $9 = n$ dan posisi terakhir $67 \le 72 = N$. Selisih antaranggota berurutan selalu $8 = k$, sesuai prosedur sistematis.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Alokasi stratifikasi proporsional" tingkat="sedang" id="ex-msp-07-01-002" hasil="60, 36, 24">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Sebuah perusahaan mempunyai $1200$ pelanggan yang terbagi menurut wilayah: wilayah A $600$ pelanggan, wilayah B $360$, dan wilayah C $240$. Survei kepuasan akan mengambil sampel stratifikasi proporsional berukuran $n = 120$.
+
+**Ditanya.** Banyaknya responden dari setiap wilayah.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Stratifikasi proporsional mengalokasikan $n$ mengikuti pangsa setiap strata, $n_h = n \times N_h/N$. Kenapa proporsional: supaya setiap pelanggan, di wilayah mana pun, mempunyai peluang terpilih yang sama ($n/N$), sambil menjamin ketiga wilayah pasti terwakili — inilah keunggulan stratifikasi menurut deck (hlm. 11).
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung alokasi tiap strata">
+
+$$
+\begin{aligned}
+n_A &= 120 \times \frac{600}{1200} = 120 \times 0{,}5 = 60, &&\text{(pangsa wilayah A)}\\
+n_B &= 120 \times \frac{360}{1200} = 120 \times 0{,}3 = 36, &&\text{(pangsa wilayah B)}\\
+n_C &= 120 \times \frac{240}{1200} = 120 \times 0{,}2 = 24. &&\text{(pangsa wilayah C)}
+\end{aligned}
+$$
+
+Jadi alokasinya $\boxed{60, 36, 24}$ responden, lalu di dalam setiap wilayah responden dipilih dengan SRS.
+
+</Langkah>
+<Langkah judul="Cek">
+
+Jumlah alokasi $60 + 36 + 24 = 120 = n$. Peluang terpilih pelanggan wilayah A adalah $60/600 = 0{,}10$, wilayah B $36/360 = 0{,}10$, wilayah C $24/240 = 0{,}10$ — sama persis, sesuai janji alokasi proporsional.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Sistematis pada daftar produksi dan peluang terpilih" tingkat="ujian" id="ex-msp-07-01-003" hasil="20, 0.05">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Lini produksi mencatat $N = 1500$ unit dalam daftar berurutan. Tim mutu ingin memeriksa $n = 75$ unit dengan sampling sistematis.
+
+**Ditanya.** (a) Interval $k$. (b) Peluang satu unit tertentu ikut terperiksa.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Bagian (a) adalah rumus interval. Bagian (b) menguji apakah kamu paham kenapa sistematis tetap sampel peluang: posisi awal dipilih acak dari $1$ sampai $k$, sehingga peluang satu unit menjadi posisi terpilih di kelompoknya adalah $1/k = n/N$.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Interval k">
+
+$$
+\begin{aligned}
+k &= \frac{N}{n} &&\text{(rumus interval)}\\
+&= \frac{1500}{75} &&\text{(substitusi)}\\
+&= \boxed{20}. &&\text{(pembagian)}
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Peluang satu unit terpilih">
+
+$$
+\begin{aligned}
+P(\text{terpilih}) &= \frac{n}{N} &&\text{(kursi sampel dari seluruh kerangka)}\\
+&= \frac{75}{1500} &&\text{(substitusi)}\\
+&= \boxed{0{,}05}. &&\text{(pembagian)}
+\end{aligned}
+$$
+
+Nilai yang sama diperoleh dari $1/k = 1/20 = 0{,}05$: unit itu terpilih tepat bila posisi awal acak jatuh pada posisinya di dalam kelompok.
+
+</Langkah>
+<Langkah judul="Cek dan interpretasi">
+
+$75 \times 20 = 1500 = N$, jadi daftar terpartisi pas menjadi $75$ kelompok berisi $20$. Peluang $0{,}05$ berarti dari $1500$ unit, setiap unit mempunyai kesempatan $5\%$ untuk diperiksa — tidak ada unit yang diistimewakan oleh urutan daftar.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+<Salah>
+
+Mengambil sampel sistematis mulai dari anggota pertama daftar tanpa mengacak posisi awal, lalu menyebutnya sampel peluang.
+
+</Salah>
+<Benar>
+
+Posisi awal wajib dipilih acak dari $1$ sampai $k$ (hlm. 8). Tanpa awal acak, peluang terpilih tidak diketahui dan tekniknya berubah menjadi pengambilan berurutan biasa.
+
+</Benar>
+<Salah>
+
+Menyamakan stratifikasi dan klaster karena keduanya "membagi populasi menjadi kelompok".
+
+</Salah>
+<Benar>
+
+Pada stratifikasi, **semua** strata diambil sampelnya (SRS di dalam tiap strata). Pada klaster, hanya **sebagian** klaster yang dipilih acak, lalu isinya diamati (hlm. 9–10). Stratifikasi menjamin keterwakilan; klaster menghemat biaya tetapi kurang efisien (hlm. 11).
+
+</Benar>
+<Salah>
+
+Menggeneralisasi hasil survei kemudahan (misalnya hanya pelanggan yang sedang membuka aplikasi) ke seluruh populasi.
+
+</Salah>
+<Benar>
+
+Sampel nonpeluang dipilih tanpa peluang terpilih yang diketahui (hlm. 5), sehingga bias seleksinya tidak terukur. Hasilnya hanya menggambarkan responden yang terjangkau.
+
+</Benar>
+<Salah>
+
+Menganggap kesalahan sampling bisa dihilangkan dengan teknik pengambilan yang "benar".
+
+</Salah>
+<Benar>
+
+Deck menegaskan kesalahan sampling **selalu ada** (hlm. 12): ia adalah variasi kebetulan dari sampel ke sampel (hlm. 13). Teknik yang benar membuatnya terukur dan mengecil dengan $n$ yang lebih besar, bukan menghilangkannya.
+
+</Benar>
+<Salah>
+
+Menyalahkan ukuran sampel untuk setiap hasil survei yang meleset, tanpa memeriksa kerangka dan pertanyaannya.
+
+</Salah>
+<Benar>
+
+Empat kesalahan survei berbeda sumbernya (hlm. 13): cakupan (kelompok terlewat dari kerangka), nonrespons (yang tidak menjawab berbeda dari yang menjawab), sampling (variasi kebetulan), dan pengukuran (pertanyaan lemah, kesalahan responden, pengaruh pewawancara). Perbaikannya pun berbeda-beda.
+
+</Benar>
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- Sampel dipilih karena lebih hemat waktu, lebih hemat biaya, dan lebih praktis daripada sensus (hlm. 3).
+- Sampel peluang (SRS, sistematis, stratifikasi, klaster) memilih anggota berdasarkan peluang yang diketahui; sampel nonpeluang (kemudahan, pertimbangan, kuota, chunk) tidak — dan karena itu tidak bisa digeneralisasi.
+- Sistematis memakai interval $k = N/n$ dengan posisi awal acak; stratifikasi mengambil SRS dari setiap strata sebanding ukurannya; klaster mengacak klasternya lalu mengamati isinya.
+- Perbandingan deck (hlm. 11): SRS dan sistematis sederhana tetapi bisa kurang mewakili; stratifikasi menjamin keterwakilan; klaster lebih hemat biaya tetapi kurang efisien.
+- Empat kesalahan survei: cakupan, nonrespons, sampling (selalu ada), dan pengukuran (hlm. 13).
+- **Tag posisi bab: Fondasi Wajib UAS** — teknik di halaman ini adalah syarat sahnya distribusi sampling (7.2–7.4) dan seluruh inferensi Bab 8–13.
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="07-penarikan-sampel" subbab="metode-sampling-dan-kesalahan-survei" />
+
+Latihan berikut meniru gaya soal dosen menurut `docs/MSP_EXAM_BLUEPRINT.md`: **Bagian I** menguji alasan dan interpretasi bisnis (esai), **Bagian II** adalah studi kasus hitungan bertahap. Kerjakan dulu sendiri, lalu buka kunci pembahasannya.
+
+<Contoh judul="Bagian I · Kenapa sampel peluang wajib untuk inferensi" tingkat="ujian" id="ex-msp-07-01-004" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Deck membedakan sampel peluang (anggota dipilih berdasarkan peluang yang diketahui, hlm. 6) dari sampel nonpeluang (dipilih tanpa memedulikan peluangnya, hlm. 5).
+
+**Ditanya.** Jelaskan kenapa hanya sampel peluang yang bisa dipakai untuk menggeneralisasi hasil survei ke populasi, dan kenapa memperbesar sampel kemudahan tidak memperbaiki masalahnya.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Jawab dari dua arah: apa yang diberikan peluang terpilih yang diketahui (kesempatan mengukur variasi antar-sampel), dan apa yang hilang tanpanya (bias yang tidak terukur). Lalu tunjukkan kenapa ukuran sampel hanya mengecilkan variasi kebetulan, bukan bias seleksi.
+
+</Langkah>
+<Langkah judul="Jawab · Peluang yang diketahui membuat kesalahan bisa diukur">
+
+Generalisasi dari sampel ke populasi pada dasarnya adalah pernyataan peluang: "rataan sampel kami menyimpang dari rataan populasi paling jauh sekian, dengan peluang sekian." Pernyataan seperti itu hanya bisa dibuat bila mekanisme pemilihan anggota sampel mengikuti aturan peluang yang diketahui. Pada sampel peluang, setiap anggota kerangka mempunyai peluang terpilih yang bisa dituliskan (misalnya $n/N$ pada SRS), sehingga kita bisa menghitung seberapa besar rataan sampel berfluktuasi dari satu pengambilan ke pengambilan lain — itulah distribusi sampling di subbab berikutnya. Kesalahan samplingnya terukur, dan karena itu bisa dilaporkan sebagai margin kesalahan.
+
+Pada sampel nonpeluang, peluang terpilih tidak diketahui dan biasanya tidak sama: anggota yang mudah dijangkau, yang bersedia menjawab, atau yang dipilih ahli cenderung berbeda secara sistematis dari yang tidak terjangkau. Penyimpangan ini adalah bias seleksi — searah dan tidak mengecil ketika sampel diperbesar. Memperbanyak responden kemudahan hanya membuat kita semakin yakin pada gambaran yang salah: variasi kebetulannya mengecil, tetapi biasnya tetap. Karena itu survei kemudahan sebesar apa pun tetap tidak bisa digeneralisasi, sedangkan sampel peluang yang lebih kecil bisa, asalkan kerangkanya mencakup populasi dan nonresponsnya ditindaklanjuti (hlm. 12–13).
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian II · Studi kasus QC gudang e-commerce" tingkat="ujian" id="ex-msp-07-01-005" hasil="30, 12, 42, 72, 102, 132, 0.0333">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Gudang e-commerce mencatat $N = 2400$ paket keluar dalam daftar berurutan hari ini. Tim QC ingin memeriksa $n = 80$ paket dengan sampling sistematis, dan posisi awal yang terpilih acak adalah $12$.
+
+**Ditanya.** (a) Interval $k$. (b) Lima posisi paket pertama yang diperiksa. (c) Peluang satu paket tertentu ikut terperiksa.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Pola sistematis selalu sama: $k = N/n$ lebih dulu, daftar dibangun dengan menambahkan $k$ dari posisi awal, dan peluang terpilih satu paket adalah $n/N = 1/k$. Urutan ini penting — daftar tidak bisa dibangun sebelum $k$ diketahui.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Interval k">
+
+$$
+\begin{aligned}
+k &= \frac{N}{n} &&\text{(rumus interval sistematis)}\\
+&= \frac{2400}{80} &&\text{(substitusi)}\\
+&= \boxed{30}. &&\text{(pembagian)}
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Lima posisi pertama">
+
+Dari posisi awal $12$, tambahkan $30$ berulang kali:
+
+$$
+12,\quad 12+30=42,\quad 42+30=72,\quad 102,\quad 132.
+$$
+
+Jadi lima paket pertama yang diperiksa adalah $\boxed{12, 42, 72, 102, 132}$, dan pola yang sama berlanjut sampai $80$ paket.
+
+</Langkah>
+<Langkah judul="Langkah 3 · Peluang satu paket terpilih">
+
+$$
+\begin{aligned}
+P(\text{terpilih}) &= \frac{n}{N} &&\text{(kursi sampel dari seluruh kerangka)}\\
+&= \frac{80}{2400} &&\text{(substitusi)}\\
+&\approx \boxed{0{,}0333}. &&\text{(pembagian, dibulatkan 4 desimal)}
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan interpretasi">
+
+$80 \times 30 = 2400 = N$, jadi partisi daftarnya pas. Peluang $0{,}0333$ berarti setiap paket mempunyai kesempatan sekitar $3{,}33\%$ untuk diperiksa, sama besar untuk paket di awal maupun akhir daftar — selama posisi awalnya benar-benar acak. Bila ternyata daftarnya berpola periodik dengan periode $30$ (misalnya setiap paket ke-30 selalu dari satu penjual), sampel sistematis bisa bias; itulah alasan deck mengingatkan SRS dan sistematis "bisa kurang mewakili karakteristik populasi" (hlm. 11).
+
+</Langkah>
+</Contoh>
