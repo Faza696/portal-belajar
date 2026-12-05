@@ -24,7 +24,7 @@
 - [x] `msp` | `10-uji-dua-sampel` | `data-berpasangan` (10.3) — Selesai
 - [x] `msp` | `10-uji-dua-sampel` | `dua-proporsi-independen` (10.4) — Selesai
 - [x] `msp` | `10-uji-dua-sampel` | `uji-kesamaan-ragam` (10.5) — Selesai
-- [ ] `msp` | `11-analisis-ragam` | `anova-satu-arah` (11.1–11.2) | Sumber: `MSP/Chapter 11.pdf` hlm. 1–28, `MSP/UAS MSP 2025.xlsx` Soal 2a
+- [x] `msp` | `11-analisis-ragam` | `anova-satu-arah` (11.1–11.2) — Selesai
 - [ ] `msp` | `11-analisis-ragam` | `uji-lanjut-tukey-dan-asumsi` (11.3) | Sumber: `MSP/Chapter 11.pdf` hlm. 29–34, `MSP/UAS MSP 2025.xlsx` Soal 2b, `MSP/CHAPTER 11 JUNA MANTAP.xlsx`
 - [ ] `msp` | `11-analisis-ragam` | `anova-dua-arah` (11.4) | Sumber: `MSP/Chapter 11.pdf` hlm. 35–48
 - [ ] `msp` | `13-regresi-linear-sederhana` | `model-dan-estimasi-ols` (13.1) | Sumber: `MSP/Chapter13 fix.ppt` slide 1–23
