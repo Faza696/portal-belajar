@@ -59,6 +59,7 @@ export function accessEmail(site: Site, license: {
   const name = SITES[site].name;
   const greeting = license.full_name ? 'Halo ' + license.full_name + ',' : 'Halo,';
   const login = siteUrl(site, '/masuk');
+  const logo = siteUrl(site, '/admin-assets/icon-192.png');
   login.searchParams.set('email', license.email);
   const instructions = 'Buka halaman masuk, lalu masukkan email pembelian dan kode akses di atas.';
   const devices = 'Kode berlaku untuk satu perangkat. Hubungi admin jika kamu perlu pindah perangkat. Mohon jangan bagikan kode ini.';
@@ -78,12 +79,21 @@ export function accessEmail(site: Site, license: {
           <!-- Header -->
           <tr>
             <td style="background:linear-gradient(135deg,#059669,#047857);padding:28px 32px;text-align:left;">
-              <div style="display:inline-block;background-color:rgba(255,255,255,0.2);color:#ffffff;font-size:11px;font-weight:700;letter-spacing:0.8px;padding:4px 10px;border-radius:999px;text-transform:uppercase;margin-bottom:10px;">
-                Akses Aktif
-              </div>
-              <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:700;line-height:1.3;">
-                ${escapeHtml(name)}
-              </h1>
+              <table role="presentation" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td style="padding-right:14px;vertical-align:middle;">
+                    <img src="${escapeHtml(logo.href)}" alt="${escapeHtml(name)}" width="48" height="48" style="display:block;border-radius:12px;background-color:#ffffff;padding:4px;" />
+                  </td>
+                  <td style="vertical-align:middle;">
+                    <div style="display:inline-block;background-color:rgba(255,255,255,0.2);color:#ffffff;font-size:11px;font-weight:700;letter-spacing:0.8px;padding:3px 9px;border-radius:999px;text-transform:uppercase;margin-bottom:6px;">
+                      Akses Aktif
+                    </div>
+                    <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:700;line-height:1.2;">
+                      ${escapeHtml(name)}
+                    </h1>
+                  </td>
+                </tr>
+              </table>
               <p style="margin:6px 0 0;color:#d1fae5;font-size:14px;">
                 Pembayaran kamu sudah terverifikasi. Selamat belajar!
               </p>
@@ -175,6 +185,7 @@ export function accessEmail(site: Site, license: {
 export function rejectionEmail(site: Site, order: { public_id: string; full_name: string }, reason: string): Message {
   const name = SITES[site].name;
   const buy = siteUrl(site, '/beli');
+  const logo = siteUrl(site, '/admin-assets/icon-192.png');
   const greeting = 'Halo ' + order.full_name + ',';
   const status = 'Pesanan ' + order.public_id + ' belum dapat kami setujui karena alasan berikut:';
 
@@ -234,3 +245,4 @@ export function rejectionEmail(site: Site, order: { public_id: string; full_name
     html,
   };
 }
+
