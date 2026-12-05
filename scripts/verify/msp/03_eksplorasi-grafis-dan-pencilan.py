@@ -141,20 +141,20 @@ def verify(details=False):
 
     results = {
         # Contoh 1 (mudah): IQR contoh dosen hlm. 25 (57 - 30)
-        "ex-msp-03-04-001": f"{iqr_dosen}",
+        "ex-msp-03-05-001": f"{iqr_dosen}",
         # Contoh 2 (sedang): ringkasan lima angka DATA_A (min, Q1, median, Q3, maks)
-        "ex-msp-03-04-002": ", ".join(fmt(five_a[k]) for k in ("min", "q1", "med", "q3", "max")),
+        "ex-msp-03-05-002": ", ".join(fmt(five_a[k]) for k in ("min", "q1", "med", "q3", "max")),
         # Contoh 3 (sedang): IQR, pagar dalam bawah/atas, pagar luar bawah/atas DATA_A
-        "ex-msp-03-04-003": ", ".join(
+        "ex-msp-03-05-003": ", ".join(
             fmt(f_a[k]) for k in ("iqr", "dalam_bawah", "dalam_atas", "luar_bawah", "luar_atas")
         ),
         # Contoh 4 (ujian): lima angka data menceng kanan + pagar atas dalamnya
-        "ex-msp-03-04-004": ", ".join(fmt(five_kanan[k]) for k in ("min", "q1", "med", "q3", "max"))
+        "ex-msp-03-05-004": ", ".join(fmt(five_kanan[k]) for k in ("min", "q1", "med", "q3", "max"))
         + f", {fmt(f_kanan['dalam_atas'])}",
         # Soal hitungan
-        "msp-03-04-003": fmt(q1_soal),
-        "msp-03-04-004": fmt(f_soal["dalam_atas"]),
-        "msp-03-04-005": fmt(f_soal["luar_bawah"]),
+        "msp-03-05-003": fmt(q1_soal),
+        "msp-03-05-004": fmt(f_soal["dalam_atas"]),
+        "msp-03-05-005": fmt(f_soal["luar_bawah"]),
     }
     if details:
         print(f"contoh dosen hlm. 25: {DOSEN_FIVE}, IQR = {iqr_dosen}")
