@@ -57,7 +57,7 @@
 ## Prioritas 4 — Penuntasan Pra-UTS (MSP & Aljabar Linear)
 
 - [x] `msp` | `02-penyajian-data` | `data-numerik-dan-distribusi-frekuensi` (2.2) — Selesai | Sumber: `MSP/Chapter 2 (1).pdf` hlm. 8–13
-- [ ] `msp` | `02-penyajian-data` | `histogram-poligon-dan-ogive` (2.3) | Sumber: `MSP/Chapter 2 (1).pdf` hlm. 14–22
+- [x] `msp` | `02-penyajian-data` | `histogram-poligon-dan-ogive` (2.3) | Sumber: `MSP/Chapter 2 (1).pdf` hlm. 14–22
 - [ ] `msp` | `03-ukuran-deskriptif` | `ukuran-pemusatan-dan-letak` (3.1–3.2) | Sumber: `MSP/Chapter 3.pdf` hlm. 1–20
 - [ ] `msp` | `03-ukuran-deskriptif` | `ukuran-penyebaran-dan-bentuk` (3.3–3.5) | Sumber: `MSP/Chapter 3.pdf` hlm. 21–40
 - [ ] `msp` | `04-peluang-dasar` | `peluang-dasar-dan-bayes` (4.1–4.4) | Sumber: `MSP/Chapter 4.pdf`
