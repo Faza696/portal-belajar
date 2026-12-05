@@ -17,11 +17,14 @@ def build_results():
     assert sp.simplify(sp.log(6) - (sp.log(2) + sp.log(3))) == 0
     # soal: int_1^e dx/x = 1
     assert sp.integrate(1/t, (t, 1, sp.E)) == 1
+    # soal: int_2^4 dx/x = ln 2
+    assert sp.simplify(sp.integrate(1/t, (t, 2, 4)) - sp.log(2)) == 0
     return {
         "ex-kal-08-02-001": "1",
         "ex-kal-08-02-002": "2.0794",
         "ex-kal-08-02-003": "0.6931",
         "kal-08-02-003": "1",
+        "kal-08-02-005": "0.6931",
     }
 
 def render_charts():

@@ -1,0 +1,197 @@
+---
+title: "Invers Fungsi Trigonometri"
+description: "Fungsi invers trigonometri dari cabang terbatas sinus, kosinus, dan tangen: domain dan range arcsin, arccos, dan arctan, turunan keempat invers trigonometri utama yang diturunkan lewat teorema turunan invers dan identitas Pythagoras, serta nilai komposisi trigonometri dari sudut invers."
+matkul: kalkulus
+bab: 8
+urutan: 5
+gratis: false
+ujian: uas
+sumber:
+  - "materi 2.pdf hlm. 36–40"
+prasyarat: ["logaritma-umum-dan-diferensiasi-logaritmik"]
+estimasi_menit: 55
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Mendefinisikan $\arcsin$, $\arccos$, dan $\arctan$ sebagai invers dari cabang terbatas fungsi trigonometri, lengkap dengan domain dan range masing-masing, dan menjelaskan mengapa pembatasan cabang itu wajib.
+- Menurunkan rumus turunan $\arcsin$ dan $\arctan$ dari teorema turunan invers subbab 8.1 dan identitas $\sin^2 + \cos^2 = 1$, serta menyatakan turunan $\arccos$ dan $\operatorname{arcsec}$.
+- Menghitung turunan fungsi berkomposisi dengan invers trigonometri memakai aturan rantai.
+- Mengevaluasi komposisi seperti $\cos(\arctan x)$ dan $\cos(2 \arcsin x)$ dengan segitiga bantu atau identitas sudut ganda.
+
+## Prasyarat
+
+Subbab 8.1 (teorema turunan invers — seluruh rumus subbab ini adalah penerapannya) dan Bab 2 (fungsi trigonometri dan identitas Pythagoras).
+
+## Gambaran dan intuisi
+
+Fungsi trigonometri periodik adalah fungsi yang paling tidak satu-satu di seluruh kalkulus: $\sin x = \frac{1}{2}$ dipenuhi oleh tak berhingga banyak sudut. Inversnya hanya dapat lahir setelah domainnya **dipotong menjadi satu cabang monoton** — untuk sinus, cabang $[-\frac{\pi}{2}, \frac{\pi}{2}]$ yang memuat semua nilai dari $-1$ ke $1$ tepat sekali. Maka $\arcsin$ bukan "sudut yang sinusnya $x$" secara umum, melainkan "sudut **pada cabang itu** yang sinusnya $x$": sebuah fungsi yang tegas, dengan range yang merupakan cabang itu sendiri. Setiap fakta tentang invers trigonometri — domainnya yang sempit, rangenya yang terbatas, tanda turunannya — adalah warisan dari pilihan cabang ini.
+
+Turunannya adalah penerapan paling bersih dari teorema turunan invers Bab 8: kemiringan sinus pada titik cermin dibalik, dan identitas Pythagoras mengubah hasilnya menjadi bentuk akar dan pecahan rasional yang terkenal itu. Hasilnya mengejutkan dan layak direnungkan: turunan fungsi trigonometri invers adalah fungsi **aljabar** murni — tidak ada trigonometri tersisa di $\frac{1}{\sqrt{1 - x^2}}$ dan $\frac{1}{1 + x^2}$. Karena itu invers trigonometri muncul sebagai jawaban integral bentuk aljabar tertentu, jembatan yang akan terasa di studi integral lanjutan.
+
+Satu catatan jujur tentang sumber: halaman ini melengkapi janji daftar topik UAS yang sebelumnya tidak terpenuhi — versi lama Bab 8 hanya menyinggung invers trigonometri tanpa menurunkan rumus turunannya. Berkas sumbernya (`materi 2.pdf` hlm. 36–40) tersimpan sebagai gambar tanpa lapisan teks terbaca mesin, sehingga isi halaman mengikuti peta silabus dengan contoh adaptasi terverifikasi skrip, bukan salinan soal dosen.
+
+## Definisi formal
+
+<Definisi judul="Invers trigonometri pada cabang terbatas">
+
+$$
+\begin{aligned}
+y &= \arcsin x &&\Longleftrightarrow \sin y = x, \quad -\tfrac{\pi}{2} \le y \le \tfrac{\pi}{2}, \quad -1 \le x \le 1,\\
+y &= \arccos x &&\Longleftrightarrow \cos y = x, \quad 0 \le y \le \pi, \quad -1 \le x \le 1,\\
+y &= \arctan x &&\Longleftrightarrow \tan y = x, \quad -\tfrac{\pi}{2} < y < \tfrac{\pi}{2}, \quad x \in \mathbb{R}.
+\end{aligned}
+$$
+
+</Definisi>
+
+Bedah definisi ini sebagai tiga pembatasan yang dipilih dengan alasan. Cabang sinus dipilih yang memuat 0 dan simetris, sehingga $\arcsin$ adalah fungsi ganjil seperti sinus sendiri; cabang kosinus $[0, \pi]$ dipilih karena kosinus menurun di sana dari 1 ke $-1$; cabang tangen $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ adalah satu periode penuh tangen di antara kedua asimtotnya, dan karena tangen tak terbatas di sana, $\arctan$ menerima **semua** bilangan real sebagai masukan — satu-satunya invers trigonometri berdomain penuh. Konsekuensi yang paling sering diuji: nilai invers selalu berada di dalam rangenya, jadi $\arcsin\left(\sin \pi\right)$ bukan $\pi$ melainkan $\arcsin 0 = 0$ — komposisi invers hanya membatalkan pada cabang terbatasnya.
+
+<KamusSimbol judul="Simbol pada halaman ini">
+
+| Simbol | Arti | Contoh |
+|---|---|---|
+| $\arcsin x$, $\sin^{-1} x$ | sudut pada $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ yang sinusnya $x$ | $\arcsin \frac{1}{2} = \frac{\pi}{6}$ |
+| $\arctan x$ | sudut pada $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ yang tangennya $x$ | $\arctan 1 = \frac{\pi}{4}$ |
+| cabang terbatas | potongan domain monoton tempat invers didefinisikan | $[0, \pi]$ untuk $\arccos$ |
+
+</KamusSimbol>
+
+## Rumus
+
+<Teorema judul="Turunan invers trigonometri">
+
+$$
+\begin{aligned}
+\frac{d}{dx} \arcsin x &= \frac{1}{\sqrt{1 - x^2}}, &
+\frac{d}{dx} \arccos x &= -\frac{1}{\sqrt{1 - x^2}},\\
+\frac{d}{dx} \arctan x &= \frac{1}{1 + x^2}, &
+\frac{d}{dx} \operatorname{arcsec} x &= \frac{1}{\lvert x \rvert \sqrt{x^2 - 1}}.
+\end{aligned}
+$$
+
+**Turunan $\arcsin$ (bukti).** Misalkan $y = \arcsin x$, jadi $\sin y = x$ dengan $y \in \left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$. Teorema turunan invers memberi $\frac{dy}{dx} = \frac{1}{\cos y}$. Pada cabang ini $\cos y \ge 0$, jadi identitas Pythagoras memberi $\cos y = \sqrt{1 - \sin^2 y} = \sqrt{1 - x^2}$ (akar positif, sesuai tanda cabang). Maka $\frac{d}{dx} \arcsin x = \frac{1}{\sqrt{1 - x^2}}$. $\blacksquare$
+
+Turunan $\arctan$ mengikuti pola yang sama: $\frac{1}{\sec^2 y} = \frac{1}{1 + \tan^2 y} = \frac{1}{1 + x^2}$. Turunan $\arccos$ bertanda negatif karena kosinus **menurun** pada cabangnya — kemiringan fungsi asal negatif, dan kebalikannya ikut negatif.
+
+</Teorema>
+
+Bedah dua detail bukti yang sering ditelan mentah. Pertama, langkah $\cos y = \sqrt{1 - x^2}$ memilih akar **positif** bukan karena kebiasaan, melainkan karena cabang $\arcsin$ menjamin $\cos y \ge 0$; pada cabang lain hasilnya akan bertanda sebaliknya — tanda turunan invers ditentukan oleh cabang, bukan oleh aljabar semata. Kedua, nilai mutlak pada turunan $\operatorname{arcsec}$ muncul dari alasan yang sama: cabang $\operatorname{arcsec}$ yang lazim membuat $\tan y$ harus searah tanda dengan $x$, dan $|x|$ adalah cara rumus itu mencatatnya. Perhatikan juga domain turunan $\arcsin$: di $x = \pm 1$ penyebutnya nol dan turunannya meledak — grafik $\arcsin$ bernyanyi vertikal di kedua ujungnya, warisan dari sinus yang mendatar di titik cermin $\pm\frac{\pi}{2}$ (syarat $f'(a) \ne 0$ subbab 8.1 sekali lagi).
+
+<Gambar
+  src="/materi-berbayar/kalkulus/invers-trig-terbatas.png"
+  alt="Grafik fungsi trigonometri dengan cabang terbatas yang disorot dan inversnya"
+  width={1680}
+  height={735}
+  caption="Cabang terbatas adalah harga yang dibayar agar invers trigonometri ada: satu potongan monoton dari setiap fungsi periodik."
+/>
+
+<Gambar
+  src="/images/kalkulus/invers-trig-grafik.png"
+  alt="Grafik arcsin dan arctan dengan titik (0,5; pi per 6) ditandai pada kurva arcsin"
+  width={1680}
+  height={735}
+  caption="Dua invers trigonometri terpenting: arcsin hidup hanya pada [-1, 1] dengan range [-pi/2, pi/2]; arctan menerima semua bilangan real."
+/>
+
+## Prosedur langkah demi langkah
+
+**Prosedur komposisi trigonometri–invers.** Untuk $\cos(\arctan x)$ dan sejenisnya: beri nama sudutnya ($\theta = \arctan x$, jadi $\tan \theta = x$), gambar segitiga siku-siku dengan perbandingan yang sesuai (depan $x$, samping 1, miring $\sqrt{1 + x^2}$), lalu baca perbandingan yang diminta dari segitiga itu. Untuk sudut ganda, terapkan identitas $\cos 2\theta = 1 - 2\sin^2\theta$ lebih dulu baru substitusikan.
+
+## Contoh soal
+
+<Contoh id="ex-kal-08-05-001" tingkat="mudah" hasil="0.5236">
+
+**Ide/Strategi.** Nilai invers trigonometri adalah sudut pada cabang terbatasnya: cari sudut istimewa pada cabang $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ yang sinusnya $\frac{1}{2}$, dan nyatakan dalam radian desimal sesuai format hasil subbab ini.
+
+**Diketahui.** Nilai $\arcsin\left(\frac{1}{2}\right)$.
+
+**Ditanya.** Nilainya sampai 4 angka desimal.
+
+**Langkah 1.** Sudut istimewa dengan sinus $\frac{1}{2}$ pada cabang terbatas: $\frac{\pi}{6}$ (sudut $30^{\circ}$), yang memang berada di dalam $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$.
+
+**Langkah 2.** Dalam desimal: $\frac{\pi}{6} \approx 0{,}5236$.
+
+$$
+\begin{aligned}
+\arcsin\left(\frac{1}{2}\right) &\approx \boxed{0.5236} &&\text{(} = \pi/6 \text{, pada cabang terbatas)}.
+\end{aligned}
+$$
+
+**Cek.** Sudut lain yang sinusnya juga $\frac{1}{2}$, misalnya $\frac{5\pi}{6}$, **bukan** jawaban: ia berada di luar range $\arcsin$. Definisi cabang adalah yang membuat jawaban ini tunggal.
+
+</Contoh>
+
+<Contoh id="ex-kal-08-05-002" tingkat="sedang" hasil="1.1547">
+
+**Ide/Strategi.** Turunan $\arcsin$ adalah rumus aljabar dari teorema di halaman ini: masukkan titiknya ke $\frac{1}{\sqrt{1 - x^2}}$ dan sederhanakan akarnya dengan rasionalisasi bentuk $\frac{2}{\sqrt{3}}$ sebelum mendesimalkan.
+
+**Diketahui.** Fungsi $f(x) = \arcsin x$.
+
+**Ditanya.** Nilai $f'\left(\frac{1}{2}\right)$ sampai 4 angka desimal.
+
+**Langkah 1.** Rumus: $f'(x) = \frac{1}{\sqrt{1 - x^2}}$.
+
+**Langkah 2.** Substitusi: $f'\left(\frac{1}{2}\right) = \frac{1}{\sqrt{1 - \frac{1}{4}}} = \frac{1}{\sqrt{3/4}} = \frac{2}{\sqrt{3}}$.
+
+**Langkah 3.** Desimal: $\frac{2}{1{,}7321} \approx 1{,}1547$.
+
+$$
+\begin{aligned}
+f'\left(\frac{1}{2}\right) &\approx \boxed{1.1547} &&\text{(} = 2/\sqrt{3} \text{)}.
+\end{aligned}
+$$
+
+**Cek.** Kemiringan di atas 1 masuk akal: $\arcsin$ lebih curam dari garis $y = x$ di tengah domainnya, dan kemiringannya tumbuh menuju tak hingga di kedua ujung $x = \pm 1$.
+
+</Contoh>
+
+<Contoh id="ex-kal-08-05-003" tingkat="ujian" hasil="1">
+
+**Ide/Strategi.** Komposisi $\arctan$ dengan kuadrat diturunkan dengan aturan rantai dua lapis: turunan luar $\arctan$ menghasilkan pecahan $\frac{1}{1 + (\text{isi})^2}$, dan turunan isi $x^2$ mengalikan sebagai faktor. Tulis kedua lapis itu terpisah sebelum mengevaluasi.
+
+**Diketahui.** $f(x) = \arctan\left(x^2\right)$.
+
+**Ditanya.** Nilai $f'(1)$.
+
+**Langkah 1.** Turunan luar: $\frac{1}{1 + \left(x^2\right)^2} = \frac{1}{1 + x^4}$.
+
+**Langkah 2.** Turunan isi: $(x^2)' = 2x$. Gabungkan: $f'(x) = \frac{2x}{1 + x^4}$.
+
+**Langkah 3.** Evaluasi: $f'(1) = \frac{2}{1 + 1} = 1$.
+
+$$
+\begin{aligned}
+f'(1) &= \boxed{1} &&\text{(rantai: luar } \arctan \text{, isi } x^2 \text{)}.
+\end{aligned}
+$$
+
+**Cek.** Di $x = 0$ rumus yang sama memberi $f'(0) = 0$ — cocok, karena $\arctan(x^2)$ mendatar di titik minimumnya; dan untuk $x$ besar kemiringannya meluruh seperti $\frac{2}{x^3}$, cocok dengan grafik yang jenuh menuju $\frac{\pi}{2}$.
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+- **Menjawab di luar range cabang.** $\arcsin\left(\sin \pi\right) = 0$, bukan $\pi$: invers hanya membatalkan pada cabang terbatasnya, dan setiap nilai invers wajib berada di dalam rangenya.
+- **Menukar turunan $\arcsin$ dan $\arccos$.** Keduanya berbagi penyebut $\sqrt{1 - x^2}$ tetapi bertanda berlawanan — $\arccos$ menurun karena cabangnya menurun. Pemeriksaan cepat: $\arcsin x + \arccos x = \frac{\pi}{2}$ konstan, jadi kedua turunannya memang harus saling meniadakan.
+- **Mengira notasi $\sin^{-1}$ adalah $\frac{1}{\sin}$.** Seperti pada fungsi invers umumnya, superskrip $-1$ di sini berarti invers komposisi; $\frac{1}{\sin x}$ adalah $\csc x$, fungsi yang sama sekali berbeda.
+- **Melupakan domain turunan.** $\frac{1}{\sqrt{1 - x^2}}$ hanya berlaku untuk $|x| < 1$; di luar itu $\arcsin$ sendiri tidak terdefinisi, dan di ujungnya turunannya meledak vertikal.
+
+</KesalahanUmum>
+
+## Ringkasan
+
+- Invers trigonometri lahir dari cabang terbatas: $\arcsin$ dan $\arctan$ pada cabang yang memuat nol, $\arccos$ pada $[0, \pi]$.
+- Turunannya diturunkan dari teorema turunan invers + Pythagoras, dan hasilnya fungsi aljabar murni: $\frac{1}{\sqrt{1 - x^2}}$, $-\frac{1}{\sqrt{1 - x^2}}$, $\frac{1}{1 + x^2}$, $\frac{1}{|x|\sqrt{x^2 - 1}}$.
+- Komposisi trig–invers dikerjakan dengan segitiga bantu atau identitas sudut ganda.
+- Dengan subbab ini Bab 8 tuntas: invers umum, $\ln$, $\exp$ dan limit bentuk $e$, logaritma umum dan diferensiasi logaritmik, dan invers trigonometri.
+
+## Latihan
+
+Kerjakan soal-soal berikut dari bank soal subbab ini. Tulis selalu cabang dan range yang relevan sebelum mengevaluasi nilai invers apa pun.
+
+<Latihan bab="08-fungsi-invers-dan-transenden" subbab="invers-fungsi-trigonometri" />
