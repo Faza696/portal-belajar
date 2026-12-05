@@ -1,0 +1,316 @@
+---
+title: "Integral Tentu, Jumlah Riemann, dan TDK"
+description: "Dari taksiran luas dengan persegi panjang menuju integral tentu sebagai limit jumlah Riemann, sifat-sifat integral tentu, serta Teorema Dasar Kalkulus untuk mengevaluasi integral dan menurunkan fungsi akumulasi termasuk batas komposit."
+matkul: kalkulus
+bab: 6
+urutan: 2
+gratis: false
+ujian: uas
+sumber:
+  - "materi 2.pdf hlm. 6–7"
+  - "WhatsApp Image 2026-11-18 at 14.20.48.pdf hlm. 1 (Soal 43)"
+prasyarat: ["integral-tak-tentu-dan-substitusi"]
+estimasi_menit: 75
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Menaksir luas di bawah kurva dengan jumlah Riemann: membagi interval menjadi $n$ subinterval sama lebar $\Delta x = \frac{b-a}{n}$, memilih titik sampel kiri, kanan, atau tengah pada setiap subinterval, lalu menjumlahkan luas persegi panjangnya.
+- Menjelaskan integral tentu $\int_a^b f(x)\,dx$ sebagai limit jumlah Riemann ketika $n \to \infty$, dan membedakannya dari luas geometris: integral tentu adalah luas bertanda, jadi daerah di bawah sumbu-$x$ memberi sumbangan negatif.
+- Memakai sifat-sifat integral tentu: integral fungsi konstan, kelipatan konstanta, jumlah dan selisih, aditivitas terhadap pemecahan interval, penukaran batas yang mengubah tanda, dan integral dari satu titik ke titik itu sendiri yang bernilai nol.
+- Mengevaluasi integral tentu dengan Teorema Dasar Kalkulus bagian kedua: cari satu antiturunan $F$ dari $f$, lalu hitung $F(b) - F(a)$, dan memeriksa hasilnya dengan menurunkan kembali $F$.
+- Menurunkan fungsi akumulasi $F(x) = \int_a^x f(t)\,dt$ dengan Teorema Dasar Kalkulus bagian pertama, termasuk bila batas atasnya komposit seperti $x^2$ atau $2x$ dengan memakai aturan rantai.
+- Mengenali limit jumlah pecahan sebagai jumlah Riemann terselubung, seperti pola Soal 43 pada sumber dosen, lalu menuliskan integral tentu yang setara dengannya.
+
+## Prasyarat
+
+Subbab sebelumnya, integral tak tentu dan substitusi, adalah bekal utama halaman ini: kamu harus bisa mencari antiturunan dengan aturan pangkat, linearitas, dan substitusi $u = g(x)$, serta memeriksa setiap antiturunan dengan menurunkan kembali. Halaman ini memakai kemampuan itu dua kali: Teorema Dasar Kalkulus bagian kedua mengevaluasi integral tentu lewat selisih nilai antiturunan pada kedua batas, dan bagian pertamanya menyatakan bahwa turunan fungsi akumulasi mengembalikan integrannya. Bekal kedua adalah aturan rantai turunan $\frac{d}{dx} F(g(x)) = F'(g(x)) \cdot g'(x)$, karena batas atas komposit seperti $x^2$ dan $2x$ pada latihan dosen diturunkan dengan aturan rantai. Bekal ketiga adalah pengertian limit dan notasi jumlah $\sum$, yang dipakai untuk menuliskan jumlah Riemann secara ringkas. Bila antiturunanmu masih sering keliru, kerjakan dulu soal-soal subbab sebelumnya, karena hampir semua hitungan halaman ini berdiri di atasnya.
+
+## Gambaran dan intuisi
+
+Bayangkan kamu diminta menghitung luas daerah di bawah kurva $y = x^2$ dari $x = 0$ sampai $x = 2$, tetapi daerah itu melengkung sehingga rumus luas bangun datar biasa tidak bisa dipakai langsung. Akal sehatnya: potong daerah itu menjadi irisan-irisan tegak yang sempit, taksir setiap irisan sebagai persegi panjang, lalu jumlahkan. Semakin sempit irisannya, semakin baik taksirannya, karena di dalam satu irisan sempit tinggi kurva hampir tidak berubah. Jumlah Riemann adalah penulisan rapi dari akal sehat ini, dan integral tentu adalah nilai yang dituju taksiran itu ketika irisan dibuat semakin banyak dan semakin sempit tanpa batas.
+
+Gambar pertama memperlihatkan taksiran dengan empat persegi panjang yang tingginya diambil di ujung kanan setiap subinterval. Karena $x^2$ naik, tinggi ujung kanan adalah tinggi terbesar pada subintervalnya, jadi persegi panjangnya menonjol di atas kurva dan taksirannya terlalu besar: jumlahnya $\frac{15}{4} = 3{,}75$, sedangkan nilai eksaknya $\frac{8}{3} \approx 2{,}67$. Bila tinggi diambil di ujung kiri, persegi panjangnya berada di bawah kurva dan taksirannya terlalu kecil, yaitu $\frac{7}{4} = 1{,}75$. Nilai eksak selalu terjepit di antara keduanya, dan jepitan itu menyempit ketika jumlah persegi panjang bertambah; pada Contoh 1 kamu akan menghitung ketiga taksiran itu langkah demi langkah.
+
+<Gambar
+  src="/materi-berbayar/kalkulus/riemann-persegi-panjang.png"
+  alt="Kurva f(x) sama dengan x kuadrat pada interval 0 sampai 2 dengan empat persegi panjang titik kanan selebar 0,5: tingginya 0,25, 1, 2,25, dan 4 sehingga jumlahnya 15/4 sama dengan 3,75, lebih besar dari nilai eksak 8/3"
+  width={1680}
+  height={735}
+  caption="Jumlah Riemann titik kanan untuk f(x) = x^2 pada [0, 2] dengan n = 4: lebar tiap persegi panjang Δx = 0,5 dan tingginya f(0,5), f(1), f(1,5), f(2), sehingga jumlahnya 15/4 = 3,75. Karena kurvanya naik, persegi panjang kanan menonjol di atas kurva dan taksirannya melebihi nilai eksak 8/3 ≈ 2,67 (Contoh 1)."
+/>
+
+Pertanyaan kedua halaman ini adalah bagaimana menghitung nilai eksak itu tanpa menjumlahkan persegi panjang yang tak berhingga banyaknya. Jawabannya adalah Teorema Dasar Kalkulus, yang menghubungkan dua operasi yang sejauh ini tampak tidak berhubungan: mengintegralkan dan menurunkan. Gambar kedua memperlihatkan fungsi akumulasi $F(x) = \int_0^x (3t^2 + 2t)\,dt = x^3 + x^2$: nilai $F(x)$ adalah luas bertanda di bawah kurva $3t^2 + 2t$ dari $0$ sampai $x$, dan kemiringan grafik $F$ pada titik $x$ sama dengan tinggi kurva integran pada titik itu. Pada $x = 2$ akumulasinya mencapai $F(2) = 12$, dan bilangan yang sama diperoleh dari selisih antiturunan $F(2) - F(0)$ pada Contoh 2.
+
+<Gambar
+  src="/materi-berbayar/kalkulus/fungsi-akumulasi-tdk.png"
+  alt="Grafik fungsi akumulasi F(x) sama dengan integral 0 sampai x dari 3t kuadrat tambah 2t dt sama dengan x pangkat tiga tambah x kuadrat pada interval 0 sampai 2, dengan titik F(2) sama dengan 12 ditandai"
+  width={1680}
+  height={735}
+  caption="Fungsi akumulasi F(x) = ∫₀ˣ (3t² + 2t) dt = x³ + x². Nilai F(x) adalah luas bertanda yang terakumulasi dari 0 sampai x, dan menurut Teorema Dasar Kalkulus bagian pertama kemiringan F pada x adalah f(x) = 3x² + 2x, sehingga F(2) = 12 sekaligus menjadi nilai integral tentu dari 0 sampai 2 (Contoh 2 dan 3)."
+/>
+
+## Definisi formal
+
+<Definisi judul="Jumlah Riemann dan integral tentu">
+
+Misalkan $f$ terdefinisi pada $[a, b]$. Bagi $[a, b]$ menjadi $n$ subinterval sama lebar dengan **partisi** $x_0 = a < x_1 < \cdots < x_n = b$, lebar
+
+$$
+\Delta x = \frac{b - a}{n}, \qquad x_k = a + k\Delta x.
+$$
+
+Pilih satu **titik sampel** $x_k^*$ pada subinterval ke-$k$, yaitu pada $[x_{k-1}, x_k]$. **Jumlah Riemann** (*Riemann sum*) dari $f$ adalah
+
+$$
+\sum_{k=1}^{n} f(x_k^*)\,\Delta x.
+$$
+
+Tiga pilihan titik sampel yang baku adalah titik kiri $x_k^* = x_{k-1}$, titik kanan $x_k^* = x_k$, dan titik tengah $x_k^* = \frac{x_{k-1} + x_k}{2}$. Jika limit jumlah ini ada ketika $n \to \infty$ dan tidak bergantung pada pilihan titik sampel, limit itu disebut **integral tentu** (*definite integral*) $f$ dari $a$ ke $b$:
+
+$$
+\int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{k=1}^{n} f(x_k^*)\,\Delta x.
+$$
+
+Bilangan $a$ disebut **batas bawah** dan $b$ **batas atas**. Untuk $f$ yang kontinu pada $[a, b]$, limit ini selalu ada.
+
+</Definisi>
+
+Bedah makna definisi itu sebelum dipakai. Setiap suku $f(x_k^*)\,\Delta x$ adalah luas satu persegi panjang: tingginya nilai fungsi pada titik sampel, lebarnya $\Delta x$. Jumlah Riemann adalah jumlah luas persegi panjang-persegi panjang itu, dan integral tentu adalah nilai yang dituju jumlah tersebut ketika lebar persegi panjang menyusut menuju nol. Karena tinggi $f(x_k^*)$ boleh negatif, persegi panjang di bawah sumbu-$x$ memberi sumbangan negatif; itulah sebabnya integral tentu disebut **luas bertanda**: luas di atas sumbu-$x$ dihitung positif dan luas di bawah sumbu-$x$ dihitung negatif, sehingga keduanya bisa saling meniadakan. Luas geometris yang selalu positif baru dibahas pada bab aplikasi integral, dan perbedaan keduanya adalah jebakan yang akan ditunjuk pada bagian kesalahan umum.
+
+**Contoh pembuka dosen (fungsi konstan).** Untuk fungsi konstan $f(x) = k$, setiap persegi panjang mempunyai tinggi yang sama, jadi jumlah Riemann-nya sudah eksak untuk setiap $n$: $\sum_{k=1}^{n} k\,\Delta x = k \cdot n \cdot \frac{b-a}{n} = k(b - a)$. Misalnya $\int_1^4 5\,dx = 5 \cdot (4 - 1) = 15$, yaitu luas persegi panjang setinggi $5$ dan selebar $3$. Contoh ini memperlihatkan dua hal sekaligus: integral tentu untuk fungsi konstan adalah luas bangun yang sudah kamu kenal, dan faktor $\Delta x$ tidak boleh dilupakan, karena tanpanya jumlahnya adalah $5n$ yang membesar tanpa batas ketika $n$ bertambah.
+
+Satu catatan jujur tentang sumber: halaman dosen pada berkas `materi 2.pdf` hlm. 6–7 dan foto `WhatsApp Image 2026-11-18 at 14.20.48.pdf` hlm. 1 tersimpan di repo hanya sebagai gambar tanpa render yang bisa dibaca di lingkungan kerja ini, jadi halaman-halaman itu tidak disalin baris demi baris di halaman ini. Yang dipakai adalah daftar isinya yang tercatat pada silabus Kalkulus: Teorema Dasar Kalkulus untuk evaluasi $F(b) - F(a)$ dan turunan fungsi akumulasi, contoh fungsi konstan, dua metode untuk batas $x$, latihan batas komposit termasuk $x^2$ dan $2x$, serta Soal 43 tentang penulisan ulang limit jumlah pecahan sebagai jumlah Riemann. Contoh dan soal pada halaman ini adalah adaptasi yang mengikuti daftar isi itu dan diverifikasi skrip, bukan salinan soal dosen; foto UAS Kalkulus yang disebut pemilik juga tidak ditemukan sebagai ekstrak di repo, jadi tidak ada soal UAS yang dikarang di halaman ini.
+
+<KamusSimbol judul="Simbol pada halaman ini">
+
+| Simbol | Arti | Contoh |
+|---|---|---|
+| $\Delta x = \frac{b-a}{n}$ | lebar setiap subinterval pada partisi sama lebar | $\Delta x = \frac{2-0}{4} = \frac{1}{2}$ pada Contoh 1 |
+| $x_k = a + k\Delta x$ | titik partisi ke-$k$; $x_0 = a$ dan $x_n = b$ | $x_1 = 0{,}5$, $x_2 = 1$ pada Contoh 1 |
+| $x_k^*$ | titik sampel pada subinterval ke-$k$: kiri, kanan, atau tengah | titik kanan $x_k^* = x_k$ pada Gambar pertama |
+| $\sum_{k=1}^{n} f(x_k^*)\,\Delta x$ | jumlah Riemann: jumlah luas $n$ persegi panjang | $\frac{15}{4}$ untuk titik kanan pada Contoh 1 |
+| $\int_a^b f(x)\,dx$ | integral tentu: limit jumlah Riemann, satu bilangan | $\int_0^2 x^2\,dx = \frac{8}{3}$ pada Contoh 1 |
+| $F(x) = \int_a^x f(t)\,dt$ | fungsi akumulasi: luas bertanda dari $a$ sampai $x$ | $F(x) = x^3 + x^2$ pada Gambar kedua |
+| $F(b) - F(a)$ | selisih nilai antiturunan pada kedua batas (TDK bagian kedua) | $12 - 0 = 12$ pada Contoh 2 |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Sifat-sifat integral tentu">
+
+Untuk konstanta $k$ dan fungsi $f, g$ yang terintegralkan pada interval yang dibicarakan:
+
+$$
+\int_a^b k\,dx = k(b - a), \qquad \int_a^b k f(x)\,dx = k \int_a^b f(x)\,dx,
+$$
+
+$$
+\int_a^b \big(f(x) + g(x)\big)\,dx = \int_a^b f(x)\,dx + \int_a^b g(x)\,dx,
+$$
+
+$$
+\int_a^b f(x)\,dx = \int_a^c f(x)\,dx + \int_c^b f(x)\,dx, \qquad \int_a^b f(x)\,dx = -\int_b^a f(x)\,dx, \qquad \int_a^a f(x)\,dx = 0.
+$$
+
+Sifat banding: jika $f(x) \le g(x)$ untuk setiap $x$ pada $[a, b]$ dengan $a < b$, maka $\int_a^b f(x)\,dx \le \int_a^b g(x)\,dx$; khususnya jika $f(x) \ge 0$ pada $[a, b]$, maka integralnya tidak negatif.
+
+</Rumus>
+
+Bedah makna sifat-sifat itu. Sifat pertama adalah contoh fungsi konstan di atas: integral konstanta adalah luas persegi panjang setinggi $k$ dan selebar $b - a$, dan tanda lebarnya mengikuti urutan batas, sehingga menukar batas mengubah tandanya. Sifat kelipatan konstanta dan jumlah mengatakan integral tentu bersifat linear, sama seperti integral tak tentu: konstanta boleh keluar dan integral jumlah adalah jumlah integral, karena kedua operasi itu bekerja pada setiap persegi panjang jumlah Riemann. Sifat aditivitas mengatakan daerah dari $a$ ke $b$ boleh dipecah pada titik $c$ di antaranya dan luas bertandanya dijumlahkan; sifat ini yang nanti dipakai untuk memisahkan integral pada titik potong sumbu. Sifat penukaran batas dan $\int_a^a f = 0$ adalah kesepakatan yang membuat aditivitas tetap berlaku untuk semua urutan titik: berjalan dari $b$ kembali ke $a$ mengakumulasi luas bertanda yang sama dengan tanda berlawanan, dan berjalan dari satu titik ke titik itu sendiri tidak mengakumulasi apa-apa.
+
+<Rumus judul="Teorema Dasar Kalkulus (TDK)">
+
+**Bagian pertama.** Jika $f$ kontinu pada $[a, b]$ dan $F(x) = \int_a^x f(t)\,dt$ untuk $x$ pada $[a, b]$, maka $F$ terdiferensialkan dan
+
+$$
+F'(x) = f(x).
+$$
+
+**Bagian kedua.** Jika $f$ kontinu pada $[a, b]$ dan $F$ adalah sebarang antiturunan $f$ pada $[a, b]$, maka
+
+$$
+\int_a^b f(x)\,dx = F(b) - F(a).
+$$
+
+**Batas komposit.** Jika batas atasnya adalah fungsi $g(x)$, aturan rantai memberi
+
+$$
+\frac{d}{dx} \int_a^{g(x)} f(t)\,dt = f\big(g(x)\big) \cdot g'(x).
+$$
+
+</Rumus>
+
+Bedah makna teorema itu. Bagian pertama mengatakan fungsi akumulasi dan integrannya saling invers lewat turunan: mengakumulasi luas bertanda sampai $x$ lalu menurunkan hasilnya mengembalikan tinggi kurva pada $x$, karena tambahan akumulasi pada selang kecil $[x, x + h]$ kira-kira adalah persegi panjang setinggi $f(x)$ dan selebar $h$, sehingga laju perubahan akumulasinya adalah $f(x)$. Bagian kedua adalah alat hitungnya: untuk mengevaluasi integral tentu kamu tidak perlu menjumlahkan persegi panjang sama sekali, cukup cari satu antiturunan lalu kurangkan nilainya pada kedua batas; konstanta $C$ dari subbab sebelumnya saling meniadakan pada selisih ini, jadi antiturunan mana pun boleh dipakai. Syarat kekontinuan $f$ pada kedua bagian tidak boleh diabaikan: teorema ini menjamin hubungan turunan dan integral untuk fungsi yang kontinu, dan menerapkannya membabi buta pada fungsi yang tidak kontinu di dalam interval adalah jebakan yang ditunjuk pada bagian kesalahan umum. Rumus batas komposit adalah bagian pertama yang dibaca dengan aturan rantai: akumulasi berhenti pada $g(x)$, bukan pada $x$, jadi laju perubahannya adalah tinggi kurva pada $g(x)$ dikali laju perubahan $g$ itu sendiri; faktor $g'(x)$ inilah yang paling sering hilang pada latihan batas $x^2$ dan $2x$ dari dosen.
+
+<KapanDipakai judul="Sinyal kata kunci soal">
+
+- Kata **"jumlah Riemann"**, **"titik kiri/kanan/tengah"**, atau **"taksir dengan $n$ persegi panjang"** berarti hitung $\Delta x = \frac{b-a}{n}$ lebih dulu, tentukan titik sampel pada setiap subinterval sesuai aturan yang diminta, lalu jumlahkan $f(x_k^*)\,\Delta x$ suku demi suku seperti pada Contoh 1.
+- Lambang $\int_a^b \cdots dx$ dengan **batas berupa bilangan** berarti evaluasi dengan TDK bagian kedua: cari antiturunan, lalu hitung $F(b) - F(a)$ seperti pada Contoh 2; jangan menambahkan $+C$, karena hasilnya satu bilangan.
+- Lambang $\int_a^x \cdots dt$ dengan **batas atas berupa peubah** berarti fungsi akumulasi: turunkan dengan TDK bagian pertama, dan bila batasnya komposit seperti $x^2$ atau $2x$, kalikan dengan turunan batasnya seperti pada Contoh 3.
+- Kata **"limit jumlah"** dengan bentuk $\lim_{n \to \infty} \sum \frac{1}{n} (\cdots)$ berarti kenali jumlah Riemann terselubung: $\frac{1}{n}$ berperan sebagai $\Delta x$ dan $\frac{k}{n}$ sebagai titik sampel, lalu tuliskan integral tentu yang setara seperti pada Contoh 4 (pola Soal 43 dosen).
+- Batas yang **terbalik urutannya**, misalnya $\int_2^0$, berarti pakai sifat penukaran batas: hitung integral dengan urutan normal lalu ubah tandanya.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+**Jumlah Riemann hingga** (diberikan $f$, interval $[a, b]$, bilangan $n$, dan aturan titik sampel):
+
+1. **Langkah 1.** Hitung lebar subinterval $\Delta x = \frac{b - a}{n}$ dan tuliskan titik partisi $x_k = a + k\Delta x$ untuk $k = 0, 1, \ldots, n$.
+2. **Langkah 2.** Tentukan titik sampel setiap subinterval sesuai aturan: kiri $x_k^* = x_{k-1}$, kanan $x_k^* = x_k$, atau tengah $x_k^* = \frac{x_{k-1} + x_k}{2}$.
+3. **Langkah 3.** Hitung tinggi $f(x_k^*)$ pada setiap titik sampel, kalikan masing-masing dengan $\Delta x$, lalu jumlahkan semua sukunya.
+4. **Langkah 4.** Bandingkan dengan aturan lain atau dengan nilai eksak bila tersedia: untuk fungsi naik, jumlah kiri menaksir dari bawah dan jumlah kanan dari atas, sehingga nilai eksak terjepit di antaranya.
+5. **Langkah 5.** Cek dengan memperbesar $n$: jumlahnya harus mendekati nilai eksak integral tentu; bila jumlahnya membesar tanpa batas, hampir pasti faktor $\Delta x$ terlupakan.
+
+**Evaluasi dengan TDK bagian kedua** (diberikan $\int_a^b f(x)\,dx$ dengan $f$ kontinu):
+
+1. **Langkah 1.** Cari satu antiturunan $F$ dari $f$ dengan aturan subbab sebelumnya (pangkat, linearitas, substitusi); $C$ boleh diambil nol karena akan saling meniadakan.
+2. **Langkah 2.** Cek antiturunan itu dengan menurunkan kembali: hasilnya harus persis $f$.
+3. **Langkah 3.** Hitung $F(b)$ dan $F(a)$ secara terpisah, lalu kurangkan: $\int_a^b f(x)\,dx = F(b) - F(a)$.
+4. **Langkah 4.** Periksa kewajaran tanda dan besarnya: untuk $f \ge 0$ dan $a < b$ hasilnya tidak boleh negatif, dan untuk $f$ yang naik jumlah kiri dan kanan dari prosedur pertama harus menjepitnya.
+5. **Langkah 5.** Bila batasnya terbalik, tukar dulu urutannya dengan sifat $\int_a^b f = -\int_b^a f$ agar langkah 3 tidak tertukar tandanya.
+
+**Turunan fungsi akumulasi dengan TDK bagian pertama** (diberikan $F(x) = \int_a^{g(x)} f(t)\,dt$):
+
+1. **Langkah 1.** Kenali integran $f(t)$ dan batas atas $g(x)$; batas bawah $a$ adalah konstanta dan tidak ikut diturunkan.
+2. **Langkah 2.** Tuliskan $F'(x) = f\big(g(x)\big) \cdot g'(x)$: substitusikan $g(x)$ ke dalam $f$, lalu kalikan dengan turunan $g$.
+3. **Langkah 3.** Untuk batas $g(x) = x$ faktor keduanya adalah $1$, sehingga $F'(x) = f(x)$; untuk $g(x) = x^2$ faktornya $2x$; untuk $g(x) = 2x$ faktornya $2$.
+4. **Langkah 4.** Bila diminta nilai pada satu titik, substitusikan titik itu ke $F'(x)$ yang sudah diperoleh.
+5. **Langkah 5.** Cek dengan cara kedua yang disebut dosen: integralkan dulu $f$ sampai berbentuk $F$ sebagai fungsi batas atasnya, substitusikan $g(x)$, lalu turunkan dengan aturan rantai; kedua cara harus memberi hasil yang sama.
+
+**Pola sumber dosen.** Halaman TDK dosen memuat contoh fungsi konstan (dikerjakan pada bagian definisi di atas), evaluasi $F(b) - F(a)$, turunan fungsi akumulasi dengan dua metode untuk batas $x$ (langsung dengan TDK bagian pertama, dan integralkan-dulu-lalu-turunkan seperti langkah 5 prosedur ketiga), serta latihan batas komposit $x^2$ dan $2x$. Soal 43 pada foto WhatsApp dosen meminta penulisan ulang limit jumlah pecahan sebagai jumlah Riemann. Contoh 1 mengikuti definisi jumlah Riemann, Contoh 2 mengikuti evaluasi $F(b) - F(a)$, Contoh 3 mengikuti dua metode batas $x$ dan latihan batas komposit, dan Contoh 4 mengikuti pola Soal 43.
+
+## Contoh soal
+
+<FokusUAS judul="Pola soal integral tentu dan TDK pada Fokus UAS Bab 6">
+
+Pemetaan Fokus UAS Bab 6 pada kurikulum menyebut jumlah Riemann dan TDK sebagai topik yang keluar di UAS 2024 No. 2 dan UAS 2025 No. 2, dan inventaris sumber mencatat UAS Kalkulus 1 2025 berfokus pada Bab 6–8. Berkas foto `UAS KALKULUS 1 2024 (BU JULITA).jpg` dan `UAS KALKULUS 1 2025.jpg` yang disebut pemilik tidak ditemukan sebagai ekstrak di repo, jadi pola di bawah ini disusun dari topik kurikulum itu dan dari daftar isi halaman dosen, bukan dari soal UAS yang dikarang. Kunci polanya ada tiga: jumlah Riemann selalu dimulai dari $\Delta x$ dan titik sampel yang benar (Contoh 1), integral tentu berbatas bilangan dievaluasi dengan $F(b) - F(a)$ tanpa $+C$ (Contoh 2), dan turunan fungsi akumulasi berbatas komposit selalu membawa faktor turunan batasnya (Contoh 3), sedangkan limit jumlah pecahan dikenali sebagai jumlah Riemann dengan membaca $\frac{1}{n}$ sebagai $\Delta x$ (Contoh 4).
+
+</FokusUAS>
+
+### Jumlah Riemann kiri, kanan, dan tengah (definisi integral tentu)
+
+<Contoh id="ex-kal-06-02-001" tingkat="mudah" hasil="15/4">
+
+Contoh ini mengerjakan definisi jumlah Riemann secara terpandu: satu fungsi, satu interval, empat subinterval, dan ketiga aturan titik sampel dibandingkan dengan nilai eksaknya.
+
+**Diketahui.** $f(x) = x^2$ pada $[0, 2]$ dengan $n = 4$ subinterval sama lebar.
+
+**Ditanya.** Jumlah Riemann titik kanan, titik kiri, dan titik tengah, serta nilai eksak $\int_0^2 x^2\,dx$ sebagai pembanding.
+
+**Jawab.** Lebar setiap subinterval adalah $\Delta x = \frac{2 - 0}{4} = \frac{1}{2}$, sehingga titik partisinya adalah $0, \frac{1}{2}, 1, \frac{3}{2}, 2$ (Gambar pertama). Untuk titik kanan, titik sampelnya adalah ujung kanan setiap subinterval:
+
+$$
+\begin{aligned}
+R_4 &= \big[f\big(\tfrac{1}{2}\big) + f(1) + f\big(\tfrac{3}{2}\big) + f(2)\big] \cdot \tfrac{1}{2} && \text{(jumlah luas 4 persegi panjang)}\\
+&= \big[\tfrac{1}{4} + 1 + \tfrac{9}{4} + 4\big] \cdot \tfrac{1}{2} && \text{(tinggi } f(x) = x^2 \text{ pada titik kanan)}\\
+&= \tfrac{15}{2} \cdot \tfrac{1}{2} = \boxed{\tfrac{15}{4}} && \text{(jumlahkan, lalu kali } \Delta x\text{).}
+\end{aligned}
+$$
+
+Untuk titik kiri, titik sampelnya adalah $0, \frac{1}{2}, 1, \frac{3}{2}$, sehingga $L_4 = \big[0 + \frac{1}{4} + 1 + \frac{9}{4}\big] \cdot \frac{1}{2} = \frac{7}{2} \cdot \frac{1}{2} = \frac{7}{4}$. Untuk titik tengah, titik sampelnya adalah $\frac{1}{4}, \frac{3}{4}, \frac{5}{4}, \frac{7}{4}$, sehingga $M_4 = \big[\frac{1}{16} + \frac{9}{16} + \frac{25}{16} + \frac{49}{16}\big] \cdot \frac{1}{2} = \frac{84}{16} \cdot \frac{1}{2} = \frac{21}{8}$. Nilai eksaknya dari TDK bagian kedua adalah $\int_0^2 x^2\,dx = \big[\frac{x^3}{3}\big]_0^2 = \frac{8}{3} \approx 2{,}67$.
+
+**Cek.** Karena $f(x) = x^2$ naik pada $[0, 2]$, persegi panjang kiri berada di bawah kurva dan persegi panjang kanan menonjol di atasnya, sehingga harus berlaku $L_4 < \int_0^2 x^2\,dx < R_4$; memang $\frac{7}{4} = 1{,}75 < \frac{8}{3} \approx 2{,}67 < \frac{15}{4} = 3{,}75$, dan taksiran titik tengah $\frac{21}{8} = 2{,}625$ adalah yang paling dekat dengan nilai eksak. Memperbesar $n$ memperkecil $\Delta x$ dan memperkecil selisih ketiga taksiran itu menuju nol, sesuai definisi integral tentu sebagai limit.
+
+</Contoh>
+
+### Evaluasi integral tentu dengan TDK bagian kedua
+
+<Contoh id="ex-kal-06-02-002" tingkat="sedang" hasil="12">
+
+Contoh ini mengikuti evaluasi $F(b) - F(a)$ pada halaman TDK dosen, memakai antiturunan yang sama dengan Contoh 1 subbab sebelumnya.
+
+**Diketahui.** $f(x) = 3x^2 + 2x$ pada $[0, 2]$.
+
+**Ditanya.** Nilai $\int_0^2 (3x^2 + 2x)\,dx$.
+
+**Jawab.** Cari satu antiturunan $f$ dengan aturan pangkat dan linearitas dari subbab sebelumnya: $F(x) = x^3 + x^2$, karena $\int 3x^2\,dx = x^3$ dan $\int 2x\,dx = x^2$. Maka menurut TDK bagian kedua,
+
+$$
+\begin{aligned}
+\int_0^2 (3x^2 + 2x)\,dx &= \big[x^3 + x^2\big]_0^2 && \text{(TDK bagian kedua)}\\
+&= \big(2^3 + 2^2\big) - \big(0^3 + 0^2\big) && \text{(nilai antiturunan pada kedua batas)}\\
+&= (8 + 4) - 0 = \boxed{12} && \text{(kurangkan).}
+\end{aligned}
+$$
+
+Perhatikan bahwa tidak ada $+C$ pada jawaban: integral tentu adalah satu bilangan, dan konstanta pada antiturunan mana pun saling meniadakan pada selisih $F(b) - F(a)$.
+
+**Cek.** Turunkan antiturunannya: $\frac{d}{dx} (x^3 + x^2) = 3x^2 + 2x$, persis integran awal. Kewajaran besarnya juga terpenuhi: $f$ tidak negatif dan naik pada $[0, 2]$, jadi hasilnya harus positif dan berada di antara taksiran kasar $2 \cdot f(0) = 0$ dan $2 \cdot f(2) = 32$; nilai $12$ berada di antaranya, dan sama dengan nilai fungsi akumulasi $F(2)$ pada Gambar kedua.
+
+</Contoh>
+
+### Turunan fungsi akumulasi dan batas komposit (dua metode dosen)
+
+<Contoh id="ex-kal-06-02-003" tingkat="sedang" hasil="16">
+
+Contoh ini mengikuti dua metode untuk batas $x$ serta latihan batas komposit $x^2$ pada halaman TDK dosen: turunkan fungsi akumulasi langsung dengan TDK bagian pertama, lalu periksa dengan mengintegralkan dulu.
+
+**Diketahui.** $F(x) = \int_0^x (3t^2 + 2t)\,dt$ dan $G(x) = \int_0^{x^2} 2t\,dt$.
+
+**Ditanya.** $F'(x)$ beserta nilai $F'(2)$, dan $G'(x)$ beserta nilai $G'(1)$.
+
+**Jawab.** Metode pertama adalah TDK bagian pertama secara langsung. Untuk $F$, batas atasnya adalah $x$ sendiri, sehingga $F'(x) = 3x^2 + 2x$ dan
+
+$$
+F'(2) = 3 \cdot 2^2 + 2 \cdot 2 = 12 + 4 = \boxed{16}.
+$$
+
+Untuk $G$, batas atasnya komposit $g(x) = x^2$ dengan $g'(x) = 2x$, sehingga rumus batas komposit memberi $G'(x) = 2(x^2) \cdot 2x = 4x^3$ dan $G'(1) = 4 \cdot 1^3 = 4$. Faktor $2x$ dari turunan batas adalah bagian yang tidak boleh hilang: tanpanya kamu akan memperoleh $2x^2$, yang pada $x = 1$ memberi $2$, bukan $4$.
+
+Metode kedua adalah mengintegralkan dulu, lalu menurunkan. Untuk $F$: $F(x) = \big[t^3 + t^2\big]_0^x = x^3 + x^2$, dan turunannya $3x^2 + 2x$, sama dengan metode pertama. Untuk $G$: $G(x) = \big[t^2\big]_0^{x^2} = (x^2)^2 = x^4$, dan turunannya $4x^3$, juga sama. Kedua metode memberi hasil yang sama, seperti yang ditekankan dosen untuk batas $x$; metode pertama lebih singkat karena tidak menuntut antiturunan integrannya dicari lebih dulu.
+
+**Cek.** Turunkan kembali hasil metode kedua: $\frac{d}{dx} (x^3 + x^2) = 3x^2 + 2x$ mengembalikan integran $F$, dan $\frac{d}{dx} x^4 = 4x^3$ mengembalikan turunan $G$ dari rumus batas komposit. Nilai $F'(2) = 16$ juga sama dengan tinggi integran pada $x = 2$, yaitu $3 \cdot 2^2 + 2 \cdot 2 = 16$, persis makna kemiringan fungsi akumulasi pada Gambar kedua.
+
+</Contoh>
+
+### Limit jumlah pecahan sebagai jumlah Riemann (pola Soal 43)
+
+<Contoh id="ex-kal-06-02-004" tingkat="ujian" hasil="1/3">
+
+Contoh ini mengikuti pola Soal 43 pada foto WhatsApp dosen: sebuah limit jumlah pecahan harus dikenali sebagai jumlah Riemann, lalu dievaluasi sebagai integral tentu.
+
+**Diketahui.** Limit $L = \lim_{n \to \infty} \sum_{k=1}^{n} \frac{1}{n} \left(\frac{k}{n}\right)^2$.
+
+**Ditanya.** Integral tentu yang setara dengan $L$ dan nilainya.
+
+**Jawab.** Baca faktor $\frac{1}{n}$ sebagai lebar subinterval $\Delta x$ untuk interval $[0, 1]$ yang dibagi menjadi $n$ bagian sama lebar, dan baca $\frac{k}{n}$ sebagai titik kanan subinterval ke-$k$, yaitu $x_k = 0 + k \cdot \frac{1}{n}$. Dengan pembacaan itu, setiap suku berbentuk $f(x_k)\,\Delta x$ dengan $f(x) = x^2$, sehingga jumlahnya adalah jumlah Riemann titik kanan $f$ pada $[0, 1]$ dan limitnya adalah integral tentu:
+
+$$
+\begin{aligned}
+L &= \lim_{n \to \infty} \sum_{k=1}^{n} \left(\frac{k}{n}\right)^2 \cdot \frac{1}{n} && \text{(kenali } \Delta x = \tfrac{1}{n} \text{ dan } x_k = \tfrac{k}{n}\text{)}\\
+&= \int_0^1 x^2\,dx && \text{(definisi integral tentu sebagai limit)}\\
+&= \left[\frac{x^3}{3}\right]_0^1 = \frac{1}{3} - 0 = \boxed{\frac{1}{3}} && \text{(TDK bagian kedua).}
+\end{aligned}
+$$
+
+**Cek.** Hitung jumlahnya secara tertutup sebagai pembanding: $\sum_{k=1}^{n} \frac{1}{n} \left(\frac{k}{n}\right)^2 = \frac{1}{n^3} \sum_{k=1}^{n} k^2 = \frac{1}{n^3} \cdot \frac{n(n+1)(2n+1)}{6} = \frac{2n^2 + 3n + 1}{6n^2}$, dan limitnya ketika $n \to \infty$ adalah $\frac{2}{6} = \frac{1}{3}$, sama dengan hasil lewat integral tentu. Pengenalan pola inilah inti Soal 43: limit jumlah yang tampak seperti soal aljabar ternyata adalah integral tentu yang menyamar, dan mengenalinya menghemat seluruh perhitungan jumlah tertutup.
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum judul="Empat jebakan yang paling sering muncul">
+
+- **Lupa mengalikan dengan $\Delta x$.** Jumlah Riemann adalah $\sum f(x_k^*)\,\Delta x$, bukan $\sum f(x_k^*)$. Pada Contoh 1, menjumlahkan tinggi titik kanan saja memberi $\frac{15}{2}$, dua kali lipat dari jawaban yang benar, dan pada limit jumlah seperti Contoh 4 menghilangkan $\frac{1}{n}$ membuat jumlahnya membesar tanpa batas alih-alih menuju $\frac{1}{3}$. Selalu hitung $\Delta x$ pada langkah pertama.
+- **Menukar batas tanpa mengubah tanda.** Berlaku $\int_a^b f = -\int_b^a f$, jadi $\int_2^0 3x^2\,dx = -8$, bukan $8$. Kesalahan ini muncul bila kamu menghitung $F(a) - F(b)$ alih-alih $F(b) - F(a)$; tuliskan kedua nilai antiturunan secara terpisah seperti pada Contoh 2 agar urutannya tidak tertukar.
+- **Mengira integral tentu selalu sama dengan luas.** Integral tentu adalah luas bertanda: daerah di bawah sumbu-$x$ memberi sumbangan negatif dan bisa meniadakan daerah di atasnya, sehingga integral bisa nol atau negatif walaupun luas geometrisnya positif. Luas yang selalu positif dihitung dengan memisahkan integral pada titik potong sumbu atau memakai nilai mutlak, seperti yang dibahas pada bab aplikasi integral.
+- **Menurunkan fungsi akumulasi berbatas komposit tanpa faktor rantai.** Untuk $G(x) = \int_0^{x^2} 2t\,dt$, jawaban $G'(x) = 2x^2$ salah karena melupakan turunan batas $2x$; yang benar adalah $G'(x) = 2(x^2) \cdot 2x = 4x^3$ seperti pada Contoh 3. Pola yang sama berlaku untuk batas $2x$: faktornya adalah $2$, bukan $1$.
+
+</KesalahanUmum>
+
+Satu jebakan tambahan yang halus: Teorema Dasar Kalkulus menuntut $f$ kontinu pada interval yang dibicarakan. Menerapkan $F(b) - F(a)$ dengan antiturunan yang dicari secara formal pada fungsi yang tidak kontinu di dalam $[a, b]$ bisa memberi bilangan yang tampak rapi tetapi tidak sama dengan integralnya. Sebelum memakai TDK, periksa dulu apakah integranmu kontinu pada seluruh interval, termasuk titik-titik di dalamnya, bukan hanya pada kedua batasnya.
+
+## Ringkasan
+
+Integral tentu dibangun dari akal sehat menaksir luas dengan persegi panjang: bagi $[a, b]$ menjadi $n$ subinterval sama lebar $\Delta x = \frac{b-a}{n}$, pilih titik sampel kiri, kanan, atau tengah pada setiap subinterval, jumlahkan luas persegi panjangnya sebagai jumlah Riemann $\sum_{k=1}^{n} f(x_k^*)\,\Delta x$, lalu ambil limit $n \to \infty$ (Gambar pertama). Hasilnya adalah luas bertanda, bukan luas geometris: daerah di bawah sumbu-$x$ dihitung negatif. Integral tentu bersifat linear terhadap kelipatan konstanta dan jumlah, aditif terhadap pemecahan interval, berubah tanda bila batasnya ditukar, dan bernilai nol bila kedua batasnya sama; untuk fungsi konstan nilainya adalah luas persegi panjang $k(b - a)$. Teorema Dasar Kalkulus menghubungkan integral dengan turunan dalam dua arah: bagian pertama menyatakan turunan fungsi akumulasi $F(x) = \int_a^x f(t)\,dt$ adalah $f(x)$ sendiri (Gambar kedua), dengan faktor aturan rantai $g'(x)$ bila batas atasnya komposit seperti $x^2$ atau $2x$; bagian kedua menyatakan integral tentu dievaluasi sebagai selisih antiturunan $F(b) - F(a)$ tanpa $+C$. Terakhir, limit jumlah pecahan seperti pada Soal 43 dosen dikenali sebagai jumlah Riemann dengan membaca $\frac{1}{n}$ sebagai $\Delta x$ dan $\frac{k}{n}$ sebagai titik sampel, sehingga limitnya adalah integral tentu yang bisa dievaluasi dengan TDK.
+
+## Latihan
+
+Kerjakan soal-soal berikut dari bank soal subbab ini. Untuk setiap soal hitungan, biasakan memeriksa dua hal sebelum melihat pembahasan: apakah $\Delta x$ sudah ikut dikalikan pada soal jumlah Riemann, dan apakah urutan $F(b) - F(a)$ sudah benar pada soal integral tentu.
+
+<Latihan bab="06-antiturunan-dan-integral-tentu" subbab="integral-tentu-riemann-dan-tdk" />

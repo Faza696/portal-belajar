@@ -48,7 +48,7 @@
 ## Prioritas 3 — Fokus UAS: Kalkulus I
 
 - [x] Selesai — `kalkulus` | `06-antiturunan-dan-integral-tentu` | `integral-tak-tentu-dan-substitusi` (6.1) | Sumber: `kalkulus/materi 2.pdf`, `kalkulus/UAS KALKULUS 1 2024 (BU JULITA).jpg`, `kalkulus/UAS KALKULUS 1 2025.jpg`
-- [ ] `kalkulus` | `06-antiturunan-dan-integral-tentu` | `integral-tentu-riemann-dan-tdk` (6.2) | Sumber: `kalkulus/materi 2.pdf`, `kalkulus/materi dan latsol baru.pdf`
+- [x] `kalkulus` | `06-antiturunan-dan-integral-tentu` | `integral-tentu-riemann-dan-tdk` (6.2) | Sumber: `kalkulus/materi 2.pdf`, `kalkulus/materi dan latsol baru.pdf` — Selesai
 - [x] `kalkulus` | `07-aplikasi-integral` | `luas-antara-dua-kurva` (7.2) — Selesai
 - [ ] `kalkulus` | `07-aplikasi-integral` | `volume-benda-putar` (7.3) | Sumber: `kalkulus/WhatsApp Image 2026-11-18 at 10.15.15.pdf`, `kalkulus/UAS KALKULUS 1 2024 (BU JULITA).jpg`, `kalkulus/UAS KALKULUS 1 2025.jpg`
 - [ ] `kalkulus` | `08-fungsi-invers-dan-transenden` | `fungsi-invers-ln-dan-eksponensial` (8.1–8.3) | Sumber: `kalkulus/WhatsApp Image 2026-11-18 at 14.20.48.pdf`, `kalkulus/WhatsApp Image 2026-11-24 at 21.08.43.pdf`, `kalkulus/UAS KALKULUS 1 2025.jpg`
