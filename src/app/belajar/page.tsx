@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, BookOpen, Flame, ListChecks, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpen, CheckCircle2, Flame, Layers, ListChecks, Sparkles, Target } from 'lucide-react';
 import { SiteHeader } from '@/components/ui/site-header';
 import { ReadingDashboard, type ChapterGroup, type CourseDashboardItem } from '@/components/ui/reading-progress';
 import { getChapterMeta, getUasChapters, humanizeChapterSlug } from '@/config/curriculum';
@@ -13,6 +13,7 @@ export const metadata = { title: 'Dashboard belajar' };
 export default async function Dashboard() {
   const pages = (await getMaterialSource()).getPages();
   const hasUas = site.courses.some((course) => getUasChapters(course.slug).length > 0);
+  const hasMsp = site.courses.some((course) => course.slug === 'msp');
 
   const courses: CourseDashboardItem[] = await Promise.all(site.courses.map(async (course) => {
     const coursePages = pages.filter((page) => page.slugs[0] === course.slug);
@@ -108,6 +109,54 @@ export default async function Dashboard() {
               <p>Lihat bab sesudah UTS per mata kuliah dan kerjakan soal latihan bertanda Fokus UAS.</p>
             </div>
             <Link className="action primary" href="/uas">Buka Peta UAS <ArrowRight size={16} aria-hidden /></Link>
+          </section>
+        )}
+
+        {hasMsp && (
+          <section className={styles.section} aria-labelledby="dash-peta-uas-msp">
+            <div className={styles.sectionHeader}>
+              <div>
+                <p className="uas-pill"><Target size={14} aria-hidden /> Peta Belajar UAS</p>
+                <h2 id="dash-peta-uas-msp">Peta Belajar UAS (Berdasarkan Pola UTS)</h2>
+                <p className={styles.sectionSub}>Berdasarkan naskah UTS MSP dari dosen pengampu: materi yang sudah keluar di UTS, konsep UTS yang tetap menjadi fondasi UAS, dan prioritas utama belajar UAS.</p>
+              </div>
+              <Link className={styles.textLink} href="/uas">Buka Peta UAS <ArrowRight size={16} aria-hidden /></Link>
+            </div>
+            <div className={styles.examMapGrid}>
+              <article className={styles.examMapCard}>
+                <h3><CheckCircle2 size={17} aria-hidden /> Sudah keluar di UTS</h3>
+                <ul>
+                  <li>Variabel acak diskrit vs kontinu</li>
+                  <li>Kovariansi dan portofolio</li>
+                  <li>Binomial</li>
+                  <li>Poisson</li>
+                  <li>Hipergeometrik (termasuk faktor koreksi populasi terbatas)</li>
+                  <li>Normal, Z-score, dan invers normal</li>
+                  <li>QQ-Plot</li>
+                  <li>Seragam kontinu</li>
+                  <li>Eksponensial</li>
+                </ul>
+              </article>
+              <article className={styles.examMapCard}>
+                <h3><Layers size={17} aria-hidden /> Fondasi UTS yang wajib dikuasai untuk UAS</h3>
+                <ul>
+                  <li>Transformasi Z-score dan cara membaca Tabel Z</li>
+                  <li>Kovariansi (fondasi korelasi dan regresi)</li>
+                  <li>Konsep variabel acak dan sampel</li>
+                </ul>
+              </article>
+              <article className={styles.examMapCard}>
+                <h3><Flame size={17} aria-hidden /> Prioritas utama UAS</h3>
+                <ul>
+                  <li>Distribusi sampling dan teorema limit pusat (CLT)</li>
+                  <li>Estimasi interval kepercayaan</li>
+                  <li>Uji hipotesis 1 dan 2 populasi</li>
+                  <li>Uji Chi-Square dan proporsi</li>
+                  <li>ANOVA</li>
+                  <li>Regresi dan korelasi</li>
+                </ul>
+              </article>
+            </div>
           </section>
         )}
 
