@@ -9,16 +9,22 @@ Skrip memeriksa:
 - Contoh 2 dosen (P15): A = [[1,0,-2],[0,1,2],[-1,0,0]] berpolinom
   karakteristik (lam-1)(lam-2)(lam+1), nilai eigen -1, 1, 2 masing-masing
   ma = 1, dengan basis ruang eigen {(1,-1,1)}, {(0,1,0)}, {(-2,2,1)};
+  ketiga ruang eigen diturunkan dengan rantai OBE lengkap (notasi b_i),
+  satu operasi = satu langkah, tiap matriks antara di-assert;
 - Contoh 3 dosen (P15 + papan 02122026): A = [[2,1,1],[1,2,1],[1,1,2]]
   berpolinom karakteristik (lam-1)^2(lam-4); ma(lam=1) = 2 dengan basis
   {(-1,1,0), (-1,0,1)} sehingga mg(lam=1) = 2 (bidang x+y+z=0), dan
   ma(lam=4) = 1 dengan basis {(1,1,1)} sehingga mg(lam=4) = 1; karena
   mg = ma untuk semua lam, A dapat didiagonalisasi (P^-1 A P diagonal);
+  rantai OBE lengkap untuk lam=1 dan lam=4 juga di-assert;
 - Contoh 5 dosen (P15 + papan): A = [[1,0,0],[0,1,1],[0,1,1]] bernilai
   eigen 0, 1, 2 dengan vektor eigen (0,-1,1), (1,0,0), (0,1,1);
-  P = [[0,1,0],[-1,0,1],[1,0,1]] mempunyai invers
-  [[0,-1/2,1/2],[1,0,0],[0,1/2,1/2]] dan P^-1 A P = diag(0,1,2),
-  AP = PD; P lain [[1,0,0],[0,-1,1],[0,1,1]] memberi diag(1,0,2);
+  ketiga ruang eigen diturunkan dengan rantai OBE lengkap (notasi b_i);
+  P = [[0,1,0],[-1,0,1],[1,0,1]] mempunyai determinan 2 (bukan 1
+  seperti tertulis pada draf lama halaman ini — temuan audit),
+  invers [[0,-1/2,1/2],[1,0,0],[0,1/2,1/2]] dan P^-1 A P = diag(0,1,2),
+  AP = PD, dan A = P D P^-1 entri per entri; P lain [[1,0,0],[0,-1,1],
+  [0,1,1]] memberi diag(1,0,2);
 - Contoh 7 dosen (P15): A^1000 = P D^1000 P^-1
   = [[1,0,0],[0,2^999,2^999],[0,2^999,2^999]], dengan pola
   A^k = [[1,0,0],[0,2^(k-1),2^(k-1)],[0,2^(k-1),2^(k-1)]] dicek
@@ -39,11 +45,11 @@ Skrip memeriksa:
   A = [[2,-1,-1],[0,3,1],[0,1,3]] dengan lam = 2;
 - UAS ALIN 2025 A.5: untuk A = [[1,2],[4,3]] dan v = (1,2) (lam = 5),
   multiplisitas geometri mg(lam=5) = 1;
-- UAS ALIN 2025 B.2: A = [[0,0,-2],[1,2,1],[1,0,3]] berpolinom
+- UAS B.2: A = [[0,0,-2],[1,2,1],[1,0,3]] berpolinom
   (lam-1)(lam-2)^2; lam=1 ma 1 mg 1 basis {(-2,1,1)}; lam=2 ma 2 mg 2
   basis {(-1,0,1), (0,1,0)}; A dapat didiagonalisasi dengan
   P berkolom (-2,1,1), (-1,0,1), (0,1,0) dan D = diag(1,2,2),
-  dicek P^-1 A P = D dan AP = PD;
+  dicek P^-1 A P = D dan AP = PD; det(P) = 1 (benar untuk P ini);
 - Remedial UAS (papan 02122026 hlm. 20, 24-26): untuk matriks yang
   sama dengan A.4, u = (-2,2,2) memberi lam = 4 dan v = (0,-1,1)
   memberi lam = 2; polinomnya (lam-2)^2(lam-4) dengan basis
@@ -51,7 +57,13 @@ Skrip memeriksa:
   E_{lam=4} = {(-1,1,1)};
 - penyangkal adaptasi berlabel: C = [[2,1],[0,2]] berpolinom
   (lam-2)^2 (ma = 2) tetapi ruang eigennya berdimensi 1 (mg = 1),
-  jadi C tidak dapat didiagonalisasi.
+  jadi C tidak dapat didiagonalisasi;
+- soal bank 007-015: nilai eigen matriks segitiga [[4,1],[0,2]];
+  uji vektor eigen A = [[1,2],[4,3]]; det(P) Contoh 5 = 2;
+  lam tunggal [[3,1],[0,3]]; mg(lam=2) Latihan 1c = 1;
+  C = [[2,1,0],[0,2,0],[0,0,3]] tidak dapat didiagonalisasi
+  (mg(2) = 1 < ma(2) = 2); entri (2,2) A^1000 = 2^999;
+  rekonstruksi A dari basis eigen lam=-1 {(1,1)}, lam=2 {(1,-1)}.
 
 Sumber: P15. Nilai dan Vektor Eigen.pdf (13 hlm; slide 2-25: definisi,
 Contoh 1-3, diagonalisasi, Contoh 5, catatan P lain, aplikasi A^k,
@@ -68,7 +80,14 @@ Opsi: --details (rincian pemeriksaan), --render-charts (dua PNG editorial).
 
 import argparse
 import json
+import re
+import sys
+from fractions import Fraction
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+BANK = ROOT / "content/statistika/aljabar-linier/soal/11-nilai-eigen-dan-diagonalisasi.yaml"
+SUBBAB = "nilai-eigen-vektor-eigen-diagonalisasi"
 
 import sympy as sp
 
@@ -118,6 +137,87 @@ def check_diagonalizable(A, columns, diag_values, label, details, expected_det=N
     return P, D
 
 
+def row_op(M, op):
+    """Satu OBE pada salinan M.
+
+    op = ('tukar', i, j)          -> b_i <-> b_j
+    op = ('kali', i, c)           -> b_i <- c * b_i
+    op = ('tambah', i, j, c)      -> b_i <- b_i + c * b_j
+    Indeks baris 0-based; c boleh Rational/str.
+    """
+    M = M.copy()
+    kind = op[0]
+    if kind == "tukar":
+        _, i, j = op
+        M.row_swap(i, j)
+    elif kind == "kali":
+        _, i, c = op
+        M[i, :] = sp.sympify(c) * M[i, :]
+    elif kind == "tambah":
+        _, i, j, c = op
+        M[i, :] = M[i, :] + sp.sympify(c) * M[j, :]
+    else:
+        raise ValueError(f"OBE tidak dikenal: {op!r}")
+    return M
+
+
+def check_obe_chain(M0, steps, label, details):
+    """Tiap langkah (op, matriks yang diharapkan) di-assert satu per satu."""
+    M = M0
+    for op, expected in steps:
+        M = row_op(M, op)
+        assert M == expected, (
+            f"{label}: sesudah {op} diperoleh {M.tolist()}, diharapkan {expected.tolist()}"
+        )
+    details.append(f"{label}: rantai OBE {len(steps)} langkah terverifikasi")
+    return M
+
+
+def parse_frac(text):
+    """Pecahan eksak dari teks ('-3', '1/2', '0.5', '\\frac{1}{2}')."""
+    text = str(text).strip()
+    m = re.fullmatch(r"\\frac\{(-?\d+)\}\{(-?\d+)\}", text)
+    if m:
+        return Fraction(int(m.group(1)), int(m.group(2)))
+    if text.startswith("-\\frac"):
+        m = re.fullmatch(r"-\\frac\{(-?\d+)\}\{(-?\d+)\}", text)
+        if m:
+            return -Fraction(int(m.group(1)), int(m.group(2)))
+    if "/" in text:
+        num, den = text.split("/")
+        return Fraction(int(num), int(den))
+    return Fraction(text)
+
+
+def parse_int_option(text):
+    """Ambil bilangan bulat dari teks opsi PG (mis. '$5$' -> 5, '$-2$' -> -2)."""
+    cleaned = str(text).replace("$", "").replace("\\", "").strip()
+    return int(cleaned)
+
+
+def parse_mat_option(text):
+    """Ambil matriks dari opsi pmatrix LaTeX (mendukung \\frac dan bilangan)."""
+    cleaned = str(text).replace("$", "")
+    m = re.search(r"\\begin\{pmatrix\}(.*?)\\end\{pmatrix\}", cleaned, re.S)
+    if not m:
+        raise ValueError(f"tidak ada pmatrix pada opsi {text!r}")
+    rows = []
+    for row in m.group(1).split("\\\\"):
+        row = row.strip()
+        if not row:
+            continue
+        rows.append(tuple(parse_frac(cell) for cell in row.split("&")))
+    return tuple(rows)
+
+
+def parse_hasil_mat(value):
+    """Hasil bentuk 'a,b;c,d' -> ((a, b), (c, d)) sebagai Fraction."""
+    return tuple(
+        tuple(parse_frac(cell) for cell in row.split(","))
+        for row in str(value).split(";")
+    )
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--details", action="store_true")
@@ -139,13 +239,45 @@ def main():
     results["ex-al-11-01-001"] = "5"
     details.append("Contoh 1: Av = 5v, polinom (lam-5)(lam+1), trace 4, det -5")
 
-    # --- Contoh 2 dosen: nilai eigen -1, 1, 2 ---
+    # --- Contoh 2 dosen: nilai eigen -1, 1, 2 + OBE lengkap ketiga ruang eigen ---
     A2 = mat([[1, 0, -2], [0, 1, 2], [-1, 0, 0]])
     assert charpoly(A2) == (lam - 1) * (lam - 2) * (lam + 1)
     check_basis(A2, -1, [vec(1, -1, 1)], "Contoh 2", details)
     check_basis(A2, 1, [vec(0, 1, 0)], "Contoh 2", details)
     check_basis(A2, 2, [vec(-2, 2, 1)], "Contoh 2", details)
     assert A2.trace() == 2 and A2.det() == -2  # -1+1+2, (-1)*1*2
+    # lam = -1: A + I
+    check_obe_chain(
+        mat([[2, 0, -2], [0, 2, 2], [-1, 0, 1]]),
+        [
+            (("kali", 0, "1/2"), mat([[1, 0, -1], [0, 2, 2], [-1, 0, 1]])),
+            (("tambah", 2, 0, 1), mat([[1, 0, -1], [0, 2, 2], [0, 0, 0]])),
+            (("kali", 1, "1/2"), mat([[1, 0, -1], [0, 1, 1], [0, 0, 0]])),
+        ],
+        "Contoh 2 lam=-1", details,
+    )
+    # lam = 1: A - I
+    check_obe_chain(
+        mat([[0, 0, -2], [0, 0, 2], [-1, 0, -1]]),
+        [
+            (("tukar", 0, 2), mat([[-1, 0, -1], [0, 0, 2], [0, 0, -2]])),
+            (("kali", 0, -1), mat([[1, 0, 1], [0, 0, 2], [0, 0, -2]])),
+            (("kali", 1, "1/2"), mat([[1, 0, 1], [0, 0, 1], [0, 0, -2]])),
+            (("tambah", 2, 1, 2), mat([[1, 0, 1], [0, 0, 1], [0, 0, 0]])),
+            (("tambah", 0, 1, -1), mat([[1, 0, 0], [0, 0, 1], [0, 0, 0]])),
+        ],
+        "Contoh 2 lam=1", details,
+    )
+    # lam = 2: A - 2I
+    check_obe_chain(
+        mat([[-1, 0, -2], [0, -1, 2], [-1, 0, -2]]),
+        [
+            (("kali", 0, -1), mat([[1, 0, 2], [0, -1, 2], [-1, 0, -2]])),
+            (("tambah", 2, 0, 1), mat([[1, 0, 2], [0, -1, 2], [0, 0, 0]])),
+            (("kali", 1, -1), mat([[1, 0, 2], [0, 1, -2], [0, 0, 0]])),
+        ],
+        "Contoh 2 lam=2", details,
+    )
 
     # --- Contoh 3 dosen + papan: lam = 1 (ma 2, mg 2), lam = 4 (ma 1, mg 1) ---
     A3 = mat([[2, 1, 1], [1, 2, 1], [1, 1, 2]])
@@ -158,8 +290,30 @@ def main():
         assert sum(b) == 0
     check_diagonalizable(A3, basis1 + [vec(1, 1, 1)], [1, 1, 4], "Contoh 3", details, expected_det=3)
     results["ex-al-11-01-002"] = "2"  # mg(lam=1)
+    # lam = 1: A - I (semua entri 1)
+    check_obe_chain(
+        mat([[1, 1, 1], [1, 1, 1], [1, 1, 1]]),
+        [
+            (("tambah", 1, 0, -1), mat([[1, 1, 1], [0, 0, 0], [1, 1, 1]])),
+            (("tambah", 2, 0, -1), mat([[1, 1, 1], [0, 0, 0], [0, 0, 0]])),
+        ],
+        "Contoh 3 lam=1", details,
+    )
+    # lam = 4: A - 4I
+    check_obe_chain(
+        mat([[-2, 1, 1], [1, -2, 1], [1, 1, -2]]),
+        [
+            (("tukar", 0, 1), mat([[1, -2, 1], [-2, 1, 1], [1, 1, -2]])),
+            (("tambah", 1, 0, 2), mat([[1, -2, 1], [0, -3, 3], [1, 1, -2]])),
+            (("tambah", 2, 0, -1), mat([[1, -2, 1], [0, -3, 3], [0, 3, -3]])),
+            (("kali", 1, "-1/3"), mat([[1, -2, 1], [0, 1, -1], [0, 3, -3]])),
+            (("tambah", 2, 1, -3), mat([[1, -2, 1], [0, 1, -1], [0, 0, 0]])),
+            (("tambah", 0, 1, 2), mat([[1, 0, -1], [0, 1, -1], [0, 0, 0]])),
+        ],
+        "Contoh 3 lam=4", details,
+    )
 
-    # --- Contoh 5 + 7 dosen: diagonalisasi dan A^1000 ---
+    # --- Contoh 5 + 7 dosen: diagonalisasi dan A^1000 (ilustrasi di materi) ---
     A5 = mat([[1, 0, 0], [0, 1, 1], [0, 1, 1]])
     assert charpoly(A5) == lam * (lam - 1) * (lam - 2)
     cols5 = [vec(0, -1, 1), vec(1, 0, 0), vec(0, 1, 1)]
@@ -168,17 +322,47 @@ def main():
     P5, D5 = check_diagonalizable(A5, cols5, [0, 1, 2], "Contoh 5", details, expected_det=2)
     assert P5 == mat([[0, 1, 0], [-1, 0, 1], [1, 0, 1]])
     assert P5.inv() == mat([[0, "-1/2", "1/2"], [1, 0, 0], [0, "1/2", "1/2"]])
+    assert A5 == P5 * D5 * P5.inv(), "Contoh 5: A != P D P^-1 entri per entri"
+    details.append("Contoh 5: A = P D P^-1 entri per entri terverifikasi")
     P5b, _ = check_diagonalizable(
         A5, [vec(1, 0, 0), vec(0, -1, 1), vec(0, 1, 1)], [1, 0, 2], "Contoh 5 P lain", details,
         expected_det=-2,
     )
     assert P5b == mat([[1, 0, 0], [0, -1, 1], [0, 1, 1]])
+    # OBE lengkap ketiga ruang eigen Contoh 5 (notasi b_i)
+    # lam = 0: A v = 0
+    check_obe_chain(
+        mat([[1, 0, 0], [0, 1, 1], [0, 1, 1]]),
+        [
+            (("tambah", 2, 1, -1), mat([[1, 0, 0], [0, 1, 1], [0, 0, 0]])),
+        ],
+        "Contoh 5 lam=0", details,
+    )
+    # lam = 1: A - I
+    check_obe_chain(
+        mat([[0, 0, 0], [0, 0, 1], [0, 1, 0]]),
+        [
+            (("tukar", 0, 1), mat([[0, 0, 1], [0, 0, 0], [0, 1, 0]])),
+            (("tukar", 1, 2), mat([[0, 0, 1], [0, 1, 0], [0, 0, 0]])),
+        ],
+        "Contoh 5 lam=1", details,
+    )
+    # lam = 2: A - 2I
+    check_obe_chain(
+        mat([[-1, 0, 0], [0, -1, 1], [0, 1, -1]]),
+        [
+            (("kali", 0, -1), mat([[1, 0, 0], [0, -1, 1], [0, 1, -1]])),
+            (("tambah", 2, 1, 1), mat([[1, 0, 0], [0, -1, 1], [0, 0, 0]])),
+            (("kali", 1, -1), mat([[1, 0, 0], [0, 1, -1], [0, 0, 0]])),
+        ],
+        "Contoh 5 lam=2", details,
+    )
     for k in range(1, 6):  # pola A^k dicek dengan perkalian langsung
         expected = mat([[1, 0, 0], [0, 2 ** (k - 1), 2 ** (k - 1)], [0, 2 ** (k - 1), 2 ** (k - 1)]])
         assert A5**k == expected, f"pola A^{k} gagal"
     A1000 = P5 * (D5**1000) * P5.inv()
     assert A1000 == mat([[1, 0, 0], [0, 2**999, 2**999], [0, 2**999, 2**999]])
-    results["ex-al-11-01-003"] = "2^999"  # entri (2,2) dari A^1000
+    results["ilustrasi-a1000"] = "2^999"  # entri (2,2) dari A^1000
     details.append("Contoh 7: A^1000 = [[1,0,0],[0,2^999,2^999],[0,2^999,2^999]]")
 
     # --- Latihan No. 1a-1d ---
@@ -235,6 +419,7 @@ def main():
 
     # --- UAS A.5: mg(lam=5) = 1 untuk A1, v = (1,2) ---
     assert len(eigenspace(A1, 5)) == 1
+    results["al-11-01-004"] = "1"
     details.append("UAS A.5: v=(1,2) -> lam=5, mg(lam=5) = 1")
 
     # --- UAS B.2: diagonalisasi penuh ---
@@ -247,7 +432,8 @@ def main():
     PB, _ = check_diagonalizable(AB, [vec(-2, 1, 1)] + basisB2, [1, 2, 2], "UAS B.2", details)
     assert PB.det() == 1
     assert AB.trace() == 5 and AB.det() == 4  # 1+2+2, 1*2*2
-    results["ex-al-11-01-004"] = "2"  # mg(lam=2)
+    results["ex-al-11-01-003"] = "2"  # mg(lam=2)
+    details.append("UAS B.2: lam=1 (ma=mg=1), lam=2 (ma=mg=2), det(P) = 1")
 
     # --- Remedial UAS (papan): lam = 4 untuk (-2,2,2); mg(lam=2) = 2 ---
     assert AU * vec(-2, 2, 2) == 4 * vec(-2, 2, 2)
@@ -265,6 +451,139 @@ def main():
     check_basis(C, 2, [vec(1, 0)], "Penyangkal C", details)
     assert len(eigenspace(C, 2)) == 1  # mg = 1 < ma = 2
     details.append("Penyangkal C: ma(lam=2) = 2 tetapi mg(lam=2) = 1, tidak dapat didiagonalisasi")
+
+    # --- Soal bank 007-015 ---
+    # 007: nilai eigen matriks segitiga [[4,1],[0,2]] adalah 4 dan 2.
+    A7 = mat([[4, 1], [0, 2]])
+    assert A7.eigenvals() == {4: 1, 2: 1}
+    assert A7.trace() == 6 and A7.det() == 8
+    details.append("Soal 007: eig([[4,1],[0,2]]) = {2, 4}")
+    # 008: hanya (1,2) vektor eigen dari A1; lainnya bukan.
+    assert A1 * vec(1, 2) == 5 * vec(1, 2)
+    assert A1 * vec(2, 0) == vec(2, 8)  # bukan kelipatan (2,0)
+    assert A1 * vec(1, 1) == vec(3, 7)  # bukan kelipatan (1,1)
+    assert A1 * vec(0, 1) == vec(2, 3)  # bukan kelipatan (0,1)
+    details.append("Soal 008: hanya (1,2) vektor eigen A1")
+    # 009: det(P) Contoh 5 = 2 (sudah di-assert lewat expected_det=2).
+    assert P5.det() == 2
+    results["al-11-01-009"] = "2"
+    # 010: lam tunggal [[3,1],[0,3]] adalah 3 (ma = 2).
+    A10 = mat([[3, 1], [0, 3]])
+    assert A10.eigenvals() == {3: 2}
+    results["al-11-01-010"] = "3"
+    # 011: mg(lam=2) Latihan 1c = 1.
+    assert len(eigenspace(L1c, 2)) == 1
+    results["al-11-01-011"] = "1"
+    # 012: Latihan 3 dapat didiagonalisasi (sudah di-assert di atas).
+    # 013: C13 tidak dapat didiagonalisasi: mg(2) = 1 < ma(2) = 2.
+    C13 = mat([[2, 1, 0], [0, 2, 0], [0, 0, 3]])
+    assert charpoly(C13) == (lam - 3) * (lam - 2) ** 2
+    assert len(eigenspace(C13, 2)) == 1
+    assert C13.det() == 12
+    details.append("Soal 013: C13 ma(2)=2, mg(2)=1, tidak dapat didiagonalisasi")
+    # 014: entri (2,2) A^1000 = 2^999.
+    assert A1000[1, 1] == 2**999
+    results["al-11-01-014"] = "2^999"
+    # 015: rekonstruksi A dari basis eigen lam=-1 {(1,1)}, lam=2 {(1,-1)}.
+    P15 = sp.Matrix.hstack(vec(1, 1), vec(1, -1))
+    A15 = P15 * sp.diag(-1, 2) * P15.inv()
+    assert A15 == mat([["1/2", "-3/2"], ["-3/2", "1/2"]])
+    assert A15 * vec(1, 1) == -1 * vec(1, 1) and A15 * vec(1, -1) == 2 * vec(1, -1)
+    results["al-11-01-015"] = "1/2,-3/2;-3/2,1/2"
+    details.append("Soal 015: A = [[1/2,-3/2],[-3/2,1/2]]")
+
+    # --- Nilai kebenaran tiap opsi soal pernyataan (002, 006, 007, 008, 012, 013) ---
+    # 002: A benar (definisi); B salah (nol bukan vektor eigen);
+    #      C salah (u=(2,0) bukan vektor eigen); D salah (lam boleh <= 0).
+    # 006: A benar (syarat mg=ma); B salah (Contoh 3 dosen);
+    #      C salah (C=[[2,1],[0,2]]); D salah (I_2 dapat didiagonalisasi).
+    assert len(eigenspace(sp.eye(2), 1)) == 2  # I_2: mg(1) = 2 = ma(1)
+    # 007: A benar (eig {2,4}); B salah (tidak ada -2); C salah (melewatkan 4);
+    #      D salah (6 adalah trace, bukan nilai eigen).
+    # 008: A benar; B/C/D bukan vektor eigen (sudah di-assert di atas).
+    # 012: A benar (mg=ma, Latihan 3); B salah; C salah (det B = 3);
+    #      D salah (lam=1 berulang).
+    assert B3.det() == 3
+    # 013: A benar; B salah (segitiga tidak cukup); C salah (real tidak cukup);
+    #      D salah (det C = 12).
+    details.append("opsi pernyataan: 002=A, 006=A, 007=A, 008=A, 012=A, 013=A")
+
+    # --- Cek kunci bank soal subbab ini ---
+    # (huruf, jenis, nilai): jenis "int" | "mat" | "text"; None untuk konseptual.
+    expected = {
+        "al-11-01-001": ("B", None, None),
+        "al-11-01-002": ("A", None, None),
+        "al-11-01-003": ("C", "int", "2"),
+        "al-11-01-004": ("B", "int", "1"),
+        "al-11-01-005": ("C", "int", "2"),
+        "al-11-01-006": ("A", None, None),
+        "al-11-01-007": ("A", None, None),
+        "al-11-01-008": ("A", None, None),
+        "al-11-01-009": ("D", "int", "2"),
+        "al-11-01-010": ("D", "int", "3"),
+        "al-11-01-011": ("B", "int", "1"),
+        "al-11-01-012": ("A", None, None),
+        "al-11-01-013": ("A", None, None),
+        "al-11-01-014": ("C", "text", "2^{999}"),
+        "al-11-01-015": ("A", "mat", "1/2,-3/2;-3/2,1/2"),
+    }
+    if BANK.exists():
+        import yaml
+
+        bank = yaml.safe_load(BANK.read_text(encoding="utf-8")) or []
+        checked = 0
+        gratis = []
+        for soal in bank:
+            if soal.get("subbab") != SUBBAB:
+                continue
+            sid = soal["id"]
+            assert sid in expected, f"soal {sid} tidak dikenal verifier"
+            letter, kind, value = expected[sid]
+            assert str(soal["jawaban"]) == letter, (
+                f"jawaban {sid} di bank ({soal['jawaban']}) "
+                f"berbeda dari hitung ulang ({letter})"
+            )
+            assert soal.get("tipe") == "pg", f"soal {sid} harus pg, bukan {soal.get('tipe')}"
+            if soal.get("gratis"):
+                gratis.append((sid, soal["tingkat"]))
+            if kind is not None:
+                idx = ord(letter) - ord("A")
+                opsi = soal["pilihan"][idx]
+                if kind == "int":
+                    got = parse_int_option(opsi)
+                    assert str(got) == value, (
+                        f"opsi {letter} soal {sid} ({opsi}) berbeda dari hitung ulang ({value})"
+                    )
+                elif kind == "mat":
+                    got = parse_mat_option(opsi)
+                    assert got == parse_hasil_mat(value), (
+                        f"opsi {letter} soal {sid} ({opsi}) berbeda dari hitung ulang ({value})"
+                    )
+                elif kind == "text":
+                    cleaned = str(opsi).replace("$", "").strip()
+                    assert cleaned == value, (
+                        f"opsi {letter} soal {sid} ({opsi}) berbeda dari hitung ulang ({value})"
+                    )
+                    # hasil memakai bentuk polos tanpa kurung kurawal LaTeX.
+                    value = value.replace("{", "").replace("}", "")
+                assert str(soal.get("hasil")) == value, (
+                    f"hasil {sid} di bank ({soal.get('hasil')}) "
+                    f"berbeda dari hitung ulang ({value})"
+                )
+            checked += 1
+        assert checked == len(expected), (
+            f"bank hanya memuat {checked} soal subbab ini, "
+            f"diharapkan {len(expected)}"
+        )
+        assert sorted(t for _, t in gratis) == [1, 2, 3] and len(gratis) == 3, (
+            f"gratis harus tepat 3 (satu per tingkat), ditemukan {gratis}"
+        )
+    else:
+        print(
+            f"PERINGATAN: bank soal {BANK} belum ada; "
+            "cek jawaban bank dilewati.",
+            file=sys.stderr,
+        )
 
     if args.details:
         for line in details:

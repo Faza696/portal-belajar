@@ -14,30 +14,38 @@ Skrip memeriksa:
   (hasil kali dalam -1), B dan C ortonormal;
 - Contoh 6: koefisien a = (1, 2) terhadap basis ortonormal
   {(1,1)/sqrt(2), (1,-1)/sqrt(2)} adalah 3/sqrt(2) dan -1/sqrt(2);
-- Contoh 7: Gram-Schmidt pada basis {(1,1,1), (0,1,1), (0,0,1)}
-  menghasilkan basis ortonormal {(1,1,1)/sqrt(3), (-2,1,1)/sqrt(6),
-  (0,-1,1)/sqrt(2)} (semua pasangan hasil kali dalamnya 0 atau 1);
-- Contoh 8: proyeksi ortogonal u = (1,1,1) pada bidang
-  span{(1,0,1), (0,1,1)} adalah (2/3, 2/3, 4/3), dengan residu yang
-  ortogonal terhadap kedua vektor pembangun bidang;
+- Contoh 7 (kini <Contoh> 002, sedang): Gram-Schmidt pada basis
+  {(1,1,1), (0,1,1), (0,0,1)} menghasilkan basis ortonormal
+  {(1,1,1)/sqrt(3), (-2,1,1)/sqrt(6), (0,-1,1)/sqrt(2)}
+  (semua pasangan hasil kali dalamnya 0 atau 1);
+- Ilustrasi Contoh 8 dosen (proyeksi, kini di §5): proyeksi ortogonal
+  u = (1,1,1) pada bidang span{(1,0,1), (0,1,1)} adalah (2/3, 2/3, 4/3),
+  dengan residu yang ortogonal terhadap kedua vektor pembangun bidang;
 - Latihan Bab VI No. 1 (tiga operasi bukan hasil kali dalam, masing-masing
   dengan penyangkal eksplisit), No. 2 (k = -2 dan k = -3), dan No. 3
   (proyeksi (-1,1,2) pada span{(1,1,0), (1,0,-1)} adalah vektor itu
   sendiri karena sudah terletak pada bidangnya);
 - UAS ALIN 2025 A.1 (operasi 2a1a2 + 3b1b2 di R3 bukan hasil kali dalam:
   <u,u> = 0 untuk u = (0,0,1)), A.2 (panjang (2,-3) pada hasil kali dalam
-  a1a2 + 3b1b2 adalah sqrt(31) ~ 5.5678), A.3 (S = {(1,-2), (2,1)}
+  a1a2 + 3b1b2 adalah sqrt(31)), A.3 (S = {(1,-2), (2,1)}
   ortogonal tetapi tidak ortonormal: hasil kali dalam 0, norma sqrt(5)),
-  dan B.1 (Gram-Schmidt pada {(1,1,1), (1,2,1), (-1,1,1)} menghasilkan
-  {(1,1,1)/sqrt(3), (-1,2,-1)/sqrt(6), (-1,0,1)/sqrt(2)});
+  dan B.1 (kini <Contoh> 003, ujian): Gram-Schmidt pada
+  {(1,1,1), (1,2,1), (-1,1,1)} menghasilkan
+  {(1,1,1)/sqrt(3), (-1,2,-1)/sqrt(6), (-1,0,1)/sqrt(2)};
 - kosinus sudut: cos antara (1,0) dan (1,1) adalah 1/sqrt(2), dan
-  ortogonalitas setara dengan hasil kali dalam nol.
+  ortogonalitas setara dengan hasil kali dalam nol;
+- kunci bank soal: huruf jawaban PG plus nilai eksak opsi yang ditunjuk
+  untuk soal hitungan (003, 005, 007, 008, 010, 011, 012, 013, 014),
+  dan nilai kebenaran tiap opsi untuk soal pernyataan
+  (001, 002, 004, 006, 009, 015). Semua jawaban hitungan dalam bentuk
+  eksak (sqrt(31), -1/sqrt(2), dan seterusnya), tanpa desimal.
 
 Sumber: P12. Ruang Hasilkali Dalam.pdf hlm. 1-41 (definisi, Contoh 1-8,
 coretan norma/jarak hlm. 17, Latihan Bab VI No. 1-3) dan
 UAS ALIN 2025 (BU ANIT).jpg A.1-A.3 dan B.1. Pada UAS A.2, vektor v untuk
 d(u, v) tidak tertulis pada foto soal, jadi hanya panjang u yang
-diverifikasi; bagian d(u, v) dicatat PERLU_CEK di coverage.
+diverifikasi; bagian d(u, v) dicatat PERLU_CEK di MDX (§5) dan tidak
+dikarang.
 
 Keluaran baku: objek JSON {id: hasil} untuk lint materi dan validasi soal.
 Opsi: --details (rincian pemeriksaan), --render-charts (dua PNG editorial).
@@ -45,6 +53,8 @@ Opsi: --details (rincian pemeriksaan), --render-charts (dua PNG editorial).
 
 import argparse
 import json
+import re
+import sys
 from pathlib import Path
 
 import sympy as sp
@@ -102,6 +112,28 @@ def check_orthonormal(basis, inner):
 
 def fmt_vec(v):
     return ",".join(str(entry) for entry in v)
+
+
+def norm_exact(text):
+    """Nilai eksak dari teks (LaTeX atau unicode): '√31', '-1/√2',
+    '$\\frac{3}{\\sqrt{2}}$', '3/2', '5' -> ekspresi sympy."""
+    s = str(text).replace("$", "").strip()
+    s = re.sub(r"√(\d+)", r"sqrt(\1)", s)
+    s = re.sub(r"\\sqrt\{([^{}]*)\}", r"sqrt(\1)", s)
+    s = re.sub(r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"(\1)/(\2)", s)
+    s = s.replace("\\", "")
+    return sp.sympify(s)
+
+
+def parse_hasil_vec(text):
+    """Hasil vektor '11,1' -> (11, 1); hasil matriks '2,1;1,-3'."""
+    text = str(text).strip()
+    if ";" in text:
+        return tuple(
+            tuple(norm_exact(x) for x in row.split(","))
+            for row in text.split(";")
+        )
+    return tuple(norm_exact(x) for x in text.split(","))
 
 
 def main():
@@ -183,16 +215,16 @@ def main():
     assert sp.simplify(coef6[0] * basis6[0] + coef6[1] * basis6[1] - a_vec) == sp.zeros(2, 1)
     details["contoh-6"] = {"koefisien": [str(c) for c in coef6]}
 
-    # --- Contoh 7 (sedang, P12 hlm. 28-31): Gram-Schmidt di R3 ---
+    # --- Contoh 7 (kini <Contoh> 002, sedang, P12 hlm. 28-31): Gram-Schmidt di R3 ---
     basis7 = [vec(1, 1, 1), vec(0, 1, 1), vec(0, 0, 1)]
     ortho7, resid7 = gram_schmidt(basis7, dot)
     assert resid7[1] == vec(sp.Rational(-2, 3), sp.Rational(1, 3), sp.Rational(1, 3))
     assert resid7[2] == vec(0, sp.Rational(-1, 2), sp.Rational(1, 2))
     assert sp.simplify(ortho7[2] - vec(0, -1 / sp.sqrt(2), 1 / sp.sqrt(2))) == sp.zeros(3, 1)
     check_orthonormal(ortho7, dot)
-    details["ex-al-10-01-003"] = {"basis ortonormal": [fmt_vec(b) for b in ortho7]}
+    details["ex-al-10-01-002"] = {"basis ortonormal": [fmt_vec(b) for b in ortho7]}
 
-    # --- Contoh 8 (sedang, P12 hlm. 32-39): proyeksi pada bidang ---
+    # --- Ilustrasi Contoh 8 dosen (kini di §5, P12 hlm. 32-39): proyeksi pada bidang ---
     plane8 = [vec(1, 0, 1), vec(0, 1, 1)]
     ortho8, _ = gram_schmidt(plane8, dot)
     check_orthonormal(ortho8, dot)
@@ -201,7 +233,7 @@ def main():
     assert proj8 == vec(sp.Rational(2, 3), sp.Rational(2, 3), sp.Rational(4, 3))
     resid8 = sp.simplify(u8 - proj8)
     assert dot(resid8, plane8[0]) == 0 and dot(resid8, plane8[1]) == 0
-    details["ex-al-10-01-002"] = {"proyeksi": fmt_vec(proj8), "residu": fmt_vec(resid8)}
+    details["ilustrasi-contoh-8-proyeksi"] = {"proyeksi": fmt_vec(proj8), "residu": fmt_vec(resid8)}
 
     # --- Latihan Bab VI No. 1 (P12 hlm. 40): tiga operasi bukan hasil kali dalam ---
     def lat1a(a, b):
@@ -244,7 +276,7 @@ def main():
     inner_a2 = weighted([1, 3])
     norm_a2 = norm(vec(2, -3), inner_a2)
     assert norm_a2 == sp.sqrt(31)
-    details["al-10-01-003"] = {"||u||": "sqrt(31)", "desimal": str(sp.N(norm_a2, 5))}
+    details["al-10-01-003"] = {"||u||": "sqrt(31)"}
 
     # --- UAS A.3: S ortogonal tetapi tidak ortonormal ---
     s_a3 = [vec(1, -2), vec(2, 1)]
@@ -252,7 +284,7 @@ def main():
     assert norm(s_a3[0], dot) == sp.sqrt(5) and norm(s_a3[1], dot) == sp.sqrt(5)
     details["uas-a3"] = {"hasil kali dalam": 0, "norma": "sqrt(5)"}
 
-    # --- UAS B.1 (ujian): Gram-Schmidt pada basis kolom soal ---
+    # --- UAS B.1 (kini <Contoh> 003, ujian): Gram-Schmidt pada basis kolom soal ---
     basis_b1 = [vec(1, 1, 1), vec(1, 2, 1), vec(-1, 1, 1)]
     ortho_b1, resid_b1 = gram_schmidt(basis_b1, dot)
     assert resid_b1[1] == vec(sp.Rational(-1, 3), sp.Rational(2, 3), sp.Rational(-1, 3))
@@ -260,21 +292,152 @@ def main():
     assert sp.simplify(ortho_b1[1] - vec(-1 / sp.sqrt(6), 2 / sp.sqrt(6), -1 / sp.sqrt(6))) == sp.zeros(3, 1)
     assert sp.simplify(ortho_b1[2] - vec(-1 / sp.sqrt(2), 0, 1 / sp.sqrt(2))) == sp.zeros(3, 1)
     check_orthonormal(ortho_b1, dot)
-    details["ex-al-10-01-004"] = {"basis ortonormal": [fmt_vec(b) for b in ortho_b1]}
-    details["al-10-01-005"] = {"w3 komponen pertama": str(sp.N(ortho_b1[2][0], 5))}
+    details["ex-al-10-01-003"] = {"basis ortonormal": [fmt_vec(b) for b in ortho_b1]}
+    details["al-10-01-005"] = {"w3 komponen pertama": "-1/sqrt(2)"}
 
     # --- Kosinus sudut (akibat definisi norma) ---
     cos_val = sp.simplify(dot(vec(1, 0), vec(1, 1)) / (norm(vec(1, 0), dot) * norm(vec(1, 1), dot)))
     assert cos_val == 1 / sp.sqrt(2)
     details["sudut"] = {"cos": "1/sqrt(2)"}
 
+    # --- Soal hitungan baru (bentuk eksak) ---
+    # al-10-01-007: <(2,3),(1,-1)> dot = -1.
+    assert dot(vec(2, 3), vec(1, -1)) == -1
+    # al-10-01-008: ||(3,4)|| dot = 5.
+    assert norm(vec(3, 4), dot) == 5
+    # al-10-01-010: d((1,2),(4,6)) dot = 5.
+    assert norm(vec(1, 2) - vec(4, 6), dot) == 5
+    # al-10-01-011: ||(1,1)|| pada bobot (3,2) = sqrt(5).
+    assert norm(vec(1, 1), weighted([3, 2])) == sp.sqrt(5)
+    # al-10-01-012: <(1,2),(1/sqrt(2),1/sqrt(2))> = 3/sqrt(2).
+    assert sp.simplify(dot(vec(1, 2), vec(1 / sp.sqrt(2), 1 / sp.sqrt(2))) - 3 / sp.sqrt(2)) == 0
+    # al-10-01-013: Gram-Schmidt {(1,1),(1,0)} -> w2 = (1/sqrt(2),-1/sqrt(2)).
+    ortho13, _ = gram_schmidt([vec(1, 1), vec(1, 0)], dot)
+    assert sp.simplify(ortho13[1] - vec(1 / sp.sqrt(2), -1 / sp.sqrt(2))) == sp.zeros(2, 1)
+    check_orthonormal(ortho13, dot)
+    # al-10-01-014: proyeksi (2,1) pada span{(1,1)} = (3/2,3/2).
+    w1_14 = vec(1 / sp.sqrt(2), 1 / sp.sqrt(2))
+    proj14 = sp.simplify(dot(vec(2, 1), w1_14) * w1_14)
+    assert proj14 == vec(sp.Rational(3, 2), sp.Rational(3, 2))
+    assert dot(sp.simplify(vec(2, 1) - proj14), vec(1, 1)) == 0  # residu tegak lurus
+    details["soal-baru"] = {
+        "007 <u,v>": -1, "008 norma": 5, "010 jarak": 5, "011 norma berbobot": "sqrt(5)",
+        "012 koefisien": "3/sqrt(2)", "013 w2": fmt_vec(ortho13[1]), "014 proyeksi": fmt_vec(proj14),
+    }
+
+    # --- Nilai kebenaran tiap opsi soal pernyataan ---
+    # al-10-01-001: A benar (bobot (2,1,3) positif — lihat Contoh 2);
+    # B salah (<u,u> = -3 untuk (0,0,1)); C salah (koordinat kedua hilang:
+    # <u,u> = 0 untuk (0,1,0)); D salah (homogenitas gagal: 4 != 2).
+    assert weighted([1, 0, 1])(vec(0, 1, 0), vec(0, 1, 0)) == 0
+    # al-10-01-002: A salah (positivitas butuh <u,u> = 0 hanya untuk u = 0);
+    # B benar (penyangkal (0,0,1)); C salah (operasi simetris);
+    # D salah (bobot positif tidak menolong koordinat yang hilang).
+    assert sp.expand(uas_a1(u, v) - uas_a1(v, u)) == 0  # simetris
+    # al-10-01-004: A salah (norma sqrt(5) != 1); B benar; C salah (dot = 0);
+    # D salah (ortogonal tetapi tidak ortonormal).
+    # al-10-01-006: A benar (ortonormal memuat ortogonal); B salah (S UAS A.3);
+    # C salah (S ortogonal tanpa vektor satuan); D salah (norma S = sqrt(5)).
+    # al-10-01-009: hanya D yang dot-nya 0.
+    assert dot(vec(1, 2), vec(2, 1)) == 4
+    assert dot(vec(1, 0), vec(1, 1)) == 1
+    assert dot(vec(2, 3), vec(1, 1)) == 5
+    assert dot(vec(1, 2), vec(2, -1)) == 0
+    # al-10-01-015: A salah (ruang yang dibangun tetap: c1 dan c2 masing-masing
+    # kombinasi linier w1, w2); B salah (menormalkan c2 dulu lalu mengurangkan
+    # koefisien ASAL <c2,w1> memberi vektor yang tidak tegak lurus w1);
+    # C benar (urutan memengaruhi hasil); D salah (w1 = (1,1)/sqrt(2)
+    # berkoordinat tak bulat).
+    ortho15_a, _ = gram_schmidt([vec(1, 0), vec(1, 1)], dot)
+    ortho15_b, _ = gram_schmidt([vec(1, 1), vec(1, 0)], dot)
+    assert ortho15_a[0] != ortho15_b[0]  # urutan berbeda -> w1 berbeda
+    assert sp.simplify(sp.sqrt(2) * ortho13[0] - vec(1, 1)) == sp.zeros(2, 1)
+    assert sp.simplify(
+        (1 / sp.sqrt(2)) * ortho13[0] + (1 / sp.sqrt(2)) * ortho13[1] - vec(1, 0)
+    ) == sp.zeros(2, 1)  # c1, c2 tetap di span{w1, w2}
+    salah_urut = sp.simplify(
+        vec(1, 1) / norm(vec(1, 1), dot) - dot(vec(1, 1), vec(1, 0)) * vec(1, 0))
+    assert dot(salah_urut, vec(1, 0)) != 0  # koefisien asal + vektor ternormalkan
+    assert not all(e.is_integer for e in ortho13[0])  # w1 tak berkoordinat bulat
+    details["opsi pernyataan"] = {
+        "001": "A", "002": "B", "004": "B", "006": "A", "009": "D", "015": "C",
+    }
+
+    # --- Cek kunci bank soal subbab ini ---
+    # (huruf, jenis, nilai): jenis "exact" | None; None untuk konseptual.
+    ROOT = Path(__file__).resolve().parents[3]
+    BANK = ROOT / "content/statistika/aljabar-linier/soal/10-ruang-hasil-kali-dalam.yaml"
+    SUBBAB = "hasil-kali-dalam-dan-gram-schmidt"
+    expected = {
+        "al-10-01-001": ("A", None, None),
+        "al-10-01-002": ("B", None, None),
+        "al-10-01-003": ("C", "exact", "√31"),
+        "al-10-01-004": ("B", None, None),
+        "al-10-01-005": ("D", "exact", "-1/√2"),
+        "al-10-01-006": ("A", None, None),
+        "al-10-01-007": ("B", "exact", "-1"),
+        "al-10-01-008": ("C", "exact", "5"),
+        "al-10-01-009": ("D", None, None),
+        "al-10-01-010": ("B", "exact", "5"),
+        "al-10-01-011": ("D", "exact", "√5"),
+        "al-10-01-012": ("C", "exact", "3/√2"),
+        "al-10-01-013": ("B", "exact", "1/√2"),
+        "al-10-01-014": ("D", "exact", "3/2"),
+        "al-10-01-015": ("C", None, None),
+    }
+    if BANK.exists():
+        import yaml
+
+        bank = yaml.safe_load(BANK.read_text(encoding="utf-8")) or []
+        checked = 0
+        for soal in bank:
+            if soal.get("subbab") != SUBBAB:
+                continue
+            sid = soal["id"]
+            assert sid in expected, f"soal {sid} tidak dikenal verifier"
+            letter, kind, value = expected[sid]
+            assert str(soal["jawaban"]) == letter, (
+                f"jawaban {sid} di bank ({soal['jawaban']}) "
+                f"berbeda dari hitung ulang ({letter})"
+            )
+            assert soal.get("tipe") == "pg", f"soal {sid} harus pg, bukan {soal.get('tipe')}"
+            if kind is not None:
+                idx = ord(letter) - ord("A")
+                opsi = soal["pilihan"][idx]
+                got = norm_exact(opsi)
+                want = norm_exact(value)
+                assert sp.simplify(got - want) == 0, (
+                    f"opsi {letter} soal {sid} ({opsi}) berbeda dari hitung ulang ({value})"
+                )
+                assert str(soal.get("hasil")) == value, (
+                    f"hasil {sid} di bank ({soal.get('hasil')}) "
+                    f"berbeda dari hitung ulang ({value})"
+                )
+            checked += 1
+        assert checked == len(expected), (
+            f"bank hanya memuat {checked} soal subbab ini, "
+            f"diharapkan {len(expected)}"
+        )
+    else:
+        print(
+            f"PERINGATAN: bank soal {BANK} belum ada; "
+            "cek jawaban bank dilewati.",
+            file=sys.stderr,
+        )
+
     results = {
         "ex-al-10-01-001": "3",
-        "ex-al-10-01-002": "2/3,2/3,4/3",
-        "ex-al-10-01-003": "0,-1/sqrt(2),1/sqrt(2)",
-        "ex-al-10-01-004": "-1/sqrt(2),0,1/sqrt(2)",
-        "al-10-01-003": "5.5678",
-        "al-10-01-005": "-0.7071",
+        "ex-al-10-01-002": "0,-1/sqrt(2),1/sqrt(2)",
+        "ex-al-10-01-003": "-1/sqrt(2),0,1/sqrt(2)",
+        "al-10-01-003": "√31",
+        "al-10-01-005": "-1/√2",
+        "al-10-01-007": "-1",
+        "al-10-01-008": "5",
+        "al-10-01-010": "5",
+        "al-10-01-011": "√5",
+        "al-10-01-012": "3/√2",
+        "al-10-01-013": "1/√2",
+        "al-10-01-014": "3/2",
     }
 
     if args.render_charts:
