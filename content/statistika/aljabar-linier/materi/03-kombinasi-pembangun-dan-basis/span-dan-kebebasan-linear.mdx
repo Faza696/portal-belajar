@@ -1,0 +1,396 @@
+---
+title: "Span dan Kebebasan Linear"
+description: "Cara memeriksa apakah sekumpulan vektor membangun seluruh ruang (span) dan apakah vektor-vektornya bebas atau bergantung linier, lewat SPL ruas umum dan SPL homogen."
+matkul: aljabar-linier
+bab: 3
+urutan: 2
+gratis: false
+ujian: uas
+sumber:
+  - "21102026 .pdf hlm. 10–17, 19"
+  - "04112026.pdf hlm. 7"
+  - "ilovepdf_merged (10).pdf hlm. 10, 67–70, 74"
+prasyarat: ["kombinasi-linier"]
+estimasi_menit: 75
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Menjelaskan span sebagai himpunan semua kombinasi linier dari sekumpulan vektor, dan arti $V = \operatorname{Span} S$ (membangun).
+- Menguji membangun dengan SPL beruas kanan umum: $S$ membangun $\mathbb R^m$ jika dan hanya jika SPL itu konsisten untuk setiap target.
+- Menjelaskan bebas linier dan bergantung linier lewat SPL homogen: hanya solusi trivial berarti bebas, ada solusi tak trivial berarti bergantung.
+- Membaca kedua uji dari posisi pivot: pivot di setiap baris berarti membangun, pivot di setiap kolom berarti bebas linier.
+- Menerapkan kedua uji pada vektor di $\mathbb R^n$, matriks, dan polinom di $P_2$, termasuk menuliskan relasi bergantung yang konkret.
+
+## Prasyarat
+
+Buka [daftar materi dan prasyarat](/belajar) untuk subbab kombinasi linier. Tiga bekal dari halaman itu yang dipakai terus di sini: target $w$ adalah kombinasi linier dari $v_1, \ldots, v_n$ tepat ketika SPL $A\boldsymbol{k} = w$ konsisten, dengan $A$ bermatriks kolom $v_1, \ldots, v_n$; baris kontradiksi $[0\ \cdots\ 0 \mid d]$ dengan $d \ne 0$ berarti target gagal dibentuk; dan kolom tanpa pivot memberi peubah bebas. Halaman ini hanya mengganti targetnya dua kali: pertama target diganti vektor umum yang sembarang, lalu target diganti vektor nol.
+
+## Gambaran dan intuisi
+
+Di subbab sebelumnya kamu menanyakan satu hal: bisakah satu target tertentu dibentuk dari vektor yang tersedia? Sekarang pertanyaannya naik dua tingkat. Pertama, bisakah *semua* target di ruangnya dibentuk? Kedua, apakah vektor yang tersedia itu punya "sumbangan" masing-masing, atau ada yang sebenarnya sudah bisa dibentuk dari yang lain sehingga mubazir?
+
+Bayangkan lagi anak panah di bidang. Satu anak panah $(1, 1)$ hanya bisa diperpanjang, diperpendek, dan dibalik: semua hasil kombinasinya terletak pada satu garis $y = x$. Titik $(1, 0)$ tidak pernah tercapai, seberapa pun skalarnya dipilih. Tambahkan anak panah kedua yang tidak segaris, misalnya $(1, -1)$, dan tiba-tiba seluruh bidang tercapai: titik $(3, 1)$ misalnya adalah $2(1, 1) + 1(1, -1)$. Kumpulan semua titik yang bisa dicapai itulah yang disebut span. Gambar pertama memperlihatkan perbedaan garis dan bidang itu.
+
+<Gambar
+  src="/materi-berbayar/aljabar-linier/span-garis-bidang.png"
+  alt="Dua panel span di bidang: span satu vektor (1, 1) berupa garis y sama dengan x, dan span dua vektor bebas (1, 1) dan (1, -1) berupa seluruh bidang"
+  width={1680}
+  height={735}
+  caption="Panel kiri: Span{(1, 1)} hanya garis y = x, sehingga (1, 0) tidak tercapai. Panel kanan: Span{(1, 1), (1, -1)} adalah seluruh R²; target (3, 1) = 2u + v tercapai dengan koefisien (2, 1) (Contoh 1)."
+/>
+
+Pertanyaan kedua tentang kemubaziran dijawab dengan target nol. Kalau satu-satunya cara membentuk vektor nol adalah memakai semua skalar nol, berarti tidak ada vektor yang bisa "dibatalkan" oleh vektor lain: himpunannya bebas linier. Kalau ada cara tak trivial membentuk nol, misalnya $v_1 + v_2 - v_3 = 0$, berarti $v_3 = v_1 + v_2$: vektor ketiga sudah terkandung di span dua vektor pertama dan tidak menambah jangkauan apa pun. Himpunan seperti itu bergantung linier. Di $\mathbb R^3$ keadaannya terlihat sebagai bidang: tiga vektor yang bergantung hanya menjangkau satu bidang, bukan seluruh ruang. Gambar kedua memperlihatkan kedua keadaan itu, dan akan dipakai lagi pada Contoh 2 dan Contoh 4.
+
+<Gambar
+  src="/materi-berbayar/aljabar-linier/bebas-bergantung.png"
+  alt="Dua panel kebebasan linier: dua vektor bebas (-1, 3, 2) dan (1, 1, -1), serta tiga vektor bergantung (1, 1, 2), (1, 0, 1), (2, 1, 3) yang terletak pada satu bidang di R3"
+  width={1680}
+  height={735}
+  caption="Panel kiri: u = (-1, 3, 2) dan a = (1, 1, -1) bebas linier karena k1u + k2a = 0 hanya untuk k1 = k2 = 0 (Contoh 1 pada slide). Panel kanan: v3 = (2, 1, 3) = v1 + v2 sudah berada di bidang Span{v1, v2}, sehingga ketiganya bergantung dan (0, 0, 1) tidak tercapai (Contoh 2)."
+/>
+
+## Definisi formal
+
+<Definisi judul="Span dan membangun">
+
+Misalkan $V$ ruang vektor dan $S = \{v_1, \ldots, v_n\}$ himpunan berhingga di $V$. **Span** dari $S$, ditulis $\operatorname{Span} S$, adalah himpunan semua kombinasi linier dari vektor-vektor di $S$:
+
+$$
+\operatorname{Span} S = \{k_1v_1 + k_2v_2 + \cdots + k_nv_n : k_1, \ldots, k_n \in \mathbb R\}.
+$$
+
+Himpunan $S$ dikatakan **membangun** (*span*, membentang) ruang vektor $V$ jika setiap vektor di $V$ selalu dapat dinyatakan sebagai kombinasi linier dari vektor-vektor di $S$, yaitu jika $V = \operatorname{Span} S$.
+
+</Definisi>
+
+Perhatikan beda dua pemakaian kata "span" itu. $\operatorname{Span} S$ adalah himpunan hasilnya, yang selalu merupakan subruang dari $V$ (jumlah dua kombinasi linier adalah kombinasi linier, dan kelipatan skalarnya juga). Sedangkan "$S$ membangun $V$" adalah pernyataan bahwa hasil itu sudah sama dengan seluruh ruangnya. Span satu vektor $(1, 1)$ di $\mathbb R^2$ adalah garis $y = x$: himpunan itu ada dan sah sebagai span, tetapi tidak membangun $\mathbb R^2$ karena $(1, 0)$ tidak termasuk di dalamnya.
+
+<Definisi judul="Bebas linier dan bergantung linier">
+
+Misalkan $S = \{v_1, \ldots, v_n\}$ himpunan vektor di ruang vektor $V$. Himpunan $S$ dikatakan **bebas linier** (*linearly independent*) jika persamaan
+
+$$
+k_1v_1 + k_2v_2 + \cdots + k_nv_n = 0
+$$
+
+hanya dipenuhi oleh $k_i = 0$ untuk semua $i = 1, 2, \ldots, n$. Jika $S$ tidak bebas linier, $S$ disebut **bergantung linier** (*linearly dependent*): ada skalar yang tidak semuanya nol dengan $k_1v_1 + \cdots + k_nv_n = 0$.
+
+</Definisi>
+
+Persamaan pada definisi kedua adalah SPL homogen $A\boldsymbol{k} = 0$. SPL homogen selalu konsisten karena $\boldsymbol{k} = 0$ selalu menjadi solusi; solusi ini disebut solusi trivial. Jadi pertanyaan bebas atau bergantung bukanlah "apakah solusinya ada", melainkan "apakah solusi trivial itu satu-satunya". Bila ada solusi lain, solusi itu disebut tak trivial, dan dari solusi tak trivial selalu bisa dikeluarkan satu vektor sebagai kombinasi vektor lainnya: bila $k_j \ne 0$, maka $v_j = -\frac{1}{k_j}\sum_{i \ne j} k_iv_i$. Itulah makna kemubaziran pada gambaran di atas.
+
+<KamusSimbol judul="Simbol pada halaman ini">
+
+| Simbol | Arti | Contoh |
+|---|---|---|
+| $S = \{v_1, \ldots, v_n\}$ | himpunan vektor yang diperiksa | $S = \{(1, 1), (1, -1)\}$ |
+| $\operatorname{Span} S$ | semua kombinasi linier dari $S$ | $\operatorname{Span}\{(1,1)\}$ adalah garis $y = x$ |
+| $A$ | matriks yang kolomnya $v_1, \ldots, v_n$ | kolom pertama $(1, 1, 2)^{\mathsf T}$ |
+| $\boldsymbol{k} = (k_1, \ldots, k_n)^{\mathsf T}$ | kolom skalar yang dicari | $\boldsymbol{k} = (2, 1)^{\mathsf T}$ pada Contoh 1 |
+| $u = (u_1, \ldots, u_m)$ | target umum dengan koordinat bebas | ruas kanan pada uji membangun |
+| pivot | entri tak nol pertama pada baris eselon | dua pivot pada dua kolom berarti bebas |
+
+</KamusSimbol>
+
+## Rumus
+
+<Teorema judul="Hubungan tiga definisi: satu target, semua target, target nol">
+
+Susun $A$ dengan kolom $v_1, \ldots, v_n \in \mathbb R^m$. Tiga pertanyaan pada bab ini adalah tiga pilihan ruas kanan pada SPL yang sama, $A\boldsymbol{k} = w$:
+
+1. **Satu target** (kombinasi linier): $w$ adalah kombinasi linier dari $S$ jika dan hanya jika $A\boldsymbol{k} = w$ konsisten.
+2. **Semua target** (membangun): $S$ membangun $\mathbb R^m$ jika dan hanya jika $A\boldsymbol{k} = u$ konsisten untuk setiap $u \in \mathbb R^m$, yaitu jika dan hanya jika bentuk eselon $A$ mempunyai pivot di **setiap baris**.
+3. **Target nol** (bebas linier): $S$ bebas linier jika dan hanya jika $A\boldsymbol{k} = 0$ hanya mempunyai solusi trivial, yaitu jika dan hanya jika bentuk eselon $A$ mempunyai pivot di **setiap kolom**.
+
+</Teorema>
+
+Bedah makna teorema itu sebelum dipakai. Pada uji membangun, ruas kanan tidak boleh berupa satu target pilihan, karena yang dituntut adalah *setiap* vektor di ruangnya tercapai. Karena itu target ditulis sebagai vektor umum $u = (u_1, \ldots, u_m)$ yang koordinatnya bebas, lalu OBE dijalankan pada matriks diperbesar $[A \mid u]$ dengan $u$ ikut terolah secara simbolik. Jika di baris terakhir muncul syarat seperti $0 = u_3 - u_1 - u_2$, syarat itu membatasi target yang boleh dipilih, sehingga ada target yang tidak tercapai dan $S$ tidak membangun. Jika tidak ada syarat seperti itu, artinya setiap baris mempunyai pivot, semua target tercapai. Pada uji bebas, ruas kanannya nol, jadi baris kontradiksi tidak mungkin muncul; yang menentukan adalah apakah ada kolom tanpa pivot. Kolom tanpa pivot berarti peubah bebas, peubah bebas berarti solusi tak trivial, dan solusi tak trivial berarti bergantung.
+
+Dua arah pivot itu mudah tertukar, jadi ingat pasangannya begini: membangun berbicara tentang *baris*, karena setiap baris adalah satu koordinat target yang harus bisa dipenuhi; bebas berbicara tentang *kolom*, karena setiap kolom adalah satu vektor yang harus menyumbang arah baru. Akibat langsungnya juga berguna sebagai saringan cepat. Himpunan dengan lebih banyak vektor daripada koordinat ruangnya ($n > m$ vektor di $\mathbb R^m$) tidak mungkin bebas linier, karena pivot paling banyak $m$ sedangkan kolomnya $n > m$, sehingga pasti ada kolom tanpa pivot. Sebaliknya, himpunan dengan lebih sedikit vektor daripada koordinatnya ($n < m$) tidak mungkin membangun $\mathbb R^m$, karena pivot paling banyak $n$ sedangkan barisnya $m > n$, sehingga pasti ada baris tanpa pivot.
+
+Dari definisi bebas linier juga turun tiga uji cepat yang sering menghemat waktu. Pertama, himpunan yang memuat vektor nol selalu bergantung, karena $1 \cdot 0 + 0v_2 + \cdots + 0v_n = 0$ adalah relasi tak trivial. Kedua, dua vektor yang satu merupakan kelipatan skalar yang lain selalu bergantung: bila $v_2 = cv_1$, maka $cv_1 - v_2 = 0$. Ketiga, seperti di atas, $n$ vektor di $\mathbb R^m$ dengan $n > m$ selalu bergantung; untuk polinom, $P_2$ mempunyai tiga koefisien, jadi empat polinom di $P_2$ pasti bergantung. Ketiga uji cepat ini hanya menggugurkan; untuk menyatakan bebas, SPL homogen tetap harus diselesaikan.
+
+<KapanDipakai judul="Sinyal kata kunci soal">
+
+- Kata **"membangun"**, **"membentang"**, atau **"Span $S = V$"** berarti uji semua target: pakai ruas kanan umum $u$ dan periksa konsistensinya untuk semua $u$.
+- Kata **"bebas linier"** atau **"bergantung linier"** berarti uji target nol: selesaikan $A\boldsymbol{k} = 0$ dan periksa apakah solusi trivial satu-satunya.
+- Kata **"nyatakan $w$ sebagai kombinasi"** adalah uji satu target dari subbab sebelumnya: ruas kanannya $w$ yang konkret.
+- Soal yang meminta **relasi** atau **satu vektor sebagai kombinasi yang lain** adalah soal bergantung: cari satu solusi tak trivial dari SPL homogen, lalu isolasi satu vektor.
+- Soal **basis** (subbab berikutnya) menggabungkan kedua uji pada halaman ini: membangun *dan* bebas sekaligus.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+**Uji membangun** ($S$ membangun $\mathbb R^m$?):
+
+1. **Langkah 1.** Susun matriks $A$ dengan vektor-vektor $S$ sebagai kolom. Untuk matriks $2\times 2$ urutkan entri $(1,1), (1,2), (2,1), (2,2)$; untuk polinom di $P_2$ urutkan koefisien konstanta, $x$, $x^2$. Pakai urutan yang sama untuk semua kolom.
+2. **Langkah 2.** Tulis target umum $u = (u_1, \ldots, u_m)$ dan bentuk matriks diperbesar $[A \mid u]$. Koordinat $u_i$ adalah simbol bebas, bukan angka.
+3. **Langkah 3.** Lakukan OBE satu operasi per langkah sampai bentuk eselon, dengan ruas kanan $u$ ikut terolah secara simbolik. Tulis baris target dahulu, misalnya $B_2 \leftarrow B_2 + (-1)B_1$, dan tampilkan matriks lengkap setelah setiap operasi.
+4. **Langkah 4.** Periksa baris terbawah. Jika muncul baris $[0\ \cdots\ 0 \mid \text{ekspresi } u]$ dengan ekspresi yang tidak identik nol, SPL hanya konsisten untuk target yang memenuhi syarat itu. Berikan satu target konkret yang melanggar syaratnya sebagai bukti, lalu simpulkan $S$ tidak membangun.
+5. **Langkah 5.** Jika setiap baris mempunyai pivot, SPL konsisten untuk semua $u$. Simpulkan $S$ membangun, dan bila diminta, nyatakan koefisien $k_i$ sebagai fungsi dari $u$.
+
+**Uji bebas linier** ($S$ bebas atau bergantung?):
+
+1. **Langkah 1.** Susun matriks $A$ yang sama, lalu bentuk SPL homogen $A\boldsymbol{k} = 0$ dengan matriks diperbesar $[A \mid 0]$.
+2. **Langkah 2.** Lakukan OBE sampai bentuk eselon. Ruas kanan tetap nol di setiap langkah.
+3. **Langkah 3.** Hitung pivotnya. Jika setiap kolom mempunyai pivot, satu-satunya solusi adalah $\boldsymbol{k} = 0$; simpulkan $S$ bebas linier.
+4. **Langkah 4.** Jika ada kolom tanpa pivot, beri peubah bebas itu parameter $t$ dan tuliskan solusi umum homogen. Pilih satu nilai $t \ne 0$ untuk mendapatkan relasi tak trivial yang konkret, lalu simpulkan $S$ bergantung linier.
+5. **Langkah 5.** Bila diminta, isolasi satu vektor dari relasi itu: vektor dengan koefisien tak nol dinyatakan sebagai kombinasi vektor lainnya. Periksa relasinya dengan mensubstitusikan kembali ke kombinasi awal.
+
+## Contoh soal
+
+<FokusUAS judul="Pola soal span dan bebas di Kuis II dan UAS">
+
+Arsip Kuis II memuat dua pola yang persis memakai kedua uji pada halaman ini. Pola pertama adalah soal berparameter A.5: untuk $S = \{(1, 1, 1), (0, 1, 1), (0, 0, a)\}$ dengan pilihan $a \in \{-2, -1, 0, 1, 2, 6\}$, tentukan nilai $a$ yang membuat $S$ bebas linier. Matriks kolomnya segitiga, jadi pivot kolom ketiga ada tepat ketika $a \ne 0$; hanya $a = 0$ yang menggugurkan. Pola kedua adalah soal B.2 pada paket alternatif: periksa span, kebebasan, dan basis dari $(3, 1, -4), (2, 5, 6), (1, 4, 8)$. Ketiga vektor itu mempunyai tiga pivot, sehingga bebas linier dan membangun $\mathbb R^3$; keputusan basisnya memakai kedua uji sekaligus dan dibahas pada subbab berikutnya. Kunci kedua pola itu sama: satu kali OBE pada matriks kolom menjawab uji bebas lewat kolom dan uji membangun lewat baris.
+
+</FokusUAS>
+
+### Span dua vektor di bidang
+
+<Contoh id="ex-al-03-02-001" tingkat="mudah" hasil="2,1">
+
+Contoh ini adalah adaptasi untuk memperlihatkan kedua uji pada kasus terkecil yang membangun.
+
+**Diketahui.** $u = (1, 1)$ dan $v = (1, -1)$ di $\mathbb R^2$.
+
+**Ditanya.** Apakah $\{u, v\}$ membangun $\mathbb R^2$? Apakah $\{u, v\}$ bebas linier? Nyatakan $(3, 1)$ sebagai kombinasi keduanya.
+
+**Jawab.** Susun matriks kolom $A = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$ dan pakai target umum $(a, b)$:
+
+$$
+\left[\begin{array}{cc|c}1&1&a\\1&-1&b\end{array}\right]
+$$
+
+**Langkah 1.** Siapkan kelipatan baris sumber $(-1)B_1 = (-1, -1, -a)$. Tambahkan pada baris target melalui $B_2 \leftarrow B_2 + (-1)B_1$. Hasil barisnya $(1, -1, b) + (-1, -1, -a) = (0, -2, b - a)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\left[\begin{array}{cc|c}1&1&a\\0&-2&b-a\end{array}\right]
+$$
+
+**Langkah 2.** Kalikan baris target dengan $-\tfrac12$ agar entri pivot menjadi $1$, yaitu $B_2 \leftarrow (-\tfrac12)B_2$.
+
+$$
+\left[\begin{array}{cc|c}1&1&a\\0&1&\tfrac{a-b}{2}\end{array}\right]
+$$
+
+**Baca eselon.** Kedua baris mempunyai pivot, jadi SPL konsisten untuk setiap target $(a, b)$: $\{u, v\}$ membangun $\mathbb R^2$. Kedua kolom juga mempunyai pivot, jadi SPL homogen hanya mempunyai solusi trivial: $\{u, v\}$ bebas linier. Untuk target konkret $(3, 1)$, baris kedua memberi $k_2 = \frac{3 - 1}{2} = 1$, dan baris pertama memberi
+
+$$
+\begin{aligned}
+k_1 + k_2 &= 3 && \text{(baris pertama)}\\
+k_1 + 1 &= 3 && \text{(substitusi } k_2 = 1)\\
+k_1 &= 2 && \text{(kurangi kedua ruas dengan 1)}.
+\end{aligned}
+$$
+
+Jadi $\boxed{(3, 1) = 2u + 1v}$ dengan koefisien $(2, 1)$.
+
+**Cek.** Hitung $2u = (2, 2)$ dan $1v = (1, -1)$, lalu jumlahkan: $(2, 2) + (1, -1) = (3, 1)$. Untuk target umum, koefisiennya $k_1 = \frac{a + b}{2}$ dan $k_2 = \frac{a - b}{2}$, yang selalu ada untuk setiap $(a, b)$. Bandingkan dengan satu vektor saja: $\operatorname{Span}\{u\}$ hanya garis $y = x$ pada Gambar pertama panel kiri, dan target $(1, 0)$ gagal karena koordinat keduanya harus sama dengan koordinat pertama.
+
+</Contoh>
+
+Papan dosen memperlihatkan pola yang sama pada vektor satuan. Di $\mathbb R^3$, vektor satuan $e_1 = (1, 0, 0)$, $e_2 = (0, 1, 0)$, $e_3 = (0, 0, 1)$ membangun seluruh ruang karena target umum $(a, b, c)$ langsung terurai sebagai $ae_1 + be_2 + ce_3$; contoh pada papan adalah $(1, 2, 3) = 1e_1 + 2e_2 + 3e_3$. Di $\mathbb R^2$ hal yang sama berlaku untuk $(a, b) = ae_1 + be_2$ dengan $a, b$ sembarang, termasuk koordinat besar dan berakar. Di $M_{2\times 2}$, empat matriks elementer $E_{11}, E_{12}, E_{21}, E_{22}$ membangun seluruh ruang karena matriks umum $\begin{bmatrix} a & b \\ c & d \end{bmatrix} = aE_{11} + bE_{12} + cE_{21} + dE_{22}$; contoh pada papan adalah $\begin{bmatrix} 3 & 17 \\ 20 & 10 \end{bmatrix} = 3E_{11} + 17E_{12} + 20E_{21} + 10E_{22}$. Ketiga himpunan itu juga bebas linier, karena SPL homogennya hanya memberi koefisien nol; gabungan membangun dan bebas inilah yang pada subbab berikutnya disebut basis.
+
+### Tiga vektor yang tidak membangun $\mathbb R^3$
+
+<Contoh id="ex-al-03-02-002" tingkat="sedang" hasil="1,1,-1">
+
+Contoh ini adalah contoh utama pada slide dosen tentang membangun.
+
+**Diketahui.** $v_1 = (1, 1, 2)$, $v_2 = (1, 0, 1)$, dan $v_3 = (2, 1, 3)$ di $\mathbb R^3$.
+
+**Ditanya.** Apakah $\{v_1, v_2, v_3\}$ membangun $\mathbb R^3$?
+
+**Jawab.** Ambil sembarang vektor $u = (u_1, u_2, u_3)$ di $\mathbb R^3$ dan tulis $u = k_1v_1 + k_2v_2 + k_3v_3$. Matriks diperbesarnya adalah
+
+$$
+\left[\begin{array}{ccc|c}1&1&2&u_1\\1&0&1&u_2\\2&1&3&u_3\end{array}\right]
+$$
+
+**Langkah 1.** Siapkan kelipatan baris sumber $(-1)B_1 = (-1, -1, -2, -u_1)$. Tambahkan pada baris target melalui $B_2 \leftarrow B_2 + (-1)B_1$. Hasil barisnya $(1, 0, 1, u_2) + (-1, -1, -2, -u_1) = (0, -1, -1, u_2 - u_1)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\left[\begin{array}{ccc|c}1&1&2&u_1\\0&-1&-1&u_2-u_1\\2&1&3&u_3\end{array}\right]
+$$
+
+**Langkah 2.** Siapkan kelipatan baris sumber $(-2)B_1 = (-2, -2, -4, -2u_1)$. Tambahkan pada baris target melalui $B_3 \leftarrow B_3 + (-2)B_1$. Hasil barisnya $(2, 1, 3, u_3) + (-2, -2, -4, -2u_1) = (0, -1, -1, u_3 - 2u_1)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\left[\begin{array}{ccc|c}1&1&2&u_1\\0&-1&-1&u_2-u_1\\0&-1&-1&u_3-2u_1\end{array}\right]
+$$
+
+**Langkah 3.** Kalikan baris target dengan $-1$ agar entri pivot menjadi $1$, yaitu $B_2 \leftarrow (-1)B_2$.
+
+$$
+\left[\begin{array}{ccc|c}1&1&2&u_1\\0&1&1&u_1-u_2\\0&-1&-1&u_3-2u_1\end{array}\right]
+$$
+
+**Langkah 4.** Siapkan kelipatan baris sumber $(1)B_2 = (0, 1, 1, u_1 - u_2)$. Tambahkan pada baris target melalui $B_3 \leftarrow B_3 + (1)B_2$. Hasil barisnya $(0, -1, -1, u_3 - 2u_1) + (0, 1, 1, u_1 - u_2) = (0, 0, 0, u_3 - u_1 - u_2)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\left[\begin{array}{ccc|c}1&1&2&u_1\\0&1&1&u_1-u_2\\0&0&0&u_3-u_1-u_2\end{array}\right]
+$$
+
+**Baca eselon.** Baris ketiga memberi $0 = u_3 - u_1 - u_2$. Agar SPL konsisten, target harus memenuhi syarat $u_3 - u_1 - u_2 = 0$. Syarat itu bertentangan dengan pengambilan $u$ sebagai vektor sembarang yang koordinatnya bebas: target $(0, 0, 1)$ misalnya memberi $1 - 0 - 0 = 1 \ne 0$, sehingga $(0, 0, 1)$ bukan kombinasi linier dari ketiga vektor itu. Jadi $\{v_1, v_2, v_3\}$ tidak membangun $\mathbb R^3$.
+
+Alasan geometrisnya terlihat dari relasi antar vektornya. Jumlah dua vektor pertama adalah $v_1 + v_2 = (1 + 1, 1 + 0, 2 + 1) = (2, 1, 3) = v_3$, sehingga berlaku relasi tak trivial
+
+$$
+\boxed{1v_1 + 1v_2 - 1v_3 = 0}
+$$
+
+dengan koefisien $(1, 1, -1)$. Vektor ketiga sudah berada di dalam $\operatorname{Span}\{v_1, v_2\}$, jadi span ketiganya hanya bidang yang sama dengan span dua vektor pertama, persis seperti Gambar kedua panel kanan.
+
+**Cek.** Target yang memenuhi syarat memang tercapai. Ambil $(3, 1, 4)$, yang memenuhi $4 - 3 - 1 = 0$. Dari bentuk eselon dengan $k_3 = t$ bebas diperoleh $k_2 = u_1 - u_2 - t = 2 - t$ dan $k_1 = u_1 - k_2 - 2k_3 = 3 - (2 - t) - 2t = 1 - t$. Ambil $t = 0$: $(k_1, k_2, k_3) = (1, 2, 0)$, dan $1v_1 + 2v_2 = (1 + 2, 1 + 0, 2 + 2) = (3, 1, 4)$. Jadi target di dalam bidang tercapai dengan banyak cara, sedangkan target di luar bidang seperti $(0, 0, 1)$ tidak tercapai sama sekali.
+
+</Contoh>
+
+Slide dosen juga memuat contoh kebebasan dua vektor di $\mathbb R^3$: $u = (-1, 3, 2)$ dan $a = (1, 1, -1)$. Tulis $k_1u + k_2a = 0$ dengan matriks diperbesar $\left[\begin{array}{cc|c} -1 & 1 & 0 \\ 3 & 1 & 0 \\ 2 & -1 & 0 \end{array}\right]$. Kalikan $B_1$ dengan $-1$ menjadi $(1, -1 \mid 0)$; tambahkan $(-3)B_1$ pada $B_2$ menjadi $(0, 4 \mid 0)$; tambahkan $(-2)B_1$ pada $B_3$ menjadi $(0, 1 \mid 0)$; kalikan $B_2$ dengan $\tfrac14$ menjadi $(0, 1 \mid 0)$; tambahkan $(-1)B_2$ pada $B_3$ menjadi $(0, 0 \mid 0)$; tambahkan $(1)B_2$ pada $B_1$ menjadi $(1, 0 \mid 0)$. Bentuk eselon tereduksinya $\left[\begin{array}{cc|c} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{array}\right]$ mempunyai dua pivot pada dua kolom, sehingga $k_1 = 0$ dan $k_2 = 0$: $u$ dan $a$ bebas linier. Perhatikan bahwa keduanya tidak membangun $\mathbb R^3$, karena baris ketiga tidak berpivot; bebas dan membangun adalah dua pertanyaan yang berbeda.
+
+### Polinom: bebas, tetapi tidak membangun $P_2$
+
+<Contoh id="ex-al-03-02-003" tingkat="sedang" hasil="0,0">
+
+Contoh ini menggabungkan Latihan 2a (kebebasan) dan Latihan 3 (membangun) pada slide dosen.
+
+**Diketahui.** $p_1 = 6 - x^2$ dan $p_2 = 6 + x + 4x^2$ di $P_2$, ruang polinom real berderajat paling tinggi dua.
+
+**Ditanya.** Apakah $\{p_1, p_2\}$ bebas linier? Apakah $\{p_1, p_2\}$ membangun $P_2$?
+
+**Jawab.** Tulis koefisien dalam urutan konstanta, $x$, $x^2$: $p_1$ berkoefisien $(6, 0, -1)$ dan $p_2$ berkoefisien $(6, 1, 4)$. Matriks kolomnya $\begin{bmatrix} 6 & 6 \\ 0 & 1 \\ -1 & 4 \end{bmatrix}$.
+
+**Uji bebas.** Selesaikan SPL homogen $k_1p_1 + k_2p_2 = 0$:
+
+$$
+\left[\begin{array}{cc|c}6&6&0\\0&1&0\\-1&4&0\end{array}\right]
+$$
+
+**Langkah 1.** Kalikan baris target dengan $\tfrac16$ agar entri pivot menjadi $1$, yaitu $B_1 \leftarrow (\tfrac16)B_1$.
+
+$$
+\left[\begin{array}{cc|c}1&1&0\\0&1&0\\-1&4&0\end{array}\right]
+$$
+
+**Langkah 2.** Siapkan kelipatan baris sumber $(1)B_1 = (1, 1, 0)$. Tambahkan pada baris target melalui $B_3 \leftarrow B_3 + (1)B_1$. Hasil barisnya $(-1, 4, 0) + (1, 1, 0) = (0, 5, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\left[\begin{array}{cc|c}1&1&0\\0&1&0\\0&5&0\end{array}\right]
+$$
+
+**Langkah 3.** Siapkan kelipatan baris sumber $(-5)B_2 = (0, -5, 0)$. Tambahkan pada baris target melalui $B_3 \leftarrow B_3 + (-5)B_2$. Hasil barisnya $(0, 5, 0) + (0, -5, 0) = (0, 0, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\left[\begin{array}{cc|c}1&1&0\\0&1&0\\0&0&0\end{array}\right]
+$$
+
+**Langkah 4.** Siapkan kelipatan baris sumber $(-1)B_2 = (0, -1, 0)$. Tambahkan pada baris target melalui $B_1 \leftarrow B_1 + (-1)B_2$. Hasil barisnya $(1, 1, 0) + (0, -1, 0) = (1, 0, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\left[\begin{array}{cc|c}1&0&0\\0&1&0\\0&0&0\end{array}\right]
+$$
+
+**Baca eselon.** Kedua kolom mempunyai pivot, sehingga satu-satunya solusi homogen adalah $\boxed{(k_1, k_2) = (0, 0)}$. Jadi $\{p_1, p_2\}$ bebas linier.
+
+**Uji membangun.** Sekarang pakai target umum $p = a + bx + cx^2$ berkoefisien $(a, b, c)$ dan ulangi OBE yang sama pada $[A \mid (a, b, c)]$. Baris pertama menjadi $(1, 1 \mid \tfrac{a}{6})$; baris ketiga setelah ditambah $(1)B_1$ menjadi $(0, 5 \mid c + \tfrac{a}{6})$; baris ketiga setelah ditambah $(-5)B_2$ menjadi $(0, 0 \mid c + \tfrac{a}{6} - 5b)$. Agar konsisten haruslah $c + \frac{a}{6} - 5b = 0$, atau dikalikan $6$: $a - 30b + 6c = 0$. Target $x^2$ berkoefisien $(0, 0, 1)$ memberi $0 - 0 + 6 = 6 \ne 0$, sehingga $x^2$ bukan kombinasi linier dari $p_1$ dan $p_2$. Jadi $\{p_1, p_2\}$ tidak membangun $P_2$.
+
+**Cek.** Target yang memenuhi syarat memang tercapai: $p_1 + p_2 = 12 + x + 3x^2$ berkoefisien $(12, 1, 3)$ dan $12 - 30 + 18 = 0$. Kesimpulan gandanya penting: himpunan ini bebas linier tetapi tidak membangun, karena dua vektor tidak cukup untuk menjangkau ruang berkoefisien tiga. Bebas dan membangun tidak saling mengimplikasikan.
+
+</Contoh>
+
+Latihan 2b pada slide yang sama menanyakan kebebasan empat polinom $\{1 + 3x + 3x^2,\ x + 4x^2,\ 5 + 6x + 3x^2,\ 7 + 2x - x^2\}$ di $P_2$. Jawabannya bergantung, dan saringan cepatnya langsung terlihat: empat vektor dengan tiga koefisien berarti SPL homogennya mempunyai tiga persamaan dan empat peubah, sehingga pasti ada peubah bebas. Relasinya diperoleh dari eselon matriks koefisien $\begin{bmatrix} 1 & 0 & 5 & 7 \\ 3 & 1 & 6 & 2 \\ 3 & 4 & 3 & -1 \end{bmatrix}$: tambahkan $(-3)B_1$ pada $B_2$ menjadi $(0, 1, -9, -19)$; tambahkan $(-3)B_1$ pada $B_3$ menjadi $(0, 4, -12, -22)$; tambahkan $(-4)B_2$ pada $B_3$ menjadi $(0, 0, 24, 54)$; kalikan $B_3$ dengan $\tfrac{1}{24}$ menjadi $(0, 0, 1, \tfrac94)$; tambahkan $(9)B_3$ pada $B_2$ menjadi $(0, 1, 0, \tfrac54)$; tambahkan $(-5)B_3$ pada $B_1$ menjadi $(1, 0, 0, -\tfrac{17}{4})$. Dengan $k_4 = t$ bebas, solusi umumnya $(k_1, k_2, k_3, k_4) = (\tfrac{17}{4}t, -\tfrac54t, -\tfrac94t, t)$; ambil $t = 4$ untuk mendapatkan relasi bilangan bulat $17p_1 - 5p_2 - 9p_3 + 4p_4 = 0$. Periksanya: konstanta $17 - 45 + 28 = 0$, koefisien $x$ sebesar $51 - 5 - 54 + 8 = 0$, dan koefisien $x^2$ sebesar $51 - 20 - 27 - 4 = 0$.
+
+### Tiga vektor bergantung dengan parameter
+
+<Contoh id="ex-al-03-02-004" tingkat="ujian" hasil="2,0,1">
+
+Contoh ini adalah Contoh 2 pada slide dosen tentang kebebasan linier.
+
+**Diketahui.** $a = (-1, 3, 2)$, $b = (1, 1, -1)$, dan $c = (2, -6, -4)$ di $\mathbb R^3$.
+
+**Ditanya.** Apakah $\{a, b, c\}$ bebas linier? Jika bergantung, berikan relasi tak trivialnya dan nyatakan satu vektor sebagai kombinasi yang lain.
+
+**Jawab.** Tulis $k_1a + k_2b + k_3c = 0$ dengan matriks diperbesar
+
+$$
+\left[\begin{array}{ccc|c}-1&1&2&0\\3&1&-6&0\\2&-1&-4&0\end{array}\right]
+$$
+
+**Langkah 1.** Kalikan baris target dengan $-1$ agar entri pivot menjadi $1$, yaitu $B_1 \leftarrow (-1)B_1$.
+
+$$
+\left[\begin{array}{ccc|c}1&-1&-2&0\\3&1&-6&0\\2&-1&-4&0\end{array}\right]
+$$
+
+**Langkah 2.** Siapkan kelipatan baris sumber $(-3)B_1 = (-3, 3, 6, 0)$. Tambahkan pada baris target melalui $B_2 \leftarrow B_2 + (-3)B_1$. Hasil barisnya $(3, 1, -6, 0) + (-3, 3, 6, 0) = (0, 4, 0, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\left[\begin{array}{ccc|c}1&-1&-2&0\\0&4&0&0\\2&-1&-4&0\end{array}\right]
+$$
+
+**Langkah 3.** Siapkan kelipatan baris sumber $(-2)B_1 = (-2, 2, 4, 0)$. Tambahkan pada baris target melalui $B_3 \leftarrow B_3 + (-2)B_1$. Hasil barisnya $(2, -1, -4, 0) + (-2, 2, 4, 0) = (0, 1, 0, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\left[\begin{array}{ccc|c}1&-1&-2&0\\0&4&0&0\\0&1&0&0\end{array}\right]
+$$
+
+**Langkah 4.** Kalikan baris target dengan $\tfrac14$ agar entri pivot menjadi $1$, yaitu $B_2 \leftarrow (\tfrac14)B_2$.
+
+$$
+\left[\begin{array}{ccc|c}1&-1&-2&0\\0&1&0&0\\0&1&0&0\end{array}\right]
+$$
+
+**Langkah 5.** Siapkan kelipatan baris sumber $(-1)B_2 = (0, -1, 0, 0)$. Tambahkan pada baris target melalui $B_3 \leftarrow B_3 + (-1)B_2$. Hasil barisnya $(0, 1, 0, 0) + (0, -1, 0, 0) = (0, 0, 0, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\left[\begin{array}{ccc|c}1&-1&-2&0\\0&1&0&0\\0&0&0&0\end{array}\right]
+$$
+
+**Langkah 6.** Siapkan kelipatan baris sumber $(1)B_2 = (0, 1, 0, 0)$. Tambahkan pada baris target melalui $B_1 \leftarrow B_1 + (1)B_2$. Hasil barisnya $(1, -1, -2, 0) + (0, 1, 0, 0) = (1, 0, -2, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\left[\begin{array}{ccc|c}1&0&-2&0\\0&1&0&0\\0&0&0&0\end{array}\right]
+$$
+
+**Baca eselon.** Kolom ketiga tanpa pivot, sehingga $k_3 = t$ bebas untuk sembarang $t \in \mathbb R$. Baris kedua memberi $k_2 = 0$ dan baris pertama memberi $k_1 - 2k_3 = 0$, jadi solusi umumnya $(k_1, k_2, k_3) = (2t, 0, t)$. Karena ada solusi tak trivial, $\{a, b, c\}$ bergantung linier. Ambil $t = 1$ untuk relasi konkretnya:
+
+$$
+\boxed{2a + 0b + 1c = 0}
+$$
+
+dengan koefisien $(2, 0, 1)$. Dari relasi itu, $c = -2a + 0b$.
+
+**Cek.** Hitung $-2a = -2(-1, 3, 2) = (2, -6, -4)$, persis sama dengan $c$. Jadi $c$ adalah kelipatan skalar dari $a$, dan uji cepat kelipatan skalar sebenarnya sudah menggugurkan kebebasan pasangan $\{a, c\}$ sebelum OBE dimulai. Perhatikan juga bahwa $b$ tidak ikut dalam relasi: koefisiennya $0$, artinya kemubaziran hanya terjadi antara $a$ dan $c$.
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum judul="Jebakan span dan kebebasan linier">
+
+- **Mengira banyak vektor sama dengan banyak koordinat otomatis membangun.** Tiga vektor $(1, 1, 2)$, $(1, 0, 1)$, $(2, 1, 3)$ di $\mathbb R^3$ tidak membangun karena $v_3 = v_1 + v_2$; yang menentukan adalah pivot di setiap baris, bukan hitungan vektor.
+- **Mengira bebas linier berarti membangun, atau sebaliknya.** Pasangan polinom $\{6 - x^2, 6 + x + 4x^2\}$ bebas tetapi tidak membangun $P_2$, sedangkan $\{e_1, e_2, e_1 + e_2\}$ membangun $\mathbb R^2$ tetapi bergantung. Kedua sifat itu pertanyaan yang berbeda dan harus diuji sendiri-sendiri.
+- **Menguji membangun hanya dengan satu target.** Satu target yang tercapai hanya membuktikan target itu kombinasi linier. Uji membangun menuntut ruas kanan umum $u$ dan konsistensi untuk semua $u$; syarat seperti $u_3 - u_1 - u_2 = 0$ adalah tanda gagalnya.
+- **Mengira SPL homogen yang konsisten berarti bergantung.** SPL homogen selalu konsisten karena $\boldsymbol{k} = 0$ selalu solusi. Bebas linier berarti solusi trivial itu satu-satunya; bergantung berarti ada solusi tak trivial.
+- **Memasukkan vektor nol ke himpunan bebas.** Himpunan yang memuat $0$ selalu bergantung karena $1 \cdot 0 = 0$ adalah relasi tak trivial. Vektor nol tidak pernah menyumbang arah baru.
+- **Tertukar arah pivot.** Pivot di setiap *baris* berarti membangun (semua koordinat target terpenuhi); pivot di setiap *kolom* berarti bebas (setiap vektor menyumbang arah baru). Menukar keduanya membalik kesimpulan.
+
+</KesalahanUmum>
+
+## Ringkasan
+
+- $\operatorname{Span} S$ adalah himpunan semua kombinasi linier dari $S$; $S$ membangun $V$ jika $\operatorname{Span} S = V$, yaitu setiap vektor di $V$ adalah kombinasi linier dari $S$.
+- Uji membangun memakai SPL beruas kanan umum $A\boldsymbol{k} = u$: konsisten untuk semua $u$ berarti membangun, dan itu terjadi tepat ketika bentuk eselon $A$ mempunyai pivot di setiap baris. Syarat sisa seperti $u_3 - u_1 - u_2 = 0$ berarti tidak membangun.
+- Uji bebas memakai SPL homogen $A\boldsymbol{k} = 0$: hanya solusi trivial berarti bebas linier, ada solusi tak trivial berarti bergantung linier; keduanya terbaca dari pivot di setiap kolom atau adanya kolom tanpa pivot.
+- Dari solusi tak trivial selalu bisa dikeluarkan relasi konkret, misalnya $v_1 + v_2 - v_3 = 0$ dan $2a + 0b + 1c = 0$, dan satu vektor dinyatakan sebagai kombinasi yang lain.
+- Saringan cepat: vektor nol dan kelipatan skalar selalu bergantung; $n$ vektor di $\mathbb R^m$ dengan $n > m$ selalu bergantung; $n$ vektor dengan $n < m$ tidak pernah membangun $\mathbb R^m$.
+- Bebas dan membangun tidak saling mengimplikasikan: $\{6 - x^2, 6 + x + 4x^2\}$ bebas tetapi tidak membangun $P_2$, sedangkan vektor satuan membangun sekaligus bebas. Gabungan keduanya adalah basis, dibahas pada subbab berikutnya.
+
+## Latihan
+
+Kerjakan enam soal berikut untuk menguji span, membangun, dan kebebasan linier, termasuk pola berparameter dari arsip Kuis II.
+
+<Latihan bab="03-kombinasi-pembangun-dan-basis" subbab="span-dan-kebebasan-linear" />
