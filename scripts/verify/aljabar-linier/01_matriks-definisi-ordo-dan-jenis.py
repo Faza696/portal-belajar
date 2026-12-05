@@ -23,6 +23,11 @@ def fmt(value):
     return str(value.numerator) if value.denominator == 1 else f"{value.numerator}/{value.denominator}"
 
 
+def _num(text):
+    """Ubah teks opsi PG menjadi Fraction (toleran terhadap minus unicode)."""
+    return F(str(text).strip().replace("\u2212", "-").replace("$", "").strip())
+
+
 def is_zero_matrix(m):
     return all(entry == 0 for entry in m)
 
@@ -114,10 +119,13 @@ def main():
     # --- Soal hitungan subbab ini ---
     # al-01-01-001 (pg, ordo contoh (a)): 2x3 -> opsi B; bukan hitungan.
     assert ex_a.shape == (2, 3)
-    # al-01-01-002 (isian): a_23 dari contoh (a) = 3.
+    # al-01-01-002 (pg): a_23 dari contoh (a) = 3 -> opsi B.
     assert ex_a[1, 2] == 3
-    # al-01-01-003 (benar-salah): B = E salah, karena B != E (lihat atas).
-    assert B != E
+    # al-01-01-003 (pg pernyataan): hanya opsi A yang benar.
+    assert B[0, 1] != E[0, 1]  # A benar: entri (1,2) berbeda, 3 vs 2
+    assert B.shape == E.shape and B != E  # B salah: ukuran sama belum cukup
+    assert B[0, 0] == E[0, 0]  # C salah: entri (1,1) sama, 1 = 1
+    assert all(B[i, 0] == E[i, 0] for i in range(3)) and B != E  # D salah: kolom 1 sama belum cukup
     # al-01-01-004 (pg, simetris): hanya opsi B yang simetris.
     opt_a = Matrix([[1, 2], [3, 5]])
     opt_b = Matrix([[1, 2], [2, 5]])
@@ -127,16 +135,20 @@ def main():
     assert is_symmetric_matrix(opt_b)
     assert not is_symmetric_matrix(opt_c)
     assert not is_symmetric_matrix(opt_d)
-    # al-01-01-005 (isian): a_32 dari N = [[4,1,-3],[2,0,5],[-1,6,2]] = 6.
+    # al-01-01-005 (pg): a_32 dari N = [[4,1,-3],[2,0,5],[-1,6,2]] = 6 -> opsi C.
     N = Matrix([[4, 1, -3], [2, 0, 5], [-1, 6, 2]])
     assert N[2, 1] == 6  # a_32 = 6 (baris 3, kolom 2)
 
     # --- Cek bank soal bila sudah ada ---
     expected = {
         "al-01-01-001": "B",
-        "al-01-01-002": "3",
-        "al-01-01-003": "Salah",
+        "al-01-01-002": "B",
+        "al-01-01-003": "A",
         "al-01-01-004": "B",
+        "al-01-01-005": "C",
+    }
+    numeric = {
+        "al-01-01-002": "3",
         "al-01-01-005": "6",
     }
     if BANK.exists():
@@ -153,6 +165,18 @@ def main():
                 f"jawaban {sid} di bank ({soal['jawaban']}) "
                 f"berbeda dari hitung ulang ({expected[sid]})"
             )
+            if sid in numeric:
+                assert str(soal.get("hasil")) == numeric[sid], (
+                    f"hasil {sid} di bank ({soal.get('hasil')}) "
+                    f"berbeda dari hitung ulang ({numeric[sid]})"
+                )
+                pilihan = soal.get("pilihan") or []
+                idx = ord(expected[sid]) - ord("A")
+                assert 0 <= idx < len(pilihan), f"jawaban {sid} di luar pilihan"
+                assert _num(pilihan[idx]) == F(numeric[sid]), (
+                    f"opsi jawaban {sid} ({pilihan[idx]}) "
+                    f"bukan nilai hitung ulang ({numeric[sid]})"
+                )
             checked += 1
         assert checked == len(expected), (
             f"bank hanya memuat {checked} soal subbab ini, "
@@ -171,7 +195,6 @@ def main():
         "ex-al-01-01-003": "identitas,diagonal,segitiga-atas,simetris,nol",
         "al-01-01-001": "B",
         "al-01-01-002": "3",
-        "al-01-01-003": "Salah",
         "al-01-01-004": "B",
         "al-01-01-005": "6",
     }))

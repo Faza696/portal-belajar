@@ -120,15 +120,17 @@ def compute():
     # --- Soal hitungan subbab ini ---
     # al-01-03-001: sama dengan Contoh 1 (AB dari slide P1).
     out["al-01-03-001"] = fmt_mat(ab1)
-    # al-01-03-002: tr([[1,2,3],[4,5,6],[7,8,9]]) = 1+5+9 = 15.
+    # al-01-03-002 (pg): tr([[1,2,3],[4,5,6],[7,8,9]]) = 1+5+9 = 15 -> opsi B.
     out["al-01-03-002"] = fmt(mat([[1, 2, 3], [4, 5, 6], [7, 8, 9]]).trace())
-    # al-01-03-003: pernyataan "(AB)^t = A^t B^t" adalah Salah; penyangkal:
+    # al-01-03-003 (pg pernyataan): hanya opsi B yang benar; penyangkal:
     # A=[[1,2],[3,4]], B=[[0,1],[1,0]] memberi (AB)^t != A^t B^t
     # tetapi (AB)^t == B^t A^t.
     a_s3 = mat([[1, 2], [3, 4]])
     b_s3 = mat([[0, 1], [1, 0]])
-    assert (a_s3 * b_s3).T != a_s3.T * b_s3.T
-    assert (a_s3 * b_s3).T == b_s3.T * a_s3.T
+    assert (a_s3 * b_s3).T != a_s3.T * b_s3.T  # A salah
+    assert (a_s3 * b_s3).T == b_s3.T * a_s3.T  # B benar
+    assert (a_s3 * b_s3).T != a_s3 * b_s3.T  # C salah: A tidak ditranspose
+    assert (a_s3 * b_s3).T != a_s3.T * b_s3  # D salah: B tidak ditranspose
     # al-01-03-004: entri (2,1) dari BA dengan
     # A=[[1,3],[2,0]], B=[[4,1],[5,2]]: 5*1 + 2*2 = 9.
     a_s4 = mat([[1, 3], [2, 0]])
@@ -167,10 +169,10 @@ def check_bank(results):
     # Jawaban yang diharapkan dari hitung ulang di atas.
     expected = {
         "al-01-03-001": ("pg", "C", [8, 14, -6]),
-        "al-01-03-002": ("isian", "15", [15]),
-        "al-01-03-003": ("benar-salah", "Salah", None),
+        "al-01-03-002": ("pg", "B", [15]),
+        "al-01-03-003": ("pg", "B", None),
         "al-01-03-004": ("pg", "C", [9]),
-        "al-01-03-005": ("isian", "5", [5]),
+        "al-01-03-005": ("pg", "A", [5]),
     }
     assert {s["id"] for s in soal_subbab} == set(expected), (
         "id soal di bank tidak cocok dengan yang diharapkan untuk subbab ini"
@@ -186,7 +188,7 @@ def check_bank(results):
             assert str(soal["hasil"]) == results[soal["id"]], (
                 f"{soal['id']}: hasil {soal['hasil']} != {results[soal['id']]}"
             )
-        if tipe == "pg":
+        if tipe == "pg" and angka is not None:
             idx = ord(soal["jawaban"]) - ord("A")
             assert 0 <= idx < len(soal["pilihan"]), f"{soal['id']}: huruf di luar opsi"
             assert numbers_in(soal["pilihan"][idx]) == angka, (
