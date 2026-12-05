@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import { useRef, useState, type FormEvent } from 'react';
 import { formatRupiah } from '@/config/sites';
@@ -75,8 +75,36 @@ export function OrderCard({ order, product, proofSrc, review = false, reload, on
   const [action, setAction] = useState<'approve' | 'reject'>();
   const [reason, setReason] = useState(reasons[0]);
   const [busy, setBusy] = useState(false);
-  const [result, setResult] = useState<{ status: 'approved' | 'rejected'; notice: string; code?: string }>();
+  const [result, setResult] = useState<{ status: 'approved' | 'rejected'; notice: string; code?: string; licenseId?: string }>();
   const [error, setError] = useState('');
+  async function approveDirectly() {
+    if (busy) return;
+    setAction(undefined);
+    setBusy(true);
+    setError('');
+    try {
+      const { license, emailSent } = await api<{ license: { id?: string; code: string }; emailSent: boolean }>('/api/admin/orders/' + order.id + '/approve', { reference: '' });
+      setResult({ status: 'approved', notice: emailSent ? 'Pesanan disetujui. Email dikirim.' : 'Pesanan disetujui. Pengiriman email gagal.', code: license.code, licenseId: license.id });
+      onReviewed();
+    } catch (problem) {
+      setError(message(problem));
+    } finally {
+      setBusy(false);
+    }
+  }
+  async function resendEmail(licenseId: string) {
+    if (busy) return;
+    setBusy(true);
+    setError('');
+    try {
+      const { emailSent } = await api<{ emailSent: boolean }>('/api/admin/licenses/' + licenseId + '/resend', {});
+      setResult((prev) => prev ? { ...prev, notice: emailSent ? 'Email kode akses berhasil dikirim ulang.' : 'Pengiriman ulang email gagal.' } : prev);
+    } catch (problem) {
+      setError(message(problem));
+    } finally {
+      setBusy(false);
+    }
+  }
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!action || busy) return;
@@ -102,12 +130,12 @@ export function OrderCard({ order, product, proofSrc, review = false, reload, on
   const showActions = review && order.status === 'pending';
   return <article className={styles.card}>
     <div className={styles.heading}>
-      <h2>{order.public_id} · {order.full_name}</h2>
+      <h2>{order.public_id} Â· {order.full_name}</h2>
       <span className={styles.muted}>{statusLabel[result?.status ?? order.status]}</span>
     </div>
     <dl className={styles.facts}>
       <dt>Email</dt><dd>{order.email}</dd>
-      <dt>WhatsApp</dt><dd>{order.whatsapp ?? '—'}</dd>
+      <dt>WhatsApp</dt><dd>{order.whatsapp ?? 'â€”'}</dd>
       <dt>Nominal</dt><dd>{formatRupiah(order.amount_idr)}</dd>
       <dt>Produk</dt><dd>{product}</dd>
       <dt>Diterima</dt><dd><time dateTime={order.created_at}>{displayTime(order.created_at)}</time> <span suppressHydrationWarning>({relativeTime(order.created_at)})</span></dd>
@@ -118,7 +146,7 @@ export function OrderCard({ order, product, proofSrc, review = false, reload, on
     {proofSrc ? <Proof key={proofSrc} src={proofSrc} reload={reload} /> : <p className={styles.muted}>Bukti pembayaran tidak tersedia.</p>}
     {showActions && !result && <div className={styles.review}>
       <div className={styles.actions}>
-        <button type="button" className={styles.approve} disabled={busy} aria-pressed={action === 'approve'} onClick={() => setAction('approve')}>Setujui</button>
+        <button type="button" className={styles.approve} disabled={busy} aria-pressed={action === 'approve'} onClick={approveDirectly}>{busy && !action ? 'Memproses...' : 'Setujui'}</button>
         <button type="button" className={styles.reject} disabled={busy} aria-pressed={action === 'reject'} onClick={() => setAction('reject')}>Tolak</button>
       </div>
       {action && <form className={styles.form} method="post" onSubmit={submit} key={action}>
@@ -130,14 +158,16 @@ export function OrderCard({ order, product, proofSrc, review = false, reload, on
           <label>Alasan penolakan<select value={reason} onChange={(event) => setReason(event.target.value)}>{reasons.map((option) => <option key={option}>{option}</option>)}</select></label>
           {reason === 'Lainnya' && <label>Jelaskan alasan<textarea name="reason" required maxLength={500} /></label>}
         </>}
-        <button disabled={busy} className={action === 'approve' ? styles.approve : styles.reject}>{busy ? 'Memproses…' : action === 'approve' ? 'Konfirmasi persetujuan' : 'Konfirmasi penolakan'}</button>
+        <button disabled={busy} className={action === 'approve' ? styles.approve : styles.reject}>{busy ? 'Memprosesâ€¦' : action === 'approve' ? 'Konfirmasi persetujuan' : 'Konfirmasi penolakan'}</button>
       </form>}
     </div>}
     {error && <p role="alert">{error}</p>}
     {result && <>
       <p role="status">{result.notice}</p>
       {result.code && <CodeActions code={result.code} whatsapp={order.whatsapp} siteName={siteName} loginUrl={loginUrl} />}
+        {result.licenseId && <button type="button" disabled={busy} onClick={() => resendEmail(result.licenseId!)}>{busy ? 'Mengirim...' : 'Kirim ulang email'}</button>}
       <button type="button" onClick={reload}>Muat ulang pesanan</button>
     </>}
   </article>;
 }
+
