@@ -1,0 +1,468 @@
+---
+title: "Eksplorasi grafis dan pencilan"
+description: "Meringkas data dengan lima angka, menggambar boxplot, mendeteksi pencilan dan nilai ekstrem dengan pagar IQR, dan membaca kemencengan dari bentuk boxplot."
+matkul: msp
+bab: 3
+urutan: 4
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Chapter 3.pdf hlm. 51–55, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+prasyarat: ["statistik-excel-dan-ukuran-populasi"]
+estimasi_menit: 60
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah halaman ini kamu bisa melakukan hal-hal berikut.
+
+- Menyebutkan dan menghitung ringkasan lima angka: minimum, $Q_1$, median, $Q_3$, dan maksimum.
+- Menggambar box-and-whisker plot dari ringkasan lima angka dan membaca arti setiap bagiannya.
+- Menghitung pagar dalam ($1{,}5 \times IQR$) dan pagar luar ($3 \times IQR$), lalu mengklasifikasikan suatu nilai sebagai nilai biasa, pencilan, atau nilai ekstrem.
+- Membaca kemencengan sebaran dari posisi median di dalam kotak dan panjang kedua whisker.
+
+</TujuanBelajar>
+
+## Prasyarat
+
+Pelajari [Statistik Excel dan ukuran populasi](../03-ukuran-deskriptif/statistik-excel-dan-ukuran-populasi) terlebih dahulu.
+
+Ingat: kamu sudah bisa menghitung kuartil dengan aturan posisi $(n+1)$ (subbab ukuran pemusatan dan letak) dan jangkauan antarkuartil $IQR = Q_3 - Q_1$ (subbab ukuran penyebaran dan bentuk). Halaman ini merangkai keduanya menjadi satu gambar, lalu memakai IQR sebagai penggaris untuk memutuskan apakah suatu nilai yang jauh masih wajar atau sudah menjadi pencilan.
+
+## Gambaran dan intuisi
+
+Bayangkan seorang guru memeriksa nilai kuis 12 siswanya. Sebelas nilai berkumpul antara 12 dan 52, tetapi satu nilai meloncat ke 95. Apakah nilai 95 itu sekadar siswa yang sangat siap, ataukah ia terlalu jauh sampai harus diperiksa ulang, misalnya salah ketik atau salah kunci jawaban?
+
+Pertanyaan seperti itu tidak bisa dijawab hanya dengan mean dan simpangan baku, karena satu nilai jauh ikut menggeser keduanya. Yang kamu butuhkan adalah ringkasan yang kebal terhadap nilai ujung. Dosen membuka bagian ini dengan **analisis data eksploratif** (*exploratory data analysis*, hlm. 51): lima angka yang menggambarkan penyebaran data, yaitu minimum, kuartil pertama, median, kuartil ketiga, dan maksimum. Kelima angka itu kemudian digambar menjadi **box-and-whisker plot** (hlm. 52), dan IQR dipakai untuk menggambar "pagar" yang memisahkan nilai biasa dari pencilan dan nilai ekstrem (hlm. 54).
+
+<BahasaGampang judul="Boxplot itu foto rontgen satu kumpulan data">
+
+Mean dan simpangan baku itu seperti berat badan dan tinggi badan: dua angka ringkas, tetapi kamu tidak bisa membayangkan bentuk tubuhnya. Boxplot adalah foto rontgennya. Kotaknya menunjukkan tempat 50% data tengah berkumpul, garis di dalam kotak menunjukkan mediannya, dan whisker-nya menunjukkan seberapa jauh data membentang ke kiri dan ke kanan. Dari satu gambar itu kamu langsung bisa melihat pusat, penyebaran, kemencengan, dan pencilan sekaligus.
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Pada boxplot, apa arti garis yang berada di dalam kotak?" jawaban="Median (Q2). Kotaknya membentang dari Q1 sampai Q3, dan garis di dalamnya adalah median, bukan mean. Mean tidak digambar pada boxplot dasar." judul="Cek cepat sebelum masuk rumus" />
+
+## Definisi formal
+
+<Definisi judul="Ringkasan lima angka (hlm. 51)">
+
+**Ringkasan lima angka** (*five number summary*) adalah lima angka yang menggambarkan penyebaran data:
+
+- **Minimum**: nilai terkecil.
+- **Kuartil pertama** ($Q_1$): nilai dengan 25% pengamatan lebih kecil darinya.
+- **Median** ($Q_2$): nilai tengah, dengan 50% pengamatan di bawahnya.
+- **Kuartil ketiga** ($Q_3$): nilai dengan 75% pengamatan lebih kecil darinya.
+- **Maksimum**: nilai terbesar.
+
+Kelima angka ini membagi data terurut menjadi empat ruas yang masing-masing memuat sekitar 25% pengamatan (hlm. 52): dari minimum ke $Q_1$, dari $Q_1$ ke median, dari median ke $Q_3$, dan dari $Q_3$ ke maksimum.
+
+</Definisi>
+
+<Definisi judul="Box-and-whisker plot (hlm. 52 dan 53)">
+
+**Box-and-whisker plot** (sering disingkat **boxplot**) adalah tampilan grafis dari ringkasan lima angka (hlm. 52). Bagian-bagiannya:
+
+- **Kotak** (*box*) membentang dari $Q_1$ sampai $Q_3$. Lebar kotak adalah IQR, dan kotak ini memuat 50% data di tengah.
+- **Garis di dalam kotak** adalah median ($Q_2$).
+- **Whisker** adalah garis dari ujung kotak ke nilai bukan pencilan yang terjauh di masing-masing sisi. Pada boxplot dasar tanpa deteksi pencilan (hlm. 52), whisker mencapai minimum dan maksimum.
+- **Pencilan** digambar sebagai titik terpisah di luar ujung whisker.
+
+Kotak dan garis tengahnya berada tepat di tengah-tengah kedua ujung apabila data simetris terhadap mediannya (hlm. 53). Boxplot dapat digambar dalam format vertikal maupun horizontal (hlm. 53); halaman ini memakai format horizontal.
+
+</Definisi>
+
+<Definisi judul="Pencilan dan nilai ekstrem (hlm. 54)">
+
+Jarak suatu nilai dari kotak diukur dengan satuan IQR. Dua pagar digambar di setiap sisi:
+
+- **Pagar dalam** (*inner fence*): $Q_1 - 1{,}5 \times IQR$ di sisi bawah dan $Q_3 + 1{,}5 \times IQR$ di sisi atas.
+- **Pagar luar** (*outer fence*): $Q_1 - 3 \times IQR$ di sisi bawah dan $Q_3 + 3 \times IQR$ di sisi atas.
+
+Klasifikasinya (hlm. 54):
+
+- **Pencilan** (*outlier*): nilai yang berada di luar pagar dalam tetapi masih di dalam pagar luar, yaitu $Q_1 - 3\,IQR < X < Q_1 - 1{,}5\,IQR$ di sisi bawah atau $Q_3 + 1{,}5\,IQR < X < Q_3 + 3\,IQR$ di sisi atas.
+- **Nilai ekstrem** (*extreme value*): nilai yang berada di luar pagar luar, yaitu $X < Q_1 - 3\,IQR$ atau $X > Q_3 + 3\,IQR$.
+- Nilai di dalam pagar dalam adalah nilai biasa dan menjadi ujung whisker.
+
+**Catatan tentang sumber.** Halaman 54 mencetak batas atas sebagai "$Q_1 + 1{,}5\,IQR$" dan "$Q_1 + 3\,IQR$". Itu kekeliruan cetak: batas atas harus berangkat dari kuartil atas $Q_3$, sama seperti batas bawah berangkat dari kuartil bawah $Q_1$. Halaman ini memakai $Q_3$ untuk batas atas.
+
+</Definisi>
+
+<Definisi judul="Kemencengan dari boxplot (hlm. 53 dan 55)">
+
+Bentuk boxplot memperlihatkan kemencengan sebaran (hlm. 55):
+
+- **Simetris**: median berada di tengah kotak dan kedua whisker kurang lebih sama panjang (hlm. 53).
+- **Menceng kanan** (*right-skewed*): median lebih dekat ke $Q_1$ daripada ke $Q_3$, dan whisker kanan jauh lebih panjang. Ekor data memanjang ke kanan.
+- **Menceng kiri** (*left-skewed*): median lebih dekat ke $Q_3$ daripada ke $Q_1$, dan whisker kiri jauh lebih panjang. Ekor data memanjang ke kiri.
+
+Ini sejalan dengan aturan mean melawan median dari subbab sebelumnya: sebaran menceng kanan memiliki mean lebih besar dari median, dan sebaran menceng kiri memiliki mean lebih kecil dari median.
+
+</Definisi>
+
+<KamusSimbol judul="Kamus simbol subbab ini">
+
+| Simbol | Arti | Contoh pada halaman ini |
+| --- | --- | --- |
+| $Q_1, Q_2, Q_3$ | Kuartil pertama, median, kuartil ketiga | $Q_1 = 22$, $Q_2 = 31{,}5$, $Q_3 = 45$ pada data contoh |
+| $IQR$ | $Q_3 - Q_1$, lebar kotak | $45 - 22 = 23$ pada data contoh |
+| $X$ | Nilai yang sedang diklasifikasikan | $X = 95$ adalah pencilan, bukan ekstrem |
+| $1{,}5 \times IQR$ | Jarak pagar dalam dari ujung kotak | $34{,}5$ pada data contoh |
+| $3 \times IQR$ | Jarak pagar luar dari ujung kotak | $69$ pada data contoh |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="IQR dan kedua pagar" latex={'IQR = Q_3 - Q_1; \\quad \\text{pagar dalam} = [Q_1 - 1{,}5 \\times IQR,\\ Q_3 + 1{,}5 \\times IQR]; \\quad \\text{pagar luar} = [Q_1 - 3 \\times IQR,\\ Q_3 + 3 \\times IQR]'}>
+
+$$
+\begin{aligned}
+IQR &= Q_3 - Q_1,\\[4pt]
+\text{Pagar dalam bawah} &= Q_1 - 1{,}5 \times IQR, &
+\text{Pagar dalam atas} &= Q_3 + 1{,}5 \times IQR,\\[4pt]
+\text{Pagar luar bawah} &= Q_1 - 3 \times IQR, &
+\text{Pagar luar atas} &= Q_3 + 3 \times IQR.
+\end{aligned}
+$$
+
+**Cara membaca rumus ini.** IQR adalah lebar kotak, yaitu rentang tempat 50% data tengah tinggal. Pagar dalam digambar sejauh satu setengah lebar kotak dari setiap ujung kotak: nilai yang melewatinya sudah cukup jauh dari kumpulan tengah untuk disebut pencilan. Pagar luar digambar sejauh tiga lebar kotak: nilai yang melewatinya sangat jauh, sehingga disebut ekstrem. Perhatikan bahwa pagar bawah selalu berangkat dari $Q_1$ dan pagar atas selalu berangkat dari $Q_3$. Jaraknya diukur dari ujung kotak terdekat, bukan dari median.
+
+</Rumus>
+
+<Rumus judul="Pengingat: posisi kuartil aturan dosen" latex={'\\text{posisi } Q_1 = \\frac{n+1}{4}, \\quad \\text{posisi } Q_2 = \\frac{n+1}{2}, \\quad \\text{posisi } Q_3 = \\frac{3(n+1)}{4}'}>
+
+$$
+\text{posisi } Q_1 = \frac{n+1}{4}, \qquad
+\text{posisi } Q_2 = \frac{n+1}{2}, \qquad
+\text{posisi } Q_3 = \frac{3(n+1)}{4}.
+$$
+
+**Cara membaca rumus ini.** Ini aturan posisi yang sama dari subbab ukuran pemusatan dan letak (hlm. 13). Posisi bulat diambil nilainya, posisi berakhiran setengah dirata-ratakan dua nilai pengapitnya, dan posisi lain dibulatkan ke bilangan bulat terdekat. Aturan ini perlu ditegaskan lagi di sini karena perangkat lunak lain (misalnya fungsi kuartil bawaan Excel dan numpy) memakai interpolasi yang berbeda, sehingga $Q_1$ dan $Q_3$ hasil hitungannya bisa berbeda dari aturan dosen. Untuk soal-soal pada mata kuliah ini, pakai aturan posisi $(n+1)$.
+
+</Rumus>
+
+<KapanDipakai judul="Pilih ringkasan yang tepat">
+
+- Kamu butuh gambaran cepat pusat, penyebaran, dan bentuk sekaligus → pakai ringkasan lima angka dan boxplot.
+- Kamu curiga ada nilai yang terlalu jauh → hitung pagar dalam dan pagar luar, lalu klasifikasikan nilainya.
+- Kamu ingin membandingkan bentuk dua kumpulan data → gambar boxplot keduanya pada skala yang sama dan bandingkan posisi median serta panjang whisker.
+- Datanya berbentuk lonceng dan kamu butuh persen data di dekat mean → itu wilayah aturan empiris dari subbab sebelumnya, bukan boxplot.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+1. **Urutkan data dari terkecil ke terbesar.** Semua ukuran letak dibaca dari data terurut. Tulis nomor urut 1 sampai $n$ di atas setiap nilai agar posisi kuartil mudah dibaca.
+2. **Ambil minimum dan maksimum.** Keduanya adalah nilai urutan pertama dan urutan terakhir.
+3. **Hitung posisi $Q_1$, median, dan $Q_3$.** Pakai posisi $\frac{n+1}{4}$, $\frac{n+1}{2}$, dan $\frac{3(n+1)}{4}$, lalu terapkan aturan pengambilan nilai dari hlm. 13: posisi bulat diambil nilainya, posisi berakhiran setengah dirata-ratakan dua nilai pengapitnya, posisi lain dibulatkan ke bilangan bulat terdekat.
+4. **Hitung IQR.** Kurangkan $Q_1$ dari $Q_3$. Ini lebar kotak boxplotmu.
+5. **Hitung kedua pagar.** Pagar dalam: $Q_1 - 1{,}5 \times IQR$ dan $Q_3 + 1{,}5 \times IQR$. Pagar luar: $Q_1 - 3 \times IQR$ dan $Q_3 + 3 \times IQR$. Hitung $1{,}5 \times IQR$ dan $3 \times IQR$ terlebih dahulu, baru tambahkan atau kurangkan dari ujung kotak yang benar.
+6. **Klasifikasikan setiap nilai ujung.** Nilai di dalam pagar dalam adalah nilai biasa. Nilai di antara pagar dalam dan pagar luar adalah pencilan. Nilai di luar pagar luar adalah nilai ekstrem. Whisker berhenti pada nilai biasa yang terjauh di setiap sisi.
+7. **Gambar boxplotnya.** Gambar kotak dari $Q_1$ ke $Q_3$, garis median di dalamnya, whisker ke nilai biasa terjauh, dan titik terpisah untuk setiap pencilan dan nilai ekstrem.
+8. **Baca bentuknya dan cek kewajaran.** Median di tengah kotak dan whisker seimbang berarti simetris. Median dekat $Q_1$ dengan whisker kanan panjang berarti menceng kanan. Median dekat $Q_3$ dengan whisker kiri panjang berarti menceng kiri. Cek bahwa $Q_1 \le \text{median} \le Q_3$ dan pagar bawah selalu lebih kecil dari pagar atas.
+
+## Contoh soal
+
+<Contoh judul="IQR dari ringkasan lima angka dosen" tingkat="mudah" id="ex-msp-03-04-001" hasil="27">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Contoh dosen pada hlm. 25 (dipakai ulang pada subbab ukuran penyebaran dan bentuk) memiliki ringkasan lima angka: minimum 12, $Q_1 = 30$, median 45, $Q_3 = 57$, dan maksimum 70.
+
+**Ditanya.** Lebar kotak boxplotnya, yaitu IQR, dan arti keempat ruas boxplot tersebut.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung IQR">
+
+$$
+\begin{aligned}
+IQR &= Q_3 - Q_1 &&\text{(kuartil ketiga kurangi kuartil pertama)}\\
+&= 57 - 30 &&\text{(substitusi nilai dari hlm. 25)}\\
+&= \boxed{27} &&\text{(lebar kotak)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Baca keempat ruas boxplot">
+
+Setiap ruas boxplot memuat sekitar 25% pengamatan (hlm. 52):
+
+- Dari minimum 12 ke $Q_1 = 30$: 25% nilai terbawah.
+- Dari $Q_1 = 30$ ke median 45: 25% nilai berikutnya.
+- Dari median 45 ke $Q_3 = 57$: 25% nilai berikutnya.
+- Dari $Q_3 = 57$ ke maksimum 70: 25% nilai teratas.
+
+Kotaknya sendiri, dari 30 sampai 57, memuat 50% data di tengah.
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Median 45 berada di antara $Q_1 = 30$ dan $Q_3 = 57$, sebagaimana harusnya. Jarak median ke $Q_1$ adalah $45 - 30 = 15$ dan ke $Q_3$ adalah $57 - 45 = 12$, jadi median sedikit lebih dekat ke $Q_3$. Whisker kiri membentang $30 - 12 = 18$ satuan dan whisker kanan $70 - 57 = 13$ satuan, jadi boxplot ini kurang lebih simetris dengan sedikit condong ke kiri.
+
+**Jawaban akhir.** Lebar kotaknya $IQR = \boxed{27}$, dan keempat ruas boxplot masing-masing memuat sekitar 25% pengamatan.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Ringkasan lima angka dari data mentah" tingkat="sedang" id="ex-msp-03-04-002" hasil="12, 22, 31.5, 45, 95">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Dua belas nilai kuis satu kelas (adaptasi berlabel, karena hlm. 51–55 tidak mencetak dataset mentah): 95, 28, 12, 40, 22, 52, 30, 18, 45, 25, 36, 33.
+
+**Ditanya.** Ringkasan lima angkanya dengan aturan posisi $(n+1)$ dari dosen.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Urutkan data dan beri nomor urut">
+
+Data terurutnya adalah 12, 18, 22, 25, 28, 30, 33, 36, 40, 45, 52, 95, dengan $n = 12$. Minimum adalah nilai urutan pertama, yaitu $\boxed{12}$, dan maksimum adalah nilai urutan terakhir, yaitu $\boxed{95}$.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung posisi ketiga kuartil">
+
+$$
+\begin{aligned}
+\text{posisi } Q_1 &= \frac{12+1}{4} = \frac{13}{4} = 3{,}25 &&\text{(bukan bulat, bukan setengah: bulatkan ke 3)},\\[4pt]
+\text{posisi median} &= \frac{12+1}{2} = \frac{13}{2} = 6{,}5 &&\text{(berakhiran setengah: rata-ratakan dua nilai pengapit)},\\[4pt]
+\text{posisi } Q_3 &= \frac{3(12+1)}{4} = \frac{39}{4} = 9{,}75 &&\text{(bukan bulat, bukan setengah: bulatkan ke 10)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 3 · Ambil nilai pada posisi tersebut">
+
+$$
+\begin{aligned}
+Q_1 &= \text{nilai urutan ke-3} &&\text{(Aturan 3: posisi 3,25 dibulatkan ke 3)}\\
+&= \boxed{22} &&\text{(kuartil pertama)},\\[4pt]
+\text{Median} &= \frac{30 + 33}{2} &&\text{(Aturan 2: rata-rata nilai urutan ke-6 dan ke-7)}\\
+&= \frac{63}{2} &&\text{(jumlahkan kedua nilai pengapit)}\\
+&= \boxed{31{,}5} &&\text{(median)},\\[4pt]
+Q_3 &= \text{nilai urutan ke-10} &&\text{(Aturan 3: posisi 9,75 dibulatkan ke 10)}\\
+&= \boxed{45} &&\text{(kuartil ketiga)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Urutannya masuk akal: $12 \le 22 \le 31{,}5 \le 45 \le 95$. Tiga nilai berada di bawah $Q_1 = 22$ (yaitu 12 dan 18, ditambah $Q_1$ itu sendiri sebagai batas), sesuai gagasan bahwa sekitar 25% dari 12 nilai, yaitu 3 nilai, berada pada atau di bawah $Q_1$.
+
+**Jawaban akhir.** Ringkasan lima angkanya adalah minimum $\boxed{12}$, $Q_1 = \boxed{22}$, median $\boxed{31{,}5}$, $Q_3 = \boxed{45}$, dan maksimum $\boxed{95}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Pagar pencilan dan klasifikasi nilai 95" tingkat="sedang" id="ex-msp-03-04-003" hasil="23, -12.5, 79.5, -47, 114">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Data yang sama dengan contoh sebelumnya: $Q_1 = 22$, median 31,5, $Q_3 = 45$, dan nilai terbesar 95 (adaptasi berlabel).
+
+**Ditanya.** Pagar dalam dan pagar luar menurut hlm. 54, lalu klasifikasi nilai 95: nilai biasa, pencilan, atau ekstrem?
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung IQR dan kedua jarak pagar">
+
+$$
+\begin{aligned}
+IQR &= Q_3 - Q_1 &&\text{(lebar kotak)}\\
+&= 45 - 22 &&\text{(substitusi } Q_3 \text{ dan } Q_1\text{)}\\
+&= \boxed{23} &&\text{(IQR)},\\[4pt]
+1{,}5 \times IQR &= 1{,}5 \times 23 &&\text{(jarak pagar dalam dari ujung kotak)}\\
+&= 34{,}5 &&\text{(satu setengah lebar kotak)},\\[4pt]
+3 \times IQR &= 3 \times 23 &&\text{(jarak pagar luar dari ujung kotak)}\\
+&= 69 &&\text{(tiga lebar kotak)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung keempat pagar">
+
+$$
+\begin{aligned}
+\text{Pagar dalam bawah} &= Q_1 - 1{,}5 \times IQR &&\text{(berangkat dari } Q_1\text{)}\\
+&= 22 - 34{,}5 &&\text{(kurangkan jarak pagar dalam)}\\
+&= \boxed{-12{,}5} &&\text{(pagar dalam bawah)},\\[4pt]
+\text{Pagar dalam atas} &= Q_3 + 1{,}5 \times IQR &&\text{(berangkat dari } Q_3\text{)}\\
+&= 45 + 34{,}5 &&\text{(tambahkan jarak pagar dalam)}\\
+&= \boxed{79{,}5} &&\text{(pagar dalam atas)},\\[4pt]
+\text{Pagar luar bawah} &= Q_1 - 3 \times IQR &&\text{(berangkat dari } Q_1\text{)}\\
+&= 22 - 69 &&\text{(kurangkan jarak pagar luar)}\\
+&= \boxed{-47} &&\text{(pagar luar bawah)},\\[4pt]
+\text{Pagar luar atas} &= Q_3 + 3 \times IQR &&\text{(berangkat dari } Q_3\text{)}\\
+&= 45 + 69 &&\text{(tambahkan jarak pagar luar)}\\
+&= \boxed{114} &&\text{(pagar luar atas)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 3 · Klasifikasikan nilai 95">
+
+Nilai 95 lebih besar dari pagar dalam atas 79,5, jadi ia sudah melewati pagar dalam. Tetapi 95 masih lebih kecil dari pagar luar atas 114, jadi ia belum melewati pagar luar. Menurut klasifikasi hlm. 54, nilai di antara kedua pagar itu adalah **pencilan**, bukan nilai ekstrem.
+
+Konsekuensi untuk gambarnya: whisker atas berhenti pada nilai biasa terbesar, yaitu 52, dan nilai 95 digambar sebagai titik terpisah. Di sisi bawah, semua nilai berada di atas pagar dalam bawah $-12{,}5$, jadi whisker bawah mencapai minimum 12.
+
+<Gambar src="/materi-berbayar/msp/boxplot-lima-angka-pencilan.png" alt="Boxplot horizontal data contoh adaptasi. Kotak membentang dari Q1 22 sampai Q3 45 dengan garis median 31,5. Whisker kiri mencapai minimum 12 dan whisker kanan berhenti pada 52. Garis putus-putus menunjukkan pagar dalam atas 79,5 dan pagar luar atas 114, dan titik merah pada 95 berada di antara kedua pagar itu sebagai pencilan." width={1440} height={544} caption="Boxplot data contoh. Nilai 95 berada di antara pagar dalam atas (79,5) dan pagar luar atas (114), jadi ia pencilan, bukan nilai ekstrem (hlm. 54)." />
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Pagar bawah negatif memang terlihat aneh untuk nilai kuis, tetapi itu bukan kesalahan: pagar adalah batas hitungan, bukan nilai yang harus bisa dicapai data. Artinya sederhana: tidak ada nilai bawah yang bisa menjadi pencilan pada data ini. Perhatikan juga bahwa nilai 95 tidak otomatis dibuang. Pencilan adalah tanda untuk memeriksa, bukan perintah untuk menghapus; pada cerita guru tadi, nilai 95 layak diperiksa ulang, bukan langsung dicoret.
+
+**Jawaban akhir.** $IQR = \boxed{23}$, pagar dalam $\boxed{-12{,}5}$ sampai $\boxed{79{,}5}$, dan pagar luar $\boxed{-47}$ sampai $\boxed{114}$. Nilai 95 adalah pencilan (bukan ekstrem), sehingga whisker atas berhenti pada 52.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Membaca kemencengan dari tiga boxplot" tingkat="ujian" id="ex-msp-03-04-004" hasil="10, 20, 35, 80, 160, 170">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Tiga kumpulan data adaptasi berlabel, masing-masing $n = 11$ nilai:
+
+- Data S: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110.
+- Data R: 10, 15, 20, 25, 30, 35, 45, 60, 80, 110, 160.
+- Data L: 40, 90, 120, 140, 155, 165, 175, 180, 185, 190, 200.
+
+**Ditanya.** Ringkasan lima angka Data R, apakah nilai 160 pada Data R adalah pencilan, dan bentuk kemencengan ketiga data menurut hlm. 55.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung lima angka Data R">
+
+Untuk $n = 11$, posisinya adalah $Q_1$ pada urutan ke-$\frac{12}{4} = 3$, median pada urutan ke-$\frac{12}{2} = 6$, dan $Q_3$ pada urutan ke-$\frac{36}{4} = 9$. Ketiganya bulat, jadi nilainya langsung diambil (Aturan 1):
+
+$$
+\begin{aligned}
+\text{Minimum} &= \boxed{10} &&\text{(nilai urutan pertama)},\\[4pt]
+Q_1 &= \boxed{20} &&\text{(nilai urutan ke-3)},\\[4pt]
+\text{Median} &= \boxed{35} &&\text{(nilai urutan ke-6)},\\[4pt]
+Q_3 &= \boxed{80} &&\text{(nilai urutan ke-9)},\\[4pt]
+\text{Maksimum} &= \boxed{160} &&\text{(nilai urutan terakhir)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Periksa nilai 160 dengan pagar dalam">
+
+$$
+\begin{aligned}
+IQR &= Q_3 - Q_1 &&\text{(lebar kotak Data R)}\\
+&= 80 - 20 &&\text{(substitusi } Q_3 \text{ dan } Q_1\text{)}\\
+&= 60 &&\text{(IQR)},\\[4pt]
+\text{Pagar dalam atas} &= Q_3 + 1{,}5 \times IQR &&\text{(berangkat dari } Q_3\text{)}\\
+&= 80 + 1{,}5 \times 60 &&\text{(tambahkan satu setengah lebar kotak)}\\
+&= 80 + 90 &&\text{(kalikan dulu } 1{,}5 \times 60\text{)}\\
+&= \boxed{170} &&\text{(pagar dalam atas)}.
+\end{aligned}
+$$
+
+Nilai 160 lebih kecil dari pagar dalam atas 170, jadi 160 **bukan** pencilan pada Data R, meskipun ia jauh dari kumpulan nilai kecilnya. Kotak Data R sendiri sudah lebar (IQR 60), sehingga pagarnya ikut jauh. Inilah bedanya pagar IQR dengan sekadar "terlihat jauh": pagar selalu diukur relatif terhadap penyebaran 50% data tengah.
+
+</Langkah>
+<Langkah judul="Langkah 3 · Baca bentuk ketiga data">
+
+- **Data S** memiliki lima angka 10, 30, 60, 90, 110. Median berjarak $60 - 30 = 30$ dari $Q_1$ dan $90 - 60 = 30$ dari $Q_3$, jadi median tepat di tengah kotak. Kedua whisker sama panjang ($30 - 10 = 20$ dan $110 - 90 = 20$). Data S **simetris** (hlm. 53).
+- **Data R** memiliki median berjarak $35 - 20 = 15$ dari $Q_1$ tetapi $80 - 35 = 45$ dari $Q_3$, jadi median jauh lebih dekat ke $Q_1$. Whisker kanannya membentang $160 - 80 = 80$ satuan, melawan whisker kiri $20 - 10 = 10$ satuan. Data R **menceng kanan** (hlm. 55).
+- **Data L** memiliki lima angka 40, 120, 165, 185, 200. Median berjarak $165 - 120 = 45$ dari $Q_1$ tetapi hanya $185 - 165 = 20$ dari $Q_3$, jadi median lebih dekat ke $Q_3$. Whisker kirinya membentang $120 - 40 = 80$ satuan, melawan whisker kanan $200 - 185 = 15$ satuan. Data L **menceng kiri** (hlm. 55).
+
+<Gambar src="/materi-berbayar/msp/boxplot-simetris-menceng.png" alt="Tiga boxplot horizontal pada skala yang sama. Boxplot simetris memiliki median tepat di tengah kotak dan whisker sama panjang. Boxplot menceng kanan memiliki median dekat tepi kiri kotak dan whisker kanan sangat panjang sampai 160. Boxplot menceng kiri memiliki median dekat tepi kanan kotak dan whisker kiri sangat panjang mulai dari 40." width={1440} height={672} caption="Tiga bentuk sebaran dari boxplot (hlm. 55). Perhatikan posisi garis median di dalam kotak dan sisi mana whisker yang memanjang." />
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Kesimpulan bentuknya cocok dengan aturan mean melawan median: Data R yang menceng kanan memiliki mean $\frac{590}{11} \approx 53{,}64$, lebih besar dari mediannya 35; Data L yang menceng kiri memiliki mean $\frac{1640}{11} \approx 149{,}09$, lebih kecil dari mediannya 165; Data S memiliki mean 60, sama persis dengan mediannya. Dua cara membaca yang berbeda memberi kesimpulan yang sama.
+
+**Jawaban akhir.** Lima angka Data R adalah $\boxed{10}$, $\boxed{20}$, $\boxed{35}$, $\boxed{80}$, $\boxed{160}$, dengan pagar dalam atas $\boxed{170}$, jadi 160 bukan pencilan. Data S simetris, Data R menceng kanan, dan Data L menceng kiri.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Mengira garis di dalam kotak adalah mean.** Membaca boxplot seolah garis tengahnya menunjukkan rataan data.
+
+</Salah>
+<Benar>
+
+**Garis di dalam kotak adalah median.** Boxplot adalah gambar ringkasan lima angka (hlm. 52), dan lima angka itu tidak memuat mean sama sekali. Mean memang tidak digambar pada boxplot dasar.
+
+</Benar>
+
+<Salah>
+
+**Menghitung pagar atas dari Q1.** Mengikuti cetakan hlm. 54 apa adanya, lalu menghitung pagar atas sebagai $Q_1 + 1{,}5 \times IQR$.
+
+</Salah>
+<Benar>
+
+**Pagar atas berangkat dari Q3.** Halaman 54 salah cetak pada batas atas. Pagar bawah berangkat dari kuartil bawah $Q_1$ dan pagar atas berangkat dari kuartil atas $Q_3$, karena jarak pagar diukur dari ujung kotak terdekat. Pada data contoh, pagar dalam atas yang benar adalah $45 + 34{,}5 = 79{,}5$, bukan $22 + 34{,}5 = 56{,}5$.
+
+</Benar>
+
+<Salah>
+
+**Menarik whisker sampai nilai maksimum walau ada pencilan.** Menggambar whisker atas data contoh sampai 95 karena "itu nilai terbesarnya".
+
+</Salah>
+<Benar>
+
+**Whisker berhenti pada nilai biasa terjauh.** Pada data contoh whisker atas berhenti pada 52, dan 95 digambar sebagai titik terpisah. Whisker yang ditarik sampai pencilan menyembunyikan justru informasi yang ingin ditunjukkan boxplot.
+
+</Benar>
+
+<Salah>
+
+**Menyamakan pencilan dan nilai ekstrem.** Menyebut semua nilai di luar pagar dalam sebagai "ekstrem", atau sebaliknya menyebut nilai di luar pagar luar sebagai "pencilan biasa".
+
+</Salah>
+<Benar>
+
+**Dua pagar, dua sebutan.** Di antara pagar dalam ($1{,}5 \times IQR$) dan pagar luar ($3 \times IQR$) sebutannya pencilan; di luar pagar luar sebutannya nilai ekstrem (hlm. 54). Nilai 95 pada data contoh adalah pencilan, karena $79{,}5 < 95 < 114$.
+
+</Benar>
+
+<Salah>
+
+**Membaca kemencengan terbalik.** Melihat median dekat $Q_1$ dan whisker kanan panjang, lalu menyimpulkan "menceng kiri" karena kebanyakan data berkumpul di kiri.
+
+</Salah>
+<Benar>
+
+**Nama kemencengan mengikuti arah ekornya.** Ekor yang memanjang ke kanan berarti menceng kanan, walaupun kumpulan datanya berada di kiri (hlm. 55). Cara mengingatnya: sebutan kemencengan menunjuk ke arah ekor, bukan ke arah kumpulan.
+
+</Benar>
+
+<Salah>
+
+**Menghapus pencilan begitu saja.** Membuang nilai 95 dari data karena "sudah pasti salah", lalu menghitung ulang tanpa mencatat apa pun.
+
+</Salah>
+<Benar>
+
+**Pencilan diperiksa, bukan otomatis dibuang.** Pagar IQR hanya menandai nilai yang layak diperiksa. Nilai itu bisa saja sah (siswa yang memang sangat siap) atau memang keliru (salah ketik). Keputusan membuang harus punya alasan di luar sekadar "lewat pagar", dan ringkasan lima angka tetap dilaporkan apa adanya.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Ringkasan lima angka** adalah minimum, $Q_1$, median ($Q_2$), $Q_3$, dan maksimum. Kelimanya membagi data terurut menjadi empat ruas yang masing-masing memuat sekitar 25% pengamatan.
+- **Boxplot** menggambar lima angka itu: kotak dari $Q_1$ sampai $Q_3$, garis median di dalam kotak, whisker ke nilai bukan pencilan terjauh, dan titik terpisah untuk pencilan. Formatnya boleh vertikal atau horizontal.
+- **IQR** $= Q_3 - Q_1$ adalah lebar kotak dan penggaris untuk pagar pencilan.
+- **Pagar dalam** berjarak $1{,}5 \times IQR$ dari ujung kotak; **pagar luar** berjarak $3 \times IQR$. Nilai di antara keduanya adalah **pencilan**; nilai di luar pagar luar adalah **nilai ekstrem**. Pagar bawah berangkat dari $Q_1$, pagar atas dari $Q_3$ (cetakan hlm. 54 keliru menulis $Q_1$ untuk batas atas).
+- **Kemencengan** dibaca dari posisi median dan panjang whisker: median di tengah berarti simetris, median dekat $Q_1$ dengan whisker kanan panjang berarti menceng kanan, dan median dekat $Q_3$ dengan whisker kiri panjang berarti menceng kiri.
+- Kuartil pada mata kuliah ini memakai **aturan posisi $(n+1)$** dosen; perangkat lunak lain bisa memberi $Q_1$ dan $Q_3$ yang sedikit berbeda.
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="03-ukuran-deskriptif" subbab="eksplorasi-grafis-dan-pencilan" />
