@@ -1,0 +1,186 @@
+---
+title: "Logaritma Natural"
+description: "Logaritma natural didefinisikan sebagai integral akumulasi dari 1/t: turunannya 1/x, seluruh sifat logaritma dibuktikan dari definisi itu, justifikasi integral yang menghasilkan ln nilai mutlak, dan perhitungan nilai ln dari sifat-sifatnya."
+matkul: kalkulus
+bab: 8
+urutan: 2
+gratis: false
+ujian: uas
+sumber:
+  - "materi 2.pdf hlm. 24–28"
+prasyarat: ["fungsi-invers-dan-turunannya"]
+estimasi_menit: 55
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Mendefinisikan $\ln x$ sebagai luas akumulasi $\int_1^x \frac{dt}{t}$ dan menurunkan turunannya $\frac{1}{x}$ langsung dari TDK bagian 1.
+- **Membuktikan** sifat-sifat logaritma ($\ln(xy) = \ln x + \ln y$, $\ln(x^r) = r \ln x$, $\ln 1 = 0$) dari definisi integralnya, bukan sekadar mengutipnya.
+- Menurunkan fungsi yang memuat $\ln$ dengan aturan rantai, termasuk bentuk $\ln|u|$ untuk argumen yang bisa negatif.
+- Menghitung integral yang hasilnya logaritma, khususnya pola $\int \frac{g'(x)}{g(x)}\,dx = \ln|g(x)| + C$ beserta justifikasi nilai mutlaknya.
+
+## Prasyarat
+
+Subbab 8.1 (logaritma adalah invers eksponensial — tetapi halaman ini justru membangunnya dari arah integral, jadi bekal terpenting adalah TDK dari subbab 6.2 dan aturan rantai Bab 4).
+
+## Gambaran dan intuisi
+
+Ada dua jalan menuju $\ln$, dan kalkulus memilih jalan yang jujur: karena turunan $a^x$ belum kita ketahui (ia memerlukan $\ln$ itu sendiri), logaritma didefinisikan lebih dulu sebagai **luas akumulasi di bawah kurva $\frac{1}{t}$ mulai dari 1**. Definisi ini terasa tidak lazim, tetapi ia membayar lunas: turunannya langsung jatuh dari TDK bagian 1 tanpa lingkaran setan, dan seluruh sifat logaritma yang dihafal sejak sekolah — hasil kali menjadi jumlah, pangkat menjadi kelipatan — berubah status dari hafalan menjadi teorema yang dapat dibuktikan dalam beberapa baris. Logaritma yang tumbuh sangat lambat juga menjadi masuk akal dari gambarnya: ia adalah luas di bawah kurva yang menurun menuju nol, jadi ia terus bertambah tetapi dengan laju yang terus mengecil.
+
+Sifat-sifat itu bukan hiasan: ia adalah alat hitung utama halaman ini. Nilai $\ln 8$ diperoleh tanpa kalkulator dari $\ln 2$ dengan sifat pangkat; integral $\int \frac{2x}{x^2 + 1}$ dikenali sebagai turunan-suatu-ln dengan pola pembilang-adalah-turunan-penyebut. Satu catatan jujur tentang sumber: halaman ini adalah hasil pemecahan Bab 8 sesuai Master Plan. Berkas sumbernya (`materi 2.pdf` hlm. 24–28) tersimpan sebagai gambar tanpa lapisan teks terbaca mesin, sehingga isi halaman mengikuti peta silabus dengan contoh adaptasi terverifikasi skrip, bukan salinan soal dosen.
+
+## Definisi formal
+
+<Definisi judul="Logaritma natural sebagai integral">
+
+Untuk $x > 0$, logaritma natural didefinisikan sebagai
+
+$$
+\ln x = \int_1^x \frac{dt}{t}.
+$$
+
+Akibat langsungnya dari TDK bagian 1: $\dfrac{d}{dx} \ln x = \dfrac{1}{x}$ untuk $x > 0$, dan $\ln 1 = 0$.
+
+</Definisi>
+
+Bedah definisi ini. Batas bawah 1 dipilih karena di sanalah akumulasi bernilai nol ($\ln 1 = 0$) — dan secara geometris 1 adalah titik tempat kurva $\frac{1}{t}$ bernilai 1, jangkar yang rapi. Domain $x > 0$ bukan kesepakatan melainkan keharusan: integran $\frac{1}{t}$ meledak di $t = 0$, jadi akumulasi dari 1 ke bilangan negatif akan menyeberangi ledakan itu. Untuk $0 < x < 1$ integralnya berjalan mundur dari 1 ke $x$, menghasilkan nilai negatif — cocok dengan fakta bahwa logaritma bilangan di antara 0 dan 1 memang negatif. Perhatikan juga bahwa definisi ini belum menyebut bilangan $e$ sama sekali; $e$ akan **didefinisikan** di subbab 8.3 sebagai bilangan yang logaritmanya 1, yang keberadaannya dijamin oleh Teorema Nilai Pertengahan karena $\ln$ kontinu dan tak terbatas.
+
+<KamusSimbol judul="Simbol pada halaman ini">
+
+| Simbol | Arti | Contoh |
+|---|---|---|
+| $\ln x$ | logaritma natural: luas akumulasi $\int_1^x \frac{dt}{t}$ | $\ln 1 = 0$, $\ln e = 1$ |
+| $\ln\lvert u\rvert$ | bentuk yang sah untuk argumen negatif maupun positif | turunan $\ln\lvert x\rvert$ adalah $\frac{1}{x}$ untuk $x \ne 0$ |
+| pola $\frac{g'}{g}$ | integran berbentuk turunan-penyebut per penyebut | $\frac{2x}{x^2 + 1}$ berantiturunan $\ln(x^2 + 1)$ |
+
+</KamusSimbol>
+
+## Rumus
+
+<Teorema judul="Sifat-sifat logaritma (dibuktikan dari definisi integral)">
+
+Untuk $x, y > 0$ dan $r$ rasional (kemudian real):
+
+1. $\ln(xy) = \ln x + \ln y$.
+2. $\ln\left(\frac{x}{y}\right) = \ln x - \ln y$.
+3. $\ln(x^r) = r \ln x$.
+
+**Bukti sifat 1.** Tetapkan $y$ dan pandang $F(x) = \ln(xy) - \ln x$. Turunannya: $\frac{y}{xy} - \frac{1}{x} = \frac{1}{x} - \frac{1}{x} = 0$, jadi $F$ konstan (akibat Teorema Nilai Rata-rata, seperti pada keluarga $+C$ subbab 6.1). Nilai konstanta itu dari $x = 1$: $F(1) = \ln y - \ln 1 = \ln y$. Jadi $\ln(xy) - \ln x = \ln y$. $\blacksquare$
+
+Sifat 2 mengikuti sifat 1 dengan mengganti $y$ oleh $\frac{1}{y}$ dan memakai $\ln\left(\frac{1}{y}\right) = -\ln y$ (dari $\ln\left(y \cdot \frac{1}{y}\right) = \ln 1 = 0$). Sifat 3 untuk $r = n$ bulat mengikuti sifat 1 dengan induksi, dan untuk $r$ real dibuktikan kemudian lewat definisi $x^r = e^{r \ln x}$ di subbab 8.4.
+
+</Teorema>
+
+Bedah bukti sifat 1 karena ia adalah templat pembuktian seluruh bab ini: untuk menunjukkan dua fungsi sama, tunjukkan selisihnya berturunan nol lalu evaluasi selisih itu di satu titik jangkar. Perhatikan langkah $\frac{y}{xy} = \frac{1}{x}$: turunan $\ln(xy)$ terhadap $x$ memakai aturan rantai dengan turunan dalam $y$ (konstanta terhadap $x$), dan penyederhanaan pecahannya adalah seluruh keajaibannya — turunan $\ln$ dari hasil kali tidak "merasakan" faktor $y$ sama sekali, dan itulah mengapa logaritma mengubah hasil kali menjadi jumlah.
+
+<Gambar
+  src="/images/kalkulus/ln-grafik-akumulasi.png"
+  alt="Grafik logaritma natural sebagai luas akumulasi di bawah kurva 1 per t, dengan daerah dari 1 ke e diarsir dan berlabel luas 1"
+  width={1680}
+  height={735}
+  caption="ln sebagai luas akumulasi di bawah 1/t dari 1: nol di 1, satu di e, negatif sebelum 1, dan tumbuh makin lambat sesudahnya."
+/>
+
+## Prosedur langkah demi langkah
+
+**Prosedur menurunkan fungsi logaritma.** Untuk $\frac{d}{dx} \ln(u(x))$: aturan rantai memberi $\frac{u'(x)}{u(x)}$ — "turunan isi dibagi isi". Untuk argumen yang selalu positif, $\ln(u)$ cukup; untuk argumen yang bisa negatif, tulis $\ln|u|$ dan turunannya tetap $\frac{u'}{u}$ (dibuktikan per kasus tanda di Contoh 3 dan bedah di bawah).
+
+**Prosedur mengenali integral berbentuk ln.** Bila integran adalah pecahan yang pembilangnya adalah turunan (atau kelipatan konstan dari turunan) penyebutnya, antiturunannya adalah $\ln|\text{penyebut}|$ — periksa dengan menurunkan balik sebelum menulis jawaban.
+
+## Contoh soal
+
+<Contoh id="ex-kal-08-02-001" tingkat="mudah" hasil="1">
+
+**Ide/Strategi.** Turunan logaritma berkomposisi selalu berbentuk "turunan isi dibagi isi": turunkan isi $x^2 + 1$ untuk pembilangnya, biarkan isinya sendiri sebagai penyebut, lalu evaluasi di titik yang diminta.
+
+**Diketahui.** $h(x) = \ln(x^2 + 1)$.
+
+**Ditanya.** Nilai $h'(1)$.
+
+**Langkah 1.** Aturan rantai: $h'(x) = \frac{(x^2 + 1)'}{x^2 + 1} = \frac{2x}{x^2 + 1}$. (Nilai mutlak tidak diperlukan: $x^2 + 1 > 0$ selalu.)
+
+**Langkah 2.** Evaluasi: $h'(1) = \frac{2}{1 + 1} = \frac{2}{2} = 1$.
+
+$$
+\begin{aligned}
+h'(1) &= \boxed{1} &&\text{(turunan isi dibagi isi, di } x = 1 \text{)}.
+\end{aligned}
+$$
+
+**Cek.** Di $x = 0$ rumus yang sama memberi $h'(0) = 0$ — cocok dengan grafik $\ln(x^2 + 1)$ yang mendatar di titik minimumnya $x = 0$.
+
+</Contoh>
+
+<Contoh id="ex-kal-08-02-002" tingkat="sedang" hasil="2.0794">
+
+**Ide/Strategi.** Nilai logaritma bilangan komposit tidak dihitung dari definisi integralnya, melainkan diurai dengan sifat-sifat yang baru dibuktikan: 8 adalah pangkat murni dari 2, jadi sifat pangkat mengubah soal menjadi satu kelipatan dari nilai yang diberikan.
+
+**Diketahui.** $\ln 2 \approx 0{,}6931$.
+
+**Ditanya.** Nilai $\ln 8$ sampai 4 angka desimal, tanpa kalkulator.
+
+**Langkah 1.** Urai basisnya: $8 = 2^3$.
+
+**Langkah 2.** Sifat pangkat (Teorema di halaman ini): $\ln 8 = \ln\left(2^3\right) = 3 \ln 2$.
+
+**Langkah 3.** Kalikan: $3 \times 0{,}6931 = 2{,}0794$ (dibulatkan 4 desimal; skrip verifikasi mengonfirmasi $3 \ln 2 = 2{,}07944\ldots$).
+
+$$
+\begin{aligned}
+\ln 8 &\approx \boxed{2.0794} &&\text{(sifat pangkat: } 3 \ln 2 \text{)}.
+\end{aligned}
+$$
+
+**Cek.** Konsistensi silang: $\ln 4 = 2 \ln 2 \approx 1{,}3863$ berada di antara $\ln 2$ dan $\ln 8$, dan $\ln 8 - \ln 4 = \ln 2$ sesuai sifat selisih — tangga logaritma ini naik dengan anak tangga yang sama besar, persis makna "hasil kali menjadi jumlah".
+
+</Contoh>
+
+<Contoh id="ex-kal-08-02-003" tingkat="ujian" hasil="0.6931">
+
+**Ide/Strategi.** Integran ini adalah pola $\frac{g'}{g}$ yang menyamar: pembilang $2x$ persis turunan penyebut $x^2 + 1$. Kenali polanya, tulis antiturunannya sebagai logaritma penyebut, dan nilai mutlaknya dapat dibuang karena penyebut selalu positif — justifikasi itu adalah bagian dari jawaban, bukan hiasan.
+
+**Diketahui.** Integral $\int_0^1 \frac{2x}{x^2 + 1}\,dx$.
+
+**Ditanya.** Nilainya sampai 4 angka desimal.
+
+**Langkah 1.** Periksa pola: $(x^2 + 1)' = 2x$ — persis pembilangnya. Jadi antiturunannya $\ln|x^2 + 1|$.
+
+**Langkah 2.** **Justifikasi nilai mutlak:** $x^2 + 1 \ge 1 > 0$ untuk semua $x$, jadi $|x^2 + 1| = x^2 + 1$ dan antiturunannya boleh ditulis $\ln(x^2 + 1)$. (Untuk penyebut yang bisa negatif, nilai mutlak **wajib** dipertahankan: turunan $\ln|g|$ tetap $\frac{g'}{g}$ untuk kedua tanda $g$, karena untuk $g < 0$, $\frac{d}{dx} \ln(-g) = \frac{-g'}{-g} = \frac{g'}{g}$.)
+
+**Langkah 3.** Evaluasi TDK: $\left[ \ln(x^2 + 1) \right]_0^1 = \ln 2 - \ln 1 = \ln 2 - 0 = \ln 2 \approx 0{,}6931$.
+
+$$
+\begin{aligned}
+\int_0^1 \frac{2x}{x^2 + 1}\,dx &\approx \boxed{0.6931} &&\text{(} = \ln 2 \text{, pola } g'/g \text{)}.
+\end{aligned}
+$$
+
+**Cek.** Integran pada $[0, 1]$ naik dari 0 ke 1 dengan nilai rata-rata kasar sekitar $0{,}6$–$0{,}7$ pada interval selebar 1 — hasil $0{,}6931$ berada tepat dalam kisaran itu, dan menurunkan $\ln(x^2 + 1)$ mengembalikan integrannya persis (itu Contoh 1 halaman ini).
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+- **Menulis $\ln(x + y) = \ln x + \ln y$.** Sifat jumlah berlaku untuk logaritma **hasil kali**, bukan logaritma jumlah: $\ln(x + y)$ tidak dapat diurai. Penyangkal cepat: $\ln(1 + 1) = \ln 2 \ne 0 = \ln 1 + \ln 1$.
+- **Membuang nilai mutlak tanpa justifikasi.** $\int \frac{dx}{x} = \ln|x| + C$, bukan $\ln x + C$: penyebut $x$ negatif pada separuh domainnya, dan $\ln|g|$ adalah bentuk yang turunannya benar di kedua sisi.
+- **Menurunkan $\ln(u)$ menjadi $\frac{1}{u}$ saja.** Aturan rantai menuntut faktor turunan isi: hasilnya $\frac{u'}{u}$. Lupa faktor $u'$ adalah kesalahan paling sering di subbab ini.
+- **Mengira $\ln$ didefinisikan untuk semua bilangan real.** Domainnya hanya $x > 0$; $\ln 0$ dan $\ln(-3)$ tidak terdefinisi, dan setiap persamaan logaritma harus diperiksa terhadap syarat itu.
+
+</KesalahanUmum>
+
+## Ringkasan
+
+- $\ln x$ didefinisikan sebagai $\int_1^x \frac{dt}{t}$; turunannya $\frac{1}{x}$ jatuh langsung dari TDK bagian 1.
+- Seluruh sifat logaritma dibuktikan dari definisi itu dengan templat "selisih berturunan nol + nilai jangkar".
+- Turunan $\ln(u)$ adalah $\frac{u'}{u}$; integral pola $\frac{g'}{g}$ adalah $\ln|g|$, dengan nilai mutlak yang dijustifikasi oleh pemeriksaan tanda $g$.
+- Subbab berikutnya mendefinisikan $e$ dan $\exp$ sebagai invers fungsi ini.
+
+## Latihan
+
+Kerjakan soal-soal berikut dari bank soal subbab ini. Tulis selalu pemeriksaan pola (apakah pembilang adalah turunan penyebut?) dan justifikasi nilai mutlakmu secara eksplisit.
+
+<Latihan bab="08-fungsi-invers-dan-transenden" subbab="logaritma-natural" />
