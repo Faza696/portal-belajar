@@ -112,6 +112,12 @@ def build_results():
     results["kal-06-02-005"] = fmt(val5)
     details.append(f"soal005: integral 2..0 3x^2 = {fmt(val5)}")
 
+    # kal-06-02-008 (PG baru Batch 6): integral 1..2 3x^2 dx = 7 via TDK.
+    val8 = sp.integrate(3 * x**2, (x, 1, 2))
+    assert val8 == 7
+    results["kal-06-02-008"] = fmt(val8)
+    details.append(f"soal008: integral 1..2 3x^2 = {fmt(val8)}")
+
     # Extra prose checks: constant function, additivity, linearity, average-free properties.
     assert sp.integrate(5, (x, 1, 4)) == 15  # contoh fungsi konstan outline
     assert sp.integrate(x**2, (x, 0, 1)) + sp.integrate(x**2, (x, 1, 2)) == sp.integrate(x**2, (x, 0, 2))
