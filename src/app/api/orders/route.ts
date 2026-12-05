@@ -36,7 +36,7 @@ export const POST = route(async (request) => {
     select: 'public_id,email', limit: '1',
   });
   if (existing) return json({ publicId: existing.public_id, email: existing.email });
-  await rate('order', ip, 5, 3600);
+  await rate('order', ip, 30, 3600);
   const file = form.get('proof');
   if (!(file instanceof File)) throw new HttpError(400, 'Pilih gambar bukti pembayaran.');
   const proof = await normalizeProof(file);
