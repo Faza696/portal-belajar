@@ -1,10 +1,14 @@
-import { createMDX } from 'fumadocs-mdx/next';
+﻿import { createMDX } from 'fumadocs-mdx/next';
 import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from 'next/constants.js';
 import { generateFreeRoutes } from './scripts/generate-free-routes.mjs';
 
 const config = createMDX()({
   ...(process.env.PORTAL_REVIEW_ISOLATED === '1' && { distDir: '.dev-d/review-next' }),
   reactStrictMode: true,
+  experimental: {
+    webpackMemoryOptimizations: true,
+    cpus: 1,
+  },
   outputFileTracingIncludes: {
     '/**': ['./content/*/*/soal/*.yaml', './content/*/*/soal/*.yml', './content/*/aset-berbayar/**'],
   },
