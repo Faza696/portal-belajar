@@ -35,7 +35,7 @@
 
 ## Prioritas 2 — Fokus UAS: Aljabar Linear
 
-- [ ] `aljabar-linier` | `02-ruang-vektor` | `ruang-vektor-dan-aksioma` (2.1) | Sumber: `aljabar linier/P7  9-Ruang Vektor.pdf`, `aljabar linier/14102026.pdf`
+- [x] `aljabar-linier` | `02-ruang-vektor` | `ruang-vektor-dan-aksioma` (2.1) | Sumber: `aljabar linier/P7  9-Ruang Vektor.pdf`, `aljabar linier/14102026.pdf` — Selesai
 - [ ] `aljabar-linier` | `02-ruang-vektor` | `subruang-vektor` (2.2) | Sumber: `aljabar linier/P7  9-Ruang Vektor.pdf`, `aljabar linier/21102026 .pdf`
 - [x] `aljabar-linier` | `03-kombinasi-pembangun-dan-basis` | `kombinasi-linier` (3.1) — Selesai
 - [ ] `aljabar-linier` | `03-kombinasi-pembangun-dan-basis` | `span-dan-kebebasan-linear` (3.2–3.3) | Sumber: `aljabar linier/P9. Basis dan Dimensi.pdf`, `aljabar linier/04112026.pdf`, `aljabar linier/KUIS 2 ALIN 2025 (BU ANIT).jpg`
