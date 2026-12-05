@@ -1,0 +1,401 @@
+---
+title: "Deret waktu dan mutu grafik"
+description: "Menyajikan data numerik menurut waktu dengan grafik deret waktu, menghitung perubahan absolut dan persen antarperiode, lalu menilai mutu grafik: gangguan dekorasi, basis perbandingan, kompresi sumbu, dan titik nol sumbu tegak."
+matkul: msp
+bab: 2
+urutan: 5
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Chapter 2 (1).pdf hlm. 27–35, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+prasyarat: ["penyajian-dua-variabel"]
+estimasi_menit: 45
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah halaman ini kamu bisa melakukan empat hal berikut.
+
+- Menggambar **grafik deret waktu** untuk satu variabel numerik yang diamati berurutan menurut waktu.
+- Menghitung **perubahan absolut** dan **perubahan persen** nilai variabel antara dua periode.
+- Menyebutkan **prinsip grafik yang unggul** dan memeriksa apakah sebuah grafik memenuhinya.
+- Mengenali empat **kesalahan penyajian grafik**: gangguan dekorasi (*chart junk*), tidak adanya basis relatif, kompresi sumbu tegak, dan tidak adanya titik nol pada sumbu tegak — serta menjelaskan mengapa masing-masing menyesatkan.
+
+</TujuanBelajar>
+
+<Catatan judul="Peta Bab 2 (Chapter 2 hlm. 2)">
+
+Subbab 2.1 sampai 2.4 menyajikan data pada satu saat: data kategorik, data numerik, dan dua variabel sekaligus. Subbab ini menambahkan dimensi **waktu**: satu variabel numerik yang sama diamati pada periode-periode berurutan (hlm. 27–29). Setelah itu, sumber beralih menilai **mutu** semua grafik yang sudah dipelajari: prinsip grafik yang unggul (hlm. 30) dan empat kesalahan penyajiannya (hlm. 31–34), ditutup ringkasan Bab 2 (hlm. 35). Satu hal perlu dicatat jujur sejak awal: gambar deret waktu pada hlm. 29 memakai sumbu tegak $316$–$336$ yang tidak mulai dari nol, padahal prinsip pada hlm. 30 menuntut sumbu tegak mulai dari nol. Grafik editorial pertama pada halaman ini mengikuti prinsip hlm. 30, dan grafik kedua memperlihatkan kedua pilihan sumbu itu berdampingan agar kamu bisa menilai sendiri bedanya.
+
+</Catatan>
+
+## Prasyarat
+
+Pelajari [Penyajian dua variabel](./penyajian-dua-variabel).
+
+Ingat kembali dua hal dari subbab sebelumnya. Pertama, diagram pencar memplot pasangan $(x, y)$ dari dua variabel numerik; pada deret waktu, sumbu mendatarnya bukan variabel bebas melainkan **waktu**. Kedua, persentase selalu berarti "bagian dibagi keseluruhan, dikali $100$" — pada subbab ini persen dipakai untuk menyatakan **perubahan** nilai dari satu periode ke periode berikutnya, dengan nilai awal sebagai keseluruhannya.
+
+## Gambaran dan intuisi
+
+Bayangkan kamu mengelola taman hiburan dan ingin tahu apakah jumlah pengunjungmu naik atau turun dari tahun ke tahun. Tabel angka $317$, $319$, $324$, $322$, $328$, $335$ (juta pengunjung, 2000–2005) memang bisa dibaca, tetapi polanya — naik perlahan, sempat turun pada 2003, lalu naik lagi — jauh lebih cepat terlihat kalau setiap tahun digambar sebagai satu titik dan titik-titiknya dihubungkan. Itulah **grafik deret waktu**.
+
+Sekarang bayangkan grafik yang sama digambar dengan sumbu tegak yang hanya membentang dari $316$ sampai $336$. Kenaikan $18$ juta pengunjung yang sebenarnya hanya sekitar $5{,}7\%$ tiba-tiba terlihat seperti ledakan besar. Datanya tidak berubah; yang berubah adalah cara menggambarnya. Karena itu subbab ini punya dua separuh: cara menyajikan data menurut waktu, dan cara menilai apakah sebuah grafik menyajikan data secara jujur.
+
+<KapanDipakai judul="Pilih penyajian dan periksa mutunya">
+
+- **Grafik deret waktu**: satu variabel numerik diamati pada periode berurutan; waktu pada sumbu mendatar, nilai variabel pada sumbu tegak, titik-titik dihubungkan menurut urutan waktu.
+- **Perubahan absolut**: selisih nilai akhir dan nilai awal, dalam satuan variabelnya (juta pengunjung, dolar, unit penjualan).
+- **Perubahan persen**: perubahan absolut dibagi nilai awal, dikali $100$; menjawab "seberapa besar perubahan itu dibandingkan titik awalnya".
+- **Pemeriksaan mutu grafik**: sebelum percaya pada kesan visual sebuah grafik, periksa dekorasinya, basis perbandingannya, skala sumbunya, dan titik nolnya.
+
+</KapanDipakai>
+
+<AlurVisual
+  judul="Alur Deret Waktu dan Pemeriksaan Mutu Grafik"
+  langkah={[
+    { label: "1. Plot", judul: "Grafik Deret Waktu", ringkas: "Periode pada sumbu mendatar, nilai variabel pada sumbu tegak, titik dihubungkan menurut urutan waktu.", warna: "sky" },
+    { label: "2. Ukur", judul: "Perubahan Absolut dan Persen", ringkas: "Selisih dua periode dinyatakan dalam satuan asli dan sebagai persen dari nilai awal.", warna: "teal" },
+    { label: "3. Nilai", judul: "Prinsip dan Kesalahan Grafik", ringkas: "Periksa dekorasi, basis relatif, kompresi sumbu, dan titik nol sebelum menyimpulkan dari gambar.", warna: "emerald" },
+  ]}
+/>
+
+## Definisi formal
+
+### Grafik deret waktu
+
+<Definisi judul="Grafik deret waktu (time-series plot)">
+
+**Grafik deret waktu** dipakai untuk mempelajari pola nilai sebuah variabel numerik menurut waktu (hlm. 27). Setiap nilai digambarkan sebagai satu titik dalam dua dimensi, dengan periode waktu pada sumbu mendatar $X$ dan variabel yang diamati pada sumbu tegak $Y$. Titik-titik itu kemudian dihubungkan menurut urutan waktunya, sehingga arah perubahan dari periode ke periode terlihat sebagai garis yang naik, turun, atau mendatar.
+
+Pada contoh hlm. 28, pengunjung taman hiburan di Amerika Serikat (dalam juta) dari 2000 sampai 2005 adalah:
+
+| Tahun | Nomor tahun | Pengunjung (juta) |
+| --- | ---: | ---: |
+| 2000 | 0 | 317 |
+| 2001 | 1 | 319 |
+| 2002 | 2 | 324 |
+| 2003 | 3 | 322 |
+| 2004 | 4 | 328 |
+| 2005 | 5 | 335 |
+
+Kolom "Nomor tahun" menghitung tahun sejak 2000, sehingga sumbu mendatar grafik pada hlm. 29 berlabel *Year (Since 2000)* dengan tanda $0$ sampai $6$, dan sumbu tegaknya berlabel *Attendance* dengan tanda $316$ sampai $336$.
+
+</Definisi>
+
+### Prinsip grafik yang unggul
+
+<Definisi judul="Prinsip grafik yang unggul (principles of excellent graphs)">
+
+Sumber (hlm. 30) merumuskan enam prinsip yang harus dipenuhi grafik yang baik:
+
+1. Grafik **tidak boleh mendistorsi data** — kesan visualnya harus sebanding dengan angka sebenarnya.
+2. Grafik **tidak boleh memuat hiasan yang tidak perlu**, yang kadang disebut *chart junk* (gangguan dekorasi).
+3. **Skala pada sumbu tegak harus mulai dari nol**, agar tinggi batang atau posisi titik sebanding dengan nilainya.
+4. **Semua sumbu harus diberi label dengan benar**, termasuk satuannya.
+5. Grafik **harus memuat judul**.
+6. **Grafik sesederhana mungkin** harus dipakai untuk sekumpulan data tertentu.
+
+Empat halaman berikutnya (hlm. 31–34) memperlihatkan empat cara prinsip-prinsip itu dilanggar, masing-masing dengan penyajian yang buruk dan penyajian yang baik untuk data yang sama.
+
+</Definisi>
+
+### Empat kesalahan penyajian grafik
+
+<Definisi judul="Kesalahan 1 · Gangguan dekorasi (chart junk)">
+
+**Gangguan dekorasi** adalah hiasan visual yang tidak menyampaikan data: gambar, pola, atau ornamen yang membuat grafik ramai tanpa menambah informasi (hlm. 31). Contohnya adalah upah minimum (dalam dolar) pada 1960 ($1{,}00$), 1970 ($1{,}60$), 1980 ($3{,}10$), dan 1990 ($3{,}80$) yang digambar sebagai kantong uang yang membesar. Penyajian yang buruk memakai gambar kantong uang sebagai "batang"; penyajian yang baik memakai diagram batang biasa dengan sumbu tegak $0$ sampai $4$ dolar.
+
+Bahaya piktogram semacam itu bukan hanya keramaiannya. Kalau **tinggi** gambar diskalakan sebanding dengan nilai, **luas** gambar membesar sebanding dengan kuadrat rasio tingginya, sehingga mata membaca kenaikan yang jauh lebih besar daripada kenaikan sebenarnya. Hitungannya dikerjakan pada Contoh 3 dan soal isian tingkat 3 halaman ini.
+
+</Definisi>
+
+<Definisi judul="Kesalahan 2 · Tidak ada basis relatif (no relative basis)">
+
+**Basis relatif** adalah keseluruhan yang menjadi pembanding bagi setiap kelompok (hlm. 32). Contohnya adalah banyaknya nilai A yang diterima mahasiswa tingkat pertama (*freshmen*, FR), tingkat kedua (*sophomore*, SO), tingkat ketiga (*junior*, JR), dan tingkat keempat (*senior*, SR). Penyajian yang buruk menggambar **frekuensi mentah** nilai A (sumbu $0$ sampai $300$); penyajian yang baik menggambar **persentase** nilai A pada masing-masing tingkat (sumbu $0\%$ sampai $30\%$).
+
+Frekuensi mentah menyesatkan ketika ukuran kelompoknya berbeda: tingkat dengan mahasiswa terbanyak wajar mengumpulkan nilai A terbanyak, tanpa berarti tingkat itu paling berprestasi. Persentase membagi setiap kelompok dengan totalnya sendiri — persis gagasan persen kolom pada subbab 2.4 — sehingga perbandingannya adil. Sumber mencetak kedua sumbu itu tetapi tidak mencetak angka frekuensi tiap tingkat, jadi halaman ini membahas kesalahannya secara konseptual tanpa mengarang angka kelompoknya.
+
+</Definisi>
+
+<Definisi judul="Kesalahan 3 · Kompresi sumbu tegak (compressing the vertical axis)">
+
+**Kompresi sumbu tegak** terjadi ketika skala sumbu tegak dibuat jauh lebih besar daripada rentang data, sehingga perubahan yang sebenarnya besar terlihat kecil (hlm. 33). Contohnya adalah penjualan kuartalan (*quarterly sales*, Q1–Q4): penyajian yang baik memakai sumbu tegak $0$ sampai $50$ dolar, sedangkan penyajian yang buruk memakai sumbu $0$ sampai $200$ dolar untuk data yang sama, sehingga garisnya tampak hampir mendatar.
+
+Sumber mencetak kedua rentang sumbu itu tetapi tidak mencetak nilai penjualan tiap kuartal. Untuk mengukur besarnya efek visual, Contoh 4 memakai nilai penjualan adaptasi yang dilabeli sebagai adaptasi, sedangkan rasio kompresinya ($200$ berbanding $50$) berasal persis dari sumbu yang tercetak.
+
+</Definisi>
+
+<Definisi judul="Kesalahan 4 · Tidak ada titik nol pada sumbu tegak (no zero point)">
+
+**Sumbu tegak tanpa titik nol** memotong bagian bawah skala, sehingga perubahan kecil terlihat besar (hlm. 34). Contohnya adalah penjualan bulanan (*monthly sales*) enam bulan pertama (J, F, M, A, M, J): penyajian yang buruk memakai sumbu tegak $36$ sampai $45$ dolar, sedangkan penyajian yang baik memakai sumbu yang mulai dari $0$ sampai $45$ dolar untuk data yang sama.
+
+Pada sumbu $36$–$45$, seluruh tinggi gambar hanya mewakili $9$ satuan teratas dari skala $0$–$45$, yaitu $20\%$ bagian atasnya. Akibatnya, selisih antarbulan yang kecil mengisi sebagian besar tinggi gambar dan terlihat dramatis. Sumber mencetak kedua rentang sumbu itu tetapi tidak mencetak nilai penjualan tiap bulan, jadi halaman ini mengukur efeknya dari rentang sumbunya saja. Kesalahan inilah yang juga tampak pada gambar deret waktu hlm. 29, yang sumbunya $316$–$336$; grafik editorial kedua halaman ini menggambar data yang sama dengan kedua pilihan sumbu.
+
+</Definisi>
+
+## Rumus
+
+<Rumus judul="Perubahan absolut, perubahan persen, dan rasio skala sumbu" latex={'\\Delta = y_{\\text{akhir}} - y_{\\text{awal}}, \\qquad \\%\\Delta = \\frac{y_{\\text{akhir}} - y_{\\text{awal}}}{y_{\\text{awal}}} \\times 100, \\qquad \\text{rasio kompresi} = \\frac{\\text{rentang sumbu buruk}}{\\text{rentang sumbu baik}}'}>
+
+$$
+\begin{aligned}
+\Delta &= y_{\text{akhir}} - y_{\text{awal}},\\[4pt]
+\%\Delta &= \frac{y_{\text{akhir}} - y_{\text{awal}}}{y_{\text{awal}}} \times 100,\\[4pt]
+\text{rasio kompresi} &= \frac{\text{rentang sumbu buruk}}{\text{rentang sumbu baik}}.
+\end{aligned}
+$$
+
+**Keterangan simbol dan syarat berlaku:**
+
+- $y_{\text{awal}}$ adalah nilai variabel pada periode awal dan $y_{\text{akhir}}$ nilai pada periode akhir; $\Delta$ adalah **perubahan absolut**, bersatuan sama dengan variabelnya (juta pengunjung, dolar).
+- $\%\Delta$ adalah **perubahan persen**: perubahan absolut dibagi nilai **awal** (bukan nilai akhir), dikali $100$. Penyebutnya selalu titik berangkat, karena pertanyaan yang dijawab adalah "berapa persen dari nilai awal perubahan itu".
+- Untuk piktogram yang tingginya diskalakan sebanding dengan nilai, rasio luas gambar adalah kuadrat rasio tingginya: $\text{rasio luas} = (\text{rasio tinggi})^2$. Inilah sebabnya kantong uang pada hlm. 31 terlihat membesar jauh melebihi kenaikan upahnya.
+- Rasio kompresi membandingkan rentang sumbu tegak dua penyajian untuk data yang sama; pada hlm. 33 rasio itu $200/50 = 4$, artinya perubahan yang sama hanya mengisi seperempat tinggi gambar pada penyajian yang buruk.
+
+</Rumus>
+
+## Prosedur langkah demi langkah
+
+1. **Susun tabel deret waktu.** Tulis periode pada kolom pertama (tahun 2000–2005), nomor periode bila sumbunya memakai hitungan sejak tahun awal (0–5), dan nilai variabel pada kolom berikutnya (317 sampai 335 juta pengunjung).
+2. **Plot titik dan hubungkan menurut waktu.** Letakkan periode pada sumbu mendatar dan nilai variabel pada sumbu tegak; gambar satu titik untuk setiap periode, lalu hubungkan titik-titiknya berurutan dari periode pertama sampai terakhir.
+3. **Beri judul dan label sumbu.** Judul menyebut variabel dan rentang waktunya; label sumbu tegak menyebut satuan variabel (juta pengunjung), label sumbu mendatar menyebut periodenya.
+4. **Hitung perubahan antarperiode.** Untuk dua periode yang dibandingkan, kurangkan nilai awal dari nilai akhir untuk perubahan absolut, lalu bagi hasilnya dengan nilai awal dan kalikan $100$ untuk perubahan persen.
+5. **Periksa mutu grafik sebelum menyimpulkan.** Periksa enam prinsip hlm. 30 satu per satu: apakah grafik mendistorsi data, apakah ada dekorasi yang tidak perlu, apakah sumbu tegak mulai dari nol, apakah semua sumbu berlabel, apakah ada judul, dan apakah grafiknya sudah sesederhana mungkin.
+6. **Kenali empat kesalahan khas.** Dekorasi berlebihan (hlm. 31), frekuensi mentah tanpa basis relatif (hlm. 32), sumbu tegak yang dikompresi (hlm. 33), dan sumbu tegak tanpa titik nol (hlm. 34). Untuk masing-masing, sebutkan perbaikan yang dicontohkan sumber: diagram batang polos, persentase, sumbu yang sebanding dengan data, dan sumbu yang mulai dari nol.
+
+## Contoh soal
+
+<Contoh judul="Perubahan absolut pengunjung taman hiburan 2000–2005" tingkat="mudah" id="ex-msp-02-05-001" hasil="18">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Pengunjung taman hiburan AS (juta) menurut hlm. 28: 2000 sebanyak $317$, 2001 sebanyak $319$, 2002 sebanyak $324$, 2003 sebanyak $322$, 2004 sebanyak $328$, dan 2005 sebanyak $335$.
+
+**Ditanya.** Berapa perubahan absolut jumlah pengunjung dari 2000 ke 2005, dalam juta pengunjung?
+
+</Langkah>
+<Langkah judul="Langkah 1 · Kurangkan nilai awal dari nilai akhir">
+
+Perubahan absolut adalah nilai akhir dikurangi nilai awal, karena kita ingin tahu berapa banyak pengunjung bertambah selama lima tahun itu:
+
+$$
+\begin{aligned}
+\Delta &= y_{2005} - y_{2000} &&\text{(nilai akhir dikurangi nilai awal)}\\
+  &= 335 - 317 &&\text{(masukkan nilai 2005 dan 2000)}\\
+  &= \boxed{18} &&\text{(juta pengunjung)}.
+\end{aligned}
+$$
+
+<Gambar src="/materi-berbayar/msp/deret-waktu-pengunjung.png" alt="Grafik deret waktu pengunjung taman hiburan AS 2000 sampai 2005 dalam juta: 317, 319, 324, 322, 328, dan 335. Sumbu tegak mulai dari nol sampai 360, sehingga garisnya terlihat naik perlahan dengan penurunan kecil pada 2003." width={1280} height={720} caption="Grafik deret waktu pengunjung taman hiburan AS (data hlm. 28), digambar dengan sumbu tegak mulai dari nol mengikuti prinsip hlm. 30." />
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Perubahan tahun ke tahun adalah $+2$, $+5$, $-2$, $+6$, dan $+7$ juta; jumlahnya $2 + 5 - 2 + 6 + 7 = 18$, sama dengan selisih ujung ke ujung. Satu-satunya penurunan terjadi pada 2003 ($324$ ke $322$).
+
+**Jawaban akhir.** Jumlah pengunjung bertambah $\boxed{18}$ juta dari 2000 ke 2005.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Perubahan persen pengunjung 2000–2005" tingkat="sedang" id="ex-msp-02-05-002" hasil="5.6782">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Pengunjung taman hiburan AS naik dari $317$ juta pada 2000 menjadi $335$ juta pada 2005 (hlm. 28), yaitu perubahan absolut $18$ juta.
+
+**Ditanya.** Berapa perubahan persen jumlah pengunjung dari 2000 ke 2005, sampai empat angka desimal?
+
+</Langkah>
+<Langkah judul="Langkah 1 · Bagi perubahan absolut dengan nilai awal">
+
+Perubahan persen membandingkan perubahan dengan titik berangkatnya, jadi penyebutnya adalah nilai tahun 2000:
+
+$$
+\begin{aligned}
+\%\Delta &= \frac{335 - 317}{317} \times 100 &&\text{(perubahan dibagi nilai awal 2000)}\\
+  &= \frac{18}{317} \times 100 &&\text{(perubahan absolutnya 18 juta)}\\
+  &= 0{,}056782\ldots \times 100 &&\text{(bagi 18 dengan 317)}\\
+  &= \boxed{5.6782} &&\text{(kalikan dengan 100, empat angka desimal)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Kenaikan $5{,}6782\%$ dari $317$ adalah $317 \times 0{,}056782 \approx 18{,}0$ juta, dan $317 + 18 = 335$, sesuai dengan nilai 2005. Perhatikan bahwa kenaikan $18$ juta yang terdengar besar ternyata hanya sekitar $5{,}7\%$ — kesan inilah yang hilang kalau sumbu tegak dipotong seperti pada gambar hlm. 29.
+
+**Jawaban akhir.** Jumlah pengunjung naik $\boxed{5.6782}\%$ dari 2000 ke 2005.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Kenaikan upah minimum dan distorsi piktogram chart junk" tingkat="sedang" id="ex-msp-02-05-003" hasil="280">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Upah minimum pada contoh *chart junk* hlm. 31: 1960 sebesar \$1,00, 1970 sebesar \$1,60, 1980 sebesar \$3,10, dan 1990 sebesar \$3,80. Penyajian yang buruk menggambarnya sebagai kantong uang yang membesar; penyajian yang baik memakai diagram batang dengan sumbu $0$ sampai $4$ dolar.
+
+**Ditanya.** Berapa perubahan persen upah minimum dari 1960 ke 1990?
+
+</Langkah>
+<Langkah judul="Langkah 1 · Bagi perubahan absolut dengan upah 1960">
+
+Perubahan persen memakai nilai awal (1960) sebagai penyebut:
+
+$$
+\begin{aligned}
+\%\Delta &= \frac{3{,}80 - 1{,}00}{1{,}00} \times 100 &&\text{(perubahan dibagi upah awal 1960)}\\
+  &= \frac{2{,}80}{1{,}00} \times 100 &&\text{(perubahan absolutnya 2,80 dolar)}\\
+  &= 2{,}80 \times 100 &&\text{(bagi 2,80 dengan 1,00)}\\
+  &= \boxed{280} &&\text{(kalikan dengan 100)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Upah 1990 adalah $3{,}80$ kali upah 1960, dan $1{,}00 + 2{,}80 = 3{,}80$, sesuai dengan data. Sekarang perhatikan distorsi gambarnya: kalau tinggi kantong uang diskalakan $3{,}8$ kali, luasnya membesar $3{,}8^2 = 14{,}44$ kali, sehingga mata membaca kenaikan belasan kali lipat padahal upahnya "hanya" naik $280\%$ (menjadi $3{,}8$ kali lipat). Itulah sebabnya sumber mengganti piktogram itu dengan diagram batang polos.
+
+**Jawaban akhir.** Upah minimum naik $\boxed{280}\%$ dari 1960 ke 1990.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Kompresi sumbu tegak pada penjualan kuartalan" tingkat="ujian" id="ex-msp-02-05-004" hasil="30, 7.5">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Contoh kompresi sumbu tegak hlm. 33 membandingkan penjualan kuartalan (Q1–Q4) pada sumbu tegak yang baik $0$–$50$ dolar melawan sumbu yang buruk $0$–$200$ dolar. Sumber mencetak kedua rentang sumbu itu tetapi tidak mencetak nilai penjualan tiap kuartal, jadi nilai berikut adalah **adaptasi terverifikasi**: penjualan Q1 $30$, Q2 $35$, Q3 $40$, dan Q4 $45$ dolar.
+
+**Ditanya.** Kenaikan penjualan dari Q1 ke Q4 mengisi berapa persen tinggi sumbu pada penyajian yang baik, dan berapa persen pada penyajian yang buruk?
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung kenaikan absolut dan persennya">
+
+Kenaikan dari Q1 ke Q4 adalah $45 - 30 = 15$ dolar. Dibandingkan nilai awal Q1, kenaikan itu adalah:
+
+$$
+\frac{15}{30} \times 100 = 50\%.
+$$
+
+Jadi penjualan naik $50\%$ dalam setahun — kenaikan yang besar, yang seharusnya terlihat jelas pada grafik.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Bagi kenaikan dengan rentang tiap sumbu">
+
+Besarnya kenaikan sebagai bagian dari tinggi sumbu adalah kenaikan absolut dibagi rentang sumbunya. Pada sumbu yang baik ($0$–$50$):
+
+$$
+\begin{aligned}
+\frac{15}{50} \times 100 &= 0{,}30 \times 100 &&\text{(kenaikan dibagi rentang sumbu baik)}\\
+  &= \boxed{30} &&\text{(persen tinggi sumbu)}.
+\end{aligned}
+$$
+
+Pada sumbu yang buruk ($0$–$200$):
+
+$$
+\begin{aligned}
+\frac{15}{200} \times 100 &= 0{,}075 \times 100 &&\text{(kenaikan dibagi rentang sumbu buruk)}\\
+  &= \boxed{7.5} &&\text{(persen tinggi sumbu)}.
+\end{aligned}
+$$
+
+<Gambar src="/materi-berbayar/msp/sumbu-terpotong-vs-nol.png" alt="Dua grafik deret waktu data pengunjung yang sama berdampingan. Panel kiri memakai sumbu tegak terpotong 316 sampai 336 sehingga garisnya naik curam; panel kanan memakai sumbu mulai nol sampai 360 sehingga garisnya naik perlahan." width={1600} height={720} caption="Data pengunjung yang sama (hlm. 28) pada sumbu terpotong 316–336 seperti gambar sumber hlm. 29 (kiri) dan sumbu mulai nol (kanan). Pilihan sumbu mengubah kesan tanpa mengubah data." />
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Rasio kedua rentang sumbu adalah $200/50 = 4$, dan memang $30 / 7{,}5 = 4$: kenaikan yang sama hanya mengisi seperempat tinggi gambar pada sumbu yang dikompresi. Hal yang sama terjadi pada kesalahan tanpa titik nol (hlm. 34): sumbu $36$–$45$ hanya memperlihatkan $9$ dari $45$ satuan skala, yaitu $20\%$ bagian teratasnya, sehingga perubahan kecil terlihat besar.
+
+**Jawaban akhir.** Kenaikan Q1 ke Q4 mengisi $\boxed{30}\%$ tinggi sumbu yang baik, tetapi hanya $\boxed{7.5}\%$ tinggi sumbu yang buruk.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Membaca kesan visual tanpa memeriksa sumbu.** Menyimpulkan pengunjung taman hiburan "meledak" dari gambar hlm. 29 yang sumbunya $316$–$336$, padahal kenaikannya hanya $18$ juta atau $5{,}6782\%$.
+
+</Salah>
+<Benar>
+
+**Periksa titik awal dan rentang sumbu tegak dulu.** Prinsip hlm. 30 menuntut skala sumbu tegak mulai dari nol. Sumbu $316$–$336$ hanya memperlihatkan $20$ satuan teratas, sehingga kenaikan $5{,}6782\%$ mengisi hampir seluruh tinggi gambar.
+
+</Benar>
+
+<Salah>
+
+**Menghitung perubahan persen dengan nilai akhir sebagai penyebut.** Menghitung kenaikan pengunjung sebagai $18/335 \times 100 \approx 5{,}37\%$.
+
+</Salah>
+<Benar>
+
+**Penyebut perubahan persen selalu nilai awal.** Perubahan dibandingkan dengan titik berangkatnya: $18/317 \times 100 = 5{,}6782\%$. Memakai nilai akhir menjawab pertanyaan yang berbeda ("berapa persen dari nilai akhir perubahan itu").
+
+</Benar>
+
+<Salah>
+
+**Menganggap piktogram yang membesar itu jujur karena tingginya sebanding.** Menggambar kantong uang 1990 setinggi $3{,}8$ kali kantong 1960 dan mengira pembaca akan menangkap kenaikan $3{,}8$ kali lipat.
+
+</Salah>
+<Benar>
+
+**Mata membaca luas, bukan tinggi.** Tinggi $3{,}8$ kali berarti luas $3{,}8^2 = 14{,}44$ kali, sehingga gambar menyampaikan kenaikan belasan kali lipat untuk kenaikan sebenarnya $280\%$. Pakai diagram batang polos seperti penyajian baik hlm. 31.
+
+</Benar>
+
+<Salah>
+
+**Membandingkan kelompok dengan frekuensi mentah.** Menyimpulkan tingkat mahasiswa dengan nilai A terbanyak adalah yang paling berprestasi, dari grafik frekuensi hlm. 32.
+
+</Salah>
+<Benar>
+
+**Bandingkan kelompok dengan basis relatifnya.** Bagi setiap kelompok dengan totalnya sendiri (persentase), seperti penyajian baik hlm. 32 dengan sumbu $0\%$–$30\%$. Frekuensi mentah hanya adil bila semua kelompok sama besar.
+
+</Benar>
+
+<Salah>
+
+**Memakai sumbu yang jauh lebih besar dari data "agar terlihat rapi".** Menggambar penjualan kuartalan pada sumbu $0$–$200$ sehingga kenaikan $50\%$ terlihat hampir mendatar.
+
+</Salah>
+<Benar>
+
+**Skala sumbu harus sebanding dengan rentang data.** Pada sumbu $0$–$50$ kenaikan yang sama mengisi $30\%$ tinggi gambar; pada sumbu $0$–$200$ hanya $7{,}5\%$. Kompresi sumbu (hlm. 33) menyembunyikan perubahan yang sebenarnya besar.
+
+</Benar>
+
+<Salah>
+
+**Menghubungkan titik deret waktu menurut besarnya nilai, bukan menurut waktunya.** Mengurutkan titik pengunjung dari yang terkecil ke yang terbesar agar garisnya selalu naik.
+
+</Salah>
+<Benar>
+
+**Urutan titik deret waktu adalah urutan waktu.** Titik 2003 ($322$) yang lebih rendah dari 2002 ($324$) adalah informasi — ada penurunan pada tahun itu — dan mengurutkan ulang titik akan menghapus pola waktu yang justru ingin dipelajari (hlm. 27).
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Grafik deret waktu** memplot nilai satu variabel numerik menurut waktu: periode pada sumbu mendatar, nilai pada sumbu tegak, titik dihubungkan menurut urutan waktu. Contoh hlm. 28: pengunjung taman hiburan AS 2000–2005 adalah $317$, $319$, $324$, $322$, $328$, $335$ juta.
+- **Perubahan absolut** adalah nilai akhir dikurangi nilai awal ($335 - 317 = 18$ juta); **perubahan persen** membaginya dengan nilai awal ($18/317 \times 100 = 5{,}6782\%$). Upah minimum hlm. 31 naik dari \$1,00 ke \$3,80, yaitu $280\%$.
+- **Prinsip grafik yang unggul** (hlm. 30): tidak mendistorsi data, tanpa hiasan yang tidak perlu, sumbu tegak mulai dari nol, semua sumbu berlabel, ada judul, dan sesederhana mungkin.
+- **Empat kesalahan grafik**: *chart junk* berupa piktogram yang luasnya membesar kuadrat rasio tingginya ($3{,}8^2 = 14{,}44$); frekuensi mentah tanpa basis relatif ketika ukuran kelompok berbeda; kompresi sumbu tegak ($0$–$200$ melawan $0$–$50$, rasio $4$) yang menyembunyikan perubahan; dan sumbu tanpa titik nol ($36$–$45$ hanya memperlihatkan $20\%$ teratas skala) yang membesar-besarkan perubahan kecil.
+- Ringkasan Bab 2 (hlm. 35): data kategorik disajikan dengan tabel ringkasan, diagram batang, diagram lingkaran, dan diagram Pareto; data numerik dengan data terurut, batang-daun, distribusi frekuensi, histogram, poligon, dan ogive; data klasifikasi silang dengan tabel kontingensi dan diagram batang berdampingan; serta diagram pencar dan grafik deret waktu — semuanya dengan memperhatikan do's and don'ts penyajian grafik.
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="02-penyajian-data" subbab="deret-waktu-dan-mutu-grafik" />
