@@ -1,0 +1,448 @@
+---
+title: "Kovarians, korelasi dan kombinasi linear"
+description: "Menghitung kovarians dua variabel acak, menurunkan korelasinya, lalu memakai nilai harapan dan ragam jumlah dua variabel acak untuk menilai return dan risiko portofolio."
+matkul: msp
+bab: 5
+urutan: 2
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Chapter 5.pdf hlm. 12–21, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+  - "docs/MSP_EXAM_BLUEPRINT.md §4 Bagian I.2 dan II.1 (transkrip UTS: interpretasi kovariansi dan portofolio saham X dan Y)"
+prasyarat: ["variabel-acak-diskret-nilai-harapan-dan-ragam", "hubungan-dua-variabel-dan-etika"]
+estimasi_menit: 45
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah halaman ini kamu bisa melakukan hal-hal berikut.
+
+- Menghitung kovarians $\sigma_{XY}$ dua variabel acak diskret dan menafsirkan tandanya pada return investasi, seperti soal UTS Bagian I nomor 2.
+- Menurunkan koefisien korelasi $\rho_{XY} = \sigma_{XY}/(\sigma_X \sigma_Y)$ dari kovarians dan menjelaskan kenapa korelasi lebih mudah dibandingkan daripada kovarians mentah.
+- Menghitung $E(X+Y)$, $\text{Var}(X+Y)$, dan $\sigma_{X+Y}$ dengan rumus jumlah dua variabel acak.
+- Menghitung return harapan dan risiko portofolio dua aset $E(P)$ dan $\sigma_P$ untuk bobot $w$ tertentu, seperti soal UTS Bagian II nomor 1.
+
+</TujuanBelajar>
+
+<Catatan judul="Peta Bab 5 dan posisi bab (Chapter 5 hlm. 12–21)">
+
+Subbab 5.1 berhenti pada satu variabel acak. Halaman ini memasangkan dua variabel acak yang bergerak bersama — dua dana investasi yang sama-sama dipengaruhi kondisi ekonomi — dan bertanya: apakah keduanya naik-turun bersama, dan apa akibatnya bila keduanya digabung dalam satu portofolio? Kovarians adalah alat ukur gerak bersamanya, dan rumus jumlah dua variabel acak adalah mesin hitung portofolionya.
+
+**Tag posisi bab: Pra-UTS + Fondasi Wajib UAS.** Sesuai `docs/MSP_EXAM_BLUEPRINT.md`, kovariansi dan portofolio keluar di UTS (Bagian I.2 dan II.1), dan kovariansi adalah fondasi langsung korelasi dan regresi Bab 13. Subbab 3.6 membahas kovarians *sampel* dari data; halaman ini membahas kovarians *variabel acak* dari distribusi peluang — rumus yang sama bentuknya, sumber angka yang berbeda.
+
+**Dua catatan kejujuran sumber.** Pertama, koefisien korelasi $\rho_{XY}$ **tidak tampil di deck** Chapter 5 (deck hanya memberi kovarians $\sigma_{XY}$); korelasi pada halaman ini adalah **turunan** $\rho_{XY} = \sigma_{XY}/(\sigma_X \sigma_Y)$ dan dilabeli sebagai turunan. Kedua, deck hlm. 21 menulis $\sigma_Y = 193{,}21$, padahal perhitungan hlm. 16 memberi $193{,}71$; salah cetak itu ikut menggeser $\sigma_P$ deck menjadi $133{,}04$. Halaman ini memakai nilai terkoreksi $\sigma_Y = 193{,}71$ dan $\sigma_P = 133{,}30$, dengan catatan transparan pada contohnya.
+
+</Catatan>
+
+## Prasyarat
+
+Pelajari [Variabel acak diskret, nilai harapan dan ragam](../05-sebaran-diskret/variabel-acak-diskret-nilai-harapan-dan-ragam) dan [Hubungan dua variabel dan etika](../03-ukuran-deskriptif/hubungan-dua-variabel-dan-etika) terlebih dahulu.
+
+Ingat: dari 5.1 kamu membawa $E(X)$, $\sigma^2$, dan $\sigma$ untuk satu variabel acak. Dari 3.6 kamu membawa gagasan kovarians sampel: rata-rata hasil kali simpangan dua variabel dari rata-ratanya. Halaman ini memakai gagasan yang sama, tetapi simpangannya ditimbang dengan *peluang kondisi* dari distribusi, bukan dengan frekuensi data.
+
+## Gambaran dan intuisi
+
+Bayangkan dua dana investasi. Dana Pasif bergerak tenang: rugi kecil saat resesi, untung sedang saat ekonomi mengembang. Dana Agresif bergerak liar: rugi besar saat resesi, untung besar saat ekspansi. Keduanya digerakkan oleh kondisi ekonomi yang sama, jadi ketika yang satu naik, yang lain cenderung ikut naik.
+
+Pertanyaan investornya bukan sekadar "dana mana yang rata-ratanya lebih besar", melainkan "bila saya menggabungkan keduanya, berapa return gabungannya dan seberapa besar risikonya?" Jawabannya bergantung pada gerak bersama kedua dana: bila keduanya selalu searah, menggabungkannya tidak menenangkan risiko; bila keduanya berlawanan arah, yang satu bisa menutup kerugian yang lain. Kovarians adalah angka yang mengukur gerak bersama itu, dan tandanya — positif, negatif, nol — adalah inti soal UTS Bagian I nomor 2.
+
+<BahasaGampang judul="Kovarians itu pengukur apakah dua hal bergerak beriringan">
+
+Setiap kali $X$ berada di atas rata-ratanya, apakah $Y$ juga cenderung di atas rata-ratanya? Bila ya, hasil kali kedua simpangannya positif dan kovariansnya positif. Bila $X$ di atas rata-rata justru saat $Y$ di bawah rata-ratanya, hasil kalinya negatif. Kovarians merata-ratakan hasil kali itu dengan bobot peluang tiap kondisi.
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Dana X dan dana Y selalu naik bersama saat ekonomi mengembang dan turun bersama saat resesi. Tanda apa yang kamu harapkan untuk kovariansnya?" jawaban="Positif. Pada tiap kondisi, simpangan X dan Y dari rata-rata masing-masing bertanda sama, sehingga hasil kalinya positif dan rata-rata tertimbangnya positif (hlm. 12 dan 17)." judul="Cek cepat sebelum masuk rumus" />
+
+## Definisi formal
+
+<Definisi judul="Kovarians dua variabel acak (hlm. 12–13)">
+
+**Kovarians** mengukur kekuatan hubungan linear antara dua variabel acak numerik $X$ dan $Y$:
+
+$$
+\sigma_{XY} = \sum_{i=1}^{N} [X_i - E(X)] \, [Y_i - E(Y)] \, P(X_i Y_i).
+$$
+
+Kovarians positif menunjukkan hubungan positif (kedua variabel cenderung bergerak searah), kovarians negatif menunjukkan hubungan negatif (bergerak berlawanan arah). Di sini $P(X_i Y_i)$ adalah peluang terjadinya kondisi yang menghasilkan pasangan nilai $(X_i, Y_i)$.
+
+</Definisi>
+
+<Definisi judul="Korelasi sebagai turunan kovarians (turunan — tidak tampil di deck)">
+
+**Koefisien korelasi** $\rho_{XY}$ adalah kovarians yang dinormalkan oleh simpangan baku kedua variabel:
+
+$$
+\rho_{XY} = \frac{\sigma_{XY}}{\sigma_X \, \sigma_Y}.
+$$
+
+Rumus ini **tidak ada di deck Chapter 5**; ia diturunkan dari kovarians deck dengan membagi satuan kovarians (satuan $X$ kali satuan $Y$) oleh $\sigma_X \sigma_Y$ yang bersatuan sama, sehingga hasilnya tak bersatuan dan selalu berada di antara $-1$ dan $1$. Halaman ini melabelinya sebagai turunan agar tidak dikira kutipan deck.
+
+</Definisi>
+
+<KamusSimbol judul="Kamus simbol subbab ini">
+
+| Simbol | Arti | Contoh pada halaman ini |
+| --- | --- | --- |
+| $\sigma_{XY}$ | Kovarians $X$ dan $Y$ | $8250$ untuk dua dana (hlm. 17) |
+| $\rho_{XY}$ | Korelasi $X$ dan $Y$ (turunan) | $0{,}9835$ untuk dua dana |
+| $X + Y$ | Jumlah dua variabel acak | Return gabungan dua dana |
+| $w$ | Bobot aset $X$ dalam portofolio | $0{,}4$ (hlm. 21) |
+| $E(P)$, $\sigma_P$ | Return harapan dan risiko portofolio | $77$ dan $133{,}30$ (terkoreksi) |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Nilai harapan dan ragam jumlah dua variabel acak (hlm. 18)" latex={'E(X+Y) = E(X) + E(Y), \\qquad \\text{Var}(X+Y) = \\sigma_X^2 + \\sigma_Y^2 + 2\\sigma_{XY}'}>
+
+$$
+\begin{aligned}
+E(X + Y) &= E(X) + E(Y),\\[4pt]
+\text{Var}(X + Y) &= \sigma_{X+Y}^2 = \sigma_X^2 + \sigma_Y^2 + 2\sigma_{XY},\\[4pt]
+\sigma_{X+Y} &= \sqrt{\sigma_{X+Y}^2}.
+\end{aligned}
+$$
+
+**Cara membaca rumus ini.** Rata-rata jumlah selalu sama dengan jumlah rata-rata — kovarians tidak ikut campur. Ragam jumlah berbeda: selain ragam masing-masing, ada suku $2\sigma_{XY}$ yang bisa memperbesar atau memperkecil totalnya. Kovarians positif berarti kedua variabel berayun searah, sehingga ayunan jumlahnya membesar; kovarians negatif berarti ayunannya saling meniadakan sebagian, sehingga jumlahnya lebih tenang. Suku inilah alasan diversifikasi bekerja.
+
+</Rumus>
+
+<Rumus judul="Return dan risiko portofolio dua aset (hlm. 20)" latex={'E(P) = w E(X) + (1-w) E(Y), \\qquad \\sigma_P = \\sqrt{w^2 \\sigma_X^2 + (1-w)^2 \\sigma_Y^2 + 2w(1-w)\\sigma_{XY}}'}>
+
+$$
+\begin{aligned}
+E(P) &= w \, E(X) + (1 - w) \, E(Y),\\[4pt]
+\sigma_P &= \sqrt{w^2 \sigma_X^2 + (1 - w)^2 \sigma_Y^2 + 2w(1 - w) \sigma_{XY}}.
+\end{aligned}
+$$
+
+**Cara membaca rumus ini.** Portofolio adalah jumlah tertimbang $P = wX + (1-w)Y$, dengan $w$ porsi nilai portofolio pada aset $X$. Return harapannya adalah rata-rata tertimbang return kedua aset. Risikonya mengikuti rumus ragam jumlah dengan bobot: tiap ragam dikali kuadrat bobotnya, dan suku kovarians dikali $2w(1-w)$. Tujuan investasi menurut deck (hlm. 19) adalah memaksimalkan return (rata-rata) sambil meminimalkan risiko (simpangan baku) — kedua rumus ini adalah alat menimbangnya.
+
+</Rumus>
+
+<KapanDipakai judul="Sinyal kata kunci di soal">
+
+- Frasa **"bergerak bersama"**, **"naik-turun bersama"**, atau tabel **kondisi bersama** dua variabel berarti kovarians.
+- Kata **"gabungan"**, **"total"**, atau **"jumlah"** dua variabel acak berarti rumus $E(X+Y)$ dan $\text{Var}(X+Y)$ — jangan lupa suku $2\sigma_{XY}$.
+- Kata **"portofolio"** dengan **bobot/porsi** berarti rumus $E(P)$ dan $\sigma_P$ dengan $w$ dan $1-w$.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+1. **Hitung $E(X)$ dan $E(Y)$ lebih dulu.** Kenapa: kovarians dan ragam sama-sama mengukur simpangan dari rata-rata, jadi rata-ratanya harus ada sebelum apa pun.
+2. **Hitung $\sigma_X$ dan $\sigma_Y$.** Kenapa: keduanya dibutuhkan untuk korelasi turunan dan untuk rumus ragam jumlah.
+3. **Hitung kovarians per kondisi.** Untuk tiap kondisi, kalikan simpangan $X$ dengan simpangan $Y$, timbang dengan peluang kondisi itu, lalu jumlahkan. Kenapa: tanda tiap suku menunjukkan apakah kedua variabel searah pada kondisi tersebut.
+4. **Turunkan korelasi bila diminta.** Bagi kovarians dengan $\sigma_X \sigma_Y$. Kenapa: korelasi tak bersatuan sehingga kekuatan hubungan bisa dibandingkan antar pasangan variabel yang satuannya berbeda.
+5. **Untuk jumlah atau portofolio, pakai rumus jumlahnya.** Rata-rata dijumlahkan (tertimbang bila portofolio); ragam dijumlahkan ditambah suku kovariansnya. Kenapa: mengabaikan suku $2\sigma_{XY}$ berarti mengasumsikan kedua variabel tidak berhubungan, yang justru sedang diukur.
+
+## Contoh soal
+
+<Contoh judul="Investment Returns: rata-rata dua dana" tingkat="mudah" id="ex-msp-05-02-001" hasil="50, 95">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Return per \$1000 untuk dua dana pada tiga kondisi ekonomi (hlm. 14): resesi berpeluang $0{,}2$ dengan $X = -25$, $Y = -200$; ekonomi stabil berpeluang $0{,}5$ dengan $X = 50$, $Y = 60$; ekonomi mengembang berpeluang $0{,}3$ dengan $X = 100$, $Y = 350$. $X$ adalah Dana Pasif dan $Y$ Dana Agresif.
+
+**Ditanya.** $E(X)$ dan $E(Y)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Ini nilai harapan 5.1 yang dipakai dua kali, sekali untuk tiap dana, dengan peluang kondisi yang sama sebagai bobot. Rata-rata inilah titik acuan untuk simpangan baku dan kovarians berikutnya.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Timbang return tiap dana dengan peluang kondisinya">
+
+$$
+\begin{aligned}
+E(X) &= (-25)(0{,}2) + (50)(0{,}5) + (100)(0{,}3) &&\text{(nilai harapan Dana Pasif)}\\
+&= -5 + 25 + 30 &&\text{(kalikan tiap pasangan)}\\
+&= \boxed{50} &&\text{(rata-rata return X per \$1000, hlm. 15)},\\[4pt]
+E(Y) &= (-200)(0{,}2) + (60)(0{,}5) + (350)(0{,}3) &&\text{(nilai harapan Dana Agresif)}\\
+&= -40 + 30 + 105 &&\text{(kalikan tiap pasangan)}\\
+&= \boxed{95} &&\text{(rata-rata return Y per \$1000, hlm. 15)}.
+\end{aligned}
+$$
+
+Tafsiran dosen (hlm. 15): Dana X rata-rata memberi return $50$ dan Dana Y rata-rata $95$ per \$1000 yang diinvestasikan.
+
+<Gambar src="/materi-berbayar/msp/kovarians-portofolio.png" alt="Diagram batang return Dana Pasif X dan Dana Agresif Y pada tiga kondisi: resesi (-25, -200), stabil (50, 60), ekspansi (100, 350)." width={1280} height={640} caption="Investment Returns (hlm. 14): kedua dana turun bersama saat resesi dan naik bersama saat ekspansi — gerak bersama yang diukur kovarians." />
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Peluang kondisi berjumlah $0{,}2 + 0{,}5 + 0{,}3 = 1{,}0$, dan kedua rata-rata berada di dalam rentang return masing-masing dana.
+
+**Jawaban akhir.** $E(X) = \boxed{50}$ dan $E(Y) = \boxed{95}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Simpangan baku dan kovarians dua dana" tingkat="sedang" id="ex-msp-05-02-002" hasil="43.3013, 193.7137, 8250">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Data Investment Returns yang sama, dengan $E(X) = 50$ dan $E(Y) = 95$ dari contoh sebelumnya.
+
+**Ditanya.** $\sigma_X$, $\sigma_Y$, dan $\sigma_{XY}$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Simpangan baku memakai rumus ragam 5.1 untuk tiap dana. Kovarians memakai gagasan yang sama tetapi hasil kali *kedua* simpangan pada kondisi yang sama: simpangan $X$ dikali simpangan $Y$, ditimbang peluang kondisinya.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung simpangan baku tiap dana">
+
+$$
+\begin{aligned}
+\sigma_X^2 &= (-25 - 50)^2 (0{,}2) + (50 - 50)^2 (0{,}5) + (100 - 50)^2 (0{,}3) &&\text{(ragam Dana Pasif)}\\
+&= (5625)(0{,}2) + (0)(0{,}5) + (2500)(0{,}3) &&\text{(kuadratkan jarak dari 50)}\\
+&= 1125 + 0 + 750 = 1875 &&\text{(timbang dan jumlahkan)},\\[4pt]
+\sigma_X &= \sqrt{1875} = \boxed{43{,}3013} &&\text{(simpangan baku X, hlm. 16)},\\[6pt]
+\sigma_Y^2 &= (-200 - 95)^2 (0{,}2) + (60 - 95)^2 (0{,}5) + (350 - 95)^2 (0{,}3) &&\text{(ragam Dana Agresif)}\\
+&= (87025)(0{,}2) + (1225)(0{,}5) + (65025)(0{,}3) &&\text{(kuadratkan jarak dari 95)}\\
+&= 17405 + 612{,}5 + 19507{,}5 = 37525 &&\text{(timbang dan jumlahkan)},\\[4pt]
+\sigma_Y &= \sqrt{37525} = \boxed{193{,}7137} &&\text{(simpangan baku Y, hlm. 16)}.
+\end{aligned}
+$$
+
+Tafsiran dosen (hlm. 16): Dana Y rata-ratanya lebih tinggi, tetapi jauh lebih bervariasi dan peluang ruginya lebih besar.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung kovariansnya">
+
+$$
+\begin{aligned}
+\sigma_{XY} &= (-25 - 50)(-200 - 95)(0{,}2) + (50 - 50)(60 - 95)(0{,}5) + (100 - 50)(350 - 95)(0{,}3) &&\text{(rumus kovarians, hlm. 13)}\\
+&= (-75)(-295)(0{,}2) + (0)(-35)(0{,}5) + (50)(255)(0{,}3) &&\text{(simpangan kedua dana per kondisi)}\\
+&= 4425 + 0 + 3825 &&\text{(kalikan dan timbang)}\\
+&= \boxed{8250} &&\text{(kovarians, hlm. 17)}.
+\end{aligned}
+$$
+
+Kovariansnya besar dan positif: kedua dana berhubungan positif dan cenderung naik-turun bersama (hlm. 17). Sebagai turunan (tidak tampil di deck), korelasinya adalah $\rho_{XY} = 8250 / (43{,}3013 \times 193{,}7137) = 0{,}9835$, sangat dekat ke 1.
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** $\sigma_Y = 193{,}7137$ dibulatkan menjadi $193{,}71$, persis angka hlm. 16 deck; angka $193{,}21$ pada hlm. 21 adalah salah cetak (lihat contoh berikutnya). Korelasi turunan $0{,}9835$ berada di antara $-1$ dan $1$.
+
+**Jawaban akhir.** $\sigma_X = \boxed{43{,}3013}$, $\sigma_Y = \boxed{193{,}7137}$, $\sigma_{XY} = \boxed{8250}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Portofolio 40% Dana X dan 60% Dana Y (terkoreksi)" tingkat="ujian" id="ex-msp-05-02-003" hasil="77, 133.3004">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Ringkasan dua dana dari contoh sebelumnya: $E(X) = 50$, $\sigma_X = 43{,}3013$; $E(Y) = 95$, $\sigma_Y = 193{,}7137$; $\sigma_{XY} = 8250$. Portofolio menempatkan $w = 0{,}4$ pada Dana X dan $0{,}6$ pada Dana Y (hlm. 21).
+
+**Ditanya.** $E(P)$ dan $\sigma_P$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Portofolio adalah jumlah tertimbang, jadi pakai rumus portofolio hlm. 20: return harapan adalah rata-rata tertimbang, risiko adalah akar ragam tertimbang termasuk suku kovarians $2w(1-w)\sigma_{XY}$. Deck hlm. 21 menulis $\sigma_Y = 193{,}21$ — salah cetak terhadap hlm. 16 — sehingga $\sigma_P$ deck $133{,}04$ ikut bergeser; di sini dipakai $\sigma_Y$ terkoreksi.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung return harapan portofolio">
+
+$$
+\begin{aligned}
+E(P) &= w \, E(X) + (1 - w) \, E(Y) &&\text{(return portofolio, hlm. 20)}\\
+&= (0{,}4)(50) + (0{,}6)(95) &&\text{(substitusi bobot dan rata-rata)}\\
+&= 20 + 57 &&\text{(kalikan tiap pasangan)}\\
+&= \boxed{77} &&\text{(return harapan per \$1000, hlm. 21)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung risiko portofolio">
+
+$$
+\begin{aligned}
+\sigma_P^2 &= w^2 \sigma_X^2 + (1-w)^2 \sigma_Y^2 + 2w(1-w)\sigma_{XY} &&\text{(ragam portofolio, hlm. 20)}\\
+&= (0{,}4)^2 (1875) + (0{,}6)^2 (37525) + 2(0{,}4)(0{,}6)(8250) &&\text{(substitusi ragam dan kovarians)}\\
+&= 300 + 13509 + 3960 &&\text{(hitung ketiga suku)}\\
+&= 17769 &&\text{(ragam portofolio)},\\[4pt]
+\sigma_P &= \sqrt{17769} = \boxed{133{,}3004} &&\text{(risiko portofolio, terkoreksi)}.
+\end{aligned}
+$$
+
+**Catatan koreksi deck.** Deck hlm. 21 menulis $\sigma_Y = 193{,}21$ dan memperoleh $\sigma_P = 133{,}04$. Nilai yang konsisten dengan perhitungan hlm. 16 adalah $\sigma_Y = \sqrt{37525} = 193{,}7137$, yang memberi $\sigma_P = 133{,}3004$. Selisihnya kecil, tetapi halaman ini memakai nilai terkoreksi agar seluruh rantai hitungan konsisten.
+
+<Gambar src="/materi-berbayar/msp/ragam-jumlah-korelasi.png" alt="Kurva simpangan baku jumlah X+Y terhadap korelasi rho dari -1 sampai 1, dengan titik contoh deck pada rho 0,9835 dan sigma 236,43." width={1280} height={640} caption="Simpangan baku jumlah membesar saat korelasi (turunan) mendekati 1: dua variabel yang searah tidak saling menenangkan." />
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Return portofolio $77$ berada di antara return kedua dana ($50$ dan $95$), persis catatan dosen di hlm. 21; risikonya $133{,}30$ juga di antara $43{,}30$ dan $193{,}71$, lebih dekat ke Dana Y karena bobotnya lebih besar dan korelasinya sangat positif.
+
+**Jawaban akhir.** $E(P) = \boxed{77}$ dan $\sigma_P = \boxed{133{,}3004}$ (terkoreksi dari $133{,}04$ pada deck).
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Mengabaikan suku kovarians pada ragam jumlah.** Menghitung $\text{Var}(X+Y) = \sigma_X^2 + \sigma_Y^2$ untuk dua dana yang jelas bergerak bersama.
+
+</Salah>
+<Benar>
+
+**Ragam jumlah memuat $2\sigma_{XY}$.** Untuk dua dana deck, $\text{Var}(X+Y) = 1875 + 37525 + 2(8250) = 55900$, bukan $39400$; suku kovariansnya justru suku terbesar kedua.
+
+</Benar>
+
+<Salah>
+
+**Menafsirkan besar kovarians sebagai kekuatan hubungan.** Menyebut hubungan dua dana "sangat kuat" hanya karena kovariansnya 8250, angka yang besar.
+
+</Salah>
+<Benar>
+
+**Besar kovarians bergantung pada satuan.** Kovarians bersatuan hasil kali satuan $X$ dan $Y$, jadi 8250 tidak bisa dibandingkan dengan kovarians pasangan lain. Kekuatan hubungan dibaca dari korelasi turunannya, $\rho_{XY} = 0{,}9835$, yang tak bersatuan dan terbatas antara $-1$ dan $1$.
+
+</Benar>
+
+<Salah>
+
+**Mengira kovarians nol berarti kedua variabel independen.** Menyimpulkan tidak ada hubungan apa pun bila $\sigma_{XY} = 0$.
+
+</Salah>
+<Benar>
+
+**Kovarians nol hanya berarti tidak ada hubungan *linear* rata-rata.** Ia tidak menjamin independensi; hubungan melengkung bisa berkovarians nol. Deck mendefinisikan kovarians sebagai pengukur hubungan linear (hlm. 12).
+
+</Benar>
+
+<Salah>
+
+**Menyalin $\sigma_Y = 193{,}21$ dan $\sigma_P = 133{,}04$ dari hlm. 21 tanpa memeriksa.** Mengutip keduanya sebagai jawaban akhir.
+
+</Salah>
+<Benar>
+
+**Periksa konsistensi antar halaman deck.** Hlm. 16 menghitung $\sigma_Y = 193{,}71$ dari ragam $37525$; angka hlm. 21 adalah salah cetak. Nilai terkoreksinya $\sigma_P = 133{,}3004$, dan koreksinya dinyatakan terbuka pada contoh.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Tag posisi bab: Pra-UTS + Fondasi Wajib UAS.** Kovariansi dan portofolio keluar di UTS; kovariansi adalah fondasi korelasi dan regresi Bab 13.
+- **Kovarians**: $\sigma_{XY} = \sum [X_i - E(X)][Y_i - E(Y)] P(X_i Y_i)$; tandanya menunjukkan arah gerak bersama (hlm. 12–13).
+- **Korelasi (turunan)**: $\rho_{XY} = \sigma_{XY}/(\sigma_X \sigma_Y)$, tak bersatuan, antara $-1$ dan $1$; tidak tampil di deck.
+- **Jumlah dua variabel acak**: $E(X+Y) = E(X) + E(Y)$ dan $\text{Var}(X+Y) = \sigma_X^2 + \sigma_Y^2 + 2\sigma_{XY}$ (hlm. 18).
+- **Portofolio**: $E(P) = wE(X) + (1-w)E(Y)$ dan $\sigma_P = \sqrt{w^2\sigma_X^2 + (1-w)^2\sigma_Y^2 + 2w(1-w)\sigma_{XY}}$ (hlm. 20); contoh deck terkoreksi memberi $E(P) = 77$, $\sigma_P = 133{,}3004$.
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="05-sebaran-diskret" subbab="kovarians-korelasi-dan-kombinasi-linear" />
+
+Latihan berikut meniru gaya soal dosen menurut `docs/MSP_EXAM_BLUEPRINT.md`: **Bagian I** menguji alasan dan interpretasi bisnis (esai), **Bagian II** adalah studi kasus hitungan bertahap. Kerjakan dulu sendiri, lalu buka kunci pembahasannya.
+
+<Contoh judul="Bagian I · Interpretasi tanda kovarians pada return investasi (soal UTS Bagian I.2)" tingkat="ujian" id="ex-msp-05-02-004" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Soal UTS Bagian I nomor 2 meminta interpretasi makna $\text{Cov} > 0$, $\text{Cov} < 0$, dan $\text{Cov} = 0$ pada return investasi.
+
+**Ditanya.** Jelaskan makna ketiga tanda itu untuk keputusan portofolio.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Hubungkan tanda kovarians dengan gerak bersama kedua return terhadap rata-rata masing-masing, lalu dengan suku $2\sigma_{XY}$ pada ragam jumlah: tanda itulah yang menentukan apakah menggabungkan dua aset menenangkan atau justru menggelembungkan risiko.
+
+</Langkah>
+<Langkah judul="Jawab · Tanda kovarians adalah arah gerak bersama">
+
+$\text{Cov} > 0$ berarti kedua return cenderung berada di sisi yang sama dari rata-ratanya: saat yang satu di atas rata-rata, yang lain juga cenderung di atas rata-rata. Menggabungkan keduanya tidak banyak menenangkan risiko, karena ayunannya searah — contohnya dua dana deck dengan kovarians $8250$.
+
+$\text{Cov} < 0$ berarti kedua return cenderung berlawanan: saat yang satu di atas rata-rata, yang lain cenderung di bawahnya. Inilah bahan diversifikasi yang dicari investor, karena suku $2\sigma_{XY}$ pada ragam jumlah menjadi negatif dan mengecilkan risiko gabungan.
+
+$\text{Cov} = 0$ berarti tidak ada kecenderungan linear yang sistematis di antara keduanya: mengetahui return yang satu tidak memberi petunjuk linear tentang return yang lain. Risiko gabungannya adalah jumlah ragam masing-masing, tanpa bonus maupun hukuman dari gerak bersama.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian I · Kenapa kovarians 8250 tidak bisa langsung disebut hubungan yang kuat?" tingkat="ujian" id="ex-msp-05-02-005" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Kovarians dua dana deck adalah $8250$, sedangkan kovarians portofolio saham pada soal UTS Bagian II.1 adalah $-4$.
+
+**Ditanya.** Kenapa kedua angka itu tidak bisa dibandingkan langsung untuk menyimpulkan hubungan mana yang lebih kuat?
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Perhatikan satuan kedua kovarians: yang pertama dalam dolar kuadrat per \$1000, yang kedua dalam persen kuadrat. Besaran yang bergantung pada satuan tidak bisa dibandingkan antar pasangan; yang bisa dibandingkan adalah versi ternormalkannya, yaitu korelasi turunan.
+
+</Langkah>
+<Langkah judul="Jawab · Satuan membuat kovarians tidak sebanding">
+
+Kovarians mewarisi satuan hasil kali kedua variabelnya. Angka $8250$ lahir dari return dolar yang simpangan bakunya $43{,}30$ dan $193{,}71$; angka $-4$ lahir dari return persen yang simpangan bakunya $4$ dan $5$. Mengganti satuan return dari dolar ke ribu dolar saja akan mengubah kovarians pertama menjadi $0{,}00825$ tanpa mengubah hubungannya sama sekali.
+
+Karena itu kekuatan hubungan dibaca dari korelasi turunannya: untuk dua dana deck, $\rho_{XY} = 8250/(43{,}3013 \times 193{,}7137) = 0{,}9835$ (sangat kuat, searah); untuk saham UTS, $\rho_{XY} = -4/(4 \times 5) = -0{,}2$ (lemah, berlawanan). Korelasi tak bersatuan dan terbatas antara $-1$ dan $1$, sehingga perbandingan seperti ini sah — dan korelasi itu sendiri adalah turunan dari kovarians deck, bukan rumus yang tampil di deck.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian II · Portofolio saham X dan Y (soal UTS Bagian II.1)" tingkat="ujian" id="ex-msp-05-02-006" hasil="20, 33, 5.7446">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Portofolio saham pada transkrip UTS (`docs/MSP_EXAM_BLUEPRINT.md` §4 Bagian II.1): $E(X) = 8\%$, $\text{Var}(X) = 16$; $E(Y) = 12\%$, $\text{Var}(Y) = 25$; $\text{Cov}(X, Y) = -4$.
+
+**Ditanya.** (a) $E(X + Y)$. (b) $\text{Var}(X + Y)$. (c) $\sigma_{X+Y}$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Ini rumus jumlah dua variabel acak hlm. 18 persis: rata-rata jumlah adalah jumlah rata-rata, ragam jumlah adalah jumlah ragam ditambah dua kali kovarians. Perhatikan kovariansnya negatif, jadi suku terakhirnya mengurangi risiko gabungan.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung rata-rata dan ragam jumlah">
+
+$$
+\begin{aligned}
+E(X + Y) &= E(X) + E(Y) &&\text{(rata-rata jumlah, hlm. 18)}\\
+&= 8 + 12 &&\text{(substitusi kedua rata-rata)}\\
+&= \boxed{20} &&\text{(return harapan gabungan, persen)},\\[4pt]
+\text{Var}(X + Y) &= \text{Var}(X) + \text{Var}(Y) + 2\,\text{Cov}(X, Y) &&\text{(ragam jumlah, hlm. 18)}\\
+&= 16 + 25 + 2(-4) &&\text{(substitusi ragam dan kovarians)}\\
+&= 41 - 8 &&\text{(kovarians negatif mengurangi total)}\\
+&= \boxed{33} &&\text{(ragam gabungan)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Ambil akar kuadratnya">
+
+$$
+\begin{aligned}
+\sigma_{X+Y} &= \sqrt{33} &&\text{(akar kuadrat ragam gabungan)}\\
+&= \boxed{5{,}7446} &&\text{(simpangan baku gabungan, persen)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Tanpa suku kovarians, ragam gabungan akan menjadi $41$; kovarians negatif $-4$ menurunkannya menjadi $33$. Inilah diversifikasi dalam angka: kedua saham yang cenderung berlawanan arah membuat gabungannya lebih tenang daripada jumlah risiko masing-masing.
+
+**Jawaban akhir.** $E(X+Y) = \boxed{20}$, $\text{Var}(X+Y) = \boxed{33}$, $\sigma_{X+Y} = \boxed{5{,}7446}$.
+
+</Langkah>
+</Contoh>

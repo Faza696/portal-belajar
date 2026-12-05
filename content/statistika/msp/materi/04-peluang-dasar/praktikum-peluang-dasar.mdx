@@ -1,0 +1,418 @@
+---
+title: "Praktikum peluang dasar"
+description: "Merekonstruksi lembar praktikum Chapter 4 di Excel: peluang klasik, tabel gabungan dan marjinal, aturan penjumlahan, bersyarat, perkalian, Bayes, dan simulasi 100 percobaan dengan RANDBETWEEN dan RAND."
+matkul: msp
+bab: 4
+urutan: 5
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Praktikum 2_Chapter 4_MSP.xlsx lembar 1 (ekstrak lembar-01.md; biner XLSX asli tidak ada di repo — Risk R-5)"
+  - "Chapter 4.pdf hlm. 1–36, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+prasyarat: ["peluang-dasar-dan-bayes", "penataan-lembar-excel"]
+estimasi_menit: 40
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah halaman ini kamu bisa melakukan hal-hal berikut.
+
+- Membangun lembar Excel praktikum Chapter 4 dari nol: blok peluang klasik, tabel gabungan dan marjinal, aturan penjumlahan, peluang bersyarat, aturan perkalian, dan tabel Bayes.
+- Memakai `RANDBETWEEN` dan `RAND` untuk mensimulasikan 100 percobaan dan mengubah bilangan acak menjadi kategori dengan rumus `IF`.
+- Menghitung peluang empiris dari hasil simulasi dengan `COUNTIF`/`COUNTIFS`, lalu membandingkannya dengan peluang teoritisnya.
+- Menjelaskan kenapa peluang empiris dari 100 percobaan tidak harus sama persis dengan peluang teoritis, dan kenapa hasil simulasi Excel berubah setiap kali lembar dihitung ulang.
+
+</TujuanBelajar>
+
+<Catatan judul="Peta Bab 4 dan posisi bab (Praktikum 2 Chapter 4, lembar 1)">
+
+Empat subbab sebelumnya membahas teori peluang dasar dari Chapter 4 hlm. 1–36. Halaman ini adalah subbab praktikumnya: kamu mengerjakan ulang seluruh teori itu sebagai lembar kerja Excel, lalu membuktikan dengan simulasi bahwa peluang empiris bergerak mendekati peluang teoritis.
+
+**Tag posisi bab: Pra-UTS.** Sesuai `docs/MSP_EXAM_BLUEPRINT.md`, Bab 4 adalah materi pra-UTS. Keterampilan yang dilatih di sini — membaca tabel kontingensi, membedakan peluang gabungan, marjinal, dan bersyarat, serta merevisi peluang dengan Bayes — adalah fondasi langsung distribusi peluang Bab 5 dan inferensi Bab 8–10.
+
+**Catatan kejujuran sumber (R-5).** Biner `Praktikum 2_Chapter 4_MSP.xlsx` asli tidak ada di repo; yang tersisa hanya ekstrak teksnya (`lembar-01.md`) yang memuat rumus dan nilai cache terakhir yang tersimpan. Halaman ini adalah **rekonstruksi terverifikasi dari ekstrak tersebut**: rumus Excel ditulis persis seperti di ekstrak, dan angka empiris dihitung ulang dari nilai cache 100 percobaan yang tersimpan (bukan dari menjalankan ulang `RAND`/`RANDBETWEEN`, yang hasilnya memang berubah tiap perhitungan). Beberapa sel cache di ekstrak tercatat `#VALUE!` karena rumus `COUNTIF` memakai pemisah titik koma pada locale lain; rekonstruksi di sini memakai frekuensi hasil hitungan ulang dari cache kategori, yang setara dengan maksud rumus aslinya.
+
+</Catatan>
+
+## Prasyarat
+
+Pelajari [Teorema Bayes](../04-peluang-dasar/peluang-dasar-dan-bayes) dan [Penataan lembar Excel](../01-pendahuluan/penataan-lembar-excel) terlebih dahulu.
+
+Ingat: empat subbab sebelumnya memberi kamu seluruh rumus yang dipakai di lembar ini — peluang klasik $X/T$, peluang gabungan dan marjinal dari tabel kontingensi, aturan penjumlahan, peluang bersyarat, aturan perkalian, dan Teorema Bayes. Praktikum ini tidak menambah rumus baru; ia mengubah rumus-rumus itu menjadi sel Excel dan menambahkan satu gagasan baru: peluang empiris dari simulasi.
+
+## Gambaran dan intuisi
+
+Bayangkan kamu melempar satu koin 100 kali. Kamu tidak akan terkejut bila sisi angka muncul 47 kali, bukan tepat 50 kali. Peluang teoritisnya tetap $0{,}5$, tetapi hasil 100 lemparan adalah *satu* realisasi acak yang boleh menyimpang. Lempar 10.000 kali, dan proporsi sisi angka hampir pasti sangat dekat ke $0{,}5$.
+
+Lembar praktikum ini melakukan persis hal itu di Excel, tetapi dengan dua percobaan yang lebih kaya. Simulasi A memilih 1 dari 439 mahasiswa secara acak sebanyak 100 kali, lalu mencatat kategori jenis kelamin dan pilihan mata kuliahnya. Simulasi B mengarang 100 sumur minyak: tiap sumur berhasil dengan peluang $0{,}4$, lalu dites dengan peluang yang bergantung pada hasil sumurnya. Dari 100 baris itu kamu menghitung peluang empiris — frekuensi teramati dibagi 100 — dan membandingkannya dengan peluang teoritis dari tabel dan rumus Bayes.
+
+<BahasaGampang judul="Teoritis itu peta, empiris itu hasil jalan-jalanmu">
+
+Peluang teoritis adalah angka yang dijanjikan rumus sebelum percobaan dilakukan. Peluang empiris adalah angka yang kamu peroleh sesudah percobaan benar-benar dijalankan. Keduanya mengukur hal yang sama dari dua arah berlawanan: rumus memprediksi, simulasi memeriksa. Selisih kecil di antara keduanya pada 100 percobaan adalah hal yang wajar, bukan tanda rumusnya salah.
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Simulasi 100 percobaan menghasilkan peluang empiris 0,73, sedangkan peluang teoritisnya 0,6948. Apakah rumus teoritisnya salah?" jawaban="Tidak. Selisih 0,0352 pada 100 percobaan adalah penyimpangan acak yang wajar. Peluang empiris baru mendekati peluang teoritis bila banyaknya percobaan diperbesar." judul="Cek cepat sebelum membuka Excel" />
+
+## Definisi formal
+
+<Definisi judul="Peluang empiris dari simulasi">
+
+**Peluang empiris** suatu kejadian $A$ dari $n$ percobaan adalah frekuensi teramati kejadian itu dibagi banyaknya percobaan:
+
+$$
+P_{\text{empiris}}(A) = \frac{\text{banyaknya percobaan dengan hasil } A}{n}.
+$$
+
+Di lembar praktikum, pembilangnya dihitung dengan `COUNTIF` (atau `COUNTIFS` untuk dua syarat) dan penyebutnya dengan `COUNT` atas kolom nomor percobaan. Peluang teoritisnya dihitung terpisah dari tabel frekuensi dan rumus Bab 4, lalu keduanya dibandingkan pada blok "7. SIMULASI — EMPIRIS vs TEORITIS".
+
+</Definisi>
+
+<Definisi judul="Dua pembangkit bilangan acak Excel yang dipakai">
+
+`RANDBETWEEN(bawah, atas)` menghasilkan satu bilangan bulat acak yang seragam di antara `bawah` dan `atas` (keduanya termasuk). `RAND()` menghasilkan satu bilangan desimal acak yang seragam pada interval $[0, 1)$. Keduanya **volatil**: nilainya diganti baru setiap kali Excel menghitung ulang lembar, sehingga hasil simulasi tidak pernah sama persis dari satu perhitungan ke perhitungan berikutnya.
+
+</Definisi>
+
+<KamusSimbol judul="Kamus simbol dan fungsi subbab ini">
+
+| Simbol / fungsi | Arti | Contoh pada halaman ini |
+| --- | --- | --- |
+| `=RANDBETWEEN(1,439)` | Nomor mahasiswa acak 1–439 | Simulasi A, kolom B |
+| `=RAND()` | Bilangan seragam $[0,1)$ | Simulasi B, kolom E dan G |
+| `=IF(...)` | Mengubah bilangan acak menjadi kategori | Kategori mahasiswa; S/U; Ya/Tidak |
+| `=COUNTIF(...)` | Frekuensi satu kategori | Frekuensi empiris per kategori |
+| $P(S)$, $P(U)$ | Prior sumur berhasil / gagal | $0{,}4$ dan $0{,}6$ |
+| $P(D \mid S)$, $P(D \mid U)$ | Peluang dites bila berhasil / gagal | $0{,}6$ dan $0{,}2$ |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Blok teori lembar praktikum (baris 108–175 ekstrak)" latex={'P(A) = \\frac{X}{T}, \\qquad P(A \\mid B) = \\frac{P(A \\text{ dan } B)}{P(B)}, \\qquad P(S \\mid D) = \\frac{P(D \\mid S) P(S)}{P(D \\mid S) P(S) + P(D \\mid U) P(U)}'}>
+
+$$
+\begin{aligned}
+P(\text{kartu wajah}) &= \frac{12}{52},\\[4pt]
+P(\text{Laki-laki atau Statistik}) &= P(L) + P(S) - P(L \text{ dan } S),\\[4pt]
+P(\text{Statistik} \mid \text{Laki-laki}) &= \frac{P(L \text{ dan } S)}{P(L)},\\[4pt]
+P(S \mid D) &= \frac{P(D \mid S) \, P(S)}{P(D \mid S) \, P(S) + P(D \mid U) \, P(U)}.
+\end{aligned}
+$$
+
+**Cara membaca rumus ini.** Ini bukan rumus baru: keempatnya adalah rumus Bab 4 yang sama, ditulis sebagai sel. Peluang klasik membagi banyaknya hasil yang menguntungkan dengan total hasil. Aturan penjumlahan mengurangi irisan yang terhitung dua kali. Peluang bersyarat membagi gabungan dengan marjinal syaratnya. Bayes membagi gabungan sumur berhasil-dites dengan total peluang dites. Di Excel, setiap rumus itu menjadi satu sel yang menunjuk sel-sel tabel di atasnya, persis seperti tertulis di ekstrak (misalnya `=B110/B109` untuk peluang kartu wajah).
+
+</Rumus>
+
+<Rumus judul="Mengubah bilangan acak menjadi kategori (baris 6–105 ekstrak)" latex={'\\text{kategori} = \\text{IF}(u < p, \\text{kejadian}, \\text{bukan kejadian})'}>
+
+$$
+\begin{aligned}
+\text{Simulasi A:} \quad & \text{nomor} = \text{RANDBETWEEN}(1, 439), \text{ lalu kategori ditentukan batas kumulatif } 84, 229, 305, 439,\\[4pt]
+\text{Simulasi B:} \quad & \text{hasil} = \text{IF}(u_1 < 0{,}4, \text{"S"}, \text{"U"}), \qquad \text{dites} = \text{IF}(u_2 < P(D \mid \text{hasil}), \text{"Ya"}, \text{"Tidak"}).
+\end{aligned}
+$$
+
+**Cara membaca rumus ini.** Bilangan seragam $[0,1)$ dipotong pada titik $p$: bagian di bawah $p$ (sepanjang $p$) menjadi kejadian berpeluang $p$, sisanya menjadi kejadian lawannya. Untuk Simulasi A, nomor 1–439 dipotong pada batas kumulatif tabel frekuensi: nomor 1–84 adalah Laki-laki & Statistik (84 mahasiswa), 85–229 Laki-laki & Non-Statistik (145), 230–305 Perempuan & Statistik (76), dan 306–439 Perempuan & Non-Statistik (134). Untuk Simulasi B, potongan kedua bergantung pada hasil potongan pertama — itulah peluang bersyarat yang hidup di dalam rumus `IF` bersarang.
+
+</Rumus>
+
+<KapanDipakai judul="Sinyal kata kunci di soal praktikum">
+
+- Frasa **"simulasikan"** atau **"100 percobaan"** berarti bangun kolom bilangan acak, ubah menjadi kategori, lalu hitung peluang empiris dengan `COUNTIF`/`COUNTIFS`.
+- Frasa **"bandingkan empiris dan teoritis"** berarti hitung keduanya secara terpisah dan laporkan selisihnya; jangan mengganti salah satu dengan yang lain.
+- Kata **"dites"** pada konteks sumur minyak adalah bukti $D$ pada Teorema Bayes: yang ditanya biasanya peluang revisi $P(S \mid D)$, bukan prior $P(S)$.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+1. **Bangun blok teori dulu.** Isi tabel frekuensi 439 mahasiswa dan hitung peluang gabungan, marjinal, penjumlahan, bersyarat, perkalian, dan Bayes dengan rumus sel yang menunjuk tabel itu. Kenapa: blok ini adalah "kunci jawaban" teoritis yang nanti dibandingkan dengan simulasi.
+2. **Buat kolom bilangan acak.** Simulasi A memakai `=RANDBETWEEN(1,439)`; Simulasi B memakai dua kolom `=RAND()`. Kenapa: bilangan acak adalah bahan mentah percobaan; tanpa kolom ini tidak ada yang disimulasikan.
+3. **Ubah bilangan acak menjadi kategori.** Pakai `IF` dengan batas kumulatif (Simulasi A) atau potongan peluang (Simulasi B). Kenapa: kategori inilah hasil percobaan yang frekuensinya akan dihitung.
+4. **Hitung frekuensi dan peluang empiris.** `COUNTIF` untuk satu kategori, `COUNTIFS` untuk gabungan dua kategori, dibagi `COUNT` nomor percobaan. Kenapa: peluang empiris selalu frekuensi teramati dibagi total percobaan.
+5. **Bandingkan dengan teoritis.** Kurangkan peluang empiris dari peluang teoritis pada blok perbandingan. Kenapa: selisih inilah yang menunjukkan seberapa jauh 100 percobaan menyimpang dari prediksi rumus, dan selisih itu menyusut bila percobaan diperbanyak.
+
+## Contoh soal
+
+<Contoh judul="Peluang klasik kartu wajah di Excel" tingkat="mudah" id="ex-msp-04-05-001" hasil="0.2308">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Blok "1. BASIC PROBABILITY" pada lembar praktikum (baris 109–111 ekstrak) mencatat total kartu $T = 52$ dan banyaknya kartu wajah (J, Q, K) $X = 12$.
+
+**Ditanya.** $P(\text{kartu wajah})$ dan rumus Excel-nya.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Ini peluang klasik dari subbab 4.1: banyaknya hasil yang menguntungkan dibagi total hasil. Di Excel, kedua angka itu sudah menjadi sel, jadi rumusnya tinggal membagi kedua sel tersebut.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Bagi banyaknya kartu wajah dengan total kartu">
+
+$$
+\begin{aligned}
+P(\text{kartu wajah}) &= \frac{X}{T} &&\text{(peluang klasik)}\\
+&= \frac{12}{52} &&\text{(substitusi isi sel B110 dan B109)}\\
+&= \frac{3}{13} &&\text{(sederhanakan)}\\
+&= \boxed{0{,}2308} &&\text{(4 angka desimal)}.
+\end{aligned}
+$$
+
+Rumus Excel pada sel B111 adalah `=B110/B109`, persis seperti tercatat di ekstrak.
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Cache ekstrak menyimpan $0{,}230769\ldots$ untuk sel ini, yang dibulatkan menjadi $0{,}2308$.
+
+**Jawaban akhir.** $P(\text{kartu wajah}) = \boxed{0{,}2308}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Empiris vs teoritis: P(Laki-laki atau Statistik)" tingkat="sedang" id="ex-msp-04-05-002" hasil="0.6948, 0.73, 0.0352">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Tabel 439 mahasiswa (baris 113–116 ekstrak): Laki-laki & Statistik 84, Laki-laki & Non-Statistik 145, Perempuan & Statistik 76, Perempuan & Non-Statistik 134. Cache 100 percobaan Simulasi A (baris 6–105) menghasilkan frekuensi kategori 22, 35, 16, dan 27 untuk keempat kategori yang sama.
+
+**Ditanya.** Peluang teoritis $P(\text{Laki-laki atau Statistik})$, peluang empirisnya dari 100 percobaan, dan selisihnya.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Teoritisnya memakai aturan penjumlahan dari tabel: jumlahkan tiga sel yang memenuhi "Laki-laki atau Statistik" lalu bagi 439. Empirisnya memakai frekuensi cache ketiga kategori yang sama, dibagi 100. Keduanya mengukur kejadian yang sama dari dua arah.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung peluang teoritis dari tabel">
+
+$$
+\begin{aligned}
+P(L \text{ atau } S) &= \frac{84 + 145 + 76}{439} &&\text{(tiga sel yang memenuhi, dibagi total)}\\
+&= \frac{305}{439} &&\text{(jumlahkan pembilangnya)}\\
+&= \boxed{0{,}6948} &&\text{(4 angka desimal)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung peluang empiris dari cache simulasi">
+
+$$
+\begin{aligned}
+P_{\text{empiris}}(L \text{ atau } S) &= \frac{22 + 35 + 16}{100} &&\text{(frekuensi cache tiga kategori yang sama)}\\
+&= \frac{73}{100} &&\text{(jumlahkan frekuensinya)}\\
+&= \boxed{0{,}73} &&\text{(peluang empiris)}.
+\end{aligned}
+$$
+
+Selisihnya adalah $0{,}73 - 0{,}6948 = \boxed{0{,}0352}$: pada 100 percobaan ini, kejadian "Laki-laki atau Statistik" muncul sedikit lebih sering daripada prediksi teoritisnya.
+
+<Gambar src="/materi-berbayar/msp/praktikum-empiris-teoritis.png" alt="Diagram batang per kategori: peluang empiris 100 percobaan (0,22; 0,35; 0,16; 0,27) dibandingkan peluang teoritis tabel 439 (0,1913; 0,3303; 0,1731; 0,3052)." width={1280} height={672} caption="Simulasi A: peluang empiris dari cache 100 percobaan melawan peluang teoritis tabel 439. Keduanya berdekatan, tidak identik." />
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Keempat frekuensi cache berjumlah $22 + 35 + 16 + 27 = 100$, dan keempat peluang teoritis berjumlah $1$.
+
+**Jawaban akhir.** Teoritis $\boxed{0{,}6948}$, empiris $\boxed{0{,}73}$, selisih $\boxed{0{,}0352}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bayes sumur minyak: teoritis vs empiris" tingkat="ujian" id="ex-msp-04-05-003" hasil="0.36, 0.6667, 0.44, 0.43, 0.6512">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Blok Bayes lembar praktikum (baris 150–160 ekstrak): prior sumur berhasil $P(S) = 0{,}4$; peluang dites bila berhasil $P(D \mid S) = 0{,}6$; peluang dites bila gagal $P(D \mid U) = 0{,}2$. Cache Simulasi B (100 sumur) menghasilkan 44 sumur S dan 56 sumur U; dari yang dites (43 sumur), 28 adalah sumur S dan 15 sumur U.
+
+**Ditanya.** Peluang teoritis $P(D)$ dan $P(S \mid D)$, lalu peluang empiris $P(S)$, $P(D)$, dan $P(S \mid D)$ dari cache.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Teoritisnya adalah Teorema Bayes subbab 4.4: peluang dites adalah total kedua gabungan, dan peluang revisi adalah gabungan berhasil-dites dibagi total itu. Empirisnya membaca cache apa adanya: proporsi S, proporsi dites, dan proporsi S di antara yang dites.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung peluang teoritis dengan Bayes">
+
+$$
+\begin{aligned}
+P(D) &= P(D \mid S) P(S) + P(D \mid U) P(U) &&\text{(peluang total dites)}\\
+&= (0{,}6)(0{,}4) + (0{,}2)(0{,}6) &&\text{(substitusi prior dan bersyarat)}\\
+&= 0{,}24 + 0{,}12 &&\text{(hitung kedua gabungan)}\\
+&= \boxed{0{,}36} &&\text{(peluang teoritis dites)},\\[4pt]
+P(S \mid D) &= \frac{0{,}24}{0{,}36} &&\text{(gabungan berhasil-dites dibagi total dites)}\\
+&= \boxed{0{,}6667} &&\text{(peluang revisi, 4 angka desimal)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung peluang empiris dari cache 100 sumur">
+
+$$
+\begin{aligned}
+P_{\text{empiris}}(S) &= \frac{44}{100} = \boxed{0{,}44} &&\text{(44 dari 100 sumur berhasil)},\\[4pt]
+P_{\text{empiris}}(D) &= \frac{43}{100} = \boxed{0{,}43} &&\text{(43 dari 100 sumur dites)},\\[4pt]
+P_{\text{empiris}}(S \mid D) &= \frac{28}{43} = \boxed{0{,}6512} &&\text{(28 dari 43 sumur yang dites adalah S)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Peluang revisi empiris $0{,}6512$ dekat dengan teoritis $0{,}6667$, dan keduanya jauh di atas prior $0{,}4$: informasi "dites" memang menaikkan peluang sumur berhasil, persis makna Bayes.
+
+**Jawaban akhir.** Teoritis $P(D) = \boxed{0{,}36}$ dan $P(S \mid D) = \boxed{0{,}6667}$; empiris $P(S) = \boxed{0{,}44}$, $P(D) = \boxed{0{,}43}$, $P(S \mid D) = \boxed{0{,}6512}$.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Mengharapkan peluang empiris sama persis dengan teoritis pada 100 percobaan.** Menyimpulkan rumus Bayes atau tabelnya salah karena empirisnya $0{,}73$ sedangkan teoritisnya $0{,}6948$.
+
+</Salah>
+<Benar>
+
+**100 percobaan adalah satu realisasi acak.** Selisih $0{,}0352$ adalah penyimpangan yang wajar; peluang empiris mendekati teoritis bila banyaknya percobaan diperbesar, bukan pada satu run kecil.
+
+</Benar>
+
+<Salah>
+
+**Menukar `RAND` dan `RANDBETWEEN`.** Memakai `=RAND()` untuk memilih nomor mahasiswa 1–439, atau `=RANDBETWEEN(0,1)` untuk peluang dites.
+
+</Salah>
+<Benar>
+
+**Pilih pembangkit sesuai ruang hasilnya.** Nomor mahasiswa adalah bilangan bulat, jadi `RANDBETWEEN(1,439)`; potongan peluang memakai bilangan desimal seragam $[0,1)$ dari `RAND()` yang dibandingkan dengan peluangnya.
+
+</Benar>
+
+<Salah>
+
+**Menyalin hasil simulasi sebagai angka tetap.** Menuliskan frekuensi cache ke laporan seolah-olah itulah hasil simulasi yang akan diperoleh pembaca di Excel-nya sendiri.
+
+</Salah>
+<Benar>
+
+**`RAND` dan `RANDBETWEEN` bersifat volatil.** Setiap perhitungan ulang mengganti seluruh bilangan acak, jadi frekuensi pembaca akan berbeda. Yang dapat direproduksi adalah rumusnya dan peluang teoritisnya; angka empiris halaman ini adalah rekonstruksi dari cache ekstrak (R-5), dinyatakan terbuka sebagai satu realisasi.
+
+</Benar>
+
+<Salah>
+
+**Menghitung $P(S \mid D)$ empiris dengan penyebut 100.** Membagi 28 sumur S-yang-dites dengan seluruh 100 sumur.
+
+</Salah>
+<Benar>
+
+**Syarat menyusutkan penyebut ke sumur yang dites saja.** $P_{\text{empiris}}(S \mid D) = 28/43 = 0{,}6512$, bukan $28/100 = 0{,}28$ — sama seperti peluang bersyarat teoritis pada subbab 4.3.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Tag posisi bab: Pra-UTS.** Praktikum ini menutup Bab 4 dengan mengerjakan ulang seluruh teori peluang dasar sebagai lembar Excel.
+- **Blok teori** lembar praktikum memuat peluang klasik $12/52$, tabel gabungan dan marjinal 439 mahasiswa, aturan penjumlahan, bersyarat, perkalian, dan tabel Bayes sumur minyak ($P(S) = 0{,}4$, $P(D \mid S) = 0{,}6$, $P(D \mid U) = 0{,}2$).
+- **Simulasi A** memakai `RANDBETWEEN(1,439)` dan batas kumulatif $84, 229, 305, 439$; **Simulasi B** memakai dua `RAND()` dengan potongan peluang bersyarat.
+- **Peluang empiris** adalah frekuensi teramati dibagi banyaknya percobaan (`COUNTIF`/`COUNTIFS`); pada cache 100 percobaan, $P(L \text{ atau } S)$ empiris $0{,}73$ melawan teoritis $0{,}6948$, dan $P(S \mid D)$ empiris $0{,}6512$ melawan teoritis $0{,}6667$.
+- **Rekonstruksi R-5:** biner XLSX asli tidak ada di repo; rumus dan angka empiris halaman ini direkonstruksi dari ekstrak `lembar-01.md` dan cache-nya, dinyatakan terbuka.
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="04-peluang-dasar" subbab="praktikum-peluang-dasar" />
+
+Latihan berikut meniru gaya soal dosen menurut `docs/MSP_EXAM_BLUEPRINT.md`: **Bagian I** menguji alasan dan interpretasi bisnis (esai), **Bagian II** adalah studi kasus hitungan bertahap. Kerjakan dulu sendiri, lalu buka kunci pembahasannya.
+
+<Contoh judul="Bagian I · Kenapa hasil simulasi 100 percobaan tidak membuktikan rumusnya salah?" tingkat="ujian" id="ex-msp-04-05-004" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Simulasi A menghasilkan peluang empiris $P(L \text{ atau } S) = 0{,}73$, sedangkan peluang teoritis dari tabel 439 adalah $0{,}6948$.
+
+**Ditanya.** Jelaskan kenapa selisih ini tidak berarti rumus teoritisnya salah, dan apa yang terjadi bila percobaan diperbanyak menjadi 10.000.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Bedakan dua hal yang diukur: rumus memberi peluang jangka panjang, sedangkan 100 percobaan memberi satu realisasi jangka pendek. Lalu hubungkan banyaknya percobaan dengan kestabilan frekuensi relatif.
+
+</Langkah>
+<Langkah judul="Jawab · Satu realisasi kecil memang boleh menyimpang">
+
+Peluang teoritis $0{,}6948$ adalah proporsi yang diharapkan *dalam jangka panjang*: bila pemilihan acak diulang sangat banyak kali, proporsi kejadian "Laki-laki atau Statistik" akan berkumpul di sekitar angka itu. Satu run berisi 100 percobaan adalah sampel kecil dari proses tersebut, dan frekuensi relatifnya berfluktuasi dari run ke run — kali ini $0{,}73$, run berikutnya bisa $0{,}66$. Fluktuasi itu bukan kesalahan rumus, melainkan sifat acak dari percobaan berhingga.
+
+Bila percobaan diperbanyak menjadi 10.000, fluktuasi relatifnya menyusut: peluang empiris akan sangat dekat ke $0{,}6948$, karena penyimpangan acak per percobaan saling meniadakan dalam jumlah besar. Inilah alasan simulasi dipakai untuk *memeriksa* rumus, bukan menggantikannya: kesesuaian jangka panjanglah yang membuktikan rumus dan simulasinya membicarakan proses yang sama.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian I · Kenapa laporan praktikum tidak boleh menyalin angka simulasi teman?" tingkat="ujian" id="ex-msp-04-05-005" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Dua mahasiswa membuka lembar praktikum yang sama di Excel masing-masing dan memperoleh frekuensi kategori yang berbeda.
+
+**Ditanya.** Jelaskan kenapa perbedaan itu wajar, dan bagian mana dari laporan yang tetap harus sama di antara keduanya.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Ingat sifat volatil `RAND` dan `RANDBETWEEN`: bilangan acaknya diganti pada setiap perhitungan ulang. Pisahkan bagian lembar yang acak dari bagian yang deterministik.
+
+</Langkah>
+<Langkah judul="Jawab · Yang acak boleh beda, yang teoritis wajib sama">
+
+`RAND()` dan `RANDBETWEEN(1,439)` menghasilkan bilangan baru setiap kali Excel menghitung ulang, jadi 100 nomor acak kedua mahasiswa hampir pasti berbeda, dan frekuensi kategorinya ikut berbeda. Itu bukan kesalahan salah satu pihak; itu memang perilaku yang dirancang dari fungsi acak.
+
+Yang wajib sama adalah seluruh blok teoritisnya: tabel 439, peluang gabungan dan marjinal, aturan penjumlahan, bersyarat, perkalian, dan Bayes, karena blok itu tidak mengandung bilangan acak sama sekali. Kesimpulan laporan pun harus sama bentuknya — peluang empiris masing-masing dekat (tidak harus sama) dengan peluang teoritis yang sama. Menyalin angka simulasi teman justru menghilangkan bukti bahwa kamu menjalankan simulasimu sendiri.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian II · Studi kasus QC: P(Statistik | Laki-laki) empiris vs teoritis" tingkat="ujian" id="ex-msp-04-05-006" hasil="0.3860, 0.3668, 0.0192">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Dari cache 100 percobaan Simulasi A: Laki-laki & Statistik 22, Laki-laki & Non-Statistik 35. Dari tabel 439: Laki-laki & Statistik 84 dari total 229 laki-laki.
+
+**Ditanya.** (a) Peluang empiris $P(\text{Statistik} \mid \text{Laki-laki})$. (b) Peluang teoritisnya. (c) Selisihnya.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Keduanya adalah peluang bersyarat dengan syarat "Laki-laki", jadi penyebutnya menyusut ke laki-laki saja: 57 pada cache empiris, 229 pada tabel teoritis. Ini persis sel B172 dan B132 pada blok perbandingan lembar praktikum.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung kedua peluang bersyarat">
+
+$$
+\begin{aligned}
+P_{\text{empiris}}(\text{Statistik} \mid \text{Laki-laki}) &= \frac{22}{22 + 35} &&\text{(frekuensi cache, penyebut laki-laki saja)}\\
+&= \frac{22}{57} &&\text{(jumlahkan penyebutnya)}\\
+&= \boxed{0{,}3860} &&\text{(4 angka desimal)},\\[4pt]
+P(\text{Statistik} \mid \text{Laki-laki}) &= \frac{84}{229} &&\text{(tabel 439, penyebut laki-laki saja)}\\
+&= \boxed{0{,}3668} &&\text{(4 angka desimal)}.
+\end{aligned}
+$$
+
+Selisihnya adalah $0{,}3860 - 0{,}3668 = \boxed{0{,}0192}$.
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Kedua peluang bersyarat berada di antara 0 dan 1 dan berdekatan, sesuai harapan untuk 100 percobaan; penyebut yang keliru (100 atau 439) akan menghasilkan angka yang jauh lebih kecil dan salah makna.
+
+**Jawaban akhir.** Empiris $\boxed{0{,}3860}$, teoritis $\boxed{0{,}3668}$, selisih $\boxed{0{,}0192}$.
+
+</Langkah>
+</Contoh>
