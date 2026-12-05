@@ -41,6 +41,12 @@ AXIS_MAX = 45
 SOURCE_AXIS_MIN = 316
 SOURCE_AXIS_MAX = 336
 
+# Latihan Bagian II (studi kasus penjualan bulanan toko online, juta rupiah,
+# Januari-Juni). The source hlm. 34 prints only the axis ranges (bad 36-45,
+# good 0-45); the monthly values below are a labeled adaptation used to
+# quantify the no-zero-point distortion.
+MONTHLY_SALES = (38, 39, 41, 42, 44, 45)
+
 
 def pct_change(new, old):
     return Fraction(100 * (new - old), old)
@@ -117,6 +123,36 @@ def verify():
     s5 = area_ratio
     assert abs(float(s5) - 14.44) < 0.0001
 
+    # Yearly percent changes do NOT add up to the total percent change,
+    # because each yearly percent uses a different denominator (the previous
+    # year's value). Sum of the five yearly percents is about 5.5785, while
+    # the 2000 -> 2005 total percent change is 5.6782.
+    yearly_pcts = [pct_change(values[i + 1], values[i]) for i in range(len(values) - 1)]
+    yearly_pct_sum = sum(yearly_pcts, Fraction(0))
+    assert abs(float(yearly_pct_sum) - 5.5785) < 0.0001
+    assert yearly_pct_sum != ex2
+
+    # Latihan Bagian II (studi kasus): monthly online-store sales Jan -> Jun
+    # rise 38 -> 45 (million rupiah), an absolute rise of 7 and a percent
+    # rise of 700/38 = 18.4211%. On the truncated 36-45 axis (range 9) that
+    # rise fills 700/9 = 77.7778% of the axis height; on the good 0-45 axis
+    # (range 45) it fills 700/45 = 15.5556%. The truncated axis magnifies
+    # the visual rise by a factor of 45/9 = 5.
+    sales = MONTHLY_SALES
+    sales_rise = sales[-1] - sales[0]
+    assert sales_rise == 7
+    sales_pct = pct_change(sales[-1], sales[0])
+    assert sales_pct == Fraction(700, 38)
+    assert abs(float(sales_pct) - 18.4211) < 0.0001
+    truncated_range = AXIS_MAX - TRUNCATED_AXIS_MIN
+    truncated_fraction = Fraction(100 * sales_rise, truncated_range)
+    good_fraction_sales = Fraction(100 * sales_rise, AXIS_MAX)
+    assert truncated_fraction == Fraction(700, 9)
+    assert abs(float(truncated_fraction) - 77.7778) < 0.0001
+    assert good_fraction_sales == Fraction(140, 9)
+    assert abs(float(good_fraction_sales) - 15.5556) < 0.0001
+    assert Fraction(AXIS_MAX, truncated_range) == 5
+
     return {
         # Contoh 1 (mudah): total attendance increase 2000 -> 2005 (millions).
         "ex-msp-02-05-001": formatted((ex1,)),
@@ -128,6 +164,10 @@ def verify():
         "ex-msp-02-05-004": formatted((good_fraction, bad_fraction)),
         "msp-02-05-003": formatted((s3,)),
         "msp-02-05-005": "14.44",
+        # Latihan Bagian II (studi kasus penjualan bulanan): kenaikan absolut
+        # Jan -> Jun, persen kenaikan, kenaikan sebagai % tinggi sumbu
+        # terpotong 36-45, lalu sebagai % tinggi sumbu baik 0-45.
+        "ex-msp-02-05-007": "7; 18.4211; 77.7778; 15.5556",
     }
 
 
