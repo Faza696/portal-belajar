@@ -1,4 +1,4 @@
-import 'server-only';
+﻿import 'server-only';
 import { z } from 'zod';
 import { requireAdmin } from './admin-auth';
 import { DbError, query, rpc, write, type License, type Order, type Product } from './db';
@@ -96,4 +96,10 @@ export async function resendLicense(license: License, site: Site) {
     throw new HttpError(503, 'Status pengiriman belum berhasil. Coba lagi nanti.');
   }
   return true;
+}
+
+export async function revokeLicense(id: string) {
+  const [updated] = await write<Pick<License, 'id'>>('licenses', 'PATCH', { id: 'eq.' + id, select: 'id' }, { status: 'revoked' });
+  if (!updated) throw new HttpError(404, 'Lisensi tidak ditemukan.');
+  return updated;
 }
