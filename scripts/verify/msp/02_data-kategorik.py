@@ -43,14 +43,17 @@ def verify():
     assert HOLIDAY_PERCENTAGES[2] == HOLIDAY_PERCENTAGES[3]
     first, second = sorted(HOLIDAY_PERCENTAGES, reverse=True)[:2]
     fraction_a = Fraction(5, 20)
+    # Pareto keluhan (kemasan 12, pengiriman 20, label 8): kumulatif 2 teratas.
+    complaint_cumulative = tuple(accumulate(percentages(sorted((12, 20, 8), reverse=True))))
+    assert complaint_cumulative == (50, 80, 100)
     return {
         "ex-msp-02-01-001": formatted((sum(HOLIDAY_PERCENTAGES), first - second)),
         "ex-msp-02-01-002": formatted(angles),
         "ex-msp-02-01-003": pareto(PORTFOLIO_PERCENTAGES, 80),
-        "msp-02-01-001": formatted(percentages((12, 40 - 12))[:1]),
-        "msp-02-01-002": formatted((fraction_a, fraction_a * 360)),
-        "msp-02-01-003": formatted(percentages((9, 6))),
-        "msp-02-01-004": pareto((12, 20, 8), 75),
+        # Bank soal 2.1 pola baku (batch B-2): isian persentase, PG sudut, isian Pareto.
+        "msp-02-01-003": formatted(percentages((12, 40 - 12))[:1]),
+        "msp-02-01-004": formatted((fraction_a * 360,)),
+        "msp-02-01-005": formatted(complaint_cumulative[1:2]),
         # Latihan Bagian II: persentase; sudut kategori terbesar; Pareto 80%.
         "ex-msp-02-01-006": (
             f"{formatted(percentages(QC_FREQUENCIES))}; "
