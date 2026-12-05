@@ -21,7 +21,7 @@
 - [x] `msp` | `09-uji-hipotesis-satu-sampel` | `uji-satu-proporsi` (9.4) — Selesai (Bab 9 MSP 100% tuntas!)
 - [x] `msp` | `10-uji-dua-sampel` | `dua-rataan-ragam-diketahui` (10.1) — Selesai
 - [x] `msp` | `10-uji-dua-sampel` | `dua-rataan-ragam-tidak-diketahui` (10.2) — Selesai
-- [ ] `msp` | `10-uji-dua-sampel` | `data-berpasangan` (10.3) | Sumber: `MSP/Chapter 10.pdf` hlm. 22–33, `MSP/Pengujian Hipotesis.pptx` slide 22 & 25–26, `MSP/UAS MSP 2025.xlsx` Soal 1b–1c
+- [x] `msp` | `10-uji-dua-sampel` | `data-berpasangan` (10.3) — Selesai
 - [ ] `msp` | `10-uji-dua-sampel` | `dua-proporsi-independen` (10.4) | Sumber: `MSP/Chapter 10.pdf` hlm. 34–42, `MSP/Pendugaan parameter.ppt` slide 29–33
 - [ ] `msp` | `10-uji-dua-sampel` | `uji-kesamaan-ragam` (10.5) | Sumber: `MSP/Chapter 10.pdf` hlm. 43–53, `MSP/Pengujian Hipotesis.pptx` slide 21
 - [ ] `msp` | `11-analisis-ragam` | `anova-satu-arah` (11.1–11.2) | Sumber: `MSP/Chapter 11.pdf` hlm. 1–28, `MSP/UAS MSP 2025.xlsx` Soal 2a
