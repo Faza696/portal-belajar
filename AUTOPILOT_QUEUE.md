@@ -28,7 +28,7 @@
 - [x] `msp` | `11-analisis-ragam` | `uji-lanjut-tukey-dan-asumsi` (11.3) — Selesai
 - [x] `msp` | `11-analisis-ragam` | `anova-dua-arah` (11.4) — Selesai
 - [x] `msp` | `13-regresi-linear-sederhana` | `model-dan-estimasi-ols` (13.1) — Selesai
-- [ ] `msp` | `13-regresi-linear-sederhana` | `variasi-determinasi-dan-diagnostik` (13.2–13.3) | Sumber: `MSP/Chapter13 fix.ppt` slide 24–47
+- [x] `msp` | `13-regresi-linear-sederhana` | `variasi-determinasi-dan-diagnostik` (13.2–13.3) — Selesai
 - [ ] `msp` | `13-regresi-linear-sederhana` | `inferensi-slope-dan-korelasi` (13.4) | Sumber: `MSP/Chapter13 fix.ppt` slide 48–59
 - [ ] `msp` | `08-selang-kepercayaan` | `selang-kepercayaan-rataan` (8.1–8.3) | Sumber: `MSP/Chapter 7 (1)_merged.pdf` hlm. 40–58, `MSP/Chapter08.ppt` slide 1–21, `MSP/UAS MSP 2025.xlsx` Soal 1c
 - [ ] `msp` | `08-selang-kepercayaan` | `selang-proporsi-dan-ukuran-sampel` (8.4–8.5) | Sumber: `MSP/Chapter 7 (1)_merged.pdf` hlm. 59–70, `MSP/Chapter08.ppt` slide 22–33
