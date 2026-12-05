@@ -1,0 +1,499 @@
+---
+title: "Statistik Excel dan ukuran populasi"
+description: "Membaca keluaran Descriptive Statistics Excel, menghitung parameter populasi mu, sigma kuadrat, dan sigma, lalu memakai aturan empiris dan aturan Chebyshev."
+matkul: msp
+bab: 3
+urutan: 3
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Chapter 3.pdf hlm. 39–50, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+prasyarat: ["ukuran-penyebaran-dan-bentuk"]
+estimasi_menit: 60
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah halaman ini kamu bisa melakukan hal-hal berikut.
+
+- Menjalankan Descriptive Statistics di Excel dan membaca setiap baris keluarannya, termasuk Standard Error, Kurtosis, dan Skewness.
+- Membedakan parameter populasi (dilambangkan huruf Yunani) dari statistik sampel, dan memilih pembagi yang benar: $N$ untuk populasi, $n-1$ untuk sampel.
+- Menghitung rataan populasi $\mu$, ragam populasi $\sigma^2$, dan simpangan baku populasi $\sigma$ langkah demi langkah.
+- Memakai aturan empiris untuk sebaran berbentuk lonceng: sekitar 68% data dalam $\mu \pm \sigma$, 95% dalam $\mu \pm 2\sigma$, dan 99,7% dalam $\mu \pm 3\sigma$.
+- Memakai aturan Chebyshev untuk sebaran apa pun: sekurang-kurangnya $(1 - 1/k^2)$ data berada dalam $\mu \pm k\sigma$ untuk $k > 1$.
+
+</TujuanBelajar>
+
+## Prasyarat
+
+Pelajari [Ukuran penyebaran dan bentuk](../03-ukuran-deskriptif/ukuran-penyebaran-dan-bentuk) terlebih dahulu.
+
+Ingat: semua ukuran pada dua subbab sebelumnya adalah ukuran **sampel**. Ragam sampel $S^2$ membagi jumlah kuadrat simpangan dengan $n-1$, dan simpangan baku sampel $S$ adalah akar kuadratnya. Halaman ini menjawab dua pertanyaan lanjutan. Pertama, bagaimana kalau lima nilai yang kamu pegang bukan sampel, melainkan seluruh populasi? Kedua, setelah mean dan simpangan baku diketahui, berapa persen data yang berada di dekat mean?
+
+## Gambaran dan intuisi
+
+Kembali ke lima rumah di satu jalan dari contoh dosen (hlm. 9): harganya 2.000.000, 500.000, 300.000, 100.000, dan 100.000 dolar. Sekarang bayangkan dua situasi yang berbeda.
+
+Situasi pertama: jalan itu memang hanya punya lima rumah, dan kelimanya tercatat. Kelima harga ini adalah **populasi lengkap**. Rataan yang kamu hitung bukan lagi perkiraan, melainkan angka resmi seluruh jalan.
+
+Situasi kedua: lima rumah itu hanya contoh dari 500 rumah di satu kota. Kelima harga ini adalah **sampel**, dan rataanmu hanyalah perkiraan rataan kota.
+
+Angka-angkanya sama persis, tetapi statusnya berbeda, dan perbedaan status itu mengubah rumus yang kamu pakai. Dosen menegaskan hal ini di hlm. 42: statistik deskriptif yang dibahas sebelumnya menggambarkan sampel, bukan populasi. Ukuran ringkasan yang menggambarkan populasi disebut **parameter** dan dilambangkan dengan huruf Yunani.
+
+Ada jalan pintas untuk menghitung semua ukuran ini sekaligus. Excel punya fitur Descriptive Statistics yang mengeluarkan satu tabel ringkasan berisi mean, median, modus, simpangan baku, ragam, sampai kemencengan. Contoh keluarannya untuk lima harga rumah ini ditampilkan dosen di hlm. 41, dan halaman ini membedah tabel itu baris demi baris.
+
+<BahasaGampang judul="Parameter itu angka resmi, statistik itu angka perkiraan">
+
+Parameter populasi seperti hasil sensus: seluruh anggota dihitung, jadi angkanya pasti. Statistik sampel seperti hasil survei cepat: hanya sebagian yang ditanya, jadi angkanya perkiraan. Karena statusnya beda, lambangnya pun beda. Huruf Yunani ($\mu$, $\sigma$) untuk angka resmi populasi, huruf Latin ($\bar{X}$, $S$) untuk angka perkiraan dari sampel.
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Kamu menghitung rataan nilai ujian dari seluruh 40 mahasiswa satu kelas, tanpa kecuali. Rataan itu parameter atau statistik?" jawaban="Parameter, karena 40 mahasiswa itu adalah seluruh populasi kelas. Lambangnya μ dan pembagi ragamnya N = 40, bukan n - 1." judul="Cek cepat sebelum masuk rumus" />
+
+## Definisi formal
+
+<Definisi judul="Parameter populasi dan statistik sampel (hlm. 42 dan 46)">
+
+- **Parameter** adalah ukuran ringkasan yang menggambarkan **populasi**. Parameter dilambangkan dengan huruf Yunani.
+- **Statistik** adalah ukuran ringkasan yang menggambarkan **sampel**. Statistik dilambangkan dengan huruf Latin.
+
+Parameter populasi yang penting menurut dosen adalah rataan populasi, ragam populasi, dan simpangan baku populasi (hlm. 42). Tabel pembanding di hlm. 46 memasangkan ketiganya dengan versi sampelnya:
+
+| Ukuran | Parameter populasi | Statistik sampel |
+| --- | --- | --- |
+| Rataan | $\mu$ | $\bar{X}$ |
+| Ragam | $\sigma^2$ | $S^2$ |
+| Simpangan baku | $\sigma$ | $S$ |
+
+</Definisi>
+
+<Definisi judul="Rataan, ragam, dan simpangan baku populasi (hlm. 43–45)">
+
+- **Rataan populasi** (*population mean*, $\mu$) adalah jumlah semua nilai dalam populasi dibagi ukuran populasi $N$ (hlm. 43).
+- **Ragam populasi** (*population variance*, $\sigma^2$) adalah rata-rata kuadrat simpangan nilai-nilai dari rataannya (hlm. 44). Perhatikan kata "rata-rata" di sini: pembaginya benar-benar $N$, bukan $N-1$.
+- **Simpangan baku populasi** (*population standard deviation*, $\sigma$) adalah akar kuadrat ragam populasi. Ini ukuran penyebaran yang paling umum dipakai dan satuannya sama dengan satuan data asal (hlm. 45).
+
+Pada ketiga rumus, $N$ adalah ukuran populasi dan $X_i$ adalah nilai ke-$i$ dari variabel $X$.
+
+</Definisi>
+
+<Definisi judul="Aturan empiris dan aturan Chebyshev (hlm. 47–50)">
+
+- **Aturan empiris** (*empirical rule*) menghampiri penyebaran data pada sebaran berbentuk lonceng (hlm. 47). Sekitar 68% data berada dalam satu simpangan baku dari mean ($\mu \pm 1\sigma$), sekitar 95% dalam dua simpangan baku ($\mu \pm 2\sigma$), dan sekitar 99,7% dalam tiga simpangan baku ($\mu \pm 3\sigma$) (hlm. 47 dan 48).
+- **Aturan Chebyshev** (*Chebyshev rule*) berlaku untuk sebaran apa pun, simetris maupun menceng: sekurang-kurangnya $(1 - 1/k^2)$ dari nilai-nilai berada dalam $k$ simpangan baku dari mean, untuk $k > 1$ (hlm. 50).
+
+Perbedaan kuncinya ada dua. Aturan empiris menuntut bentuk lonceng tetapi memberi persen yang tajam. Aturan Chebyshev tidak menuntut bentuk apa pun tetapi hanya memberi jaminan minimum.
+
+</Definisi>
+
+<Definisi judul="Isi keluaran Descriptive Statistics Excel (hlm. 41)">
+
+Untuk lima harga rumah, Excel mengeluarkan tabel berikut. Setiap baris punya arti yang sudah kamu kenal dari dua subbab sebelumnya, kecuali tiga baris baru:
+
+| Baris keluaran | Nilai (hlm. 41) | Arti |
+| --- | ---: | --- |
+| Mean | 600000 | Rataan sampel $\bar{X}$ |
+| Standard Error | 357770,8764 | Galat baku rataan, yaitu $S/\sqrt{n}$ |
+| Median | 300000 | Nilai tengah data terurut |
+| Mode | 100000 | Nilai yang paling sering muncul |
+| Standard Deviation | 800000 | Simpangan baku **sampel** $S$ |
+| Sample Variance | 6,4E+11 | Ragam **sampel** $S^2$, yaitu $6{,}4 \times 10^{11}$ |
+| Kurtosis | 4,130126953 | Keruncingan sebaran (kurtosis ekses versi Excel) |
+| Skewness | 2,006835938 | Kemencengan; positif berarti ekor memanjang ke kanan |
+| Range | 1900000 | Nilai terbesar dikurangi nilai terkecil |
+| Minimum | 100000 | Nilai terkecil |
+| Maximum | 2000000 | Nilai terbesar |
+| Sum | 3000000 | Jumlah semua nilai |
+| Count | 5 | Banyaknya nilai |
+
+Dua hal perlu dicatat sejak awal. Pertama, Excel memperlakukan data masukan sebagai **sampel**, jadi Standard Deviation dan Sample Variance pada tabel ini memakai pembagi $n-1$. Kedua, Skewness yang positif besar (2,0068) cocok dengan kesimpulan subbab sebelumnya: sebaran harga rumah menceng kanan, dan karena itu meannya (600.000) lebih besar dari mediannya (300.000).
+
+</Definisi>
+
+<KamusSimbol judul="Kamus simbol subbab ini">
+
+| Simbol | Arti | Contoh pada halaman ini |
+| --- | --- | --- |
+| $\mu$ | Rataan populasi | $\mu = 600.000$ untuk lima harga rumah sebagai populasi |
+| $\sigma^2$ | Ragam populasi (pembagi $N$) | $\sigma^2 = 5{,}12 \times 10^{11}$ pada data yang sama |
+| $\sigma$ | Simpangan baku populasi | $\sigma = 715.541{,}7528$ pada data yang sama |
+| $N$ | Ukuran populasi | $N = 5$ rumah |
+| $\bar{X}, S^2, S$ | Versi sampel dari ketiga ukuran di atas | $S = 800.000$ menurut keluaran Excel |
+| $k$ | Banyaknya simpangan baku dari mean | $k = 2$ dan $k = 3$ pada aturan Chebyshev |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Rataan populasi" latex={'\\mu = \\frac{\\sum_{i=1}^{N} X_i}{N} = \\frac{X_1 + X_2 + \\cdots + X_N}{N}'}>
+
+$$
+\mu = \frac{\sum_{i=1}^{N} X_i}{N} = \frac{X_1 + X_2 + \cdots + X_N}{N}.
+$$
+
+**Cara membaca rumus ini.** Bentuknya sama persis dengan rataan sampel, hanya lambangnya yang berubah: $\mu$ menggantikan $\bar{X}$ dan $N$ menggantikan $n$. Itu masuk akal, karena prosedurnya memang sama: jumlahkan semua nilai, lalu bagi dengan banyaknya nilai. Bedanya bukan pada hitungan, melainkan pada status hasilnya. $\mu$ adalah angka resmi seluruh populasi, sedangkan $\bar{X}$ adalah perkiraan dari sampel.
+
+</Rumus>
+
+<Rumus judul="Ragam dan simpangan baku populasi" latex={'\\sigma^2 = \\frac{\\sum_{i=1}^{N}(X_i - \\mu)^2}{N}, \\qquad \\sigma = \\sqrt{\\sigma^2}'}>
+
+$$
+\begin{aligned}
+\sigma^2 &= \frac{\sum_{i=1}^{N}(X_i - \mu)^2}{N},\\[4pt]
+\sigma &= \sqrt{\sigma^2} = \sqrt{\frac{\sum_{i=1}^{N}(X_i - \mu)^2}{N}}.
+\end{aligned}
+$$
+
+**Cara membaca rumus ini.** Pembilangnya sama dengan pembilang ragam sampel: jumlah kuadrat simpangan tiap nilai dari rataannya. Yang berubah adalah penyebutnya. Untuk populasi penyebutnya $N$, karena kamu memang merata-ratakan kuadrat simpangan dari **seluruh** anggota populasi. Untuk sampel penyebutnya $n-1$, seperti yang kamu pakai pada subbab sebelumnya. Akibat langsungnya: untuk data yang sama, $\sigma^2$ selalu lebih kecil dari $S^2$, karena penyebut populasi lebih besar. Akar kuadrat di akhir mengembalikan satuan kuadrat menjadi satuan asal, sama seperti pada $S$.
+
+</Rumus>
+
+<Rumus judul="Aturan empiris dan aturan Chebyshev" latex={'\\mu \\pm \\sigma \\approx 68\\%, \\quad \\mu \\pm 2\\sigma \\approx 95\\%, \\quad \\mu \\pm 3\\sigma \\approx 99{,}7\\%; \\qquad P(\\mu \\pm k\\sigma) \\geq 1 - \\frac{1}{k^2}'}>
+
+$$
+\begin{aligned}
+\mu \pm \sigma &\approx 68\%,\\
+\mu \pm 2\sigma &\approx 95\%,\\
+\mu \pm 3\sigma &\approx 99{,}7\%,
+\end{aligned}
+\qquad\qquad
+\text{Chebyshev: } \geq \left(1 - \frac{1}{k^2}\right) \text{ dalam } \mu \pm k\sigma \ (k > 1).
+$$
+
+**Cara membaca rumus ini.** Aturan empiris membaca interval dari dalam ke luar: mulai dari mean, melangkah satu simpangan baku ke kiri dan ke kanan, dan kamu menangkap sekitar 68% data. Melangkah dua simpangan baku menangkap sekitar 95%, dan tiga simpangan baku menangkap hampir semuanya, 99,7%. Persen-persen ini adalah pembulatan dosen; nilai eksak kurva normal adalah 68,27%, 95,45%, dan 99,73%, dan skrip verifikasi subbab ini menghitungnya dari fungsi sebaran normal. Aturan Chebyshev membaca arah sebaliknya: kamu memilih dulu seberapa jauh melangkah ($k$ simpangan baku), lalu rumus $1 - 1/k^2$ memberi tahu jaminan minimum persen data yang pasti tertangkap, apa pun bentuk sebarannya.
+
+</Rumus>
+
+<KapanDipakai judul="Pilih rumus yang tepat">
+
+- Data mencakup **seluruh** populasi (sensus, satu kelas penuh, semua transaksi bulan ini) → pakai $\mu$, $\sigma^2$, $\sigma$ dengan pembagi $N$.
+- Data hanya **sebagian** dari populasi yang lebih besar (survei, contoh acak) → pakai $\bar{X}$, $S^2$, $S$ dengan pembagi $n-1$, termasuk saat membaca keluaran Excel.
+- Sebaran **berbentuk lonceng** dan kamu butuh persen yang tajam → pakai aturan empiris (68-95-99,7).
+- Bentuk sebaran **tidak diketahui atau menceng**, atau soal meminta kata "sekurang-kurangnya" → pakai aturan Chebyshev.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+1. **Jalankan Descriptive Statistics di Excel (hlm. 39 dan 40).** Langkah 1: pilih Tools. Langkah 2: pilih Data Analysis. Langkah 3: pilih Descriptive Statistics, lalu klik OK. Langkah 4: masukkan rentang sel data. Langkah 5: centang kotak Summary Statistics. Langkah 6: klik OK. Pada Excel versi yang lebih baru, menu Data Analysis berada di tab Data (fitur Analysis ToolPak), tetapi urutan pilihannya sama.
+2. **Baca keluaran baris demi baris.** Cocokkan Mean, Median, dan Mode dengan ukuran pemusatan, Standard Deviation dan Sample Variance dengan ukuran penyebaran, Range dengan nilai terbesar dikurangi terkecil, dan Count dengan banyaknya data. Ingat bahwa Standard Deviation dan Sample Variance Excel adalah versi **sampel**.
+3. **Tentukan status data sebelum menghitung.** Tanyakan: apakah data ini seluruh populasi atau hanya sampel? Jawabanmu menentukan lambang ($\mu$ atau $\bar{X}$) dan pembagi ($N$ atau $n-1$) untuk semua langkah berikutnya.
+4. **Hitung parameter populasi.** Langkah 1: jumlahkan semua nilai, bagi dengan $N$ untuk memperoleh $\mu$. Langkah 2: hitung simpangan tiap nilai dari $\mu$. Langkah 3: kuadratkan tiap simpangan. Langkah 4: jumlahkan semua kuadrat simpangan. Langkah 5: bagi jumlah itu dengan $N$ untuk memperoleh $\sigma^2$. Langkah 6: ambil akar kuadrat $\sigma^2$ untuk memperoleh $\sigma$.
+5. **Pakai aturan empiris hanya setelah memeriksa bentuknya.** Pastikan sebaran berbentuk lonceng (kurang lebih simetris, satu puncak). Lalu hitung tiga interval: $\mu - \sigma$ sampai $\mu + \sigma$ (sekitar 68%), $\mu - 2\sigma$ sampai $\mu + 2\sigma$ (sekitar 95%), dan $\mu - 3\sigma$ sampai $\mu + 3\sigma$ (sekitar 99,7%).
+6. **Pakai aturan Chebyshev bila bentuknya tidak lonceng atau tidak diketahui.** Pilih $k > 1$. Hitung $1 - 1/k^2$ dan ubah ke persen. Hitung interval $\mu - k\sigma$ sampai $\mu + k\sigma$. Simpulkan dengan kata "sekurang-kurangnya", bukan "tepat".
+7. **Cek kewajaran hasil.** Untuk data yang sama, $\sigma^2$ harus lebih kecil dari $S^2$ dan $\sigma$ lebih kecil dari $S$. Persen Chebyshev pada $k$ yang sama harus lebih kecil dari persen aturan empiris, karena Chebyshev adalah jaminan minimum untuk semua bentuk sebaran.
+
+## Contoh soal
+
+<Contoh judul="Membaca keluaran Excel harga rumah" tingkat="mudah" id="ex-msp-03-03-001" hasil="600000, 1900000">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Lima harga rumah pada contoh dosen (hlm. 9 dan 41), dalam dolar: 2.000.000, 500.000, 300.000, 100.000, dan 100.000. Keluaran Descriptive Statistics Excel untuk data ini tercetak di hlm. 41, antara lain Mean 600000, Median 300000, Mode 100000, Range 1900000, Sum 3000000, dan Count 5.
+
+**Ditanya.** Verifikasi baris Mean dan Range pada keluaran itu dengan hitungan manual.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Verifikasi Mean">
+
+$$
+\begin{aligned}
+\bar{X} &= \frac{2.000.000 + 500.000 + 300.000 + 100.000 + 100.000}{5} &&\text{(jumlahkan kelima harga, bagi dengan } n=5\text{)}\\
+&= \frac{3.000.000}{5} &&\text{(totalnya 3.000.000, cocok dengan baris Sum)}\\
+&= \boxed{600.000} &&\text{(mean, cocok dengan baris Mean)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Verifikasi Range">
+
+$$
+\begin{aligned}
+\text{Range} &= 2.000.000 - 100.000 &&\text{(nilai terbesar kurangi nilai terkecil)}\\
+&= \boxed{1.900.000} &&\text{(jangkauan, cocok dengan baris Range)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Baris lain pada keluaran juga konsisten: Median 300.000 adalah nilai tengah data terurut (100.000, 100.000, 300.000, 500.000, 2.000.000), Mode 100.000 adalah satu-satunya nilai yang muncul dua kali, dan Count 5 sama dengan banyaknya rumah. Skewness 2,0068 yang positif menunjukkan sebaran menceng kanan, dan memang mean (600.000) lebih besar dari median (300.000), persis pola bentuk pada subbab sebelumnya.
+
+**Jawaban akhir.** Mean $\boxed{600.000}$ dan Range $\boxed{1.900.000}$, keduanya cocok dengan keluaran Excel di hlm. 41.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Populasi melawan sampel pada lima harga rumah" tingkat="sedang" id="ex-msp-03-03-002" hasil="512000000000, 715541.7528, 640000000000, 800000">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Lima harga rumah yang sama: 2.000.000, 500.000, 300.000, 100.000, dan 100.000 dolar, dengan rataan 600.000. Keluaran Excel (hlm. 41) melaporkan Standard Deviation 800000, Sample Variance 6,4E+11, dan Standard Error 357770,8764.
+
+**Ditanya.** Ragam dan simpangan baku **populasi** ($\sigma^2$ dan $\sigma$) bila kelima rumah ini adalah seluruh populasi, lalu bandingkan dengan versi sampel pada keluaran Excel.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung simpangan dan kuadratnya terhadap mu">
+
+<TabelGeser judul="Tabel simpangan lima harga rumah terhadap rataan 600.000">
+
+| $X_i$ | $X_i - \mu$ | $(X_i - \mu)^2$ |
+| ---: | ---: | ---: |
+| 2.000.000 | 1.400.000 | $1{,}96 \times 10^{12}$ |
+| 500.000 | -100.000 | $1{,}0 \times 10^{10}$ |
+| 300.000 | -300.000 | $9{,}0 \times 10^{10}$ |
+| 100.000 | -500.000 | $2{,}5 \times 10^{11}$ |
+| 100.000 | -500.000 | $2{,}5 \times 10^{11}$ |
+
+</TabelGeser>
+
+Jumlahkan kolom terakhir satu per satu dalam satuan $10^{10}$: $196 + 1 = 197$, lalu $197 + 9 = 206$, lalu $206 + 25 = 231$, lalu $231 + 25 = 256$. Jadi jumlah kuadrat simpangannya adalah $256 \times 10^{10} = 2{,}56 \times 10^{12}$.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Bagi dengan N untuk populasi, lalu ambil akar kuadratnya">
+
+$$
+\begin{aligned}
+\sigma^2 &= \frac{2{,}56 \times 10^{12}}{5} &&\text{(jumlah kuadrat simpangan dibagi } N=5\text{)}\\
+&= \boxed{5{,}12 \times 10^{11}} &&\text{(ragam populasi, dalam dolar kuadrat)},\\[4pt]
+\sigma &= \sqrt{5{,}12 \times 10^{11}} &&\text{(akar kuadrat ragam populasi)}\\
+&= \boxed{715.541{,}7528} &&\text{(simpangan baku populasi, 4 angka desimal)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 3 · Bandingkan dengan versi sampel dari Excel">
+
+$$
+\begin{aligned}
+S^2 &= \frac{2{,}56 \times 10^{12}}{5-1} &&\text{(pembagi sampel } n-1=4\text{)}\\
+&= \boxed{6{,}4 \times 10^{11}} &&\text{(cocok dengan Sample Variance hlm. 41)},\\[4pt]
+S &= \sqrt{6{,}4 \times 10^{11}} &&\text{(akar kuadrat ragam sampel)}\\
+&= \boxed{800.000} &&\text{(cocok dengan Standard Deviation hlm. 41)}.
+\end{aligned}
+$$
+
+Perhatikan bahwa pembilangnya sama persis. Satu-satunya perbedaan adalah penyebut, dan rasio kedua ragamnya adalah $\frac{S^2}{\sigma^2} = \frac{5}{4} = 1{,}25$, yaitu $\frac{N}{N-1}$.
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Baris Standard Error pada keluaran Excel juga bisa diverifikasi: $S/\sqrt{n} = 800.000/\sqrt{5} = 357.770{,}8764$, persis seperti tercetak. Dan sesuai dugaan, $\sigma$ (715.541,7528) lebih kecil dari $S$ (800.000) karena penyebut populasi lebih besar.
+
+**Jawaban akhir.** $\sigma^2 = \boxed{5{,}12 \times 10^{11}}$, $\sigma = \boxed{715.541{,}7528}$, sedangkan versi sampelnya $S^2 = \boxed{6{,}4 \times 10^{11}}$ dan $S = \boxed{800.000}$. Kalau kelima rumah ini seluruh populasi jalan tersebut, laporkan $\mu = 600.000$ dan $\sigma = 715.541{,}7528$. Kalau kelimanya hanya sampel dari satu kota, laporkan $\bar{X} = 600.000$ dan $S = 800.000$ seperti keluaran Excel.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Aturan empiris untuk skor SAT matematika" tingkat="sedang" id="ex-msp-03-03-003" hasil="410, 590, 320, 680, 230, 770">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Variabel skor SAT matematika berbentuk lonceng dengan mean $\mu = 500$ dan simpangan baku $\sigma = 90$ (hlm. 49).
+
+**Ditanya.** Interval skor yang memuat sekitar 68%, 95%, dan 99,7% peserta tes menurut aturan empiris.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Interval satu simpangan baku (sekitar 68%)">
+
+$$
+\begin{aligned}
+\mu - \sigma &= 500 - 90 &&\text{(satu simpangan baku di bawah mean)}\\
+&= \boxed{410} &&\text{(batas bawah)},\\[4pt]
+\mu + \sigma &= 500 + 90 &&\text{(satu simpangan baku di atas mean)}\\
+&= \boxed{590} &&\text{(batas atas)}.
+\end{aligned}
+$$
+
+Sekitar 68% peserta tes memperoleh skor antara 410 dan 590.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Interval dua simpangan baku (sekitar 95%)">
+
+$$
+\begin{aligned}
+\mu - 2\sigma &= 500 - 2(90) &&\text{(dua simpangan baku di bawah mean)}\\
+&= 500 - 180 &&\text{(kalikan dulu } 2 \times 90\text{)}\\
+&= \boxed{320} &&\text{(batas bawah)},\\[4pt]
+\mu + 2\sigma &= 500 + 2(90) &&\text{(dua simpangan baku di atas mean)}\\
+&= 500 + 180 &&\text{(kalikan dulu } 2 \times 90\text{)}\\
+&= \boxed{680} &&\text{(batas atas)}.
+\end{aligned}
+$$
+
+Sekitar 95% peserta tes memperoleh skor antara 320 dan 680.
+
+</Langkah>
+<Langkah judul="Langkah 3 · Interval tiga simpangan baku (sekitar 99,7%)">
+
+$$
+\begin{aligned}
+\mu - 3\sigma &= 500 - 3(90) &&\text{(tiga simpangan baku di bawah mean)}\\
+&= 500 - 270 &&\text{(kalikan dulu } 3 \times 90\text{)}\\
+&= \boxed{230} &&\text{(batas bawah)},\\[4pt]
+\mu + 3\sigma &= 500 + 3(90) &&\text{(tiga simpangan baku di atas mean)}\\
+&= 500 + 270 &&\text{(kalikan dulu } 3 \times 90\text{)}\\
+&= \boxed{770} &&\text{(batas atas)}.
+\end{aligned}
+$$
+
+Sekitar 99,7% peserta tes memperoleh skor antara 230 dan 770.
+
+<Gambar src="/materi-berbayar/msp/aturan-empiris-kurva-normal.png" alt="Kurva lonceng dengan mean 500 dan simpangan baku 90. Daerah antara 410 dan 590 diarsir paling gelap untuk 68 persen, daerah antara 320 dan 680 untuk 95 persen, dan daerah antara 230 dan 770 untuk 99,7 persen." width={1440} height={672} caption="Aturan empiris untuk skor SAT (hlm. 47–49). Semakin jauh melangkah dari mean, semakin besar persen data yang tertangkap." />
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Ketiga interval bersarang rapi: 410–590 di dalam 320–680, dan 320–680 di dalam 230–770. Lebar tiap interval bertambah 180 (yaitu $2\sigma$) setiap kali $k$ naik satu, dari 180 menjadi 360 lalu 540. Persen eksak kurva normal yang dihitung skrip verifikasi adalah 68,27%, 95,45%, dan 99,73%, jadi pembulatan dosen (68%, 95%, 99,7%) memang layak dipakai.
+
+**Jawaban akhir.** Sekitar 68% peserta berada pada $\boxed{410}$ sampai $\boxed{590}$, sekitar 95% pada $\boxed{320}$ sampai $\boxed{680}$, dan sekitar 99,7% pada $\boxed{230}$ sampai $\boxed{770}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Aturan Chebyshev sebagai jaminan minimum" tingkat="ujian" id="ex-msp-03-03-004" hasil="75, 88.8889, 320, 680">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Aturan Chebyshev (hlm. 50): untuk sebaran apa pun, sekurang-kurangnya $(1 - 1/k^2)$ nilai berada dalam $k$ simpangan baku dari mean, untuk $k > 1$. Skor SAT pada contoh sebelumnya memiliki $\mu = 500$ dan $\sigma = 90$.
+
+**Ditanya.** Jaminan minimum untuk $k = 2$ dan $k = 3$, lalu interval SAT untuk $k = 2$ bila bentuk lonceng tidak boleh diasumsikan.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung jaminan untuk k = 2">
+
+$$
+\begin{aligned}
+1 - \frac{1}{k^2} &= 1 - \frac{1}{2^2} &&\text{(substitusi } k=2\text{)}\\
+&= 1 - \frac{1}{4} &&\text{(kuadratkan penyebut)}\\
+&= \frac{3}{4} &&\text{(kurangkan dari 1)}\\
+&= \boxed{75\%} &&\text{(jaminan minimum dalam } \mu \pm 2\sigma\text{)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung jaminan untuk k = 3">
+
+$$
+\begin{aligned}
+1 - \frac{1}{k^2} &= 1 - \frac{1}{3^2} &&\text{(substitusi } k=3\text{)}\\
+&= 1 - \frac{1}{9} &&\text{(kuadratkan penyebut)}\\
+&= \frac{8}{9} &&\text{(kurangkan dari 1)}\\
+&= \boxed{88{,}8889\%} &&\text{(jaminan minimum dalam } \mu \pm 3\sigma\text{)}.
+\end{aligned}
+$$
+
+Dosen membulatkan hasil ini menjadi 89% (hlm. 50).
+
+</Langkah>
+<Langkah judul="Langkah 3 · Terapkan ke skor SAT tanpa asumsi lonceng">
+
+$$
+\begin{aligned}
+\mu - 2\sigma &= 500 - 2(90) &&\text{(batas bawah untuk } k=2\text{)}\\
+&= \boxed{320} &&\text{(batas bawah)},\\[4pt]
+\mu + 2\sigma &= 500 + 2(90) &&\text{(batas atas untuk } k=2\text{)}\\
+&= \boxed{680} &&\text{(batas atas)}.
+\end{aligned}
+$$
+
+Jadi, tanpa asumsi bentuk apa pun, sekurang-kurangnya 75% skor SAT berada antara 320 dan 680. Bandingkan dengan aturan empiris pada contoh sebelumnya: bila sebarannya benar-benar lonceng, persennya naik menjadi sekitar 95% untuk interval yang sama.
+
+<Gambar src="/materi-berbayar/msp/chebyshev-vs-empiris.png" alt="Diagram batang membandingkan jaminan Chebyshev dan aturan empiris. Pada k sama dengan 1 Chebyshev memberi 0 persen dan empiris 68,27 persen. Pada k sama dengan 2 Chebyshev 75 persen dan empiris 95,45 persen. Pada k sama dengan 3 Chebyshev 88,89 persen dan empiris 99,73 persen." width={1360} height={672} caption="Chebyshev adalah lantai jaminan untuk semua bentuk sebaran. Aturan empiris lebih tajam, tetapi hanya berlaku untuk sebaran lonceng. Pada k = 1 Chebyshev tidak memberi jaminan apa pun, karena aturannya mensyaratkan k lebih dari 1." />
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Jaminan Chebyshev selalu berada di bawah persen empiris pada $k$ yang sama (75% melawan 95%, dan 88,8889% melawan 99,7%), persis seperti seharusnya: jaminan yang berlaku untuk semua bentuk sebaran tidak mungkin setajam persen untuk satu bentuk khusus. Perhatikan juga bahwa $k = 1$ memberi $1 - 1/1 = 0\%$, jadi aturan ini tidak berguna pada $k = 1$ dan memang disyaratkan $k > 1$.
+
+**Jawaban akhir.** Jaminan minimumnya $\boxed{75\%}$ untuk $k = 2$ dan $\boxed{88{,}8889\%}$ untuk $k = 3$. Untuk skor SAT, sekurang-kurangnya 75% peserta berada pada $\boxed{320}$ sampai $\boxed{680}$ apa pun bentuk sebarannya.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Memakai pembagi n-1 untuk data populasi.** Menghitung ragam seluruh kelas dengan rumus sampel karena terbiasa memakai $S^2$.
+
+</Salah>
+<Benar>
+
+**Populasi memakai pembagi N.** Ragam populasi membagi jumlah kuadrat simpangan dengan $N$ (hlm. 44). Pada lima harga rumah, $\sigma^2 = 5{,}12 \times 10^{11}$ sedangkan $S^2 = 6{,}4 \times 10^{11}$. Pembagi yang salah membuat ragammu meleset dengan faktor $\frac{N}{N-1}$.
+
+</Benar>
+
+<Salah>
+
+**Mengira Standard Deviation Excel adalah simpangan baku populasi.** Menyalin angka 800000 dari keluaran hlm. 41 lalu melaporkannya sebagai $\sigma$.
+
+</Salah>
+<Benar>
+
+**Excel memakai versi sampel.** Descriptive Statistics memperlakukan masukan sebagai sampel, jadi 800.000 adalah $S$ dengan pembagi $n-1$. Simpangan baku populasinya adalah 715.541,7528. Kalau datamu populasi lengkap, hitung $\sigma$ sendiri dengan pembagi $N$.
+
+</Benar>
+
+<Salah>
+
+**Memakai aturan empiris untuk data menceng.** Mengklaim 95% harga rumah berada dalam $\mu \pm 2\sigma$ padahal sebarannya menceng kanan dengan skewness 2,0068.
+
+</Salah>
+<Benar>
+
+**Aturan empiris hanya untuk sebaran lonceng.** Syarat bentuk lonceng tertulis di hlm. 47. Untuk sebaran menceng atau yang bentuknya tidak diketahui, pakai aturan Chebyshev yang berlaku untuk sebaran apa pun (hlm. 50).
+
+</Benar>
+
+<Salah>
+
+**Membaca Chebyshev sebagai persen tepat.** Menyimpulkan "tepat 75% data berada dalam $\mu \pm 2\sigma$".
+
+</Salah>
+<Benar>
+
+**Chebyshev memberi jaminan minimum.** Bunyi aturannya "sekurang-kurangnya" $(1 - 1/k^2)$. Pada sebaran lonceng, persen sebenarnya dalam $\mu \pm 2\sigma$ adalah sekitar 95%, jauh di atas jaminan 75%.
+
+</Benar>
+
+<Salah>
+
+**Tertukar lambang populasi dan sampel.** Menulis $\sigma$ untuk simpangan baku sampel atau $\bar{X}$ untuk rataan populasi.
+
+</Salah>
+<Benar>
+
+**Huruf Yunani untuk populasi, huruf Latin untuk sampel.** Pasangannya tetap: $\mu$ dengan $\bar{X}$, $\sigma^2$ dengan $S^2$, dan $\sigma$ dengan $S$ (tabel hlm. 46). Lambang yang tertukar membuat pembaca mengira status datamu kebalikannya.
+
+</Benar>
+
+<Salah>
+
+**Memakai Chebyshev dengan k = 1.** Menghitung $1 - 1/1^2$ lalu melaporkan jaminan 0% seolah itu kesimpulan yang berguna.
+
+</Salah>
+<Benar>
+
+**Chebyshev mensyaratkan k lebih dari 1.** Pada $k = 1$ jaminannya 0%, yang berarti tidak ada jaminan sama sekali. Mulailah dari $k = 2$ (jaminan 75%) atau lebih besar.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Parameter** menggambarkan populasi dan dilambangkan huruf Yunani; **statistik** menggambarkan sampel dan dilambangkan huruf Latin.
+- **Rataan populasi** $\mu = \frac{\sum X_i}{N}$, **ragam populasi** $\sigma^2 = \frac{\sum (X_i - \mu)^2}{N}$, dan **simpangan baku populasi** $\sigma = \sqrt{\sigma^2}$. Pembaginya $N$, bukan $N-1$.
+- Untuk data yang sama, $\sigma^2$ selalu lebih kecil dari $S^2$ dengan rasio $\frac{S^2}{\sigma^2} = \frac{N}{N-1}$.
+- **Keluaran Descriptive Statistics Excel** memuat Mean, Standard Error ($S/\sqrt{n}$), Median, Mode, Standard Deviation, Sample Variance, Kurtosis, Skewness, Range, Minimum, Maximum, Sum, dan Count. Standard Deviation dan Sample Variance di Excel adalah versi **sampel**.
+- **Aturan empiris** (sebaran lonceng saja): sekitar 68% data dalam $\mu \pm \sigma$, 95% dalam $\mu \pm 2\sigma$, dan 99,7% dalam $\mu \pm 3\sigma$.
+- **Aturan Chebyshev** (sebaran apa pun): sekurang-kurangnya $(1 - 1/k^2)$ data dalam $\mu \pm k\sigma$ untuk $k > 1$, misalnya 75% untuk $k = 2$ dan 88,8889% untuk $k = 3$.
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="03-ukuran-deskriptif" subbab="statistik-excel-dan-ukuran-populasi" />
