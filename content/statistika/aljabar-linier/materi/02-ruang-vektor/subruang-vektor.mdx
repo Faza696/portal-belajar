@@ -1,0 +1,275 @@
+---
+title: "Subruang Vektor dan Uji Subruang"
+description: "Cara memeriksa apakah subhimpunan tak kosong adalah subruang dengan lemma dua ketertutupan, lengkap dengan contoh matriks segitiga atas, diagonal nol, dan penyangkalnya."
+matkul: aljabar-linier
+bab: 2
+urutan: 2
+gratis: false
+ujian: uas
+sumber:
+  - "14102026.pdf hlm. 8, 19, 29–30"
+  - "21102026 .pdf hlm. 1–3, 20"
+  - "ilovepdf_merged (10).pdf hlm. 3, 16–17, 44–48, 52, 56, 62–64, 74"
+  - "14102026.pdf hlm. 27 (Kuis II A.3)"
+  - "WhatsApp Image 2026-11-17 at 19.38.22.jpeg foto 1"
+prasyarat: ["ruang-vektor-dan-aksioma"]
+estimasi_menit: 60
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Menjelaskan definisi subruang sebagai ruang vektor dengan operasi yang diwarisi dari ruang induknya.
+- Memeriksa subruang dengan lemma uji subruang: tak kosong, tertutup terhadap penjumlahan, dan tertutup terhadap perkalian skalar, termasuk bentuk satu langkah $au + bv$.
+- Membuktikan himpunan matriks segitiga atas dan matriks diagonal nol adalah subruang dari $M_{2\times 2}$.
+- Menggugurkan calon subruang dengan satu penyangkal konkret, misalnya garis $b = 1$, kuadran $a, b > 0$, himpunan matriks singular, dan syarat kuadrat $a^2 = b^2 + c^2$.
+
+## Prasyarat
+
+Buka [daftar materi dan prasyarat](/belajar) untuk subbab ruang vektor dan sepuluh aksioma. Tiga bekal dari halaman itu yang dipakai terus di sini: operasi standar bekerja komponen demi komponen, sifat turunan $0v = 0$ dan $(-1)v = -v$, serta aturan bahwa satu penyangkal konkret cukup untuk menggugurkan. Subruang tidak memakai operasi baru; penjumlahan dan perkalian skalarnya persis operasi ruang induknya.
+
+## Gambaran dan intuisi
+
+Bayangkan ruang vektor $V$ sebagai satu kotak besar, misalnya semua pasangan bilangan real $\mathbb R^2$ atau semua matriks $2\times 2$. Sekarang ambil sebagian isinya dan masukkan ke kotak yang lebih kecil $W$ di dalam kotak besar itu. Pertanyaannya: apakah kedua gerakan lama, menjumlahkan dua benda dan mengalikan benda dengan skalar, tetap membawa kamu ke dalam kotak kecil, tidak pernah keluar ke sisa kotak besar?
+
+Kalau jawabannya ya, kotak kecil itu berperilaku seperti ruang vektor sendiri, hanya saja lebih ramping. Ia disebut subruang. Gambar pertama memperlihatkan dua keadaan di bidang. Garis yang melewati titik asal adalah subruang: menjumlahkan dua titik pada garis itu tetap di garis yang sama, dan memanjangkan atau membalik vektornya juga tetap di garis itu. Sebaliknya, garis $b = 1$ tidak melewati titik asal, sehingga jumlah dua anggotanya melompat keluar garis, dan kuadran $a, b > 0$ kehilangan anggotanya begitu dikalikan skalar $-1$.
+
+<Gambar
+  src="/materi-berbayar/aljabar-linier/subruang-garis-r2.png"
+  alt="Dua panel subhimpunan di bidang: garis b sama dengan 2a dan a sama dengan minus b yang melewati titik asal, serta garis b sama dengan 1 dan kuadran positif yang bukan subruang"
+  width={1680}
+  height={735}
+  caption="Panel kiri: W dengan b = 2a dan Q dengan a = -b adalah subruang R² karena garisnya melewati titik asal; u + v = (4, 8) tetap pada W (Contoh 1 dan Contoh 4). Panel kanan: P dengan b = 1 bukan subruang karena u + v = (3, 2) keluar garis, dan D dengan a, b > 0 bukan subruang karena -(1, 1) keluar kuadran (Contoh 3 dan Contoh 4)."
+/>
+
+Perhatikan pola yang muncul dari gambar itu: syarat yang menentukan keanggotaan subruang yang lolos selalu dipenuhi oleh titik asal $(0, 0)$. Syarat $b = 2a$ dan $a = -b$ dipenuhi $(0,0)$, sedangkan $b = 1$ dan $a, b > 0$ tidak. Itu bukan kebetulan. Setiap subruang wajib memuat vektor nol, karena $0v = 0$ untuk anggota $v$ mana pun dan hasil perkalian skalar itu harus tetap di dalam subhimpunan. Pemeriksaan nol ini adalah saringan tercepat sebelum kamu menguji ketertutupan.
+
+## Definisi formal
+
+<Definisi judul="Subruang">
+
+Misalkan $V$ adalah ruang vektor dan $W$ adalah subhimpunan tak kosong dari $V$. Himpunan $W$ disebut **subruang** (*subspace*) dari $V$ jika $W$ juga merupakan ruang vektor dengan operasi penjumlahan dan perkalian skalar yang sama seperti pada $V$.
+
+Operasi pada $W$ adalah **operasi warisan** dari $V$: untuk $u, v \in W$, jumlah $u + v$ dihitung dengan penjumlahan $V$, dan untuk $k \in \mathbb R$, hasil $kv$ dihitung dengan perkalian skalar $V$. Yang diperiksa bukan operasinya, melainkan apakah hasilnya tetap berada di $W$.
+
+</Definisi>
+
+Definisi itu terdengar menuntut pemeriksaan sepuluh aksioma lagi dari awal. Catatan slide dosen menunjukkan mengapa tuntutan itu menyusut. Sebagian aksioma berlaku untuk semua vektor di $V$, jadi otomatis berlaku untuk vektor di $W$ yang lebih sedikit. Sifat komutatif $u + v = v + u$, misalnya, tidak perlu dibuktikan ulang untuk $W$, karena kesamaan itu sudah benar untuk semua pasangan vektor di $V$, termasuk pasangan yang kebetulan berada di $W$. Hal yang sama berlaku untuk asosiatif penjumlahan, kedua distributif, asosiatif skalar, dan identitas skalar $1u = u$: semuanya adalah kesamaan di $V$ yang tetap benar bila vektornya dibatasi ke $W$.
+
+Yang tidak otomatis adalah dua ketertutupan dan keberadaan unsur nol serta invers aditif di dalam $W$. Ketertutupan menanyakan apakah hasil operasi masih anggota $W$, dan itu bergantung pada bentuk $W$. Unsur nol dan invers ternyata ikut terjamin begitu kedua ketertutupan berlaku: ambil anggota $w \in W$, maka $0w = 0$ adalah hasil perkalian skalar yang harus tetap di $W$, dan $(-1)w = -w$ juga. Jadi seluruh pemeriksaan menyusut menjadi lemma berikut.
+
+## Rumus
+
+<Teorema judul="Lemma uji subruang">
+
+Subhimpunan tak kosong $W$ dari ruang vektor $V$ adalah subruang dari $V$ jika dan hanya jika kedua syarat berikut berlaku:
+
+1. **Tertutup penjumlahan:** untuk semua $u, v \in W$ berlaku $u + v \in W$.
+2. **Tertutup perkalian skalar:** untuk semua $k \in \mathbb R$ dan semua $u \in W$ berlaku $ku \in W$.
+
+Bentuk setara yang sering lebih ringkas adalah **uji satu langkah**: $W$ tak kosong dan untuk semua $a, b \in \mathbb R$ serta semua $u, v \in W$ berlaku $au + bv \in W$. Bentuk ini memuat kedua syarat sekaligus, karena pilihan $a = b = 1$ memberi ketertutupan penjumlahan dan pilihan $b = 0$ memberi ketertutupan perkalian skalar.
+
+</Teorema>
+
+Satu catatan kejujuran tentang sumber: slide lemma pada arsip dosen menulis syarat pertama dengan domain "$u, v \in V$", dan catatan foto mahasiswa memuat penulisan yang sama. Penulisan itu adalah salah cetak. Syarat yang benar adalah $u, v \in W$, karena yang diuji adalah dua anggota subhimpunan itu sendiri; dengan domain $V$ syaratnya akan menuntut jumlah dua vektor mana pun di $V$ masuk ke $W$, yang hanya benar bila $W = V$. Halaman ini memakai bentuk yang benar, $u, v \in W$, dan mencatat koreksinya di sini agar kamu tidak bingung bila membandingkan dengan slide.
+
+Sekarang bedah makna lemma itu sebelum dipakai. Syarat "tak kosong" mencegah himpunan kosong lolos secara vakum: tanpa anggota, kedua ketertutupan benar secara hampa, tetapi himpunan kosong tidak memuat vektor nol sehingga bukan ruang vektor. Dalam praktik, tak kosong biasanya ditunjukkan dengan menunjuk vektor nol sebagai anggota, dan langkah itu sekaligus menjadi saringan cepat: bila $0 \notin W$, pemeriksaan berhenti dan $W$ bukan subruang. Syarat penjumlahan dan skalar kemudian diperiksa dengan anggota umum, misalnya matriks umum $\begin{bmatrix} a & b \\ 0 & c \end{bmatrix}$, bukan dengan satu contoh angka. Sebaliknya, untuk menggugurkan calon subruang, satu penyangkal konkret pada satu syarat sudah cukup, sama seperti pada pemeriksaan aksioma.
+
+## Prosedur langkah demi langkah
+
+1. **Langkah 1.** Tuliskan $W$ secara eksplisit beserta ruang induk $V$ dan operasinya. Operasi pada $W$ selalu operasi warisan $V$; jika soal mengganti operasi, himpunannya bukan calon subruang dari $V$ dengan operasi standar dan harus diperiksa sebagai ruang vektor tersendiri.
+2. **Langkah 2.** Periksa vektor nol: apakah $0 \in W$? Substitusikan nol ke syarat keanggotaan $W$. Jika tidak terpenuhi, $W$ bukan subruang dan pemeriksaan selesai. Jika terpenuhi, $W$ tak kosong dan lanjutkan.
+3. **Langkah 3.** Ambil dua anggota umum $u, v \in W$ dalam bentuk simbolik yang memenuhi syarat keanggotaan, misalnya $u = (a, 2a)$ untuk syarat $b = 2a$. Tuliskan bentuk umumnya, jangan langsung memakai angka.
+4. **Langkah 4.** Periksa ketertutupan penjumlahan: hitung $u + v$ komponen demi komponen, lalu substitusikan hasilnya ke syarat keanggotaan $W$. Syarat harus terpenuhi untuk semua pilihan parameter, bukan hanya untuk satu nilai.
+5. **Langkah 5.** Periksa ketertutupan perkalian skalar: ambil skalar umum $k \in \mathbb R$, hitung $ku$, lalu substitusikan ke syarat keanggotaan. Waspadai skalar negatif dan skalar pecahan; keduanya penyangkal tercepat untuk himpunan terbatas dan himpunan berentri tetap.
+6. **Langkah 6.** Sebagai jalan pintas, kedua langkah itu boleh digabung menjadi uji satu langkah: tunjukkan $au + bv \in W$ untuk skalar umum $a, b$. Bentuk gabungan ini sah karena memuat kedua ketertutupan sekaligus.
+7. **Langkah 7.** Tarik kesimpulan. Jika tak kosong dan kedua ketertutupan berlaku untuk anggota umum, $W$ adalah subruang. Jika satu syarat gugur, sebutkan syaratnya dan berikan satu penyangkal konkret dengan angka, lalu berhenti.
+
+## Contoh soal
+
+<FokusUAS judul="Pola soal subruang di Kuis II dan UAS">
+
+Arsip Kuis II soal A.3 meminta kamu memilah empat subhimpunan $\mathbb R^2$ yang ditulis dengan syarat koordinat: $W$ dengan $b = 2a$, $D$ dengan $a, b > 0$, $P$ dengan $b = 1$, dan $Q$ dengan $a = -b$. Kuncinya adalah saringan nol lebih dulu: syarat yang tidak dipenuhi $(0, 0)$, yaitu $b = 1$ dan $a, b > 0$, langsung gugur. Dua syarat lain berbentuk persamaan linear homogen, dan persamaan seperti itu selalu tertutup terhadap penjumlahan dan perkalian skalar. Pola kedua yang muncul adalah himpunan matriks dengan syarat entri atau determinan, seperti pada slide Contoh 1 dan Contoh 2: syarat linear homogen pada entri (diagonal nol, segitiga atas) lolos, sedangkan syarat determinan nol gugur karena determinan jumlah dua matriks singular belum tentu nol. Soal B.1 pada arsip yang sama menguji himpunan solusi persamaan homogen berbentuk $2n - m = 0$ dengan pola yang sama: persamaan linear homogen selalu memberi subruang.
+
+</FokusUAS>
+
+### Garis lewat titik asal di $\mathbb R^2$
+
+<Contoh id="ex-al-02-02-001" tingkat="mudah" hasil="4,8">
+
+Himpunan pada contoh ini adalah $W$ dari Kuis II A.3.
+
+**Diketahui.** $W = \{(a, b) \in \mathbb R^2 : b = 2a\}$ dengan operasi standar $\mathbb R^2$.
+
+**Ditanya.** Buktikan $W$ adalah subruang dari $\mathbb R^2$ dengan lemma uji subruang.
+
+**Jawab.** Anggota umum $W$ berbentuk $(a, 2a)$ dengan $a \in \mathbb R$, karena koordinat keduanya dipaksa sama dengan dua kali koordinat pertama.
+
+**Tak kosong.** Vektor nol $(0, 0)$ memenuhi $0 = 2 \cdot 0$, jadi $(0, 0) \in W$ dan $W$ tak kosong.
+
+**Tertutup penjumlahan.** Ambil $u = (a, 2a)$ dan $v = (c, 2c)$ di $W$. Jumlahnya adalah
+
+$$
+\begin{aligned}
+u + v &= (a, 2a) + (c, 2c) && \text{(definisi penjumlahan)}\\
+&= (a + c, 2a + 2c) && \text{(jumlahkan per koordinat)}\\
+&= (a + c, 2(a + c)) && \text{(faktorkan 2)}.
+\end{aligned}
+$$
+
+Koordinat kedua hasil jumlah adalah dua kali koordinat pertamanya, jadi $u + v$ memenuhi syarat $b = 2a$ dan $u + v \in W$.
+
+**Tertutup perkalian skalar.** Ambil $k \in \mathbb R$ dan $u = (a, 2a) \in W$. Maka
+
+$$
+\begin{aligned}
+ku &= k(a, 2a) && \text{(definisi perkalian skalar)}\\
+&= (ka, 2ka) && \text{(kalikan per koordinat)}\\
+&= (ka, 2(ka)) && \text{(tulis ulang koordinat kedua)}.
+\end{aligned}
+$$
+
+Hasilnya lagi-lagi memenuhi syarat $b = 2a$, jadi $ku \in W$. Kedua ketertutupan berlaku untuk anggota umum, sehingga $\boxed{W \text{ adalah subruang dari } \mathbb R^2}$.
+
+**Cek.** Uji angka dengan $u = (1, 2)$ dan $v = (3, 6)$: $u + v = (1 + 3, 2 + 6) = (4, 8)$, dan $8 = 2 \cdot 4$ sesuai syarat. Gambar pertama panel kiri memperlihatkan ketiga vektor itu segaris dengan garis $b = 2a$.
+
+</Contoh>
+
+### Matriks segitiga atas $2\times 2$
+
+<Contoh id="ex-al-02-02-002" tingkat="sedang" hasil="3,1,0,4">
+
+Contoh ini adalah bukti matriks segitiga atas $2\times 2$ sebagai subruang $M_{2\times 2}$ dari catatan dosen, yang memeriksa matriks nol, komponen penjumlahan, dan komponen perkalian skalar.
+
+**Diketahui.** $W = \left\{ \begin{bmatrix} a & b \\ 0 & c \end{bmatrix} : a, b, c \in \mathbb R \right\}$ di dalam $V = M_{2\times 2}$ dengan operasi standar matriks.
+
+**Ditanya.** Buktikan $W$ adalah subruang dari $M_{2\times 2}$.
+
+**Jawab.** Syarat keanggotaan $W$ hanya membatasi entri $(2,1)$: entri itu harus nol, sedangkan tiga entri lain bebas.
+
+**Tak kosong.** Matriks nol $\begin{bmatrix} 0 & 0 \\ 0 & 0 \end{bmatrix}$ berentri $(2,1)$ sama dengan $0$, jadi matriks nol anggota $W$ dan $W$ tak kosong.
+
+**Tertutup penjumlahan.** Ambil $A = \begin{bmatrix} a & b \\ 0 & c \end{bmatrix}$ dan $B = \begin{bmatrix} d & e \\ 0 & f \end{bmatrix}$ di $W$. Jumlahnya adalah
+
+$$
+\begin{aligned}
+A + B &= \begin{bmatrix} a & b \\ 0 & c \end{bmatrix} + \begin{bmatrix} d & e \\ 0 & f \end{bmatrix} && \text{(definisi penjumlahan matriks)}\\
+&= \begin{bmatrix} a + d & b + e \\ 0 + 0 & c + f \end{bmatrix} && \text{(jumlahkan entri seposisi)}\\
+&= \begin{bmatrix} a + d & b + e \\ 0 & c + f \end{bmatrix} && \text{(hitung entri (2,1))}.
+\end{aligned}
+$$
+
+Entri $(2,1)$ hasil penjumlahan adalah $0$, jadi $A + B \in W$.
+
+**Tertutup perkalian skalar.** Ambil $k \in \mathbb R$ dan $A \in W$ seperti di atas. Maka
+
+$$
+\begin{aligned}
+kA &= k\begin{bmatrix} a & b \\ 0 & c \end{bmatrix} && \text{(definisi perkalian skalar)}\\
+&= \begin{bmatrix} ka & kb \\ k \cdot 0 & kc \end{bmatrix} && \text{(kalikan tiap entri)}\\
+&= \begin{bmatrix} ka & kb \\ 0 & kc \end{bmatrix} && \text{(hitung entri (2,1))}.
+\end{aligned}
+$$
+
+Entri $(2,1)$ hasil perkalian skalar adalah $0$, jadi $kA \in W$. Kedua ketertutupan berlaku, sehingga $\boxed{W \text{ adalah subruang dari } M_{2\times 2}}$.
+
+**Cek.** Uji angka dengan $A = \begin{bmatrix} 1 & 2 \\ 0 & 3 \end{bmatrix}$ dan $B = \begin{bmatrix} 2 & -1 \\ 0 & 1 \end{bmatrix}$: $A + B = \begin{bmatrix} 1 + 2 & 2 + (-1) \\ 0 + 0 & 3 + 1 \end{bmatrix} = \begin{bmatrix} 3 & 1 \\ 0 & 4 \end{bmatrix}$, berentri $(2,1)$ sama dengan $0$ sesuai syarat. Kelipatan $2A = \begin{bmatrix} 2 & 4 \\ 0 & 6 \end{bmatrix}$ juga segitiga atas.
+
+</Contoh>
+
+Slide dosen memuat contoh sejenis yang dikerjakan dengan pola yang sama persis: himpunan semua matriks $2\times 2$ yang setiap unsur diagonalnya nol adalah subruang dari $M_{2\times 2}$. Buktinya berjalan tiga langkah seperti pada slide. Pertama, matriks nol berdiagonal nol, jadi himpunannya tak kosong. Kedua, ambil $A = \begin{bmatrix} 0 & a_1 \\ a_2 & 0 \end{bmatrix}$ dan $B = \begin{bmatrix} 0 & b_1 \\ b_2 & 0 \end{bmatrix}$; jumlahnya $A + B = \begin{bmatrix} 0 & a_1 + b_1 \\ a_2 + b_2 & 0 \end{bmatrix}$ berdiagonal nol, jadi tertutup penjumlahan. Ketiga, untuk $k \in \mathbb R$, hasil $kA = \begin{bmatrix} 0 & ka_1 \\ ka_2 & 0 \end{bmatrix}$ juga berdiagonal nol, jadi tertutup perkalian skalar. Uji angkanya: $\begin{bmatrix} 0 & 1 \\ 2 & 0 \end{bmatrix} + \begin{bmatrix} 0 & 3 \\ -1 & 0 \end{bmatrix} = \begin{bmatrix} 0 & 4 \\ 1 & 0 \end{bmatrix}$. Kedua himpunan matriks ini lolos karena syaratnya linear dan homogen pada entri: nol memenuhi syaratnya, dan syarat itu bertahan terhadap penjumlahan serta perkalian skalar.
+
+### Garis yang tidak melewati titik asal
+
+<Contoh id="ex-al-02-02-003" tingkat="sedang" hasil="2">
+
+Himpunan pada contoh ini adalah $P$ dari Kuis II A.3.
+
+**Diketahui.** $P = \{(a, b) \in \mathbb R^2 : b = 1\}$ dengan operasi standar $\mathbb R^2$.
+
+**Ditanya.** Apakah $P$ subruang dari $\mathbb R^2$? Jika tidak, berikan penyangkalnya.
+
+**Jawab.** Mulai dari saringan tercepat pada Langkah 2 prosedur: periksa vektor nol. Syarat keanggotaan $P$ menuntut koordinat kedua sama dengan $1$, sedangkan koordinat kedua vektor nol adalah $0 \ne 1$. Jadi $(0, 0) \notin P$, dan $P$ sudah gugur sebagai subruang karena setiap subruang wajib memuat vektor nol.
+
+Penyangkal ketertutupannya juga mudah ditunjukkan. Ambil $u = (1, 1)$ dan $v = (2, 1)$; keduanya anggota $P$ karena koordinat keduanya $1$. Jumlahnya adalah
+
+$$
+\begin{aligned}
+u + v &= (1, 1) + (2, 1) && \text{(definisi penjumlahan)}\\
+&= (1 + 2, 1 + 1) && \text{(jumlahkan per koordinat)}\\
+&= (3, 2) && \text{(hitung tiap jumlah)}.
+\end{aligned}
+$$
+
+Koordinat kedua hasil penjumlahan adalah $\boxed{2}$, bukan $1$, sehingga $u + v \notin P$. Jadi $P$ tidak tertutup terhadap penjumlahan dan $\boxed{P \text{ bukan subruang}}$.
+
+**Cek.** Perkalian skalar juga keluar: $2u = (2, 2)$ berkoordinat kedua $2 \ne 1$. Gambar pertama panel kanan memperlihatkan garis $b = 1$ yang tidak melewati titik asal dan panah $u + v$ yang melompat ke atas garis itu. Satu kegagalan saja, nol yang tidak anggota, sebenarnya sudah cukup untuk menyimpulkan.
+
+</Contoh>
+
+Slide dosen memuat penyangkal matriks yang lebih halus: himpunan $D$ berisi semua matriks $2\times 2$ yang determinannya nol **bukan** subruang dari $M_{2\times 2}$. Himpunan ini memuat matriks nol dan tertutup terhadap perkalian skalar, karena $\det(kA) = k^2 \det A = 0$, jadi dua saringan pertama lolos. Yang patah adalah penjumlahan. Slide mengambil $A = \begin{bmatrix} a & b \\ 0 & 0 \end{bmatrix}$ dan $B = \begin{bmatrix} 0 & 0 \\ b & a \end{bmatrix}$, keduanya berdeterminan nol, lalu $A + B = \begin{bmatrix} a & b \\ b & a \end{bmatrix}$ berdeterminan $a^2 - b^2$. Slide menulis syarat $a \ne b$ untuk menyimpulkan determinan itu tak nol; syarat yang tepat adalah $a \ne \pm b$, dan cara paling aman adalah memberi contoh eksplisit. Ambil $a = 2$ dan $b = 1$: $A = \begin{bmatrix} 2 & 1 \\ 0 & 0 \end{bmatrix}$ dan $B = \begin{bmatrix} 0 & 0 \\ 1 & 2 \end{bmatrix}$ berdeterminan $0$, tetapi $A + B = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$ berdeterminan $2 \cdot 2 - 1 \cdot 1 = 3 \ne 0$. Jadi $D$ tidak tertutup terhadap penjumlahan dan bukan subruang. Pelajarannya: syarat determinan adalah syarat kuadrat pada entri, dan syarat kuadrat tidak bertahan terhadap penjumlahan.
+
+<Gambar
+  src="/materi-berbayar/aljabar-linier/subruang-matriks.png"
+  alt="Dua panel himpunan matriks: segitiga atas dan diagonal nol yang lolos uji subruang, serta matriks singular dan syarat kuadrat yang gugur"
+  width={1680}
+  height={735}
+  caption="Panel kiri: matriks segitiga atas dan matriks diagonal nol lolos uji subruang karena syarat entrinya linear dan homogen (Contoh 2 dan Contoh 1 slide). Panel kanan: matriks singular gugur karena det(A + B) = 3 tidak nol, dan syarat kuadrat J gugur karena 4 tidak sama dengan 1 + 1 (Contoh 2 slide dan Latihan 5)."
+/>
+
+### Memilah empat himpunan Kuis II A.3
+
+<Contoh id="ex-al-02-02-004" tingkat="ujian" hasil="2">
+
+Soal ini adalah soal pilah Kuis II A.3: empat subhimpunan $\mathbb R^2$ yang ditulis dengan syarat koordinat.
+
+**Diketahui.** Empat subhimpunan $\mathbb R^2$ dengan operasi standar: $W = \{(a, b) : b = 2a\}$, $D = \{(a, b) : a, b > 0\}$, $P = \{(a, b) : b = 1\}$, dan $Q = \{(a, b) : a = -b\}$.
+
+**Ditanya.** Tentukan mana yang merupakan subruang dari $\mathbb R^2$, dan berapa banyaknya.
+
+**Jawab.** Terapkan saringan nol lebih dulu, lalu uji ketertutupan pada yang lolos.
+
+**Himpunan $W$.** Syarat $b = 2a$ dipenuhi $(0, 0)$, dan Contoh 1 sudah membuktikan kedua ketertutupannya untuk anggota umum $(a, 2a)$. Jadi $W$ subruang.
+
+**Himpunan $D$.** Syarat $a, b > 0$ tidak dipenuhi $(0, 0)$, jadi $D$ gugur sejak saringan nol. Penyangkal skalarnya juga konkret: $(1, 1) \in D$, tetapi $(-1)(1, 1) = (-1, -1)$ berkoordinat negatif, jadi $(-1)(1, 1) \notin D$. Perhatikan bahwa $D$ sebenarnya tertutup terhadap penjumlahan, karena jumlah dua bilangan positif adalah positif; yang patah adalah perkalian skalar oleh bilangan negatif. Jadi $D$ bukan subruang.
+
+**Himpunan $P$.** Syarat $b = 1$ tidak dipenuhi $(0, 0)$, dan Contoh 3 sudah memberi penyangkal penjumlahan $(1, 1) + (2, 1) = (3, 2) \notin P$. Jadi $P$ bukan subruang.
+
+**Himpunan $Q$.** Syarat $a = -b$ dipenuhi $(0, 0)$ karena $0 = -0$. Anggota umum $Q$ berbentuk $(a, -a)$. Ambil $u = (a, -a)$ dan $v = (c, -c)$; jumlahnya $u + v = (a + c, -(a + c))$ memenuhi $a = -b$ untuk koordinat hasilnya, dan $ku = (ka, -ka)$ juga memenuhinya. Jadi $Q$ subruang.
+
+Dari empat himpunan itu, yang merupakan subruang adalah $W$ dan $Q$, sebanyak $\boxed{2}$ himpunan.
+
+**Cek.** Uji angka untuk $Q$: $u = (2, -2)$ dan $v = (3, -3)$ memberi $u + v = (5, -5)$ dengan $5 = -(-5)$, dan $2u = (4, -4)$ juga memenuhi syarat. Uji satu langkah pada $W$ juga lolos: $2(1, 2) - (3, 6) = (-1, -2)$ memenuhi $-2 = 2 \cdot (-1)$. Dua himpunan yang gugur sama-sama tidak memuat titik asal, persis seperti terlihat pada Gambar pertama.
+
+</Contoh>
+
+Latihan 5 pada slide dosen menanyakan hal serupa untuk polinom: apakah $J = \{a + bx + cx^2 : a^2 = b^2 + c^2\}$ subruang dari $P_2$, dan bila ya, tentukan basisnya. Jawabannya tidak. Himpunan $J$ memuat polinom nol karena $0 = 0 + 0$, dan tertutup terhadap perkalian skalar karena syaratnya homogen berderajat dua: mengalikan koefisien dengan $k$ mengalikan kedua ruas dengan $k^2$. Yang patah adalah penjumlahan. Ambil $p = 1 + x$ dengan koefisien $(1, 1, 0)$; syaratnya terpenuhi karena $1^2 = 1^2 + 0^2$. Ambil $q = 1 + x^2$ dengan koefisien $(1, 0, 1)$; syaratnya terpenuhi karena $1^2 = 0^2 + 1^2$. Jumlahnya $p + q = 2 + x + x^2$ berkoefisien $(2, 1, 1)$, dan $2^2 = 4$ sedangkan $1^2 + 1^2 = 2$, jadi $p + q \notin J$. Karena $J$ bukan subruang, pertanyaan basisnya tidak berlaku. Pola yang sama muncul pada matriks singular: syarat kuadrat pada koefisien atau entri hampir selalu patah oleh penjumlahan.
+
+## Kesalahan umum
+
+<KesalahanUmum judul="Jebakan pemeriksaan subruang">
+
+- **Memeriksa sepuluh aksioma dari awal.** Untuk subhimpunan, aksioma yang berbentuk kesamaan diwarisi dari ruang induk. Yang wajib diperiksa hanya tak kosong dan dua ketertutupan; memeriksa ulang komutatif atau distributif membuang waktu dan rawan salah.
+- **Lupa memeriksa vektor nol.** Garis $b = 1$ dan kuadran $a, b > 0$ gugur sebelum ketertutupan diuji, karena keduanya tidak memuat $(0, 0)$. Substitusi nol ke syarat keanggotaan adalah langkah pertama yang paling murah.
+- **Mengira tertutup penjumlahan saja cukup.** Kuadran $a, b > 0$ tertutup terhadap penjumlahan, tetapi $(-1)(1, 1) = (-1, -1)$ keluar kuadran. Kedua ketertutupan wajib lolos; satu saja tidak cukup.
+- **Mengira memuat nol dan tertutup skalar sudah cukup.** Himpunan matriks singular memuat matriks nol dan tertutup terhadap perkalian skalar, tetapi jumlah dua matriks singular dapat berdeterminan $3 \ne 0$. Ketertutupan penjumlahan tetap harus dibuktikan, bukan dianggap.
+- **Membuktikan ketertutupan dengan satu contoh angka.** Contoh angka hanya sah sebagai penyangkal. Bukti subruang harus memakai anggota umum, misalnya $(a, 2a)$ atau $\begin{bmatrix} a & b \\ 0 & c \end{bmatrix}$, agar berlaku untuk semua anggota.
+- **Menyalin salah cetak lemma apa adanya.** Slide menulis domain $u, v \in V$ pada syarat pertama lemma. Bentuk yang benar adalah $u, v \in W$; menyalin bentuk tercetak akan membuatmu menguji vektor yang salah.
+
+</KesalahanUmum>
+
+## Ringkasan
+
+- Subruang adalah subhimpunan tak kosong yang juga ruang vektor dengan operasi warisan dari ruang induknya.
+- Lemma uji subruang menyusutkan pemeriksaan menjadi tiga hal: tak kosong, tertutup terhadap penjumlahan, dan tertutup terhadap perkalian skalar; bentuk satu langkahnya adalah $au + bv \in W$ untuk semua skalar $a, b$ dan semua $u, v \in W$.
+- Saringan tercepat adalah vektor nol: setiap subruang memuat $0$, jadi syarat keanggotaan yang tidak dipenuhi nol langsung menggugurkan.
+- Yang lolos dari sumber: garis $b = 2a$ dan $a = -b$ di $\mathbb R^2$, matriks segitiga atas $2\times 2$, dan matriks diagonal nol di $M_{2\times 2}$; syaratnya linear dan homogen.
+- Yang gugur dari sumber: garis $b = 1$ dan kuadran $a, b > 0$ karena tanpa nol, matriks singular karena $\det(A + B) = 3 \ne 0$, dan $J$ dengan $a^2 = b^2 + c^2$ karena $4 \ne 1 + 1$; syarat kuadrat patah oleh penjumlahan.
+- Membuktikan subruang menuntut anggota umum; menggugurkannya cukup dengan satu penyangkal konkret.
+
+## Latihan
+
+Kerjakan enam soal berikut untuk menguji lemma subruang, termasuk pola pilah Kuis II A.3 dan penyangkal matriks singular.
+
+<Latihan bab="02-ruang-vektor" subbab="subruang-vektor" />
