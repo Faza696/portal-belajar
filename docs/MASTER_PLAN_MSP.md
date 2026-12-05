@@ -14,6 +14,7 @@ Dokumen ini adalah hasil **Audit Forensik Total (0%–100%)** dan **Master Plan 
 | Fase pengerjaan | Fase 1 — Inventarisasi sumber dosen (`research/msp/`); Fase 2 — Audit konten lama 8 dimensi; Fase 3 — Arsitektur ulang kurikulum, rencana `curriculum.ts`/bank soal, risk register, batch plan; Fase 4 — Perakitan dokumen ini. Catatan kerja tiap fase disimpan di `/tmp/audit-msp/` (sementara, tidak di-commit) |
 | Batasan audit | READ-ONLY terhadap `content/`, `src/`, `scripts/`, `content-audit/`, `docs/PROGRESS.md`, `AUTOPILOT_QUEUE.md`, `research/`. Satu-satunya file yang dibuat adalah dokumen ini. `AUTOPILOT_QUEUE.md` tidak dibaca |
 | Alat yang tidak tersedia | `pypdf`/`PyMuPDF`/`pdfplumber`/`python-pptx` tidak ada di VM (dicek via import); ekstraksi memakai poppler + LibreOffice sebagai gantinya. Tidak ada isi berkas yang ditebak dari nama file |
+| Catatan revisi | **2026-12-05 — dua keputusan pemilik:** (1) Bab 12 MSP **tidak ada** dan **tidak keluar di UAS** → seluruh rencana Bab 12 bersyarat dihapus (Batch bersyarat lama gugur; Risk R-3 ditutup). (2) Topik Chi-Square **dianggap ada** (dalam cakupan UAS) → ditempatkan sebagai subbab di **Bab 10** (10.6 Uji Kebaikan-Suai, 10.7 Uji Independensi & Homogenitas), bukan bab tersendiri; sumber dosennya tetap belum ada di repo (Risk R-2). Total final menjadi 12 bab, 58 subbab, 348 soal, 17 batch wajib. Temuan audit BAGIAN 1–2 tidak diubah (bukti historis saat audit) |
 
 ## Ringkasan Eksekutif
 
@@ -36,26 +37,26 @@ Pola besar: akurasi matematis sangat kuat (119/119 hitung ulang independen cocok
 
 **Keputusan desain kunci (Fase 3):**
 
-1. **13 bab** (1–11, 13) + **1 bab usulan bersyarat** (Bab 12 Uji Chi-Square, hanya diaktifkan bila pemilik mengonfirmasi materi diajarkan & menyediakan sumber; sampai saat itu tidak didaftarkan di `curriculum.ts`).
-2. **Total 53 subbab** final (Bab 1: 4, Bab 2: 5, Bab 3: 6, Bab 4: 5, Bab 5: 5, Bab 6: 4, Bab 7: 4, Bab 8: 6, Bab 9: 4, Bab 10: 5, Bab 11: 4, Bab 13: 4) — mengikuti pemecahan outline persis, menggantikan 32 MDX lama yang sebagian menggabung 2–4 outline sekaligus.
+1. **12 bab** (1–11 dan 13). Bab 12 **tidak ada** dan tidak keluar di UAS (keputusan pemilik 2026-12-05) — lompatan nomor 11→13 adalah final, bukan celah. Topik Chi-Square **dianggap ada** (keputusan pemilik 2026-12-05) dan ditempatkan sebagai subbab di Bab 10 (10.6 & 10.7), bukan bab tersendiri; tidak ada registrasi Bab 12 di `curriculum.ts`.
+2. **Total 58 subbab** final (Bab 1: 4, Bab 2: 5, Bab 3: 6, Bab 4: 5, Bab 5: 5, Bab 6: 4, Bab 7: 4, Bab 8: 6, Bab 9: 4, Bab 10: 7, Bab 11: 4, Bab 13: 4) — mengikuti pemecahan outline persis, menggantikan 32 MDX lama yang sebagian menggabung 2–4 outline sekaligus.
 3. Penggabungan lama yang **dibongkar kembali** ke subbab outline: Bab 3 (4 MDX → 6 subbab; 3.6 dibuat baru), Bab 4 (1 MDX → 5 subbab; 4.5 praktikum dibuat baru), Bab 8 (2 MDX → 6 subbab; 8.6 dibuat baru), Bab 11 (3 MDX → 4 subbab), Bab 13 (3 MDX → 4 subbab). Isi lama yang akurat (119/119 hitung ulang cocok di Fase 2) **dipindah/diadaptasi**, bukan dibuang; status aksinya tetap REVISI MINOR/BUAT BARU per subbab.
 4. Bab 5 & 6 (9 subbab) **BUAT BARU** dari judul slide arsip sekunder + latihan/praktikum + blueprint §4 (transkrip UTS), dengan kebutuhan sumber ditandai jujur (Risk Register) — tidak dikarang seolah-olah dari deck dosen.
 5. `teorema-limit-pusat` (7.3) **ROMBAK TOTAL** setelah 6.1/7.1/7.2 tersedia; Bab 7 dilengkapi 7.1/7.2/7.4 (BUAT BARU) sehingga tidak ada lagi konsep dipakai sebelum diajarkan.
-6. Tag posisi ujian per blueprint §3: **Pra-UTS** (Bab 1–6), **Fondasi Wajib UAS** (Bab 7 + subbab fondasi 3.6/5.2/6.1 yang ditandai ganda), **Fokus Utama UAS** (Bab 8–11, 13, dan Bab 12 bila diaktifkan).
+6. Tag posisi ujian per blueprint §3: **Pra-UTS** (Bab 1–6), **Fondasi Wajib UAS** (Bab 7 + subbab fondasi 3.6/5.2/6.1 yang ditandai ganda), **Fokus Utama UAS** (Bab 8–11, 13; termasuk subbab Chi-Square 10.6/10.7 di Bab 10).
 
-**Struktur kurikulum final (ringkas):** 53 subbab final menurut Fase 3 (Bab 1: 4, Bab 2: 5, Bab 3: 6, Bab 4: 5, Bab 5: 5, Bab 6: 4, Bab 7: 4, Bab 8: 6, Bab 9: 4, Bab 10: 5, Bab 11: 4, Bab 13: 4) + 2 subbab Bab 12 bersyarat; target total 336 soal YAML (dari 197). Rincian lengkap ada di BAGIAN 3. **Catatan:** penjumlahan per bab pada tabel Fase 3 sendiri menghasilkan 56, bukan 53 — lihat "Catatan Ketidakcocokan Antar Fase" di bawah.
+**Struktur kurikulum final (ringkas):** 58 subbab final (Bab 1: 4, Bab 2: 5, Bab 3: 6, Bab 4: 5, Bab 5: 5, Bab 6: 4, Bab 7: 4, Bab 8: 6, Bab 9: 4, Bab 10: 7, Bab 11: 4, Bab 13: 4); target total 348 soal YAML (dari 197). Rincian lengkap ada di BAGIAN 3. **Catatan:** angka "53" pada catatan Fase 3 tidak cocok dengan penjumlahan tabelnya sendiri — lihat "Catatan Ketidakcocokan Antar Fase" di bawah; dokumen ini memakai 58 (penjumlahan tabel, termasuk +2 subbab Chi-Square di Bab 10).
 
-**Risk teratas:** R-1 Bab 5 & 6 tanpa sumber dosen berisi; R-2/R-3 Chi-Square & Bab 12 tanpa sumber/silabus; R-7 tipe ujian config hanya `pra-uts | uas` sehingga tag Fondasi UAS belum dapat dinyatakan. Register lengkap ada di BAGIAN 5.
+**Risk teratas:** R-1 Bab 5 & 6 tanpa sumber dosen berisi; R-2 Chi-Square dianggap ada tetapi sumber dosennya belum ada di repo (R-3 Bab 12 sudah ditutup keputusan pemilik 2026-12-05); R-7 tipe ujian config hanya `pra-uts | uas` sehingga tag Fondasi UAS belum dapat dinyatakan. Register lengkap ada di BAGIAN 5.
 
-**Batch eksekusi (ringkas):** 16 batch wajib (B-1 skema & Bab 1 retrofit → B-16 Bab 13 pecah + penutup) + 1 batch bersyarat (B-17 Bab 12 Chi-Square, hanya bila pemilik mengonfirmasi). Maksimal 3–4 subbab per batch, satu branch per batch, DoD standar per batch. Rincian ada di BAGIAN 6.
+**Batch eksekusi (ringkas):** 17 batch wajib (B-1 skema & Bab 1 retrofit → B-17 Bab 13 pecah + penutup; subbab Chi-Square Bab 10 dikerjakan pada B-15), tanpa batch bersyarat. Maksimal 3–4 subbab per batch, satu branch per batch, DoD standar per batch. Rincian ada di BAGIAN 6.
 
 ## Catatan Ketidakcocokan Antar Fase
 
 Ketidakcocokan berikut dicatat apa adanya (tidak dipilih diam-diam); angka pada BAGIAN 1–6 dipertahankan persis seperti catatan fase asalnya:
 
-1. **Total subbab 53 vs 56 (Fase 3, internal).** Fase 3 menyatakan "Total 53 subbab final" dan "Perubahan bersih: +21 subbab (53 − 32)", tetapi penjumlahan per bab pada tabelnya sendiri adalah 4+5+6+5+5+4+4+6+4+5+4+4 = **56**, dan target soal total 336 = 6 × 56 konsisten dengan 56. Komponen pemecahan yang disebut Fase 3 ("pemecahan 6 MDX gabungan menjadi 12 subbab outline (+6)") juga tidak cocok dengan rincian per babnya (6 MDX gabungan → 15 subbab, +9; total perubahan +24). Angka final (53 atau 56) harus ditetapkan ulang saat batch pertama yang menyentuh pemecahan (B-3) dijalankan; sampai saat itu dokumen ini mempertahankan angka 53 apa adanya dari Fase 3.
-2. **Jumlah bab "13 bab" (Fase 3, internal).** Fase 3 menulis "13 bab (1–11, 13) + 1 bab usulan bersyarat (Bab 12)". Tanpa Bab 12, jumlah bab terdaftar adalah 12 (Bab 1–11 dan Bab 13); angka 13 hanya tercapai bila Bab 12 diaktifkan.
-3. **Chi-Square: pertanyaan terbuka Fase 1 ditutup Fase 3.** Fase 1 §5.3 menyatakan sumber chi-square "tidak ditemukan pada fase ini (perlu dicek apakah terselip di deck lain pada Fase 2/3)". Fase 2/3 menyimpulkan tidak ada sumber chi-square di repo dan menjadikannya Risk R-2 + Bab 12 bersyarat. Ini penutupan pertanyaan terbuka, bukan kontradiksi — dicatat agar rantai buktinya jelas.
+1. **Total subbab 53 vs penjumlahan tabel (Fase 3, internal) — diperbarui revisi 2026-12-05.** Fase 3 menyatakan "Total 53 subbab final" dan "Perubahan bersih: +21 subbab (53 − 32)", tetapi penjumlahan per bab pada tabelnya sendiri adalah 4+5+6+5+5+4+4+6+4+5+4+4 = **56**, dan target soal total 336 = 6 × 56 konsisten dengan 56. Komponen pemecahan yang disebut Fase 3 ("pemecahan 6 MDX gabungan menjadi 12 subbab outline (+6)") juga tidak cocok dengan rincian per babnya (6 MDX gabungan → 15 subbab, +9; total perubahan +24). **Revisi 2026-12-05:** dengan +2 subbab Chi-Square di Bab 10 (keputusan pemilik), penjumlahan tabel menjadi **58** dan target soal **348** (= 6 × 58); dokumen ini kini memakai 58 sebagai total final berdasarkan tabel. Angka "53" Fase 3 dinyatakan tidak berlaku.
+2. **Jumlah bab "13 bab" (Fase 3, internal) — SELESAI oleh keputusan pemilik 2026-12-05.** Fase 3 menulis "13 bab (1–11, 13) + 1 bab usulan bersyarat (Bab 12)". Pemilik memutuskan Bab 12 tidak ada dan tidak keluar di UAS, sehingga jumlah bab final adalah **12** (Bab 1–11 dan Bab 13) dan tidak ada lagi bab bersyarat.
+3. **Chi-Square: pertanyaan terbuka Fase 1 ditutup Fase 3, lalu diputuskan pemilik 2026-12-05.** Fase 1 §5.3 menyatakan sumber chi-square "tidak ditemukan pada fase ini (perlu dicek apakah terselip di deck lain pada Fase 2/3)". Fase 2/3 menyimpulkan tidak ada sumber chi-square di repo dan menjadikannya Risk R-2 + Bab 12 bersyarat. Pemilik kemudian memutuskan topik Chi-Square **dianggap ada** (dalam cakupan UAS) tetapi Bab 12 tidak ada → topik ditempatkan sebagai subbab Bab 10 (10.6/10.7); status sumbernya tetap belum ada di repo (R-2). Rantai buktinya dicatat agar jelas.
 
 ---
 
@@ -625,16 +626,14 @@ BAB 10 Uji dua sampel                          ← Bab 9
   10.3 Data berpasangan                        ← 9.3
   10.4 Dua proporsi independen                 ← 9.4, 7.4
   10.5 Uji kesamaan ragam (F)                  ← 10.2
+  10.6 Uji kebaikan-suai chi-square            ← 9.1, 9.4
+  10.7 Uji independensi & homogenitas chi-square ← 10.4, 10.6, 2.4
         │
 BAB 11 Analisis ragam                          ← Bab 10
   11.1 Desain & hipotesis ANOVA satu arah      ← 10.2
   11.2 Dekomposisi JK & uji F                  ← 11.1
   11.3 Perbandingan lanjut & asumsi            ← 11.2
   11.4 ANOVA dua arah                          ← 11.2
-        │
-BAB 12 Uji Chi-Square (USULAN BERSYARAT)       ← 9.4, 10.4, 2.4
-  12.1 Uji kebaikan-suai (goodness-of-fit)     ← 9.1
-  12.2 Uji independensi & homogenitas          ← 10.4, 2.4
         │
 BAB 13 Regresi linear sederhana                ← 3.6, 5.2, Bab 9–10
   13.1 Model & estimasi OLS                    ← 3.6, 2.4
@@ -648,6 +647,7 @@ Catatan penyelesaian pelanggaran lama:
 - **Normal sebelum diajarkan → tuntas:** pemakaian normal di 7.3/8.2/9.2 kini sah karena 6.1 mendahuluinya. Pemakaian z-score di 3.3/3.4 dibatasi sebagai ukuran posisi deskriptif (sesuai sumber hlm. 21–50) tanpa peluang Tabel Z; Tabel Z & invers normal diajarkan pertama kali di 6.1 dan direview singkat di 7.3/8.2/9.2 (blueprint §2.3).
 - **Kovariansi dua tempat (3.6 & 5.2) disengaja:** 3.6 = kovarians *sampel* deskriptif dari data (Chapter 3 hlm. 56–67, sumber KUAT); 5.2 = kovarians *variabel acak* & portofolio (blueprint UTS Bagian II.1, sumber LEMAH). Keduanya dihubungkan eksplisit agar tidak bertabrakan notasi; 13.1 bersandar pada keduanya.
 - **Prasyarat melompat lama diperbaiki:** 3.1 (lama menunjuk 2.1) → menunjuk ujung Bab 2; 4.1 (lama melompat 3.3/3.4) → menunjuk 1.2+2.4; 9.1 (lama melompat 7.3→9.1) → menunjuk 8.1+7.3 (Bab 8 tidak lagi terlewat).
+- **Penempatan Chi-Square di Bab 10 (keputusan pemilik 2026-12-05):** Bab 12 tidak ada, tetapi topik Chi-Square dianggap ada. Bab 10 dipilih sebagai bab induk karena (a) blueprint §2.2 mengelompokkan "Uji Chi-Square dan proporsi" tepat sesudah "Uji hipotesis 1 dan 2 populasi" — chi-square adalah perluasan keluarga uji proporsi (9.4 satu proporsi → 10.4 dua proporsi → 10.7 tabel k×m); (b) uji independensi & homogenitas pada dasarnya uji dua sampel (membandingkan distribusi antar ≥2 populasi/kelompok) sehingga rumahnya Bab 10, bukan Bab 9; (c) satu statistik/distribusi χ² tidak dipecah ke dua bab — uji kebaikan-suai (satu sampel) ditempatkan lebih dulu sebagai pintu masuk statistik χ² sebelum pemakaian dua sampelnya, sejalan judul Bab 10 yang sudah memuat pendugaan + uji. Prasyarat: 9.1 (prosedur 7 langkah), 2.4 (tabel kontingensi), 10.4 (dua proporsi = kasus khusus 2×2).
 
 ### 3.2 Tabel Kurikulum Final 0%–100%
 
@@ -780,8 +780,12 @@ Bab 9 target: 24 soal (kini 21; +3 untuk pola 6/subbab).
 | 10.3 | Data Berpasangan — `data-berpasangan` | Fokus Utama UAS | Chapter 10.pdf hlm. 22–33; Chapter10.ppt slide 22–33; Pendugaan slide 23–28; Pengujian Hipotesis slide 22, 26; UAS 2025 Soal 1b–1c | REVISI MINOR (retrofit; **hapus sitasi tak terverifikasi** `materi dan pengerjaan soal.pdf hlm. 5` dari frontmatter atau ganti status PERLU_CEK di coverage) | Skrip ada; solusi UAS 1b–1c dipertahankan | 6 |
 | 10.4 | Dua Proporsi Independen — `dua-proporsi-independen` | Fokus Utama UAS | Chapter 10.pdf hlm. 34–42; Chapter10.ppt slide 34–42; Pendugaan slide 29–33; foto papan hlm. 5 (visual) | REVISI MINOR (retrofit saja) | Skrip ada; aset `sk-dua-proporsi-tikus-ujian.png` ada | 6 |
 | 10.5 | Uji Kesamaan Ragam — `uji-kesamaan-ragam` | Fokus Utama UAS | Chapter 10.pdf hlm. 43–53; Chapter10.ppt slide 43–53; Pengujian Hipotesis slide 21; foto papan hlm. 6–7 (visual) | REVISI MINOR (retrofit saja) | Skrip ada; dua konvensi FL dipertahankan | 6 |
+| 10.6 | Uji Kebaikan-Suai Chi-Square — `uji-kebaikan-suai-chi-square` (baru) | Fokus Utama UAS | **TIDAK ADA di repo** — blueprint §2.2 saja (Fase 1: tidak ada Chapter 12/deck chi-square); sumber dosen dibutuhkan dari pemilik (Risk R-2) | BUAT BARU | Skrip baru `10_uji-kebaikan-suai-chi-square.py` (scipy chi2); 1 PNG (distribusi χ² berbagai db); syarat frekuensi harapan ≥5; Bagian I esai: kapan chi-square menggantikan uji proporsi; Bagian II studi kasus QC e-commerce (distribusi keluhan vs klaim) | 6 |
+| 10.7 | Uji Independensi dan Homogenitas Chi-Square — `uji-independensi-dan-homogenitas` (baru) | Fokus Utama UAS | **TIDAK ADA di repo** — blueprint §2.2 saja; kaitan materi: 2.4 (tabel kontingensi), 10.4 (dua proporsi = kasus 2×2) | BUAT BARU | Skrip baru `10_uji-independensi-dan-homogenitas.py` (scipy chi2_contingency); 1 PNG (tabel kontingensi & frekuensi harapan); beda independensi vs homogenitas ditegaskan; Bagian II studi kasus survei merek × gender (kelanjutan 2.4) | 6 |
 
-Bab 10 target: 30 soal (kini 30 — terpenuhi; YAML LOLOS, tidak diubah isinya).
+Bab 10 target: 42 soal (kini 30 — YAML lama LOLOS tidak diubah isinya; +12 soal baru untuk 10.6/10.7).
+
+**Catatan penempatan Chi-Square (keputusan pemilik 2026-12-05):** Bab 12 tidak ada dan tidak keluar di UAS, tetapi topik Chi-Square dianggap ada dalam cakupan UAS. Karena itu chi-square ditempatkan sebagai subbab 10.6–10.7 di Bab 10 (bab induk uji dua sampel), bukan bab tersendiri: blueprint §2.2 mengelompokkan "Uji Chi-Square dan proporsi" sesudah uji hipotesis 1–2 populasi, uji independensi/homogenitas bersifat dua sampel, dan satu statistik χ² tidak dipecah ke dua bab. Sumber dosen chi-square tetap belum ditemukan di `research/msp/` (Fase 1) — kedua subbab ini wajib dilabeli jujur di coverage sebagai disusun dari blueprint sampai sumber dosen diperoleh (Risk R-2); jangan mengarang sumber.
 
 #### Bab 11 — Analisis Ragam (Fokus Utama UAS)
 
@@ -795,17 +799,6 @@ Pemecahan kembali: `anova-satu-arah` (gabungan 11.1+11.2) → 11.1/11.2; `uji-la
 | 11.4 | ANOVA Dua Arah — `anova-dua-arah` (urutan 3→4) | Fokus Utama UAS | Chapter 11.pdf hlm. 35–48 (hanya PDF; PPT berhenti di Levene); UAS MSP 2025 Soal 2 (kelembaban × kadar kayu) | REVISI MINOR (urutan + retrofit) | Skrip ada; contoh adaptasi berlabel dipertahankan; tambah contoh berdata UAS 2025 Soal 2 bila data lengkap terbaca | 6 |
 
 Bab 11 target: 24 soal (kini 18; +6 subbab 11.1).
-
-#### Bab 12 — Uji Chi-Square (USULAN BERSYARAT — butuh keputusan pemilik)
-
-Blueprint §2.2 mencantumkan "Uji Chi-Square dan proporsi" sebagai fokus UAS, tetapi Fase 1 menemukan **tidak ada sumber dosen** chi-square di repo (tidak ada Chapter 12, tidak ada deck chi-square; dalam urutan Levine, chi-square lazimnya Bab 12 — persis celah silabus outline). Usulan: daftarkan Bab 12 hanya bila pemilik mengonfirmasi (a) materi diajarkan dan (b) sumbernya (deck/slide dosen atau izin menyusun dari blueprint + buku acuan). Sampai saat itu: **jangan** buat folder/MDX/YAML, **jangan** daftarkan di `curriculum.ts`. Rancangan bila diaktifkan:
-
-| No | Judul Subbab & Slug Usulan | Tag | Pemetaan Sumber Dosen | Status Aksi | Kebutuhan Aset & Verifikasi | Target Soal YAML |
-|---|---|---|---|---|---|---|
-| 12.1 | Uji Kebaikan-Suai Chi-Square — `uji-kebaikan-suai-chi-square` (usulan) | Fokus Utama UAS | **TIDAK ADA di repo** — blueprint §2.2 saja | BUAT BARU (bersyarat) | Skrip baru (scipy chi2); 1 PNG (distribusi χ² berbagai db); syarat frekuensi harapan ≥5 | 6 |
-| 12.2 | Uji Independensi dan Homogenitas — `uji-independensi-dan-homogenitas` (usulan) | Fokus Utama UAS | **TIDAK ADA di repo** — blueprint §2.2 saja | BUAT BARU (bersyarat) | Skrip baru; 1 PNG (tabel kontingensi & frekuensi harapan); kaitan 2.4 & 10.4 | 6 |
-
-Bab 12 target (bila aktif): 12 soal → **naikkan ke 15+** dengan +3 soal di salah satu subbab agar memenuhi ≥15/bab (atau tambah subbab 12.3 uji ragam satu populasi χ² bila sumbernya ada).
 
 #### Bab 13 — Regresi Linear Sederhana (Fokus Utama UAS)
 
@@ -833,13 +826,12 @@ Bab 13 target: 24 soal (kini 18; +6 subbab 13.3).
 | 7 | Penarikan Sampel & Distribusi Sampling | Fondasi Wajib UAS | 4 | 1 | 3 BUAT BARU + 1 ROMBAK TOTAL | 24 |
 | 8 | Selang Kepercayaan | Fokus Utama UAS | 6 | 2 | Pecah + 1 BUAT BARU | 36 |
 | 9 | Uji Hipotesis Satu Sampel | Fokus Utama UAS | 4 | 4 | REVISI MINOR (retrofit) | 24 |
-| 10 | Pendugaan & Uji Dua Sampel | Fokus Utama UAS | 5 | 5 | REVISI MINOR (retrofit) | 30 |
+| 10 | Pendugaan & Uji Dua Sampel | Fokus Utama UAS | 7 | 5 | REVISI MINOR (retrofit) + 2 BUAT BARU (Chi-Square) | 42 |
 | 11 | Analisis Ragam | Fokus Utama UAS | 4 | 3 | Pecah | 24 |
-| 12 | Uji Chi-Square (bersyarat) | Fokus Utama UAS | 2 (usulan) | 0 | BUAT BARU bersyarat | 15+ |
 | 13 | Regresi Linear Sederhana | Fokus Utama UAS | 4 | 3 | Pecah | 24 |
-| **Total** | | | **53** (+2 bersyarat) | **32** | | **336** (+15 bersyarat) |
+| **Total** | | | **58** | **32** | | **348** |
 
-Perubahan bersih: +21 subbab (53 − 32), seluruhnya dari (a) 9 subbab Bab 5/6, (b) 3 subbab Bab 7, (c) 3.6, 4.5, 8.6, (d) pemecahan 6 MDX gabungan menjadi 12 subbab outline (+6), dikurangi tidak ada penghapusan (HAPUS-GABUNG = 0, selaras Fase 2).
+Perubahan bersih: +26 subbab (58 − 32), seluruhnya dari (a) 9 subbab Bab 5/6, (b) 3 subbab Bab 7, (c) 3.6, 4.5, 8.6, (d) pemecahan 6 MDX gabungan menjadi 15 subbab outline (+9), (e) 2 subbab Chi-Square di Bab 10 (keputusan pemilik 2026-12-05), dikurangi tidak ada penghapusan (HAPUS-GABUNG = 0, selaras Fase 2). Bab 12 tidak ada (keputusan pemilik 2026-12-05) — tidak ada baris bab bersyarat.
 
 ---
 
@@ -854,7 +846,7 @@ Fakta dari Fase 2: slug bab di config cocok dengan folder; slug subbab **tidak**
 |---|---|---|---|---|
 | C-1 | **Tidak ada slug bab yang diganti/dihapus** | 12 slug bab (`01-pendahuluan` … `13-regresi-linear-sederhana`) dipertahankan persis | Rute bab tidak berubah | — |
 | C-2 | Bab 5 & 6 tetap terdaftar (folder dibuat) | `05-sebaran-diskret`, `06-sebaran-kontinu` sudah ada di config tetapi foldernya kosong (Fase 2) → batch penulisan membuat folder + MDX + YAML | Rute bab yang selama ini kosong menjadi terisi (bukan putus) | Tidak perlu perubahan config |
-| C-3 | Bab 12 **tidak didaftarkan** sampai keputusan pemilik | Bila disetujui: tambah entri `{ slug: '12-uji-chi-square', number: 12, title: 'Uji Chi-Square', ujian: 'uas', uasTopics: … }` di antara Bab 11 dan 13 + buat folder `12-uji-chi-square/` | Rute baru; tidak ada rute lama yang putus | Aktivasi hanya pada batch Bab 12 (Batch Plan B-14) |
+| C-3 | Bab 12 **tidak pernah didaftarkan** (keputusan pemilik 2026-12-05: Bab 12 tidak ada & tidak keluar di UAS) | Tidak ada entri `12-…` di config dan tidak ada folder `12-…`; topik Chi-Square menjadi subbab 10.6/10.7 di folder Bab 10 yang sudah ada (slug subbab tidak didaftarkan di config, jadi tidak perlu perubahan config untuk subbabnya). Perbarui `uasTopics` Bab 10 agar menyebut uji chi-square (kebaikan-suai & independensi/homogenitas) | Tidak ada rute berubah; rute subbab baru `/materi/10-uji-dua-sampel/uji-kebaikan-suai-chi-square` & `…/uji-independensi-dan-homogenitas` | Kerjakan pada batch Chi-Square (Batch Plan B-15) |
 | C-4 | Perluas tipe `ExamScope` | `export type ExamScope = 'pra-uts' \| 'uas'` → tambah `'fondasi-uas'` agar tag blueprint §3 (Pra-UTS / Fondasi UAS / Fokus Utama UAS) dapat dinyatakan di config & frontmatter. Bab 7 diubah `ujian: 'pra-uts'` → `'fondasi-uas'`; subbab fondasi di bab lain (3.6, 5.2, 6.1) dinyatakan lewat frontmatter MDX (field `ujian` per subbab sudah ada di skema docs/04) | Tidak ada rute berubah; label sidebar Bab 7 berubah dari tanpa label menjadi label fondasi (perlu penyesuaian `formatChapterSidebarLabel` + `getUasChapters` agar `fondasi-uas` ikut tampil di daftar UAS — perubahan kode kecil di file yang sama) | Kerjakan pada batch fondasi (B-1) sebelum retrofit tag massal; tanpa perubahan ini, tag Fondasi hanya bisa ditulis di narasi (pola rombak Bab 2) — diterima sebagai fallback, dicatat di Risk Register R-7 |
 | C-5 | Seragamkan `uasTopics` | Bab 13 tambah nomor soal UAS bila ada (saat ini Bab 8–11 mencantumkan nomor UAS 2025, Bab 13 tidak) | Tampilan saja | Bila UAS 2025 tidak memuat regresi, tulis eksplisit "tidak keluar di UAS 2025" agar tidak dikira hilang |
 | C-6 | Judul Bab 10 & 7 diselaraskan dengan isi | Bab 10 "Pendugaan & Uji Dua Sampel" dipertahankan (pendugaan selisih ada di dalam uji — Fase 2 menilai judul sedikit lebih luas, bukan salah); Bab 7 "Penarikan Sampel & TLP" → "Penarikan Sampel & Distribusi Sampling" setelah 7.1/7.2/7.4 terbit | Label sidebar saja | Kerjakan bersama C-4 |
@@ -896,12 +888,11 @@ Aturan produksi (docs/05): hanya `pg`/`benar-salah`/`isian` numerik + `toleransi
 | `07-penarikan-sampel.yaml` (5 soal) | **ROMBAK TOTAL** — <15; 1 uraian; 4 soal tanpa `hitungan`; `gratis: true` warisan | Tulis ulang bersama rombak 7.3: 24 soal (6×4), semua auto-verifiable, `gratis: false`, field `hitungan` lengkap |
 | `08-selang-kepercayaan.yaml` (12 soal) | REVISI MINOR — <15 | Distribusikan 12 soal lama ke 8.1–8.5; tambah 24 soal baru (termasuk 6 untuk 8.6 audit). Target 36 |
 | `09-uji-hipotesis-satu-sampel.yaml` (21 soal) | REVISI MINOR — 2 uraian di 9.1; 9.1/9.3/9.4 hanya 5 soal | Konversi 2 uraian; tambah 3 soal (1 per subbab 9.1/9.3/9.4). Target 24 |
-| `10-uji-dua-sampel.yaml` (30 soal) | LOLOS | Tidak diubah |
+| `10-uji-dua-sampel.yaml` (30 soal) | LOLOS | 30 soal lama tidak diubah; tambah 12 soal baru untuk 10.6/10.7 Chi-Square (6+6). Target 42 |
 | `11-analisis-ragam.yaml` (18 soal) | LOLOS | Tambah 6 soal 11.1. Target 24 |
-| `12-uji-chi-square.yaml` | **Tidak ada** | Hanya bila Bab 12 diaktifkan: buat baru ≥15 soal (6+6+3 atau 2 subbab × 8) |
 | `13-regresi-linear-sederhana.yaml` (18 soal) | LOLOS | Tambah 6 soal 13.3; distribusikan soal diagnostik lama dari 13.2. Target 24 |
 
-Total soal final: 336 (dari 197) tanpa Bab 12; 351+ dengan Bab 12. Setiap soal baru wajib: kunci dikunci skrip verify subbabnya, pengecoh berbasis jebakan konsep, pembahasan langkah lengkap (docs/04 §3).
+Total soal final: 348 (dari 197). Tidak ada file `12-uji-chi-square.yaml` — soal Chi-Square masuk ke `10-uji-dua-sampel.yaml`. Setiap soal baru wajib: kunci dikunci skrip verify subbabnya, pengecoh berbasis jebakan konsep, pembahasan langkah lengkap (docs/04 §3).
 
 ---
 
@@ -911,8 +902,8 @@ Total soal final: 336 (dari 197) tanpa Bab 12; 351+ dengan Bab 12. Setiap soal b
 | ID | Risiko / Gap | Bukti | Dampak | Mitigasi yang direncanakan | Keputusan yang dibutuhkan |
 |---|---|---|---|---|---|
 | R-1 | **Bab 5 & 6 tanpa sumber dosen berisi.** Hanya judul slide arsip sekunder (47+40 slide, <250 karakter/file) + latihan 15 soal/bab + praktikum Bab 5 | Fase 1 §5.1; Fase 2 temuan fatal #1 | 9 subbab inti UTS (Binomial, Poisson, Hipergeometrik+FKT, Normal/Z/invers, QQ-Plot, Seragam, Eksponensial, kovariansi-portofolio) tidak dapat dibuktikan terhadap deck dosen; risiko notasi/urutan contoh menyimpang dari kelas | Susun dari judul slide (urutan topik) + soal latihan/praktikum (angka & konteks) + blueprint §4 (pola ujian); labeli jujur di coverage "disusun dari outline+blueprint, deck asli belum ditemukan"; utamakan notasi Levine (keluarga deck Bab 1–4) agar konsisten | **Pemilik:** cari deck asli Bab 5/6 (PDF/PPT Chapter 5 & 6) dari dosen; bila ditemukan, audit ulang 9 subbab terhadapnya |
-| R-2 | **Chi-Square tanpa sumber & tanpa bab.** Blueprint §2.2 mencantumkannya sebagai fokus UAS; tidak ada Chapter 12/deck chi-square di repo | Fase 1 §5.3; outline Bab 12 "celah silabus"; Fase 2 §7 | Bila chi-square keluar di UAS, portal tidak menutupnya; bila tidak diajarkan, membuat babnya membuang batch | Rancangan Bab 12 disiapkan (§3.2) tetapi **tidak diaktifkan**; tidak ada folder/config sampai konfirmasi | **Pemilik:** konfirmasi apakah chi-square diajarkan + sumbernya (deck/slide/RPS) |
-| R-3 | **Bab 12 celah silabus.** Tidak ada berkas/judul/petunjuk topik apa pun | Fase 1 §3 (Bab 12 KOSONG); outline Bab 12 | Nomor bab melompat 11→13 membingungkan; kemungkinan topik hilang (chi-square? regresi berganda?) | Pertahankan lompatan nomor (sesuai urutan Levine); jangan renumber Bab 13 (akan memutus semua rute Bab 13) | **Pemilik:** konfirmasi status Bab 12 di silabus/RPS |
+| R-2 | **Chi-Square: topik ADA, sumber dosen belum ada.** Blueprint §2.2 mencantumkannya sebagai fokus UAS; pemilik memutuskan (2026-12-05) topik ini dianggap ada dalam cakupan UAS, tetapi tidak ada Chapter 12/deck chi-square di repo | Fase 1 §5.3; Fase 2 §7; keputusan pemilik 2026-12-05 | Topik wajib ditulis (10.6/10.7 Bab 10) tetapi tidak dapat dibuktikan terhadap deck dosen; risiko notasi/urutan contoh menyimpang dari kelas | Tempatkan sebagai subbab Bab 10 (§3.2); susun dari blueprint §2.2 + pola uji proporsi 9.4/10.4 + tabel kontingensi 2.4; labeli jujur di coverage "disusun dari blueprint, sumber dosen belum ditemukan" sampai deck diperoleh | **Pemilik:** sediakan sumber dosen chi-square (deck/slide/RPS) bila ada; bila tidak, terima label jujur di coverage |
+| R-3 | **Bab 12 celah silabus — DITUTUP (keputusan pemilik 2026-12-05).** Pemilik memutuskan Bab 12 tidak ada dan tidak keluar di UAS; lompatan nomor 11→13 adalah final | Fase 1 §3 (Bab 12 KOSONG); outline Bab 12; keputusan pemilik 2026-12-05 | Tidak ada lagi risiko topik hilang karena Bab 12; nomor bab tetap melompat (sesuai urutan Levine) | Tidak ada tindakan: jangan daftarkan Bab 12 di config, jangan renumber Bab 13 (akan memutus semua rute Bab 13) | **Sudah diputuskan 2026-12-05** — tidak butuh keputusan lagi |
 | R-4 | **Foto papan tulis tak terbaca** (`materi dan pengerjaan soal.pdf`, 7 hlm, 0 karakter teks; ekstrak hanya header) | Fase 1 §4; Fase 2 temuan #8 (sitasi 10.3 tak terverifikasi) | Angka/notasi papan untuk Bab 8 & 10 tidak dapat diverifikasi; 1 sitasi frontmatter (10.3 hlm. 5) tidak sah sebagai bukti | Render 150–200 dpi + baca visual saat batch Bab 8/10 menyentuh subbab terkait; hapus/ganti sitasi 10.3; tandai PERLU_CEK di coverage untuk angka papan yang buram | Pemilik: foto resolusi penuh bila ada; selain itu terima label PERLU_CEK |
 | R-5 | **Biner praktikum Bab 4 & 5 hilang** (hanya ekstrak `lembar-*.md` tersisa) | Fase 1 §4 | Rumus Excel hidup (RANDBETWEEN/RAND) tidak bisa diverifikasi ulang dari biner; subbab 4.5 & contoh Excel Bab 5 bersandar ekstrak | Rekonstruksi lembar dari ekstrak + verifikasi Python dengan seed tetap; labeli sebagai rekonstruksi | Pemilik: cari XLSX praktikum asli bila masih ada |
 | R-6 | **Dua keluarga notasi** Levine (Inggris, π/p) vs UNPAD (Indonesia, p0/p̂) berdampingan di Bab 8–10 | Fase 1 §2; Fase 2 §2 (9.4 menjembatani eksplisit) | Inkonsistensi antar-bab; mahasiswa bingung di ujian bila dosen memakai notasi UNPAD di papan | Standar portal: notasi Levine sebagai utama + jembatan eksplisit π0/p̂ di setiap subbab proporsi (pola 9.4 diperluas ke 7.4/8.4/10.4); Bab 5/6 baru mengikuti Levine | Pemilik: konfirmasi notasi yang dipakai dosen di kelas/ujian (π atau p0) |
@@ -957,11 +948,11 @@ Aturan batch: maksimal 3–4 subbab per batch; urutan fondasi (0%) → UAS (100%
 | **B-12 Bab 8 lanjut + Bab 9 retrofit** | `msp-final-b12-bab8b9` | 8.5 (pecah), 8.6 (BUAT BARU), 9.1 (prasyarat+konversi uraian), 9.2 (retrofit) | B-11 | Bab 8 = 36 soal; review Tabel Z di 9.2 |
 | **B-13 Bab 9–10 retrofit** | `msp-final-b13-bab9b10` | 9.3, 9.4 (retrofit + KamusSimbol), 10.1, 10.2 (retrofit + KamusSimbol) | B-12 | Bab 9 = 24 soal; jembatan notasi diperluas |
 | **B-14 Bab 10–11** | `msp-final-b14-bab10b11` | 10.3 (hapus sitasi tak terverifikasi), 10.4, 10.5 (retrofit), 11.1 (pecah) | B-13 | Sitasi 10.3 bersih; Bab 10 YAML tidak berubah |
-| **B-15 Bab 11–13 pecah** | `msp-final-b15-bab11b13` | 11.2, 11.3, 11.4 (urutan+retrofit), 13.1 (retrofit) | B-14 | Bab 11 = 24 soal |
-| **B-16 Bab 13 pecah + penutup** | `msp-final-b16-bab13b` | 13.2, 13.3 (pecah), 13.4 (urutan+retrofit); audit coverage penuh; `uasTopics` Bab 13 (C-5) | B-15 | Bab 13 = 24 soal; coverage 100% terverifikasi ulang; total 336 soal |
-| **B-17 (bersyarat) Bab 12 Chi-Square** | `msp-final-b17-bab12` | 12.1, 12.2 (BUAT BARU) + config C-3 | **Keputusan pemilik R-2/R-3 + sumber** | Hanya dijalankan bila pemilik mengonfirmasi; ≥15 soal |
+| **B-15 Bab 10 Chi-Square** | `msp-final-b15-bab10chi` | 10.6, 10.7 (BUAT BARU) + `uasTopics` Bab 10 (C-3) | B-14 (10.4), B-12 (9.1); R-2 (sumber dosen bila tersedia; bila tidak, label jujur di coverage) | Bab 10 = 42 soal; syarat frekuensi harapan ≥5 ditegaskan; beda independensi vs homogenitas |
+| **B-16 Bab 11–13 pecah** | `msp-final-b16-bab11b13` | 11.2, 11.3, 11.4 (urutan+retrofit), 13.1 (retrofit) | B-14 | Bab 11 = 24 soal |
+| **B-17 Bab 13 pecah + penutup** | `msp-final-b17-bab13b` | 13.2, 13.3 (pecah), 13.4 (urutan+retrofit); audit coverage penuh; `uasTopics` Bab 13 (C-5) | B-16 | Bab 13 = 24 soal; coverage 100% terverifikasi ulang; total 348 soal |
 
-Total: 16 batch wajib + 1 bersyarat. Urutan dapat diparalelkan per bab yang tidak berurutan prasyaratnya (mis. B-3/B-5 bersamaan di akun berbeda dengan branch terpisah), tetapi **B-6→B-7→B-8→B-9→B-10 adalah rantai keras** (5.1→6.1→7.2→7.3) dan retrofit blueprint Bab 8–13 (B-11…B-16) sebaiknya sesudah fondasi selesai agar review Tabel Z/kovariansi bisa menunjuk subbab fondasi yang sudah ada.
+Total: 17 batch wajib, tanpa batch bersyarat (batch Bab 12 bersyarat pada rancangan awal gugur oleh keputusan pemilik 2026-12-05; subbab Chi-Square dikerjakan pada B-15). Urutan dapat diparalelkan per bab yang tidak berurutan prasyaratnya (mis. B-3/B-5 bersamaan di akun berbeda dengan branch terpisah), tetapi **B-6→B-7→B-8→B-9→B-10 adalah rantai keras** (5.1→6.1→7.2→7.3) dan retrofit blueprint Bab 8–13 (B-11…B-17) sebaiknya sesudah fondasi selesai agar review Tabel Z/kovariansi bisa menunjuk subbab fondasi yang sudah ada.
 
 ---
 
@@ -1000,10 +991,10 @@ Catatan: berkas kerja audit berada di `/tmp/audit-msp/` dan tidak di-commit ke r
 Keputusan berikut menghalangi atau memengaruhi batch eksekusi (rujukan: Risk Register BAGIAN 5):
 
 1. **Deck asli Bab 5 & 6 (R-1).** Cari PDF/PPT Chapter 5 & 6 dari dosen. Bila ditemukan, 9 subbab Bab 5/6 wajib diaudit ulang terhadapnya; bila tidak, materi disusun dari judul slide + latihan/praktikum + blueprint §4 dan dilabeli jujur di coverage.
-2. **Status Bab 12 & Chi-Square (R-2, R-3).** Konfirmasi apakah chi-square diajarkan dan apa sumbernya (deck/slide/RPS), serta status Bab 12 di silabus. Tanpa konfirmasi, Bab 12 tidak didaftarkan di `curriculum.ts` dan Batch B-17 tidak dijalankan.
+2. **Status Bab 12 & Chi-Square (R-2, R-3) — [SUDAH DIPUTUSKAN 2026-12-05].** Pemilik memutuskan: Bab 12 tidak ada dan tidak keluar di UAS (R-3 ditutup; Bab 12 tidak didaftarkan di `curriculum.ts`); topik Chi-Square dianggap ada dalam cakupan UAS dan ditempatkan sebagai subbab Bab 10 (10.6/10.7, Batch B-15). Yang masih terbuka dari butir ini hanya penyediaan sumber dosen chi-square (R-2).
 3. **Perluasan tipe `ExamScope` (R-7 / perubahan C-4).** Setujui penambahan `'fondasi-uas'` pada `src/config/curriculum.ts` (plus penyesuaian label/filter UAS), atau terima fallback tag hanya di narasi MDX (pola rombak Bab 2).
 4. **Notasi proporsi dosen (R-6).** Konfirmasi notasi yang dipakai dosen di kelas/ujian: π/p (Levine) atau p0/p̂ (UNPAD). Portal memakai Levine sebagai utama + jembatan eksplisit.
 5. **Satuan data rumah Bab 13 (R-8).** Konfirmasi m² vs kaki persegi (slide 14 vs tabel slide 15 `Chapter13 fix.ppt`); portal saat ini memakai kaki persegi berdasarkan bukti tabel.
 6. **Berkas sumber yang hilang (R-4, R-5, R-14).** Foto papan resolusi penuh untuk `materi dan pengerjaan soal.pdf` (7 hlm), biner XLSX praktikum Bab 4 & 5, dan naskah UAS 2025 lengkap (cacah kasus Soal 3) — bila masih ada.
 7. **Pembersihan `research/msp/` (R-9, R-10).** Putuskan nasib klaster Kelompok 6 (±16 file, termasuk PDF 26 MB) dan 10 file template Canva + 2 gambar tak terkait: dipindah/dihapus atau dibiarkan dengan label "bukan sumber".
-8. **Angka final total subbab (53 vs 56).** Tetapkan saat batch pemecahan pertama (B-3) dijalankan, sesuai catatan ketidakcocokan di awal dokumen ini.
+8. **Angka final total subbab.** Angka "53" Fase 3 tidak cocok dengan penjumlahan tabelnya (56); revisi 2026-12-05 memakai **58** (penjumlahan tabel termasuk +2 subbab Chi-Square Bab 10). Konfirmasi akhir tetap dilakukan saat batch pemecahan pertama (B-3) dijalankan, sesuai catatan ketidakcocokan di awal dokumen ini.
