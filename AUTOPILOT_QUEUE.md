@@ -51,7 +51,7 @@
 - [x] `kalkulus` | `06-antiturunan-dan-integral-tentu` | `integral-tentu-riemann-dan-tdk` (6.2) | Sumber: `kalkulus/materi 2.pdf`, `kalkulus/materi dan latsol baru.pdf` — Selesai
 - [x] `kalkulus` | `07-aplikasi-integral` | `luas-antara-dua-kurva` (7.2) — Selesai
 - [x] `kalkulus` | `07-aplikasi-integral` | `volume-benda-putar` (7.3) | Sumber: `kalkulus/WhatsApp Image 2026-11-18 at 10.15.15.pdf`, `kalkulus/UAS KALKULUS 1 2024 (BU JULITA).jpg`, `kalkulus/UAS KALKULUS 1 2025.jpg` — Selesai
-- [ ] `kalkulus` | `08-fungsi-invers-dan-transenden` | `fungsi-invers-ln-dan-eksponensial` (8.1–8.3) | Sumber: `kalkulus/WhatsApp Image 2026-11-18 at 14.20.48.pdf`, `kalkulus/WhatsApp Image 2026-11-24 at 21.08.43.pdf`, `kalkulus/UAS KALKULUS 1 2025.jpg`
+- [x] `kalkulus` | `08-fungsi-invers-dan-transenden` | `fungsi-invers-ln-dan-eksponensial` (8.1–8.3) | Sumber: `kalkulus/WhatsApp Image 2026-11-18 at 14.20.48.pdf`, `kalkulus/WhatsApp Image 2026-11-24 at 21.08.43.pdf`, `kalkulus/UAS KALKULUS 1 2025.jpg` — Selesai
 - [ ] `kalkulus` | `08-fungsi-invers-dan-transenden` | `logaritma-umum-dan-invers-trigonometri` (8.4–8.5) | Sumber: `kalkulus/WhatsApp Image 2026-11-25 at 14.40.35.pdf`, `kalkulus/UAS KALKULUS 1 2024 (BU JULITA).jpg`
 
 ## Prioritas 4 — Penuntasan Pra-UTS (MSP & Aljabar Linear)
