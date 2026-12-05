@@ -16,12 +16,16 @@ Opsi: --details (rincian pemeriksaan), --render-charts (dua PNG editorial).
 
 import argparse
 import json
+import sys
 from fractions import Fraction
 from pathlib import Path
 
 import sympy as sp
 
 F = Fraction
+ROOT = Path(__file__).resolve().parents[3]
+BANK = ROOT / "content/statistika/aljabar-linier/soal/06-ruang-vektor.yaml"
+SUBBAB = "subruang-vektor"
 
 
 def add(u, v):
@@ -75,6 +79,60 @@ def in_j(p):  # J: a^2 = b^2 + c^2 untuk koefisien (a, b, c)
     return p[0] ** 2 == p[1] ** 2 + p[2] ** 2
 
 
+def check_closure_symbolic():
+    """Tiga syarat lemma untuk tiap contoh subruang — SIMBOLIK.
+
+    Anggota umum bersimbol; ketertutupan diperiksa sebagai identitas
+    aljabar (bukan satu sampel angka). Mengembalikan dict nama -> bool.
+    """
+    a, c, k, la, lb = sp.symbols("a c k la lb", real=True)
+    checks = {}
+    # W: b = 2a — anggota umum (a, 2a); syarat homogen 2a - b = 0.
+    u_w, v_w = (a, 2 * a), (c, 2 * c)
+    s_w = add(u_w, v_w)
+    checks["W nol"] = True  # (0, 0) memenuhi 0 = 2*0
+    checks["W tambah"] = sp.simplify(s_w[1] - 2 * s_w[0]) == 0
+    checks["W skalar"] = sp.simplify((k * u_w[1]) - 2 * (k * u_w[0])) == 0
+    checks["W satu langkah"] = sp.simplify(
+        (la * u_w[1] + lb * v_w[1]) - 2 * (la * u_w[0] + lb * v_w[0])) == 0
+    # Q: a = -b — anggota umum (a, -a); syarat homogen a + b = 0.
+    u_q, v_q = (a, -a), (c, -c)
+    s_q = add(u_q, v_q)
+    checks["Q nol"] = True  # (0, 0) memenuhi 0 = -0
+    checks["Q tambah"] = sp.simplify(s_q[0] + s_q[1]) == 0
+    checks["Q skalar"] = sp.simplify((k * u_q[0]) + (k * u_q[1])) == 0
+    checks["Q satu langkah"] = sp.simplify(
+        (la * u_q[0] + lb * v_q[0]) + (la * u_q[1] + lb * v_q[1])) == 0
+    # Segitiga atas: entri (2,1) = 0.
+    a11, a12, a22, b11, b12, b22 = sp.symbols("a11 a12 a22 b11 b12 b22", real=True)
+    A = sp.Matrix([[a11, a12], [0, a22]])
+    B = sp.Matrix([[b11, b12], [0, b22]])
+    checks["segitiga nol"] = True  # matriks nol berentri (2,1) = 0
+    checks["segitiga tambah"] = sp.expand((A + B)[1, 0]) == 0
+    checks["segitiga skalar"] = sp.expand((k * A)[1, 0]) == 0
+    checks["segitiga satu langkah"] = sp.expand((la * A + lb * B)[1, 0]) == 0
+    # Diagonal nol: entri (1,1) = (2,2) = 0.
+    p12, p21, q12, q21 = sp.symbols("p12 p21 q12 q21", real=True)
+    P = sp.Matrix([[0, p12], [p21, 0]])
+    Qm = sp.Matrix([[0, q12], [q21, 0]])
+    checks["diagonal nol"] = True  # matriks nol berdiagonal nol
+    checks["diagonal tambah"] = (
+        sp.expand((P + Qm)[0, 0]) == 0 and sp.expand((P + Qm)[1, 1]) == 0)
+    checks["diagonal skalar"] = (
+        sp.expand((k * P)[0, 0]) == 0 and sp.expand((k * P)[1, 1]) == 0)
+    checks["diagonal satu langkah"] = (
+        sp.expand((la * P + lb * Qm)[0, 0]) == 0
+        and sp.expand((la * P + lb * Qm)[1, 1]) == 0)
+    return checks
+
+
+def parse_int_option(text):
+    """Ambil bilangan bulat dari teks opsi PG (mis. '$16$' -> 16)."""
+    cleaned = (str(text).replace("$", "").replace("\\", "")
+               .replace("\u2212", "-").strip())
+    return int(cleaned)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--details", action="store_true")
@@ -82,6 +140,11 @@ def main():
     args = parser.parse_args()
 
     details = {}
+
+    # --- Bukti simbolik penuh: tiga syarat lemma untuk tiap contoh ---
+    sym = check_closure_symbolic()
+    assert all(sym.values()), sym
+    details["tiga syarat simbolik"] = sym
 
     # --- Contoh 1 (mudah): W = {(a, b) : b = 2a} subruang R^2 (Kuis A.3) ---
     u1, v1 = (F(1), F(2)), (F(3), F(6))
@@ -110,14 +173,17 @@ def main():
     assert mul(F(2), a1) == (F(0), F(2), F(4), F(0)) and in_diag_nol(mul(F(2), a1))
     details["diagonal nol"] = {"A+B": add(a1, b1), "2A": mul(F(2), a1)}
 
-    # --- Contoh 3 (sedang): P = {(a, b) : b = 1} bukan subruang ---
+    # --- Penyangkal P (prosa, dulu Contoh 3): P = {(a, b) : b = 1} ---
+    # Isinya dipertahankan sebagai bagian prosa di materi (bukan blok
+    # <Contoh>) agar materi hanya memuat tepat tiga <Contoh>; angkanya
+    # tetap diverifikasi di sini.
     assert not in_p_b1((F(0), F(0)))  # nol tidak anggota -> gagal sejak awal
     u3, v3 = (F(1), F(1)), (F(2), F(1))
     assert in_p_b1(u3) and in_p_b1(v3)
     s3 = add(u3, v3)
     assert s3 == (F(3), F(2)) and not in_p_b1(s3)  # b = 2 != 1
     assert not in_p_b1(mul(F(2), u3))  # 2u = (2, 2) juga keluar
-    details["ex-al-06-02-003"] = {"u+v": s3, "2u": mul(F(2), u3)}
+    details["penyangkal-P"] = {"u+v": s3, "2u": mul(F(2), u3)}
 
     # Prosa Contoh 2 slide: matriks singular bukan subruang (hlm. 48)
     # A = [[a, b], [0, 0]], B = [[0, 0], [b, a]] dengan a = 2, b = 1 (a != +/-b)
@@ -129,7 +195,7 @@ def main():
     assert not in_singular(s_s)
     details["singular"] = {"A+B": s_s, "det(A+B)": det2(s_s)}
 
-    # --- Contoh 4 (ujian): pilah W, D, P, Q (Kuis A.3) ---
+    # --- Contoh 3 (ujian, dulu Contoh 4): pilah W, D, P, Q (Kuis A.3) ---
     # D: a, b > 0 -> (1, 1) anggota, tetapi (-1)(1, 1) = (-1, -1) bukan anggota
     assert in_d_pos((F(1), F(1))) and not in_d_pos((F(0), F(0)))
     assert mul(F(-1), (F(1), F(1))) == (F(-1), F(-1)) and not in_d_pos(mul(F(-1), (F(1), F(1))))
@@ -140,29 +206,26 @@ def main():
     assert add(u4, v4) == (F(5), F(-5)) and in_q_a_neg_b(add(u4, v4))
     assert mul(F(2), u4) == (F(4), F(-4)) and in_q_a_neg_b(mul(F(2), u4))
     assert in_q_a_neg_b(combo(F(2), u4, F(-1), v4))
-    # Hitung banyaknya subruang di antara W, D, P, Q dari uji di atas,
-    # bukan dari daftar hardcoded: W dan Q dibuktikan tertutup secara
-    # aljabar (persamaan pendefinisinya linear), sedangkan D dan P gugur
-    # karena vektor nol bukan anggota (sudah diuji di atas).
-    a1, a2, k = sp.symbols("a1 a2 k")
-    # W: (a, 2a) — jumlah dan kelipatan skalar tetap berbentuk (a, 2a).
-    assert in_w_b2a((F(0), F(0)))
-    assert sp.simplify(2 * a1 + 2 * a2 - 2 * (a1 + a2)) == 0
-    assert sp.simplify(2 * (k * a1) - k * (2 * a1)) == 0
-    w_ok = True
-    # Q: (a, -a) — jumlah dan kelipatan skalar tetap berbentuk (a, -a).
-    assert in_q_a_neg_b((F(0), F(0)))
-    assert sp.simplify(-a1 + -a2 - (-(a1 + a2))) == 0
-    assert sp.simplify(-(k * a1) - k * (-a1)) == 0
-    q_ok = True
-    # D dan P: vektor nol bukan anggota -> bukan subruang.
+    # Banyaknya subruang di antara W, D, P, Q diturunkan dari bukti
+    # simbolik di atas (bukan daftar hardcoded): W dan Q lolos karena
+    # ketiga syarat lemma terbukti untuk anggota umum, sedangkan D dan
+    # P gugur karena vektor nol bukan anggota (sudah diuji di atas).
+    w_ok = sym["W nol"] and sym["W tambah"] and sym["W skalar"]
+    q_ok = sym["Q nol"] and sym["Q tambah"] and sym["Q skalar"]
     d_ok = in_d_pos((F(0), F(0)))
     p_ok = in_p_b1((F(0), F(0)))
     assert not d_ok and not p_ok
     lolos = [w_ok, d_ok, p_ok, q_ok]
     assert sum(lolos) == 2
-    details["ex-al-06-02-004"] = {"(-1)(1,1)": mul(F(-1), (F(1), F(1))),
+    details["ex-al-06-02-003"] = {"(-1)(1,1)": mul(F(-1), (F(1), F(1))),
                                   "u+v di Q": add(u4, v4), "banyak subruang": sum(lolos)}
+
+    # Turunan det(kA) = k^2 det A (2x2) — dipakai pada penyangkal singular
+    a_, b_, c_, d_, kk = sp.symbols("a_ b_ c_ d_ kk", real=True)
+    a_sym = sp.Matrix([[a_, b_], [c_, d_]])
+    assert sp.expand((kk * a_sym).det() - kk**2 * a_sym.det()) == 0
+    assert det2(mul(F(5), a_s)) == F(0)  # himpunan singular tertutup skalar
+    details["det(kA)"] = {"k^2 det A": True}
 
     # Prosa Latihan 5: J = {a + bx + cx^2 : a^2 = b^2 + c^2} bukan subruang
     p_j, q_j = (F(1), F(1), F(0)), (F(1), F(0), F(1))
@@ -183,16 +246,89 @@ def main():
     # al-06-02-005: selisih a^2 - (b^2 + c^2) untuk p + q pada J
     s005 = s_j[0] ** 2 - (s_j[1] ** 2 + s_j[2] ** 2)
     assert s005 == F(2)
-    details["soal"] = {"003": s003, "004": s004, "005": s005}
+    # al-06-02-007: entri (2,1) dari 2A - B, A=[[0,1],[2,0]], B=[[0,3],[-1,0]]
+    a007 = (F(0), F(1), F(2), F(0))
+    b007 = (F(0), F(3), F(-1), F(0))
+    s007 = add(mul(F(2), a007), mul(F(-1), b007))
+    assert s007 == (F(0), F(-1), F(5), F(0)) and in_diag_nol(s007)
+    details["soal"] = {"003": s003, "004": s004, "005": s005, "007": s007}
+
+    # --- Nilai kebenaran tiap opsi soal pernyataan ---
+    # al-06-02-002: A salah (penjumlahan berulang hanya memberi kelipatan
+    # bulat; (1/2)u tak terjangkau, dan D adalah penyangkal langsung);
+    # B salah (memuat nol saja tidak cukup — matriks singular memuat
+    # matriks nol tetapi gugur pada penjumlahan); C salah (D gagal
+    # saringan nol dan gagal skalar); D benar (D tertutup tambah,
+    # tetapi (-1)(1,1) keluar).
+    assert in_d_pos(add((F(1), F(1)), (F(2), F(3))))
+    assert not in_d_pos(mul(F(-1), (F(1), F(1))))
+    assert not in_d_pos((F(0), F(0)))
+    assert in_singular((F(0), F(0), F(0), F(0))) and not in_singular(s_s)
+    # al-06-02-006: A salah (penyangkal det(A+B)=3); B salah (det tidak
+    # aditif: det A=0, det B=0, tetapi det(A+B)=3); C benar (nol anggota,
+    # skalar tertutup via det(kA)=k^2 det A=0, tambah gugur); D salah
+    # (tertutup skalar tidak menyiratkan tertutup tambah).
+    assert det2(a_s) == F(0) and det2(b_s) == F(0) and det2(s_s) == F(3)
+    details["opsi pernyataan"] = {"002": "D", "006": "C"}
+
+    # --- Cek kunci bank soal subbab ini (pola verifier 6.1) ---
+    # huruf jawaban PG + nilai numerik opsi yang ditunjuk (soal hitungan)
+    expected = {
+        "al-06-02-001": ("B", None),
+        "al-06-02-002": ("D", None),
+        "al-06-02-003": ("C", "16"),
+        "al-06-02-004": ("A", "3"),
+        "al-06-02-005": ("B", "2"),
+        "al-06-02-006": ("C", None),
+        "al-06-02-007": ("A", "5"),
+    }
+    if BANK.exists():
+        import yaml
+
+        bank = yaml.safe_load(BANK.read_text(encoding="utf-8")) or []
+        checked = 0
+        for soal in bank:
+            if soal.get("subbab") != SUBBAB:
+                continue
+            sid = soal["id"]
+            assert sid in expected, f"soal {sid} tidak dikenal verifier"
+            letter, value = expected[sid]
+            assert str(soal["jawaban"]) == letter, (
+                f"jawaban {sid} di bank ({soal['jawaban']}) "
+                f"berbeda dari hitung ulang ({letter})"
+            )
+            assert soal.get("tipe") == "pg", f"soal {sid} harus pg, bukan {soal.get('tipe')}"
+            if value is not None:
+                idx = ord(letter) - ord("A")
+                opsi = soal["pilihan"][idx]
+                assert str(parse_int_option(opsi)) == value, (
+                    f"opsi {letter} soal {sid} ({opsi}) berbeda dari hitung ulang ({value})"
+                )
+                assert str(soal.get("hasil")) == value, (
+                    f"hasil {sid} di bank ({soal.get('hasil')}) "
+                    f"berbeda dari hitung ulang ({value})"
+                )
+            checked += 1
+        assert checked == len(expected), (
+            f"bank hanya memuat {checked} soal subbab ini, "
+            f"diharapkan {len(expected)}"
+        )
+    else:
+        print(
+            f"PERINGATAN: bank soal {BANK} belum ada; "
+            "cek jawaban bank dilewati.",
+            file=sys.stderr,
+        )
 
     results = {
         "ex-al-06-02-001": "4,8",
         "ex-al-06-02-002": "3,1,0,4",
+        "penyangkal-P": "2",
         "ex-al-06-02-003": "2",
-        "ex-al-06-02-004": "2",
         "al-06-02-003": "16",
         "al-06-02-004": "3",
         "al-06-02-005": "2",
+        "al-06-02-007": "5",
     }
 
     if args.render_charts:

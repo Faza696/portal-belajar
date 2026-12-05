@@ -6,7 +6,10 @@ Semua hitungan memakai Fraction (eksak) dengan RREF sendiri. Skrip memeriksa:
 - uji bebas linier: S bebas linier jika dan hanya jika matriks kolomnya
   mempunyai pivot di setiap kolom (SPL homogen hanya solusi trivial),
 - relasi bergantung konkret dan syarat konsistensi ruas umum,
-- polinom P2 lewat vektor koefisien (konstanta, x, x^2).
+- polinom P2 lewat vektor koefisien (konstanta, x, x^2),
+- kunci bank soal subbab 7.2: huruf jawaban PG plus nilai numerik opsi yang
+  ditunjuk untuk soal hitungan (003, 005, 007), dan nilai kebenaran tiap opsi
+  untuk soal pernyataan (002, 006).
 
 Sumber: 21102026 .pdf hlm. 10-17, 19 (definisi membangun, papan vektor
 satuan dan matriks elementer, hubungan tiga definisi), 04112026.pdf hlm. 7
@@ -19,10 +22,14 @@ Opsi: --details (rincian pemeriksaan), --render-charts (dua PNG editorial).
 
 import argparse
 import json
+import sys
 from fractions import Fraction
 from pathlib import Path
 
 F = Fraction
+ROOT = Path(__file__).resolve().parents[3]
+BANK = ROOT / "content/statistika/aljabar-linier/soal/07-kombinasi-span-dan-basis.yaml"
+SUBBAB = "span-dan-kebebasan-linear"
 
 
 def rref(rows):
@@ -110,6 +117,12 @@ def null_relation(columns):
     if first < 0:
         ints = [-value for value in ints]
     return tuple(ints)
+
+
+def parse_int_option(text):
+    """Ambil bilangan bulat dari teks opsi PG (mis. '$5$' -> 5, '$-2$' -> -2)."""
+    cleaned = str(text).replace("$", "").replace("\\", "").strip()
+    return int(cleaned)
 
 
 def combine(columns, coeffs):
@@ -202,7 +215,7 @@ def main():
     assert rel2b == (17, -5, -9, 4) and combine(quad, rel2b) == (F(0), F(0), F(0))
     details["latihan 2b"] = {"relasi": rel2b, "rank": rank(quad)}
 
-    # --- Contoh 4 (ujian, sumber slide Contoh 2): bergantung berparameter ---
+    # --- Ilustrasi tiga vektor bergantung (sumber slide Contoh 2) ---
     a4, b4, c4 = (F(-1), F(3), F(2)), (F(1), F(1), F(-1)), (F(2), F(-6), F(-4))
     trio4 = (a4, b4, c4)
     assert not independent(trio4) and rank(trio4) == 2
@@ -212,7 +225,7 @@ def main():
     for t in (F(1), F(-3), F(0)):
         assert combine(trio4, (2 * t, F(0), t)) == (F(0), F(0), F(0))
     assert combine((a4, b4), (-2, 0)) == c4  # c = -2a + 0b
-    details["ex-al-07-02-004"] = {"relasi": rel4, "c = -2a": combine((a4,), (-2,)) == c4}
+    details["ilustrasi bergantung"] = {"relasi": rel4, "c = -2a": combine((a4,), (-2,)) == c4}
 
     # Uji cepat turunan definisi: vektor nol dan kelipatan skalar bergantung.
     assert not independent(((F(0), F(0)), (F(1), F(2))))
@@ -226,7 +239,8 @@ def main():
     b2_trio = ((F(3), F(1), F(-4)), (F(2), F(5), F(6)), (F(1), F(4), F(8)))
     assert independent(b2_trio) and spans(b2_trio, 3) and rank(b2_trio) == 3
     # Pola Kuis A.5: S = {(1,1,1), (0,1,1), (0,0,a)} bebas jika dan hanya jika a != 0.
-    for a_val, bebas in [(F(0), False), (F(1), True), (F(-2), True), (F(6), True)]:
+    for a_val, bebas in [(F(-2), True), (F(-1), True), (F(0), False),
+                         (F(1), True), (F(2), True), (F(6), True)]:
         s_a5 = ((F(1), F(1), F(1)), (F(0), F(1), F(1)), (F(0), F(0), a_val))
         assert independent(s_a5) == bebas
     details["kuis"] = {"B.2 rank": rank(b2_trio)}
@@ -238,15 +252,91 @@ def main():
     # al-07-02-005: t pada c = t a + s b untuk trio slide Contoh 2.
     s005 = solve((a4, b4), c4)
     assert s005 == (F(-2), F(0))
-    details["soal"] = {"003": s003, "005": s005}
+    # al-07-02-007: a = 0 membuat S = {(1,1,1),(0,1,1),(0,0,a)} bergantung;
+    # nilai a lain pada pilihan (-2, -1, 1) membuatnya bebas linier.
+    trio_a5 = lambda a_val: ((F(1), F(1), F(1)), (F(0), F(1), F(1)), (F(0), F(0), a_val))
+    assert not independent(trio_a5(F(0)))
+    for a_val in (F(-2), F(-1), F(1)):
+        assert independent(trio_a5(a_val))
+    details["soal"] = {"003": s003, "005": s005, "007": 0}
+
+    # --- Nilai kebenaran tiap opsi soal pernyataan ---
+    # al-07-02-002: A benar (vektor satuan membangun R^2); B salah (pasangan
+    # segaris (1, 1), (2, 2) hanya menjangkau garis y = x); C salah (satu vektor
+    # hanya menjangkau satu garis); D salah (vektor nol tidak menambah jangkauan).
+    assert spans(((F(1), F(0)), (F(0), F(1))), 2)
+    assert not spans(((F(1), F(1)), (F(2), F(2))), 2)
+    assert not spans(((F(1), F(2)),), 2)
+    assert not spans(((F(0), F(0)), (F(1), F(0))), 2)
+    # al-07-02-006: A benar (e1, e2, e3, (1, 1, 0) membangun R^3 tetapi
+    # bergantung); B salah (membangun tidak mengimplikasikan bebas — himpunan A
+    # sendiri adalah penyangkalnya); C salah (bebas tidak mengimplikasikan
+    # membangun — {(1, 0, 0), (0, 1, 0)} bebas tetapi tidak membangun R^3);
+    # D salah (himpunan yang memuat vektor nol selalu bergantung).
+    span_trio_plus = ((F(1), F(0), F(0)), (F(0), F(1), F(0)),
+                      (F(0), F(0), F(1)), (F(1), F(1), F(0)))
+    assert spans(span_trio_plus, 3) and not independent(span_trio_plus)
+    assert independent(((F(1), F(0), F(0)), (F(0), F(1), F(0))))
+    assert not spans(((F(1), F(0), F(0)), (F(0), F(1), F(0))), 3)
+    assert not independent(((F(0), F(0), F(0)), (F(1), F(0), F(0))))
+    details["opsi pernyataan"] = {"002": "A", "006": "A"}
+
+    # --- Cek kunci bank soal subbab ini ---
+    # huruf jawaban PG + nilai numerik opsi yang ditunjuk (soal hitungan)
+    expected = {
+        "al-07-02-001": ("A", None),
+        "al-07-02-002": ("A", None),
+        "al-07-02-003": ("C", "5"),
+        "al-07-02-004": ("A", None),
+        "al-07-02-005": ("A", "-2"),
+        "al-07-02-006": ("A", None),
+        "al-07-02-007": ("C", "0"),
+    }
+    if BANK.exists():
+        import yaml
+
+        bank = yaml.safe_load(BANK.read_text(encoding="utf-8")) or []
+        checked = 0
+        for soal in bank:
+            if soal.get("subbab") != SUBBAB:
+                continue
+            sid = soal["id"]
+            assert sid in expected, f"soal {sid} tidak dikenal verifier"
+            letter, value = expected[sid]
+            assert str(soal["jawaban"]) == letter, (
+                f"jawaban {sid} di bank ({soal['jawaban']}) "
+                f"berbeda dari hitung ulang ({letter})"
+            )
+            assert soal.get("tipe") == "pg", f"soal {sid} harus pg, bukan {soal.get('tipe')}"
+            if value is not None:
+                idx = ord(letter) - ord("A")
+                opsi = soal["pilihan"][idx]
+                assert str(parse_int_option(opsi)) == value, (
+                    f"opsi {letter} soal {sid} ({opsi}) berbeda dari hitung ulang ({value})"
+                )
+                assert str(soal.get("hasil")) == value, (
+                    f"hasil {sid} di bank ({soal.get('hasil')}) "
+                    f"berbeda dari hitung ulang ({value})"
+                )
+            checked += 1
+        assert checked == len(expected), (
+            f"bank hanya memuat {checked} soal subbab ini, "
+            f"diharapkan {len(expected)}"
+        )
+    else:
+        print(
+            f"PERINGATAN: bank soal {BANK} belum ada; "
+            "cek jawaban bank dilewati.",
+            file=sys.stderr,
+        )
 
     results = {
         "ex-al-07-02-001": "2,1",
         "ex-al-07-02-002": "1,1,-1",
         "ex-al-07-02-003": "0,0",
-        "ex-al-07-02-004": "2,0,1",
         "al-07-02-003": "5",
         "al-07-02-005": "-2",
+        "al-07-02-007": "0",
     }
 
     if args.render_charts:
