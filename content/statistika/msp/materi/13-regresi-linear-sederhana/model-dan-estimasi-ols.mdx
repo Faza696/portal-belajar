@@ -1,0 +1,539 @@
+---
+title: "Model dan estimasi OLS (regresi linear sederhana)"
+description: "Membangun garis regresi linear sederhana dengan metode kuadrat terkecil: membaca diagram pencar, menghitung slope dan intercept dari Sxy dan Sxx, menafsirkan keduanya dengan satuan yang benar, dan memprediksi hanya di dalam rentang data."
+matkul: msp
+bab: 13
+urutan: 1
+ujian: uas
+gratis: false
+sumber:
+  - "Chapter13 fix.ppt slide 1–23, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+prasyarat: ["konsep-dan-prosedur-pengujian", "anova-satu-arah"]
+estimasi_menit: 60
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah mempelajari halaman ini, kamu dapat menguasai empat keterampilan penting untuk ujian:
+
+- Membedakan **korelasi** dan **regresi** dari diagram pencar: korelasi mengukur kuatnya hubungan linear tanpa arah sebab-akibat, sedangkan regresi membangun persamaan untuk **memprediksi** peubah dependen $Y$ dari peubah independen $X$ dan menjelaskan perubahan rataan $Y$ mengikuti perubahan $X$.
+- Menulis **model populasi** $Y = \beta_0 + \beta_1 X + \varepsilon$ dan **persamaan estimasi** $\hat{y} = b_0 + b_1 x$, lalu menjelaskan peran galat acak $\varepsilon$, residual $e_i = Y_i - \hat{y}_i$, serta kenapa garis dugaan selalu melewati titik rataan $(\bar{x}, \bar{y})$.
+- Menghitung **estimasi kuadrat terkecil** (*ordinary least squares*, OLS) $b_1 = S_{xy}/S_{xx}$ dan $b_0 = \bar{y} - b_1 \bar{x}$ dari data mentah dengan rumus definisi maupun rumus hitung, lengkap dengan tabel jumlah $\sum x$, $\sum y$, $\sum x^2$, dan $\sum xy$.
+- Menafsirkan $b_0$ dan $b_1$ **beserta satuannya**, membaca kolom *Coefficients* pada keluaran Excel *Regression*, dan membuat prediksi hanya pada **rentang relevan** (interpolasi), bukan ekstrapolasi jauh di luar rentang $X$ yang diamati.
+
+</TujuanBelajar>
+
+## Prasyarat
+
+Pastikan kamu sudah lancar memakai [Konsep dan prosedur pengujian](konsep-dan-prosedur-pengujian), karena kerangka berpikir populasi melawan sampel yang sama dipakai di sini: garis populasi berparameter $\beta_0$ dan $\beta_1$ tidak pernah terlihat, yang kita hitung dari sampel adalah penduganya $b_0$ dan $b_1$. Kamu juga perlu mengingat [ANOVA satu arah (uji F dan tabel ANOVA)](anova-satu-arah), karena keluaran Excel regresi memuat tabel ANOVA dengan jumlah kuadrat dan derajat bebas yang polanya sama; pada halaman ini tabel itu baru dibaca seperlunya untuk mengambil koefisiennya, sedangkan pembedahan variasi dan kecocokan modelnya adalah cakupan subbab berikutnya. Kemampuan menggambar titik $(x, y)$ pada bidang Cartesius dan menghitung rataan $\bar{x}$ serta $\bar{y}$ dipakai di semua contoh.
+
+## Gambaran dan intuisi
+
+Bayangkan kamu agen real estat yang ingin menebak harga jual sebuah rumah dari luasnya (*Chapter13 fix.ppt* slide 14–15). Kamu mengumpulkan 10 rumah yang baru terjual: luasnya berkisar 1.100 sampai 2.450 *square feet* dan harganya 199 sampai 405 dalam ribuan dolar. Rumah yang lebih luas cenderung lebih mahal, tetapi tidak ada dua rumah yang harganya persis mengikuti satu pola lurus: rumah seluas 1.425 *square feet* terjual 319 ribu dolar, lebih mahal daripada rumah seluas 1.600 *square feet* yang terjual 312 ribu dolar.
+
+Pertanyaannya ada dua lapis. Pertama, seberapa kuat kecenderungan "lebih luas, lebih mahal" itu? Kedua, garis lurus mana yang paling layak dipakai untuk menebak harga rumah kesebelas yang luasnya, katakanlah, 2.000 *square feet*? Pertanyaan pertama dijawab oleh **korelasi**, pertanyaan kedua dijawab oleh **regresi**. Halaman ini membangun alat untuk pertanyaan kedua: satu garis lurus $\hat{y} = b_0 + b_1 x$ yang dipilih dengan aturan yang tegas, bukan digambar kira-kira dengan penggaris.
+
+<BahasaGampang judul="Korelasi mengukur kerekatan, regresi menggambar garis tebakan">
+
+Gambarlah semua pasangan data sebagai titik pada **diagram pencar** (*scatter plot*), dengan $X$ pada sumbu mendatar dan $Y$ pada sumbu tegak.
+
+**Korelasi** hanya bertanya: seberapa rapat titik-titik itu mengumpul di sekitar suatu pola lurus, dan ke arah mana? Korelasi tidak menunjuk siapa penyebab siapa, dan tidak memberi persamaan untuk menebak.
+
+**Regresi** melangkah lebih jauh: ia memilih **satu** garis lurus yang paling mewakili awan titik itu. Garisnya disebut garis kuadrat terkecil karena ia meminimalkan jumlah kuadrat jarak vertikal dari tiap titik ke garis. Begitu garisnya diperoleh, kamu dapat memasukkan nilai $X$ baru untuk memperoleh tebakan rataan $Y$, dan kemiringan garisnya memberi tahu berapa perubahan rataan $Y$ untuk tiap kenaikan satu satuan $X$.
+
+Dua kata yang sering tertukar perlu dibedakan sejak awal. **Peubah dependen** $Y$ adalah peubah yang ingin kamu jelaskan atau tebak (harga rumah). **Peubah independen** $X$ adalah peubah yang dipakai untuk menjelaskannya (luas rumah). Menukar keduanya menghasilkan garis yang berbeda, karena jarak yang diminimalkan selalu diukur vertikal, sejajar sumbu $Y$.
+
+</BahasaGampang>
+
+<AlurVisual
+  judul="Alur Cepat Regresi Linear Sederhana (OLS)"
+  langkah={[
+    { label: "1. Gambar Titiknya", judul: "Diagram Pencar Dulu", ringkas: "Tetapkan X dan Y, gambar titiknya, lalu baca bentuk hubungannya: linear atau melengkung, positif atau negatif, kuat atau lemah.", warna: "sky" },
+    { label: "2. Hitung Garisnya", judul: "b1 = Sxy/Sxx, b0 = ybar - b1 xbar", ringkas: "Susun tabel jumlah, hitung Sxx dan Sxy, lalu slope dan intercept. Periksa garisnya melewati titik rataan dan residualnya berjumlah nol.", warna: "teal" },
+    { label: "3. Tafsir dan Prediksi", judul: "Satuan dan Rentang Relevan", ringkas: "b1 dibaca per satu satuan X dengan satuan Y. Prediksi hanya di dalam rentang X yang diamati; di luar itu namanya ekstrapolasi.", warna: "emerald" },
+  ]}
+/>
+
+## Definisi formal
+
+<Definisi judul="Korelasi, regresi, model populasi, dan persamaan estimasi">
+
+Merujuk pada *Chapter13 fix.ppt* slide 3–5, **diagram pencar** (*scatter plot*) menampilkan hubungan antara dua peubah numerik sebagai titik-titik $(x_i, y_i)$. **Analisis korelasi** mengukur kekuatan asosiasi linear antara kedua peubah; korelasi hanya berkaitan dengan kekuatan hubungan dan **tidak** menyiratkan sebab-akibat. **Analisis regresi** dipakai untuk (1) memprediksi nilai peubah dependen berdasarkan nilai sekurang-kurangnya satu peubah independen, dan (2) menjelaskan dampak perubahan peubah independen terhadap peubah dependen. Pada **regresi linear sederhana** (*simple linear regression*) hanya ada satu peubah independen $X$, hubungan antara $X$ dan $Y$ digambarkan dengan fungsi linear, dan perubahan pada $Y$ dikaitkan dengan perubahan pada $X$.
+
+Bentuk hubungan pada diagram pencar dibaca dalam tiga hal (slide 6–8): **bentuknya** linear atau melengkung (*curvilinear*), **arahnya** positif (titik naik ke kanan) atau negatif (titik turun ke kanan), dan **kekuatannya** kuat (titik rapat mengikuti pola) atau lemah (titik menyebar lebar), termasuk keadaan **tidak ada hubungan** ketika titik menyebar tanpa pola. Halaman ini hanya menangani pola yang layak didekati garis lurus; pola melengkung memerlukan model lain di luar cakupan bab ini.
+
+**Model regresi populasi** (slide 9–10) adalah:
+
+$$Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i.$$
+
+Di sini $Y_i$ adalah nilai teramati peubah dependen untuk observasi ke-$i$, $X_i$ nilai peubah independennya, $\beta_0$ adalah **intercept populasi** (nilai komponen linear ketika $X = 0$), $\beta_1$ adalah **slope populasi** (perubahan rataan $Y$ untuk tiap kenaikan satu satuan $X$), dan $\varepsilon_i$ adalah **galat acak** (*random error*) untuk nilai $X_i$ tersebut, yaitu selisih vertikal antara nilai teramati $Y_i$ dan nilai pada garis populasi. Bagian $\beta_0 + \beta_1 X_i$ disebut komponen linear; ia adalah rataan $Y$ untuk semua unit ber-$X$ sama dengan $X_i$ di populasi, sedangkan $\varepsilon_i$ adalah goyangan individu di sekitar rataan itu yang tidak dijelaskan oleh $X$.
+
+Karena $\beta_0$ dan $\beta_1$ tidak diketahui, keduanya diduga dari sampel. **Persamaan regresi linear sederhana** (slide 11) adalah:
+
+$$\hat{y}_i = b_0 + b_1 x_i.$$
+
+Di sini $\hat{y}_i$ adalah nilai dugaan (atau prediksi) $Y$ untuk observasi ke-$i$, $b_0$ adalah estimasi intercept regresi, $b_1$ adalah estimasi slope regresi, dan $x_i$ adalah nilai $X$ observasi ke-$i$. Selisih antara data dan garis dugaan pada sampel disebut **residual**: $e_i = Y_i - \hat{y}_i$. Residual adalah padanan sampel dari galat populasi $\varepsilon_i$: yang pertama dapat dihitung dari data, yang kedua tidak pernah teramati.
+
+Tafsir kedua koefisien (slide 13) adalah: $b_0$ adalah estimasi nilai rataan $Y$ ketika $X$ bernilai nol, dan $b_1$ adalah estimasi perubahan nilai rataan $Y$ untuk setiap perubahan satu satuan pada $X$. Tafsir $b_0$ hanya bermakna praktis bila $X = 0$ berada di dalam atau dekat rentang $X$ yang diamati, seperti ditegaskan pada contoh rumah di slide 20.
+
+Satu hal tentang satuan pada contoh rumah perlu dicatat sejak awal karena redaksi sumbernya tidak konsisten. Slide 14 menulis ukuran rumah "diukur dalam meter persegi" dan menyebut peubah independennya "*meter square feet*", tetapi tabel data pada slide 15 berlabel tegas *Square Feet (X)*, nilai $X$ yang tercatat adalah 1.100 sampai 2.450, dan prediksi pada slide 22 dibuat untuk rumah seluas 2.000 *square feet*. Rumah seluas 1.100–2.450 meter persegi tidak masuk akal untuk konteks harga pada data itu, sedangkan 1.100–2.450 kaki persegi masuk akal. Halaman ini karena itu memakai **square feet (kaki persegi)** sebagai satuan $X$ dan **ribuan dolar ($1000-an)** sebagai satuan $Y$ di seluruh contoh rumah, tanpa mengonversi angka apa pun. Ketidaksesuaian redaksi slide 14 dicatat apa adanya di sini dan pada catatan cakupan, bukan ditutup-tutupi.
+
+</Definisi>
+
+<KamusSimbol judul="Simbol-simbol kunci pada regresi linear sederhana">
+
+<TabelGeser judul="Daftar simbol regresi linear sederhana">
+
+| Simbol | Arti dalam bahasa biasa | Contoh angka pada Contoh 2 (rumah) |
+| --- | --- | --- |
+| $X$, $Y$ | Peubah independen (penjelas) dan dependen (yang ditebak) | Luas (square feet) dan harga ($1000-an) |
+| $n$ | Banyak pasangan observasi | $10$ rumah |
+| $\beta_0$, $\beta_1$ | Intercept dan slope populasi (tidak teramati) | Diduga oleh $b_0$ dan $b_1$ |
+| $\varepsilon_i$ | Galat acak populasi untuk $X_i$ | Tidak teramati |
+| $b_0$, $b_1$ | Estimasi intercept dan slope dari sampel | $98{,}2483$ dan $0{,}10977$ |
+| $\hat{y}_i$ | Nilai dugaan $Y$ pada garis untuk $x_i$ | $\hat{y} = 284{,}85$ pada $x = 1.700$ |
+| $e_i = Y_i - \hat{y}_i$ | Residual, jarak vertikal bertanda dari titik ke garis | $-5{,}85$ dan $-29{,}85$ pada dua rumah ber-$x = 1.700$ |
+| $\bar{x}$, $\bar{y}$ | Rataan sampel $X$ dan $Y$; garis selalu melewati titik ini | $1.715$ dan $286{,}5$ |
+| $S_{xx}$ | Jumlah kuadrat selisih $X$ terhadap $\bar{x}$ | $1.571.500$ |
+| $S_{xy}$ | Jumlah hasil kali selisih $X$ dan $Y$ terhadap rataannya | $172.500$ |
+| $S_{yy}$ | Jumlah kuadrat selisih $Y$ terhadap $\bar{y}$ | $32.600{,}5$ |
+
+</TabelGeser>
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Metode kuadrat terkecil: b1 = Sxy/Sxx dan b0 = ybar - b1 xbar" latex={'b_1 = \\frac{S_{xy}}{S_{xx}} = \\frac{\\sum (x_i - \\bar{x})(y_i - \\bar{y})}{\\sum (x_i - \\bar{x})^2}, \\qquad b_0 = \\bar{y} - b_1 \\bar{x}'}>
+
+$$b_1 = \frac{S_{xy}}{S_{xx}} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^{n} (x_i - \bar{x})^2}, \qquad b_0 = \bar{y} - b_1 \bar{x}$$
+
+**Terjemahan lisan dan arti setiap simbol** (slide 12):
+
+- **Yang diminimalkan:** metode kuadrat terkecil (*least squares method*) memilih $b_0$ dan $b_1$ yang meminimalkan $\sum_{i=1}^{n} (Y_i - \hat{y}_i)^2 = \sum e_i^2$, yaitu jumlah kuadrat residual vertikal. Pengkuadratan membuat residual positif dan negatif sama-sama dihitung sebagai kesalahan, dan memberi hukuman lebih berat pada titik yang jauh dari garis.
+- **$S_{xx}$ (penyebut):** seberapa menyebar nilai $X$ di sekitar rataannya. Bila semua $X$ hampir sama, $S_{xx}$ kecil dan kemiringan garis menjadi sangat peka terhadap goyangan kecil pada $Y$; inilah alasan data dengan rentang $X$ sempit menghasilkan slope yang rapuh.
+- **$S_{xy}$ (pembilang):** apakah $X$ dan $Y$ bergerak searah. Tiap suku $(x_i - \bar{x})(y_i - \bar{y})$ positif bila titik berada di kuadran kanan-atas atau kiri-bawah terhadap titik rataan, dan negatif bila berada di dua kuadran lain. Jumlah yang positif besar berarti pola naik yang konsisten, sehingga $b_1$ positif.
+- **$b_1$:** kemiringan garis dalam satuan $Y$ per satuan $X$. Tandanya mengikuti tanda $S_{xy}$: positif untuk pola naik, negatif untuk pola turun, dan nol bila $S_{xy} = 0$.
+- **$b_0$:** tinggi garis pada $X = 0$, diperoleh dengan memaksa garis melewati titik rataan $(\bar{x}, \bar{y})$. Karena itu $\hat{y} = \bar{y}$ tepat pada $x = \bar{x}$ selalu berlaku dan menjadi cek hitungan yang murah: masukkan $\bar{x}$ ke persamaanmu, hasilnya harus $\bar{y}$.
+- **Cek residual:** pada garis OLS, residual selalu berjumlah nol, $\sum e_i = 0$. Bila jumlah residualmu tidak nol, ada kesalahan hitung pada $b_0$ atau $b_1$.
+
+</Rumus>
+
+<Rumus judul="Rumus hitung Sxx dan Sxy (setara dengan definisi)" latex={'S_{xx} = \\sum x_i^2 - \\frac{(\\sum x_i)^2}{n}, \\qquad S_{xy} = \\sum x_i y_i - \\frac{(\\sum x_i)(\\sum y_i)}{n}'}>
+
+$$S_{xx} = \sum_{i=1}^{n} x_i^2 - \frac{\left(\sum_{i=1}^{n} x_i\right)^2}{n}, \qquad S_{xy} = \sum_{i=1}^{n} x_i y_i - \frac{\left(\sum_{i=1}^{n} x_i\right)\left(\sum_{i=1}^{n} y_i\right)}{n}, \qquad S_{yy} = \sum_{i=1}^{n} y_i^2 - \frac{\left(\sum_{i=1}^{n} y_i\right)^2}{n}$$
+
+**Terjemahan lisan dan arti setiap simbol:**
+
+- Rumus hitung hanya memerlukan lima jumlah dari tabel data: $\sum x_i$, $\sum y_i$, $\sum x_i^2$, $\sum x_i y_i$, dan $\sum y_i^2$. Suku pengurang berbentuk $(\sum x_i)^2/n$ adalah faktor koreksi yang sama seperti pada ANOVA: ia menggeser jumlah kuadrat mentah menjadi jumlah kuadrat selisih terhadap rataan.
+- Rumus hitung dan rumus definisi memberi angka yang **persis sama**; rumus hitung lebih hemat langkah untuk data yang banyak karena kamu tidak perlu menulis selisih tiap titik terhadap rataan satu per satu. Pada Contoh 2, $\sum x_i = 17.150$, $\sum y_i = 2.865$, $\sum x_i^2 = 30.983.750$, dan $\sum x_i y_i = 5.085.975$, sehingga $S_{xx} = 30.983.750 - 17.150^2/10 = 1.571.500$ dan $S_{xy} = 5.085.975 - (17.150 \times 2.865)/10 = 172.500$.
+- $S_{yy}$ tidak diperlukan untuk memperoleh garis, tetapi ia adalah jumlah kuadrat total $Y$ dan menjadi bahan pembedahan variasi pada subbab berikutnya. Pada Contoh 2, $S_{yy} = 32.600{,}5$, persis sama dengan baris *Total* pada tabel ANOVA keluaran Excel slide 18.
+
+</Rumus>
+
+<Rumus judul="Persamaan dugaan, residual, dan prediksi pada rentang relevan" latex={'\\hat{y} = b_0 + b_1 x, \\qquad e_i = Y_i - \\hat{y}_i'}>
+
+$$\hat{y} = b_0 + b_1 x, \qquad e_i = Y_i - \hat{y}_i$$
+
+**Terjemahan lisan dan arti setiap simbol** (slide 11, 13, dan 20–23):
+
+- **Prediksi:** masukkan nilai $x_0$ yang ingin ditebak ke persamaan dugaan. Hasilnya adalah dugaan **rataan** $Y$ untuk unit ber-$X$ sebesar $x_0$, bukan jaminan nilai satu unit tertentu, karena unit individu tetap bergoyang di sekitar garis sebesar residualnya.
+- **Tafsir $b_1$ dengan satuan:** $b_1$ dibaca "untuk tiap kenaikan satu satuan $X$, rataan $Y$ berubah sebesar $b_1$ satuan $Y$". Pada contoh rumah, $b_1 = 0{,}10977$ berarti rataan harga naik $0{,}10977$ ribu dolar, yaitu sekitar \$109,77, untuk tiap tambahan satu *square foot* luas rumah (slide 21). Lupa menyebut satuan adalah kesalahan tafsir yang paling sering terjadi.
+- **Tafsir $b_0$ bersyarat:** $b_0$ adalah dugaan rataan $Y$ pada $X = 0$ **hanya bila** $X = 0$ berada dalam kisaran nilai $X$ yang diamati. Pada contoh rumah, luas nol tidak mungkin terjadi, sehingga intercept $98{,}2483$ tidak dapat dipakai secara praktis sebagai harga rumah tanpa luas; ia hanya jangkar matematis garis (slide 20).
+- **Rentang relevan:** prediksi hanya sah di dalam rentang $X$ yang diamati (interpolasi). Memakai garis jauh di luar rentang itu (ekstrapolasi) mengandaikan pola lurus yang sama berlanjut ke wilayah yang tidak pernah diamati, dan slide 23 secara tegas melarangnya. Pada contoh rumah, rentang relevannya adalah 1.100 sampai 2.450 *square feet*; prediksi untuk 2.000 *square feet* adalah interpolasi yang sah, sedangkan prediksi untuk 6.000 *square feet* adalah ekstrapolasi yang harus ditolak atau diberi peringatan keras.
+
+</Rumus>
+
+<KapanDipakai judul="Kapan regresi linear sederhana dipakai, dan kapan bukan">
+
+Gunakan regresi linear sederhana bila **satu** peubah numerik $X$ dipakai untuk menjelaskan atau memprediksi peubah numerik $Y$, diagram pencarnya menunjukkan pola yang layak didekati garis lurus, dan pasangan datanya saling bebas. Kata kunci soal: "prediksi ... berdasarkan ...", "hubungan antara ... dan ...", "berapa perubahan rataan ... untuk tiap kenaikan satu satuan ...", atau tabel dua kolom numerik yang diminta persamaan garisnya.
+
+Jangan gunakan halaman ini untuk membandingkan rataan beberapa kelompok (itu wilayah ANOVA Bab 11, karena faktornya kategorik), untuk pola melengkung yang jelas pada diagram pencar, atau untuk mengklaim sebab-akibat hanya dari garis yang miring. Garis yang miring menunjukkan asosiasi linear pada data yang diamati; klaim bahwa mengubah $X$ pasti mengubah $Y$ memerlukan rancangan penelitian yang mendukungnya, bukan sekadar slope yang tidak nol.
+
+</KapanDipakai>
+
+<Catatan judul="Tentang Excel pada subbab ini: membaca kolom Coefficients">
+
+Sumber memakai Excel melalui menu *Tools → Data Analysis → Regression* (slide 17; pada Excel modern menunya adalah *Data → Data Analysis → Regression*). Keluaran lengkapnya pada slide 18 memuat tiga blok: *Regression Statistics*, tabel ANOVA, dan tabel koefisien. Pada halaman ini yang dibaca adalah tabel koefisiennya: baris *Intercept* memberi $b_0$ dan baris peubah $X$ (di sini *Square Feet*) memberi $b_1$, keduanya pada kolom *Coefficients*. Untuk contoh rumah, keluaran itu berbunyi $b_0 = 98{,}24833$ dan $b_1 = 0{,}10977$, sehingga persamaan dugaannya adalah $\hat{y} = 98{,}24833 + 0{,}10977x$ (slide 18–19).
+
+Kolom lain pada keluaran yang sama, yaitu *Multiple R*, *R Square*, *Standard Error*, serta kolom *Standard Error*, *t Stat*, dan *P-value* pada tabel koefisien, **sengaja belum dibedah** pada halaman ini karena ketiganya adalah cakupan subbab berikutnya (variasi dan ukuran kecocokan, lalu inferensi slope). Di sini kolom-kolom itu cukup dikenali keberadaannya agar kamu tidak salah mengambil angka: $b_0$ dan $b_1$ selalu diambil dari kolom *Coefficients*, bukan dari kolom galat baku di sebelahnya.
+
+</Catatan>
+
+<Gambar
+  src="/materi-berbayar/msp/regresi-rumah-residual.png"
+  alt="Diagram pencar harga rumah dengan garis OLS dan segmen vertikal oranye yang menunjukkan residual tiap rumah"
+  width={1680}
+  height={736}
+  caption="Segmen oranye adalah residual e_i = Y_i - yhat_i, yaitu jarak vertikal dari tiap rumah ke garis. Metode kuadrat terkecil memilih garis yang membuat jumlah kuadrat semua segmen ini sekecil mungkin, bukan garis yang melewati semua titik."
+/>
+
+## Prosedur langkah demi langkah
+
+Ikuti **7 langkah** berikut untuk setiap soal regresi linear sederhana. Langkah-langkah ini adalah adaptasi kerangka 7 langkah MSP untuk persoalan pendugaan garis: tidak ada hipotesis yang diuji pada halaman ini, jadi langkah statistik uji dan daerah kritis diganti oleh perhitungan jumlah dan pemeriksaan garis.
+
+1. **Tetapkan $X$ dan $Y$ beserta satuannya.** Tulis peubah independen (penjelas, sumbu mendatar) dan peubah dependen (yang ditebak, sumbu tegak) dengan satuannya masing-masing. Pada contoh rumah: $X$ = luas dalam *square feet*, $Y$ = harga dalam ribuan dolar.
+2. **Gambar diagram pencar dan baca bentuk hubungannya.** Periksa apakah polanya layak didekati garis lurus, arahnya positif atau negatif, dan kekuatannya kuat atau lemah. Bila polanya jelas melengkung, garis lurus bukan alat yang tepat.
+3. **Susun tabel jumlah.** Hitung $\sum x_i$, $\sum y_i$, $\sum x_i^2$, $\sum x_i y_i$ (dan $\sum y_i^2$ bila diperlukan), lalu $\bar{x}$ dan $\bar{y}$. Tabel ini adalah bahan semua rumus berikutnya, jadi periksa penjumlahanmu sebelum lanjut.
+4. **Hitung $S_{xx}$ dan $S_{xy}$, lalu $b_1$ dan $b_0$.** Pakai rumus definisi untuk data sedikit atau rumus hitung untuk data banyak, satu transformasi per baris. Tulis persamaan dugaannya $\hat{y} = b_0 + b_1 x$ dengan angka lengkap.
+5. **Periksa garisnya.** Masukkan $\bar{x}$ ke persamaan: hasilnya harus $\bar{y}$. Hitung residual $e_i = Y_i - \hat{y}_i$ dan periksa $\sum e_i = 0$. Gambarkan garisnya di atas diagram pencar dan pastikan ia menembus tengah awan titik, bukan melayang di atas atau di bawahnya.
+6. **Tafsirkan $b_1$ dan $b_0$ dengan satuan.** Baca $b_1$ sebagai perubahan rataan $Y$ per satu satuan $X$, lengkap dengan satuan kedua peubah. Baca $b_0$ sebagai dugaan rataan $Y$ pada $X = 0$ hanya bila $X = 0$ berada dalam atau dekat rentang data; bila tidak, nyatakan bahwa interceptnya hanya jangkar matematis.
+7. **Prediksi hanya pada rentang relevan.** Masukkan $x_0$ yang ditanyakan, sebutkan apakah $x_0$ berada di dalam rentang $X$ yang diamati (interpolasi) atau di luarnya (ekstrapolasi), dan tulis kesimpulan dalam konteks masalah dengan satuan yang benar. Bila $x_0$ jauh di luar rentang, tolak prediksi itu atau beri peringatan bahwa pola lurusnya belum tentu berlanjut.
+
+## Contoh soal
+
+<Gambar
+  src="/materi-berbayar/msp/regresi-rumah-sebaran-garis.png"
+  alt="Diagram pencar 10 rumah dengan garis OLS, titik rataan, dan titik prediksi pada luas 2000 square feet"
+  width={1680}
+  height={736}
+  caption="Contoh 2: garis OLS harga rumah melewati titik rataan (1715, 286,5) dan menembus tengah awan titik. Bintang hijau adalah prediksi pada x = 2000 square feet, yang berada di dalam rentang data 1100–2450 sehingga merupakan interpolasi yang sah."
+/>
+
+<Contoh judul="Empat titik yang segaris sempurna: menghitung b1 dan b0 langkah demi langkah (terpandu)" tingkat="mudah" id="ex-msp-13-01-001" hasil="2.0000" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+*Sumber: Adaptasi (angka buatan kecil yang segaris sempurna untuk melatih tabel jumlah dan rumus $S_{xy}/S_{xx}$ langkah demi langkah).*
+
+**Diketahui.** Empat pasangan data $(x, y)$: $(1, 3)$, $(2, 5)$, $(3, 7)$, dan $(4, 9)$, dengan $n = 4$.
+
+**Ditanya.** Tentukan persamaan garis kuadrat terkecil $\hat{y} = b_0 + b_1 x$ dan tafsirkan kedua koefisiennya!
+
+</Langkah>
+<Langkah judul="Langkah 1 · Susun tabel jumlah dan hitung rataan">
+
+| $i$ | $x_i$ | $y_i$ | $x_i^2$ | $x_i y_i$ |
+| :---: | :---: | :---: | :---: | :---: |
+| $1$ | $1$ | $3$ | $1$ | $3$ |
+| $2$ | $2$ | $5$ | $4$ | $10$ |
+| $3$ | $3$ | $7$ | $9$ | $21$ |
+| $4$ | $4$ | $9$ | $16$ | $36$ |
+| **Jumlah** | $\sum x_i = 10$ | $\sum y_i = 24$ | $\sum x_i^2 = 30$ | $\sum x_i y_i = 70$ |
+
+Rataan kedua peubah adalah:
+
+$$
+\bar{x} = \frac{10}{4} = 2{,}5, \qquad \bar{y} = \frac{24}{4} = 6.
+$$
+
+Diagram pencar keempat titik ini membentuk pola lurus naik yang sempurna, jadi garis lurus adalah alat yang tepat dan residualnya nanti akan nol semua.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung Sxx, Sxy, lalu slope dan intercept">
+
+Dengan rumus hitung:
+
+$$
+\begin{aligned}
+S_{xx} &= \sum x_i^2 - \frac{(\sum x_i)^2}{n} = 30 - \frac{10^2}{4} = 30 - 25 = 5, \\
+S_{xy} &= \sum x_i y_i - \frac{(\sum x_i)(\sum y_i)}{n} = 70 - \frac{10 \times 24}{4} = 70 - 60 = 10.
+\end{aligned}
+$$
+
+Slope adalah rasio kedua jumlah itu, dan intercept diperoleh dengan memaksa garis melewati titik rataan:
+
+$$
+\begin{aligned}
+b_1 &= \frac{S_{xy}}{S_{xx}} = \frac{10}{5} = \boxed{2{,}0000}, \\
+b_0 &= \bar{y} - b_1 \bar{x} = 6 - 2 \times 2{,}5 = 6 - 5 = 1.
+\end{aligned}
+$$
+
+Persamaan dugaannya adalah $\hat{y} = 1 + 2x$.
+
+**Cek.** Pada $x = \bar{x} = 2{,}5$, dugaan garis adalah $\hat{y} = 1 + 2 \times 2{,}5 = 6 = \bar{y}$, persis seperti sifat garis OLS. Nilai dugaan pada keempat titik adalah $3$, $5$, $7$, dan $9$, sama dengan data $y$ masing-masing, sehingga semua residual $e_i = Y_i - \hat{y}_i$ bernilai $0$ dan jumlahnya tentu $0$. Keadaan segaris sempurna seperti ini adalah kasus khusus untuk latihan; pada data nyata residual hampir tidak pernah nol semua, seperti terlihat pada Contoh 2.
+
+**Jawaban akhir.** Garis kuadrat terkecilnya adalah $\hat{y} = 1 + 2x$ dengan slope $\mathbf{2{,}0000}$. Tafsirnya: untuk tiap kenaikan satu satuan $X$, rataan $Y$ naik sebesar $2$ satuan $Y$. Intercept $b_0 = 1$ adalah dugaan rataan $Y$ pada $X = 0$; karena $X = 0$ hanya berjarak satu satuan dari rentang data $1$ sampai $4$, tafsir itu masih dekat dengan wilayah data, tetapi tetap merupakan perpanjangan garis satu langkah di luar titik terkecil.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Harga rumah dari luasnya: garis OLS dari 10 rumah dan prediksi 2000 square feet" tingkat="sedang" id="ex-msp-13-01-002" hasil="317.7838" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+*Sumber: Chapter13 fix.ppt slide 14–22 (data 10 rumah pada slide 15; keluaran Excel pada slide 18; tafsir pada slide 20–21; prediksi pada slide 22).*
+
+**Diketahui.** Seorang agen real estat meneliti hubungan antara harga jual rumah dan ukurannya pada sampel acak 10 rumah. Peubah dependen $Y$ adalah harga rumah dalam ribuan dolar ($1000-an) dan peubah independen $X$ adalah luas rumah dalam *square feet* (lihat catatan satuan pada bagian Definisi formal: redaksi slide 14 yang menyebut meter persegi tidak konsisten dengan label tabel slide 15, rentang nilai $X$, dan prediksi slide 22, sehingga halaman ini memakai *square feet* tanpa mengonversi angka):
+
+| Rumah | $Y$ Harga ($1000-an) | $X$ Luas (square feet) |
+| :---: | :---: | :---: |
+| $1$ | $245$ | $1.400$ |
+| $2$ | $312$ | $1.600$ |
+| $3$ | $279$ | $1.700$ |
+| $4$ | $308$ | $1.875$ |
+| $5$ | $199$ | $1.100$ |
+| $6$ | $219$ | $1.550$ |
+| $7$ | $405$ | $2.350$ |
+| $8$ | $324$ | $2.450$ |
+| $9$ | $319$ | $1.425$ |
+| $10$ | $255$ | $1.700$ |
+
+**Ditanya.** (a) Tentukan persamaan garis kuadrat terkecilnya! (b) Tafsirkan $b_0$ dan $b_1$! (c) Prediksikan harga rumah seluas 2.000 *square feet*!
+
+</Langkah>
+<Langkah judul="Langkah 1 · Baca diagram pencar dan susun tabel jumlah">
+
+Diagram pencar kesepuluh rumah (gambar di awal bagian Contoh soal) menunjukkan pola **linear positif** dengan kekuatan **sedang**: titik-titiknya naik ke kanan mengikuti arah garis, tetapi menyebar cukup lebar di sekitarnya. Pola seperti ini layak didekati garis lurus, dan lebar sebarannya memberi tahu sejak awal bahwa prediksi dari garis ini adalah tebakan rataan, bukan angka pasti untuk satu rumah tertentu.
+
+Jumlah-jumlah yang diperlukan rumus hitung adalah:
+
+$$
+\sum x_i = 17.150, \qquad \sum y_i = 2.865, \qquad \sum x_i^2 = 30.983.750, \qquad \sum x_i y_i = 5.085.975, \qquad \sum y_i^2 = 853.423.
+$$
+
+Rataan kedua peubah adalah:
+
+$$
+\bar{x} = \frac{17.150}{10} = 1.715 \text{ square feet}, \qquad \bar{y} = \frac{2.865}{10} = 286{,}5 \text{ (ribuan dolar)}.
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung Sxx, Sxy, lalu slope dan intercept">
+
+$$
+\begin{aligned}
+S_{xx} &= \sum x_i^2 - \frac{(\sum x_i)^2}{n} = 30.983.750 - \frac{17.150^2}{10} = 30.983.750 - 29.412.250 = 1.571.500, \\
+S_{xy} &= \sum x_i y_i - \frac{(\sum x_i)(\sum y_i)}{n} = 5.085.975 - \frac{17.150 \times 2.865}{10} = 5.085.975 - 4.913.475 = 172.500.
+\end{aligned}
+$$
+
+Slope dan interceptnya adalah:
+
+$$
+\begin{aligned}
+b_1 &= \frac{S_{xy}}{S_{xx}} = \frac{172.500}{1.571.500} = 0{,}10977, \\
+b_0 &= \bar{y} - b_1 \bar{x} = 286{,}5 - 0{,}10977 \times 1.715 = 286{,}5 - 188{,}25 = 98{,}2483.
+\end{aligned}
+$$
+
+Persamaan dugaannya adalah $\hat{y} = 98{,}2483 + 0{,}10977x$, persis sama dengan kolom *Coefficients* pada keluaran Excel slide 18 (*Intercept* $98{,}24833$ dan *Square Feet* $0{,}10977$) serta label garis pada slide 19.
+
+**Cek.** Pada $x = \bar{x} = 1.715$, dugaan garis adalah $\hat{y} = 98{,}2483 + 0{,}10977 \times 1.715 = 286{,}5 = \bar{y}$, sehingga garisnya benar-benar melewati titik rataan. Nilai dugaan dan residual kesepuluh rumah adalah:
+
+| Rumah | $x_i$ | $Y_i$ | $\hat{y}_i$ | $e_i = Y_i - \hat{y}_i$ |
+| :---: | :---: | :---: | :---: | :---: |
+| $1$ | $1.400$ | $245$ | $251{,}92$ | $-6{,}92$ |
+| $2$ | $1.600$ | $312$ | $273{,}88$ | $38{,}12$ |
+| $3$ | $1.700$ | $279$ | $284{,}85$ | $-5{,}85$ |
+| $4$ | $1.875$ | $308$ | $304{,}06$ | $3{,}94$ |
+| $5$ | $1.100$ | $199$ | $218{,}99$ | $-19{,}99$ |
+| $6$ | $1.550$ | $219$ | $268{,}39$ | $-49{,}39$ |
+| $7$ | $2.350$ | $405$ | $356{,}20$ | $48{,}80$ |
+| $8$ | $2.450$ | $324$ | $367{,}18$ | $-43{,}18$ |
+| $9$ | $1.425$ | $319$ | $254{,}67$ | $64{,}33$ |
+| $10$ | $1.700$ | $255$ | $284{,}85$ | $-29{,}85$ |
+
+Jumlah kesepuluh residual itu adalah $0$ (selisih kecil pada tampilan dua desimal adalah pembulatan), sesuai sifat garis OLS. Perhatikan dua rumah berluas sama $1.700$ *square feet* (rumah 3 dan 10): keduanya menerima dugaan yang sama $284{,}85$, tetapi harga nyatanya berbeda, $279$ melawan $255$. Selisih itulah goyangan individu $\varepsilon$ yang tidak dijelaskan oleh luas saja.
+
+</Langkah>
+<Langkah judul="Langkah 3 · Tafsirkan koefisien dan buat prediksi">
+
+**Tafsir $b_1$.** Slope $b_1 = 0{,}10977$ berarti rataan harga rumah naik sebesar $0{,}10977$ ribu dolar, yaitu sekitar \$109,77, untuk setiap tambahan satu *square foot* luas rumah (slide 21). Dalam skala yang lebih mudah dibayangkan, tambahan 100 *square feet* berkaitan dengan kenaikan rataan harga sekitar $10{,}977$ ribu dolar.
+
+**Tafsir $b_0$.** Intercept $b_0 = 98{,}2483$ adalah dugaan rataan harga pada luas nol. Karena luas rumah tidak mungkin nol dan nilai $X = 0$ jauh di luar rentang data 1.100–2.450, intercept ini **tidak dapat digunakan secara praktis** sebagai harga rumah tanpa luas (slide 20); ia hanya jangkar matematis yang membuat garisnya berada pada ketinggian yang benar di wilayah data.
+
+**Prediksi.** Untuk rumah seluas $x_0 = 2.000$ *square feet*:
+
+$$\hat{y} = 98{,}2483 + 0{,}10977 \times 2.000 = 98{,}2483 + 219{,}5352 = \boxed{317{,}7838} \text{ (ribuan dolar)}.$$
+
+Nilai $x_0 = 2.000$ berada di dalam rentang data 1.100–2.450, jadi prediksi ini adalah **interpolasi** yang sah. Slide 22 menuliskan prediksi yang sama sebagai $317{,}85$ ribu dolar (\$317.850); selisih kecil itu muncul karena slide memakai koefisien yang sudah dibulatkan, sedangkan angka di sini dihitung dari koefisien eksak sebelum pembulatan. Keduanya adalah tebakan **rataan** harga untuk rumah seluas 2.000 *square feet*, bukan harga pasti satu rumah tertentu.
+
+**Jawaban akhir.** Persamaan dugaannya adalah $\hat{y} = 98{,}2483 + 0{,}10977x$. Rataan harga naik sekitar \$109,77 per tambahan satu *square foot*, interceptnya tidak ditafsirkan secara praktis karena luas nol berada jauh di luar data, dan dugaan rataan harga rumah seluas 2.000 *square feet* adalah $\mathbf{317{,}7838}$ ribu dolar.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Membaca keluaran Excel Regression: mengambil b0 dan b1 dari kolom Coefficients" tingkat="sedang" id="ex-msp-13-01-003" hasil="262.9033" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+*Sumber: Chapter13 fix.ppt slide 17–18 (menu Excel dan keluaran Regression untuk data rumah Contoh 2).*
+
+**Diketahui.** Keluaran Excel *Regression* untuk data 10 rumah pada Contoh 2 memuat, antara lain, tabel koefisien berikut:
+
+|  | *Coefficients* | *Standard Error* | *t Stat* | *P-value* | *Lower 95%* | *Upper 95%* |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| *Intercept* | $98{,}24833$ | $58{,}03348$ | $1{,}69296$ | $0{,}12892$ | $-35{,}57720$ | $232{,}07386$ |
+| *Square Feet* | $0{,}10977$ | $0{,}03297$ | $3{,}32938$ | $0{,}01039$ | $0{,}03374$ | $0{,}18580$ |
+
+Blok *Regression Statistics* pada keluaran yang sama memuat *Multiple R* $0{,}76211$, *R Square* $0{,}58082$, *Adjusted R Square* $0{,}52842$, *Standard Error* $41{,}33032$, dan *Observations* $10$, sedangkan blok ANOVA-nya memuat baris *Regression* (db $1$, SS $18.934{,}9348$), *Residual* (db $8$, SS $13.665{,}5652$), dan *Total* (db $9$, SS $32.600{,}5000$).
+
+**Ditanya.** (a) Tuliskan persamaan garis dugaannya! (b) Prediksikan harga rumah seluas 1.500 *square feet*! (c) Angka mana pada keluaran itu yang **belum** dibedah pada halaman ini?
+
+</Langkah>
+<Langkah judul="Langkah 1 · Ambil koefisien dari kolom Coefficients">
+
+Persamaan dugaan selalu dibentuk dari kolom *Coefficients* saja: baris *Intercept* memberi $b_0$ dan baris peubah $X$ memberi $b_1$. Jadi:
+
+$$\hat{y} = 98{,}24833 + 0{,}10977x.$$
+
+Kolom *Standard Error* di sebelahnya ($58{,}03348$ dan $0{,}03297$) **bukan** bagian dari persamaan; keduanya adalah galat baku penduga koefisien yang baru dibedah pada subbab inferensi. Salah mengambil kolom adalah kesalahan membaca keluaran yang paling sering terjadi: persamaan yang benar tidak pernah memuat angka dari kolom *Standard Error*, *t Stat*, atau *P-value*.
+
+**Cek silang dengan hitungan manual.** Koefisien dari Excel ini sama dengan hasil hitungan tangan pada Contoh 2 ($b_0 = 98{,}2483$ dan $b_1 = 0{,}10977$ dari $S_{xy}/S_{xx}$), karena Excel menjalankan metode kuadrat terkecil yang sama. Jumlah kuadrat total pada blok ANOVA, $32.600{,}5000$, juga sama dengan $S_{yy} = 32.600{,}5$ dari data mentah. Pembedahan blok *Regression Statistics* dan tabel ANOVA regresi menjadi variasi terjelaskan dan tak terjelaskan adalah cakupan subbab berikutnya, jadi pada halaman ini kedua blok itu cukup dikenali dan dicocokkan totalnya.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Prediksi dan batas cakupan halaman ini">
+
+Untuk rumah seluas $x_0 = 1.500$ *square feet*, yang berada di dalam rentang data 1.100–2.450:
+
+$$\hat{y} = 98{,}24833 + 0{,}10977 \times 1.500 = 98{,}24833 + 164{,}655 = \boxed{262{,}9033} \text{ (ribuan dolar)}.$$
+
+Artinya, dugaan rataan harga rumah seluas 1.500 *square feet* adalah sekitar \$262.903. Angka ini adalah dugaan rataan untuk semua rumah seluas itu, bukan harga pasti satu rumah tertentu, karena rumah-rumah seluas sama pada data nyata tetap menyebar di sekitar garis (ingat dua rumah berluas 1.700 pada Contoh 2 yang harganya 279 dan 255).
+
+**Jawaban akhir.** Persamaan dugaannya adalah $\hat{y} = 98{,}24833 + 0{,}10977x$ dan dugaan rataan harga pada 1.500 *square feet* adalah $\mathbf{262{,}9033}$ ribu dolar. Yang belum dibedah pada halaman ini adalah makna *R Square*, *Standard Error*, kolom *t Stat* dan *P-value*, serta batas *Lower/Upper 95%*: semuanya memerlukan pembedahan variasi dan inferensi slope pada subbab-subbab berikutnya, dan tidak satu pun diperlukan untuk menulis persamaan garis serta membuat prediksi titik seperti di atas.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Jam belajar dan skor ujian: garis OLS, prediksi interpolasi, dan penolakan ekstrapolasi" tingkat="ujian" id="ex-msp-13-01-004" hasil="83.5952" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+*Sumber: Adaptasi (data buatan enam mahasiswa untuk melatih alur lengkap OLS beserta tafsir satuan dan rentang relevan setara ujian).*
+
+**Diketahui.** Enam mahasiswa mencatat jam belajar sebelum ujian ($X$, jam) dan skor ujiannya ($Y$, poin):
+
+| Mahasiswa | $X$ Jam belajar | $Y$ Skor |
+| :---: | :---: | :---: |
+| $1$ | $2$ | $55$ |
+| $2$ | $4$ | $62$ |
+| $3$ | $5$ | $68$ |
+| $4$ | $7$ | $74$ |
+| $5$ | $8$ | $80$ |
+| $6$ | $10$ | $88$ |
+
+**Ditanya.** (a) Tentukan persamaan garis kuadrat terkecilnya! (b) Tafsirkan slope-nya! (c) Prediksikan skor mahasiswa yang belajar 9 jam! (d) Seorang teman memprediksi skor untuk 20 jam belajar dengan garis yang sama. Nilai prediksi itu dan putuskan apakah prediksi tersebut layak dipakai!
+
+</Langkah>
+<Langkah judul="Langkah 1 · Susun tabel jumlah dan hitung koefisien">
+
+Diagram pencar keenam titik menunjukkan pola linear positif yang rapat, jadi garis lurus adalah alat yang tepat. Jumlah-jumlahnya adalah:
+
+$$
+\sum x_i = 36, \qquad \sum y_i = 427, \qquad \sum x_i^2 = 258, \qquad \sum x_i y_i = 2.736,
+$$
+
+sehingga $\bar{x} = 36/6 = 6$ jam dan $\bar{y} = 427/6 = 71{,}1667$ poin. Selanjutnya:
+
+$$
+\begin{aligned}
+S_{xx} &= 258 - \frac{36^2}{6} = 258 - 216 = 42, \\
+S_{xy} &= 2.736 - \frac{36 \times 427}{6} = 2.736 - 2.562 = 174, \\
+b_1 &= \frac{174}{42} = 4{,}1429, \\
+b_0 &= 71{,}1667 - 4{,}1429 \times 6 = 71{,}1667 - 24{,}8571 = 46{,}3095.
+\end{aligned}
+$$
+
+Persamaan dugaannya adalah $\hat{y} = 46{,}3095 + 4{,}1429x$.
+
+**Cek.** Pada $x = \bar{x} = 6$, dugaan garis adalah $\hat{y} = 46{,}3095 + 4{,}1429 \times 6 = 71{,}1667 = \bar{y}$, sesuai sifat garis OLS yang selalu melewati titik rataan.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Tafsir, prediksi interpolasi, dan keputusan ekstrapolasi">
+
+**Tafsir slope.** Nilai $b_1 = 4{,}1429$ berarti rataan skor naik sebesar $4{,}1429$ poin untuk setiap tambahan satu jam belajar, **di dalam rentang jam yang diamati** (2 sampai 10 jam). Tafsir ini adalah pernyataan asosiasi pada data enam mahasiswa tersebut: garisnya tidak membuktikan bahwa memaksa seseorang belajar satu jam lebih lama pasti menaikkan skornya sebesar itu, karena mahasiswa yang belajar lebih lama dapat berbeda dalam hal lain yang tidak tercatat pada tabel.
+
+**Prediksi interpolasi.** Untuk $x_0 = 9$ jam, yang berada di dalam rentang data 2–10 jam:
+
+$$\hat{y} = 46{,}3095 + 4{,}1429 \times 9 = 46{,}3095 + 37{,}2857 = \boxed{83{,}5952} \text{ poin}.$$
+
+**Prediksi ekstrapolasi.** Untuk $x_0 = 20$ jam, garis yang sama memberi $\hat{y} = 46{,}3095 + 4{,}1429 \times 20 = 129{,}1667$ poin. Angka ini **tidak layak dipakai**: 20 jam berada jauh di luar rentang relevan 2–10 jam, dan hasilnya bahkan melampaui skor maksimum yang masuk akal untuk ujian berskala 100 poin. Garis lurus yang cocok pada wilayah 2–10 jam tidak dijamin berlanjut lurus sampai 20 jam; kelelahan, batas atas skor, dan kejenuhan belajar semuanya dapat membengkokkan polanya. Sesuai slide 23, prediksi hanya dibuat di dalam rentang data yang relevan.
+
+**Jawaban akhir.** Persamaan dugaannya adalah $\hat{y} = 46{,}3095 + 4{,}1429x$; rataan skor naik $4{,}1429$ poin per tambahan satu jam belajar pada rentang yang diamati; dugaan rataan skor pada 9 jam belajar adalah $\mathbf{83{,}5952}$ poin; dan prediksi pada 20 jam sebesar $129{,}1667$ poin ditolak sebagai ekstrapolasi di luar rentang relevan.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Tertukar $X$ dan $Y$.** Meregresikan luas rumah terhadap harga, lalu memakai garisnya untuk menebak harga dari luas.
+
+</Salah>
+<Benar>
+
+**$Y$ selalu yang ditebak, $X$ selalu penjelasnya.** Garis OLS meminimalkan jarak **vertikal** sejajar sumbu $Y$, sehingga menukar kedua peubah menghasilkan garis yang berbeda dan tidak dapat dibalik begitu saja dengan membalik persamaannya. Pada contoh rumah, harga adalah $Y$ dan luas adalah $X$ karena yang ingin ditebak adalah harga; slope regresi luas terhadap harga akan ber satuan *square feet* per ribu dolar dan tidak menjawab pertanyaan agen real estat.
+
+</Benar>
+
+<Salah>
+
+**Menafsirkan intercept secara praktis padahal $X = 0$ jauh di luar data.** Menulis "rumah tanpa luas berharga 98,25 ribu dolar" dari $b_0 = 98{,}2483$.
+
+</Salah>
+<Benar>
+
+**Intercept hanya ditafsirkan bila $X = 0$ berada dalam atau dekat rentang data.** Sumber menegaskan hal ini untuk contoh rumah (slide 20): karena luas nol tidak mungkin dan berada jauh dari rentang 1.100–2.450, $b_0$ di sana hanya jangkar matematis garis. Selalu periksa posisi nol terhadap rentang $X$ sebelum memberi tafsir praktis pada intercept.
+
+</Benar>
+
+<Salah>
+
+**Membaca slope sebagai sebab-akibat mutlak.** Menulis "menambah satu *square foot* pasti menaikkan harga rumah ini sebesar \$109,77" atau "belajar satu jam lagi pasti menaikkan skormu 4,14 poin".
+
+</Salah>
+<Benar>
+
+**Slope adalah perubahan rataan yang teramati, bukan janji sebab-akibat.** Korelasi dan regresi pada data observasional menunjukkan asosiasi linear: rumah yang lebih luas **cenderung** lebih mahal secara rataan, dan mahasiswa yang belajar lebih lama **cenderung** berskor lebih tinggi secara rataan. Peubah lain yang tidak tercatat (lokasi rumah, kemampuan awal mahasiswa) ikut bergerak bersama $X$ dan $Y$. Klaim sebab-akibat memerlukan rancangan penelitian yang mendukungnya, bukan sekadar garis yang miring.
+
+</Benar>
+
+<Salah>
+
+**Memprediksi jauh di luar rentang data.** Memakai garis rumah untuk rumah seluas 6.000 *square feet*, atau garis jam belajar untuk 20 jam, lalu melaporkan hasilnya sebagai prediksi yang sah.
+
+</Salah>
+<Benar>
+
+**Prediksi hanya pada rentang relevan.** Di dalam rentang $X$ yang diamati, garis didukung oleh titik-titik data di sekitarnya (interpolasi). Di luar rentang itu, tidak ada data yang menjamin pola lurusnya berlanjut (ekstrapolasi), dan slide 23 secara tegas melarangnya. Pada Contoh 4, ekstrapolasi ke 20 jam bahkan menghasilkan 129,1667 poin yang melampaui skala ujian. Bila soal memaksa nilai di luar rentang, hitung angkanya lalu nyatakan dengan jelas bahwa prediksi itu tidak layak dipakai.
+
+</Benar>
+
+<Salah>
+
+**Tertukar satuan pada slope.** Menulis $b_1 = 0{,}10977$ sebagai "109,77 ribu dolar per *square foot*", atau mengonversi luas rumah ke meter persegi di tengah perhitungan karena slide 14 menyebut meter persegi.
+
+</Salah>
+<Benar>
+
+**Slope selalu dibaca dengan kedua satuan sekaligus.** Satuan $b_1$ adalah satuan $Y$ per satuan $X$: pada contoh rumah, $0{,}10977$ **ribuan dolar per *square foot***, yaitu sekitar \$109,77 per *square foot* — bukan 109,77 ribu dolar. Untuk satuan luasnya, halaman ini memakai *square feet* mengikuti label tabel data slide 15, rentang nilai $X$, dan prediksi slide 22, serta mencatat redaksi slide 14 yang tidak konsisten secara terbuka. Mengonversi satuan di tengah jalan tanpa mengonversi semua angka $X$ akan mengacaukan slope dan semua prediksi.
+
+</Benar>
+
+<Salah>
+
+**Menganggap garis OLS melewati semua titik, atau residual nol berarti model sempurna untuk semua keadaan.** Menulis "garis regresi menghubungkan semua titik data" atau menyimpulkan dari Contoh 1 yang segaris sempurna bahwa residual pada data nyata juga seharusnya nol.
+
+</Salah>
+<Benar>
+
+**Garis OLS menembus tengah awan titik, bukan menghubungkan titik-titiknya.** Yang diminimalkan adalah jumlah kuadrat residual, sehingga titik-titik pada umumnya berada di atas dan di bawah garis dengan residual berjumlah nol. Residual nol semua hanya terjadi pada data buatan yang segaris sempurna seperti Contoh 1. Pada data rumah Contoh 2, residualnya berkisar dari $-49{,}39$ sampai $64{,}33$ ribu dolar, dan justru sebaran itulah yang memberi tahu bahwa prediksi garis adalah dugaan **rataan**, bukan harga pasti satu rumah tertentu.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Korelasi vs. regresi:** Diagram pencar menampilkan hubungan dua peubah numerik. Korelasi mengukur kekuatan asosiasi linear tanpa sebab-akibat, sedangkan regresi membangun persamaan untuk memprediksi $Y$ dari $X$ dan menjelaskan perubahan rataan $Y$ mengikuti $X$. Pada regresi linear sederhana hanya ada satu peubah independen.
+- **Model dan persamaan:** Model populasi adalah $Y_i = \beta_0 + \beta_1 X_i + \varepsilon_i$ dengan galat acak $\varepsilon_i$; persamaan estimasinya adalah $\hat{y}_i = b_0 + b_1 x_i$ dengan residual teramati $e_i = Y_i - \hat{y}_i$. Garis dugaan selalu melewati titik rataan $(\bar{x}, \bar{y})$ dan residualnya berjumlah nol.
+- **Kuadrat terkecil:** $b_0$ dan $b_1$ meminimalkan $\sum (Y_i - \hat{y}_i)^2$. Rumusnya $b_1 = S_{xy}/S_{xx}$ dan $b_0 = \bar{y} - b_1 \bar{x}$, dengan $S_{xx} = \sum (x_i - \bar{x})^2$ dan $S_{xy} = \sum (x_i - \bar{x})(y_i - \bar{y})$, atau bentuk hitungnya $S_{xx} = \sum x_i^2 - (\sum x_i)^2/n$ dan $S_{xy} = \sum x_i y_i - (\sum x_i)(\sum y_i)/n$ yang memberi angka yang sama persis.
+- **Tafsir koefisien:** $b_1$ adalah perubahan rataan $Y$ per satu satuan $X$, selalu dibaca dengan kedua satuan (pada contoh rumah: $0{,}10977$ ribuan dolar per *square foot*, sekitar \$109,77). $b_0$ adalah dugaan rataan $Y$ pada $X = 0$ hanya bila nol berada dalam atau dekat rentang data; pada contoh rumah intercept $98{,}2483$ tidak ditafsirkan secara praktis.
+- **Prediksi dan Excel:** Prediksi diperoleh dengan memasukkan $x_0$ ke $\hat{y} = b_0 + b_1 x$ dan hanya sah pada rentang relevan (interpolasi), bukan ekstrapolasi. Pada keluaran Excel *Regression*, $b_0$ dan $b_1$ diambil dari kolom *Coefficients* (baris *Intercept* dan baris peubah $X$); kolom *R Square*, *Standard Error*, *t Stat*, dan *P-value* dibedah pada subbab berikutnya. Satuan luas pada contoh rumah adalah *square feet* mengikuti tabel data slide 15 dan prediksi slide 22, dengan ketidaksesuaian redaksi slide 14 dicatat apa adanya.
+
+</Ringkasan>
+
+<CekPaham
+  judul="Cek cepat: kenapa intercept rumah tidak ditafsirkan?"
+  pertanyaan="Garis harga rumah adalah yhat = 98,2483 + 0,10977x. Kenapa menulis harga rumah tanpa luas adalah 98,25 ribu dolar merupakan tafsir yang keliru?"
+  jawaban="Karena intercept adalah nilai garis pada X = 0, sedangkan luas nol tidak mungkin terjadi dan berada jauh di luar rentang data 1.100–2.450 square feet. Garisnya hanya didukung data pada wilayah itu; memperpanjangnya sampai nol adalah ekstrapolasi jauh yang tidak dijamin pola lurusnya berlanjut. Intercept di sini hanya jangkar matematis yang menempatkan garis pada ketinggian yang benar di wilayah data, bukan harga rumah mana pun yang nyata."
+/>
+
+## Latihan
+
+<Latihan bab="13-regresi-linear-sederhana" subbab="model-dan-estimasi-ols" />
