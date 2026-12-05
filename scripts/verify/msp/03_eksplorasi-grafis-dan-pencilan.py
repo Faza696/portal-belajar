@@ -34,8 +34,11 @@ SIMETRIS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110]
 MENCENG_KANAN = [10, 15, 20, 25, 30, 35, 45, 60, 80, 110, 160]
 MENCENG_KIRI = [40, 90, 120, 140, 155, 165, 175, 180, 185, 190, 200]
 
-# Soal 003: data 9 nilai untuk Q1 dengan aturan posisi (n+1)/4 = 2,5
-SOAL_Q1 = [5, 7, 8, 10, 12, 14, 15, 18, 20]
+# Soal 003 (pengganti duplikat lama): median DATA_A, posisi (12+1)/2 = 6,5.
+# Soal lama msp-03-05-003 (Q1 data 9 nilai) identik dengan msp-03-02-003,
+# jadi diganti soal median yang tidak duplikat (Batch B-4).
+# Latihan Bagian II (ex-msp-03-05-007): waktu pengiriman 12 pesanan QC.
+PENGIRIMAN = [3, 4, 4, 5, 6, 6, 7, 8, 9, 10, 12, 30]
 # Soal 004/005: ringkasan lima angka untuk pagar dalam/luar
 SOAL_Q1B, SOAL_Q3B = 20, 50
 
@@ -129,9 +132,18 @@ def verify(details=False):
     assert f"{float(Fraction(sum(MENCENG_KANAN), len(MENCENG_KANAN))):.2f}" == "53.64"
     assert f"{float(Fraction(sum(MENCENG_KIRI), len(MENCENG_KIRI))):.2f}" == "149.09"
 
-    # Soal 003: Q1 data 9 nilai, posisi (9+1)/4 = 2,5 -> rata-rata nilai ke-2 dan ke-3
-    q1_soal = quantile_at_position(sorted(SOAL_Q1), Fraction(len(SOAL_Q1) + 1, 4))
-    assert q1_soal == Fraction(15, 2)  # (7 + 8) / 2 = 7,5
+    # Soal 003 (pengganti duplikat): median DATA_A, posisi (12+1)/2 = 6,5
+    median_soal = quantile_at_position(sorted(DATA_A), Fraction(len(DATA_A) + 1, 2))
+    assert median_soal == Fraction(63, 2)  # (30 + 33) / 2 = 31,5
+
+    # Latihan Bagian II: lima angka + pagar data pengiriman QC
+    five_kirim = five_number_summary(PENGIRIMAN)
+    assert five_kirim == {"min": 3, "q1": 4, "med": Fraction(13, 2), "q3": 10, "max": 30}
+    f_kirim = fences(five_kirim["q1"], five_kirim["q3"])
+    assert f_kirim["iqr"] == 6
+    assert f_kirim["dalam_atas"] == 19 and f_kirim["luar_atas"] == 28
+    assert classify(30, f_kirim) == "ekstrem"  # 30 > 28
+    assert max(x for x in PENGIRIMAN if classify(x, f_kirim) == "biasa") == 12
 
     # Soal 004: pagar atas dalam untuk Q1 = 20, Q3 = 50 -> IQR 30, pagar 95
     f_soal = fences(Fraction(SOAL_Q1B), Fraction(SOAL_Q3B))
@@ -151,8 +163,13 @@ def verify(details=False):
         # Contoh 4 (ujian): lima angka data menceng kanan + pagar atas dalamnya
         "ex-msp-03-05-004": ", ".join(fmt(five_kanan[k]) for k in ("min", "q1", "med", "q3", "max"))
         + f", {fmt(f_kanan['dalam_atas'])}",
+        # Latihan Bagian II: Q1, median, Q3, IQR, pagar dalam atas, pagar luar atas
+        "ex-msp-03-05-007": ", ".join(
+            [fmt(five_kirim[k]) for k in ("q1", "med", "q3")]
+            + [fmt(f_kirim[k]) for k in ("iqr", "dalam_atas", "luar_atas")]
+        ),
         # Soal hitungan
-        "msp-03-05-003": fmt(q1_soal),
+        "msp-03-05-003": fmt(median_soal),
         "msp-03-05-004": fmt(f_soal["dalam_atas"]),
         "msp-03-05-005": fmt(f_soal["luar_bawah"]),
     }
@@ -166,7 +183,8 @@ def verify(details=False):
         print(f"simetris = {{{', '.join(f'{k}: {fmt(v)}' for k, v in five_sim.items())}}}")
         print(f"menceng kanan = {{{', '.join(f'{k}: {fmt(v)}' for k, v in five_kanan.items())}}}, pagar atas dalam = {fmt(f_kanan['dalam_atas'])}")
         print(f"menceng kiri = {{{', '.join(f'{k}: {fmt(v)}' for k, v in five_kiri.items())}}}")
-        print(f"soal 003 Q1 = {fmt(q1_soal)}; soal 004 pagar atas dalam = {fmt(f_soal['dalam_atas'])}; soal 005 pagar bawah luar = {fmt(f_soal['luar_bawah'])}")
+        print(f"soal 003 median DATA_A = {fmt(median_soal)}; soal 004 pagar atas dalam = {fmt(f_soal['dalam_atas'])}; soal 005 pagar bawah luar = {fmt(f_soal['luar_bawah'])}")
+        print(f"pengiriman QC: lima angka = {{{', '.join(f'{k}: {fmt(v)}' for k, v in five_kirim.items())}}}, pagar = {{{', '.join(f'{k}: {fmt(v)}' for k, v in f_kirim.items())}}}, klasifikasi 30 = {classify(30, f_kirim)}")
     return results
 
 
