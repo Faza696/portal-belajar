@@ -83,10 +83,11 @@ export const POST = route(async (request) => {
       throw error;
     }
     if (order.proof_path !== path) await discard();
-    else await notifyOrder(order.public_id, order.amount_idr, order.id, order.full_name);
+    else await notifyOrder(order.public_id, order.amount_idr, order.id, order.full_name, proof);
     return json({ publicId: order.public_id, email: order.email }, order.proof_path === path ? 201 : 200);
   }
   throw new HttpError(503, 'Nomor pesanan belum bisa dibuat. Coba lagi nanti.');
 });
+
 
 

@@ -11,6 +11,24 @@ async function tg(token: string, method: string, payload: Record<string, unknown
   });
 }
 
+async function updateMessage(
+  token: string,
+  chatId: string,
+  messageId: number,
+  isPhoto: boolean,
+  content: string,
+  replyMarkup?: Record<string, unknown>,
+) {
+  const method = isPhoto ? 'editMessageCaption' : 'editMessageText';
+  const payload: Record<string, unknown> = {
+    chat_id: chatId,
+    message_id: messageId,
+    ...(isPhoto ? { caption: content } : { text: content }),
+    ...(replyMarkup ? { reply_markup: replyMarkup } : {}),
+  };
+  await tg(token, method, payload);
+}
+
 export async function POST(request: Request) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const adminChatId = process.env.TELEGRAM_CHAT_ID;
@@ -28,6 +46,8 @@ export async function POST(request: Request) {
   }
 
   const messageId = cb.message.message_id;
+  const isPhoto = Boolean(cb.message.photo);
+  const currentText = cb.message.caption ?? cb.message.text ?? '';
   const [action, targetId] = String(cb.data).split(':');
 
   try {
@@ -51,37 +71,43 @@ export async function POST(request: Request) {
       buttons.push([{ text: 'Cabut Lisensi', callback_data: 'revoke:' + license.id }]);
 
       await tg(token, 'answerCallbackQuery', { callback_query_id: cb.id, text: 'Pesanan disetujui!' });
-      await tg(token, 'editMessageText', {
-        chat_id: chatId,
-        message_id: messageId,
-        text: [
+      await updateMessage(
+        token,
+        chatId,
+        messageId,
+        isPhoto,
+        [
           `DISETUJUI - ${order.public_id}`,
           `Nama: ${order.full_name}`,
           `Kode Akses: ${license.code}`,
           `Email: ${emailSent ? 'Terkirim' : 'Gagal (kirim manual/ulang)'}`,
         ].join('\n'),
-        reply_markup: { inline_keyboard: buttons },
-      });
+        { inline_keyboard: buttons },
+      );
     } else if (action === 'reject' && targetId) {
       const order = await reviewOrder(targetId);
       const product = await fulfillmentProduct(order.product_id);
       await rejectOrder(order, product.site, 'Pembayaran belum dapat diverifikasi.');
 
       await tg(token, 'answerCallbackQuery', { callback_query_id: cb.id, text: 'Pesanan ditolak.' });
-      await tg(token, 'editMessageText', {
-        chat_id: chatId,
-        message_id: messageId,
-        text: `DITOLAK - ${order.public_id}\nNama: ${order.full_name}`,
-      });
+      await updateMessage(
+        token,
+        chatId,
+        messageId,
+        isPhoto,
+        `DITOLAK - ${order.public_id}\nNama: ${order.full_name}`,
+      );
     } else if (action === 'revoke' && targetId) {
       await revokeLicense(targetId);
 
       await tg(token, 'answerCallbackQuery', { callback_query_id: cb.id, text: 'Lisensi dicabut!' });
-      await tg(token, 'editMessageText', {
-        chat_id: chatId,
-        message_id: messageId,
-        text: `${cb.message.text ?? ''}\n\n[STATUS: LISENSI DICABUT]`,
-      });
+      await updateMessage(
+        token,
+        chatId,
+        messageId,
+        isPhoto,
+        `${currentText}\n\n[STATUS: LISENSI DICABUT]`,
+      );
     }
   } catch (err) {
     const msg = err instanceof Error ? err.message : 'Gagal memproses.';
