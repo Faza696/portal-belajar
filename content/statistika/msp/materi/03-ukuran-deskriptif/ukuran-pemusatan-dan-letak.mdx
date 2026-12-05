@@ -1,0 +1,363 @@
+---
+title: "Ukuran pemusatan dan letak"
+description: "Menghitung mean, median, modus, rata-rata geometrik, kuartil, desil, dan persentil dari data terurut."
+matkul: msp
+bab: 3
+urutan: 1
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Chapter 3.pdf hlm. 1–20, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+prasyarat: ["data-kategorik"]
+estimasi_menit: 35
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah halaman ini kamu bisa melakukan hal-hal berikut.
+
+- Menghitung rata-rata aritmetika (mean), median, dan modus, lalu menjelaskan data seperti apa yang cocok untuk masing-masing ukuran.
+- Menjelaskan mengapa mean tertarik oleh nilai ekstrem (pencilan), sedangkan median tidak.
+- Menghitung rata-rata geometrik dan rata-rata geometrik tingkat pengembalian untuk perubahan dari waktu ke waktu.
+- Menentukan posisi dan nilai kuartil, desil, dan persentil dengan aturan posisi $(n+1)$ dari dosen, termasuk aturan pembulatannya.
+
+</TujuanBelajar>
+
+## Prasyarat
+
+Pelajari [Data kategorik](../02-penyajian-data/data-kategorik) terlebih dahulu.
+
+Ingat: pada Bab 2 kamu merangkum data ke tabel dan grafik. Di bab ini datanya numerik dan kita merangkumnya menjadi satu atau beberapa angka. Angka ringkasan hanya masuk akal kalau kamu tahu data asalnya terurut atau belum, dan apakah ada nilai yang jauh menyimpang dari kelompoknya.
+
+## Gambaran dan intuisi
+
+Bayangkan lima rumah di satu jalan terjual dengan harga 100 ribu, 100 ribu, 300 ribu, 500 ribu, dan 2 juta dolar (contoh dosen di hlm. 9). Kalau ada yang bertanya "berapa harga rumah yang lazim di jalan itu?", jawabanmu bisa sangat berbeda tergantung angka yang kamu pilih.
+
+Kalau kamu jumlahkan semua lalu bagi lima, kamu dapat 600 ribu dolar. Angka itu terdengar seperti harga rumah "rata-rata", padahal tidak ada satu pun rumah yang harganya dekat 600 ribu, dan empat dari lima rumah harganya di bawah itu. Satu rumah mewah seharga 2 juta dolar menarik rata-ratanya naik jauh.
+
+Di sinilah kamu butuh lebih dari satu ukuran. **Pemusatan** (*central tendency*, hlm. 3) menjawab "di sekitar nilai mana data berkumpul?", sedangkan **letak** (*location*) menjawab "nilai apa yang membagi data terurut menjadi bagian-bagian sama besar?", misalnya seperempat terbawah atau 80% terbawah.
+
+<BahasaGampang judul="Mean itu patungan, median itu antrean">
+
+Mean bekerja seperti patungan: semua nilai dijumlahkan lalu dibagi rata, jadi satu orang yang pesan sangat mahal ikut menaikkan patungan semua orang. Median bekerja seperti antrean: urutkan semua orang, lalu ambil yang tepat berdiri di tengah. Orang paling ujung mau sekaya apa pun, posisi orang di tengah antrean tidak berubah.
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Data 1, 2, 3, 4, 5 diganti menjadi 1, 2, 3, 4, 10. Ukuran mana yang berubah: mean atau median?" jawaban="Mean berubah dari 3 menjadi 4 karena totalnya naik. Median tetap 3 karena nilai tengah antrean terurutnya tidak bergeser." judul="Cek cepat sebelum masuk rumus" />
+
+## Definisi formal
+
+<Definisi judul="Pemusatan, penyebaran, dan bentuk (hlm. 3)">
+
+Menurut ringkasan definisi di hlm. 3, ada tiga sifat yang dipakai untuk menggambarkan data numerik:
+
+- **Pemusatan** (*central tendency*): sejauh mana semua nilai data mengelompok di sekitar nilai yang khas atau sentral.
+- **Penyebaran** (*variation*): banyaknya sebaran atau pencaran nilai. Ini dibahas pada subbab berikutnya.
+- **Bentuk** (*shape*): pola sebaran nilai dari yang terendah sampai tertinggi. Ini juga dibahas pada subbab berikutnya.
+
+</Definisi>
+
+<Definisi judul="Mean, median, dan modus">
+
+- **Rata-rata aritmetika** (*arithmetic mean*): jumlah semua nilai dibagi banyaknya nilai. Ini ukuran pemusatan yang paling umum dipakai (hlm. 4).
+- **Median**: nilai tengah data yang sudah diurutkan. Sebanyak 50% nilai berada di bawahnya dan 50% di atasnya (hlm. 6).
+- **Modus** (*mode*): nilai yang paling sering muncul. Modus bisa tidak ada, bisa satu, dan bisa lebih dari satu. Modus juga bisa dipakai untuk data kategorik (hlm. 8).
+
+</Definisi>
+
+<Definisi judul="Kuartil, desil, dan persentil (hlm. 11 dan 15)">
+
+- **Kuartil** membagi data terurut menjadi 4 bagian sama banyak. $Q_1$ adalah nilai dengan 25% pengamatan lebih kecil darinya, $Q_2$ sama dengan median, dan hanya 25% nilai yang lebih besar dari $Q_3$.
+- **Desil** membagi data terurut menjadi 10 bagian sama banyak: $D_1, D_2, \ldots, D_9$.
+- **Persentil** membagi data terurut menjadi 100 bagian sama banyak: $P_1, P_2, \ldots, P_{99}$.
+
+$Q_1$ dan $Q_3$ disebut ukuran letak non-sentral, sedangkan $Q_2$ adalah median yang merupakan ukuran pemusatan (hlm. 14).
+
+</Definisi>
+
+<KamusSimbol judul="Kamus simbol subbab ini">
+
+| Simbol | Arti | Contoh pada halaman ini |
+| --- | --- | --- |
+| $\bar{X}$ | Mean sampel | $\bar{X} = 3$ untuk data 1, 2, 3, 4, 5 |
+| $n$ | Banyaknya nilai dalam sampel | $n = 9$ pada contoh kuartil |
+| $X_i$ | Nilai pengamatan ke-$i$ | $X_1 = 11$ pada data kuartil terurut |
+| $\bar{X}_G$ | Rata-rata geometrik | $\bar{X}_G$ untuk faktor pertumbuhan investasi |
+| $R_G$ | Rata-rata geometrik tingkat pengembalian | $R_G = 0$ pada investasi dua tahun dosen |
+| $Q_1, Q_2, Q_3$ | Kuartil pertama, kedua, ketiga | $Q_1 = 12{,}5$ pada contoh hlm. 14 |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Mean sampel dan posisi median" latex={'\\bar{X} = \\frac{\\sum_{i=1}^{n} X_i}{n}, \\qquad \\text{posisi median} = \\frac{n+1}{2}'}>
+
+$$
+\begin{aligned}
+\bar{X} &= \frac{X_1 + X_2 + \cdots + X_n}{n} = \frac{\sum_{i=1}^{n} X_i}{n},\\[4pt]
+\text{posisi median} &= \frac{n+1}{2}.
+\end{aligned}
+$$
+
+**Cara membaca rumus ini dengan kata-kata.** Pembilang mean adalah total seluruh nilai, penyebutnya adalah banyaknya nilai. Jadi mean menjawab: "kalau total ini dibagi rata ke semua pengamatan, tiap pengamatan kebagian berapa?" Posisi median $(n+1)/2$ bukan nilai mediannya. Itu hanya nomor urut tempat median duduk di data terurut (hlm. 7).
+
+</Rumus>
+
+<Rumus judul="Rata-rata geometrik dan tingkat pengembaliannya" latex={'\\bar{X}_G = (X_1 \\times X_2 \\times \\cdots \\times X_n)^{1/n}, \\qquad R_G = \\left[(1+R_1)(1+R_2)\\cdots(1+R_n)\\right]^{1/n} - 1'}>
+
+$$
+\begin{aligned}
+\bar{X}_G &= \left(X_1 \times X_2 \times \cdots \times X_n\right)^{1/n},\\[4pt]
+R_G &= \left[(1+R_1)(1+R_2)\cdots(1+R_n)\right]^{1/n} - 1.
+\end{aligned}
+$$
+
+**Cara membaca rumus ini.** Rata-rata geometrik mengalikan, bukan menjumlahkan. Karena itu ia cocok untuk laju perubahan dari waktu ke waktu (hlm. 17): faktor $(1+R_i)$ adalah pengali nilai investasi pada periode $i$. Mengurangkan 1 di akhir mengubah faktor pertumbuhan kembali menjadi tingkat pengembalian. Syaratnya, semua faktor $(1+R_i)$ harus positif.
+
+</Rumus>
+
+<Rumus judul="Posisi kuartil, desil, dan persentil" latex={'Q_1: \\frac{n+1}{4}, \\quad Q_2: \\frac{n+1}{2}, \\quad Q_3: \\frac{3(n+1)}{4}, \\quad D_i: \\frac{i(n+1)}{10}, \\quad P_i: \\frac{i(n+1)}{100}'}>
+
+$$
+\begin{aligned}
+\text{posisi } Q_1 &= \frac{n+1}{4}, &
+\text{posisi } Q_2 &= \frac{n+1}{2}, &
+\text{posisi } Q_3 &= \frac{3(n+1)}{4},\\[4pt]
+\text{posisi } D_i &= \frac{i(n+1)}{10} \quad (i = 1, \ldots, 9), &
+\text{posisi } P_i &= \frac{i(n+1)}{100} \quad (i = 1, \ldots, 99).
+\end{aligned}
+$$
+
+**Aturan mengambil nilai dari posisi (hlm. 13).** Aturan 1: kalau posisi berupa bilangan bulat, kuartilnya adalah nilai pada urutan itu. Aturan 2: kalau posisi berakhiran setengah (2,5; 3,5; dan seterusnya), kuartilnya adalah rata-rata dua nilai yang mengapit posisi itu. Aturan 3: kalau posisi bukan bulat dan bukan berakhiran setengah, bulatkan posisi ke bilangan bulat terdekat lalu ambil nilai pada urutan hasil pembulatan itu.
+
+</Rumus>
+
+<KapanDipakai judul="Pilih ukuran yang tepat (hlm. 10)">
+
+- Pakai **mean** sebagai pilihan umum, kecuali ada nilai ekstrem.
+- Pakai **median** kalau ada pencilan, karena median tidak peka terhadap nilai ekstrem. Karena alasan inilah harga rumah suatu wilayah lazim dilaporkan dengan median.
+- Pakai **modus** kalau pertanyaannya "nilai apa yang paling sering muncul?", termasuk untuk data kategorik.
+- Pakai **rata-rata geometrik** kalau datanya berupa laju perubahan atau tingkat pengembalian lintas periode.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+1. **Urutkan data dari terkecil ke terbesar.** Langkah ini wajib untuk median, modus, kuartil, desil, dan persentil. Mean tidak menuntut urutan, tetapi urutan membantu kamu melihat pencilan.
+2. **Hitung mean.** Jumlahkan semua nilai satu per satu, catat totalnya, lalu bagi total itu dengan $n$.
+3. **Tentukan median dari posisinya.** Hitung posisi $(n+1)/2$. Kalau $n$ ganjil, median adalah nilai tengahnya. Kalau $n$ genap, median adalah rata-rata dua nilai tengah (hlm. 7).
+4. **Tentukan modus dari frekuensinya.** Hitung kemunculan tiap nilai. Nilai dengan frekuensi tertinggi adalah modus. Nyatakan dengan jujur kalau tidak ada modus atau ada beberapa modus.
+5. **Hitung ukuran letak dari posisinya.** Pakai rumus posisi kuartil, desil, atau persentil, lalu terapkan Aturan 1, 2, atau 3 dari hlm. 13 untuk mengambil nilainya.
+6. **Untuk tingkat pengembalian, ubah dulu menjadi faktor.** Tulis tiap $R_i$ sebagai $(1+R_i)$, kalikan semua faktor, ambil akar ke-$n$, lalu kurangkan 1.
+7. **Cek kewajaran hasil.** Mean harus berada di antara nilai minimum dan maksimum. Median juga harus berada di rentang data. $Q_1 \le Q_2 \le Q_3$ harus selalu berlaku.
+
+## Contoh soal
+
+<Contoh judul="Mean naik karena pencilan, median bertahan" tingkat="mudah" id="ex-msp-03-01-001" hasil="3, 4, 3">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Pada hlm. 5 sumber dosen ada dua kumpulan lima nilai. Kumpulan pertama: 1, 2, 3, 4, 5. Kumpulan kedua: 1, 2, 3, 4, 10, yaitu nilai terakhir diganti menjadi nilai ekstrem 10.
+
+**Ditanya.** Mean kedua kumpulan dan median kumpulan kedua.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung mean kumpulan pertama">
+
+Jumlahkan nilai satu per satu supaya totalnya bisa diperiksa.
+
+$$
+\begin{aligned}
+\bar{X}_1 &= \frac{1 + 2 + 3 + 4 + 5}{5} &&\text{(jumlahkan semua nilai, bagi dengan } n=5\text{)}\\
+&= \frac{15}{5} &&\text{(totalnya 15)}\\
+&= \boxed{3} &&\text{(mean kumpulan pertama)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung mean dan median kumpulan kedua">
+
+Nilai 10 menarik totalnya naik, jadi mean ikut naik.
+
+$$
+\begin{aligned}
+\bar{X}_2 &= \frac{1 + 2 + 3 + 4 + 10}{5} &&\text{(jumlahkan semua nilai, bagi dengan } n=5\text{)}\\
+&= \frac{20}{5} &&\text{(totalnya 20)}\\
+&= \boxed{4} &&\text{(mean kumpulan kedua)}.
+\end{aligned}
+$$
+
+Data terurutnya tetap 1, 2, 3, 4, 10. Posisi median adalah $(5+1)/2 = 3$, jadi median adalah nilai urutan ke-3, yaitu $\boxed{3}$.
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Mean naik dari 3 ke 4 karena total naik 5 dan $5/5 = 1$. Median tidak berubah karena nilai tengah antrean tetap 3.
+
+**Jawaban akhir.** Mean pertama $3$, mean kedua $4$, dan median kedua $\boxed{3}$. Inilah bukti kecil bahwa mean terpengaruh nilai ekstrem, sedangkan median tidak (hlm. 5 dan 6).
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Harga rumah: mean, median, dan modus memberi cerita berbeda" tingkat="sedang" id="ex-msp-03-01-002" hasil="600000, 300000, 100000">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Contoh tinjauan di hlm. 9 memuat lima harga rumah: \$2.000.000, \$500.000, \$300.000, \$100.000, dan \$100.000, dengan jumlah \$3.000.000.
+
+**Ditanya.** Mean, median, dan modus harga rumah tersebut.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Urutkan data dan hitung mean">
+
+Urutkan dari terkecil: 100.000, 100.000, 300.000, 500.000, 2.000.000.
+
+$$
+\begin{aligned}
+\bar{X} &= \frac{3.000.000}{5} &&\text{(total dari sumber dibagi } n=5\text{)}\\
+&= \boxed{600000} &&\text{(mean dalam dolar)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Tentukan median dan modus">
+
+Posisi median adalah $(5+1)/2 = 3$, jadi median adalah nilai urutan ke-3, yaitu $\boxed{300000}$ dolar.
+
+Nilai 100.000 muncul dua kali, lebih sering daripada nilai lain, jadi modusnya adalah $\boxed{100000}$ dolar.
+
+<Gambar src="/materi-berbayar/msp/pemusatan-harga-rumah.png" alt="Diagram titik lima harga rumah dengan garis mean 600000 dolar dan median 300000 dolar. Satu titik di 2000000 dolar jauh di kanan." width={1280} height={608} caption="Harga rumah hlm. 9. Rumah 2 juta dolar menarik mean ke 600 ribu, jauh di atas empat rumah lainnya." />
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Mean ($600.000) lebih besar dari empat dari lima harga, jadi mean bukan gambaran harga yang lazim di sini. Median ($300.000) membagi data menjadi dua rumah di bawah dan dua rumah di atas.
+
+**Jawaban akhir.** Mean $\boxed{600000}$, median $\boxed{300000}$, modus $\boxed{100000}$ (dolar). Untuk harga rumah seperti ini, median adalah ukuran pemusatan yang lebih jujur (hlm. 10).
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Kuartil data sembilan nilai dengan aturan posisi dosen" tingkat="ujian" id="ex-msp-03-01-003" hasil="12.5, 16, 19.5">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Contoh hlm. 14 memakai data terurut: 11, 12, 13, 16, 16, 17, 18, 21, 22, dengan $n = 9$.
+
+**Ditanya.** $Q_1$, $Q_2$, dan $Q_3$ dengan aturan posisi dan pembulatan dari hlm. 12 dan 13.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung posisi dan nilai Q1">
+
+$$
+\begin{aligned}
+\text{posisi } Q_1 &= \frac{9+1}{4} &&\text{(rumus posisi kuartil pertama)}\\
+&= \frac{10}{4} &&\text{(substitusi } n=9\text{)}\\
+&= 2{,}5 &&\text{(posisi berakhiran setengah)}.
+\end{aligned}
+$$
+
+Aturan 2 berlaku: rata-ratakan nilai urutan ke-2 (12) dan ke-3 (13).
+
+$$
+\begin{aligned}
+Q_1 &= \frac{12 + 13}{2} &&\text{(rata-rata dua nilai pengapit)}\\
+&= \boxed{12{,}5} &&\text{(kuartil pertama)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung posisi dan nilai Q2 dan Q3">
+
+$$
+\begin{aligned}
+\text{posisi } Q_2 &= \frac{9+1}{2} = 5 &&\text{(posisi bulat, Aturan 1)},\\
+Q_2 &= \boxed{16} &&\text{(nilai urutan ke-5)},\\[4pt]
+\text{posisi } Q_3 &= \frac{3(9+1)}{4} = 7{,}5 &&\text{(posisi berakhiran setengah, Aturan 2)},\\
+Q_3 &= \frac{18 + 21}{2} &&\text{(rata-rata urutan ke-7 dan ke-8)}\\
+&= \boxed{19{,}5} &&\text{(kuartil ketiga)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Urutan $12{,}5 \le 16 \le 19{,}5$ terpenuhi, dan $Q_2 = 16$ sama dengan median data, sesuai definisi di hlm. 11.
+
+**Jawaban akhir.** $Q_1 = \boxed{12{,}5}$, $Q_2 = \boxed{16}$, $Q_3 = \boxed{19{,}5}$.
+
+</Langkah>
+</Contoh>
+
+<Catatan judul="Rata-rata geometrik investasi dua tahun (hlm. 18 dan 19)">
+
+Investasi \$100.000 turun menjadi \$50.000 pada akhir tahun pertama (pengembalian $-50\%$) lalu naik kembali menjadi \$100.000 pada akhir tahun kedua (pengembalian $+100\%$). Rata-rata aritmetika pengembaliannya adalah $\frac{-0{,}5 + 1}{2} = 0{,}25$, seolah-olah kamu untung 25% per tahun. Itu menyesatkan, karena nilai awal dan nilai akhir sama. Rata-rata geometriknya $R_G = \left[(1-0{,}5)(1+1)\right]^{1/2} - 1 = \left[1\right]^{1/2} - 1 = 0$, yaitu 0%, dan itulah hasil yang akurat menurut dosen.
+
+</Catatan>
+
+<Gambar src="/materi-berbayar/msp/pemusatan-mean-median-pencilan.png" alt="Dua diagram titik. Kiri data 1 sampai 5 dengan mean dan median sama-sama 3. Kanan data 1, 2, 3, 4, 10 dengan mean 4 dan median 3." width={1440} height={576} caption="Perbandingan hlm. 5 dan 6: mengganti 5 menjadi 10 menggeser mean, tetapi median bertahan." />
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Mengira posisi median adalah nilai median.** Menulis median $= (n+1)/2 = 3$ untuk data lima nilai, lalu berhenti di angka 3 sebagai posisi, bukan sebagai nilai.
+
+</Salah>
+<Benar>
+
+**Posisi hanya menunjukkan tempat duduknya.** $(n+1)/2$ adalah nomor urut. Ambil nilai pada urutan itu dari data terurut, dan nilai itulah mediannya (peringatan eksplisit di hlm. 7).
+
+</Benar>
+
+<Salah>
+
+**Melaporkan mean untuk data berpencilan berat.** Melaporkan mean harga rumah \$600.000 sebagai harga lazim, padahal empat dari lima rumah berharga di bawahnya.
+
+</Salah>
+<Benar>
+
+**Laporkan median bila ada pencilan.** Median \$300.000 tidak tertarik rumah \$2.000.000, jadi ia menggambarkan rumah yang lazim dengan lebih jujur (hlm. 10).
+
+</Benar>
+
+<Salah>
+
+**Memakai rata-rata aritmetika untuk pengembalian multiperiode.** Merata-ratakan $-50\%$ dan $+100\%$ menjadi $+25\%$ lalu menyimpulkan investasi tumbuh.
+
+</Salah>
+<Benar>
+
+**Kalikan faktor pertumbuhannya.** Pakai $R_G = \left[(0{,}5)(2)\right]^{1/2} - 1 = 0$. Investasi kembali ke nilai awal, jadi pengembalian rata-ratanya memang 0%.
+
+</Benar>
+
+<Salah>
+
+**Menginterpolasi kuartil dengan aturan buku lain.** Menghitung $Q_1$ data hlm. 14 dengan rumus persentil versi lain sehingga hasilnya bukan 12,5.
+
+</Salah>
+<Benar>
+
+**Ikuti aturan posisi dosen.** Posisi $Q_1 = 2{,}5$ berarti Aturan 2: rata-ratakan urutan ke-2 dan ke-3, hasilnya $12{,}5$. Di kelas ini, aturan hlm. 13 yang berlaku.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Mean** $\bar{X} = \frac{\sum X_i}{n}$ adalah ukuran pemusatan paling umum, tetapi terpengaruh nilai ekstrem.
+- **Median** adalah nilai tengah data terurut pada posisi $(n+1)/2$ dan tidak terpengaruh nilai ekstrem.
+- **Modus** adalah nilai paling sering muncul; bisa tidak ada atau lebih dari satu, dan berlaku juga untuk data kategorik.
+- **Rata-rata geometrik** $\bar{X}_G = \left(\prod X_i\right)^{1/n}$ dan $R_G = \left[\prod (1+R_i)\right]^{1/n} - 1$ dipakai untuk laju perubahan dan pengembalian.
+- **Kuartil** memakai posisi $(n+1)/4$, $(n+1)/2$, $3(n+1)/4$; **desil** memakai $i(n+1)/10$; **persentil** memakai $i(n+1)/100$, dengan tiga aturan pengambilan nilai dari hlm. 13.
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="03-ukuran-deskriptif" subbab="ukuran-pemusatan-dan-letak" />
