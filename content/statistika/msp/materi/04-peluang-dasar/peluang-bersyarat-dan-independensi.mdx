@@ -1,0 +1,401 @@
+---
+title: "Peluang bersyarat dan independensi"
+description: "Menghitung peluang bersyarat dengan ruang sampel yang menyusut, menguji independensi dua kejadian, dan memakai aturan perkalian umum maupun khusus kejadian independen."
+matkul: msp
+bab: 4
+urutan: 3
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Chapter 4.pdf hlm. 21–29, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+prasyarat: ["peluang-gabungan-marjinal-dan-penjumlahan"]
+estimasi_menit: 35
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah halaman ini kamu bisa melakukan hal-hal berikut.
+
+- Menghitung peluang bersyarat $P(A \mid B)$ dari peluang gabungan dan marjinal, dan menjelaskan kenapa syarat mengecilkan ruang sampel.
+- Membaca pohon keputusan untuk memperoleh peluang gabungan dari peluang bersyarat pada cabangnya.
+- Menguji independensi dua kejadian dengan syarat $P(A \mid B) = P(A)$.
+- Memakai aturan perkalian umum dan khusus kejadian independen, termasuk pengambilan tanpa pengembalian.
+- Menghitung peluang marjinal dari peluang bersyarat dan peluang prior pasangannya.
+
+</TujuanBelajar>
+
+<Catatan judul="Peta Bab 4 dan posisi bab (Chapter 4 hlm. 21–29)">
+
+Dua subbab sebelumnya selalu memakai ruang sampel penuh: semua kartu, semua orang, semua pesanan. Halaman ini memperkenalkan gagasan yang mengubah segalanya: informasi tambahan menyusutkan ruang sampel. Begitu kamu tahu satu kejadian sudah terjadi, peluang kejadian lain harus dihitung ulang di dalam dunia yang lebih kecil itu. Gagasan inilah yang nanti menjadi mesin Teorema Bayes pada subbab berikutnya.
+
+**Tag posisi bab: Pra-UTS.** Sesuai `docs/MSP_EXAM_BLUEPRINT.md`, Bab 4 adalah materi pra-UTS. Peluang bersyarat adalah fondasi langsung Bayes dan seluruh inferensi, jadi perhatikan terutama beda $P(A \mid B)$ dan $P(B \mid A)$ serta beda saling lepas dan independen.
+
+</Catatan>
+
+## Prasyarat
+
+Pelajari [Peluang gabungan, marjinal dan penjumlahan](../04-peluang-dasar/peluang-gabungan-marjinal-dan-penjumlahan) terlebih dahulu.
+
+Ingat: peluang gabungan membaca satu sel tabel kontingensi dan peluang marjinal membaca total tepinya. Peluang bersyarat pada halaman ini tidak lain adalah hasil bagi keduanya: sel irisan dibagi total tepi syaratnya. Kalau kamu bisa membaca tabel itu, kamu sudah memegang separuh rumus bersyarat.
+
+## Gambaran dan intuisi
+
+Bayangkan lahan mobil bekas dengan 100 mobil. Sebanyak 70 mobil ber-AC, 40 mobil ber-CD, dan 20 mobil punya keduanya. Seseorang menunjuk satu mobil dan berkata: "Mobil ini ber-AC. Berapa peluangnya juga ber-CD?"
+
+Perhatikan apa yang dilakukan kalimat pertama: ia membuang 30 mobil tanpa AC dari pertimbangan. Kamu tidak lagi memilih dari 100 mobil, melainkan hanya dari 70 mobil ber-AC. Di antara 70 itu, 20 punya CD. Jadi jawabannya $20/70$, bukan $20/100$.
+
+Itulah seluruh gagasan peluang bersyarat: syarat adalah informasi yang menyusutkan ruang sampelmu, dan penyebut peluangmu ikut menyusut bersamanya.
+
+<BahasaGampang judul="Syarat itu menyusutkan dunia yang kamu hitung">
+
+Peluang bersyarat bekerja seperti memperbesar satu baris tabel kontingensi sampai memenuhi layar. Begitu syaratnya "ber-AC", baris tanpa AC hilang dari pandangan, dan semua peluang dihitung ulang hanya di dalam baris yang tersisa. Karena itu penyebutnya bukan lagi 1, melainkan peluang syaratnya sendiri.
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Peluang mobil ber-CD adalah 0,4 dan peluang mobil ber-AC sekaligus ber-CD adalah 0,2. Kenapa peluang mobil ber-CD bila diketahui ber-AC bukan 0,2?" jawaban="Karena 0,2 adalah peluang gabungan dari seluruh mobil. Syarat ber-AC menyusutkan ruang sampel ke 70% mobil ber-AC saja, jadi peluang bersyaratnya 0,2/0,7 = 0,2857 (hlm. 23)." judul="Cek cepat sebelum masuk rumus" />
+
+## Definisi formal
+
+<Definisi judul="Peluang bersyarat (hlm. 21)">
+
+**Peluang bersyarat** adalah peluang suatu kejadian, dengan syarat kejadian lain sudah terjadi:
+
+$$
+P(A \mid B) = \frac{P(A \text{ dan } B)}{P(B)}, \qquad P(B \mid A) = \frac{P(A \text{ dan } B)}{P(A)}.
+$$
+
+Di sini $P(A \text{ dan } B)$ adalah peluang gabungan kedua kejadian, sedangkan $P(A)$ dan $P(B)$ adalah peluang marjinal masing-masing. Garis tegak dibaca "dengan syarat", dan kejadian sesudah garis tegak adalah syarat yang menyusutkan ruang sampel.
+
+</Definisi>
+
+<Definisi judul="Independensi statistik (hlm. 26)">
+
+Dua kejadian **independen** apabila peluang salah satu kejadian tidak terpengaruh oleh terjadinya kejadian lain, yaitu tepat ketika:
+
+$$
+P(A \mid B) = P(A).
+$$
+
+Artinya, mengetahui B sudah terjadi tidak mengubah peluang A sama sekali. Syarat ini adalah definisi independensi, bukan akibatnya: ia yang harus diperiksa, bukan diasumsikan.
+
+</Definisi>
+
+<KamusSimbol judul="Kamus simbol subbab ini">
+
+| Simbol | Arti | Contoh pada halaman ini |
+| --- | --- | --- |
+| $P(A \mid B)$ | Peluang A dengan syarat B terjadi | $P(CD \mid AC) = 0{,}2857$ |
+| $P(A \text{ dan } B)$ | Peluang gabungan A dan B | $P(CD \text{ dan } AC) = 0{,}2$ |
+| $P(B)$ | Peluang marjinal syarat B | $P(AC) = 0{,}7$ |
+| $B_1, \ldots, B_k$ | Kejadian syarat yang saling lepas dan lengkap secara kolektif | AC dan tanpa AC |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Peluang bersyarat dan aturan perkalian (hlm. 21 dan 27)" latex={'P(A \\mid B) = \\frac{P(A \\text{ dan } B)}{P(B)}, \\qquad P(A \\text{ dan } B) = P(B) \\times P(A \\mid B)'}>
+
+$$
+\begin{aligned}
+P(A \mid B) &= \frac{P(A \text{ dan } B)}{P(B)},\\[4pt]
+P(A \text{ dan } B) &= P(B) \times P(A \mid B).
+\end{aligned}
+$$
+
+**Cara membaca rumus ini.** Rumus pertama membagi peluang gabungan dengan peluang syaratnya: di dalam dunia tempat B sudah terjadi (sebesar $P(B)$), berapa bagian yang juga memenuhi A. Rumus kedua adalah rumus pertama yang dibalik: peluang gabungan sama dengan peluang syarat dikali peluang bersyaratnya. Kalau A dan B independen, $P(A \mid B) = P(A)$ sehingga aturan perkalian menyusut menjadi $P(A \text{ dan } B) = P(A) \times P(B)$ (hlm. 27). Pohon keputusan di hlm. 24–25 adalah gambar dari rumus kedua: peluang bersyarat ditulis pada cabang, peluang gabungan diperoleh dengan mengalikan sepanjang cabang.
+
+</Rumus>
+
+<Rumus judul="Peluang marjinal dari peluang bersyarat (hlm. 29)" latex={'P(A) = \\sum_i P(B_i) \\times P(A \\mid B_i)'}>
+
+$$
+P(A) = P(B_1) \times P(A \mid B_1) + P(B_2) \times P(A \mid B_2) + \cdots + P(B_k) \times P(A \mid B_k).
+$$
+
+**Cara membaca rumus ini.** Ini adalah rumus marjinal subbab sebelumnya yang ditulis ulang dengan aturan perkalian: setiap peluang gabungan $P(A \text{ dan } B_i)$ diganti dengan $P(B_i) \times P(A \mid B_i)$. Syaratnya sama: $B_1, \ldots, B_k$ harus saling lepas dan lengkap secara kolektif. Rumus ini adalah penyebut Teorema Bayes pada subbab berikutnya, jadi pegang baik-baik bentuknya.
+
+</Rumus>
+
+<KapanDipakai judul="Sinyal kata kunci di soal">
+
+- Frasa **"diketahui bahwa"**, **"dengan syarat"**, atau **"bila"** berarti peluang bersyarat: ruang sampelmu menyusut ke kejadian syarat.
+- Kata **"lalu"** atau **"kemudian"** pada pengambilan berurutan berarti aturan perkalian; periksa apakah pengambilan pertama mengubah isi ruang sampel untuk pengambilan kedua.
+- Pertanyaan **"apakah independen?"** selalu dijawab dengan membandingkan $P(A \mid B)$ terhadap $P(A)$, bukan dengan intuisi.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+1. **Identifikasi syaratnya.** Kejadian sesudah garis tegak adalah syarat; tuliskan peluang marjinalnya sebagai penyebut. Kenapa: penyebut yang tertukar adalah kesalahan bersyarat yang paling sering.
+2. **Ambil peluang gabungannya.** Dari tabel kontingensi, baca sel irisan kedua kejadian. Kenapa: pembilang peluang bersyarat selalu peluang gabungan.
+3. **Bagi gabungan dengan marjinal syarat.** Pada tabel, ini berarti kamu hanya boleh membaca baris atau kolom syarat itu. Kenapa: syarat menyusutkan ruang sampel ke baris atau kolom tersebut.
+4. **Untuk independensi, bandingkan.** Kejadian independen apabila $P(A \mid B) = P(A)$, atau setara dengan itu $P(A \text{ dan } B) = P(A) \times P(B)$. Kenapa: independensi adalah kesamaan angka, bukan kesan.
+5. **Untuk pengambilan berurutan, sesuaikan ruang sampelnya.** Setelah pengambilan pertama tanpa pengembalian, total dan sisa kejadian berubah untuk pengambilan kedua. Kenapa: peluang bersyarat pengambilan kedua dihitung di dunia yang sudah menyusut.
+
+## Contoh soal
+
+<Contoh judul="Peluang bersyarat mobil bekas: CD bila diketahui AC" tingkat="mudah" id="ex-msp-04-03-001" hasil="0.2857">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Pada hlm. 22 dan 23, 70% mobil di lahan mobil bekas memiliki AC, 40% memiliki pemutar CD, dan 20% memiliki keduanya.
+
+**Ditanya.** $P(CD \mid AC)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Syaratnya adalah mobil memiliki AC, jadi ruang sampel menyusut ke 70% mobil ber-AC. Bagi peluang gabungan (keduanya) dengan peluang marjinal syaratnya (AC).
+
+</Langkah>
+<Langkah judul="Langkah 1 · Susutkan ruang sampel untuk peluang bersyarat">
+
+$$
+\begin{aligned}
+P(CD \mid AC) &= \frac{P(CD \text{ dan } AC)}{P(AC)} &&\text{(rumus peluang bersyarat)}\\
+&= \frac{0{,}2}{0{,}7} &&\text{(substitusi gabungan dan marjinal AC)}\\
+&= \boxed{0{,}2857} &&\text{(4 angka desimal)}.
+\end{aligned}
+$$
+
+Artinya, di antara mobil ber-AC saja, sekitar 28,57% memiliki pemutar CD, persis pembacaan dosen di hlm. 23.
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Hasilnya lebih kecil dari peluang marjinal CD ($0{,}4$), jadi mengetahui mobil ber-AC justru menurunkan peluang CD pada data ini — tanda awal bahwa kedua kejadian tidak independen.
+
+**Jawaban akhir.** $P(CD \mid AC) = \boxed{0{,}2857}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Arah sebaliknya: AC bila diketahui CD, dan uji independensi" tingkat="sedang" id="ex-msp-04-03-002" hasil="0.5">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Data mobil bekas yang sama: $P(AC) = 0{,}7$, $P(CD) = 0{,}4$, dan $P(AC \text{ dan } CD) = 0{,}2$ (hlm. 23).
+
+**Ditanya.** $P(AC \mid CD)$, dan apakah AC dan CD independen.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Arah bersyarat dibalik, jadi syaratnya sekarang CD dan penyebutnya berubah menjadi $P(CD) = 0{,}4$. Sesudah itu uji independensi dengan membandingkan $P(CD \mid AC)$ dari contoh sebelumnya terhadap $P(CD)$.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung peluang bersyarat arah sebaliknya">
+
+$$
+\begin{aligned}
+P(AC \mid CD) &= \frac{P(AC \text{ dan } CD)}{P(CD)} &&\text{(rumus peluang bersyarat, syaratnya CD)}\\
+&= \frac{0{,}2}{0{,}4} &&\text{(substitusi gabungan dan marjinal CD)}\\
+&= \boxed{0{,}5} &&\text{(peluang bersyarat arah sebaliknya)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Uji independensinya">
+
+Independen mensyaratkan $P(CD \mid AC) = P(CD)$. Dari contoh sebelumnya $P(CD \mid AC) = 0{,}2857$, sedangkan $P(CD) = 0{,}4$. Keduanya tidak sama, jadi AC dan CD **tidak independen**: mengetahui mobil ber-AC mengubah peluangnya ber-CD.
+
+<Gambar src="/materi-berbayar/msp/peluang-pohon-keputusan.png" alt="Pohon keputusan mobil bekas: cabang AC 0,7 lalu CD 0,2857 menghasilkan gabungan 0,2; cabang tanpa AC 0,3 lalu CD 0,6667 menghasilkan gabungan 0,2." width={1280} height={640} caption="Pohon keputusan mobil bekas (hlm. 24–25). Peluang bersyarat tertulis pada cabang; peluang gabungan diperoleh dengan mengalikan sepanjang cabang." />
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Kedua arah bersyarat berbeda ($0{,}2857$ melawan $0{,}5$) karena penyebutnya berbeda, dan jumlah keempat gabungan pada pohon adalah $0{,}2 + 0{,}5 + 0{,}2 + 0{,}1 = 1{,}0$.
+
+**Jawaban akhir.** $P(AC \mid CD) = \boxed{0{,}5}$, dan AC dan CD tidak independen.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Aturan perkalian tanpa pengembalian: Demokrat lalu Independen" tingkat="ujian" id="ex-msp-04-03-003" hasil="0.1136">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Sebuah dewan berisi 5 Demokrat, 4 Republik, dan 3 Independen (hlm. 28). Dua orang dipilih acak berurutan tanpa pengembalian.
+
+**Ditanya.** Peluang terpilih seorang Demokrat lalu seorang Independen.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Ini peluang gabungan dua pengambilan berurutan, jadi pakai aturan perkalian: peluang pengambilan pertama dikali peluang bersyarat pengambilan kedua. Tanpa pengembalian berarti orang pertama tidak kembali, jadi total dan sisa untuk pengambilan kedua menyusut.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Kalikan peluang pertama dengan peluang bersyarat kedua">
+
+Peluang pertama adalah $5/12$. Setelah satu Demokrat terambil, tersisa 11 orang dengan 3 Independen di antaranya, jadi peluang bersyarat keduanya adalah $3/11$.
+
+$$
+\begin{aligned}
+P(D \text{ dan } I) &= \frac{5}{12} \times \frac{3}{11} &&\text{(aturan perkalian bersyarat)}\\
+&= \frac{15}{132} &&\text{(kalikan pembilang dan penyebut)}\\
+&= \frac{5}{44} &&\text{(sederhanakan)}\\
+&= \boxed{0{,}1136} &&\text{(4 angka desimal)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Hasilnya cocok dengan hitungan dosen di hlm. 28 ($5/44 \approx 0{,}114$). Bila penyebut kedua keliru memakai 12, hasilnya $15/144 = 0{,}1042$, terlalu kecil karena mengabaikan penyusutan ruang sampel.
+
+**Jawaban akhir.** $P(D \text{ lalu } I) = \boxed{0{,}1136}$.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Menukar arah peluang bersyarat.** Menganggap $P(CD \mid AC)$ sama dengan $P(AC \mid CD)$ karena angkanya terlihat mirip.
+
+</Salah>
+<Benar>
+
+**Syarat menentukan penyebutnya.** $P(CD \mid AC) = 0{,}2/0{,}7 = 0{,}2857$, sedangkan $P(AC \mid CD) = 0{,}2/0{,}4 = 0{,}5$. Keduanya berbeda karena ruang sampel susutnya berbeda.
+
+</Benar>
+
+<Salah>
+
+**Mengira saling lepas berarti independen.** Menyimpulkan dua kejadian pasti independen karena keduanya tidak bisa terjadi bersamaan.
+
+</Salah>
+<Benar>
+
+**Saling lepas justru berarti sangat bergantung.** Kalau A terjadi, B pasti tidak terjadi, jadi terjadinya A mengubah peluang B menjadi nol. Independen mensyaratkan $P(A \mid B) = P(A)$, yang tidak dipenuhi kejadian saling lepas berpeluang positif.
+
+</Benar>
+
+<Salah>
+
+**Mengalikan peluang untuk pengambilan tanpa pengembalian tanpa menyesuaikan penyebut.** Menghitung peluang Demokrat lalu Independen dari dewan 12 orang sebagai $(5/12)(3/12)$.
+
+</Salah>
+<Benar>
+
+**Ruang sampel menyusut setelah pengambilan pertama.** Setelah satu orang terambil, tersisa 11 orang, jadi peluangnya $(5/12)(3/11) = 5/44 \approx 0{,}114$ (hlm. 28).
+
+</Benar>
+
+<Salah>
+
+**Mengasumsikan independensi dari cerita soal.** Mengalikan dua peluang marjinal hanya karena kedua kejadiannya terdengar tidak berhubungan.
+
+</Salah>
+<Benar>
+
+**Independensi harus diperiksa dengan angka.** Bandingkan $P(A \mid B)$ dengan $P(A)$; pada data mobil bekas keduanya berbeda ($0{,}2857$ melawan $0{,}4$), jadi perkalian marjinal tidak sah di sana.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Tag posisi bab: Pra-UTS.** Bab 4 adalah materi pra-UTS menurut blueprint; peluang bersyarat di sini adalah fondasi langsung Teorema Bayes pada subbab berikutnya.
+- **Peluang bersyarat**: $P(A \mid B) = \frac{P(A \text{ dan } B)}{P(B)}$; syarat menyusutkan ruang sampel ke kejadian syarat (hlm. 21).
+- **Independensi** berarti $P(A \mid B) = P(A)$; saling lepas bukan independen (hlm. 26).
+- **Aturan perkalian**: $P(A \text{ dan } B) = P(B) \times P(A \mid B)$, menyusut menjadi $P(A) \times P(B)$ bila independen (hlm. 27).
+- **Peluang marjinal** dari bersyarat: $P(A) = \sum_i P(B_i) \times P(A \mid B_i)$ untuk $B_i$ yang saling lepas dan lengkap secara kolektif (hlm. 29).
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="04-peluang-dasar" subbab="peluang-bersyarat-dan-independensi" />
+
+Latihan berikut meniru gaya soal dosen menurut `docs/MSP_EXAM_BLUEPRINT.md`: **Bagian I** menguji alasan dan interpretasi bisnis (esai), **Bagian II** adalah studi kasus hitungan bertahap. Kerjakan dulu sendiri, lalu buka kunci pembahasannya.
+
+<Contoh judul="Bagian I · Kenapa kejadian saling lepas justru tidak mungkin independen?" tingkat="ujian" id="ex-msp-04-03-004" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Satu kartu diambil dari satu pak. Kejadian A adalah "ratu wajik" dan kejadian B adalah "ratu keriting", keduanya berpeluang positif dan saling lepas (hlm. 12).
+
+**Ditanya.** Kenapa A dan B tidak mungkin independen, padahal keduanya tidak pernah terjadi bersamaan?
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Uji definisi independensi secara harfiah. Independen berarti mengetahui B terjadi tidak mengubah peluang A. Tanyakan apa yang terjadi pada peluang A begitu kamu tahu B sudah terjadi pada pengambilan yang sama.
+
+</Langkah>
+<Langkah judul="Jawab · Saling lepas adalah ketergantungan yang paling kuat">
+
+Begitu kamu tahu kartu yang terambil adalah ratu keriting (B terjadi), peluang kartu itu ratu wajik (A) langsung menjadi nol, karena satu pengambilan hanya menghasilkan satu kartu. Jadi $P(A \mid B) = 0$, sedangkan $P(A) > 0$. Keduanya tidak sama, sehingga syarat independensi $P(A \mid B) = P(A)$ gagal total.
+
+Intuisinya terbalik dari dugaan awal banyak mahasiswa: saling lepas bukan berarti "tidak berhubungan", melainkan berhubungan dengan cara yang paling menentukan — terjadinya yang satu memastikan yang lain tidak terjadi. Independensi justru menuntut terjadinya B tidak memberi informasi apa pun tentang A. Satu-satunya pengecualian adalah kejadian berpeluang nol, yang tidak dibahas dosen pada contoh ini.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian I · Kenapa P(cacat | mesin tua) dan P(mesin tua | cacat) menjawab pertanyaan bisnis yang berbeda?" tingkat="ujian" id="ex-msp-04-03-005" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Sebuah pabrik punya mesin tua dan mesin baru. Tim QC mencatat produk cacat dan asal mesinnya selama sebulan.
+
+**Ditanya.** Jelaskan dengan bahasa bisnis kenapa peluang produk cacat bila diketahui berasal dari mesin tua berbeda makna dari peluang produk berasal dari mesin tua bila diketahui cacat, dan keputusan apa yang dijawab masing-masing.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Tuliskan kedua peluang bersyaratnya, lalu sebutkan ruang sampel susut masing-masing. Sesudah itu pasangkan tiap peluang dengan keputusan yang membutuhkannya: keputusan tentang proses mesin, dan keputusan tentang produk yang sudah terlanjur cacat.
+
+</Langkah>
+<Langkah judul="Jawab · Arah syarat menentukan keputusan yang dijawab">
+
+$P(\text{cacat} \mid \text{mesin tua})$ menyusutkan dunia ke produk mesin tua saja, lalu bertanya berapa bagian yang cacat. Ini angka untuk menilai **proses**: apakah mesin tua memang lebih sering menghasilkan cacat, dan apakah ia layak diganti atau dirawat.
+
+$P(\text{mesin tua} \mid \text{cacat})$ menyusutkan dunia ke produk cacat saja, lalu bertanya berapa bagian yang berasal dari mesin tua. Ini angka untuk **penelusuran**: bila satu produk cacat ditemukan di gudang, seberapa besar kemungkinan sumbernya mesin tua, sehingga perbaikan diarahkan ke tempat yang benar.
+
+Kedua angka itu umumnya berbeda karena penyebutnya berbeda, dan menukarnya adalah kesalahan klasik di laporan kualitas: mesin bisa saja paling sering cacat, tetapi bila mesin itu hanya menghasilkan sedikit produk, sebagian besar cacat tetap bisa berasal dari mesin lain. Hubungan kedua arah inilah yang dihubungkan Teorema Bayes pada subbab berikutnya.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian II · Studi kasus QC e-commerce: keterlambatan kurir A" tingkat="ujian" id="ex-msp-04-03-006" hasil="0.2083, 0.625">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Dari 200 pesanan yang diamati tim QC, 120 pesanan memakai kurir A, 40 pesanan terlambat, dan 25 pesanan memakai kurir A sekaligus terlambat.
+
+**Ditanya.** (a) Peluang pesanan terlambat bila diketahui memakai kurir A. (b) Peluang pesanan memakai kurir A bila diketahui terlambat. (c) Apakah pemakaian kurir A dan keterlambatan independen?
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Kedua bagian pertama adalah peluang bersyarat dengan arah berlawanan dari tabel yang sama: bagian (a) menyusut ke 120 pesanan kurir A, bagian (b) menyusut ke 40 pesanan terlambat. Bagian (c) diuji dengan membandingkan hasil (a) terhadap peluang marjinal terlambat.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung kedua arah peluang bersyarat">
+
+$$
+\begin{aligned}
+P(\text{terlambat} \mid \text{kurir A}) &= \frac{25}{120} &&\text{(irisan dibagi total kurir A)}\\
+&= \boxed{0{,}2083} &&\text{(4 angka desimal)},\\[4pt]
+P(\text{kurir A} \mid \text{terlambat}) &= \frac{25}{40} &&\text{(irisan dibagi total terlambat)}\\
+&= \boxed{0{,}625} &&\text{(sederhanakan)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Uji independensinya">
+
+Peluang marjinal terlambat adalah $40/200 = 0{,}2$. Karena $P(\text{terlambat} \mid \text{kurir A}) = 0{,}2083 \ne 0{,}2$, mengetahui pesanan memakai kurir A sedikit mengubah peluang terlambatnya, jadi kedua kejadian **tidak independen** pada data ini.
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Kedua arah bersyarat berbeda jauh ($0{,}2083$ melawan $0{,}625$) karena penyebutnya berbeda, dan keduanya berada di antara 0 dan 1.
+
+**Jawaban akhir.** $P(\text{terlambat} \mid \text{kurir A}) = \boxed{0{,}2083}$, $P(\text{kurir A} \mid \text{terlambat}) = \boxed{0{,}625}$, dan keduanya tidak independen.
+
+</Langkah>
+</Contoh>

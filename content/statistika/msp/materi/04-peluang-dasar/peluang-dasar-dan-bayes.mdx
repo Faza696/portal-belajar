@@ -1,15 +1,15 @@
 ---
-title: "Peluang dasar dan Bayes"
-description: "Menghitung peluang klasik dan empiris, peluang gabungan dan marjinal, aturan penjumlahan, peluang bersyarat, independensi, dan Teorema Bayes."
+title: "Teorema Bayes"
+description: "Memakai Teorema Bayes dan tabel revisi peluang untuk memperbarui peluang prior menjadi peluang posterior berdasarkan informasi baru."
 matkul: msp
 bab: 4
-urutan: 1
+urutan: 4
 gratis: false
 ujian: pra-uts
 sumber:
-  - "Chapter 4.pdf hlm. 1–36, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
-prasyarat: ["ukuran-penyebaran-dan-bentuk"]
-estimasi_menit: 40
+  - "Chapter 4.pdf hlm. 30–36, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+prasyarat: ["peluang-bersyarat-dan-independensi"]
+estimasi_menit: 35
 ---
 
 ## Tujuan belajar
@@ -18,67 +18,53 @@ estimasi_menit: 40
 
 Setelah halaman ini kamu bisa melakukan hal-hal berikut.
 
-- Menjelaskan peluang, kejadian, kejadian sederhana, kejadian gabungan, komplemen, dan ruang sampel, lalu menghitung peluang dengan pendekatan klasik a priori dan empiris.
-- Menghitung peluang gabungan dan peluang marjinal dari tabel kontingensi, serta memakai aturan penjumlahan umum dan khususnya untuk kejadian saling lepas.
-- Menghitung peluang bersyarat, menguji independensi dua kejadian, dan memakai aturan perkalian umum maupun khusus kejadian independen.
-- Memakai Teorema Bayes dan tabel revisi peluang untuk memperbarui peluang prior menjadi peluang posterior berdasarkan informasi baru.
+- Menjelaskan peran peluang prior, likelihood, dan peluang posterior dalam Teorema Bayes.
+- Menyusun tabel revisi peluang (prior, bersyarat, gabungan, revisi) dan memeriksa bahwa total peluang revisi tepat 1.
+- Menghitung peluang posterior untuk dua penyebab maupun tiga penyebab atau lebih.
+- Menjelaskan kenapa posterior bisa jauh dari likelihood bila peluang priornya kecil (efek base rate).
 
 </TujuanBelajar>
 
+<Catatan judul="Peta Bab 4 dan posisi bab (Chapter 4 hlm. 30–36)">
+
+Ini subbab terakhir Bab 4. Tiga subbab sebelumnya memberi kamu peluang satu kejadian, peluang gabungan dan marjinal, lalu peluang bersyarat. Halaman ini menggabungkan semuanya untuk menjawab pertanyaan yang paling berguna di bisnis: "Saya sudah punya penilaian awal, lalu bukti baru datang — berapa penilaian saya sekarang?" Dosen memperkenalkan Teorema Bayes tepat untuk merevisi peluang yang sudah dihitung berdasarkan informasi baru (hlm. 30).
+
+**Tag posisi bab: Pra-UTS.** Sesuai `docs/MSP_EXAM_BLUEPRINT.md`, Bab 4 adalah materi pra-UTS. Bayes adalah jembatan dari peluang dasar ke seluruh inferensi: prior yang direvisi bukti adalah pola pikir yang sama dengan pendugaan dan pengujian pada bab-bab UAS.
+
+</Catatan>
+
 ## Prasyarat
 
-Pelajari [Ukuran penyebaran dan bentuk](../03-ukuran-deskriptif/ukuran-penyebaran-dan-bentuk) terlebih dahulu.
+Pelajari [Peluang bersyarat dan independensi](../04-peluang-dasar/peluang-bersyarat-dan-independensi) terlebih dahulu.
 
-Ingat: sampai Bab 3 kamu menggambarkan data yang sudah terjadi. Mulai bab ini kamu berbalik arah: kamu menilai seberapa mungkin sesuatu yang belum terjadi akan terjadi. Alat hitungnya tetap pecahan dan tabel, hanya penyebutnya sekarang adalah seluruh kemungkinan yang bisa terjadi.
+Ingat: peluang bersyarat adalah gabungan dibagi marjinal syaratnya, dan peluang marjinal bisa ditulis sebagai jumlah $P(B_i) \times P(A \mid B_i)$ untuk $B_i$ yang saling lepas dan lengkap secara kolektif (hlm. 29). Teorema Bayes tidak lain adalah kedua rumus itu digabung: pembilangnya satu gabungan, penyebutnya jumlah semua gabungan.
 
 ## Gambaran dan intuisi
 
 Bayangkan sebuah perusahaan pengeboran memperkirakan peluang sumur barunya berhasil hanya 40%. Lalu hasil uji rinci keluar, dan sumur ini ternyata dijadwalkan untuk pengujian yang lebih sering muncul pada sumur yang berhasil daripada sumur yang gagal. Masihkah peluang berhasilnya 40%?
 
-Intuisi kamu pasti bilang tidak: informasi baru itu harus mengubah penilaian. Bab ini memberi kamu alat untuk mengubahnya dengan angka, bukan perasaan. Kamu mulai dari peluang dasar (hlm. 3 sampai 20), naik ke peluang bersyarat (hlm. 21 sampai 29), dan berakhir di Teorema Bayes (hlm. 30 sampai 35) yang memang dirancang untuk merevisi peluang berdasarkan informasi baru.
+Intuisi kamu pasti bilang tidak: informasi baru itu harus mengubah penilaian. Pertanyaannya adalah seberapa jauh. Teorema Bayes memberi kamu alat untuk mengubahnya dengan angka, bukan perasaan: kalikan penilaian awal dengan seberapa cocok bukti itu untuk tiap kemungkinan, lalu bagi dengan total kecocokan semua kemungkinan.
 
-<BahasaGampang judul="Peluang itu pecahan dari seluruh kemungkinan">
+<BahasaGampang judul="Bayes itu menimbang ulang dugaan dengan bukti baru">
 
-Peluang selalu berbentuk pecahan: di pembilang ada banyaknya cara kejadian yang kamu pedulikan bisa terjadi, di penyebut ada banyaknya semua cara yang mungkin terjadi. Karena pembilang tidak pernah lebih besar dari penyebut, peluang selalu berada di antara 0 dan 1 (hlm. 18).
+Bayes bekerja seperti menimbang ulang dua dugaan dengan timbangan bukti. Dugaan awal (prior) adalah berat awal tiap dugaan. Bukti baru memberi beban tambahan yang tidak sama besar: dugaan yang lebih cocok dengan bukti mendapat beban lebih berat. Sesudah ditimbang ulang, bagian tiap dugaan dari total beban adalah peluang revisinya (posterior).
 
 </BahasaGampang>
 
-<CekPaham pertanyaan="Satu kartu diambil dari 52 kartu. Mengapa peluang mendapat kartu muka bukan 12 per 12?" jawaban="Karena penyebut peluang adalah seluruh ruang sampel, yaitu 52 kartu, bukan hanya kartu muka. Peluangnya 12/52 = 3/13 (hlm. 6)." judul="Cek cepat sebelum masuk rumus" />
+<CekPaham pertanyaan="Peluang prior sumur berhasil 0,4 dan uji rinci muncul pada 60% sumur berhasil tetapi hanya 20% sumur gagal. Ke arah mana peluang berhasil bergerak sesudah uji rinci diketahui?" jawaban="Naik. Uji rinci lebih cocok dengan sumur berhasil daripada sumur gagal, jadi bukti itu memperkuat dugaan berhasil. Hitungan lengkapnya memberi posterior 0,6667 (hlm. 34)." judul="Cek cepat sebelum masuk rumus" />
 
 ## Definisi formal
 
-<Definisi judul="Istilah dasar (hlm. 3)">
+<Definisi judul="Teorema Bayes dan istilah-istilahnya (hlm. 30–31)">
 
-- **Peluang** (*probability*): peluang terjadinya suatu kejadian yang tidak pasti, selalu bernilai antara 0 dan 1.
-- **Kejadian** (*event*): setiap jenis kemungkinan terjadinya sesuatu atau hasil yang mungkin muncul.
-- **Kejadian sederhana** (*simple event*): kejadian yang dapat digambarkan dengan satu karakteristik saja, misalnya satu kartu merah dari satu pak kartu (hlm. 9).
-- **Ruang sampel** (*sample space*): kumpulan semua kejadian yang mungkin terjadi, misalnya semua 6 muka dadu atau semua 52 kartu (hlm. 8).
+**Teorema Bayes** dipakai untuk merevisi peluang yang sudah dihitung berdasarkan informasi baru. Ia dikembangkan oleh Thomas Bayes pada abad ke-18 dan merupakan perluasan dari peluang bersyarat (hlm. 30). Istilah yang dipakai pada halaman ini:
 
-</Definisi>
+- **Peluang prior** $P(B_i)$: peluang kejadian $B_i$ sebelum bukti baru A diketahui.
+- **Likelihood** $P(A \mid B_i)$: peluang bukti A muncul bila $B_i$ yang benar.
+- **Peluang gabungan** $P(B_i) \times P(A \mid B_i)$: peluang $B_i$ dan bukti A terjadi bersama.
+- **Peluang posterior** $P(B_i \mid A)$: peluang $B_i$ sesudah bukti A diketahui, yaitu prior yang sudah direvisi.
 
-<Definisi judul="Komplemen, kejadian gabungan, saling lepas, dan lengkap (hlm. 9, 12, dan 13)">
-
-- **Komplemen kejadian A** (ditulis $A'$): semua hasil yang bukan bagian dari kejadian A, misalnya semua kartu yang bukan wajik.
-- **Kejadian gabungan** (*joint event*): kejadian yang melibatkan dua karakteristik atau lebih sekaligus, misalnya kartu as yang juga berwarna merah.
-- **Kejadian saling lepas** (*mutually exclusive*): kejadian-kejadian yang tidak dapat terjadi bersamaan. Mengambil satu kartu tidak mungkin sekaligus ratu wajik dan ratu keriting.
-- **Kejadian lengkap secara kolektif** (*collectively exhaustive*): sekumpulan kejadian yang salah satunya pasti terjadi dan mencakup seluruh ruang sampel. Kartu hitam, wajik, dan hati bersifat saling lepas sekaligus lengkap secara kolektif.
-
-</Definisi>
-
-<Definisi judul="Tiga pendekatan peluang (hlm. 4)">
-
-- **Klasik a priori**: peluang didasarkan pada pengetahuan awal tentang prosesnya, sebelum percobaan dilakukan.
-- **Klasik empiris**: peluang didasarkan pada data yang sudah teramati.
-- **Subjektif**: peluang ditentukan seseorang berdasarkan pengalaman masa lalu, pendapat pribadi, dan analisis situasi tertentu.
-
-</Definisi>
-
-<Definisi judul="Peluang marjinal, bersyarat, dan independensi (hlm. 11, 21, dan 26)">
-
-- **Peluang sederhana atau marjinal** adalah peluang satu kejadian sederhana, misalnya $P(\text{King})$.
-- **Peluang gabungan** adalah peluang terjadinya dua kejadian atau lebih, misalnya $P(\text{King dan Spade})$.
-- **Peluang bersyarat** adalah peluang suatu kejadian, dengan syarat kejadian lain sudah terjadi.
-- Dua kejadian **independen** apabila peluang salah satu kejadian tidak terpengaruh oleh terjadinya kejadian lain, yaitu $P(A \mid B) = P(A)$.
+Di sini $B_1, \ldots, B_k$ adalah $k$ kejadian yang saling lepas dan lengkap secara kolektif, dan A adalah kejadian baru yang dapat memengaruhi $P(B_i)$ (hlm. 31).
 
 </Definisi>
 
@@ -86,52 +72,14 @@ Peluang selalu berbentuk pecahan: di pembilang ada banyaknya cara kejadian yang 
 
 | Simbol | Arti | Contoh pada halaman ini |
 | --- | --- | --- |
-| $P(A)$ | Peluang kejadian A | $P(\text{kartu muka}) = 3/13$ |
-| $A'$ | Komplemen kejadian A | Kartu bukan wajik |
-| $P(A \text{ dan } B)$ | Peluang gabungan A dan B | $P(\text{merah dan as}) = 1/26$ |
-| $P(A \text{ atau } B)$ | Peluang A terjadi, B terjadi, atau keduanya | $P(\text{laki-laki atau statistika}) = 305/439$ |
-| $P(A \mid B)$ | Peluang A dengan syarat B terjadi | $P(CD \mid AC) = 0{,}2857$ |
-| $P(B_i \mid A)$ | Peluang posterior pada Teorema Bayes | $P(S \mid D) = 0{,}6667$ |
+| $P(B_i)$ | Peluang prior kejadian ke-$i$ | $P(S) = 0{,}4$ untuk sumur berhasil |
+| $P(A \mid B_i)$ | Likelihood bukti A bila $B_i$ benar | $P(D \mid S) = 0{,}6$ untuk uji rinci |
+| $P(B_i \mid A)$ | Peluang posterior kejadian ke-$i$ | $P(S \mid D) = 0{,}6667$ |
+| $k$ | Banyaknya kejadian penyebab yang saling lepas dan lengkap | $k = 2$ pada sumur minyak, $k = 3$ pada soal tiga penyebab |
 
 </KamusSimbol>
 
 ## Rumus
-
-<Rumus judul="Peluang klasik dan empiris (hlm. 5)" latex={'P = \\frac{X}{T}'}>
-
-$$
-P(\text{kejadian}) = \frac{X}{T} = \frac{\text{banyak cara kejadian dapat terjadi}}{\text{total banyak hasil yang mungkin}}.
-$$
-
-**Cara membaca rumus ini.** Kedua pendekatan klasik di hlm. 5 memakai bentuk yang sama dan mengasumsikan semua hasil sama mungkinnya. Pada pendekatan empiris, $X$ adalah banyak hasil menguntungkan yang teramati dan $T$ adalah total banyak hasil yang teramati.
-
-</Rumus>
-
-<Rumus judul="Aturan penjumlahan umum dan peluang marjinal (hlm. 14 dan 19)" latex={'P(A \\text{ atau } B) = P(A) + P(B) - P(A \\text{ dan } B), \\qquad P(A) = \\sum_i P(A \\text{ dan } B_i)'}>
-
-$$
-\begin{aligned}
-P(A \text{ atau } B) &= P(A) + P(B) - P(A \text{ dan } B),\\[4pt]
-P(A) &= P(A \text{ dan } B_1) + P(A \text{ dan } B_2) + \cdots + P(A \text{ dan } B_k).
-\end{aligned}
-$$
-
-**Cara membaca rumus ini.** Saat kamu menjumlahkan $P(A)$ dan $P(B)$, bagian irisan keduanya terhitung dua kali, jadi kamu harus menguranginya satu kali. Kalau A dan B saling lepas, irisannya nol dan rumusnya menyusut menjadi $P(A \text{ atau } B) = P(A) + P(B)$. Rumus marjinal menjumlahkan peluang gabungan A dengan semua $B_i$ yang saling lepas dan lengkap secara kolektif.
-
-</Rumus>
-
-<Rumus judul="Peluang bersyarat dan aturan perkalian (hlm. 21 dan 27)" latex={'P(A \\mid B) = \\frac{P(A \\text{ dan } B)}{P(B)}, \\qquad P(A \\text{ dan } B) = P(B) \\times P(A \\mid B)'}>
-
-$$
-\begin{aligned}
-P(A \mid B) &= \frac{P(A \text{ dan } B)}{P(B)},\\[4pt]
-P(A \text{ dan } B) &= P(B) \times P(A \mid B).
-\end{aligned}
-$$
-
-**Cara membaca rumus ini.** Garis tegak dibaca "dengan syarat". Syarat B mengecilkan ruang sampelmu hanya ke dunia tempat B sudah terjadi, jadi penyebutnya bukan lagi 1 melainkan $P(B)$. Kalau A dan B independen, $P(A \mid B) = P(A)$ sehingga aturan perkalian menyusut menjadi $P(A \text{ dan } B) = P(A) \times P(B)$. Peluang marjinal juga bisa ditulis dari aturan perkalian: $P(A) = \sum_i P(B_i) \times P(A \mid B_i)$ (hlm. 29).
-
-</Rumus>
 
 <Rumus judul="Teorema Bayes (hlm. 31)" latex={'P(B_i \\mid A) = \\frac{P(B_i) \\times P(A \\mid B_i)}{\\sum_{j=1}^{k} P(B_j) \\times P(A \\mid B_j)}'}>
 
@@ -139,147 +87,86 @@ $$
 P(B_i \mid A) = \frac{P(B_i) \times P(A \mid B_i)}{P(B_1) \times P(A \mid B_1) + P(B_2) \times P(A \mid B_2) + \cdots + P(B_k) \times P(A \mid B_k)}.
 $$
 
-**Cara membaca rumus ini.** Pembilang adalah peluang gabungan $B_i$ dengan bukti baru A: peluang prior $P(B_i)$ dikali likelihood $P(A \mid B_i)$. Penyebutnya adalah peluang total bukti A dari semua penyebab yang mungkin. Hasil baginya adalah peluang posterior: prior yang sudah direvisi oleh bukti. Di sini $B_1, \ldots, B_k$ adalah $k$ kejadian yang saling lepas dan lengkap secara kolektif, dan A adalah kejadian baru yang dapat memengaruhi $P(B_i)$.
+**Cara membaca rumus ini.** Pembilang adalah peluang gabungan $B_i$ dengan bukti baru A: peluang prior $P(B_i)$ dikali likelihood $P(A \mid B_i)$. Penyebutnya adalah peluang total bukti A dari semua penyebab yang mungkin — persis rumus marjinal dari peluang bersyarat pada subbab sebelumnya (hlm. 29). Hasil baginya adalah peluang posterior: prior yang sudah direvisi oleh bukti. Dua hal menentukan besar revisi: seberapa besar priornya, dan seberapa lebih cocok bukti itu untuk $B_i$ dibandingkan penyebab lain. Likelihood yang besar sendirian tidak menjamin posterior yang besar bila priornya sangat kecil.
 
 </Rumus>
 
 <KapanDipakai judul="Sinyal kata kunci di soal">
 
-- Kata **"atau"** berarti aturan penjumlahan. Periksa dulu apakah kejadiannya saling lepas.
-- Kata **"dan"** berarti peluang gabungan atau aturan perkalian.
-- Frasa **"diketahui bahwa"** atau **"dengan syarat"** berarti peluang bersyarat: ruang sampelmu menyusut.
 - Frasa **"direvisi"**, **"setelah diketahui"**, atau bukti baru yang mengubah penilaian awal berarti Teorema Bayes.
+- Soal yang memberi peluang awal (prior) dan peluang bukti untuk tiap penyebab hampir selalu meminta posterior.
+- Kata **"berasal dari"** pada soal cacat, tes positif, atau keterlambatan adalah posterior yang menyamar: yang ditanya adalah peluang penyebabnya bila buktinya sudah teramati.
 
 </KapanDipakai>
 
 ## Prosedur langkah demi langkah
 
-1. **Tulis ruang sampel dan totalnya.** Tentukan $T$, misalnya 52 kartu atau 439 orang, sebelum menghitung apa pun.
-2. **Kenali jenis peluangnya.** A priori kalau prosesnya diketahui di awal, empiris kalau angkanya berasal dari tabel data teramati, subjektif kalau berasal dari penilaian seseorang.
-3. **Untuk peluang gabungan, baca sel irisan di tabel kontingensi.** Bagi isi sel itu dengan total keseluruhan.
-4. **Untuk peluang marjinal, jumlahkan baris atau kolomnya.** Bagi jumlah baris atau kolom itu dengan total, atau jumlahkan peluang gabungannya satu per satu.
-5. **Untuk "atau", pakai aturan penjumlahan umum.** Jumlahkan kedua peluang marjinal, lalu kurangkan peluang gabungannya. Lewati pengurangan hanya kalau kejadiannya saling lepas.
-6. **Untuk peluang bersyarat, susutkan ruang sampelnya.** Bagi peluang gabungan dengan peluang kejadian syaratnya. Pada tabel kontingensi, ini berarti kamu hanya boleh membaca baris atau kolom syarat itu.
-7. **Untuk independensi, bandingkan.** Kejadian independen apabila $P(A \mid B) = P(A)$, atau setara dengan itu $P(A \text{ dan } B) = P(A) \times P(B)$.
-8. **Untuk Bayes, susun tabel revisi.** Kolomnya: kejadian, peluang prior, peluang bersyarat (likelihood), peluang gabungan (prior kali likelihood), dan peluang revisi (gabungan dibagi total gabungan). Total peluang revisi harus tepat 1.
+1. **Daftarkan semua penyebabnya.** Pastikan $B_1, \ldots, B_k$ saling lepas dan lengkap secara kolektif, dan peluang priornya berjumlah 1. Kenapa: penyebab yang hilang membuat penyebut Bayes terlalu kecil dan posteriornya terlalu besar.
+2. **Tulis likelihood tiap penyebab.** Untuk setiap $B_i$, tuliskan $P(A \mid B_i)$ dari keterangan soal. Kenapa: likelihood adalah bukti yang membedakan satu penyebab dari penyebab lain.
+3. **Hitung peluang gabungan tiap penyebab.** Kalikan prior dengan likelihoodnya: $P(B_i) \times P(A \mid B_i)$. Kenapa: gabungan inilah yang ditimbang ulang oleh bukti.
+4. **Jumlahkan semua gabungan.** Totalnya adalah peluang total bukti A. Kenapa: penyebut Bayes harus mencakup semua cara bukti itu bisa muncul.
+5. **Bagi gabungan penyebab yang ditanya dengan totalnya.** Hasilnya adalah posterior. Kenapa: posterior adalah bagian penyebab itu dari seluruh peluang bukti.
+6. **Cek dengan tabel revisi.** Susun kolom kejadian, prior, bersyarat, gabungan, dan revisi; total kolom revisi harus tepat 1. Kenapa: total yang tidak 1 selalu berarti ada penyebab yang hilang atau gabungan yang salah hitung.
 
 ## Contoh soal
 
-<Contoh judul="Peluang klasik kartu muka dan peluang empiris peserta statistika" tingkat="mudah" id="ex-msp-04-01-001" hasil="3/13, 0.1913">
+<Contoh judul="Dua mesin sama besar: posterior mesin pertama" tingkat="mudah" id="ex-msp-04-04-001" hasil="0.25">
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Contoh hlm. 6 mengambil satu kartu dari satu pak berisi 52 kartu, dengan 12 kartu muka (Jack, Queen, King). Tabel hlm. 7 memuat 439 orang: 84 laki-laki mengambil statistika, 145 laki-laki tidak mengambil, 76 perempuan mengambil, dan 134 perempuan tidak mengambil.
+**Diketahui.** Dua mesin menghasilkan produk dalam jumlah yang sama besar, jadi peluang prior produk berasal dari mesin pertama adalah $P(A) = 0{,}5$ dan dari mesin kedua $P(B) = 0{,}5$. Peluang cacat dari mesin pertama adalah $P(C \mid A) = 0{,}1$ dan dari mesin kedua $P(C \mid B) = 0{,}3$.
 
-**Ditanya.** Peluang a priori mendapat kartu muka, dan peluang empiris memilih laki-laki yang mengambil statistika.
+**Ditanya.** Peluang satu produk cacat yang teramati berasal dari mesin pertama, $P(A \mid C)$.
 
 </Langkah>
-<Langkah judul="Langkah 1 · Hitung peluang kartu muka">
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Prior kedua mesin sama, jadi yang membedakan hanyalah likelihood cacatnya. Hitung gabungan tiap mesin, lalu bagi gabungan mesin pertama dengan total gabungan cacat.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung kedua gabungan">
 
 $$
 \begin{aligned}
-P(\text{kartu muka}) &= \frac{12}{52} &&\text{(kartu muka dibagi total kartu)}\\
-&= \boxed{\frac{3}{13}} &&\text{(sederhanakan dengan membagi 4)}.
+P(A \text{ dan } C) &= 0{,}5 \times 0{,}1 = 0{,}05 &&\text{(prior A kali likelihood cacat A)},\\
+P(B \text{ dan } C) &= 0{,}5 \times 0{,}3 = 0{,}15 &&\text{(prior B kali likelihood cacat B)}.
 \end{aligned}
 $$
 
 </Langkah>
-<Langkah judul="Langkah 2 · Hitung peluang empiris dari tabel">
+<Langkah judul="Langkah 2 · Bagi dengan total gabungan cacat">
 
 $$
 \begin{aligned}
-P(\text{laki-laki dan mengambil statistika}) &= \frac{84}{439} &&\text{(isi sel irisan dibagi total orang)}\\
-&= \boxed{0{,}1913} &&\text{(4 angka desimal)}.
+P(A \mid C) &= \frac{0{,}05}{0{,}05 + 0{,}15} &&\text{(Teorema Bayes)}\\
+&= \frac{0{,}05}{0{,}20} &&\text{(peluang total cacat)}\\
+&= \boxed{0{,}25} &&\text{(peluang revisi)}.
 \end{aligned}
 $$
 
 </Langkah>
 <Langkah judul="Cek dan jawaban akhir">
 
-**Cek.** Kedua hasil berada di antara 0 dan 1. Hasil pertama murni dari struktur pak kartu (a priori), hasil kedua murni dari data teramati (empiris).
+**Cek.** Posterior mesin kedua adalah $0{,}15/0{,}20 = 0{,}75$, dan $0{,}25 + 0{,}75 = 1$. Arahnya masuk akal: mesin kedua tiga kali lebih sering cacat, jadi cacat lebih mungkin berasal darinya.
 
-**Jawaban akhir.** $P(\text{kartu muka}) = \boxed{3/13}$ dan $P(\text{laki-laki mengambil statistika}) = \boxed{0{,}1913}$.
-
-</Langkah>
-</Contoh>
-
-<Contoh judul="Peluang gabungan, marjinal, dan aturan penjumlahan umum" tingkat="sedang" id="ex-msp-04-01-002" hasil="1/26, 1/13, 305/439">
-<Langkah judul="Diketahui dan ditanya">
-
-**Diketahui.** Tabel kontingensi kartu di hlm. 10, 15, dan 16: merah dan as ada 2, hitam dan as ada 2, merah bukan as ada 24, hitam bukan as ada 24, total 52. Tabel peserta di hlm. 20 sama dengan tabel pada contoh sebelumnya: total laki-laki 229, total pengambil statistika 160, dan irisan keduanya 84 dari 439 orang.
-
-**Ditanya.** $P(\text{merah dan as})$, $P(\text{as})$, dan $P(\text{laki-laki atau mengambil statistika})$.
-
-</Langkah>
-<Langkah judul="Langkah 1 · Baca sel irisan untuk peluang gabungan">
-
-$$
-\begin{aligned}
-P(\text{merah dan as}) &= \frac{2}{52} &&\text{(sel merah-as dibagi total kartu)}\\
-&= \boxed{\frac{1}{26}} &&\text{(sederhanakan dengan membagi 2)}.
-\end{aligned}
-$$
-
-<Gambar src="/materi-berbayar/msp/peluang-kontingensi-kartu.png" alt="Diagram batang tabel kontingensi kartu: as merah 2, as hitam 2, bukan as merah 24, bukan as hitam 24." width={1280} height={640} caption="Tabel kontingensi kartu hlm. 10. Peluang gabungan membaca satu sel, peluang marjinal menjumlahkan satu baris atau kolom." />
-
-</Langkah>
-<Langkah judul="Langkah 2 · Jumlahkan peluang gabungan untuk peluang marjinal">
-
-$$
-\begin{aligned}
-P(\text{as}) &= P(\text{merah dan as}) + P(\text{hitam dan as}) &&\text{(jumlahkan semua cara menjadi as)}\\
-&= \frac{2}{52} + \frac{2}{52} &&\text{(dua sel as)}\\
-&= \frac{4}{52} &&\text{(jumlahkan pembilang)}\\
-&= \boxed{\frac{1}{13}} &&\text{(sederhanakan dengan membagi 4)}.
-\end{aligned}
-$$
-
-</Langkah>
-<Langkah judul="Langkah 3 · Pakai aturan penjumlahan umum">
-
-Kejadian laki-laki dan mengambil statistika tidak saling lepas, karena 84 orang memenuhi keduanya, jadi irisan harus dikurangkan satu kali. Perhatikan bahwa rumus dosen di hlm. 20 pada baris pertamanya tertulis $P(M \text{ atau } S) = P(M) + P(S) - P(M \text{ atau } S)$, dan suku terakhir itu adalah peluang gabungan $P(M \text{ dan } S)$ sesuai aturan umum di hlm. 19.
-
-$$
-\begin{aligned}
-P(M \text{ atau } S) &= \frac{229}{439} + \frac{160}{439} - \frac{84}{439} &&\text{(marjinal tambah marjinal kurangi gabungan)}\\
-&= \frac{305}{439} &&\text{(hitung pembilangnya: } 229 + 160 - 84 = 305\text{)}\\
-&= \boxed{\frac{305}{439}} &&\text{(peluang laki-laki atau pengambil statistika)}.
-\end{aligned}
-$$
-
-</Langkah>
-<Langkah judul="Cek dan jawaban akhir">
-
-**Cek.** Tanpa pengurangan irisan, hasilnya $389/439$, terlalu besar karena 84 orang terhitung dua kali. Hasil $305/439$ lebih kecil dari itu dan tetap di bawah 1.
-
-**Jawaban akhir.** $P(\text{merah dan as}) = \boxed{1/26}$, $P(\text{as}) = \boxed{1/13}$, dan $P(\text{laki-laki atau statistika}) = \boxed{305/439}$.
+**Jawaban akhir.** $P(A \mid C) = \boxed{0{,}25}$.
 
 </Langkah>
 </Contoh>
 
-<Contoh judul="Peluang bersyarat mobil bekas dan revisi Bayes sumur minyak" tingkat="ujian" id="ex-msp-04-01-003" hasil="0.2857, 0.6667">
+<Contoh judul="Revisi Bayes sumur minyak dengan tabel revisi" tingkat="sedang" id="ex-msp-04-04-002" hasil="0.6667">
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Pada hlm. 22 dan 23, 70% mobil di lahan mobil bekas memiliki AC, 40% memiliki pemutar CD, dan 20% memiliki keduanya. Pada hlm. 32 sampai 35, peluang prior sumur berhasil adalah $P(S) = 0{,}4$ dan gagal $P(U) = 0{,}6$. Peluang uji rinci pada sumur berhasil adalah $P(D \mid S) = 0{,}6$, sedangkan pada sumur gagal $P(D \mid U) = 0{,}2$.
+**Diketahui.** Pada hlm. 32 sampai 35, peluang prior sumur berhasil adalah $P(S) = 0{,}4$ dan gagal $P(U) = 0{,}6$. Peluang uji rinci pada sumur berhasil adalah $P(D \mid S) = 0{,}6$, sedangkan pada sumur gagal $P(D \mid U) = 0{,}2$.
 
-**Ditanya.** $P(CD \mid AC)$ dan peluang revisi $P(S \mid D)$.
-
-</Langkah>
-<Langkah judul="Langkah 1 · Susutkan ruang sampel untuk peluang bersyarat">
-
-Syaratnya adalah mobil memiliki AC, jadi penyebutnya hanya 0,7, bukan 1.
-
-$$
-\begin{aligned}
-P(CD \mid AC) &= \frac{P(CD \text{ dan } AC)}{P(AC)} &&\text{(rumus peluang bersyarat)}\\
-&= \frac{0{,}2}{0{,}7} &&\text{(substitusi gabungan dan marjinal AC)}\\
-&= \boxed{0{,}2857} &&\text{(4 angka desimal)}.
-\end{aligned}
-$$
-
-Artinya, di antara mobil ber-AC saja, sekitar 28,57% memiliki pemutar CD, persis pembacaan dosen di hlm. 23. Pohon keputusan di hlm. 24 dan 25 menunjukkan gabungan yang sama dari dua arah pengelompokan.
+**Ditanya.** Peluang revisi $P(S \mid D)$.
 
 </Langkah>
-<Langkah judul="Langkah 2 · Susun tabel revisi Bayes">
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Susun tabel revisi dosen: prior, likelihood, gabungan, lalu revisi. Gabungan sumur berhasil adalah $0{,}4 \times 0{,}6$ dan gabungan sumur gagal adalah $0{,}6 \times 0{,}2$; posterior adalah gabungan berhasil dibagi total kedua gabungan.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Susun tabel revisi Bayes">
 
 <TabelGeser judul="Tabel revisi peluang sumur minyak (hlm. 35)">
 
@@ -308,7 +195,50 @@ $$
 
 **Cek.** Peluang revisi keduanya berjumlah $0{,}667 + 0{,}333 = 1{,}000$, dan arah revisinya masuk akal: uji rinci lebih sering muncul pada sumur berhasil ($0{,}6$) daripada sumur gagal ($0{,}2$), jadi bukti itu menaikkan peluang berhasil dari prior $0{,}4$.
 
-**Jawaban akhir.** $P(CD \mid AC) = \boxed{0{,}2857}$ dan $P(S \mid D) = \boxed{0{,}6667}$.
+**Jawaban akhir.** $P(S \mid D) = \boxed{0{,}6667}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Tes penyakit langka: kenapa hasil positif belum berarti sakit" tingkat="ujian" id="ex-msp-04-04-003" hasil="0.1667">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Prevalensi suatu penyakit adalah $P(S) = 0{,}01$. Tes memberi hasil positif pada $0{,}99$ dari penderita dan pada $0{,}05$ dari bukan penderita, jadi $P(+ \mid S) = 0{,}99$, $P(\text{bukan } S) = 0{,}99$, dan $P(+ \mid \text{bukan } S) = 0{,}05$.
+
+**Ditanya.** Peluang seseorang benar-benar menderita penyakit jika hasil tesnya positif, $P(S \mid +)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Ini Bayes dengan prior yang sangat kecil. Hitung kedua gabungan lebih dulu, lalu perhatikan perbandingannya: gabungan positif palsu berasal dari kelompok bukan penderita yang jauh lebih besar, jadi ia bisa mengalahkan gabungan positif benar walaupun likelihood tesnya tinggi.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung kedua gabungan">
+
+$$
+\begin{aligned}
+P(S \text{ dan } +) &= 0{,}01 \times 0{,}99 = 0{,}0099 &&\text{(prior penderita kali likelihood positif)},\\
+P(\text{bukan } S \text{ dan } +) &= 0{,}99 \times 0{,}05 = 0{,}0495 &&\text{(prior bukan penderita kali likelihood positif palsu)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Bagi dengan total gabungan hasil positif">
+
+$$
+\begin{aligned}
+P(S \mid +) &= \frac{0{,}0099}{0{,}0099 + 0{,}0495} &&\text{(Teorema Bayes)}\\
+&= \frac{0{,}0099}{0{,}0594} &&\text{(peluang total hasil positif)}\\
+&= \boxed{0{,}1667} &&\text{(peluang revisi, 4 angka desimal)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Hasilnya kecil karena penyakitnya langka: hasil positif palsu dari kelompok besar bukan penderita ($0{,}0495$) jauh lebih banyak daripada hasil positif benar ($0{,}0099$). Posterior pasangannya adalah $0{,}0495/0{,}0594 = 0{,}8333$, dan keduanya berjumlah 1.
+
+**Jawaban akhir.** $P(S \mid +) = \boxed{0{,}1667}$.
 
 </Langkah>
 </Contoh>
@@ -316,39 +246,6 @@ $$
 ## Kesalahan umum
 
 <KesalahanUmum>
-
-<Salah>
-
-**Lupa mengurangkan irisan pada kata "atau".** Menulis $P(M \text{ atau } S) = 229/439 + 160/439$ dan berhenti di $389/439$.
-
-</Salah>
-<Benar>
-
-**Irisan terhitung dua kali, kurangkan satu kali.** 84 orang laki-laki pengambil statistika masuk kedua kelompok, jadi $P = 389/439 - 84/439 = 305/439$ (hlm. 19 dan 20).
-
-</Benar>
-
-<Salah>
-
-**Menukar arah peluang bersyarat.** Menganggap $P(CD \mid AC)$ sama dengan $P(AC \mid CD)$ karena angkanya terlihat mirip.
-
-</Salah>
-<Benar>
-
-**Syarat menentukan penyebutnya.** $P(CD \mid AC) = 0{,}2/0{,}7 = 0{,}2857$, sedangkan $P(AC \mid CD) = 0{,}2/0{,}4 = 0{,}5$. Keduanya berbeda karena ruang sampel susutnya berbeda.
-
-</Benar>
-
-<Salah>
-
-**Mengira saling lepas berarti independen.** Menyimpulkan dua kejadian pasti independen karena keduanya tidak bisa terjadi bersamaan.
-
-</Salah>
-<Benar>
-
-**Saling lepas justru berarti sangat bergantung.** Kalau A terjadi, B pasti tidak terjadi, jadi terjadinya A mengubah peluang B menjadi nol. Independen mensyaratkan $P(A \mid B) = P(A)$, yang tidak dipenuhi kejadian saling lepas berpeluang positif.
-
-</Benar>
 
 <Salah>
 
@@ -363,12 +260,34 @@ $$
 
 <Salah>
 
-**Mengalikan peluang untuk pengambilan tanpa pengembalian tanpa menyesuaikan penyebut.** Menghitung peluang Demokrat lalu Independen dari dewan 12 orang sebagai $(5/12)(3/12)$.
+**Menukar likelihood dengan posterior.** Menyimpulkan peluang sakit bila tes positif adalah 0,99 karena tesnya "99% akurat" pada penderita.
 
 </Salah>
 <Benar>
 
-**Ruang sampel menyusut setelah pengambilan pertama.** Setelah satu orang terambil, tersisa 11 orang, jadi peluangnya $(5/12)(3/11) = 5/44 \approx 0{,}114$ (hlm. 28).
+**Posterior juga bergantung pada prior.** Dengan prevalensi 0,01, posteriornya hanya $0{,}1667$ karena positif palsu dari kelompok bukan penderita yang besar mendominasi penyebut.
+
+</Benar>
+
+<Salah>
+
+**Melupakan satu penyebab pada penyebut.** Menghitung posterior hanya dari dua penyebab padahal ada penyebab ketiga yang juga bisa menghasilkan bukti yang sama.
+
+</Salah>
+<Benar>
+
+**Penyebut harus memuat semua penyebab.** $B_1, \ldots, B_k$ wajib saling lepas dan lengkap secara kolektif (hlm. 31); penyebab yang hilang membuat posterior terlalu besar.
+
+</Benar>
+
+<Salah>
+
+**Tidak memeriksa total kolom revisi.** Menerima hasil Bayes apa adanya tanpa menjumlahkan posterior semua penyebab.
+
+</Salah>
+<Benar>
+
+**Total posterior selalu 1.** Pada tabel revisi sumur minyak, $0{,}667 + 0{,}333 = 1{,}000$ (hlm. 35); total yang menyimpang dari 1 menandakan gabungan yang salah hitung.
 
 </Benar>
 
@@ -378,15 +297,100 @@ $$
 
 <Ringkasan>
 
-- **Peluang** selalu berada di antara 0 dan 1, dan jumlah peluang semua kejadian yang saling lepas dan lengkap secara kolektif adalah 1 (hlm. 18).
-- **Peluang klasik** $P = X/T$ berlaku untuk pendekatan a priori maupun empiris; pendekatan ketiga adalah subjektif (hlm. 4 dan 5).
-- **Peluang gabungan** membaca irisan, **peluang marjinal** menjumlahkan gabungan-gabungan pada satu baris atau kolom tabel kontingensi (hlm. 14 sampai 17).
-- **Aturan penjumlahan umum**: $P(A \text{ atau } B) = P(A) + P(B) - P(A \text{ dan } B)$, dan pengurangan hilang untuk kejadian saling lepas (hlm. 19).
-- **Peluang bersyarat**: $P(A \mid B) = \frac{P(A \text{ dan } B)}{P(B)}$; **aturan perkalian**: $P(A \text{ dan } B) = P(B) \times P(A \mid B)$, menyusut menjadi $P(A) \times P(B)$ bila independen (hlm. 21 dan 27).
+- **Tag posisi bab: Pra-UTS.** Bab 4 adalah materi pra-UTS menurut blueprint; Bayes di sini menutup bab dengan pola prior yang direvisi bukti.
 - **Teorema Bayes** merevisi prior menjadi posterior dengan membagi gabungan prior kali likelihood dengan peluang total buktinya (hlm. 31).
+- **Tabel revisi** (prior, bersyarat, gabungan, revisi) adalah cara kerja yang aman; total kolom revisi harus tepat 1 (hlm. 35).
+- **Efek base rate**: prior yang sangat kecil bisa membuat posterior tetap kecil walaupun likelihoodnya besar.
+- Syarat penyebab: saling lepas dan lengkap secara kolektif, dengan prior berjumlah 1.
 
 </Ringkasan>
 
 ## Latihan
 
 <Latihan bab="04-peluang-dasar" subbab="peluang-dasar-dan-bayes" />
+
+Latihan berikut meniru gaya soal dosen menurut `docs/MSP_EXAM_BLUEPRINT.md`: **Bagian I** menguji alasan dan interpretasi bisnis (esai), **Bagian II** adalah studi kasus hitungan bertahap. Kerjakan dulu sendiri, lalu buka kunci pembahasannya.
+
+<Contoh judul="Bagian I · Kenapa posterior bisa jauh dari likelihood pada penyakit langka?" tingkat="ujian" id="ex-msp-04-04-004" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Sebuah tes mendeteksi penyakit langka dengan $P(+ \mid S) = 0{,}99$, tetapi prevalensinya hanya $0{,}01$ dan peluang positif palsunya $0{,}05$. Posteriornya ternyata hanya $0{,}1667$.
+
+**Ditanya.** Jelaskan dengan bahasa bisnis kenapa hasil positif pada tes yang "hampir selalu benar" tetap lebih mungkin berasal dari orang sehat.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Bandingkan ukuran kedua kelompok sebelum membandingkan likelihoodnya. Kelompok bukan penderita 99 kali lebih besar daripada kelompok penderita, jadi walaupun tingkat positif palsunya kecil, jumlah positif palsunya bisa mengalahkan jumlah positif benar.
+
+</Langkah>
+<Langkah judul="Jawab · Base rate menentukan siapa yang mendominasi penyebut">
+
+Bayangkan 10.000 orang dites. Hanya 100 yang sakit, dan tes menangkap sekitar 99 di antaranya. Sisanya 9.900 orang sehat, dan 5% dari mereka — sekitar 495 orang — ikut positif palsu. Jadi dari sekitar 594 hasil positif, hanya 99 yang benar-benar sakit: kira-kira seperenam, persis posterior $0{,}1667$ pada contoh.
+
+Pelajaran bisnisnya: akurasi tes tidak bisa dibaca dari likelihood saja. Keputusan sesudah hasil positif — misalnya tes lanjutan yang mahal — harus didasarkan pada posterior, yang menimbang seberapa langka penyakitnya di populasi yang dites. Mengabaikan base rate adalah kesalahan yang sama dengan mengabaikan prior pada rumus Bayes.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian I · Kapan Teorema Bayes tidak boleh dipakai?" tingkat="ujian" id="ex-msp-04-04-005" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Sebuah tim ingin memakai Bayes untuk menebak penyebab keterlambatan pengiriman, tetapi daftar penyebabnya hanya memuat dua kurir, padahal sebagian keterlambatan berasal dari gudang. Peluang prior kedua kurir juga dijumlahkan menjadi 1.
+
+**Ditanya.** Syarat Bayes apa yang dilanggar, dan apa akibatnya pada posterior yang dihitung?
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Periksa syarat pada hlm. 31 satu per satu: penyebab harus saling lepas dan lengkap secara kolektif, dengan prior berjumlah 1 atas seluruh penyebab yang mungkin. Tanyakan apakah daftar dua kurir itu menghabiskan seluruh kemungkinan penyebab keterlambatan.
+
+</Langkah>
+<Langkah judul="Jawab · Penyebab yang hilang membuat posterior terlalu besar">
+
+Syarat yang dilanggar adalah kelengkapan secara kolektif: penyebab gudang tidak masuk daftar, jadi $B_1, \ldots, B_k$ tidak menghabiskan ruang sampel penyebab. Akibatnya penyebut Bayes — peluang total bukti keterlambatan — terlalu kecil, karena gabungan penyebab gudang tidak ikut dijumlahkan. Kedua posterior kurir pun membengkak dan berjumlah 1 di antara mereka sendiri, seolah-olah gudang tidak pernah menjadi penyebab.
+
+Perbaikannya bukan mengganti rumusnya, melainkan melengkapi daftar penyebabnya (termasuk kategori "penyebab lain" bila perlu) dan membagi ulang priornya agar berjumlah 1 atas daftar yang lengkap. Bayes hanya sah bila setiap cara bukti itu bisa muncul sudah terwakili di penyebut.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian II · Studi kasus QC e-commerce: keterlambatan dari gudang mana?" tingkat="ujian" id="ex-msp-04-04-006" hasil="0.6667, 0.3333">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Sebuah marketplace mengirim pesanan dari dua gudang. Gudang 1 menangani 60% pesanan dan Gudang 2 menangani 40% pesanan. Peluang terlambat dari Gudang 1 adalah $0{,}05$ dan dari Gudang 2 adalah $0{,}15$.
+
+**Ditanya.** Satu pesanan teramati terlambat. (a) Berapa peluang pesanan itu berasal dari Gudang 2? (b) Berapa peluangnya berasal dari Gudang 1? (c) Gudang mana yang harus diprioritaskan untuk perbaikan?
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Ini Bayes dua penyebab dengan prior $0{,}6$ dan $0{,}4$ serta likelihood terlambat $0{,}05$ dan $0{,}15$. Hitung gabungan tiap gudang, bagi dengan total gabungan terlambat, lalu baca posterior terbesar sebagai prioritas perbaikan.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung gabungan dan posteriornya">
+
+$$
+\begin{aligned}
+P(G_1 \text{ dan terlambat}) &= 0{,}6 \times 0{,}05 = 0{,}03 &&\text{(prior Gudang 1 kali likelihood terlambat)},\\
+P(G_2 \text{ dan terlambat}) &= 0{,}4 \times 0{,}15 = 0{,}06 &&\text{(prior Gudang 2 kali likelihood terlambat)},\\[4pt]
+P(G_2 \mid \text{terlambat}) &= \frac{0{,}06}{0{,}03 + 0{,}06} &&\text{(Teorema Bayes)}\\
+&= \boxed{0{,}6667} &&\text{(peluang revisi Gudang 2)},\\[4pt]
+P(G_1 \mid \text{terlambat}) &= \frac{0{,}03}{0{,}09} = \boxed{0{,}3333} &&\text{(peluang revisi Gudang 1)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Baca keputusan bisnisnya">
+
+Walaupun Gudang 2 menangani pesanan lebih sedikit, tingkat keterlambatannya tiga kali lipat, sehingga dua dari tiga pesanan terlambat berasal darinya. Perbaikan proses pengiriman sebaiknya diprioritaskan ke Gudang 2.
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** $0{,}6667 + 0{,}3333 = 1{,}0000$, dan arahnya masuk akal: likelihood terlambat Gudang 2 tiga kali Gudang 1, cukup untuk membalik keunggulan prior Gudang 1.
+
+**Jawaban akhir.** $P(G_2 \mid \text{terlambat}) = \boxed{0{,}6667}$ dan $P(G_1 \mid \text{terlambat}) = \boxed{0{,}3333}$; prioritaskan Gudang 2.
+
+</Langkah>
+</Contoh>
