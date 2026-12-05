@@ -23,7 +23,7 @@
 - [x] `msp` | `10-uji-dua-sampel` | `dua-rataan-ragam-tidak-diketahui` (10.2) — Selesai
 - [x] `msp` | `10-uji-dua-sampel` | `data-berpasangan` (10.3) — Selesai
 - [x] `msp` | `10-uji-dua-sampel` | `dua-proporsi-independen` (10.4) — Selesai
-- [ ] `msp` | `10-uji-dua-sampel` | `uji-kesamaan-ragam` (10.5) | Sumber: `MSP/Chapter 10.pdf` hlm. 43–53, `MSP/Pengujian Hipotesis.pptx` slide 21
+- [x] `msp` | `10-uji-dua-sampel` | `uji-kesamaan-ragam` (10.5) — Selesai
 - [ ] `msp` | `11-analisis-ragam` | `anova-satu-arah` (11.1–11.2) | Sumber: `MSP/Chapter 11.pdf` hlm. 1–28, `MSP/UAS MSP 2025.xlsx` Soal 2a
 - [ ] `msp` | `11-analisis-ragam` | `uji-lanjut-tukey-dan-asumsi` (11.3) | Sumber: `MSP/Chapter 11.pdf` hlm. 29–34, `MSP/UAS MSP 2025.xlsx` Soal 2b, `MSP/CHAPTER 11 JUNA MANTAP.xlsx`
 - [ ] `msp` | `11-analisis-ragam` | `anova-dua-arah` (11.4) | Sumber: `MSP/Chapter 11.pdf` hlm. 35–48

@@ -1,0 +1,506 @@
+---
+title: "Uji kesamaan ragam (uji F dua ragam)"
+description: "Menguji apakah dua populasi independen memiliki ragam yang sama dengan statistik F = s1²/s2², dua derajat bebas, dan nilai kritis FL/FU, lengkap dengan contoh NYSE vs NASDAQ dan kaitan ke pilihan uji t pooled atau Welch."
+matkul: msp
+bab: 10
+urutan: 5
+ujian: uas
+gratis: false
+sumber:
+  - "Chapter 10.pdf hlm. 43–53, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+  - "Chapter10.ppt slide 43–53"
+  - "Pengujian Hipotesis.pptx slide 21 (Tim Pengajar Departemen Statistika UNPAD)"
+prasyarat: ["dua-rataan-ragam-tidak-diketahui", "konsep-dan-prosedur-pengujian"]
+estimasi_menit: 45
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah mempelajari halaman ini, kamu dapat menguasai empat keterampilan penting untuk ujian:
+
+- Menghitung **statistik uji $F = s_1^2/s_2^2$** dari dua sampel independen beserta **dua derajat bebasnya** (pembilang $n_1 - 1$ dan penyebut $n_2 - 1$), dan membacanya sebagai rasio keragaman, bukan rasio simpangan baku.
+- Menentukan **nilai kritis $F_U$ dan $F_L$** dari tabel $F$ untuk uji dua sisi maupun satu sisi, termasuk rumus kebalikan $F_L = 1/F_U^{*}$ dengan derajat bebas yang **ditukar**.
+- Menjalankan **uji kesamaan ragam** dengan prosedur 7 langkah untuk ketiga arah hipotesis, lengkap dengan *p-value*, dan menjaga konvensi penempatan populasi 1 dan 2 tetap konsisten dari hipotesis sampai kesimpulan.
+- Memakai hasil uji $F$ sebagai **cek awal** sebelum memilih jalur uji $t$ dua rataan di Subbab 10.2 (ragam gabungan/*pooled* atau ragam terpisah/Welch), tanpa menganggap gagal menolak $H_0$ sebagai bukti ragam populasi pasti sama.
+
+</TujuanBelajar>
+
+## Prasyarat
+
+Pastikan kamu sudah lancar menjalankan [Uji t dua rataan (ragam tidak diketahui)](./dua-rataan-ragam-tidak-diketahui), karena subbab ini menjawab pertanyaan yang di sana masih kamu putuskan berdasarkan dugaan: apakah ragam kedua populasi, $\sigma_1^2$ dan $\sigma_2^2$, dapat dianggap sama? Di Subbab 10.2 kamu memilih jalur *pooled* bila ragamnya dianggap sama dan jalur Welch bila tidak. Di sini kamu belajar menguji anggapan itu secara formal dengan data. Kamu juga perlu mengingat kerangka 7 langkah pengujian dari [Konsep dan prosedur pengujian hipotesis](../09-uji-hipotesis-satu-sampel/konsep-dan-prosedur-pengujian): rumuskan hipotesis, tetapkan $\alpha$, pilih statistik uji beserta alasannya, tentukan daerah kritis, hitung, putuskan, lalu simpulkan dalam konteks soal.
+
+## Gambaran dan intuisi
+
+Bayangkan dua lini pengisian botol di sebuah pabrik minuman. Keduanya sama-sama mengisi rata-rata $500$ mL, tetapi Lini A hasil isinya menyebar jauh dari target, sedangkan Lini B hasilnya rapat di sekitar $500$ mL. Rata-ratanya sama, tetapi **konsistensinya** berbeda. Bagi pabrik, perbedaan konsistensi itu sama pentingnya dengan perbedaan rata-rata: lini yang tidak konsisten menghasilkan lebih banyak botol yang kurang isi atau meluber.
+
+Pertanyaan penelitian di subbab ini adalah apakah keragaman dua populasi memang berbeda, atau perbedaan ragam sampel yang kamu amati, $s_1^2$ dan $s_2^2$, masih dapat dijelaskan oleh goyangan acak. Alat ujinya bukan selisih, melainkan **rasio** kedua ragam sampel. Kalau kedua populasi sebenarnya sama ragamnya, rasio itu diharapkan berada di sekitar angka $1$. Kalau rasionya terlalu jauh dari $1$ (terlalu besar atau terlalu kecil), kita mulai curiga ragam populasinya memang berbeda.
+
+<BahasaGampang judul="F adalah perbandingan keragaman, dan angka 1 adalah titik netralnya">
+
+Statistik $F = s_1^2/s_2^2$ menjawab pertanyaan sederhana: "ragam sampel 1 berapa kali ragam sampel 2?" Nilai $F = 1$ berarti kedua ragam sampel persis sama. Nilai $F = 4$ berarti ragam sampel 1 empat kali ragam sampel 2. Nilai $F = 0{,}25$ berarti ragam sampel 1 hanya seperempat ragam sampel 2 (atau, dibaca sebaliknya, ragam sampel 2 empat kali ragam sampel 1).
+
+Karena $F$ adalah rasio dua besaran positif, nilainya tidak pernah negatif dan kurvanya miring ke kanan: menumpuk di dekat nol lalu memanjang ke kanan. Bentuk miring inilah sebabnya uji dua sisi untuk $F$ membutuhkan **dua** batas kritis yang tidak simetris, $F_L$ di kiri dan $F_U$ di kanan, tidak seperti uji $Z$ atau $t$ yang batasnya simetris di sekitar nol.
+
+</BahasaGampang>
+
+<AlurVisual
+  judul="Alur Cepat Uji Kesamaan Ragam (Uji F)"
+  langkah={[
+    { label: "1. Cek Desain", judul: "Dua Populasi Independen", ringkas: "Dua sampel dari dua populasi berbeda yang saling bebas. Tetapkan label populasi 1 dan 2 secara tertulis dan jangan ditukar di tengah jalan.", warna: "sky" },
+    { label: "2. Hitung Rasio", judul: "F = s1 Kuadrat Dibagi s2 Kuadrat", ringkas: "Kuadratkan dulu simpangan baku menjadi ragam, baru bagi. Derajat bebas pembilang n1 - 1, penyebut n2 - 1.", warna: "teal" },
+    { label: "3. Bandingkan Batas", judul: "FL dan FU dari Tabel F", ringkas: "Dua sisi memakai dua batas (alpha/2 di tiap ekor). FL diperoleh sebagai kebalikan FU berbintang dengan derajat bebas ditukar.", warna: "emerald" },
+  ]}
+/>
+
+## Definisi formal
+
+<Definisi judul="Ragam populasi, ragam sampel, dan statistik uji F">
+
+Merujuk pada *Chapter 10.pdf* hlm. 43–44 dan *Pengujian Hipotesis.pptx* slide 21, misalkan dua sampel independen diambil dari dua populasi. Populasi 1 memiliki **ragam populasi** $\sigma_1^2$ dan populasi 2 memiliki ragam populasi $\sigma_2^2$. Dari sampel berukuran $n_1$ dan $n_2$ kita memperoleh **simpangan baku sampel** $s_1$ dan $s_2$, sehingga **ragam sampel** masing-masing adalah $s_1^2$ dan $s_2^2$.
+
+Tujuan uji ini adalah menentukan apakah dua populasi independen memiliki keragaman yang sama. Parameter yang diuji adalah perbandingan kedua ragam populasi, yang dapat ditulis sebagai selisih $\sigma_1^2 - \sigma_2^2$ (buku teks menulis $H_0: \sigma_1^2 - \sigma_2^2 = 0$ pada contohnya) atau sebagai rasio $\sigma_1^2/\sigma_2^2$ (dengan $H_0$ berarti rasio itu bernilai $1$). Kedua penulisan menyatakan hal yang sama: ragam kedua populasi sama.
+
+**Statistik uji $F$** adalah rasio kedua ragam sampel:
+
+$$F_{\text{hit}} = \frac{s_1^2}{s_2^2}.$$
+
+Statistik ini memiliki **dua derajat bebas**: derajat bebas **pembilang** sebesar $n_1 - 1$ (mengikuti ragam yang berada di pembilang) dan derajat bebas **penyebut** sebesar $n_2 - 1$ (mengikuti ragam yang berada di penyebut). Bila $H_0$ benar, $F_{\text{hit}}$ mengikuti distribusi $F$ dengan pasangan derajat bebas tersebut.
+
+Asumsi yang dipakai sumber:
+
+- Kedua sampel diambil secara **acak dan saling bebas** dari dua populasi yang berbeda (bukan unit yang sama diukur dua kali).
+- Uji $F$ untuk ragam diturunkan untuk populasi yang **berdistribusi normal**. Syarat ini lebih menentukan di sini daripada pada uji rataan: uji $F$ dua ragam dikenal peka terhadap pelanggaran normalitas, sehingga kesimpulan uji $F$ pada data yang sangat miring atau penuh pencilan perlu dibaca dengan hati-hati. Halaman sumber di subbab ini tidak membahas uji alternatif untuk keadaan tidak normal, jadi halaman ini membatasi diri pada prosedur $F$ klasik tersebut.
+
+</Definisi>
+
+<KamusSimbol judul="Simbol-simbol kunci pada uji kesamaan ragam">
+
+<TabelGeser judul="Daftar simbol uji kesamaan ragam">
+
+| Simbol | Arti dalam bahasa biasa | Contoh angka pada NYSE vs NASDAQ (Contoh 2) |
+| --- | --- | --- |
+| $\sigma_1^2$, $\sigma_2^2$ | Ragam populasi 1 dan populasi 2 (parameter) | Ragam *dividend yield* sebenarnya |
+| $s_1$, $s_2$ | Simpangan baku sampel 1 dan sampel 2 | $1{,}30$ dan $1{,}16$ |
+| $s_1^2$, $s_2^2$ | Ragam sampel 1 dan sampel 2 | $1{,}69$ dan $1{,}3456$ |
+| $n_1$, $n_2$ | Ukuran sampel 1 dan sampel 2 | $21$ saham NYSE dan $25$ saham NASDAQ |
+| $F_{\text{hit}} = s_1^2/s_2^2$ | Rasio ragam sampel 1 terhadap ragam sampel 2 | $1{,}69/1{,}3456 \approx 1{,}2559$ |
+| $n_1 - 1$ | Derajat bebas pembilang (kolom pada tabel $F$) | $20$ |
+| $n_2 - 1$ | Derajat bebas penyebut (baris pada tabel $F$) | $24$ |
+| $F_U$ | Batas kritis atas dari tabel $F$ | $2{,}3273$ (sumber: $2{,}33$) |
+| $F_L$ | Batas kritis bawah, kebalikan dari $F_U^{*}$ berderajat bebas tertukar | $0{,}4154$ (sumber: $0{,}41$) |
+
+</TabelGeser>
+
+</KamusSimbol>
+
+<Catatan judul="Jembatan konvensi: label tetap (Chapter 10) vs ragam lebih besar di atas (slide UNPAD)">
+
+Ada dua cara menulis statistik $F$ yang sama-sama benar asal dipakai konsisten, dan sumber subbab ini memuat keduanya.
+
+**Konvensi label tetap** (*Chapter 10.pdf* hlm. 44–48): populasi 1 selalu di pembilang dan populasi 2 selalu di penyebut, mengikuti label yang kamu tetapkan di awal. Nilai $F_{\text{hit}}$ boleh lebih besar atau lebih kecil dari $1$. Uji dua sisi memakai dua batas, $F_L$ dan $F_U$, masing-masing seluas $\alpha/2$. Halaman ini memakai konvensi ini sebagai jalur utama karena arah hipotesis satu sisi (misalnya "mesin baru lebih konsisten", $\sigma_1^2 < \sigma_2^2$) terbaca apa adanya.
+
+**Konvensi ragam lebih besar di atas** (*Pengujian Hipotesis.pptx* slide 21): ragam sampel yang lebih besar selalu ditaruh di pembilang, sehingga $F_{\text{hit}} \ge 1$ dan uji dua sisi cukup memakai satu batas atas. Konvensi ini melipat kedua ekor menjadi satu, jadi batas atasnya harus dibaca pada peluang ekor yang sesuai dengan taraf dua sisi yang kamu inginkan, dan pasangan derajat bebasnya mengikuti urutan terbalik itu (pembilang = kelompok berragam lebih besar). Membalik $F$ tanpa ikut membalik pasangan derajat bebas dan batas kritisnya adalah kesalahan yang mengubah keputusan.
+
+Kedua konvensi memberi keputusan yang sama bila diterapkan dengan benar, seperti dicek pada Contoh 2. Yang dilarang adalah mencampurnya: misalnya menghitung $F$ dengan label tetap lalu membandingkannya dengan satu batas atas saja.
+
+</Catatan>
+
+## Rumus
+
+<Rumus judul="Statistik uji F dan cara membaca tabel F" latex={'F_{\\text{hit}} = \\frac{s_1^2}{s_2^2}, \\qquad \\text{db}_{\\text{pembilang}} = n_1 - 1, \\qquad \\text{db}_{\\text{penyebut}} = n_2 - 1'}>
+
+$$F_{\text{hit}} = \frac{s_1^2}{s_2^2}, \qquad \text{db}_{\text{pembilang}} = n_1 - 1, \qquad \text{db}_{\text{penyebut}} = n_2 - 1$$
+
+**Terjemahan lisan dan arti setiap simbol** (*Chapter 10.pdf* hlm. 44–45):
+
+- **Pembilang $s_1^2$:** ragam sampel populasi 1, yaitu kuadrat simpangan baku sampelnya. Statistik $F$ membandingkan **ragam**, bukan simpangan baku, jadi langkah pertama selalu menguadratkan $s$ menjadi $s^2$.
+- **Penyebut $s_2^2$:** ragam sampel populasi 2. Rasio $s_1^2/s_2^2$ bernilai $1$ bila kedua ragam sampel sama, lebih dari $1$ bila sampel 1 lebih menyebar, dan kurang dari $1$ bila sampel 1 lebih rapat.
+- **Dua derajat bebas:** tidak seperti uji $t$ yang hanya punya satu derajat bebas, distribusi $F$ ditentukan oleh **pasangan** derajat bebas. Derajat bebas pembilang mengikuti kelompok di pembilang ($n_1 - 1$) dan derajat bebas penyebut mengikuti kelompok di penyebut ($n_2 - 1$). Menukar urutan kedua derajat bebas ini menghasilkan distribusi $F$ yang berbeda.
+- **Cara membaca tabel $F$:** nilai kritis dicari dari tabel $F$ dengan derajat bebas pembilang menentukan **kolom** dan derajat bebas penyebut menentukan **baris**. Perhatikan juga peluang ekor yang dipakai tabelmu (kebanyakan tabel $F$ disusun untuk ekor kanan), karena batas bawah uji dua sisi tidak dibaca langsung dari tabel yang sama, melainkan dihitung dengan rumus kebalikan di bawah.
+
+</Rumus>
+
+<Rumus judul="Nilai kritis FU dan FL (rumus kebalikan dengan derajat bebas ditukar)" latex={'F_U = F_{\\alpha/2;\\, n_1 - 1,\\, n_2 - 1}, \\qquad F_L = \\frac{1}{F_U^{*}}, \\qquad F_U^{*} = F_{\\alpha/2;\\, n_2 - 1,\\, n_1 - 1}'}>
+
+$$F_U = F_{\alpha/2;\, n_1 - 1,\, n_2 - 1}, \qquad F_L = \frac{1}{F_U^{*}}, \qquad F_U^{*} = F_{\alpha/2;\, n_2 - 1,\, n_1 - 1}$$
+
+**Terjemahan lisan dan arti setiap simbol** (*Chapter 10.pdf* hlm. 48):
+
+- **Batas atas $F_U$:** dibaca dari tabel $F$ pada peluang ekor kanan $\alpha/2$ (untuk uji dua sisi) dengan derajat bebas pembilang $n_1 - 1$ dan penyebut $n_2 - 1$, persis mengikuti urutan $F_{\text{hit}} = s_1^2/s_2^2$.
+- **Batas bawah $F_L$:** tabel $F$ umumnya hanya menyediakan ekor kanan, jadi batas bawah diperoleh secara tidak langsung. Caranya: baca dulu $F_U^{*}$ dari tabel dengan derajat bebas **ditukar** (pembilang $n_2 - 1$, penyebut $n_1 - 1$), lalu ambil kebalikannya, $F_L = 1/F_U^{*}$. Penukaran ini masuk akal karena $1/F$ dengan derajat bebas tertukar berdistribusi $F$ pula: membalik rasio sama dengan menukar peran kedua populasi.
+- **Untuk uji satu sisi**, peluang ekornya adalah $\alpha$ penuh (bukan $\alpha/2$): ekor kanan memakai $F_U = F_{\alpha;\, n_1 - 1,\, n_2 - 1}$ dan ekor kiri memakai $F_L = F_{1 - \alpha;\, n_1 - 1,\, n_2 - 1}$, yang dengan rumus kebalikan sama dengan $1/F_{\alpha;\, n_2 - 1,\, n_1 - 1}$.
+
+Nilai tabel di halaman ini dihitung dengan scipy lalu dicocokkan dengan tabel dosen. Bila keduanya berbeda karena pembulatan tabel, nilai tabel dosen ditampilkan berdampingan dan keputusan diperiksa terhadap keduanya.
+
+</Rumus>
+
+<KapanDipakai judul="Tiga arah hipotesis dan wilayah kritik (Chapter 10.pdf hlm. 43 dan 46–47)">
+
+Tulis hipotesis selalu dalam bahasa $\sigma_1^2$ dan $\sigma_2^2$ setelah label populasi 1 dan populasi 2 ditetapkan:
+
+- **Ekor kiri (*lower-tail*):** $H_0: \sigma_1^2 \ge \sigma_2^2$ vs. $H_1: \sigma_1^2 < \sigma_2^2$ $\implies$ **tolak $H_0$** bila $F_{\text{hit}} < F_L$ (seluruh $\alpha$ di ekor kiri). Kata kunci soal: "lebih konsisten", "lebih rapat", "ragamnya lebih kecil" untuk populasi 1.
+- **Ekor kanan (*upper-tail*):** $H_0: \sigma_1^2 \le \sigma_2^2$ vs. $H_1: \sigma_1^2 > \sigma_2^2$ $\implies$ **tolak $H_0$** bila $F_{\text{hit}} > F_U$ (seluruh $\alpha$ di ekor kanan). Kata kunci soal: "lebih menyebar", "lebih bervariasi", "ragamnya lebih besar" untuk populasi 1.
+- **Dua sisi (*two-tail*):** $H_0: \sigma_1^2 = \sigma_2^2$ vs. $H_1: \sigma_1^2 \neq \sigma_2^2$ $\implies$ **tolak $H_0$** bila $F_{\text{hit}} < F_L$ atau $F_{\text{hit}} > F_U$ (masing-masing seluas $\alpha/2$). Kata kunci soal: "apakah berbeda", "apakah sama" tanpa menyebut arah.
+
+*P-value* untuk uji $F$ dibaca dari distribusi $F$ yang sama: ekor kanan memakai $P(F > F_{\text{hit}})$, ekor kiri memakai $P(F < F_{\text{hit}})$, dan dua sisi pada halaman ini memakai dua kali peluang ekor yang lebih kecil, $2 \times \min\{P(F < F_{\text{hit}}), P(F > F_{\text{hit}})\}$, karena kurva $F$ tidak simetris sehingga "dua sisi" tidak berarti menggandakan satu ekor yang tetap. Tolak $H_0$ bila *p-value* $< \alpha$.
+
+</KapanDipakai>
+
+<Catatan judul="Cara cek cepat di Microsoft Excel">
+
+Kamu bisa mengecek hitungan manualmu di Excel tanpa mengubah prosedur di atas:
+
+- Batas atas dari tabel $F$: `=F.INV.RT(alpha/2, n1-1, n2-1)` untuk uji dua sisi (ganti `alpha/2` dengan `alpha` untuk uji satu sisi ekor kanan). Batas bawah: `=F.INV(alpha/2, n1-1, n2-1)`, yang hasilnya sama dengan `=1/F.INV.RT(alpha/2, n2-1, n1-1)` (perhatikan derajat bebasnya tertukar pada bentuk kebalikan).
+- *P-value* ekor kanan dari statistik uji: `=F.DIST.RT(Fhit, n1-1, n2-1)`. *P-value* ekor kiri: `=F.DIST(Fhit, n1-1, n2-1, TRUE)`. *P-value* dua sisi dengan cara halaman ini: `=2*MIN(F.DIST(Fhit, n1-1, n2-1, TRUE), F.DIST.RT(Fhit, n1-1, n2-1))`.
+- Fungsi `=F.TEST(array1, array2)` mengembalikan *p-value* dua sisi uji $F$ langsung dari data mentah kedua sampel. Fungsi ini menaruh ragam yang lebih besar di pembilang secara internal, jadi cocokkan dulu arah dan pasangan derajat bebasnya sebelum membandingkan hasilnya dengan hitungan label tetapmu.
+
+</Catatan>
+
+<Gambar
+  src="/materi-berbayar/msp/uji-f-dua-ragam-dua-sisi.png"
+  alt="Dua panel kurva distribusi F untuk Contoh 1 dua lini pengisian (dua sisi, tolak H0) dan Contoh 2 NYSE vs NASDAQ (dua sisi, gagal menolak H0)"
+  width={1760}
+  height={696}
+  caption="Visualisasi keputusan uji F dua sisi: Contoh 1 dua lini pengisian (kiri, F = 4,000 melewati FU = 3,717 sehingga tolak H0) dan Contoh 2 NYSE vs NASDAQ (kanan, F = 1,256 di antara FL = 0,415 dan FU = 2,327 sehingga gagal menolak H0). Perhatikan kurva F miring ke kanan dan kedua batasnya tidak simetris terhadap angka 1."
+/>
+
+
+## Prosedur langkah demi langkah
+
+Ikuti **7 langkah baku MSP** berikut untuk setiap soal uji kesamaan ragam.
+
+1. **Rumuskan $H_0$ dan $H_1$ dalam bahasa $\sigma_1^2$ dan $\sigma_2^2$.** Tetapkan dulu label populasi 1 dan populasi 2 secara tertulis, lalu terjemahkan kata kunci soal menjadi arah uji: "berbeda" berarti dua sisi, "lebih menyebar" atau "ragamnya lebih besar" (untuk populasi 1) berarti ekor kanan, "lebih konsisten" atau "ragamnya lebih kecil" (untuk populasi 1) berarti ekor kiri.
+2. **Tetapkan taraf nyata $\alpha$**, bersama ukuran sampel $n_1$ dan $n_2$ serta simpangan baku sampel $s_1$ dan $s_2$ (atau ragam sampelnya bila soal sudah memberi $s_1^2$ dan $s_2^2$).
+3. **Pilih statistik uji dan alasannya.** Nyatakan bahwa kamu memakai **uji $F$ dua ragam** karena dua sampel berasal dari dua populasi berbeda yang saling bebas dan yang diuji adalah kesamaan ragam $\sigma_1^2 = \sigma_2^2$. Sebutkan pasangan derajat bebasnya: pembilang $n_1 - 1$ dan penyebut $n_2 - 1$.
+4. **Tentukan daerah kritis dan nilai kritis.** Gambarkan sketsa kurva $F$ yang miring ke kanan, arsir daerah penolakan seluas $\alpha$ (satu sisi) atau $\alpha/2$ di tiap ekor (dua sisi), lalu baca batasnya dari tabel $F$: $F_U$ langsung dari tabel (kolom = derajat bebas pembilang, baris = derajat bebas penyebut) dan $F_L$ sebagai kebalikan $F_U^{*}$ dengan derajat bebas ditukar.
+5. **Hitung statistik uji dengan substitusi lengkap.** Susun tabel $n$, $s$, $s^2$, dan derajat bebas untuk kedua kelompok, kuadratkan simpangan baku menjadi ragam terlebih dahulu, lalu bagi $s_1^2$ dengan $s_2^2$. Tulis satu transformasi per baris dan simpan presisi penuh sampai langkah terakhir.
+6. **Ambil keputusan statistik.** Bandingkan $F_{\text{hit}}$ dengan batas kritisnya (tolak $H_0$ bila $F_{\text{hit}} < F_L$ atau $F_{\text{hit}} > F_U$ sesuai arah uji), atau bandingkan *p-value* dengan $\alpha$ (tolak $H_0$ bila *p-value* $< \alpha$).
+7. **Tulis kesimpulan dalam konteks masalah.** Terjemahkan keputusan ke bahasa soal dengan menyebut kedua populasi, arah perbandingan ragam, dan taraf nyata (misalnya: "Pada taraf nyata $5\%$, belum terdapat cukup bukti bahwa ragam *dividend yield* NYSE dan NASDAQ berbeda"). Bila uji $F$ ini dipakai sebagai cek awal untuk uji rataan, sebutkan jalur berikutnya (*pooled* atau Welch) beserta alasannya.
+
+
+## Contoh soal
+
+<Gambar
+  src="/materi-berbayar/msp/uji-f-dua-ragam-ekor-kiri-ujian.png"
+  alt="Dua panel kurva distribusi F: Contoh 3 mesin baru vs lama uji ekor kiri (tolak H0) dan Contoh 4 ujian uji F dua sisi (gagal menolak H0 ragam)"
+  width={1760}
+  height={696}
+  caption="Kiri: Contoh 3 menolak H0 ekor kiri (F = 0,360 di bawah FL = 0,471) sehingga mesin baru terbukti lebih konsisten. Kanan: Contoh 4 gagal menolak H0 kesamaan ragam (F = 1,440 di antara 0,396 dan 2,526) sehingga jalur pooled t di Subbab 10.2 layak dilanjutkan, dengan catatan gagal menolak bukan bukti kesamaan."
+/>
+
+<Contoh judul="Dua lini pengisian: apakah konsistensi isi kedua lini berbeda? (dua sisi)" tingkat="mudah" id="ex-msp-10-05-001" hasil="4.0000" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+*Sumber: Adaptasi (angka buatan untuk latihan terpandu dengan struktur yang sama seperti contoh sumber).*
+
+**Diketahui.** Dua lini pengisian botol diperiksa konsistensi isinya. Dari $11$ botol Lini A (populasi 1) diperoleh simpangan baku isi $s_1 = 2{,}00$ mL. Dari $11$ botol Lini B (populasi 2) diperoleh simpangan baku isi $s_2 = 1{,}00$ mL. Label ditetapkan sebagai populasi 1 = Lini A dan populasi 2 = Lini B:
+
+| Kelompok | $n$ (botol) | $s$ (mL) | $s^2$ (mL²) | Derajat bebas |
+| :--- | :---: | :---: | :---: | :---: |
+| Lini A (1) | $11$ | $2{,}00$ | $4{,}00$ | $10$ (pembilang) |
+| Lini B (2) | $11$ | $1{,}00$ | $1{,}00$ | $10$ (penyebut) |
+
+**Ditanya.** Pada taraf nyata $\alpha = 0{,}05$, apakah ragam isi kedua lini berbeda? (Batas kritis dua sisi dari tabel $F$: $F_U = F_{0{,}025;\, 10,\, 10} = 3{,}7168$ dan $F_L = 0{,}2690$.)
+
+</Langkah>
+<Langkah judul="Langkah 1 · Rumuskan hipotesis dan wilayah kritik">
+
+Karena soal menanyakan *"apakah berbeda"* tanpa menyebut lini mana yang lebih menyebar, kita gunakan **uji dua sisi**:
+
+$$H_0: \sigma_1^2 = \sigma_2^2 \qquad \text{vs.} \qquad H_1: \sigma_1^2 \neq \sigma_2^2.$$
+
+Kedua lini mengisi botol yang berbeda dan pemeriksaannya bebas satu sama lain, jadi kedua sampel independen. Karena yang diuji adalah kesamaan ragam dua populasi, kita memakai **uji $F$** dengan derajat bebas pembilang $n_1 - 1 = 10$ dan penyebut $n_2 - 1 = 10$. Untuk uji dua sisi pada $\alpha = 0{,}05$ ($\alpha/2 = 0{,}025$ di setiap ekor), batas atasnya dibaca langsung dari tabel $F$:
+
+$$F_U = F_{0{,}025;\, 10,\, 10} = 3{,}7168.$$
+
+Batas bawahnya diperoleh sebagai kebalikan dengan derajat bebas ditukar. Karena kedua derajat bebas sama ($10$ dan $10$), penukaran tidak mengubah nilai tabelnya:
+
+$$F_L = \frac{1}{F_{0{,}025;\, 10,\, 10}} = \frac{1}{3{,}7168} \approx 0{,}2690.$$
+
+Aturan keputusan: **tolak $H_0$** jika $F_{\text{hit}} < 0{,}2690$ atau $F_{\text{hit}} > 3{,}7168$.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung statistik uji F dan simpulkan">
+
+Kuadratkan dulu simpangan baku menjadi ragam (sudah tersedia pada tabel Diketahui), lalu bagi ragam Lini A dengan ragam Lini B:
+
+$$F_{\text{hit}} = \frac{s_1^2}{s_2^2} = \frac{4{,}00}{1{,}00} = \boxed{4{,}0000}.$$
+
+**Cek.** *P-value* dua sisi adalah $2 \times P(F > 4{,}0000) \approx 0{,}0392 < 0{,}05$, sejalan dengan keputusan dari batas kritis. Perhatikan jebakan yang dihindari di sini: rasio simpangan bakunya adalah $2{,}00/1{,}00 = 2{,}00$, yang masih berada di dalam daerah terima dan akan menghasilkan keputusan yang keliru. Statistik $F$ selalu memakai **ragam** ($s^2$), bukan simpangan baku ($s$).
+
+**Jawaban akhir.** Karena $F_{\text{hit}} = \mathbf{4{,}0000} > F_U = 3{,}7168$, maka **tolak $H_0$** pada $\alpha = 0{,}05$. Terdapat cukup bukti statistik bahwa ragam isi Lini A dan Lini B berbeda, dengan Lini A lebih menyebar (ragam sampelnya empat kali ragam sampel Lini B).
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="NYSE vs NASDAQ: apakah ragam dividend yield kedua bursa berbeda? (dua sisi)" tingkat="sedang" id="ex-msp-10-05-002" hasil="1.2559" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+*Sumber: Chapter 10.pdf hlm. 49–51 (Statistics for Managers Using Microsoft Excel, 5e).*
+
+**Diketahui.** Seorang analis keuangan ingin membandingkan *dividend yield* saham yang terdaftar di NYSE dan NASDAQ. Data ringkas kedua sampel adalah:
+
+| Kelompok | $n$ (saham) | Rata-rata | $s$ | $s^2$ | Derajat bebas |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| NYSE (1) | $21$ | $3{,}27$ | $1{,}30$ | $1{,}6900$ | $20$ (pembilang) |
+| NASDAQ (2) | $25$ | $2{,}53$ | $1{,}16$ | $1{,}3456$ | $24$ (penyebut) |
+
+Label ditetapkan sebagai populasi 1 = NYSE dan populasi 2 = NASDAQ. Rata-rata kedua sampel dicantumkan sebagai konteks data, tetapi yang diuji pada contoh ini adalah **ragamnya**, bukan rata-ratanya.
+
+**Ditanya.** Pada taraf nyata $\alpha = 0{,}05$, apakah terdapat perbedaan ragam *dividend yield* antara NYSE dan NASDAQ? (Buku teks membaca $F_U = F_{0{,}025;\, 20,\, 24} = 2{,}33$ dan $F_L = 1/F_{0{,}025;\, 24,\, 20} = 0{,}41$.)
+
+</Langkah>
+<Langkah judul="Langkah 1 · Rumuskan hipotesis dan wilayah kritik">
+
+Pertanyaan *"apakah terdapat perbedaan ragam"* tidak menyebut bursa mana yang lebih menyebar, jadi kita gunakan **uji dua sisi**. Buku teks menulisnya dalam bentuk selisih:
+
+$$H_0: \sigma_1^2 - \sigma_2^2 = 0 \qquad \text{vs.} \qquad H_1: \sigma_1^2 - \sigma_2^2 \neq 0,$$
+
+yang setara dengan $H_0: \sigma_1^2 = \sigma_2^2$ melawan $H_1: \sigma_1^2 \neq \sigma_2^2$.
+
+Saham NYSE dan NASDAQ adalah dua kelompok saham yang berbeda, sehingga kedua sampel independen. Karena yang diuji adalah kesamaan ragam, kita memakai **uji $F$** dengan derajat bebas pembilang $n_1 - 1 = 21 - 1 = 20$ dan penyebut $n_2 - 1 = 25 - 1 = 24$. Batas atasnya dibaca dari tabel $F$ (kolom $20$, baris $24$):
+
+$$F_U = F_{0{,}025;\, 20,\, 24} = 2{,}33 \quad \text{(tabel dosen; scipy: } 2{,}3273\text{)}.$$
+
+Batas bawahnya memakai rumus kebalikan dengan derajat bebas **ditukar** (pembilang $24$, penyebut $20$):
+
+$$
+\begin{aligned}
+F_U^{*} &= F_{0{,}025;\, 24,\, 20} = 2{,}4076, \\
+F_L &= \frac{1}{F_U^{*}} = \frac{1}{2{,}4076} \approx 0{,}4154 \quad \text{(tabel dosen: } 0{,}41\text{)}.
+\end{aligned}
+$$
+
+Aturan keputusan: **tolak $H_0$** jika $F_{\text{hit}} < 0{,}4154$ atau $F_{\text{hit}} > 2{,}3273$.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung statistik uji F dan simpulkan">
+
+Kuadratkan simpangan baku kedua sampel menjadi ragam, lalu bagi ragam NYSE dengan ragam NASDAQ:
+
+$$
+\begin{aligned}
+s_1^2 &= (1{,}30)^2 = 1{,}6900, \\
+s_2^2 &= (1{,}16)^2 = 1{,}3456, \\
+F_{\text{hit}} &= \frac{s_1^2}{s_2^2} = \frac{1{,}6900}{1{,}3456} \approx \boxed{1{,}2559}.
+\end{aligned}
+$$
+
+Buku teks memperoleh $F_{\text{hit}} \approx 1{,}256$ dengan pembulatan yang sama.
+
+**Cek.** *P-value* dua sisi adalah $2 \times P(F > 1{,}2559) \approx 0{,}5888 > 0{,}05$, sejalan dengan keputusan dari batas kritis. Dengan konvensi ragam lebih besar di atas (slide UNPAD), nilai $F$ yang sama ($1{,}2559$, karena ragam NYSE memang lebih besar) dibandingkan dengan batas ekor atas $F_{0{,}05;\, 20,\, 24} = 2{,}0267$ dan tetap tidak terlampaui, sehingga keputusannya identik. Perbedaan kecil antara $F_L$ tabel dosen ($0{,}41$) dan hasil scipy ($0{,}4154$) berasal dari pembulatan tabel dan tidak mengubah keputusan karena $F_{\text{hit}}$ jauh dari kedua batas.
+
+**Jawaban akhir.** Karena $F_L = 0{,}4154 < F_{\text{hit}} = \mathbf{1{,}2559} < F_U = 2{,}3273$, maka **gagal menolak $H_0$** pada $\alpha = 0{,}05$. Belum terdapat cukup bukti statistik bahwa ragam *dividend yield* NYSE dan NASDAQ berbeda. Perhatikan bahasanya: gagal menolak bukan berarti kedua ragam terbukti sama, melainkan rasio ragam sampel sebesar $1{,}26$ kali masih dapat dijelaskan oleh goyangan acak.
+
+</Langkah>
+</Contoh>
+
+
+<Contoh judul="Mesin baru vs mesin lama: apakah mesin baru lebih konsisten? (ekor kiri)" tingkat="sedang" id="ex-msp-10-05-003" hasil="0.3600" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+*Sumber: Adaptasi (angka buatan untuk melatih uji satu sisi ekor kiri dengan $F_{\text{hit}} < 1$).*
+
+**Diketahui.** Sebuah pabrik memasang mesin pengisi baru dan ingin memeriksa apakah mesin baru lebih konsisten daripada mesin lama. Dari $21$ botol mesin baru (populasi 1) diperoleh simpangan baku isi $s_1 = 1{,}20$ mL. Dari $21$ botol mesin lama (populasi 2) diperoleh simpangan baku isi $s_2 = 2{,}00$ mL. Label ditetapkan sebagai populasi 1 = mesin baru dan populasi 2 = mesin lama:
+
+| Kelompok | $n$ (botol) | $s$ (mL) | $s^2$ (mL²) | Derajat bebas |
+| :--- | :---: | :---: | :---: | :---: |
+| Mesin baru (1) | $21$ | $1{,}20$ | $1{,}44$ | $20$ (pembilang) |
+| Mesin lama (2) | $21$ | $2{,}00$ | $4{,}00$ | $20$ (penyebut) |
+
+**Ditanya.** Pada taraf nyata $\alpha = 0{,}05$, ujilah dugaan bahwa mesin baru **lebih konsisten** (ragamnya lebih kecil) daripada mesin lama! (Batas kritis ekor kiri dari tabel $F$: $F_L = F_{0{,}05;\, 20,\, 20} = 0{,}4708$.)
+
+</Langkah>
+<Langkah judul="Langkah 1 · Rumuskan hipotesis ekor kiri dan wilayah kritik">
+
+Dugaan "mesin baru lebih konsisten" dengan label populasi 1 = mesin baru berarti ragam populasi 1 lebih kecil, sehingga ujinya adalah **ekor kiri**:
+
+$$H_0: \sigma_1^2 \ge \sigma_2^2 \qquad \text{vs.} \qquad H_1: \sigma_1^2 < \sigma_2^2.$$
+
+Botol dari kedua mesin adalah unit yang berbeda, sehingga kedua sampel independen. Karena yang diuji adalah perbandingan ragam, kita memakai **uji $F$** dengan derajat bebas pembilang $n_1 - 1 = 20$ dan penyebut $n_2 - 1 = 20$. Seluruh taraf nyata $\alpha = 0{,}05$ diletakkan di ekor kiri, sehingga batas kritisnya adalah:
+
+$$F_L = F_{0{,}05;\, 20,\, 20} = 0{,}4708.$$
+
+Aturan keputusan: **tolak $H_0$** jika $F_{\text{hit}} < 0{,}4708$. Perhatikan bahwa pada uji satu sisi peluang ekornya adalah $\alpha$ penuh ($0{,}05$), bukan $\alpha/2$.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung statistik uji F dan simpulkan">
+
+Kuadratkan simpangan baku kedua sampel menjadi ragam, lalu bagi ragam mesin baru dengan ragam mesin lama:
+
+$$
+\begin{aligned}
+s_1^2 &= (1{,}20)^2 = 1{,}44, \\
+s_2^2 &= (2{,}00)^2 = 4{,}00, \\
+F_{\text{hit}} &= \frac{s_1^2}{s_2^2} = \frac{1{,}44}{4{,}00} = \boxed{0{,}3600}.
+\end{aligned}
+$$
+
+**Cek.** *P-value* ekor kiri adalah $P(F < 0{,}3600) \approx 0{,}0135 < 0{,}05$, sejalan dengan keputusan dari batas kritis. Nilai $F_{\text{hit}} < 1$ di sini bukan kesalahan hitung: nilai itu muncul karena ragam pembilang (mesin baru) memang lebih kecil daripada ragam penyebut (mesin lama), persis seperti dugaan yang sedang diuji. Bila label kedua populasi ditukar, nilai $F$ akan menjadi kebalikannya, $1/0{,}3600 \approx 2{,}7778$, dan hipotesisnya pun harus ditukar menjadi ekor kanan agar keputusannya tetap sama.
+
+**Jawaban akhir.** Karena $F_{\text{hit}} = \mathbf{0{,}3600} < F_L = 0{,}4708$, maka **tolak $H_0$** pada $\alpha = 0{,}05$. Terdapat cukup bukti statistik bahwa ragam isi mesin baru lebih kecil daripada mesin lama, jadi mesin baru memang lebih konsisten.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Ujian: uji F sebagai cek awal, lalu uji t pooled untuk rataan" tingkat="ujian" id="ex-msp-10-05-004" hasil="1.4400" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+*Sumber: Adaptasi (angka buatan bergaya soal ujian untuk menguji kaitan uji F di subbab ini dengan pilihan jalur pooled vs Welch di Subbab 10.2).*
+
+**Diketahui.** Dua metode pelatihan dibandingkan skor akhirnya. Metode A (populasi 1) diikuti $20$ peserta dengan rata-rata skor $\bar{x}_1 = 108$ dan simpangan baku $s_1 = 12$. Metode B (populasi 2) diikuti $20$ peserta lain dengan rata-rata skor $\bar{x}_2 = 100$ dan simpangan baku $s_2 = 10$:
+
+| Kelompok | $n$ (peserta) | $\bar{x}$ | $s$ | $s^2$ | Derajat bebas $F$ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Metode A (1) | $20$ | $108$ | $12$ | $144$ | $19$ (pembilang) |
+| Metode B (2) | $20$ | $100$ | $10$ | $100$ | $19$ (penyebut) |
+
+**Ditanya.** **Bagian (a):** pada taraf nyata $\alpha = 0{,}05$, ujilah apakah ragam skor kedua metode berbeda (dua sisi; batas kritis $F_U = 2{,}5265$ dan $F_L = 0{,}3958$). **Bagian (b):** berdasarkan Bagian (a), pilih jalur uji $t$ dua rataan yang sesuai dari Subbab 10.2, lalu ujilah apakah rata-rata skor kedua metode berbeda pada $\alpha = 0{,}05$ dua sisi (batas kritis $t$ yang relevan akan ditentukan pada Langkah 2).
+
+</Langkah>
+<Langkah judul="Langkah 1 · Bagian (a): uji F dua sisi untuk kesamaan ragam">
+
+Pertanyaan Bagian (a) menanyakan *"apakah ragam berbeda"* tanpa arah, jadi kita gunakan **uji dua sisi**:
+
+$$H_0: \sigma_1^2 = \sigma_2^2 \qquad \text{vs.} \qquad H_1: \sigma_1^2 \neq \sigma_2^2.$$
+
+Peserta kedua metode adalah orang yang berbeda, sehingga kedua sampel independen. Statistik uji $F$ dengan derajat bebas pembilang $19$ dan penyebut $19$ adalah:
+
+$$
+\begin{aligned}
+s_1^2 &= (12)^2 = 144, \\
+s_2^2 &= (10)^2 = 100, \\
+F_{\text{hit}} &= \frac{s_1^2}{s_2^2} = \frac{144}{100} = \boxed{1{,}4400}.
+\end{aligned}
+$$
+
+Batas kritis dua sisi pada $\alpha = 0{,}05$ adalah $F_U = F_{0{,}025;\, 19,\, 19} = 2{,}5265$ dan $F_L = 1/F_{0{,}025;\, 19,\, 19} = 0{,}3958$ (kedua derajat bebas sama, jadi penukaran tidak mengubah nilai tabel). Karena $0{,}3958 < 1{,}4400 < 2{,}5265$ (*p-value* dua sisi $\approx 0{,}4341 > 0{,}05$), keputusan Bagian (a) adalah **gagal menolak $H_0$**: data masih sejalan dengan anggapan ragam kedua populasi sama, sehingga jalur **ragam gabungan (*pooled*)** di Subbab 10.2 layak dilanjutkan. Catat batas tafsirnya: gagal menolak berarti bukti perbedaan ragam belum cukup, bukan berarti $\sigma_1^2$ terbukti sama dengan $\sigma_2^2$.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Bagian (b): uji t pooled untuk selisih rataan">
+
+Karena Bagian (a) tidak menolak kesamaan ragam, kita lanjutkan dengan **uji $t$ ragam gabungan** dari Subbab 10.2 untuk $H_0: \mu_1 - \mu_2 = 0$ melawan $H_1: \mu_1 - \mu_2 \neq 0$. Ragam gabungannya adalah:
+
+$$
+\begin{aligned}
+s_p^2 &= \frac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2} = \frac{19(144) + 19(100)}{38} = \frac{4636}{38} = 122, \\
+s_p &= \sqrt{122} \approx 11{,}0454.
+\end{aligned}
+$$
+
+Galat baku selisih rataan dan statistik ujinya adalah:
+
+$$
+\begin{aligned}
+\text{SE}_{\text{pooled}} &= s_p\sqrt{\frac{1}{n_1} + \frac{1}{n_2}} = 11{,}0454\sqrt{\frac{1}{20} + \frac{1}{20}} \approx 3{,}4928, \\
+t_{\text{hit}} &= \frac{(\bar{x}_1 - \bar{x}_2) - 0}{\text{SE}_{\text{pooled}}} = \frac{108 - 100}{3{,}4928} \approx 2{,}2904.
+\end{aligned}
+$$
+
+Derajat bebasnya $n_1 + n_2 - 2 = 38$, sehingga batas kritis dua sisi pada $\alpha = 0{,}05$ adalah $t_{0{,}025;\, 38} = 2{,}0244$. Karena $|t_{\text{hit}}| = 2{,}2904 > 2{,}0244$ (*p-value* dua sisi $\approx 0{,}0276 < 0{,}05$), keputusan Bagian (b) adalah **tolak $H_0$** untuk rataan.
+
+</Langkah>
+<Langkah judul="Langkah 3 · Cek jalur Welch, bedah batas tafsir, dan simpulkan">
+
+**Cek.** Seandainya kamu tidak mengasumsikan ragam sama (jalur Welch di Subbab 10.2), galat bakunya adalah $\sqrt{144/20 + 100/20} = \sqrt{12{,}2} \approx 3{,}4928$ dan statistik ujinya sama persis, $t_{\text{Welch}} \approx 2{,}2904$, karena $n_1 = n_2$ membuat kedua galat baku berimpit. Derajat bebas efektif Welch–Satterthwaite adalah $\text{db}_{\text{eff}} \approx 36{,}80 \to 36$ dengan batas $t_{0{,}025;\, 36} = 2{,}0281$, sehingga keputusannya tetap menolak $H_0$. Kesepakatan kedua jalur ini menenangkan, tetapi tidak mengubah batas tafsir Bagian (a): uji $F$ yang gagal menolak $H_0$ tidak membuktikan ragam populasi sama, ia hanya menyatakan data tidak memberi bukti yang cukup untuk menyatakan ragamnya berbeda. Pada soal ujian, sebutkan urutan logikanya secara eksplisit (uji ragam dulu, baru pilih jalur uji rataan) dan akhiri dengan kesimpulan rataan, bukan berhenti di kesimpulan ragam.
+
+**Jawaban akhir.** Statistik uji ragamnya adalah $F_{\text{hit}} = \mathbf{1{,}4400}$. **Bagian (a): gagal menolak $H_0$** kesamaan ragam pada $\alpha = 0{,}05$ karena $0{,}3958 < 1{,}4400 < 2{,}5265$, sehingga jalur *pooled* layak dipakai. **Bagian (b): tolak $H_0$** kesamaan rataan pada $\alpha = 0{,}05$ karena $t_{\text{hit}} = 2{,}2904 > 2{,}0244$, sehingga terdapat cukup bukti bahwa rata-rata skor Metode A dan Metode B berbeda, dengan Metode A lebih tinggi.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Membagi simpangan baku, bukan ragam.** Menghitung $F_{\text{hit}} = s_1/s_2$ (misalnya $1{,}30/1{,}16 \approx 1{,}12$ pada NYSE vs NASDAQ) lalu membandingkannya dengan batas tabel $F$.
+
+</Salah>
+<Benar>
+
+**Kuadratkan dulu menjadi ragam, baru bagi.** Statistik $F$ adalah rasio ragam, $F_{\text{hit}} = s_1^2/s_2^2$ (pada NYSE vs NASDAQ: $1{,}69/1{,}3456 \approx 1{,}2559$). Rasio simpangan baku selalu lebih dekat ke $1$ daripada rasio ragamnya, sehingga kesalahan ini mengecilkan $F$ dan dapat membalik keputusan, seperti dicek pada Contoh 1.
+
+</Benar>
+
+<Salah>
+
+**Menghitung $F_L = 1/F_U$ dengan urutan derajat bebas yang sama.** Mengambil kebalikan batas atas tanpa menukar derajat bebas pembilang dan penyebut.
+
+</Salah>
+<Benar>
+
+**Tukar derajat bebasnya dulu, baru ambil kebalikan.** Batas bawah adalah $F_L = 1/F_U^{*}$ dengan $F_U^{*}$ dibaca pada derajat bebas tertukar ($n_2 - 1$ sebagai pembilang, $n_1 - 1$ sebagai penyebut), karena membalik rasio sama dengan menukar peran kedua populasi. Pada NYSE vs NASDAQ, $F_L = 1/F_{0{,}025;\, 24,\, 20} = 1/2{,}4076 \approx 0{,}4154$, bukan $1/2{,}3273$.
+
+</Benar>
+
+<Salah>
+
+**Memakai $\alpha$ penuh di tiap ekor pada uji dua sisi.** Membaca $F_U$ pada peluang ekor $0{,}05$ dan $F_L$ pada peluang ekor $0{,}05$ untuk uji dua sisi bertaraf $\alpha = 0{,}05$, sehingga taraf nyata efektifnya menjadi $0{,}10$.
+
+</Salah>
+<Benar>
+
+**Bagi $\alpha$ ke dua ekor untuk uji dua sisi.** Uji dua sisi pada $\alpha = 0{,}05$ memakai $\alpha/2 = 0{,}025$ di ekor kiri dan $0{,}025$ di ekor kanan. Peluang ekor $\alpha$ penuh hanya dipakai pada uji satu sisi, ketika seluruh daerah penolakan diletakkan di satu ekor, seperti pada Contoh 3.
+
+</Benar>
+
+<Salah>
+
+**Membalik $F$ tanpa membalik batas kritis dan derajat bebas.** Menghitung $s_2^2/s_1^2$ (atau menaruh ragam lebih besar di atas) lalu tetap membandingkannya dengan $F_L$ dan $F_U$ dari urutan semula.
+
+</Salah>
+<Benar>
+
+**Pilih satu konvensi dan terapkan sampai selesai.** Dengan label tetap, $F_{\text{hit}} = s_1^2/s_2^2$ dibandingkan dengan $F_L$ dan $F_U$ berderajat bebas $(n_1 - 1, n_2 - 1)$. Dengan konvensi ragam lebih besar di atas, nilai $F$ yang dibalik wajib dibandingkan dengan batas atas berderajat bebas tertukar. Pada Contoh 3, membalik $0{,}3600$ menjadi $2{,}7778$ tanpa mengubah hipotesis ekor kiri akan menghasilkan kesimpulan yang terbalik.
+
+</Benar>
+
+<Salah>
+
+**Menganggap gagal menolak $H_0$ berarti ragam populasi terbukti sama.** Menulis kesimpulan "kedua ragam sama, jadi uji $t$ *pooled* pasti benar" setelah memperoleh $F_L < F_{\text{hit}} < F_U$.
+
+</Salah>
+<Benar>
+
+**Gagal menolak berarti bukti belum cukup, bukan kesamaan terbukti.** Pada NYSE vs NASDAQ, rasio ragam sampelnya $1{,}26$ kali dan uji $F$ tidak menolak $H_0$, tetapi data tetap sejalan dengan rasio ragam populasi yang cukup jauh dari $1$. Kesimpulan yang benar adalah "belum terdapat cukup bukti bahwa kedua ragam berbeda", dan pilihan jalur *pooled* sesudahnya adalah keputusan praktis yang perlu disebutkan alasannya, seperti pada Contoh 4.
+
+</Benar>
+
+<Salah>
+
+**Memakai uji $F$ untuk data berpasangan atau data yang sangat tidak normal tanpa catatan.** Misalnya menguji ragam selisih sebelum–sesudah pada orang yang sama dengan rumus dua ragam independen, atau menerapkan uji $F$ pada data yang sangat miring seolah-olah syaratnya sama longgarnya dengan uji rataan.
+
+</Salah>
+<Benar>
+
+**Periksa desain dan bentuk datanya dulu.** Uji $F$ di subbab ini mensyaratkan dua sampel **independen** dari dua populasi berbeda; data berpasangan (unit yang sama diukur dua kali) memerlukan prosedur berpasangan di Subbab 10.3. Uji $F$ ragam juga diturunkan untuk populasi normal dan peka terhadap pelanggaran normalitas, jadi pada data yang sangat miring atau penuh pencilan, laporkan kepekaan itu sebagai batas kesimpulanmu dan jangan mengklaim lebih dari yang didukung prosedur klasik ini.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Syarat utama:** Dua sampel acak yang **independen** dari dua populasi berbeda, dengan populasi yang berdistribusi normal (uji $F$ ragam peka terhadap pelanggaran normalitas). Label populasi 1 dan 2 ditetapkan tertulis dan tidak ditukar di tengah jalan.
+- **Statistik uji:** $F_{\text{hit}} = s_1^2/s_2^2$ dengan derajat bebas pembilang $n_1 - 1$ (kolom tabel $F$) dan penyebut $n_2 - 1$ (baris tabel $F$). Nilai $1$ adalah titik netralnya: $F$ jauh di atas $1$ berarti sampel 1 lebih menyebar, $F$ jauh di bawah $1$ berarti sampel 1 lebih rapat.
+- **Nilai kritis:** $F_U$ dibaca langsung dari tabel $F$; $F_L = 1/F_U^{*}$ dengan $F_U^{*}$ dibaca pada derajat bebas **ditukar**. Tolak $H_0$ bila $F_{\text{hit}} < F_L$ (ekor kiri), $F_{\text{hit}} > F_U$ (ekor kanan), atau $F_{\text{hit}} < F_L$ maupun $F_{\text{hit}} > F_U$ (dua sisi, masing-masing seluas $\alpha/2$).
+- **Kaitan ke Subbab 10.2:** Hasil uji $F$ dipakai sebagai cek awal untuk memilih jalur uji $t$ dua rataan: ragam yang kompatibel dengan kesamaan mengarah ke jalur *pooled* ($s_p^2$, db $= n_1 + n_2 - 2$), sedangkan ragam yang terbukti berbeda mengarah ke jalur Welch (galat baku terpisah, $\text{db}_{\text{eff}}$). Gagal menolak $H_0$ pada uji $F$ bukan bukti ragam populasi sama.
+- **Ringkasan Bab 10 (Chapter 10.pdf hlm. 52–53):** Bab ini telah membandingkan dua sampel independen dengan uji $Z$ dua rataan (10.1), uji $t$ ragam gabungan dan ragam terpisah beserta selang kepercayaannya (10.2), dua sampel berpasangan dengan uji $Z$/$t$ dan selang bagi selisih rataan (10.3), dua proporsi populasi dengan uji $Z$ berproporsi gabungan dan selang tak tergabung (10.4), dan terakhir uji $F$ untuk selisih dua ragam populasi beserta cara membaca nilai kritisnya dari tabel $F$ (10.5).
+
+</Ringkasan>
+
+<CekPaham
+  judul="Cek cepat: kenapa batas bawah F tidak dibaca langsung dari tabel?"
+  pertanyaan="Tabel F yang kamu pegang hanya menyediakan peluang ekor kanan. Untuk uji dua sisi, bagaimana kamu memperoleh batas bawah FL, dan kenapa derajat bebasnya harus ditukar?"
+  jawaban="Baca dulu FU berbintang dari tabel pada peluang ekor kanan alpha/2 dengan derajat bebas ditukar (pembilang n2 - 1, penyebut n1 - 1), lalu ambil kebalikannya: FL = 1/FU berbintang. Penukaran diperlukan karena membalik rasio s1 kuadrat per s2 kuadrat sama dengan menukar peran kedua populasi, dan kebalikan statistik F dengan derajat bebas tertukar berdistribusi F pula. Mengambil 1/FU tanpa menukar derajat bebas menghasilkan batas bawah yang keliru."
+/>
+
+## Latihan
+
+<Latihan bab="10-uji-dua-sampel" subbab="uji-kesamaan-ragam" />
