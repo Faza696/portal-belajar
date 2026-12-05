@@ -1,16 +1,16 @@
 ---
-title: "Determinan dan Matriks Koefisien"
-description: "Cara menghitung determinan matriks 2×2 dan 3×3 dengan aturan Sarrus, memperluasnya ke matriks 4×4, dan memakai determinan matriks koefisien untuk memutuskan apakah SPL homogen hanya punya solusi trivial."
+title: "Determinan: Permutasi, Reduksi Baris, dan Eselon"
+description: "Definisi determinan sebagai jumlah hasil kali elementer bertanda, cara menghitungnya untuk matriks segitiga, dengan metode diagonal 3×3, dan dengan mereduksi ke bentuk eselon baris — lengkap dengan Teorema 1–4 dari slide dosen."
 matkul: aljabar-linier
 bab: 2
-urutan: 2
+urutan: 1
 gratis: false
 ujian: pra-uts
 sumber:
+  - "Materi pertemuan 2 & 3 (1).pdf §2.1–2.4"
   - "04112026.pdf hlm. 4, 6"
-  - "materi tambahan.pdf hlm. 3"
   - "ilovepdf_merged (10).pdf hlm. 9, 72"
-prasyarat: ["persamaan-linear-spl-dan-obe"]
+prasyarat: ["perkalian-matriks-transpose-dan-ax"]
 estimasi_menit: 50
 ---
 
@@ -18,19 +18,19 @@ estimasi_menit: 50
 
 Setelah halaman ini kamu bisa:
 
-- Menjelaskan apa yang diukur determinan dari sebuah matriks persegi, dengan kata-katamu sendiri, sebelum menghitungnya.
-- Menghitung determinan matriks $2 \times 2$ dengan rumus diagonal dan determinan matriks $3 \times 3$ dengan aturan Sarrus, lengkap dengan setiap hasil kali diagonalnya.
-- Menjelaskan mengapa aturan Sarrus hanya berlaku untuk matriks $2 \times 2$ dan $3 \times 3$, dan menghitung determinan matriks $4 \times 4$ dengan ekspansi kofaktor.
-- Membaca matriks koefisien (MK) dari sebuah SPL dan memutuskan, dari nilai determinannya, apakah SPL homogennya hanya punya solusi trivial atau juga punya solusi tak trivial.
-- Memakai nilai $\det(MK) \ne 0$ untuk menyimpulkan bahwa SPL tak homogennya punya solusi tunggal untuk setiap ruas kanan.
+- Menjelaskan definisi determinan sebagai jumlah semua hasil kali elementer bertanda, dan menentukan genap atau ganjilnya sebuah permutasi dari jumlah inversinya.
+- Menghitung determinan matriks segitiga atas atau bawah dengan mengalikan entri-entri diagonal utamanya.
+- Menghitung determinan matriks $3 \times 3$ dengan metode diagonal, lengkap dengan keenam hasil kali diagonalnya.
+- Menghitung determinan dengan mereduksi matriks ke bentuk eselon baris (EB), mencatat perubahan tanda dan faktor pada setiap operasi baris elementer (OBE).
+- Memakai nilai determinan untuk memutuskan apakah SPL homogen $Ax = 0$ hanya punya solusi trivial dan apakah SPL tak homogen $Ax = b$ punya solusi tunggal.
 
 ## Prasyarat
 
-Kamu memerlukan halaman sebelumnya, [Persamaan Linear, SPL, Eselon, dan OBE](/belajar), terutama tiga hal: cara menulis SPL sebagai matriks diperbesar $[A \mid b]$, cara membaca jenis solusi dari RREF, dan perbedaan solusi tunggal, tak hingga banyak solusi, dan tidak ada solusi. Di halaman ini matriks koefisien $A$ dipisahkan dari kolom ruas kanan $b$, lalu satu bilangan, yaitu determinannya, dipakai untuk meramal jenis solusi tanpa menyelesaikan SPL itu sampai tuntas.
+Kamu memerlukan Bab 1.3, [Perkalian Matriks, Transpose, dan Ax](/belajar), terutama tiga hal: cara mengalikan matriks dengan vektor kolom $Ax$, transpose $A^t$, dan fakta bahwa $AB$ umumnya tidak sama dengan $BA$. Tiga operasi baris yang dipakai di halaman ini — menukar dua baris, mengalikan satu baris dengan konstanta, dan menambahkan kelipatan satu baris ke baris lain — adalah operasi yang sama dengan yang dipakai untuk menyelesaikan SPL di Bab 3; di sini kamu hanya perlu tahu apa yang dilakukan setiap operasi itu terhadap determinan, bukan cara menyelesaikan SPL sampai tuntas. Kalau kamu sudah bisa membaca entri $a_{ij}$ (baris ke-$i$, kolom ke-$j$) dari Bab 1.1, kamu siap.
 
 ## Gambaran dan intuisi
 
-Bayangkan matriks koefisien $A$ sebagai mesin yang mengubah vektor peubah $x$ menjadi vektor ruas kanan $b$ melalui perkalian $Ax = b$. Pertanyaannya: apakah mesin itu bisa dibalik? Kalau setiap $b$ punya tepat satu $x$ yang menghasilkannya, mesin itu bisa dibalik dan SPL-nya selalu punya solusi tunggal. Kalau ada $b$ yang tidak bisa dihasilkan, atau ada $x$ bukan nol yang mesin itu kirim ke nol, mesin itu tidak bisa dibalik.
+Di Bab 1.3 kamu sudah bertemu $Ax$ sebagai mesin: matriks $A$ mengubah vektor peubah $x$ menjadi vektor ruas kanan $b$. Pertanyaan yang belum dijawab di sana adalah: apakah mesin itu bisa dibalik? Kalau setiap $b$ punya tepat satu $x$ yang menghasilkannya, mesin itu bisa dibalik dan SPL-nya selalu punya solusi tunggal. Kalau ada $b$ yang tidak bisa dihasilkan, atau ada $x$ bukan nol yang mesin itu kirim ke nol, mesin itu tidak bisa dibalik.
 
 Determinan adalah satu bilangan yang menjawab pertanyaan itu. Untuk matriks persegi, $\det(A) \ne 0$ berarti mesinnya bisa dibalik: setiap $b$ punya tepat satu $x$. Sebaliknya, $\det(A) = 0$ berarti mesinnya "mengempiskan" ruang: ada arah bukan nol yang dipetakan ke nol, sehingga persamaan homogen $Ax = 0$ punya solusi selain $x = 0$.
 
@@ -40,67 +40,71 @@ Anggap $A$ adalah resep yang mengubah bahan $x$ menjadi hidangan $b$. Determinan
 
 </BahasaGampang>
 
-Geometri di balik tes itu juga layak dibayangkan. Untuk matriks $2 \times 2$, nilai mutlak determinan adalah luas jajar genjang yang dibentuk dua kolom matriks itu. Kalau determinannya nol, kedua kolom itu segaris, jajar genjangnya mengempis menjadi garis dengan luas nol, dan mesinnya tidak bisa dibalik. Untuk matriks $3 \times 3$, nilai mutlak determinan adalah volume paralelepipedum yang dibentuk tiga kolomnya; determinan nol berarti ketiga kolom itu sebidang dan volumenya nol. Rumus Sarrus di bawah ini hanyalah cara menghitung luas dan volume itu dari entri-entri matriks.
+Geometri di balik tes itu juga layak dibayangkan. Untuk matriks $2 \times 2$, nilai mutlak determinan adalah luas jajar genjang yang dibentuk dua kolom matriks itu. Kalau determinannya nol, kedua kolom itu segaris, jajar genjangnya mengempis menjadi garis dengan luas nol, dan mesinnya tidak bisa dibalik. Untuk matriks $3 \times 3$, nilai mutlak determinan adalah volume paralelepipedum yang dibentuk tiga kolomnya; determinan nol berarti ketiga kolom itu sebidang dan volumenya nol. Metode diagonal di bawah ini hanyalah cara menghitung luas dan volume itu dari entri-entri matriks.
+
+Dua matriks $3 \times 3$ yang hampir sama bisa punya determinan yang sangat berbeda. Di papan dosen, matriks $\begin{pmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix}$ berdeterminan $2$, sedangkan matriks $\begin{pmatrix} 1 & -2 & -1 \\ 2 & 1 & 3 \\ 3 & 0 & 0 \end{pmatrix}$ berdeterminan $-15$. Satu tanda minus di sana-sini mengubah seluruh jawabannya — itulah sebabnya keenam hasil kali diagonal harus ditulis satu per satu, tidak boleh dihitung di kepala.
 
 <CekPaham pertanyaan="Sebuah matriks koefisien 3×3 berdeterminan 0. Apa yang bisa kamu simpulkan tentang SPL homogen Ax = 0 yang memakai matriks itu?" jawaban="SPL homogen itu punya solusi tak trivial, yaitu solusi selain x = 0. Determinan nol berarti ada arah bukan nol yang dipetakan ke nol." judul="Cek paham: determinan nol" />
 
 ## Definisi formal
 
-<Definisi judul="Matriks koefisien, determinan, dan SPL homogen">
+<Definisi judul="Hasil kali elementer, permutasi, dan fungsi determinan">
 
-Diberikan SPL $Ax = b$ dengan $A$ matriks $m \times n$. Matriks $A$ disebut **matriks koefisien** (*coefficient matrix*, disingkat MK pada catatan dosen): matriks yang entri-entrinya adalah koefisien peubah-peubah SPL, tanpa kolom ruas kanan.
+Diberikan matriks persegi $A$ berukuran $n \times n$. Sebuah **hasil kali elementer** (*elementary product*) dari $A$ adalah hasil kali $n$ entri $A$, dengan tepat satu entri dari setiap baris dan tepat satu entri dari setiap kolom.
 
-Untuk matriks persegi $A$ berukuran $n \times n$, **determinan** (*determinant*) $A$, ditulis $\det(A)$ atau $|A|$, adalah bilangan real yang ditentukan oleh entri-entri $A$ melalui rumus berikut:
+Sebuah **permutasi** (*permutation*) dari bilangan $1, 2, \dots, n$ adalah susunan bilangan-bilangan itu dalam suatu urutan, tanpa menghilangkan satu pun. Ada $n! = n \cdot (n-1) \cdots 2 \cdot 1$ permutasi. Sebuah **invers** (*inversion*) terjadi dalam permutasi bila sebuah bilangan yang lebih besar mendahului sebuah bilangan yang lebih kecil. Permutasi disebut **genap** (*even*) bila jumlah inversinya genap, dan **ganjil** (*odd*) bila jumlah inversinya ganjil.
 
-- Untuk $n = 2$, dengan $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$:
-  $$
-  \det(A) = ad - bc.
-  $$
-- Untuk $n = 3$, determinan dihitung dengan **aturan Sarrus** (*Sarrus' rule*), yaitu jumlah tiga hasil kali diagonal turun dikurangi jumlah tiga hasil kali diagonal naik (lihat bagian Rumus).
-- Untuk $n \ge 4$, determinan dihitung dengan **ekspansi kofaktor** (*cofactor expansion*): pilih satu baris atau kolom, lalu jumlahkan setiap entri dikali kofaktornya, yaitu $(-1)^{i+j}$ dikali determinan minornya (matriks yang tersisa setelah baris ke-$i$ dan kolom ke-$j$ dihapus).
+**Fungsi determinan** (*determinant function*), ditulis $\det(A)$ atau $|A|$, adalah jumlah semua hasil kali elementer dari $A$, masing-masing dikali $+1$ bila permutasi kolomnya genap dan dikali $-1$ bila permutasi kolomnya ganjil.
 
-Sebuah SPL disebut **homogen** (*homogeneous*) jika semua ruas kanannya nol, yaitu $Ax = 0$. Solusi $x = 0$ selalu memenuhi SPL homogen dan disebut **solusi trivial** (*trivial solution*). Solusi lain, bila ada, disebut **solusi tak trivial** (*nontrivial solution*).
+Matriks persegi disebut **segitiga atas** (*upper triangular*) bila semua entri di bawah diagonal utama adalah nol, dan **segitiga bawah** (*lower triangular*) bila semua entri di atas diagonal utama adalah nol.
+
+Sebuah SPL disebut **homogen** (*homogeneous*) jika semua ruas kanannya nol, yaitu $Ax = 0$. Solusi $x = 0$ selalu memenuhi SPL homogen dan disebut **solusi trivial** (*trivial solution*). Solusi lain, bila ada, disebut **solusi tak trivial** (*nontrivial solution*). Matriks $A$ pada $Ax = b$ disebut **matriks koefisien** (*coefficient matrix*, disingkat MK pada catatan dosen): matriks yang entri-entrinya adalah koefisien peubah-peubah SPL, tanpa kolom ruas kanan.
 
 </Definisi>
 
-Bedah definisi itu sebelum menghitung. Pertama, matriks koefisien dan matriks diperbesar adalah dua benda yang berbeda: MK hanya memuat koefisien, sedangkan matriks diperbesar $[A \mid b]$ memuat koefisien ditambah satu kolom ruas kanan. Determinan hanya didefinisikan untuk matriks persegi, jadi MK harus berukuran $n \times n$; matriks diperbesar yang berukuran $n \times (n+1)$ tidak punya determinan.
+Bedah definisi itu dengan contoh kecil dulu. Permutasi dari $(1, 2, 3)$ ada $3! = 3 \cdot 2 \cdot 1 = 6$ buah, dan permutasi dari $(1, 2, 3, 4)$ ada $4! = 24$ buah. Untuk menghitung inversi, periksa setiap bilangan dan hitung berapa bilangan yang lebih kecil yang muncul sesudahnya:
+
+- Permutasi $(6, 1, 3, 4, 5, 2)$: bilangan $6$ mendahului lima bilangan yang lebih kecil ($1, 3, 4, 5, 2$); $1$ mendahului nol bilangan yang lebih kecil; $3$ mendahului satu bilangan yang lebih kecil ($2$); $4$ mendahului satu ($2$); $5$ mendahului satu ($2$); $2$ mendahului nol. Jumlah inversinya $5 + 0 + 1 + 1 + 1 + 0 = 8$, bilangan genap, jadi permutasi ini **genap**.
+- Permutasi $(1, 2, 3, 4)$: tidak ada bilangan yang lebih besar mendahului yang lebih kecil, jadi jumlah inversinya $0 + 0 + 0 + 0 = 0$, **genap**.
+- Permutasi $(1, 3, 2)$: hanya $3$ yang mendahului bilangan yang lebih kecil ($2$), jadi jumlah inversinya $0 + 1 + 0 = 1$, bilangan ganjil, jadi permutasi ini **ganjil**.
+
+Tanda $+1$ atau $-1$ pada setiap hasil kali elementer ditentukan oleh genap atau ganjilnya permutasi kolomnya. Untuk matriks $2 \times 2$ dengan $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, ada dua hasil kali elementer: $a \cdot d$ dengan permutasi kolom $(1, 2)$ yang genap, sehingga bertanda $+$; dan $b \cdot c$ dengan permutasi kolom $(2, 1)$ yang ganjil, sehingga bertanda $-$. Jadi $\det(A) = ad - bc$ — rumus $2 \times 2$ yang kamu kenal itu sebenarnya adalah definisi di atas yang ditulis untuk $n = 2$.
 
 <KamusSimbol judul="Simbol pada halaman ini">
 
 | Simbol | Arti | Contoh |
 |---|---|---|
-| $A$, MK | matriks koefisien SPL, tanpa kolom ruas kanan | MK Contoh 3.1 berukuran $4 \times 4$ |
-| $\det(A)$, $\|A\|$ | determinan $A$, satu bilangan real | $\det\begin{bmatrix} 3 & 1 \\ 1 & 1 \end{bmatrix} = 2$ |
-| $a_{ij}$ | entri baris ke-$i$, kolom ke-$j$ dari $A$ | $a_{23}$ pada MK Contoh 3.1 adalah $-12$ |
-| $M_{ij}$ | minor entri $(i, j)$: determinan matriks sisa setelah baris $i$ dan kolom $j$ dihapus | minor $(1, 1)$ pada Contoh 3 berdeterminan $12$ |
-| $C_{ij} = (-1)^{i+j} M_{ij}$ | kofaktor entri $(i, j)$ | $C_{14} = (-1)^{5} \cdot (-12) = 12$ pada Contoh 3 |
+| $\det(A)$, $\|A\|$ | determinan $A$, satu bilangan real | $\det\begin{pmatrix} 3 & 1 \\ 1 & 1 \end{pmatrix} = 2$ |
+| $a_{ij}$ | entri baris ke-$i$, kolom ke-$j$ dari $A$ | $a_{23}$ pada MK Contoh 3.1 adalah $-8$ (bukan $-12$; $-12$ adalah $a_{33}$) |
+| $M_{ij}$ | minor entri $(i, j)$: determinan matriks sisa setelah baris $i$ dan kolom $j$ dihapus | minor $(1, 1)$ pada MK Contoh 3.1 berdeterminan $12$ |
+| $C_{ij} = (-1)^{i+j} M_{ij}$ | kofaktor entri $(i, j)$ | $C_{14} = (-1)^{5} \cdot (-12) = 12$ pada MK Contoh 3.1 |
 | $Ax = 0$ | SPL homogen: semua ruas kanan nol | $Ax = 0$ dengan $\det(A) \ne 0$ hanya punya solusi trivial |
-| singular | matriks persegi dengan determinan nol; tidak bisa dibalik | matriks dengan $\det = 0$ pada Contoh 2 bagian akhir |
+| EB | bentuk eselon baris (*eselon baris*): matriks hasil OBE yang memenuhi syarat eselon | hasil reduksi pada Contoh 3 |
+| $b_i$ | baris ke-$i$; operasi $-2b_1 + b_3$ berarti $b_3 \leftarrow b_3 - 2b_1$ | $-2b_1 + b_3$ pada Contoh 3 |
+| singular | matriks persegi dengan determinan nol; tidak bisa dibalik | matriks dengan $\det = 0$ pada penutup contoh |
 
 </KamusSimbol>
 
-Kedua, perhatikan tanda $(-1)^{i+j}$ pada kofaktor. Pangkat $i + j$ menentukan papan catur tanda: entri $(1, 1)$ bertanda $+$, entri $(1, 2)$ bertanda $-$, entri $(1, 3)$ bertanda $+$, dan seterusnya berselang-seling. Pada Contoh 3 di bawah, entri $(1, 4)$ mempunyai $i + j = 5$ yang ganjil, sehingga kofaktornya bertanda negatif, dan tanda negatif itulah yang mengubah minor $-12$ menjadi sumbangan $+12$.
-
-Ketiga, SPL homogen selalu konsisten, karena $x = 0$ selalu menjadi solusi. Pertanyaan yang menarik bukan "apakah ada solusi", melainkan "apakah ada solusi selain nol". Itulah pertanyaan yang dijawab determinan pada teorema di bawah ini.
+Perhatikan cara membaca $a_{ij}$ dengan saksama, karena di sinilah satu kesalahan pernah lolos ke dalam materi lama: $i$ adalah nomor baris, $j$ adalah nomor kolom. Pada matriks koefisien Contoh 3.1 di bawah, $a_{23}$ adalah entri baris ke-2 kolom ke-3, yaitu $-8$; yang $-12$ adalah $a_{33}$, entri baris ke-3 kolom ke-3. Membaca $a_{ij}$ dengan urutan baris dulu, kolom kemudian, akan menyelamatkanmu saat menyusun matriks dari soal maupun saat memeriksa entri yang ditunjuk soal.
 
 ## Rumus
 
-<Rumus judul="Determinan 2×2 dan aturan Sarrus untuk 3×3">
+<Rumus judul="Determinan 2×2 dan metode diagonal untuk 3×3">
 
 Untuk matriks $2 \times 2$, determinan adalah hasil kali diagonal utama dikurangi hasil kali diagonal lainnya:
 
 $$
-\det\begin{bmatrix} a & b \\ c & d \end{bmatrix} = ad - bc.
+\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc.
 $$
 
-Untuk matriks $3 \times 3$, salin dua kolom pertama di sebelah kanan matriks, lalu hitung dengan **aturan Sarrus**:
+Untuk matriks $3 \times 3$, salin dua kolom pertama di sebelah kanan matriks, lalu hitung dengan **metode diagonal** (*diagonal method*):
 
 $$
-\det\begin{bmatrix}
+\det\begin{pmatrix}
 a_{11} & a_{12} & a_{13} \\
 a_{21} & a_{22} & a_{23} \\
 a_{31} & a_{32} & a_{33}
-\end{bmatrix}
+\end{pmatrix}
 = (a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32}) - (a_{13}a_{22}a_{31} + a_{11}a_{23}a_{32} + a_{12}a_{21}a_{33}).
 $$
 
@@ -108,31 +112,44 @@ Tiga suku pertama adalah hasil kali tiga **diagonal turun** (dari kiri atas ke k
 
 </Rumus>
 
-Baca rumus Sarrus itu sebagai prosedur, bukan sebagai hafalan huruf. Tulis matriksnya, salin kolom pertama dan kedua di kanannya sehingga ada lima kolom, lalu tarik tiga garis miring ke bawah dan tiga garis miring ke atas. Setiap garis memuat tepat tiga entri, satu dari setiap baris dan satu dari setiap kolom. Kalikan ketiga entri pada setiap garis, jumlahkan ketiga garis turun, jumlahkan ketiga garis naik, lalu kurangkan jumlah naik dari jumlah turun. Kalau satu garis memuat nol, hasil kalinya nol dan garis itu tidak menyumbang apa-apa, tetapi garis itu tetap ditulis supaya tidak ada garis yang terlewat.
+Baca metode diagonal itu sebagai prosedur, bukan sebagai hafalan huruf. Tulis matriksnya, salin kolom pertama dan kedua di kanannya sehingga ada lima kolom, lalu tarik tiga garis miring ke bawah dan tiga garis miring ke atas. Setiap garis memuat tepat tiga entri, satu dari setiap baris dan satu dari setiap kolom. Kalikan ketiga entri pada setiap garis, jumlahkan ketiga garis turun, jumlahkan ketiga garis naik, lalu kurangkan jumlah naik dari jumlah turun. Kalau satu garis memuat nol, hasil kalinya nol dan garis itu tidak menyumbang apa-apa, tetapi garis itu tetap ditulis supaya tidak ada garis yang terlewat.
 
-Peringatan yang paling penting di halaman ini: **aturan Sarrus hanya berlaku untuk $2 \times 2$ dan $3 \times 3$**. Menyalin kolom untuk matriks $4 \times 4$ dan menghitung diagonal-diagonalnya akan memberi bilangan yang salah. Untuk $4 \times 4$ atau lebih besar, pakai ekspansi kofaktor seperti pada Contoh 3, atau reduksi baris dengan mencatat perubahan determinannya. Kesalahan "Sarrus untuk $4 \times 4$" adalah jebakan yang paling sering muncul di ujian.
+Peringatan yang paling penting di halaman ini: **metode diagonal hanya berlaku untuk $3 \times 3$** (dan rumus $ad - bc$ untuk $2 \times 2$). Menyalin kolom untuk matriks $4 \times 4$ dan menghitung diagonal-diagonalnya akan memberi bilangan yang salah. Untuk $4 \times 4$ atau lebih besar, pakai ekspansi kofaktor seperti pada subbab 2.2, atau reduksi baris dengan mencatat perubahan determinannya seperti pada Contoh 3. Kesalahan "metode diagonal untuk $4 \times 4$" adalah jebakan yang paling sering muncul di ujian.
 
-<Teorema judul="Determinan dan solusi SPL">
+<Teorema judul="Teorema 1 dan 2: baris nol dan matriks segitiga">
 
-Misalkan $A$ matriks koefisien persegi $n \times n$.
-
-1. **SPL homogen.** $Ax = 0$ hanya punya solusi trivial $x = 0$ jika dan hanya jika $\det(A) \ne 0$. Jika $\det(A) = 0$, maka $Ax = 0$ punya solusi tak trivial.
-2. **SPL tak homogen.** Jika $\det(A) \ne 0$, maka $Ax = b$ punya tepat satu solusi untuk setiap ruas kanan $b$. Jika $\det(A) = 0$, maka $Ax = b$ tidak punya solusi atau punya tak hingga banyak solusi, tergantung pada $b$; determinan saja tidak cukup untuk membedakan keduanya, dan SPL itu harus direduksi dengan OBE.
-3. **Baris bergantung.** Jika satu baris (atau kolom) matriks adalah kelipatan atau gabungan baris (atau kolom) lain, maka determinannya nol.
+1. **Teorema 1.** Jika $A$ adalah sebarang matriks persegi yang mengandung sebaris bilangan nol, maka $\det(A) = 0$.
+2. **Teorema 2.** Jika $A$ adalah matriks segitiga $n \times n$ (segitiga atas atau segitiga bawah), maka $\det(A)$ adalah hasil kali entri-entri pada diagonal utama, yaitu $\det(A) = a_{11} a_{22} \cdots a_{nn}$.
 
 </Teorema>
 
-Bedah teorema itu dengan bahasa lisan. Butir pertama mengatakan determinan adalah tes solusi tak trivial: bukan nol berarti hanya nol yang dipetakan ke nol; nol berarti ada vektor bukan nol yang dipetakan ke nol. Butir kedua mengatakan hal yang sama dari sisi ruas kanan: determinan bukan nol berarti mesin $A$ bisa dibalik untuk setiap $b$, sehingga solusinya tunggal; determinan nol berarti mesinnya tidak bisa dibalik, dan nasib $Ax = b$ bergantung pada apakah $b$ berada dalam jangkauan mesin itu, yang hanya bisa diputuskan dengan OBE. Butir ketiga adalah cara cepat mengenali determinan nol tanpa menghitung: kalau satu baris adalah jumlah dua baris lain, atau kelipatan baris lain, determinannya pasti nol. Pada Contoh 3 di bawah, keempat baris MK tidak saling bergantung seperti itu, dan determinannya memang bukan nol, yaitu $48$.
+<Teorema judul="Teorema 3: pengaruh OBE pada determinan">
 
-Hubungan dengan halaman sebelumnya juga perlu ditegaskan. OBE pada matriks diperbesar tidak mengubah jenis solusi, tetapi OBE mengubah determinan matriks koefisien dengan cara yang terkendali: menukar dua baris mengubah tanda determinan, mengalikan baris dengan $k$ mengalikan determinan dengan $k$, dan menambahkan kelipatan satu baris ke baris lain tidak mengubah determinan. Karena itu determinan dan OBE adalah dua alat yang saling melengkapi: determinan memberi jawaban cepat untuk matriks persegi, OBE memberi jawaban lengkap untuk semua ukuran, termasuk yang tidak persegi.
+Misalkan $A'$ adalah matriks yang dihasilkan dari $A$ oleh satu operasi baris elementer (OBE):
+
+1. Jika $A'$ diperoleh dengan mengalikan satu baris $A$ dengan konstanta $k$, maka $\det(A') = k \cdot \det(A)$.
+2. Jika $A'$ diperoleh dengan menukar dua baris $A$, maka $\det(A') = -\det(A)$.
+3. Jika $A'$ diperoleh dengan menambahkan kelipatan satu baris $A$ ke baris lain, maka $\det(A') = \det(A)$.
+
+</Teorema>
+
+<Teorema judul="Teorema 4: determinan dan transpose">
+
+Jika $A$ adalah sebarang matriks persegi, maka $\det(A) = \det(A^t)$.
+
+</Teorema>
+
+Bedah keempat teorema itu dengan bahasa lisan. Teorema 1 mengatakan satu baris nol saja sudah cukup untuk membuat determinan nol: setiap hasil kali elementer pasti mengambil satu entri dari baris nol itu, sehingga semuanya nol. Teorema 2 mengatakan matriks segitiga adalah kasus paling mudah: satu-satunya hasil kali elementer yang tidak nol adalah hasil kali diagonal utamanya, karena setiap hasil kali elementer lain pasti mengambil satu entri nol di bawah (atau di atas) diagonal. Teorema 3 adalah buku kas untuk reduksi baris: menukar baris membalik tanda, mengeluarkan faktor $k$ dari satu baris mengalikan determinan dengan $k$, dan menambahkan kelipatan baris tidak mengubah apa-apa — jadi selama mereduksi, kamu cukup mencatat tanda dan faktor yang keluar, lalu mengalikannya dengan determinan matriks segitiga di akhir. Teorema 4 mengatakan membalik matriks (transpose) tidak mengubah determinannya, sehingga semua yang berlaku untuk baris juga berlaku untuk kolom: satu kolom nol membuat determinan nol, dan dua kolom yang sebanding juga membuat determinan nol.
 
 <KapanDipakai judul="Sinyal kata kunci soal">
 
-- Kata **"hitung determinan"** untuk matriks $2 \times 2$ berarti pakai $ad - bc$; untuk $3 \times 3$ berarti pakai Sarrus dengan keenam hasil kali diagonal ditulis lengkap.
+- Kata **"hitung determinan"** untuk matriks $2 \times 2$ berarti pakai $ad - bc$; untuk $3 \times 3$ berarti pakai metode diagonal dengan keenam hasil kali ditulis lengkap.
+- Kata **"matriks segitiga"** berarti langsung kalikan entri diagonal utamanya; jangan mulai reduksi atau metode diagonal.
+- Kata **"dengan mereduksi ke bentuk eselon"** berarti pakai Teorema 3: catat setiap tukar baris (tanda berbalik) dan setiap faktor yang dikeluarkan, lalu kalikan dengan hasil kali diagonal matriks segitiga di akhir.
 - Kata **"matriks koefisien"** atau **"MK"** berarti ambil matriksnya tanpa kolom ruas kanan, lalu hitung determinannya.
 - Kata **"SPL homogen"** atau **"$Ax = 0$"** berarti tanyakan apakah $\det(A) = 0$: bukan nol berarti hanya solusi trivial, nol berarti ada solusi tak trivial.
 - Kata **"solusi tunggal untuk setiap ruas kanan"** berarti periksa $\det(A) \ne 0$.
-- Soal dengan matriks $4 \times 4$ berarti jangan pakai Sarrus; pakai ekspansi kofaktor pada baris atau kolom yang paling banyak nolnya.
+- Soal dengan matriks $4 \times 4$ berarti jangan pakai metode diagonal; pakai ekspansi kofaktor (subbab 2.2) atau reduksi baris.
 
 </KapanDipakai>
 
@@ -140,142 +157,253 @@ Hubungan dengan halaman sebelumnya juga perlu ditegaskan. OBE pada matriks diper
 
 **Menghitung determinan dan memakainya untuk SPL homogen:**
 
-1. **Langkah 1.** Pisahkan matriks koefisien $A$ dari matriks diperbesar: hapus kolom ruas kanan. Periksa bahwa $A$ persegi ($n \times n$); kalau tidak persegi, determinan tidak didefinisikan dan soal harus diselesaikan dengan OBE.
-2. **Langkah 2.** Untuk $2 \times 2$, hitung $ad - bc$ dengan menulis kedua hasil kali itu secara eksplisit. Untuk $3 \times 3$, salin dua kolom pertama di kanan matriks, lalu tulis keenam hasil kali diagonal: tiga turun dan tiga naik.
-3. **Langkah 3.** Jumlahkan ketiga hasil kali diagonal turun, jumlahkan ketiga hasil kali diagonal naik, lalu kurangkan jumlah naik dari jumlah turun. Tulis kedua jumlah itu sebelum mengurangkannya, supaya kesalahan satu diagonal mudah dilacak.
-4. **Langkah 4.** Untuk $4 \times 4$ atau lebih besar, pilih baris atau kolom dengan nol terbanyak. Untuk setiap entri tak nol pada baris atau kolom itu, hitung minornya (determinan matriks $3 \times 3$ sisa, boleh dengan Sarrus), kalikan dengan tanda kofaktor $(-1)^{i+j}$, lalu jumlahkan semua sumbangan itu.
-5. **Langkah 5.** Tafsirkan hasilnya untuk SPL homogen $Ax = 0$: $\det(A) \ne 0$ berarti hanya solusi trivial $x = 0$; $\det(A) = 0$ berarti ada solusi tak trivial.
-6. **Langkah 6.** Tafsirkan hasilnya untuk SPL tak homogen $Ax = b$: $\det(A) \ne 0$ berarti tepat satu solusi untuk setiap $b$; $\det(A) = 0$ berarti lanjutkan dengan OBE pada matriks diperbesar untuk memutuskan antara tidak ada solusi dan tak hingga banyak solusi.
-7. **Langkah 7.** Periksa jawaban: untuk $2 \times 2$ dan $3 \times 3$, hitung ulang dengan urutan diagonal yang berbeda atau dengan ekspansi pada baris lain; untuk $4 \times 4$, periksa satu minor dengan Sarrus kedua kalinya. Nilai determinan yang sama dari dua cara adalah tanda hitunganmu konsisten.
+1. **Langkah 1.** Periksa dulu apakah matriksnya persegi ($n \times n$). Kalau tidak persegi, determinan tidak didefinisikan dan soal harus diselesaikan dengan OBE pada Bab 3.
+2. **Langkah 2.** Periksa jalan pintasnya sebelum menghitung: apakah ada satu baris atau kolom yang semuanya nol (Teorema 1, determinan $0$)? Apakah matriksnya segitiga (Teorema 2, kalikan diagonal utamanya)? Apakah satu baris adalah kelipatan atau gabungan baris lain (determinan $0$)? Apakah dua baris atau dua kolom sebanding (determinan $0$)?
+3. **Langkah 3.** Untuk $2 \times 2$, hitung $ad - bc$ dengan menulis kedua hasil kali itu secara eksplisit. Untuk $3 \times 3$, salin dua kolom pertama di kanan matriks, lalu tulis keenam hasil kali diagonal: tiga turun dan tiga naik.
+4. **Langkah 4.** Jumlahkan ketiga hasil kali diagonal turun, jumlahkan ketiga hasil kali diagonal naik, lalu kurangkan jumlah naik dari jumlah turun. Tulis kedua jumlah itu sebelum mengurangkannya, supaya kesalahan satu diagonal mudah dilacak.
+5. **Langkah 5.** Untuk matriks yang lebih besar atau yang penuh, reduksi ke bentuk eselon baris (EB) dengan OBE. Tulis setiap operasi beserta matriks lengkap hasilnya, satu operasi per langkah. Catat di samping: tukar baris membalik tanda determinan (Teorema 3b); mengeluarkan faktor $k$ dari satu baris mengalikan determinan dengan $k$ (Teorema 3a); menambahkan kelipatan satu baris ke baris lain tidak mengubah determinan (Teorema 3c). Notasi operasinya ditulis target-first seperti pada slide dosen: $-2b_1 + b_3$ berarti $b_3 \leftarrow b_3 - 2b_1$.
+6. **Langkah 6.** Setelah matriks menjadi segitiga atas, kalikan entri diagonal utamanya (Teorema 2), lalu kalikan dengan semua tanda dan faktor yang tadi dicatat. Itulah determinannya.
+7. **Langkah 7.** Tafsirkan hasilnya untuk SPL homogen $Ax = 0$: $\det(A) \ne 0$ berarti hanya solusi trivial $x = 0$; $\det(A) = 0$ berarti ada solusi tak trivial.
+8. **Langkah 8.** Tafsirkan hasilnya untuk SPL tak homogen $Ax = b$: $\det(A) \ne 0$ berarti tepat satu solusi untuk setiap $b$; $\det(A) = 0$ berarti lanjutkan dengan OBE pada matriks diperbesar untuk memutuskan antara tidak ada solusi dan tak hingga banyak solusi.
+9. **Langkah 9.** Periksa jawaban: untuk $3 \times 3$, hitung ulang dengan metode diagonal sekali lagi atau dengan ekspansi pada baris lain (subbab 2.2); untuk hasil reduksi, periksa satu baris hasil OBE dengan menghitung ulang kombinasinya. Nilai determinan yang sama dari dua cara adalah tanda hitunganmu konsisten.
 
 ## Contoh soal
 
-### Determinan 2×2 dari papan dosen
+### Determinan matriks segitiga 5×5 (slide P2&3 §2.2)
 
-<Contoh id="ex-al-02-01-001" tingkat="mudah" hasil="2">
+<Contoh id="ex-al-02-01-001" tingkat="mudah" hasil="-1296">
 
-**Diketahui.** Matriks koefisien $A = \begin{bmatrix} 3 & 1 \\ 1 & 1 \end{bmatrix}$. Pada papan dosen, sebuah matriks koefisien SPL homogen dicatat berdeterminan $2$ (materi tambahan.pdf hlm. 3); matriks berikut adalah contoh matriks dengan nilai itu.
+**Diketahui.** Matriks
 
-**Ditanya.** Hitung $\det(A)$ dan tentukan apakah SPL homogen $Ax = 0$ hanya punya solusi trivial.
+$$
+A = \begin{pmatrix}
+2 & 7 & -3 & 8 & 3 \\
+0 & -3 & 7 & 5 & 1 \\
+0 & 0 & 6 & 7 & 6 \\
+0 & 0 & 0 & 9 & 8 \\
+0 & 0 & 0 & 0 & 4
+\end{pmatrix}.
+$$
 
-**Jawab.** Untuk matriks $2 \times 2$, determinan adalah hasil kali diagonal utama dikurangi hasil kali diagonal lainnya. Diagonal utama memuat $3$ dan $1$, diagonal lainnya memuat $1$ dan $1$:
+**Ditanya.** Hitung $\det(A)$.
+
+**Jawab.** Periksa dulu bentuk matriksnya sebelum menghitung. Semua entri di bawah diagonal utama adalah nol: baris kedua dimulai dengan $0$, baris ketiga dimulai dengan $0, 0$, baris keempat dimulai dengan $0, 0, 0$, dan baris kelima dimulai dengan $0, 0, 0, 0$. Jadi $A$ adalah matriks **segitiga atas**, dan menurut Teorema 2 determinannya adalah hasil kali entri-entri diagonal utamanya, yaitu $2$, $-3$, $6$, $9$, dan $4$. Kalikan satu per satu supaya tanda minusnya terlacak:
 
 $$
 \begin{aligned}
-\det(A) &= 3 \cdot 1 - 1 \cdot 1 && \text{(rumus $ad - bc$)} \\
-&= 3 - 1 && \text{(hitung kedua hasil kali)} \\
-&= 2 && \text{(kurangkan)}.
+\det(A) &= 2 \cdot (-3) \cdot 6 \cdot 9 \cdot 4 && \text{(Teorema 2: hasil kali diagonal utama)} \\
+&= -6 \cdot 6 \cdot 9 \cdot 4 && \text{(kalikan dua entri pertama: $2 \cdot (-3) = -6$)} \\
+&= -36 \cdot 9 \cdot 4 && \text{(kalikan dengan $6$: $-6 \cdot 6 = -36$)} \\
+&= -324 \cdot 4 && \text{(kalikan dengan $9$: $-36 \cdot 9 = -324$)} \\
+&= -1296 && \text{(kalikan dengan $4$: $-324 \cdot 4 = -1296$)}.
 \end{aligned}
 $$
 
-Jadi $\boxed{\det(A) = 2}$. Karena $\det(A) = 2 \ne 0$, menurut teorema di atas SPL homogen $Ax = 0$ hanya punya solusi trivial, yaitu $x = (0, 0)$.
+Jadi $\boxed{\det(A) = -1296}$.
 
-**Cek.** Tulis SPL homogennya: $3x + y = 0$ dan $x + y = 0$. Kurangkan persamaan kedua dari persamaan pertama: $(3x + y) - (x + y) = 2x = 0$, sehingga $x = 0$. Substitusikan $x = 0$ ke $x + y = 0$ untuk mendapatkan $y = 0$. Satu-satunya solusi memang $(0, 0)$, sesuai dengan kesimpulan dari determinan.
+**Cek.** Satu-satunya hasil kali elementer yang tidak nol adalah hasil kali diagonal utama, karena setiap hasil kali elementer lain pasti mengambil satu entri nol dari bawah diagonal. Tanda negatifnya berasal dari tepat satu entri diagonal yang negatif ($-3$); kalau ada dua entri negatif, hasilnya positif.
 
 </Contoh>
 
-### Determinan 3×3 dengan aturan Sarrus
+### Determinan 3×3 dengan metode diagonal (slide P2&3 §2.2)
 
-<Contoh id="ex-al-02-01-002" tingkat="sedang" hasil="1">
+<Contoh id="ex-al-02-01-002" tingkat="sedang" hasil="-2">
 
-**Diketahui.** Matriks koefisien $A = \begin{bmatrix} 2 & 1 & 0 \\ 1 & 3 & 2 \\ 0 & 1 & 1 \end{bmatrix}$.
+**Diketahui.** Matriks
 
-**Ditanya.** Hitung $\det(A)$ dengan aturan Sarrus dan tentukan apakah $Ax = b$ punya solusi tunggal untuk setiap $b$.
+$$
+A = \begin{pmatrix}
+1 & 2 & 3 \\
+0 & 1 & 4 \\
+1 & 2 & 1
+\end{pmatrix}.
+$$
+
+**Ditanya.** Hitung $\det(A)$ dengan metode diagonal.
 
 **Jawab.** Salin dua kolom pertama di sebelah kanan matriks:
 
 $$
 \begin{array}{ccc|cc}
-2 & 1 & 0 & 2 & 1 \\
-1 & 3 & 2 & 1 & 3 \\
-0 & 1 & 1 & 0 & 1
+1 & 2 & 3 & 1 & 2 \\
+0 & 1 & 4 & 0 & 1 \\
+1 & 2 & 1 & 1 & 2
 \end{array}
 $$
 
 **Langkah 1.** Hitung ketiga hasil kali diagonal turun, dari kiri atas ke kanan bawah:
 
-- Diagonal turun pertama: $2 \cdot 3 \cdot 1 = 6$.
-- Diagonal turun kedua: $1 \cdot 2 \cdot 0 = 0$.
-- Diagonal turun ketiga: $0 \cdot 1 \cdot 1 = 0$.
+- Diagonal turun pertama: $1 \cdot 1 \cdot 1 = 1$.
+- Diagonal turun kedua: $2 \cdot 4 \cdot 1 = 8$.
+- Diagonal turun ketiga: $3 \cdot 0 \cdot 2 = 0$.
 
-Jumlah diagonal turun adalah $6 + 0 + 0 = 6$.
+Jumlah diagonal turun adalah $1 + 8 + 0 = 9$.
 
 **Langkah 2.** Hitung ketiga hasil kali diagonal naik, dari kiri bawah ke kanan atas:
 
-- Diagonal naik pertama: $0 \cdot 3 \cdot 0 = 0$.
-- Diagonal naik kedua: $1 \cdot 2 \cdot 2 = 4$.
-- Diagonal naik ketiga: $1 \cdot 1 \cdot 1 = 1$.
+- Diagonal naik pertama: $3 \cdot 1 \cdot 1 = 3$.
+- Diagonal naik kedua: $1 \cdot 4 \cdot 2 = 8$.
+- Diagonal naik ketiga: $2 \cdot 0 \cdot 1 = 0$.
 
-Jumlah diagonal naik adalah $0 + 4 + 1 = 5$.
+Jumlah diagonal naik adalah $3 + 8 + 0 = 11$.
 
 **Langkah 3.** Kurangkan jumlah naik dari jumlah turun:
 
 $$
-\det(A) = 6 - 5 = \boxed{1}.
+\det(A) = 9 - 11 = \boxed{-2}.
 $$
 
-Karena $\det(A) = 1 \ne 0$, menurut teorema di atas $Ax = b$ punya tepat satu solusi untuk setiap ruas kanan $b$, dan SPL homogen $Ax = 0$ hanya punya solusi trivial.
-
-**Cek.** Hitung ulang dengan ekspansi pada baris pertama sebagai cara kedua: $\det(A) = 2 \cdot \det\begin{bmatrix} 3 & 2 \\ 1 & 1 \end{bmatrix} - 1 \cdot \det\begin{bmatrix} 1 & 2 \\ 0 & 1 \end{bmatrix} + 0 = 2 \cdot (3 - 2) - 1 \cdot (1 - 0) = 2 - 1 = 1$. Hasilnya sama, $1$.
+**Cek.** Hitung ulang dengan ekspansi pada baris kedua sebagai cara kedua (cara ini diajarkan penuh di subbab 2.2): $\det(A) = 0 \cdot C_{21} + 1 \cdot C_{22} + 4 \cdot C_{23}$, dengan $C_{22} = +\det\begin{pmatrix} 1 & 3 \\ 1 & 1 \end{pmatrix} = 1 - 3 = -2$ dan $C_{23} = -\det\begin{pmatrix} 1 & 2 \\ 1 & 2 \end{pmatrix} = -(2 - 2) = 0$. Jadi $\det(A) = 1 \cdot (-2) + 4 \cdot 0 = -2$. Hasilnya sama, $-2$.
 
 </Contoh>
 
-### Determinan matriks koefisien 4×4 (Contoh 3.1 dosen)
+### Determinan dengan reduksi ke bentuk eselon (slide P2&3 §2.3)
 
-<Contoh id="ex-al-02-01-003" tingkat="ujian" hasil="48">
+<Contoh id="ex-al-02-01-003" tingkat="ujian" hasil="165">
 
-**Diketahui.** Empat matriks pembangun pada Contoh 3.1 dosen (ilovepdf_merged (10).pdf hlm. 9, 72) menghasilkan matriks koefisien
+**Diketahui.** Matriks
 
 $$
-MK = \begin{bmatrix}
+A = \begin{pmatrix}
+0 & 1 & 5 \\
+3 & -6 & 9 \\
+2 & 6 & 1
+\end{pmatrix}.
+$$
+
+**Ditanya.** Hitung $\det(A)$ dengan mereduksi matriks itu ke bentuk eselon baris (EB).
+
+**Jawab.** Matriks ini tidak segitiga dan metode diagonal akan memberi hitungan yang panjang, jadi reduksi ke EB adalah jalan yang lebih rapi. Setiap operasi ditulis beserta matriks lengkap hasilnya, dan perubahan determinannya dicatat di samping dengan Teorema 3. Notasi operasinya target-first seperti pada slide dosen: $-2b_1 + b_3$ berarti $b_3 \leftarrow b_3 - 2b_1$.
+
+**Langkah 1.** Baris pertama dimulai dengan $0$, jadi tukar baris pertama dengan baris kedua supaya ada 1 utama yang siap dipakai. Menukar dua baris membalik tanda determinan (Teorema 3b), sehingga:
+
+$$
+\det(A) = -\det\begin{pmatrix}
+3 & -6 & 9 \\
+0 & 1 & 5 \\
+2 & 6 & 1
+\end{pmatrix}.
+$$
+
+**Langkah 2.** Keluarkan faktor $3$ dari baris pertama, karena ketiga entrinya habis dibagi $3$. Mengalikan satu baris dengan $\frac{1}{3}$ membagi determinan dengan $3$, atau dibaca sebaliknya: determinan matriks asal adalah $3$ kali determinan matriks sesudah faktor dikeluarkan (Teorema 3a). Digabung dengan tanda minus dari Langkah 1:
+
+$$
+\det(A) = -3 \cdot \det\begin{pmatrix}
+1 & -2 & 3 \\
+0 & 1 & 5 \\
+2 & 6 & 1
+\end{pmatrix}.
+$$
+
+**Langkah 3.** Nolkan entri $(3, 1)$ dengan $-2b_1 + b_3$, yaitu $b_3 \leftarrow b_3 - 2b_1$. Hitung baris barunya entri per entri: $2 - 2 \cdot 1 = 0$, $6 - 2 \cdot (-2) = 6 + 4 = 10$, dan $1 - 2 \cdot 3 = 1 - 6 = -5$. Menambahkan kelipatan satu baris ke baris lain tidak mengubah determinan (Teorema 3c), sehingga faktor $-3$ di depan tetap:
+
+$$
+\det(A) = -3 \cdot \det\begin{pmatrix}
+1 & -2 & 3 \\
+0 & 1 & 5 \\
+0 & 10 & -5
+\end{pmatrix}.
+$$
+
+**Langkah 4.** Nolkan entri $(3, 2)$ dengan $-10b_2 + b_3$, yaitu $b_3 \leftarrow b_3 - 10b_2$. Hitung baris barunya: $0 - 10 \cdot 0 = 0$, $10 - 10 \cdot 1 = 0$, dan $-5 - 10 \cdot 5 = -5 - 50 = -55$. Determinan tidak berubah (Teorema 3c):
+
+$$
+\det(A) = -3 \cdot \det\begin{pmatrix}
+1 & -2 & 3 \\
+0 & 1 & 5 \\
+0 & 0 & -55
+\end{pmatrix}.
+$$
+
+Matriks di dalam determinan sekarang sudah segitiga atas. 
+
+**Langkah 5.** Keluarkan faktor $-55$ dari baris ketiga, sehingga baris itu menjadi $(0, 0, 1)$. Mengeluarkan faktor $-55$ mengalikan determinan dengan $-55$ (Teorema 3a):
+
+$$
+\det(A) = (-3) \cdot (-55) \cdot \det\begin{pmatrix}
+1 & -2 & 3 \\
+0 & 1 & 5 \\
+0 & 0 & 1
+\end{pmatrix}.
+$$
+
+Matriks terakhir adalah segitiga atas dengan diagonal utama $1, 1, 1$, jadi determinannya $1 \cdot 1 \cdot 1 = 1$ (Teorema 2). Kalikan semuanya:
+
+$$
+\det(A) = (-3) \cdot (-55) \cdot 1 = 165 \cdot 1 = \boxed{165}.
+$$
+
+**Cek.** Hitung langsung dengan metode diagonal sebagai cara kedua. Diagonal turun: $0 \cdot (-6) \cdot 1 = 0$, $1 \cdot 9 \cdot 2 = 18$, dan $5 \cdot 3 \cdot 6 = 90$; jumlah turun $= 0 + 18 + 90 = 108$. Diagonal naik: $5 \cdot (-6) \cdot 2 = -60$, $0 \cdot 9 \cdot 6 = 0$, dan $1 \cdot 3 \cdot 1 = 3$; jumlah naik $= -60 + 0 + 3 = -57$. Jadi $\det(A) = 108 - (-57) = 108 + 57 = 165$. Hasilnya sama, $165$.
+
+</Contoh>
+
+### Dua matriks dari papan dosen (04112026 hlm. 4 dan 6)
+
+Dua matriks berikut dicatat dari foto papan dosen yang sama dengan `materi tambahan.pdf` hlm. 3. Keduanya dihitung dengan metode diagonal, langkah demi langkah, supaya tidak ada lagi PERLU_CEK yang menggantung.
+
+Matriks pertama, $\begin{pmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix}$: diagonal turunnya $1 \cdot 1 \cdot 1 = 1$, $0 \cdot 0 \cdot 0 = 0$, dan $1 \cdot 1 \cdot 1 = 1$, sehingga jumlah turun $= 1 + 0 + 1 = 2$. Diagonal naiknya $1 \cdot 1 \cdot 0 = 0$, $1 \cdot 0 \cdot 1 = 0$, dan $0 \cdot 1 \cdot 1 = 0$, sehingga jumlah naik $= 0$. Jadi $\det = 2 - 0 = 2$.
+
+Matriks kedua, $\begin{pmatrix} 1 & -2 & -1 \\ 2 & 1 & 3 \\ 3 & 0 & 0 \end{pmatrix}$: diagonal turunnya $1 \cdot 1 \cdot 0 = 0$, $(-2) \cdot 3 \cdot 3 = -18$, dan $(-1) \cdot 2 \cdot 0 = 0$, sehingga jumlah turun $= 0 + (-18) + 0 = -18$. Diagonal naiknya $(-1) \cdot 1 \cdot 3 = -3$, $1 \cdot 3 \cdot 0 = 0$, dan $(-2) \cdot 2 \cdot 0 = 0$, sehingga jumlah naik $= -3 + 0 + 0 = -3$. Jadi $\det = -18 - (-3) = -18 + 3 = -15$.
+
+### Matriks koefisien 4×4 (Contoh 3.1 dosen)
+
+Contoh 3.1 pada catatan dosen menguji apakah empat matriks berikut bebas linear dan membangun $M_{2 \times 2}$:
+
+$$
+\begin{pmatrix} 3 & 6 \\ 3 & -6 \end{pmatrix}, \quad
+\begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}, \quad
+\begin{pmatrix} 0 & -8 \\ -12 & -4 \end{pmatrix}, \quad
+\begin{pmatrix} 1 & 0 \\ -1 & 2 \end{pmatrix}.
+$$
+
+Keempat matriks itu diubah menjadi vektor koordinat dengan urutan $(a_{11}, a_{12}, a_{21}, a_{22})$, lalu keempat vektor itu disusun sebagai kolom-kolom matriks koefisien (MK):
+
+$$
+MK = \begin{pmatrix}
 3 & 0 & 0 & 1 \\
 6 & -1 & -8 & 0 \\
 3 & -1 & -12 & -1 \\
 -6 & 0 & -4 & 2
-\end{bmatrix}.
+\end{pmatrix}.
 $$
 
-**Ditanya.** Hitung $\det(MK)$ dan tentukan apa artinya untuk SPL yang dibentuk matriks itu, baik yang homogen maupun yang tak homogen.
+Periksa kolom pertamanya: koordinat $\begin{pmatrix} 3 & 6 \\ 3 & -6 \end{pmatrix}$ adalah $(3, 6, 3, -6)$, persis kolom pertama MK. Begitu pula kolom kedua $(0, -1, -1, 0)$, kolom ketiga $(0, -8, -12, -4)$, dan kolom keempat $(1, 0, -1, 2)$. Perhatikan baik-baik entrinya: $a_{23}$ (baris ke-2, kolom ke-3) adalah $-8$, sedangkan yang $-12$ adalah $a_{33}$ (baris ke-3, kolom ke-3) — jangan tertukar.
 
-**Jawab.** Matriks ini berukuran $4 \times 4$, jadi aturan Sarrus tidak berlaku. Pakai ekspansi kofaktor pada baris pertama, karena baris itu mempunyai dua nol sehingga hanya dua entri yang perlu dihitung: entri $(1, 1) = 3$ dan entri $(1, 4) = 1$.
+Matriks ini berukuran $4 \times 4$, jadi metode diagonal tidak berlaku. Pakai ekspansi kofaktor pada baris pertama, yang mempunyai dua nol sehingga hanya dua entri yang perlu dihitung: entri $(1, 1) = 3$ dan entri $(1, 4) = 1$. Cara lengkap ekspansi kofaktor diajarkan di subbab 2.2; di sini hasilnya dipakai dulu sebagai ilustrasi.
 
-**Langkah 1.** Hitung minor $(1, 1)$, yaitu determinan matriks $3 \times 3$ yang tersisa setelah baris pertama dan kolom pertama dihapus:
+Minor $(1, 1)$ adalah determinan matriks $3 \times 3$ yang tersisa setelah baris pertama dan kolom pertama dihapus:
 
 $$
-M_{11} = \det\begin{bmatrix}
+M_{11} = \det\begin{pmatrix}
 -1 & -8 & 0 \\
 -1 & -12 & -1 \\
 0 & -4 & 2
-\end{bmatrix}.
+\end{pmatrix}.
 $$
 
-Hitung minor ini dengan Sarrus. Diagonal turunnya: $(-1) \cdot (-12) \cdot 2 = 24$, $(-8) \cdot (-1) \cdot 0 = 0$, dan $0 \cdot (-1) \cdot (-4) = 0$; jumlah turun $= 24 + 0 + 0 = 24$. Diagonal naiknya: $0 \cdot (-12) \cdot 0 = 0$, $(-1) \cdot (-1) \cdot (-4) = -4$, dan $(-8) \cdot (-1) \cdot 2 = 16$; jumlah naik $= 0 + (-4) + 16 = 12$. Jadi $M_{11} = 24 - 12 = 12$.
+Hitung minor ini dengan metode diagonal. Diagonal turunnya: $(-1) \cdot (-12) \cdot 2 = 24$, $(-8) \cdot (-1) \cdot 0 = 0$, dan $0 \cdot (-1) \cdot (-4) = 0$; jumlah turun $= 24 + 0 + 0 = 24$. Diagonal naiknya: $0 \cdot (-12) \cdot 0 = 0$, $(-1) \cdot (-1) \cdot (-4) = -4$, dan $(-8) \cdot (-1) \cdot 2 = 16$; jumlah naik $= 0 + (-4) + 16 = 12$. Jadi $M_{11} = 24 - 12 = 12$.
 
-**Langkah 2.** Hitung minor $(1, 4)$, yaitu determinan matriks $3 \times 3$ yang tersisa setelah baris pertama dan kolom keempat dihapus:
+Minor $(1, 4)$ adalah determinan matriks $3 \times 3$ yang tersisa setelah baris pertama dan kolom keempat dihapus:
 
 $$
-M_{14} = \det\begin{bmatrix}
+M_{14} = \det\begin{pmatrix}
 6 & -1 & -8 \\
 3 & -1 & -12 \\
 -6 & 0 & -4
-\end{bmatrix}.
+\end{pmatrix}.
 $$
 
-Hitung minor ini dengan Sarrus. Diagonal turunnya: $6 \cdot (-1) \cdot (-4) = 24$, $(-1) \cdot (-12) \cdot (-6) = -72$, dan $(-8) \cdot 3 \cdot 0 = 0$; jumlah turun $= 24 + (-72) + 0 = -48$. Diagonal naiknya: $(-8) \cdot (-1) \cdot (-6) = -48$, $6 \cdot (-12) \cdot 0 = 0$, dan $(-1) \cdot 3 \cdot (-4) = 12$; jumlah naik $= -48 + 0 + 12 = -36$. Jadi $M_{14} = -48 - (-36) = -12$.
+Hitung minor ini dengan metode diagonal. Diagonal turunnya: $6 \cdot (-1) \cdot (-4) = 24$, $(-1) \cdot (-12) \cdot (-6) = -72$, dan $(-8) \cdot 3 \cdot 0 = 0$; jumlah turun $= 24 + (-72) + 0 = -48$. Diagonal naiknya: $(-8) \cdot (-1) \cdot (-6) = -48$, $6 \cdot (-12) \cdot 0 = 0$, dan $(-1) \cdot 3 \cdot (-4) = 12$; jumlah naik $= -48 + 0 + 12 = -36$. Jadi $M_{14} = -48 - (-36) = -12$.
 
-**Langkah 3.** Gabungkan kedua minor itu dengan tanda kofaktor. Kofaktor entri $(1, 1)$ bertanda $(-1)^{1+1} = +1$, sehingga sumbangannya $3 \cdot (+1) \cdot 12 = 36$. Kofaktor entri $(1, 4)$ bertanda $(-1)^{1+4} = -1$, sehingga sumbangannya $1 \cdot (-1) \cdot (-12) = 12$. Entri $(1, 2)$ dan $(1, 3)$ bernilai nol, jadi sumbangannya nol dan tidak perlu dihitung. Jumlahkan:
+Gabungkan kedua minor itu dengan tanda kofaktor. Kofaktor entri $(1, 1)$ bertanda $(-1)^{1+1} = +1$, sehingga sumbangannya $3 \cdot (+1) \cdot 12 = 36$. Kofaktor entri $(1, 4)$ bertanda $(-1)^{1+4} = -1$, sehingga sumbangannya $1 \cdot (-1) \cdot (-12) = 12$. Entri $(1, 2)$ dan $(1, 3)$ bernilai nol, jadi sumbangannya nol. Jumlahkan:
 
 $$
-\det(MK) = 36 + 12 = \boxed{48}.
+\det(MK) = 36 + 12 = 48.
 $$
 
-**Langkah 4.** Tafsirkan hasilnya. Karena $\det(MK) = 48 \ne 0$, SPL homogen dengan matriks koefisien ini hanya punya solusi trivial. Itulah isi catatan dosen pada halaman sumber: karena ruas kanannya nol dan determinannya bukan nol, SPL homogennya punya solusi trivial, sehingga keempat matriks pembangun itu bebas linear. Untuk SPL tak homogennya, $\det(MK) \ne 0$ berarti ada tepat satu solusi untuk setiap ruas kanan $(a, b, c, d)$, sehingga keempat matriks itu juga membangun $M_{2 \times 2}$.
+Karena $\det(MK) = 48 \ne 0$, SPL homogen dengan matriks koefisien ini hanya punya solusi trivial. Itulah isi catatan dosen: karena ruas kanannya nol dan determinannya bukan nol, SPL homogennya punya solusi trivial, sehingga keempat matriks pembangun itu bebas linear. Untuk SPL tak homogennya, $\det(MK) \ne 0$ berarti ada tepat satu solusi untuk setiap ruas kanan, sehingga keempat matriks itu juga membangun $M_{2 \times 2}$.
 
-**Cek.** Periksa tanda kofaktor sekali lagi, karena di sinilah kesalahan paling mudah terjadi: $(-1)^{1+4} = (-1)^5 = -1$, dan minornya $-12$, sehingga $(-1) \cdot (-12) = +12$. Jika tanda ini dibalik, totalnya menjadi $36 - 12 = 24$, bukan $48$. Perhitungan minor dengan Sarrus di Langkah 1 dan Langkah 2 sudah diperiksa jumlah turun dan jumlah naiknya masing-masing, dan keduanya konsisten dengan nilai akhir $48$ pada catatan dosen.
-
-</Contoh>
-
-Sebagai penutup contoh, bandingkan dengan matriks koefisien yang determinannya nol. Matriks $\begin{bmatrix} 1 & 2 & 3 \\ -2 & 1 & 0 \\ -1 & 3 & 3 \end{bmatrix}$ mempunyai determinan $0$: baris ketiganya adalah jumlah baris pertama dan baris kedua yang dikali $-1$? Periksa: baris pertama ditambah baris kedua adalah $[1 + (-2), 2 + 1, 3 + 0] = [-1, 3, 3]$, persis baris ketiga. Karena satu baris adalah gabungan baris lain, determinannya nol menurut butir ketiga teorema di atas, dan SPL homogen dengan matriks itu pasti punya solusi tak trivial. Inilah cara cepat yang sering lebih berguna daripada menghitung Sarrus sampai tuntas: cari dulu ketergantungan antarbaris.
+Sebagai penutup contoh, bandingkan dengan matriks koefisien yang determinannya nol. Matriks $\begin{pmatrix} 1 & 2 & 3 \\ -2 & 1 & 0 \\ -1 & 3 & 3 \end{pmatrix}$ mempunyai determinan $0$: baris ketiganya adalah jumlah baris pertama dan baris kedua, karena $[1 + (-2), 2 + 1, 3 + 0] = [-1, 3, 3]$, persis baris ketiga. Periksa dengan metode diagonal: diagonal turun $1 \cdot 1 \cdot 3 = 3$, $2 \cdot 0 \cdot (-1) = 0$, dan $3 \cdot (-2) \cdot 3 = -18$, jumlah turun $= -15$; diagonal naik $3 \cdot 1 \cdot (-1) = -3$, $1 \cdot 0 \cdot 3 = 0$, dan $2 \cdot (-2) \cdot 3 = -12$, jumlah naik $= -15$; jadi $\det = -15 - (-15) = 0$. Karena satu baris adalah gabungan baris lain, determinannya nol, dan SPL homogen dengan matriks itu pasti punya solusi tak trivial. Inilah cara cepat yang sering lebih berguna daripada menghitung metode diagonal sampai tuntas: cari dulu ketergantungan antarbaris.
 
 ## Kesalahan umum
 
@@ -284,34 +412,40 @@ Sebagai penutup contoh, bandingkan dengan matriks koefisien yang determinannya n
 <Salah>Menghitung determinan matriks diperbesar $[A \mid b]$.</Salah>
 <Benar>Determinan hanya didefinisikan untuk matriks persegi. Hitung determinan matriks koefisien $A$ saja, tanpa kolom ruas kanan.</Benar>
 
-<Salah>Memakai aturan Sarrus untuk matriks $4 \times 4$ dengan menyalin kolom-kolomnya.</Salah>
-<Benar>Sarrus hanya berlaku untuk $2 \times 2$ dan $3 \times 3$. Untuk $4 \times 4$, pakai ekspansi kofaktor seperti pada Contoh 3, dengan minor $3 \times 3$ yang boleh dihitung dengan Sarrus.</Benar>
+<Salah>Memakai metode diagonal untuk matriks $4 \times 4$ dengan menyalin kolom-kolomnya.</Salah>
+<Benar>Metode diagonal hanya berlaku untuk $3 \times 3$. Untuk $4 \times 4$, pakai ekspansi kofaktor (subbab 2.2) atau reduksi baris seperti pada Contoh 3, dengan minor $3 \times 3$ yang boleh dihitung dengan metode diagonal.</Benar>
 
-<Salah>Melupakan tanda kofaktor $(-1)^{i+j}$ pada ekspansi.</Salah>
-<Benar>Tanda kofaktor berselang-seling seperti papan catur. Pada Contoh 3, entri $(1, 4)$ bertanda negatif, sehingga minor $-12$ menyumbang $+12$, bukan $-12$.</Benar>
+<Salah>Menukar dua baris saat reduksi tanpa membalik tanda determinan, atau mengeluarkan faktor dari satu baris tanpa mengalikannya ke determinan.</Salah>
+<Benar>Catat setiap operasi di samping matriksnya: tukar baris membalik tanda (Teorema 3b), mengeluarkan faktor $k$ mengalikan determinan dengan $k$ (Teorema 3a), menambahkan kelipatan baris tidak mengubah apa-apa (Teorema 3c). Pada Contoh 3, faktor $-3$ dan $-55$ harus dikalikan di akhir; kalau satu saja lupa, jawabannya menjadi $55$ atau $-165$.</Benar>
+
+<Salah>Membaca $a_{23}$ sebagai $-12$ pada matriks koefisien Contoh 3.1.</Salah>
+<Benar>$a_{23}$ adalah entri baris ke-2 kolom ke-3, yaitu $-8$; yang $-12$ adalah $a_{33}$, entri baris ke-3 kolom ke-3. Baca indeks dengan urutan baris dulu, kolom kemudian.</Benar>
 
 <Salah>Menyimpulkan SPL tak homogen tidak punya solusi hanya karena $\det(A) = 0$.</Salah>
-<Benar>$\det(A) = 0$ hanya mengatakan SPL tak homogen itu tidak punya solusi tunggal. Apakah solusinya tidak ada atau tak hingga banyak bergantung pada ruas kanannya, dan itu diputuskan dengan OBE pada matriks diperbesar.</Benar>
+<Benar>$\det(A) = 0$ hanya mengatakan SPL tak homogen itu tidak punya solusi tunggal. Apakah solusinya tidak ada atau tak hingga banyak bergantung pada ruas kanannya, dan itu diputuskan dengan OBE pada matriks diperbesar (Bab 3).</Benar>
 
 <Salah>Mengira SPL homogen $Ax = 0$ bisa tidak punya solusi.</Salah>
 <Benar>$x = 0$ selalu memenuhi $Ax = 0$. Pertanyaannya selalu apakah ada solusi selain nol, dan jawabannya ditentukan oleh apakah $\det(A) = 0$ atau bukan.</Benar>
 
-<Salah>Menjumlahkan diagonal Sarrus tanpa menulis keenam hasil kalinya satu per satu.</Salah>
-<Benar>Tulis ketiga hasil kali diagonal turun dan ketiga hasil kali diagonal naik secara terpisah, lalu jumlahkan masing-masing sebelum mengurangkan. Satu diagonal yang terlewat mengubah seluruh determinan.</Benar>
+<Salah>Menjumlahkan diagonal metode diagonal tanpa menulis keenam hasil kalinya satu per satu.</Salah>
+<Benar>Tulis ketiga hasil kali diagonal turun dan ketiga hasil kali diagonal naik secara terpisah, lalu jumlahkan masing-masing sebelum mengurangkan. Satu diagonal yang terlewat mengubah seluruh determinan — pada contoh papan dosen di atas, satu tanda minus yang terlewat mengubah $-15$ menjadi $+15$.</Benar>
 
 </KesalahanUmum>
 
 ## Ringkasan
 
-- Matriks koefisien (MK) adalah matriks SPL tanpa kolom ruas kanan; determinan hanya didefinisikan bila MK persegi.
-- Untuk $2 \times 2$: $\det\begin{bmatrix} a & b \\ c & d \end{bmatrix} = ad - bc$. Untuk $3 \times 3$: aturan Sarrus, yaitu jumlah tiga hasil kali diagonal turun dikurangi jumlah tiga hasil kali diagonal naik.
-- Sarrus tidak berlaku untuk $4 \times 4$ atau lebih besar; pakai ekspansi kofaktor dengan tanda $(-1)^{i+j}$ dan minor yang dihitung dengan Sarrus bila berukuran $3 \times 3$.
+- Determinan adalah jumlah semua hasil kali elementer bertanda: tanda $+$ bila permutasi kolomnya genap, tanda $-$ bila ganjil. Jumlah inversi menentukan genap atau ganjilnya: $(6, 1, 3, 4, 5, 2)$ mempunyai 8 inversi (genap), $(1, 3, 2)$ mempunyai 1 inversi (ganjil).
+- Untuk $2 \times 2$: $\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$. Untuk $3 \times 3$: metode diagonal, yaitu jumlah tiga hasil kali diagonal turun dikurangi jumlah tiga hasil kali diagonal naik.
+- Metode diagonal hanya berlaku untuk $3 \times 3$; untuk $4 \times 4$ atau lebih besar, pakai ekspansi kofaktor (subbab 2.2) atau reduksi baris.
+- Teorema 1: satu baris nol berarti determinan $0$. Teorema 2: matriks segitiga berdeterminan hasil kali diagonal utamanya (contoh dosen: $5 \times 5$ segitiga atas berdeterminan $-1296$).
+- Teorema 3: tukar baris membalik tanda, mengeluarkan faktor $k$ mengalikan determinan dengan $k$, menambahkan kelipatan baris tidak mengubah determinan (contoh dosen: reduksi ke EB memberi $\det = 165$).
+- Teorema 4: $\det(A) = \det(A^t)$; semua yang berlaku untuk baris juga berlaku untuk kolom.
 - $\det(A) \ne 0$ berarti SPL homogen $Ax = 0$ hanya punya solusi trivial dan SPL tak homogen $Ax = b$ punya tepat satu solusi untuk setiap $b$.
-- $\det(A) = 0$ berarti SPL homogen $Ax = 0$ punya solusi tak trivial; untuk SPL tak homogen, lanjutkan dengan OBE untuk membedakan tidak ada solusi dan tak hingga banyak solusi.
-- Contoh dosen: $\det(MK) = 48$ untuk matriks koefisien Contoh 3.1, sehingga SPL homogennya hanya punya solusi trivial dan SPL tak homogennya punya solusi tunggal untuk setiap ruas kanan.
+- $\det(A) = 0$ berarti SPL homogen $Ax = 0$ punya solusi tak trivial; untuk SPL tak homogen, lanjutkan dengan OBE (Bab 3).
+- Contoh dosen: $\det(MK) = 48$ untuk matriks koefisien Contoh 3.1 (dengan $a_{23} = -8$), sehingga SPL homogennya hanya punya solusi trivial dan keempat matriks pembangunnya bebas linear.
 
 ## Latihan
 
-Kerjakan tujuh soal berikut: determinan $2 \times 2$ dan $3 \times 3$, ekspansi $4 \times 4$, dan tafsiran determinan untuk SPL homogen.
+Kerjakan delapan soal berikut: inversi permutasi, determinan $2 \times 2$ dan $3 \times 3$ dengan metode diagonal, determinan matriks koefisien $4 \times 4$, dan tafsiran determinan untuk SPL homogen.
 
 <Latihan bab="02-determinan" subbab="determinan-dan-matriks-koefisien" />
