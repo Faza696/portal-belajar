@@ -16,6 +16,9 @@ HOLIDAY_PERCENTAGES = (45, 38, 5, 5, 7)
 PORTFOLIO_LABELS = ("Saham", "Obligasi", "Tabungan", "Sertifikat deposito")
 # Heights on the left axis of slide 7, rounded to the nearest percentage point.
 PORTFOLIO_PERCENTAGES = (42, 29, 15, 14)
+# Latihan Bagian II (studi kasus QC e-commerce, gaya dosen): frekuensi keluhan.
+QC_LABELS = ("Pengiriman lambat", "Produk rusak", "Salah kirim", "Harga", "Lainnya")
+QC_FREQUENCIES = (80, 50, 30, 25, 15)
 
 
 def percentages(values):
@@ -48,6 +51,12 @@ def verify():
         "msp-02-01-002": formatted((fraction_a, fraction_a * 360)),
         "msp-02-01-003": formatted(percentages((9, 6))),
         "msp-02-01-004": pareto((12, 20, 8), 75),
+        # Latihan Bagian II: persentase; sudut kategori terbesar; Pareto 80%.
+        "ex-msp-02-01-006": (
+            f"{formatted(percentages(QC_FREQUENCIES))}; "
+            f"{formatted((max(percentages(QC_FREQUENCIES)) * Fraction(360, 100),))}; "
+            f"{pareto(QC_FREQUENCIES, 80)}"
+        ),
     }
 
 
