@@ -26,10 +26,14 @@ Opsi: --details (rincian pemeriksaan), --render-charts (dua PNG editorial).
 
 import argparse
 import json
+import sys
 from fractions import Fraction
 from pathlib import Path
 
 F = Fraction
+ROOT = Path(__file__).resolve().parents[3]
+BANK = ROOT / "content/statistika/aljabar-linier/soal/07-kombinasi-span-dan-basis.yaml"
+SUBBAB = "basis-dan-dimensi"
 
 
 def rref(rows):
@@ -162,6 +166,26 @@ def standard_basis(m):
     )
 
 
+def parse_int_option(text):
+    """Ambil bilangan bulat dari teks opsi PG (mis. '$5$' -> 5, '$-2$' -> -2)."""
+    cleaned = str(text).replace("$", "").replace("\\", "").strip()
+    return int(cleaned)
+
+
+def parse_vec_option(text):
+    """Ambil vektor dari teks opsi PG (mis. '$(2, 1)$' -> '2,1')."""
+    cleaned = str(text).replace("$", "").replace("\\", "").strip().strip("()")
+    parts = []
+    for piece in cleaned.split(","):
+        value = F(piece.strip())
+        parts.append(
+            str(value.numerator)
+            if value.denominator == 1
+            else f"{value.numerator}/{value.denominator}"
+        )
+    return ",".join(parts)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--details", action="store_true")
@@ -211,7 +235,9 @@ def main():
     assert combine(b2, coord_b2) == (F(1), F(0), F(0))
     details["ex-al-07-03-002"] = {"det": det_b2, "koordinat (1,0,0)": coord_b2}
 
-    # --- Contoh 3 (sedang, sumber Contoh 3.1 hlm. 71-73): basis M2x2 ---
+    # --- Ilustrasi (sumber Contoh 3.1 hlm. 71-73): basis M2x2 ---
+    # Di MDX bagian ini adalah ilustrasi ber-### (bukan <Contoh>), agar
+    # subbab ini tepat mempunyai 3 <Contoh>; angkanya tetap diperiksa penuh.
     # Urutan koefisien (a,b,c,d) = entri (1,1),(1,2),(2,1),(2,2).
     m1 = (F(3), F(6), F(3), F(-6))     # [[3,6],[3,-6]]
     m2 = (F(0), F(-1), F(-1), F(0))    # [[0,-1],[-1,0]]
@@ -235,10 +261,10 @@ def main():
     assert combine(basis_m, coord_t) == (F(6), F(3), F(0), F(8))
     # Basis alternatif M2x2 pada remark hlm. 73: matriks elementer.
     assert is_basis(standard_basis(4), 4)
-    details["ex-al-07-03-003"] = {"det MK": det_mk, "koordinat E11": coord_e11,
-                                  "koordinat [[6,3],[0,8]]": coord_t}
+    details["ilustrasi-m2x2"] = {"det MK": det_mk, "koordinat E11": coord_e11,
+                               "koordinat [[6,3],[0,8]]": coord_t}
 
-    # --- Contoh 4 (ujian, sumber Latihan 4 hlm. 74): basis P2 ---
+    # --- Contoh 3 (ujian, sumber Latihan 4 hlm. 74): basis P2 ---
     # Koefisien ditulis (konstanta, x, x^2).
     a1 = (F(4), F(6), F(1))    # 4 + 6x + x^2
     a2 = (F(-1), F(4), F(2))   # -1 + 4x + 2x^2
@@ -250,6 +276,23 @@ def main():
     rel4a = null_relation(lat4a)
     assert rel4a == (1, -1, -1) and combine(lat4a, rel4a) == (F(0), F(0), F(0))
     assert combine((a2, a3), (1, 1)) == a1  # p1 = p2 + p3
+    # OBE Latihan 4a langkah demi langkah (satu operasi = satu matriks),
+    # persis seperti yang tertulis di MDX; baris terakhir harus sama dengan
+    # RREF dari matriks kolomnya.
+    obe4a = [[F(4), F(-1), F(5)], [F(6), F(4), F(2)], [F(1), F(2), F(-1)]]
+    obe4a[0], obe4a[2] = obe4a[2], obe4a[0]  # b1 <-> b3
+    assert obe4a == [[F(1), F(2), F(-1)], [F(6), F(4), F(2)], [F(4), F(-1), F(5)]]
+    obe4a[1] = [a + F(-6) * b for a, b in zip(obe4a[1], obe4a[0])]
+    assert obe4a == [[F(1), F(2), F(-1)], [F(0), F(-8), F(8)], [F(4), F(-1), F(5)]]
+    obe4a[2] = [a + F(-4) * b for a, b in zip(obe4a[2], obe4a[0])]
+    assert obe4a == [[F(1), F(2), F(-1)], [F(0), F(-8), F(8)], [F(0), F(-9), F(9)]]
+    obe4a[1] = [a * F(-1, 8) for a in obe4a[1]]  # b2 <- (-1/8) b2
+    assert obe4a == [[F(1), F(2), F(-1)], [F(0), F(1), F(-1)], [F(0), F(-9), F(9)]]
+    obe4a[2] = [a + F(9) * b for a, b in zip(obe4a[2], obe4a[1])]
+    assert obe4a == [[F(1), F(2), F(-1)], [F(0), F(1), F(-1)], [F(0), F(0), F(0)]]
+    obe4a[0] = [a + F(-2) * b for a, b in zip(obe4a[0], obe4a[1])]
+    assert obe4a == [[F(1), F(0), F(1)], [F(0), F(1), F(-1)], [F(0), F(0), F(0)]]
+    assert rref(matrix_of(lat4a))[0] == obe4a
     b1 = (F(-4), F(1), F(3))   # -4 + x + 3x^2
     b2p = (F(6), F(5), F(2))   # 6 + 5x + 2x^2
     b3 = (F(8), F(4), F(1))    # 8 + 4x + x^2
@@ -259,7 +302,7 @@ def main():
     # Koordinat 1 (polinom konstanta 1) terhadap basis 4b.
     coord_4b = coordinates(lat4b, (F(1), F(0), F(0)))
     assert combine(lat4b, coord_4b) == (F(1), F(0), F(0))
-    details["ex-al-07-03-004"] = {"det 4a": det_4a, "relasi 4a": rel4a,
+    details["ex-al-07-03-003"] = {"det 4a": det_4a, "relasi 4a": rel4a,
                                   "det 4b": det_4b, "koordinat 1 thd 4b": coord_4b}
 
     # Jalan pintas dan saringan banyak vektor (turunan kriteria pivot):
@@ -280,15 +323,112 @@ def main():
     # al-07-03-005: determinan matriks kolom {(2,1), (1,3)} di R^2.
     s005 = det(matrix_of(((F(2), F(1)), (F(1), F(3)))))
     assert s005 == F(5) and is_basis(((F(2), F(1)), (F(1), F(3))), 2)
-    details["soal"] = {"003": s003, "005 det": s005}
+    # al-07-03-007: koordinat (5,5) terhadap basis {(1,2), (3,1)}.
+    s007 = coordinates(((F(1), F(2)), (F(3), F(1))), (F(5), F(5)))
+    assert s007 == (F(2), F(1))
+    details["soal"] = {"003": s003, "005 det": s005, "007": s007}
+
+    # --- Nilai kebenaran tiap opsi soal pernyataan ---
+    # al-07-03-001: A benar (vektor satuan basis R^2); B salah (pasangan
+    # segaris (1, 1), (2, 2) bergantung); C salah (tiga vektor di R^2
+    # bergantung); D salah (satu vektor tidak membangun R^2).
+    assert is_basis(((F(1), F(0)), (F(0), F(1))), 2)
+    assert not independent(((F(1), F(1)), (F(2), F(2))))
+    assert not independent(((F(1), F(0)), (F(0), F(1)), (F(1), F(1))))
+    assert not spans(((F(1), F(2)),), 2)
+    # al-07-03-002: A benar (dua basis R^2 berbeda); B salah (basis tidak
+    # tunggal); C salah ({(1,0),(0,1),(1,1)} membangun tetapi bergantung);
+    # D salah ({(1,0)} bebas tetapi tidak membangun R^2).
+    assert is_basis(((F(1), F(1)), (F(1), F(-1))), 2)
+    assert spans(((F(1), F(0)), (F(0), F(1)), (F(1), F(1))), 2)
+    assert not independent(((F(1), F(0)), (F(0), F(1)), (F(1), F(1))))
+    assert independent(((F(1), F(0)),)) and not spans(((F(1), F(0)),), 2)
+    # al-07-03-004: hanya M2x2 berdimensi 4 yang benar (dim P2 = 3,
+    # dim R^3 = 3, dim P3 = 4).
+    assert len(standard_basis(3)) == 3  # dim P2 = 3 dan dim R^3 = 3
+    assert len(standard_basis(4)) == 4  # dim M2x2 = 4 dan dim P3 = 4
+    # al-07-03-006: A benar (jalan pintas); B salah (2 vektor tidak membangun
+    # R^3); C salah (4 vektor di R^3 selalu bergantung); D salah (ada basis
+    # R^3 tanpa vektor satuan e1, determinannya 2).
+    assert not spans(((F(1), F(0), F(0)), (F(0), F(1), F(0))), 3)
+    assert not independent(((F(1), F(0), F(0)), (F(0), F(1), F(0)),
+                            (F(0), F(0), F(1)), (F(1), F(1), F(0))))
+    basis_tanpa_e1 = ((F(1), F(1), F(0)), (F(0), F(1), F(1)), (F(1), F(0), F(1)))
+    assert det(matrix_of(basis_tanpa_e1)) == F(2) and is_basis(basis_tanpa_e1, 3)
+    # al-07-03-008: A benar (det 2); B salah (1+x = 1 + x); C salah (2x^2
+    # kelipatan x^2); D salah (hanya 2 polinom, kurang dari dim 3).
+    p008a = ((F(1), F(1), F(0)), (F(0), F(1), F(1)), (F(1), F(0), F(1)))
+    assert det(matrix_of(p008a)) == F(2) and is_basis(p008a, 3)
+    assert not independent(((F(1), F(0), F(0)), (F(0), F(1), F(0)),
+                            (F(1), F(1), F(0))))
+    assert not independent(((F(0), F(0), F(1)), (F(0), F(0), F(2)),
+                            (F(1), F(1), F(0))))
+    assert len(((F(1), F(1), F(0)), (F(2), F(2), F(0)))) < 3
+    details["opsi pernyataan"] = {"001": "A", "002": "A", "004": "B",
+                                  "006": "A", "008": "A"}
+
+    # --- Cek kunci bank soal subbab ini ---
+    # huruf jawaban PG + nilai numerik opsi yang ditunjuk (soal hitungan)
+    expected = {
+        "al-07-03-001": ("A", None),
+        "al-07-03-002": ("A", None),
+        "al-07-03-003": ("A", "4"),
+        "al-07-03-004": ("B", None),
+        "al-07-03-005": ("A", "5"),
+        "al-07-03-006": ("A", None),
+        "al-07-03-007": ("A", "2,1"),
+        "al-07-03-008": ("A", None),
+    }
+    if BANK.exists():
+        import yaml
+
+        bank = yaml.safe_load(BANK.read_text(encoding="utf-8")) or []
+        checked = 0
+        for soal in bank:
+            if soal.get("subbab") != SUBBAB:
+                continue
+            sid = soal["id"]
+            assert sid in expected, f"soal {sid} tidak dikenal verifier"
+            letter, value = expected[sid]
+            assert str(soal["jawaban"]) == letter, (
+                f"jawaban {sid} di bank ({soal['jawaban']}) "
+                f"berbeda dari hitung ulang ({letter})"
+            )
+            assert soal.get("tipe") == "pg", f"soal {sid} harus pg, bukan {soal.get('tipe')}"
+            if value is not None:
+                idx = ord(letter) - ord("A")
+                opsi = soal["pilihan"][idx]
+                if "," in value:
+                    assert parse_vec_option(opsi) == value, (
+                        f"opsi {letter} soal {sid} ({opsi}) berbeda dari hitung ulang ({value})"
+                    )
+                else:
+                    assert str(parse_int_option(opsi)) == value, (
+                        f"opsi {letter} soal {sid} ({opsi}) berbeda dari hitung ulang ({value})"
+                    )
+                assert str(soal.get("hasil")) == value, (
+                    f"hasil {sid} di bank ({soal.get('hasil')}) "
+                    f"berbeda dari hitung ulang ({value})"
+                )
+            checked += 1
+        assert checked == len(expected), (
+            f"bank hanya memuat {checked} soal subbab ini, "
+            f"diharapkan {len(expected)}"
+        )
+    else:
+        print(
+            f"PERINGATAN: bank soal {BANK} belum ada; "
+            "cek jawaban bank dilewati.",
+            file=sys.stderr,
+        )
 
     results = {
         "ex-al-07-03-001": "2,1",
         "ex-al-07-03-002": "26",
-        "ex-al-07-03-003": "48",
-        "ex-al-07-03-004": "-26",
+        "ex-al-07-03-003": "-26",
         "al-07-03-003": "4",
         "al-07-03-005": "5",
+        "al-07-03-007": "2,1",
     }
 
     if args.render_charts:
