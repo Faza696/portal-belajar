@@ -1,0 +1,349 @@
+---
+title: "Aturan Cramer"
+description: "Mencari pemecahan SPL persegi dengan determinan: x_j = det(A_j)/det(A), beserta syarat det(A) ≠ 0 dan kapan aturan ini tidak dapat dipakai."
+matkul: aljabar-linier
+bab: 3
+urutan: 2
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Materi pertemuan 4 (1).pdf §3.3"
+prasyarat: ["persamaan-linear-spl-dan-obe", "determinan-dan-matriks-koefisien"]
+estimasi_menit: 45
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Menjelaskan kapan Aturan Cramer berlaku: SPL harus persegi ($n$ persamaan, $n$ peubah) dan $\det(A) \ne 0$.
+- Membentuk matriks $A_j$ dengan menggantikan seluruh entri kolom ke-$j$ dari matriks koefisien $A$ oleh ruas kanan $b$.
+- Menghitung pemecahan $x_j = \dfrac{\det(A_j)}{\det(A)}$ dengan ekspansi kofaktor dari Bab 2, lengkap dengan penyederhanaan pecahannya.
+- Mengenali kapan Cramer tidak dapat dipakai ($\det(A) = 0$ atau sistem tidak persegi) dan menjelaskan apa yang dilakukan sebagai gantinya, yaitu kembali ke OBE dan bentuk eselon.
+- Memeriksa pemecahan Cramer dengan substitusi balik ke sistem asal.
+
+## Prasyarat
+
+Halaman ini memakai dua bekal sekaligus. Dari subbab 3.1 kamu sudah tahu cara menulis SPL sebagai matriks diperbesar $[A \mid b]$, tiga operasi baris elementer (OBE) dengan notasi $b_i$, serta cara membaca jenis pemecahan dari bentuk eselon (EB/EBT). Dari Bab 2 kamu sudah tahu cara menghitung determinan: rumus $2 \times 2$, metode diagonal untuk $3 \times 3$, dan ekspansi kofaktor untuk ukuran yang lebih besar. Aturan Cramer tidak memperkenalkan determinan baru — ia hanya memakai determinan yang sudah kamu kuasai itu untuk membaca jawaban tanpa OBE. Kalau ekspansi kofaktor masih terasa asing, buka kembali subbab 2.2 sebelum melanjutkan.
+
+## Gambaran dan intuisi
+
+Di subbab 3.1 kamu menyelesaikan SPL dengan OBE: membersihkan matriks kolom demi kolom sampai menjadi EBT, lalu membaca jawabannya. Cara itu selalu berhasil dan menjadi andalan kita. Aturan Cramer adalah jalan pintas untuk kasus khusus: kalau sistemnya persegi dan determinannya tidak nol, jawabannya bisa dibaca dari rumus, tanpa satu pun operasi baris.
+
+Intuisinya paling mudah dilihat pada sistem $2 \times 2$. Ambil SPL $a_{11}x + a_{12}y = b_1$ dan $a_{21}x + a_{22}y = b_2$, lalu selesaikan dengan eliminasi seperti biasa: kalikan persamaan pertama dengan $a_{22}$, persamaan kedua dengan $a_{12}$, lalu kurangkan. Setelah dirapikan, kamu akan mendapat
+
+$$
+x = \frac{b_1a_{22} - b_2a_{12}}{a_{11}a_{22} - a_{12}a_{21}}.
+$$
+
+Perhatikan penyebutnya: $a_{11}a_{22} - a_{12}a_{21}$ adalah determinan matriks koefisien $A$. Perhatikan pembilangnya: $b_1a_{22} - b_2a_{12}$ adalah determinan matriks yang sama, tetapi kolom pertamanya diganti oleh ruas kanan $b = (b_1, b_2)$. Jadi eliminasi itu sendiri yang melahirkan rumus determinan — Cramer hanyalah eliminasi yang ditulis sebagai rumus. Untuk $y$ berlaku hal yang sama dengan kolom kedua yang diganti. Pola inilah yang diperumum ke $3 \times 3$ dan seterusnya: setiap peubah $x_j$ adalah perbandingan dua determinan, dengan pembilangnya adalah determinan matriks yang kolom ke-$j$-nya sudah diganti ruas kanan.
+
+<BahasaGampang judul="Cramer itu eliminasi yang ditulis sebagai rumus">
+
+Bayangkan OBE sebagai membersihkan rumah kamar demi kamar: kamu menggosok satu kolom, lalu kolom berikutnya, sampai semuanya bersih dan jawabannya terlihat. Aturan Cramer seperti memotret rumah itu dari atas dengan rumus: kalau rumahnya persegi dan "sidik jarinya" (determinan) tidak nol, satu foto rumus sudah cukup untuk membaca semua jawabannya sekaligus. Foto itu tidak menggantikan cara membersihkan — untuk sistem besar, membersihkan dengan OBE justru lebih cepat, karena menghitung banyak determinan besar itu mahal. Tetapi untuk sistem $2 \times 2$ dan $3 \times 3$, foto rumus ini sangat praktis, dan ia juga menjadi alat teori yang penting di bab-bab berikutnya.
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Sebuah SPL 3 × 3 mempunyai det(A) = 0. Bisakah Aturan Cramer dipakai untuk mencari pemecahannya?" jawaban="Tidak. Aturan Cramer membagi dengan det(A), dan pembagian dengan nol tidak terdefinisi. Yang harus dilakukan adalah kembali ke OBE: det(A) = 0 hanya memberi tahu bahwa pemecahannya tidak tunggal — SPL itu bisa tidak punya pemecahan atau punya tak hingga banyak pemecahan, dan OBE-lah yang membedakan keduanya." judul="Cek paham: det(A) = 0" />
+
+## Definisi formal
+
+<Definisi judul="Matriks koefisien, ruas kanan, dan matriks A_j">
+
+Tulis SPL $n$ persamaan dan $n$ peubah dalam bentuk matriks $AX = B$, dengan $A$ matriks koefisien $n \times n$, $X$ kolom peubah $(x_1, x_2, \dots, x_n)$, dan $B$ kolom ruas kanan $(b_1, b_2, \dots, b_n)$. Untuk setiap $j = 1, 2, \dots, n$, matriks $A_j$ adalah matriks yang diperoleh dari $A$ dengan **menggantikan seluruh entri kolom ke-$j$** oleh entri-entri $B$. Jadi $A_1$ mengganti kolom pertama, $A_2$ mengganti kolom kedua, dan seterusnya; kolom-kolom lain dibiarkan persis seperti pada $A$.
+
+</Definisi>
+
+<KamusSimbol judul="Simbol pada halaman ini">
+
+- $A$: matriks koefisien SPL, berukuran $n \times n$ (persegi).
+- $B$ (atau $b$): kolom ruas kanan, $(b_1, b_2, \dots, b_n)$.
+- $A_j$: matriks $A$ yang kolom ke-$j$-nya diganti oleh $B$.
+- $\det(A)$: determinan matriks $A$ (dihitung seperti pada Bab 2).
+- $x_j$: peubah ke-$j$ yang dicari, $x_j = \dfrac{\det(A_j)}{\det(A)}$.
+- EB/EBT: bentuk Eselon Baris / Eselon Baris Tereduksi dari subbab 3.1.
+
+</KamusSimbol>
+
+Satu hal yang wajib diingat dari definisi ini: yang diganti adalah **kolom**, bukan baris. Kesalahan paling umum pada Aturan Cramer adalah mengganti baris ke-$j$ — matriks yang dihasilkan memang masih berukuran sama, tetapi determinannya sama sekali berbeda dan jawabannya menjadi salah. Cara mengingatnya: peubah $x_j$ "tinggal" di kolom ke-$j$ dari $A$ (kolom itu memuat semua koefisien $x_j$), jadi ruas kanan $b$ harus masuk ke kolom itu juga.
+
+## Rumus
+
+<Teorema judul="Aturan Cramer (slide Pertemuan 4, §3.3)">
+
+Jika $AX = B$ dan $\det(A) \ne 0$, maka pemecahannya adalah
+
+$$
+x_1 = \frac{\det(A_1)}{\det(A)}, \quad x_2 = \frac{\det(A_2)}{\det(A)}, \quad \dots, \quad x_n = \frac{\det(A_n)}{\det(A)}.
+$$
+
+Syaratnya ada dua dan keduanya wajib: sistem harus **persegi** (banyak persamaan sama dengan banyak peubah, sehingga $\det(A)$ ada) dan **$\det(A) \ne 0$** (sehingga pembagian terdefinisi dan pemecahannya tunggal).
+
+</Teorema>
+
+<Rumus judul="Rumus pemecahan Cramer">
+
+$$
+x_j = \frac{\det(A_j)}{\det(A)}, \qquad j = 1, 2, \dots, n.
+$$
+
+Dibaca dengan kata-kata: peubah ke-$j$ sama dengan determinan matriks yang kolom ke-$j$-nya sudah diganti ruas kanan, dibagi determinan matriks koefisien asal. Penyebutnya sama untuk semua peubah — hanya pembilangnya yang berubah-ubah mengikuti kolom yang diganti.
+
+</Rumus>
+
+<KapanDipakai judul="Sinyal kata kunci soal">
+
+Pakai Aturan Cramer bila soal menyebut "dengan Aturan Cramer" atau "dengan aturan Cramer", atau bila soalnya meminta pemecahan SPL persegi $2 \times 2$ atau $3 \times 3$ dan kamu ingin memeriksa jawaban OBE-mu dengan cara kedua. Jangan pakai Cramer bila soalnya meminta bentuk eselon, bila sistemnya tidak persegi, atau bila $\det(A) = 0$ — pada ketiga keadaan itu, kembali ke OBE dari subbab 3.1.
+
+</KapanDipakai>
+
+Kenapa Cramer butuh Bab 2? Karena setiap $x_j$ menuntut dua determinan, dan determinan $3 \times 3$ dihitung dengan ekspansi kofaktor (subbab 2.2) atau reduksi baris (subbab 2.1). Untuk sistem $3 \times 3$, kamu menghitung empat determinan $3 \times 3$: $\det(A)$, $\det(A_1)$, $\det(A_2)$, dan $\det(A_3)$. Itu sebabnya Cramer terasa berat bila dikerjakan tangan untuk sistem besar — banyaknya determinan tumbuh cepat, sedangkan OBE hanya membersihkan satu matriks. Untuk $2 \times 2$ dan $3 \times 3$, biayanya masih wajar dan rumusnya menjadi pemeriksa jawaban yang sangat baik.
+
+## Prosedur langkah demi langkah
+
+**Langkah 1.** Periksa sistemnya persegi: banyak persamaan harus sama dengan banyak peubah. Tulis matriks koefisien $A$ dan kolom ruas kanan $B$.
+
+**Langkah 2.** Hitung $\det(A)$ dengan ekspansi kofaktor atau reduksi baris (Bab 2). Bila $\det(A) = 0$, **berhenti**: Aturan Cramer tidak berlaku. Kembali ke OBE untuk menentukan apakah SPL tidak punya pemecahan atau punya tak hingga banyak pemecahan.
+
+**Langkah 3.** Untuk setiap $j$, bentuk $A_j$: salin matriks $A$ apa adanya, lalu ganti seluruh entri kolom ke-$j$ dengan entri-entri $B$. Periksa sekali lagi bahwa hanya kolom ke-$j$ yang berubah.
+
+**Langkah 4.** Hitung $\det(A_j)$ satu per satu dengan ekspansi kofaktor. Tulis setiap ekspansi lengkap dengan minor-minornya, jangan hanya menulis hasil akhirnya.
+
+**Langkah 5.** Hitung $x_j = \dfrac{\det(A_j)}{\det(A)}$ dan sederhanakan pecahannya (bagi pembilang dan penyebut dengan faktor persekutuan terbesarnya).
+
+**Langkah 6.** Periksa jawaban dengan substitusi balik: masukkan semua $x_j$ ke setiap persamaan asal dan pastikan ruas kiri sama dengan ruas kanan. Bila satu persamaan saja tidak cocok, ada determinan yang salah hitung — hitung ulang dari Langkah 2.
+
+## Contoh soal
+
+### SPL 2 × 2 dengan Aturan Cramer
+
+<Contoh id="ex-al-03-02-001" tingkat="mudah" hasil="2,1">
+
+**Diketahui.** Sistem persamaan linear
+
+$$
+\begin{aligned}
+x + y &= 3 \\
+2x - y &= 3.
+\end{aligned}
+$$
+
+**Ditanya.** Tentukan pemecahannya dengan Aturan Cramer.
+
+**Jawab.** Sistem ini sudah dipakai pada Contoh 1 subbab 3.1 dan diselesaikan dengan OBE menjadi $(x, y) = (2, 1)$. Di sini kita memeriksa jawaban yang sama dengan Cramer. Susun matriks koefisien dan ruas kanannya:
+
+$$
+A = \begin{pmatrix} 1 & 1 \\ 2 & -1 \end{pmatrix}, \qquad B = \begin{pmatrix} 3 \\ 3 \end{pmatrix}.
+$$
+
+**Langkah 1.** Hitung $\det(A)$ dengan rumus $2 \times 2$: kalikan diagonal utama, kurangi dengan hasil kali diagonal lainnya.
+
+$$
+\det(A) = 1 \cdot (-1) - 1 \cdot 2 = -1 - 2 = -3.
+$$
+
+Karena $\det(A) = -3 \ne 0$, Aturan Cramer berlaku.
+
+**Langkah 2.** Bentuk $A_1$ dengan mengganti kolom pertama $A$ oleh $B$:
+
+$$
+A_1 = \begin{pmatrix} 3 & 1 \\ 3 & -1 \end{pmatrix}, \qquad \det(A_1) = 3 \cdot (-1) - 1 \cdot 3 = -3 - 3 = -6.
+$$
+
+**Langkah 3.** Bentuk $A_2$ dengan mengganti kolom kedua $A$ oleh $B$:
+
+$$
+A_2 = \begin{pmatrix} 1 & 3 \\ 2 & 3 \end{pmatrix}, \qquad \det(A_2) = 1 \cdot 3 - 3 \cdot 2 = 3 - 6 = -3.
+$$
+
+**Langkah 4.** Terapkan rumus Cramer dan sederhanakan:
+
+$$
+x = \frac{\det(A_1)}{\det(A)} = \frac{-6}{-3} = 2, \qquad y = \frac{\det(A_2)}{\det(A)} = \frac{-3}{-3} = 1.
+$$
+
+Jadi pemecahannya adalah $\boxed{(x, y) = (2, 1)}$.
+
+**Cek.** Substitusikan $x = 2$ dan $y = 1$: persamaan pertama $2 + 1 = 3$, benar; persamaan kedua $2 \cdot 2 - 1 = 3$, benar. Jawaban ini sama persis dengan jawaban OBE pada subbab 3.1 — dua cara yang berbeda menuju pemecahan yang sama.
+
+</Contoh>
+
+### Contoh slide Pertemuan 4 (versi terkoreksi)
+
+<Contoh id="ex-al-03-02-002" tingkat="sedang" hasil="-10/11,18/11,38/11">
+
+**Diketahui.** Sistem persamaan linear dari contoh slide Pertemuan 4 (§3.3), ditulis dalam versi terkoreksi (lihat catatan di bawah contoh ini):
+
+$$
+\begin{aligned}
+x_1 + 2x_3 &= 6 \\
+-3x_1 + 4x_2 + 6x_3 &= 30 \\
+-x_1 - 2x_2 + 3x_3 &= 8.
+\end{aligned}
+$$
+
+**Ditanya.** Tentukan pemecahannya dengan Aturan Cramer.
+
+**Jawab.** Susun matriks koefisien dan ruas kanannya. Perhatikan bahwa $x_2$ tidak muncul pada persamaan pertama, jadi entri $(1, 2)$-nya adalah $0$:
+
+$$
+A = \begin{pmatrix} 1 & 0 & 2 \\ -3 & 4 & 6 \\ -1 & -2 & 3 \end{pmatrix}, \qquad B = \begin{pmatrix} 6 \\ 30 \\ 8 \end{pmatrix}.
+$$
+
+**Langkah 1.** Hitung $\det(A)$ dengan ekspansi kofaktor sepanjang baris pertama. Tanda kofaktor baris pertama adalah $+$, $-$, $+$; suku tengahnya lenyap karena entrinya $0$:
+
+$$
+\begin{aligned}
+\det(A) &= 1 \cdot \det\begin{pmatrix} 4 & 6 \\ -2 & 3 \end{pmatrix} - 0 \cdot \det\begin{pmatrix} -3 & 6 \\ -1 & 3 \end{pmatrix} + 2 \cdot \det\begin{pmatrix} -3 & 4 \\ -1 & -2 \end{pmatrix} \\
+&= 1 \cdot (4 \cdot 3 - 6 \cdot (-2)) + 2 \cdot ((-3) \cdot (-2) - 4 \cdot (-1)) \\
+&= 1 \cdot (12 + 12) + 2 \cdot (6 + 4) \\
+&= 24 + 20 = 44.
+\end{aligned}
+$$
+
+Karena $\det(A) = 44 \ne 0$, Aturan Cramer berlaku dan pemecahannya tunggal.
+
+**Langkah 2.** Bentuk $A_1$ dengan mengganti kolom pertama oleh $B$, lalu hitung determinannya dengan ekspansi sepanjang baris pertama:
+
+$$
+A_1 = \begin{pmatrix} 6 & 0 & 2 \\ 30 & 4 & 6 \\ 8 & -2 & 3 \end{pmatrix}.
+$$
+
+$$
+\begin{aligned}
+\det(A_1) &= 6 \cdot \det\begin{pmatrix} 4 & 6 \\ -2 & 3 \end{pmatrix} - 0 \cdot \det\begin{pmatrix} 30 & 6 \\ 8 & 3 \end{pmatrix} + 2 \cdot \det\begin{pmatrix} 30 & 4 \\ 8 & -2 \end{pmatrix} \\
+&= 6 \cdot (12 + 12) + 2 \cdot (30 \cdot (-2) - 4 \cdot 8) \\
+&= 6 \cdot 24 + 2 \cdot (-60 - 32) \\
+&= 144 - 184 = -40.
+\end{aligned}
+$$
+
+**Langkah 3.** Bentuk $A_2$ dengan mengganti kolom kedua oleh $B$, lalu hitung determinannya:
+
+$$
+A_2 = \begin{pmatrix} 1 & 6 & 2 \\ -3 & 30 & 6 \\ -1 & 8 & 3 \end{pmatrix}.
+$$
+
+$$
+\begin{aligned}
+\det(A_2) &= 1 \cdot \det\begin{pmatrix} 30 & 6 \\ 8 & 3 \end{pmatrix} - 6 \cdot \det\begin{pmatrix} -3 & 6 \\ -1 & 3 \end{pmatrix} + 2 \cdot \det\begin{pmatrix} -3 & 30 \\ -1 & 8 \end{pmatrix} \\
+&= 1 \cdot (30 \cdot 3 - 6 \cdot 8) - 6 \cdot ((-3) \cdot 3 - 6 \cdot (-1)) + 2 \cdot ((-3) \cdot 8 - 30 \cdot (-1)) \\
+&= 1 \cdot (90 - 48) - 6 \cdot (-9 + 6) + 2 \cdot (-24 + 30) \\
+&= 42 - 6 \cdot (-3) + 2 \cdot 6 \\
+&= 42 + 18 + 12 = 72.
+\end{aligned}
+$$
+
+**Langkah 4.** Bentuk $A_3$ dengan mengganti kolom ketiga oleh $B$, lalu hitung determinannya:
+
+$$
+A_3 = \begin{pmatrix} 1 & 0 & 6 \\ -3 & 4 & 30 \\ -1 & -2 & 8 \end{pmatrix}.
+$$
+
+$$
+\begin{aligned}
+\det(A_3) &= 1 \cdot \det\begin{pmatrix} 4 & 30 \\ -2 & 8 \end{pmatrix} - 0 \cdot \det\begin{pmatrix} -3 & 30 \\ -1 & 8 \end{pmatrix} + 6 \cdot \det\begin{pmatrix} -3 & 4 \\ -1 & -2 \end{pmatrix} \\
+&= 1 \cdot (4 \cdot 8 - 30 \cdot (-2)) + 6 \cdot ((-3) \cdot (-2) - 4 \cdot (-1)) \\
+&= 1 \cdot (32 + 60) + 6 \cdot (6 + 4) \\
+&= 92 + 60 = 152.
+\end{aligned}
+$$
+
+**Langkah 5.** Terapkan rumus Cramer dan sederhanakan setiap pecahan dengan membagi pembilang dan penyebut oleh faktor persekutuan terbesarnya:
+
+$$
+x_1 = \frac{\det(A_1)}{\det(A)} = \frac{-40}{44} = -\frac{10}{11}, \qquad x_2 = \frac{\det(A_2)}{\det(A)} = \frac{72}{44} = \frac{18}{11}, \qquad x_3 = \frac{\det(A_3)}{\det(A)} = \frac{152}{44} = \frac{38}{11}.
+$$
+
+Jadi pemecahannya adalah $\boxed{(x_1, x_2, x_3) = \left(-\frac{10}{11}, \frac{18}{11}, \frac{38}{11}\right)}$.
+
+**Cek.** Substitusikan ke ketiga persamaan versi terkoreksi. Persamaan pertama: $-\frac{10}{11} + 2 \cdot \frac{38}{11} = \frac{-10 + 76}{11} = \frac{66}{11} = 6$, benar. Persamaan kedua: $-3 \cdot \left(-\frac{10}{11}\right) + 4 \cdot \frac{18}{11} + 6 \cdot \frac{38}{11} = \frac{30 + 72 + 228}{11} = \frac{330}{11} = 30$, benar. Persamaan ketiga: $-\left(-\frac{10}{11}\right) - 2 \cdot \frac{18}{11} + 3 \cdot \frac{38}{11} = \frac{10 - 36 + 114}{11} = \frac{88}{11} = 8$, benar. Ketiga persamaan terpenuhi.
+
+</Contoh>
+
+<Catatan judul="Catatan jujur: dua angka pada slide yang dikoreksi">
+
+Slide Pertemuan 4 menulis $\det(A_2) = 18$ dan $-3x_3$ pada persamaan ketiga. Setelah dihitung ulang dari matriks $A$ yang sama, nilai yang benar adalah $\det(A_2) = 72$ dan $+3x_3$ — halaman ini memakai versi terkoreksi. Menariknya, pemecahan $x_2 = \frac{18}{11}$ pada slide tetap benar, karena $\frac{72}{44}$ menyederhanakan menjadi $\frac{18}{11}$: slide menulis pembilang yang sudah disederhanakan dengan label yang keliru. Adapun tanda $+3x_3$ penting: pemecahan di atas memenuhi sistem dengan $+3x_3$, tetapi tidak memenuhi sistem dengan $-3x_3$ (persamaan ketiganya memberi $-\frac{140}{11}$, bukan $8$). Koreksi ini dicatat secara terbuka, bukan untuk menyalahkan — slide yang sama juga menjadi sumber contoh ini.
+
+</Catatan>
+
+### Cramer yang tidak dapat dipakai: det(A) = 0
+
+<Contoh id="ex-al-03-02-003" tingkat="ujian" hasil="0">
+
+**Diketahui.** Sistem persamaan linear
+
+$$
+\begin{aligned}
+x + y &= 3 \\
+2x + 2y &= 7.
+\end{aligned}
+$$
+
+**Ditanya.** Dapatkah pemecahannya dicari dengan Aturan Cramer? Jika tidak, apa jenis pemecahannya?
+
+**Jawab.** Susun matriks koefisiennya:
+
+$$
+A = \begin{pmatrix} 1 & 1 \\ 2 & 2 \end{pmatrix}.
+$$
+
+**Langkah 1.** Hitung $\det(A)$ dengan rumus $2 \times 2$:
+
+$$
+\det(A) = 1 \cdot 2 - 1 \cdot 2 = 2 - 2 = 0.
+$$
+
+**Langkah 2.** Karena $\det(A) = 0$, Aturan Cramer **tidak berlaku**: rumusnya menuntut pembagian dengan $\det(A)$, dan pembagian dengan nol tidak terdefinisi. Berhenti di sini — jangan memaksakan rumus dengan menaruh $0$ sebagai penyebut.
+
+**Langkah 3.** Kembali ke OBE untuk menentukan jenis pemecahannya. Pada matriks diperbesar, lakukan $b_2 \leftarrow b_2 - 2b_1$:
+
+$$
+\left[\begin{array}{cc|c} 1 & 1 & 3 \\ 2 & 2 & 7 \end{array}\right] \xrightarrow{\, b_2 \leftarrow b_2 - 2b_1 \,} \left[\begin{array}{cc|c} 1 & 1 & 3 \\ 0 & 0 & 1 \end{array}\right].
+$$
+
+Baris kedua dibaca $0 = 1$, yang tidak pernah benar. Jadi SPL ini **tidak punya pemecahan**. Jawaban atas pertanyaan determinannya adalah $\boxed{\det(A) = 0}$.
+
+**Cek.** Garis kedua, $2x + 2y = 7$, adalah dua kali ruas kiri garis pertama, $x + y = 3$, tetapi ruas kanannya $7$ bukan dua kali $3$. Kedua garis sejajar dan berbeda, sehingga tidak berpotongan — sesuai dengan kesimpulan tidak ada pemecahan. Perhatikan bahwa $\det(A) = 0$ saja tidak cukup untuk menyimpulkan "tidak ada pemecahan": bila ruas kanannya $6$ (bukan $7$), baris keduanya menjadi $0 = 0$ dan pemecahannya tak hingga banyak. Yang membedakan keduanya adalah OBE, bukan Cramer.
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum judul="Jebakan Aturan Cramer">
+
+<Salah>Mengganti baris ke-$j$ (bukan kolom ke-$j$) oleh ruas kanan $b$ saat membentuk $A_j$.</Salah>
+<Benar>Yang diganti adalah seluruh entri **kolom** ke-$j$. Peubah $x_j$ tinggal di kolom ke-$j$ dari $A$, jadi ruas kanan harus masuk ke kolom itu. Mengganti baris memberi matriks yang determinannya berbeda dan jawaban yang salah.</Benar>
+
+<Salah>Memakai Aturan Cramer padahal $\det(A) = 0$, lalu membagi dengan nol atau menyimpulkan pemecahannya tak hingga banyak.</Salah>
+<Benar>Bila $\det(A) = 0$, Cramer berhenti. Pemecahannya bisa tidak ada atau tak hingga banyak — yang membedakan keduanya adalah OBE (baris $0 = 1$ berarti tidak ada pemecahan; baris $0 = 0$ berarti persamaan bergantung).</Benar>
+
+<Salah>Mengambil $\det(A_2) = 18$ dari slide Pertemuan 4 tanpa menghitung ulang.</Salah>
+<Benar>Hitung ulang selalu: ekspansi kofaktor $A_2$ memberi $72$, bukan $18$. Nilai $18$ adalah pembilang $x_2$ setelah penyederhanaan $\frac{72}{44} = \frac{18}{11}$, bukan $\det(A_2)$.</Benar>
+
+<Salah>Menyalin sistem slide apa adanya ($-3x_3$ pada persamaan ketiga) tetapi memakai matriks $A$ slide ($+3$ pada entri $(3, 3)$).</Salah>
+<Benar>Sistem dan matriks harus konsisten. Pemecahan slide hanya memenuhi versi matriks ($+3x_3$), bukan sistem tertulis. Halaman ini memakai versi $+3x_3$ secara konsisten, dengan catatan koreksi yang transparan.</Benar>
+
+<Salah>Memakai Cramer untuk sistem yang tidak persegi, misalnya 3 persamaan dengan 2 peubah.</Salah>
+<Benar>Cramer hanya berlaku untuk SPL persegi $n \times n$, karena determinan hanya terdefinisi untuk matriks persegi. Sistem tidak persegi diselesaikan dengan OBE.</Benar>
+
+<Salah>Membiarkan jawaban dalam bentuk pecahan yang belum disederhanakan, misalnya $x_1 = \frac{-40}{44}$.</Salah>
+<Benar>Sederhanakan selalu: $\frac{-40}{44} = -\frac{10}{11}$, $\frac{72}{44} = \frac{18}{11}$, $\frac{152}{44} = \frac{38}{11}$. Pecahan yang sudah disederhanakan lebih mudah diperiksa dengan substitusi balik.</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- Aturan Cramer berlaku untuk SPL persegi $AX = B$ dengan $\det(A) \ne 0$, dan memberi $x_j = \dfrac{\det(A_j)}{\det(A)}$, dengan $A_j$ adalah $A$ yang kolom ke-$j$-nya diganti ruas kanan $B$.
+- Determinannya dihitung seperti pada Bab 2 (ekspansi kofaktor atau reduksi baris); untuk sistem $3 \times 3$ dibutuhkan empat determinan $3 \times 3$.
+- Bila $\det(A) = 0$, Cramer tidak berlaku — kembali ke OBE untuk membedakan "tidak ada pemecahan" dan "tak hingga banyak pemecahan".
+- Bila sistem tidak persegi, Cramer tidak berlaku — determinan hanya ada untuk matriks persegi.
+- Contoh slide Pertemuan 4 (versi terkoreksi): $\det(A) = 44$, $\det(A_1) = -40$, $\det(A_2) = 72$, $\det(A_3) = 152$, sehingga $(x_1, x_2, x_3) = \left(-\frac{10}{11}, \frac{18}{11}, \frac{38}{11}\right)$.
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="03-spl-obe-dan-cramer" subbab="aturan-cramer" />

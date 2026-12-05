@@ -1,0 +1,445 @@
+---
+title: "Invers Matriks"
+description: "Apa itu matriks invertible, rumus invers 2×2, syarat det ≠ 0, rumus umum via adjoin, dan metode OBE [A|I] — lengkap dengan pengecekan A·A⁻¹ = I."
+matkul: aljabar-linier
+bab: 4
+urutan: 1
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Materi pertemuan 1 (1).pdf hlm. 11–12"
+  - "Materi pertemuan 2 & 3 (1).pdf §2.6"
+prasyarat: ["determinan-dan-matriks-koefisien", "persamaan-linear-spl-dan-obe"]
+estimasi_menit: 50
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Menjelaskan arti matriks *invertible* (dapat dibalik) dan memeriksa apakah suatu matriks adalah invers matriks lain dengan perkalian $AB = BA = I$.
+- Menghitung invers matriks $2 \times 2$ dengan rumus $\frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$ dan memeriksa hasilnya dengan $A \cdot A^{-1} = I$.
+- Menentukan apakah suatu matriks persegi punya invers atau tidak dari determinannya: invertible tepat bila $\det(A) \ne 0$.
+- Menghitung invers matriks $3 \times 3$ dengan dua cara: rumus umum via adjoin dan metode OBE pada matriks diperbesar $[A \mid I]$.
+- Memakai invers untuk memecahkan SPL $A\mathbf{x} = \mathbf{b}$ dan memahami rumus $A = UV^{-1}$ yang akan dipakai di Bab 9.
+
+## Prasyarat
+
+Kamu memerlukan tiga bekal dari bab sebelumnya. Pertama, determinan dari subbab 2.1, [Determinan: Permutasi, Reduksi Baris, dan Eselon](/belajar): rumus determinan $2 \times 2$ ($ad - bc$) dan fakta bahwa determinan nol menandakan baris-baris yang bergantung. Kedua, adjoin dari subbab 2.2, [Ekspansi Kofaktor dan Adjoin](/belajar): matriks kofaktor dan adjoin $\mathrm{adj}(A)$, serta sifat pemeriksaannya $A \cdot \mathrm{adj}(A) = \det(A) \cdot I$. Ketiga, OBE dari subbab 3.1, [Persamaan Linear, SPL, Eselon, dan OBE](/belajar): tiga operasi baris elementer dengan notasi $b_i$ dan bentuk eselon baris tereduksi (EBT) dengan "1 utama". Kalau kamu masih ragu menghitung determinan $3 \times 3$ atau menyusun adjoin, buka lagi kedua subbab itu sebelum lanjut — halaman ini memakai keduanya dari baris pertama.
+
+## Gambaran dan intuisi
+
+Invers matriks adalah "tombol undo" untuk perkalian matriks. Kamu sudah kenal idenya dari bilangan biasa: perkalian dengan $3$ dibatalkan oleh pembagian dengan $3$, karena $3 \cdot \frac{1}{3} = 1$. Kalau $3x = 12$, kamu "membagi kedua ruas dengan $3$" dan mendapatkan $x = 4$. Matriks bekerja dengan cara yang sama — hanya saja "pembaginya" bukan satu bilangan, melainkan satu matriks: inversnya.
+
+Bayangkan sebuah mesin yang mengubah vektor masukan $\mathbf{x}$ menjadi keluaran $\mathbf{b}$ lewat perkalian $A\mathbf{x} = \mathbf{b}$. Kalau kamu hanya tahu keluarannya $\mathbf{b}$ dan ingin tahu masukannya $\mathbf{x}$, kamu butuh mesin kedua yang membatalkan mesin pertama: itulah $A^{-1}$. Kalikan kedua ruas dengan $A^{-1}$ dari kiri, maka $A^{-1}A\mathbf{x} = A^{-1}\mathbf{b}$, dan karena $A^{-1}A = I$, kamu mendapatkan $\mathbf{x} = A^{-1}\mathbf{b}$. Satu perkalian matriks-vektor, selesai — tidak perlu mengulang eliminasi dari nol.
+
+Tapi tidak semua matriks punya tombol undo. Membagi dengan nol tidak bisa; begitu pula matriks dengan determinan nol tidak punya invers. Sama seperti $0 \cdot x = 0$ yang tidak bisa dibalik untuk mencari $x$, matriks singular "menghancurkan" informasi: dua vektor masukan yang berbeda bisa keluar sebagai vektor yang sama, sehingga tidak ada mesin yang bisa mengembalikan keduanya sekaligus. Itulah sebabnya syarat $\det(A) \ne 0$ muncul di mana-mana di halaman ini.
+
+<BahasaGampang judul="Invers itu tombol undo">
+
+Perkalian matriks $A$ seperti memasukkan angka ke mesin. Invers $A^{-1}$ adalah mesin kedua yang mengembalikan keluaran ke masukan semula: $A^{-1}(A\mathbf{x}) = \mathbf{x}$. Syaratnya cuma satu: mesin pertama tidak boleh "menghancurkan" informasi — dan itu persis syarat determinannya tidak nol. Kalau determinannya nol, mesin itu sudah membuang sebagian informasi masukan, jadi tidak ada mesin kedua yang bisa mengembalikannya.
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Matriks $A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$: apakah ia punya invers? Kenapa?" jawaban="Tidak punya invers, karena determinannya $\det(A) = 1 \cdot 4 - 2 \cdot 2 = 0$. Baris keduanya adalah dua kali baris pertama, jadi $A$ menghancurkan informasi dan tidak bisa dibalik." judul="Cek paham: matriks tanpa invers" />
+
+## Definisi formal
+
+<Definisi judul="Matriks invertible (dapat dibalik)">
+
+Misalkan $A$ adalah matriks persegi (*square matrix*) berukuran $n \times n$. Matriks $A$ disebut **invertible** (dapat dibalik) bila ada matriks persegi $B$ berukuran $n \times n$ sehingga
+
+$$
+AB = BA = I,
+$$
+
+dengan $I$ matriks identitas $n \times n$. Matriks $B$ itu disebut **invers** (*inverse*) dari $A$ dan ditulis $A^{-1}$. Bila matriks seperti itu tidak ada, $A$ disebut **singular** (tidak dapat dibalik).
+
+</Definisi>
+
+Bedah definisi itu pelan-pelan, karena ada tiga hal yang sering dibaca setengah-setengah. Pertama, $A$ harus persegi: matriks $2 \times 3$ tidak pernah punya invers, karena perkalian $AB$ dan $BA$ tidak mungkin keduanya menghasilkan identitas (ukurannya tidak cocok). Kedua, syaratnya ada **dua** persamaan, $AB = I$ **dan** $BA = I$ — invers harus bekerja dari kiri maupun dari kanan. Ketiga, invers itu tunggal: bila ada dua matriks $B$ dan $C$ yang sama-sama memenuhi syarat itu, maka $B = BI = B(AC) = (BA)C = IC = C$. Jadi menulis $A^{-1}$ (dengan artikel "the") memang sah: tidak ada dua invers yang berbeda.
+
+<KamusSimbol judul="Kamus simbol halaman ini">
+
+| Simbol | Arti | Contoh |
+|---|---|---|
+| $A^{-1}$ | invers matriks $A$; berlaku $AA^{-1} = A^{-1}A = I$ | $A = \begin{pmatrix} 2 & -5 \\ -1 & 3 \end{pmatrix}$, $A^{-1} = \begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix}$ pada Contoh 1 |
+| $I$ | matriks identitas; $1$ di diagonal utama, $0$ di luar diagonal | $I_2 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$ |
+| $\mathrm{adj}(A)$ | adjoin $A$: transpose matriks kofaktor | $\mathrm{adj}(A) = \begin{pmatrix} 12 & 4 & 12 \\ 6 & 2 & -10 \\ -16 & 16 & 16 \end{pmatrix}$ pada Contoh 2 |
+| $\det(A)$ | determinan $A$ | $\det(A) = 64$ pada Contoh 2 |
+| $b_i$ | baris ke-$i$ pada OBE (notasi dosen, target-first) | $b_3 \leftarrow b_3 - 5b_1$ berarti "baris 3 diganti dengan baris 3 dikurangi 5 kali baris 1" |
+| EBT | bentuk eselon baris tereduksi; setiap kolom pivot punya "1 utama" dan nol di atas-bawahnya | sisi kiri $[A \mid I]$ harus direduksi sampai EBT pada metode $[A \mid I]$ |
+
+</KamusSimbol>
+
+Satu hal yang perlu kamu sadari sejak awal: definisi di atas tidak memberi tahu **cara** mencari invers — ia hanya memberi tahu kapan suatu matriks berhak disebut invers. Tiga cara mencarinya ada di bagian Rumus dan Prosedur di bawah: rumus langsung untuk $2 \times 2$, rumus umum via adjoin, dan metode OBE pada $[A \mid I]$. Ketiganya diakhiri dengan pengecekan yang sama: kalikan $A$ dengan hasilmu; kalau hasilnya $I$, inversmu benar.
+
+## Rumus
+
+<Rumus judul="Invers matriks 2×2 (slide pertemuan 1)">
+
+Untuk matriks $2 \times 2$ sebarang $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ dengan $ad - bc \ne 0$, inversnya adalah
+
+$$
+A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.
+$$
+
+</Rumus>
+
+Baca rumus itu sebagai resep tiga langkah, bukan hafalan. Pertama, hitung penyebutnya: $ad - bc$, yaitu determinan $A$ — dan di sinilah syarat $\det(A) \ne 0$ muncul, karena penyebut nol berarti rumusnya tidak terdefinisi. Kedua, tukar posisi $a$ dan $d$ pada diagonal utama (yang tadinya $a$ di kiri atas dan $d$ di kanan bawah, sekarang $d$ di kiri atas dan $a$ di kanan bawah). Ketiga, ubah tanda $b$ dan $c$ (yang di luar diagonal). Terakhir, kalikan seluruh matriks itu dengan $\frac{1}{ad - bc}$.
+
+Kenapa resep itu benar? Kalikan $A$ dengan matriks hasil resep itu dan lihat entri $(1, 1)$-nya: $a \cdot \frac{d}{ad - bc} + b \cdot \frac{-c}{ad - bc} = \frac{ad - bc}{ad - bc} = 1$. Entri $(1, 2)$-nya: $a \cdot \frac{-b}{ad - bc} + b \cdot \frac{a}{ad - bc} = \frac{-ab + ab}{ad - bc} = 0$. Dua entri baris kedua bekerja dengan cara yang sama, sehingga hasil kalinya persis $I$. Pembuktian lengkapnya memakai keempat entri itu; Contoh 1 di bawah menunjukkan pengecekan yang sama pada angka konkret.
+
+<Teorema judul="Sifat-sifat invers">
+
+Misalkan $A$ dan $B$ matriks persegi yang invertible dan $k$ skalar tak nol. Maka:
+
+1. $(A^{-1})^{-1} = A$ — invers dari invers adalah matriks semula.
+2. $(AB)^{-1} = B^{-1}A^{-1}$ — invers perkalian adalah perkalian invers **dengan urutan terbalik**. Ini adalah Aktivitas No. 2 pada slide pertemuan 1: buktikan $(AB)^{-1} = B^{-1}A^{-1}$.
+3. $(A^t)^{-1} = (A^{-1})^t$ — invers dari transpose sama dengan transpose dari invers.
+4. $(kA)^{-1} = \frac{1}{k}A^{-1}$ — skalar keluar sebagai kebalikannya.
+5. $\det(A^{-1}) = \frac{1}{\det(A)}$ — determinan invers adalah kebalikan determinan.
+
+</Teorema>
+
+Bukti sifat ke-2 menunjukkan kenapa urutannya harus terbalik. Kalikan $AB$ dengan $B^{-1}A^{-1}$ dari kanan: $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AIA^{-1} = AA^{-1} = I$. Perhatikan $B$ bertemu $B^{-1}$ di tengah dan saling menghapus — dan itu hanya terjadi bila urutannya $B^{-1}A^{-1}$, bukan $A^{-1}B^{-1}$. Kalau kamu memakai $A^{-1}B^{-1}$, yang bertemu di tengah adalah $BA^{-1}$, yang tidak saling menghapus. Bukti sifat ke-1 dan ke-3 memakai ide yang sama: tunjukkan matriks yang diklaim itu, dikalikan dengan matriks asalnya, menghasilkan $I$ dari kedua sisi.
+
+<Teorema judul="Syarat invertible: determinan tak nol">
+
+Matriks persegi $A$ invertible **tepat bila** $\det(A) \ne 0$. Arah "bila $\det(A) = 0$ maka $A$ tidak invertible" mudah dilihat dari rumus $2 \times 2$ di atas (penyebutnya nol) dan dari rumus umum via adjoin di bawah (pembagiannya oleh nol). Arah sebaliknya — bila $\det(A) \ne 0$ maka inversnya ada — dijamin oleh kedua rumus itu sendiri: keduanya menghasilkan matriks yang perkaliannya dengan $A$ sama dengan $I$.
+
+</Teorema>
+
+<Rumus judul="Rumus umum invers via adjoin">
+
+Untuk matriks persegi $A$ berukuran $n \times n$ dengan $\det(A) \ne 0$, berlaku
+
+$$
+A^{-1} = \frac{1}{\det(A)}\mathrm{adj}(A).
+$$
+
+</Rumus>
+
+Rumus ini adalah jalan pintas dari sifat pemeriksaan adjoin yang kamu kenal dari Bab 2.2, yaitu $A \cdot \mathrm{adj}(A) = \det(A) \cdot I$. Bagi kedua ruas dengan $\det(A)$ (yang tak nol), maka $A \cdot \left(\frac{1}{\det(A)}\mathrm{adj}(A)\right) = I$ — dan matriks di dalam kurung itulah $A^{-1}$, menurut definisi. Dengan kata lain: adjoin hampir menjadi invers; ia hanya "kelebihan faktor" sebesar $\det(A)$, dan membaginya dengan determinan memperbaiki faktor itu.
+
+<Catatan judul="Label kejujuran: rumus via adjoin bukan dari slide">
+
+Rumus $A^{-1} = \frac{1}{\det(A)}\mathrm{adj}(A)$ **tidak dinyatakan** di slide pertemuan 1–6. Slide pertemuan 2&3 §2.6 hanya mendefinisikan adjoin sebagai transpose matriks kofaktor, tanpa menyatakan rumus invers ini. Rumus ini adalah materi standar dari buku teks Anton/Leon, dan di halaman ini ia ditandai sebagai pelengkap standar — bukan sebagai materi dosen. Alasan ia dimasukkan: tanpanya, tidak ada cara umum untuk menghitung invers $3 \times 3$ dari materi slide saja, dan Bab 9 serta Bab 11 membutuhkan invers $3 \times 3$ itu.
+
+</Catatan>
+
+### Memakai invers untuk memecahkan $A\mathbf{x} = \mathbf{b}$
+
+Invers bukan sekadar "jawaban akhir" — ia adalah alat pemecah SPL. Bila $A$ invertible dan kamu menghadapi sistem $A\mathbf{x} = \mathbf{b}$, kalikan kedua ruas dari kiri dengan $A^{-1}$:
+
+$$
+A^{-1}A\mathbf{x} = A^{-1}\mathbf{b} \quad \Longrightarrow \quad I\mathbf{x} = A^{-1}\mathbf{b} \quad \Longrightarrow \quad \mathbf{x} = A^{-1}\mathbf{b}.
+$$
+
+Pemecahannya tunggal, dan kamu tidak perlu mengulang eliminasi: satu perkalian matriks-vektor sudah cukup. Contoh angka kecil: ambil $A = \begin{pmatrix} 2 & -5 \\ -1 & 3 \end{pmatrix}$ dari Contoh 1 (inversnya $\begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix}$) dan $\mathbf{b} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}$. Maka $\mathbf{x} = A^{-1}\mathbf{b} = \begin{pmatrix} 3 \cdot 3 + 5 \cdot 1 \\ 1 \cdot 3 + 2 \cdot 1 \end{pmatrix} = \begin{pmatrix} 14 \\ 5 \end{pmatrix}$. Cek dengan substitusi balik: $A\mathbf{x} = \begin{pmatrix} 2 \cdot 14 - 5 \cdot 5 \\ -1 \cdot 14 + 3 \cdot 5 \end{pmatrix} = \begin{pmatrix} 28 - 25 \\ -14 + 15 \end{pmatrix} = \begin{pmatrix} 3 \\ 1 \end{pmatrix} = \mathbf{b}$ ✓.
+
+### Jembatan ke Bab 9: rumus $A = UV^{-1}$
+
+Di Bab 9 kamu akan menghadapi soal seperti ini: diketahui sebuah transformasi linear $T$ memetakan vektor-vektor basis $\mathbf{v}_1, \mathbf{v}_2$ ke $\mathbf{u}_1 = T(\mathbf{v}_1)$ dan $\mathbf{u}_2 = T(\mathbf{v}_2)$; tentukan matriks standar $A$ dari $T$. Jawabannya memakai invers: susun $V$ dari kolom-kolom $\mathbf{v}_1, \mathbf{v}_2$ dan $U$ dari kolom-kolom $\mathbf{u}_1, \mathbf{u}_2$, maka $A = UV^{-1}$. Contoh angka: $V = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ dan $U = \begin{pmatrix} 2 & 3 \\ 1 & 1 \end{pmatrix}$. Invers $V$ (rumus $2 \times 2$, determinannya $1$) adalah $V^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}$, sehingga $A = UV^{-1} = \begin{pmatrix} 2 \cdot 1 + 3 \cdot 0 & 2 \cdot (-1) + 3 \cdot 1 \\ 1 \cdot 1 + 1 \cdot 0 & 1 \cdot (-1) + 1 \cdot 1 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 0 \end{pmatrix}$. Cek: $AV = \begin{pmatrix} 2 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 3 \\ 1 & 1 \end{pmatrix} = U$ ✓ — jadi $A$ memang memetakan setiap kolom $V$ ke kolom $U$ yang bersesuaian. Detail lengkapnya ada di Bab 9; di sini cukup kamu catat bahwa rumus $A = UV^{-1}$ adalah alasan pertama kenapa invers $2 \times 2$ harus kamu kuasai sampai lancar.
+
+<KapanDipakai judul="Sinyal kata kunci soal">
+
+- Kata **"invers"** atau **"$A^{-1}$"** pada matriks $2 \times 2$ berarti pakai rumus $\frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$ — jangan mulai dari OBE, itu buang waktu.
+- Kata **"invertible"** atau **"dapat dibalik"** berarti periksa determinannya: $\det(A) \ne 0$ berarti ya, $\det(A) = 0$ berarti tidak.
+- Kata **"adjoin"** atau **"$\mathrm{adj}(A)$"** berarti susun matriks kofaktor lalu transpose — lalu bagi dengan determinan bila yang ditanya inversnya.
+- Kata **"dengan OBE"** atau **"$[A \mid I]$"** berarti bentuk matriks diperbesar, reduksi sisi kiri sampai $I$ (EBT), lalu baca sisi kanannya.
+- Kata **"selesaikan $A\mathbf{x} = \mathbf{b}$"** dengan $A^{-1}$ diketahui berarti hitung $\mathbf{x} = A^{-1}\mathbf{b}$ — satu perkalian matriks-vektor.
+- Kata **"tentukan matriks standar"** dari peta basis di Bab 9 berarti susun $U$ dan $V$, lalu hitung $A = UV^{-1}$.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+**Prosedur A — Invers $2 \times 2$ dengan rumus:**
+
+1. **Langkah 1.** Hitung determinannya: $\det(A) = ad - bc$.
+2. **Langkah 2.** Periksa syaratnya: bila $\det(A) = 0$, berhenti — $A$ singular, tidak punya invers.
+3. **Langkah 3.** Tukar posisi $a$ dan $d$, ubah tanda $b$ dan $c$, lalu kalikan seluruh matriks dengan $\frac{1}{\det(A)}$.
+4. **Langkah 4.** Periksa: hitung $A \cdot A^{-1}$ entri per entri; hasilnya harus $I$.
+
+**Prosedur B — Invers $n \times n$ via adjoin (rumus umum):**
+
+1. **Langkah 1.** Hitung kesembilan (untuk $3 \times 3$) kofaktor $C_{ij}$: minor dengan tanda papan catur $(-1)^{i+j}$, seperti di Bab 2.2.
+2. **Langkah 2.** Susun matriks kofaktor, lalu transpose menjadi $\mathrm{adj}(A)$.
+3. **Langkah 3.** Hitung $\det(A)$ (misalnya dengan ekspansi kofaktor — perhatikan $\det(A)$ juga bisa dibaca dari langkah 1: $\det(A) = a_{11}C_{11} + a_{12}C_{12} + a_{13}C_{13}$).
+4. **Langkah 4.** Periksa $\det(A) \ne 0$; bila nol, berhenti — $A$ singular.
+5. **Langkah 5.** Bagi setiap entri $\mathrm{adj}(A)$ dengan $\det(A)$ dan sederhanakan pecahannya.
+6. **Langkah 6.** Periksa: hitung $A \cdot A^{-1}$ entri per entri; hasilnya harus $I$.
+
+**Prosedur C — Invers $n \times n$ via OBE pada $[A \mid I]$:**
+
+<Catatan judul="Label kejujuran: metode [A|I] bukan dari slide">
+
+Metode OBE pada matriks diperbesar $[A \mid I]$ **tidak ada** di slide pertemuan 1–6. Metode ini adalah materi standar dari buku teks Anton/Leon, dan di halaman ini ia ditandai sebagai pelengkap standar — bukan sebagai materi dosen. Ia dimasukkan karena dua alasan: ia adalah cara paling sistematis untuk invers $3 \times 3$ (dan lebih besar), dan ia memakai OBE serta EBT yang sudah kamu kuasai di Bab 3, sehingga tidak ada konsep baru yang perlu dihafal — hanya penerapan dari yang sudah ada.
+
+</Catatan>
+
+1. **Langkah 1.** Bentuk matriks diperbesar $[A \mid I]$: tulis $A$ di kiri dan identitas $I$ yang seukuran di kanan, dipisah garis tegak.
+2. **Langkah 2.** Lakukan OBE (notasi $b_i$, target-first) pada seluruh baris — kiri dan kanan ikut berubah bersama — sampai sisi kiri menjadi matriks identitas $I$ (bentuk eselon baris tereduksi/EBT). Kerjakan satu OBE per langkah dan tulis matriks lengkap hasil setiap operasi.
+3. **Langkah 3.** Bila di tengah jalan muncul baris nol di sisi kiri, berhenti — $A$ singular, tidak punya invers.
+4. **Langkah 4.** Bila sisi kiri sudah $I$, baca sisi kanannya: itulah $A^{-1}$.
+5. **Langkah 5.** Periksa: hitung $A \cdot A^{-1}$ entri per entri; hasilnya harus $I$.
+
+**Cara mengecek jawaban (berlaku untuk semua prosedur):** kalikan $A$ dengan calon inversmu dan hitung kesembilan (atau keempat) entri hasil kalinya satu per satu sebagai hasil kali titik baris-kolom. Diagonal harus $1$, luar diagonal harus $0$. Bila satu entri saja meleset, ada yang salah — pada prosedur A biasanya tanda $b$ atau $c$ yang lupa diubah; pada prosedur B biasanya kofaktor yang lupa ditranspos; pada prosedur C biasanya satu OBE yang hanya diterapkan ke sisi kiri.
+
+## Contoh soal
+
+### Invers 2×2 (slide pertemuan 1 hlm. 11)
+
+<Contoh id="ex-al-04-01-001" tingkat="mudah" hasil="3,5;1,2">
+
+**Diketahui.** Matriks $A = \begin{pmatrix} 2 & -5 \\ -1 & 3 \end{pmatrix}$ dari slide pertemuan 1.
+
+**Ditanya.** Tentukan $A^{-1}$ dan periksa hasilnya.
+
+**Jawab.** Pakai rumus invers $2 \times 2$ (Prosedur A).
+
+**Langkah 1.** Hitung determinannya: $\det(A) = ad - bc = 2 \cdot 3 - (-5) \cdot (-1) = 6 - 5 = 1$.
+
+**Langkah 2.** Periksa syaratnya: $\det(A) = 1 \ne 0$, jadi $A$ invertible dan rumusnya bisa dipakai.
+
+**Langkah 3.** Tukar posisi $a$ dan $d$ ($2$ dan $3$ bertukar tempat) dan ubah tanda $b$ dan $c$ ($-5$ menjadi $5$, $-1$ menjadi $1$):
+
+$$
+\begin{pmatrix} d & -b \\ -c & a \end{pmatrix} = \begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix}.
+$$
+
+**Langkah 4.** Kalikan dengan $\frac{1}{\det(A)} = \frac{1}{1} = 1$, sehingga matriksnya tidak berubah:
+
+$$
+A^{-1} = \begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix}.
+$$
+
+Jadi $\boxed{A^{-1} = \begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix}}$.
+
+**Cek.** Hitung $A \cdot A^{-1}$ entri per entri:
+
+$$
+A \cdot A^{-1} = \begin{pmatrix} 2 & -5 \\ -1 & 3 \end{pmatrix}\begin{pmatrix} 3 & 5 \\ 1 & 2 \end{pmatrix} = \begin{pmatrix} 2 \cdot 3 + (-5) \cdot 1 & 2 \cdot 5 + (-5) \cdot 2 \\ (-1) \cdot 3 + 3 \cdot 1 & (-1) \cdot 5 + 3 \cdot 2 \end{pmatrix} = \begin{pmatrix} 6 - 5 & 10 - 10 \\ -3 + 3 & -5 + 6 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I.
+$$
+
+Keempat entrinya benar, jadi inversnya benar.
+
+</Contoh>
+
+### Invers 3×3 via adjoin (slide pertemuan 2&3 §2.6)
+
+<Contoh id="ex-al-04-01-002" tingkat="sedang" hasil="3/16,1/16,3/16;3/32,1/32,-5/32;-1/4,1/4,1/4">
+
+**Diketahui.** Matriks $A = \begin{pmatrix} 3 & 2 & -1 \\ 1 & 6 & 3 \\ 2 & -4 & 0 \end{pmatrix}$ dari slide pertemuan 2&3 §2.6. Di Bab 2.2, matriks kofaktor dan adjoinnya sudah dihitung: matriks kofaktornya $\begin{pmatrix} 12 & 6 & -16 \\ 4 & 2 & 16 \\ 12 & -10 & 16 \end{pmatrix}$ dan $\mathrm{adj}(A) = \begin{pmatrix} 12 & 4 & 12 \\ 6 & 2 & -10 \\ -16 & 16 & 16 \end{pmatrix}$, serta $\det(A) = 64$.
+
+**Ditanya.** Tentukan $A^{-1}$ dengan rumus via adjoin dan periksa hasilnya.
+
+**Jawab.** Pakai Prosedur B: $A^{-1} = \frac{1}{\det(A)}\mathrm{adj}(A)$.
+
+**Langkah 1.** Periksa syaratnya: $\det(A) = 64 \ne 0$, jadi $A$ invertible.
+
+**Langkah 2.** Bagi setiap entri $\mathrm{adj}(A)$ dengan $64$ dan sederhanakan pecahannya satu per satu:
+
+$$
+A^{-1} = \frac{1}{64}\begin{pmatrix} 12 & 4 & 12 \\ 6 & 2 & -10 \\ -16 & 16 & 16 \end{pmatrix} = \begin{pmatrix} \frac{12}{64} & \frac{4}{64} & \frac{12}{64} \\ \frac{6}{64} & \frac{2}{64} & \frac{-10}{64} \\ \frac{-16}{64} & \frac{16}{64} & \frac{16}{64} \end{pmatrix} = \begin{pmatrix} \frac{3}{16} & \frac{1}{16} & \frac{3}{16} \\ \frac{3}{32} & \frac{1}{32} & -\frac{5}{32} \\ -\frac{1}{4} & \frac{1}{4} & \frac{1}{4} \end{pmatrix}.
+$$
+
+Penyederhananya: $\frac{12}{64} = \frac{3}{16}$ (bagi 4), $\frac{4}{64} = \frac{1}{16}$ (bagi 4), $\frac{6}{64} = \frac{3}{32}$ (bagi 2), $\frac{2}{64} = \frac{1}{32}$ (bagi 2), $\frac{-10}{64} = -\frac{5}{32}$ (bagi 2), $\frac{-16}{64} = -\frac{1}{4}$ (bagi 16), $\frac{16}{64} = \frac{1}{4}$ (bagi 16).
+
+Jadi $\boxed{A^{-1} = \begin{pmatrix} \frac{3}{16} & \frac{1}{16} & \frac{3}{16} \\ \frac{3}{32} & \frac{1}{32} & -\frac{5}{32} \\ -\frac{1}{4} & \frac{1}{4} & \frac{1}{4} \end{pmatrix}}$.
+
+**Cek.** Hitung $A \cdot A^{-1}$ entri per entri, sebagai hasil kali titik baris $A$ dengan kolom $A^{-1}$.
+
+Baris pertama $A$, yaitu $(3, 2, -1)$:
+
+$$
+\begin{aligned}
+(1, 1):& \quad 3 \cdot \frac{3}{16} + 2 \cdot \frac{3}{32} + (-1) \cdot \left(-\frac{1}{4}\right) = \frac{9}{16} + \frac{3}{16} + \frac{1}{4} = \frac{9}{16} + \frac{3}{16} + \frac{4}{16} = 1, \\
+(1, 2):& \quad 3 \cdot \frac{1}{16} + 2 \cdot \frac{1}{32} + (-1) \cdot \frac{1}{4} = \frac{3}{16} + \frac{1}{16} - \frac{1}{4} = \frac{4}{16} - \frac{4}{16} = 0, \\
+(1, 3):& \quad 3 \cdot \frac{3}{16} + 2 \cdot \left(-\frac{5}{32}\right) + (-1) \cdot \frac{1}{4} = \frac{9}{16} - \frac{5}{16} - \frac{1}{4} = \frac{9}{16} - \frac{5}{16} - \frac{4}{16} = 0.
+\end{aligned}
+$$
+
+Baris kedua $A$, yaitu $(1, 6, 3)$:
+
+$$
+\begin{aligned}
+(2, 1):& \quad 1 \cdot \frac{3}{16} + 6 \cdot \frac{3}{32} + 3 \cdot \left(-\frac{1}{4}\right) = \frac{3}{16} + \frac{9}{16} - \frac{3}{4} = \frac{12}{16} - \frac{12}{16} = 0, \\
+(2, 2):& \quad 1 \cdot \frac{1}{16} + 6 \cdot \frac{1}{32} + 3 \cdot \frac{1}{4} = \frac{1}{16} + \frac{3}{16} + \frac{3}{4} = \frac{4}{16} + \frac{12}{16} = 1, \\
+(2, 3):& \quad 1 \cdot \frac{3}{16} + 6 \cdot \left(-\frac{5}{32}\right) + 3 \cdot \frac{1}{4} = \frac{3}{16} - \frac{15}{16} + \frac{3}{4} = \frac{3}{16} - \frac{15}{16} + \frac{12}{16} = 0.
+\end{aligned}
+$$
+
+Baris ketiga $A$, yaitu $(2, -4, 0)$:
+
+$$
+\begin{aligned}
+(3, 1):& \quad 2 \cdot \frac{3}{16} + (-4) \cdot \frac{3}{32} + 0 \cdot \left(-\frac{1}{4}\right) = \frac{3}{8} - \frac{3}{8} + 0 = 0, \\
+(3, 2):& \quad 2 \cdot \frac{1}{16} + (-4) \cdot \frac{1}{32} + 0 \cdot \frac{1}{4} = \frac{1}{8} - \frac{1}{8} + 0 = 0, \\
+(3, 3):& \quad 2 \cdot \frac{3}{16} + (-4) \cdot \left(-\frac{5}{32}\right) + 0 \cdot \frac{1}{4} = \frac{3}{8} + \frac{5}{8} + 0 = 1.
+\end{aligned}
+$$
+
+Kesembilan entrinya membentuk $\begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix} = I$, jadi inversnya benar.
+
+</Contoh>
+
+### Invers 3×3 via OBE pada $[A \mid I]$ (pelengkap Anton/Leon)
+
+<Contoh id="ex-al-04-01-003" tingkat="ujian" hasil="-24,18,5;20,-15,-4;-5,4,1">
+
+**Diketahui.** Matriks $B = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{pmatrix}$.
+
+**Ditanya.** Tentukan $B^{-1}$ dengan metode OBE pada $[B \mid I]$ dan periksa hasilnya.
+
+**Jawab.** Pakai Prosedur C. Ingat: metode ini adalah pelengkap standar Anton/Leon, bukan dari slide — tetapi OBE-nya memakai notasi $b_i$ dan EBT yang sudah kamu kuasai di Bab 3.
+
+**Langkah 1.** Bentuk matriks diperbesar $[B \mid I]$:
+
+$$
+\left[\begin{array}{ccc|ccc}
+1 & 2 & 3 & 1 & 0 & 0 \\
+0 & 1 & 4 & 0 & 1 & 0 \\
+5 & 6 & 0 & 0 & 0 & 1
+\end{array}\right].
+$$
+
+**Langkah 2.** Nolkan entri $(3, 1)$ dengan $b_3 \leftarrow b_3 - 5b_1$. Baris ketiga menjadi $(5 - 5 \cdot 1, \; 6 - 5 \cdot 2, \; 0 - 5 \cdot 3 \mid 0 - 5 \cdot 1, \; 0 - 5 \cdot 0, \; 1 - 5 \cdot 0) = (0, -4, -15 \mid -5, 0, 1)$:
+
+$$
+\left[\begin{array}{ccc|ccc}
+1 & 2 & 3 & 1 & 0 & 0 \\
+0 & 1 & 4 & 0 & 1 & 0 \\
+0 & -4 & -15 & -5 & 0 & 1
+\end{array}\right].
+$$
+
+**Langkah 3.** Nolkan entri $(3, 2)$ dengan $b_3 \leftarrow b_3 + 4b_2$. Baris ketiga menjadi $(0 + 4 \cdot 0, \; -4 + 4 \cdot 1, \; -15 + 4 \cdot 4 \mid -5 + 4 \cdot 0, \; 0 + 4 \cdot 1, \; 1 + 4 \cdot 0) = (0, 0, 1 \mid -5, 4, 1)$:
+
+$$
+\left[\begin{array}{ccc|ccc}
+1 & 2 & 3 & 1 & 0 & 0 \\
+0 & 1 & 4 & 0 & 1 & 0 \\
+0 & 0 & 1 & -5 & 4 & 1
+\end{array}\right].
+$$
+
+Sisi kiri sekarang sudah berbentuk eselon baris (EB); entri $(3, 3) = 1$ adalah "1 utama" ketiganya. Lanjutkan ke EBT dengan menolkan entri di atas setiap "1 utama".
+
+**Langkah 4.** Nolkan entri $(2, 3)$ dengan $b_2 \leftarrow b_2 - 4b_3$. Baris kedua menjadi $(0 - 4 \cdot 0, \; 1 - 4 \cdot 0, \; 4 - 4 \cdot 1 \mid 0 - 4 \cdot (-5), \; 1 - 4 \cdot 4, \; 0 - 4 \cdot 1) = (0, 1, 0 \mid 20, -15, -4)$:
+
+$$
+\left[\begin{array}{ccc|ccc}
+1 & 2 & 3 & 1 & 0 & 0 \\
+0 & 1 & 0 & 20 & -15 & -4 \\
+0 & 0 & 1 & -5 & 4 & 1
+\end{array}\right].
+$$
+
+**Langkah 5.** Nolkan entri $(1, 3)$ dengan $b_1 \leftarrow b_1 - 3b_3$. Baris pertama menjadi $(1 - 3 \cdot 0, \; 2 - 3 \cdot 0, \; 3 - 3 \cdot 1 \mid 1 - 3 \cdot (-5), \; 0 - 3 \cdot 4, \; 0 - 3 \cdot 1) = (1, 2, 0 \mid 16, -12, -3)$:
+
+$$
+\left[\begin{array}{ccc|ccc}
+1 & 2 & 0 & 16 & -12 & -3 \\
+0 & 1 & 0 & 20 & -15 & -4 \\
+0 & 0 & 1 & -5 & 4 & 1
+\end{array}\right].
+$$
+
+**Langkah 6.** Nolkan entri $(1, 2)$ dengan $b_1 \leftarrow b_1 - 2b_2$. Baris pertama menjadi $(1 - 2 \cdot 0, \; 2 - 2 \cdot 1, \; 0 - 2 \cdot 0 \mid 16 - 2 \cdot 20, \; -12 - 2 \cdot (-15), \; -3 - 2 \cdot (-4)) = (1, 0, 0 \mid -24, 18, 5)$:
+
+$$
+\left[\begin{array}{ccc|ccc}
+1 & 0 & 0 & -24 & 18 & 5 \\
+0 & 1 & 0 & 20 & -15 & -4 \\
+0 & 0 & 1 & -5 & 4 & 1
+\end{array}\right].
+$$
+
+Sisi kiri sudah $I$ (EBT), jadi sisi kanannya adalah inversnya:
+
+$$
+\boxed{B^{-1} = \begin{pmatrix} -24 & 18 & 5 \\ 20 & -15 & -4 \\ -5 & 4 & 1 \end{pmatrix}}.
+$$
+
+Perhatikan bahwa determinan $B$ adalah $1$ — hitung sendiri dengan ekspansi sepanjang baris pertama: $1 \cdot (1 \cdot 0 - 4 \cdot 6) - 2 \cdot (0 \cdot 0 - 4 \cdot 5) + 3 \cdot (0 \cdot 6 - 1 \cdot 5) = -24 + 40 - 15 = 1$. Karena $\det(B) = 1$, inversnya berentri bulat semua — itulah sebabnya tidak ada pecahan di hasil akhir. (Bila determinannya bukan $1$, entri-entri pecahan akan muncul, seperti pada Contoh 2.)
+
+**Cek.** Hitung $B \cdot B^{-1}$ entri per entri.
+
+Baris pertama $B$, yaitu $(1, 2, 3)$:
+
+$$
+\begin{aligned}
+(1, 1):& \quad 1 \cdot (-24) + 2 \cdot 20 + 3 \cdot (-5) = -24 + 40 - 15 = 1, \\
+(1, 2):& \quad 1 \cdot 18 + 2 \cdot (-15) + 3 \cdot 4 = 18 - 30 + 12 = 0, \\
+(1, 3):& \quad 1 \cdot 5 + 2 \cdot (-4) + 3 \cdot 1 = 5 - 8 + 3 = 0.
+\end{aligned}
+$$
+
+Baris kedua $B$, yaitu $(0, 1, 4)$:
+
+$$
+\begin{aligned}
+(2, 1):& \quad 0 \cdot (-24) + 1 \cdot 20 + 4 \cdot (-5) = 0 + 20 - 20 = 0, \\
+(2, 2):& \quad 0 \cdot 18 + 1 \cdot (-15) + 4 \cdot 4 = 0 - 15 + 16 = 1, \\
+(2, 3):& \quad 0 \cdot 5 + 1 \cdot (-4) + 4 \cdot 1 = 0 - 4 + 4 = 0.
+\end{aligned}
+$$
+
+Baris ketiga $B$, yaitu $(5, 6, 0)$:
+
+$$
+\begin{aligned}
+(3, 1):& \quad 5 \cdot (-24) + 6 \cdot 20 + 0 \cdot (-5) = -120 + 120 + 0 = 0, \\
+(3, 2):& \quad 5 \cdot 18 + 6 \cdot (-15) + 0 \cdot 4 = 90 - 90 + 0 = 0, \\
+(3, 3):& \quad 5 \cdot 5 + 6 \cdot (-4) + 0 \cdot 1 = 25 - 24 + 0 = 1.
+\end{aligned}
+$$
+
+Kesembilan entrinya membentuk $I$, jadi inversnya benar.
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum judul="Jebakan invers matriks">
+
+<Salah>Mengira setiap matriks persegi punya invers.</Salah>
+<Benar>Matriks persegi punya invers tepat bila $\det(A) \ne 0$. Matriks $\begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$ tidak punya invers karena determinannya $1 \cdot 4 - 2 \cdot 2 = 0$ — baris keduanya adalah dua kali baris pertama.</Benar>
+
+<Salah>Menghitung $(AB)^{-1}$ sebagai $A^{-1}B^{-1}$ (urutan tidak dibalik).</Salah>
+<Benar>Invers perkalian membalik urutan: $(AB)^{-1} = B^{-1}A^{-1}$. Bukti singkatnya: $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = I$; dengan urutan $A^{-1}B^{-1}$, yang bertemu di tengah adalah $BA^{-1}$ yang tidak saling menghapus. Ini adalah Aktivitas No. 2 slide pertemuan 1.</Benar>
+
+<Salah>Pada rumus $2 \times 2$, hanya menukar $a$ dan $d$ tetapi lupa mengubah tanda $b$ dan $c$.</Salah>
+<Benar>Rumus lengkapnya $A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$: tukar diagonal **dan** ubah tanda luar diagonal. Pada Contoh 1, $b = -5$ berubah menjadi $+5$ dan $c = -1$ berubah menjadi $+1$ — melupakan satu tanda saja membuat $AA^{-1} \ne I$.</Benar>
+
+<Salah>Menyatakan matriks kofaktor sebagai adjoin, tanpa mentranspos.</Salah>
+<Benar>$\mathrm{adj}(A)$ adalah **transpose** matriks kofaktor. Pada Contoh 2, entri $(1, 2)$ dari $\mathrm{adj}(A)$ adalah $C_{21} = 4$, bukan $C_{12} = 6$; entri $(2, 1)$-nya adalah $C_{12} = 6$. Kalau lupa mentranspos, inversnya salah letak meskipun semua kofaktornya benar.</Benar>
+
+<Salah>Menghitung $A^{-1}$ dengan membagi setiap entri $A$ dengan determinannya, atau dengan mengambil kebalikan tiap entri satu per satu.</Salah>
+<Benar>Invers bukan operasi per entri: $A^{-1} \ne \begin{pmatrix} 1/a_{11} & 1/a_{12} \\ 1/a_{21} & 1/a_{22} \end{pmatrix}$. Yang dibagi determinan adalah **adjoinnya**, bukan $A$ itu sendiri: $A^{-1} = \frac{1}{\det(A)}\mathrm{adj}(A)$. Pada Contoh 2, entri $(1, 1)$ dari $A^{-1}$ adalah $\frac{12}{64} = \frac{3}{16}$, bukan $\frac{1}{3}$.</Benar>
+
+<Salah>Pada metode $[A \mid I]$, menerapkan OBE hanya ke sisi kiri dan membiarkan sisi kanan tetap $I$.</Salah>
+<Benar>OBE diterapkan ke **seluruh baris**, kiri dan kanan sekaligus — sisi kanan itulah yang berubah menjadi $A^{-1}$. Kalau sisi kanan tidak ikut berubah, hasil akhirnya tetap $I$ dan kamu tidak mendapatkan apa-apa. Pada Contoh 3, setiap langkah menulis baris lengkap enam entri: tiga dari $A$ dan tiga dari $I$.</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- $A$ persegi disebut **invertible** bila ada $B$ dengan $AB = BA = I$; $B$ itu ditulis $A^{-1}$ dan tunggal.
+- Rumus $2 \times 2$: $A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$ — tukar diagonal, ubah tanda luar diagonal, bagi determinan.
+- Syarat invertible: $\det(A) \ne 0$. Bila determinannya nol, $A$ singular dan tidak punya invers.
+- Rumus umum (pelengkap Anton/Leon): $A^{-1} = \frac{1}{\det(A)}\mathrm{adj}(A)$, dari sifat $A \cdot \mathrm{adj}(A) = \det(A) \cdot I$.
+- Metode $[A \mid I]$ (pelengkap Anton/Leon): reduksi OBE (notasi $b_i$) sampai sisi kiri menjadi $I$ (EBT); sisi kanan yang terbaca adalah $A^{-1}$. Baris nol di sisi kiri berarti $A$ singular.
+- Sifat invers: $(A^{-1})^{-1} = A$; $(AB)^{-1} = B^{-1}A^{-1}$ (urutan terbalik); $(A^t)^{-1} = (A^{-1})^t$; $(kA)^{-1} = \frac{1}{k}A^{-1}$; $\det(A^{-1}) = \frac{1}{\det(A)}$.
+- Pemakaian: pemecahan $A\mathbf{x} = \mathbf{b}$ adalah $\mathbf{x} = A^{-1}\mathbf{b}$; di Bab 9, matriks standar dari peta basis dihitung dengan $A = UV^{-1}$.
+- Selalu periksa: hitung $A \cdot A^{-1}$ entri per entri — hasilnya harus $I$.
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="04-invers-matriks" subbab="invers-matriks" />
