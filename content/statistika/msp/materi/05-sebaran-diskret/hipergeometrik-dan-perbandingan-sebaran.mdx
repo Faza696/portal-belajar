@@ -1,0 +1,417 @@
+---
+title: "Hipergeometrik dan perbandingan sebaran"
+description: "Menghitung peluang sukses pada pengambilan tanpa pengembalian dari populasi hingga dengan sebaran hipergeometrik dan faktor koreksi populasi terbatas, lalu membandingkannya dengan binomial dan Poisson."
+matkul: msp
+bab: 5
+urutan: 5
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Chapter 5.pdf hlm. 43–48, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+  - "docs/MSP_EXAM_BLUEPRINT.md §4 Bagian I.3 dan II.3 (transkrip UTS: perbandingan tiga sebaran dan hipergeometrik farmasi N=12, A=4, n=3)"
+prasyarat: ["kombinasi-dan-binomial", "poisson"]
+estimasi_menit: 45
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah halaman ini kamu bisa melakukan hal-hal berikut.
+
+- Menjelaskan kenapa pengambilan tanpa pengembalian dari populasi hingga membutuhkan sebaran hipergeometrik, bukan binomial.
+- Menghitung peluang hipergeometrik $P(X) = \frac{\binom{A}{X} \binom{N-A}{n-X}}{\binom{N}{n}}$ dari kombinasi populasi dan sampel.
+- Menghitung rata-rata $\mu = \frac{nA}{N}$ dan simpangan baku hipergeometrik dengan faktor koreksi populasi terbatas (FKT) $\frac{N-n}{N-1}$.
+- Membandingkan binomial, Poisson, dan hipergeometrik dari sisi populasi, pengembalian, dan independensi, seperti soal UTS Bagian I nomor 3.
+
+</TujuanBelajar>
+
+<Catatan judul="Peta Bab 5 dan posisi bab (Chapter 5 hlm. 43–48)">
+
+Subbab 5.3 dan 5.4 memakai dua kerangka yang bersih: percobaan independen dengan peluang tetap, dan kejadian dalam satu bentangan dengan laju tetap. Halaman ini menangani kerangka ketiga yang paling dekat dengan praktik pengambilan sampel: mengambil sebagian anggota populasi yang kecil *tanpa mengembalikannya*, sehingga setiap pengambilan mengubah komposisi populasi yang tersisa. Halaman ini juga menutup Bab 5 dengan perbandingan ketiga sebaran diskret bernama.
+
+**Tag posisi bab: Pra-UTS.** Sesuai `docs/MSP_EXAM_BLUEPRINT.md`, hipergeometrik termasuk FKT keluar di UTS Bagian II nomor 3, dan perbandingan ketiga sebaran adalah soal UTS Bagian I nomor 3.
+
+</Catatan>
+
+## Prasyarat
+
+Pelajari [Kombinasi dan binomial](../05-sebaran-diskret/kombinasi-dan-binomial) dan [Poisson](../05-sebaran-diskret/poisson) terlebih dahulu.
+
+Ingat: dari 5.3 kamu membawa kombinasi ${}_nC_X$ dan syarat binomial — peluang konstan dan observasi independen, yang dipenuhi oleh populasi tak hingga atau pengambilan dengan pengembalian. Dari 5.4 kamu membawa gagasan menghitung kejadian dengan satu parameter laju. Halaman ini memakai kombinasi yang sama seperti 5.3, tetapi untuk populasi yang menyusut setiap kali satu anggota diambil.
+
+## Gambaran dan intuisi
+
+Bayangkan sebuah departemen mempunyai 10 komputer, dan 4 di antaranya terpasang perangkat lunak ilegal. Auditor memeriksa 3 komputer yang dipilih acak. Berapa peluang tepat 2 dari 3 komputer yang diperiksa itu terpasang perangkat lunak ilegal?
+
+Soal ini tidak bisa dijawab dengan binomial. Begitu satu komputer diperiksa, komputer itu tidak dikembalikan ke kelompok, sehingga peluang komputer berikutnya berubah: dari $4/10$ menjadi $3/9$ atau $4/9$ bergantung hasil pertama. Populasinya hingga dan menyusut, dan trial-nya dependen. Sebaran hipergeometrik dirancang persis untuk situasi ini: ia menghitung peluang dari kombinasi — berapa cara memilih sukses dan gagal dari populasi, dibagi seluruh cara memilih sampelnya.
+
+<BahasaGampang judul="Hipergeometrik itu mengambil tanpa mengembalikan">
+
+Binomial mengandaikan setiap pengambilan melihat populasi yang sama, seperti mengembalikan bola ke dalam kotak. Hipergeometrik mengandaikan bolanya *tidak* dikembalikan: kotak menyusut, peluang berubah tiap pengambilan, dan yang dihitung adalah komposisi sampel yang terambil dari populasi yang diketahui persis isinya.
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Mengambil 3 kartu dari setumpuk 52 kartu tanpa pengembalian, lalu menanyakan peluang tepat 2 kartu merah: binomial atau hipergeometrik?" jawaban="Hipergeometrik. Populasinya hingga (52 kartu) dan pengambilannya tanpa pengembalian, sehingga peluang kartu merah berubah setelah tiap pengambilan dan trial-nya dependen (hlm. 43–44)." judul="Cek cepat sebelum masuk rumus" />
+
+## Definisi formal
+
+<Definisi judul="Kapan hipergeometrik dipakai (hlm. 43–44)">
+
+Sebaran binomial berlaku untuk pengambilan dari populasi hingga *dengan* pengembalian, atau dari populasi tak hingga tanpa pengembalian. Sebaran **hipergeometrik** berlaku untuk pengambilan dari populasi hingga *tanpa* pengembalian. Sifatnya:
+
+- $n$ trial dalam sampel yang diambil dari populasi hingga berukuran $N$;
+- sampel diambil tanpa pengembalian;
+- hasil trial-trialnya **dependen**;
+- yang dicari adalah peluang $X$ sukses dalam sampel, bila terdapat $A$ sukses dalam populasi.
+
+</Definisi>
+
+<KamusSimbol judul="Kamus simbol subbab ini">
+
+| Simbol | Arti | Contoh pada halaman ini |
+| --- | --- | --- |
+| $N$ | Ukuran populasi | $10$ komputer |
+| $A$ | Banyak sukses dalam populasi | $4$ komputer ilegal |
+| $N - A$ | Banyak gagal dalam populasi | $6$ komputer legal |
+| $n$ | Ukuran sampel | $3$ komputer diperiksa |
+| $X$ | Banyak sukses dalam sampel | $X = 2$ |
+| $n - X$ | Banyak gagal dalam sampel | $1$ |
+| $\frac{N-n}{N-1}$ | Faktor koreksi populasi terbatas (FKT) | $\frac{7}{9} \approx 0{,}7778$ |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Peluang hipergeometrik (hlm. 45)" latex={'P(X) = \\frac{\\binom{A}{X} \\binom{N-A}{n-X}}{\\binom{N}{n}}'}>
+
+$$
+P(X) = \frac{\binom{A}{X} \binom{N-A}{\,n-X\,}}{\binom{N}{n}}.
+$$
+
+**Cara membaca rumus ini.** Penyebut $\binom{N}{n}$ menghitung seluruh cara memilih sampel berisi $n$ dari populasi $N$. Pembilang menghitung cara memilih sampel yang tepat berisi $X$ sukses: $\binom{A}{X}$ cara memilih $X$ sukses dari $A$ sukses di populasi, dikali $\binom{N-A}{n-X}$ cara memilih sisa $n-X$ gagal dari $N-A$ gagal di populasi. Peluangnya adalah perbandingan kedua hitungan itu — persis pendekatan klasik Bab 4, banyak hasil yang menguntungkan dibagi banyak hasil yang mungkin, dengan kombinasi sebagai alat hitungnya.
+
+</Rumus>
+
+<Rumus judul="Rata-rata dan simpangan baku hipergeometrik (hlm. 46)" latex={'\\mu = E(X) = \\frac{nA}{N}, \\qquad \\sigma = \\sqrt{\\frac{nA(N-A)}{N^2} \\cdot \\frac{N-n}{N-1}}'}>
+
+$$
+\mu = E(X) = \frac{nA}{N}, \qquad \sigma = \sqrt{\frac{nA(N-A)}{N^2} \cdot \frac{N-n}{N-1}}.
+$$
+
+**Cara membaca rumus ini.** Rata-ratanya adalah ukuran sampel dikali proporsi sukses dalam populasi, $A/N$: dari 3 komputer yang diperiksa dari populasi yang $4/10$-nya ilegal, rata-rata yang ilegal adalah $3 \times 0{,}4 = 1{,}2$. Ragamnya menyerupai ragam binomial $np(1-p)$ dengan $p = A/N$, tetapi dikali **faktor koreksi populasi terbatas (FKT)** $\frac{N-n}{N-1}$. FKT selalu kurang dari 1 (untuk $n > 1$), dan maknanya masuk akal: karena sampel tanpa pengembalian menyapu sebagian populasi, komposisi sampel lebih terikat pada komposisi populasi, sehingga penyebarannya lebih kecil daripada pengambilan dengan pengembalian. Bila sampelnya adalah seluruh populasi ($n = N$), FKT menjadi nol dan ragamnya nol — memang tidak ada lagi ketidakpastian.
+
+</Rumus>
+
+<KapanDipakai judul="Sinyal kata kunci di soal">
+
+- Frasa **"diambil tanpa pengembalian"** dari populasi yang ukurannya disebut ($N$ dan $A$ diketahui) menunjuk sebaran hipergeometrik.
+- Pertanyaan tentang **ragam atau simpangan baku** pada pengambilan tanpa pengembalian wajib menyertakan FKT $\frac{N-n}{N-1}$; melupakannya adalah kesalahan khas soal UTS Bagian II nomor 3.
+- Bila populasinya sangat besar dibandingkan sampelnya, FKT mendekati 1 dan hipergeometrik mendekati binomial dengan $p = A/N$ — tetapi selama $N$ dan $A$ diberikan persis, pakai hipergeometrik.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+1. **Tetapkan $N$, $A$, $n$, dan $X$ dari soal.** Tentukan kejadian mana yang dihitung sebagai sukses di populasi. Kenapa: keempat bilangan ini adalah seluruh bahan rumus hipergeometrik; tertukar antara $A$ dan $N-A$ membalik seluruh jawaban.
+2. **Hitung ketiga kombinasinya.** $\binom{A}{X}$, $\binom{N-A}{n-X}$, dan $\binom{N}{n}$, dengan mencoret faktorial sebelum mengalikan. Kenapa: peluang hipergeometrik adalah perbandingan hitungan cara, dan kombinasi yang besar lebih aman disederhanakan lebih dulu.
+3. **Kalikan kedua kombinasi pembilang, lalu bagi dengan penyebutnya.** Kenapa: pembilang menghitung cara memilih sampel dengan tepat $X$ sukses, penyebut menghitung seluruh cara memilih sampel.
+4. **Untuk rata-rata, pakai $\mu = \frac{nA}{N}$.** Kenapa: rata-rata sukses dalam sampel adalah proporsi sukses populasi yang diskalakan oleh ukuran sampel.
+5. **Untuk ragam, hitung $\frac{nA(N-A)}{N^2}$ lalu kalikan FKT $\frac{N-n}{N-1}$, dan ambil akar kuadratnya untuk $\sigma$.** Kenapa: FKT mengoreksi ragam binomial untuk pengambilan tanpa pengembalian; tanpa faktor ini ragamnya terlalu besar.
+6. **Cek kewajaran jawaban.** Peluang di antara 0 dan 1, $\mu$ di antara 0 dan $n$, dan FKT di antara 0 dan 1. Kenapa: ketiga cek ini menangkap tertukarnya $N$ dan $n$ yang paling sering terjadi.
+
+## Contoh soal
+
+<Contoh judul="Dua dari tiga komputer terpasang perangkat lunak ilegal" tingkat="mudah" id="ex-msp-05-05-001" hasil="0.3">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Dari 10 komputer di sebuah departemen, 4 terpasang perangkat lunak ilegal (hlm. 47). Tiga komputer dipilih untuk diperiksa tanpa pengembalian. Jadi $N = 10$, $A = 4$, $n = 3$, dan sukses berarti komputer ilegal.
+
+**Ditanya.** Peluang tepat 2 dari 3 komputer yang diperiksa terpasang perangkat lunak ilegal, $P(X = 2)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Populasinya hingga dan pengambilannya tanpa pengembalian, jadi ini hipergeometrik, bukan binomial. Hitung cara memilih 2 ilegal dari 4 dan 1 legal dari 6, lalu bagi dengan seluruh cara memilih 3 dari 10.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung ketiga kombinasinya">
+
+$$
+\begin{aligned}
+P(X = 2) &= \frac{\binom{4}{2} \binom{6}{1}}{\binom{10}{3}} &&\text{(rumus hipergeometrik, hlm. 45)}\\
+&= \frac{(6)(6)}{120} &&\text{(} \binom{4}{2} = 6; \; \binom{6}{1} = 6; \; \binom{10}{3} = 120\text{)}\\
+&= \boxed{0{,}3} &&\text{(peluang tepat dua ilegal, hlm. 47)}.
+\end{aligned}
+$$
+
+Artinya, peluang 2 dari 3 komputer yang dipilih terpasang perangkat lunak ilegal adalah 0,30 atau 30%.
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Hasilnya di antara 0 dan 1. Sebagai pembanding, pendekatan binomial dengan $p = 0{,}4$ memberi $\binom{3}{2}(0{,}4)^2(0{,}6) = 0{,}288$, dekat tetapi tidak sama — selisihnya adalah akibat pengambilan tanpa pengembalian.
+
+**Jawaban akhir.** $P(X = 2) = \boxed{0{,}3}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Rata-rata dan simpangan baku contoh komputer" tingkat="sedang" id="ex-msp-05-05-002" hasil="1.2, 0.56, 0.7483">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Populasi dan sampel yang sama seperti contoh sebelumnya: $N = 10$, $A = 4$, $n = 3$.
+
+**Ditanya.** $\mu$, $\sigma^2$, dan $\sigma$ banyaknya komputer ilegal dalam sampel.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Pakai rumus karakteristik hlm. 46: rata-rata adalah $nA/N$, dan ragam adalah $\frac{nA(N-A)}{N^2}$ dikali FKT $\frac{N-n}{N-1}$. Hitung FKT-nya secara eksplisit agar terlihat koreksinya.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung rata-rata">
+
+$$
+\begin{aligned}
+\mu &= \frac{nA}{N} = \frac{(3)(4)}{10} = \frac{12}{10} = \boxed{1{,}2} &&\text{(rata-rata komputer ilegal per sampel)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung ragam dengan FKT, lalu simpangan bakunya">
+
+$$
+\begin{aligned}
+\sigma^2 &= \frac{nA(N-A)}{N^2} \cdot \frac{N-n}{N-1} &&\text{(ragam hipergeometrik, hlm. 46)}\\
+&= \frac{(3)(4)(6)}{10^2} \cdot \frac{10-3}{10-1} &&\text{(substitusi } N = 10, A = 4, n = 3\text{)}\\
+&= (0{,}72)(0{,}7778) = \boxed{0{,}56} &&\text{(FKT } = 7/9 \approx 0{,}7778\text{)},\\[4pt]
+\sigma &= \sqrt{0{,}56} = \boxed{0{,}7483} &&\text{(simpangan baku, 4 angka desimal)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Tanpa FKT, ragamnya akan menjadi 0,72 — persis ragam binomial $np(1-p)$ dengan $p = 0{,}4$. FKT sebesar $7/9$ mengecilkannya menjadi 0,56, sesuai gagasan bahwa pengambilan tanpa pengembalian mengikat sampel lebih rapat pada populasi.
+
+**Jawaban akhir.** $\mu = \boxed{1{,}2}$, $\sigma^2 = \boxed{0{,}56}$, dan $\sigma = \boxed{0{,}7483}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Peluang paling sedikit satu cacat dalam lot kecil" tingkat="ujian" id="ex-msp-05-05-003" hasil="0.8462">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Sebuah lot berisi $N = 15$ komponen, dan $A = 5$ di antaranya cacat. Petugas QC mengambil $n = 4$ komponen tanpa pengembalian untuk diperiksa.
+
+**Ditanya.** Peluang paling sedikit satu komponen cacat terambil, $P(X \ge 1)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+"Paling sedikit satu" lebih pendek dihitung lewat komplemennya: satu dikurangi peluang tidak ada cacat sama sekali, $P(X = 0)$. Hitung $P(X = 0)$ dengan rumus hipergeometrik, lalu kurangkan dari 1.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung peluang nol cacat">
+
+$$
+\begin{aligned}
+P(X = 0) &= \frac{\binom{5}{0} \binom{10}{4}}{\binom{15}{4}} &&\text{(rumus hipergeometrik untuk } X = 0\text{)}\\
+&= \frac{(1)(210)}{1365} &&\text{(} \binom{10}{4} = 210; \; \binom{15}{4} = 1365\text{)}\\
+&= 0{,}1538 &&\text{(peluang tidak ada cacat terambil)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Ambil komplemennya">
+
+$$
+\begin{aligned}
+P(X \ge 1) &= 1 - P(X = 0) &&\text{(aturan komplemen)}\\
+&= 1 - 0{,}1538 &&\text{(substitusi hasil Langkah 1)}\\
+&= \boxed{0{,}8462} &&\text{(peluang paling sedikit satu cacat)}.
+\end{aligned}
+$$
+
+<Gambar src="/materi-berbayar/msp/hipergeometrik-vs-binomial.png" alt="Diagram batang perbandingan PMF hipergeometrik N=12, A=4, n=3 dan PMF binomial n=3, p=1/3 untuk X=0 sampai 3." width={1280} height={640} caption="Pengambilan tanpa pengembalian (hipergeometrik) menggeser peluang dibandingkan pendekatan binomial dengan p = A/N." />
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Rata-rata cacat yang terambil adalah $\mu = \frac{(4)(5)}{15} \approx 1{,}33$, jadi peluang terambilnya paling sedikit satu cacat yang besar, sekitar 85%, masuk akal; komplemennya 0,1538 melengkapi total menjadi 1.
+
+**Jawaban akhir.** $P(X \ge 1) = \boxed{0{,}8462}$.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Memakai binomial untuk pengambilan tanpa pengembalian.** Mengambil 3 dari 10 komputer lalu memakai $p = 0{,}4$ yang tetap untuk ketiganya.
+
+</Salah>
+<Benar>
+
+**Tanpa pengembalian dari populasi hingga adalah hipergeometrik.** Peluang berubah setelah tiap pengambilan dan trial-nya dependen (hlm. 43–44); binomial hanya untuk dengan pengembalian atau populasi tak hingga.
+
+</Benar>
+
+<Salah>
+
+**Melupakan FKT pada ragam.** Menghitung ragam hipergeometrik sebagai $np(1-p)$ dengan $p = A/N$.
+
+</Salah>
+<Benar>
+
+**Kalikan FKT $\frac{N-n}{N-1}$.** Ragam hipergeometrik adalah $\frac{nA(N-A)}{N^2} \cdot \frac{N-n}{N-1}$ (hlm. 46); tanpa FKT ragamnya terlalu besar, dan inilah yang diuji soal UTS Bagian II nomor 3.
+
+</Benar>
+
+<Salah>
+
+**Menerapkan FKT pada rata-rata.** Mengalikan $\mu = \frac{nA}{N}$ dengan $\frac{N-n}{N-1}$.
+
+</Salah>
+<Benar>
+
+**FKT hanya mengoreksi ragam.** Rata-rata hipergeometrik sama dengan rata-rata binomial setaranya, $n \cdot \frac{A}{N}$; yang menyusut karena tanpa pengembalian hanyalah penyebarannya.
+
+</Benar>
+
+<Salah>
+
+**Tertukar $N$ dan $n$.** Memakai ukuran sampel sebagai populasi pada kombinasi $\binom{N}{n}$.
+
+</Salah>
+<Benar>
+
+**$N$ adalah populasi, $n$ adalah sampel.** Penyebutnya $\binom{N}{n}$ menghitung cara memilih sampel dari populasi; nilai $X$ tidak mungkin melebihi $n$ maupun $A$.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Tag posisi bab: Pra-UTS.** Hipergeometrik + FKT adalah soal UTS Bagian II nomor 3; perbandingan tiga sebaran adalah soal Bagian I nomor 3.
+- **Hipergeometrik** berlaku untuk populasi hingga tanpa pengembalian; trial-nya dependen (hlm. 43–44).
+- **Peluang hipergeometrik:** $P(X) = \frac{\binom{A}{X} \binom{N-A}{n-X}}{\binom{N}{n}}$ (hlm. 45).
+- **Karakteristik:** $\mu = \frac{nA}{N}$ dan $\sigma^2 = \frac{nA(N-A)}{N^2} \cdot \frac{N-n}{N-1}$, dengan FKT $\frac{N-n}{N-1}$ (hlm. 46).
+- **Perbandingan:** binomial = $n$ percobaan independen dengan $p$ tetap; Poisson = kejadian dalam bentangan dengan laju $\lambda$; hipergeometrik = sampel tanpa pengembalian dari populasi hingga.
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="05-sebaran-diskret" subbab="hipergeometrik-dan-perbandingan-sebaran" />
+
+Latihan berikut meniru gaya soal dosen menurut `docs/MSP_EXAM_BLUEPRINT.md`: **Bagian I** menguji alasan dan interpretasi bisnis (esai), **Bagian II** adalah studi kasus hitungan bertahap. Kerjakan dulu sendiri, lalu buka kunci pembahasannya.
+
+<Contoh judul="Bagian I · Perbandingan Binomial, Poisson, dan Hipergeometrik (soal UTS Bagian I.3)" tingkat="ujian" id="ex-msp-05-05-004" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Soal UTS Bagian I nomor 3 meminta perbandingan Binomial, Poisson, dan Hipergeometrik dari sisi populasi, pengembalian, dan independensi.
+
+**Ditanya.** Bandingkan ketiga sebaran itu pada ketiga sisi tersebut.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Susun perbandingannya sisi demi sisi: untuk tiap sisi (populasi, pengembalian, independensi), nyatakan posisi ketiga sebaran, lalu tutup dengan aturan memilihnya dari bunyi soal.
+
+</Langkah>
+<Langkah judul="Jawab · Tiga sebaran, tiga kerangka">
+
+Dari sisi **populasi**, binomial dan Poisson tidak membutuhkan populasi yang terdaftar isinya: binomial membutuhkan $n$ percobaan, Poisson membutuhkan satu area kesempatan. Hipergeometrik justru mensyaratkan populasi hingga yang komposisinya diketahui persis — $N$ anggota dengan $A$ sukses di dalamnya (hlm. 44).
+
+Dari sisi **pengembalian**, binomial berlaku untuk populasi hingga dengan pengembalian atau populasi tak hingga tanpa pengembalian, karena keduanya menjaga peluang sukses tetap (hlm. 24). Hipergeometrik adalah kebalikannya: populasi hingga tanpa pengembalian (hlm. 43). Poisson tidak mengenal pengembalian sama sekali, karena tidak ada anggota populasi yang diambil; yang diamati adalah kejadian yang muncul di dalam bentangan waktu atau ruang (hlm. 36).
+
+Dari sisi **independensi**, trial binomial independen dan area kesempatan Poisson saling independen (hlm. 24 dan 37), sedangkan trial hipergeometrik dependen karena tiap pengambilan mengubah komposisi populasi yang tersisa (hlm. 44). Ketergantungan inilah yang membuat peluang hipergeometrik dihitung dengan kombinasi dan ragamnya dikoreksi FKT.
+
+Aturan memilihnya dari bunyi soal: ada $n$ percobaan dengan dua hasil dan peluang tetap, pakai binomial; ada laju rata-rata $\lambda$ per satuan waktu atau ruang, pakai Poisson; ada populasi hingga yang diambil sebagian tanpa pengembalian, pakai hipergeometrik.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian I · Kenapa ragam hipergeometrik lebih kecil daripada binomial?" tingkat="ujian" id="ex-msp-05-05-005" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Ragam hipergeometrik adalah ragam binomial setaranya dikali FKT $\frac{N-n}{N-1}$ yang kurang dari 1 (hlm. 46).
+
+**Ditanya.** Jelaskan secara intuitif kenapa pengambilan tanpa pengembalian mengecilkan penyebaran banyak sukses dalam sampel.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Bayangkan dua cara mengambil: dengan pengembalian, sampel bisa berisi sukses yang sama berulang kali; tanpa pengembalian, setiap sukses yang terambil mengurangi sisa sukses yang tersedia, sehingga komposisi sampel tertarik kembali ke komposisi populasi.
+
+</Langkah>
+<Langkah judul="Jawab · Populasi yang menyusut menahan sampel">
+
+Pada pengambilan dengan pengembalian, populasi tidak pernah berubah: sampel bisa kebetulan berisi sukses semua atau gagal semua, karena setiap pengambilan menghadapi peluang yang sama. Pada pengambilan tanpa pengembalian, populasi *menahan* sampelnya: begitu beberapa sukses terambil, sisa sukses di populasi berkurang, sehingga pengambilan berikutnya lebih kecil peluangnya menghasilkan sukses lagi. Mekanisme penahan-diri inilah yang mengecilkan penyebaran.
+
+FKT mengukur kekuatan penahan itu. Bila sampelnya kecil dibandingkan populasi ($n$ jauh lebih kecil dari $N$), FKT mendekati 1 dan hipergeometrik hampir sama dengan binomial — populasi hampir tidak terasa menyusut. Bila sampelnya mendekati seluruh populasi, FKT mendekati 0: sampel hampir pasti mencerminkan populasi persis, dan ketidakpastiannya hilang. Contoh komputer pada halaman ini memperlihatkannya dengan angka: ragam binomial setaranya 0,72 menyusut menjadi 0,56 setelah dikali FKT $7/9$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian II · Studi kasus farmasi dengan FKT (soal UTS Bagian II.3)" tingkat="ujian" id="ex-msp-05-05-006" hasil="0.2182, 1, 0.5455, 0.7385">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Laboratorium farmasi mempunyai $N = 12$ vial, dan $A = 4$ di antaranya terkontaminasi. Petugas mengambil $n = 3$ vial tanpa pengembalian untuk diuji (blueprint §4 Bagian II.3). Sukses di sini berarti vial terkontaminasi.
+
+**Ditanya.** (a) $P(X = 2)$. (b) $E(X)$. (c) $\text{Var}(X)$ dan $\sigma$ dengan FKT.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Populasinya hingga dan pengambilannya tanpa pengembalian, jadi pakai hipergeometrik. Hitung peluangnya dari kombinasi, rata-ratanya dari $nA/N$, dan ragamnya dari rumus hlm. 46 dengan FKT $\frac{12-3}{12-1} = \frac{9}{11}$ dinyatakan eksplisit.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung P(X = 2)">
+
+$$
+\begin{aligned}
+P(X = 2) &= \frac{\binom{4}{2} \binom{8}{1}}{\binom{12}{3}} &&\text{(rumus hipergeometrik)}\\
+&= \frac{(6)(8)}{220} &&\text{(} \binom{4}{2} = 6; \; \binom{8}{1} = 8; \; \binom{12}{3} = 220\text{)}\\
+&= \frac{48}{220} = \boxed{0{,}2182} &&\text{(peluang tepat dua vial terkontaminasi)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung E(X)">
+
+$$
+\begin{aligned}
+E(X) &= \frac{nA}{N} = \frac{(3)(4)}{12} = \frac{12}{12} = \boxed{1} &&\text{(rata-rata vial terkontaminasi per sampel)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 3 · Hitung ragam dan simpangan baku dengan FKT">
+
+$$
+\begin{aligned}
+\text{Var}(X) &= \frac{nA(N-A)}{N^2} \cdot \frac{N-n}{N-1} &&\text{(ragam hipergeometrik dengan FKT)}\\
+&= \frac{(3)(4)(8)}{12^2} \cdot \frac{12-3}{12-1} &&\text{(substitusi; FKT } = 9/11 \approx 0{,}8182\text{)}\\
+&= (0{,}6667)(0{,}8182) = \boxed{0{,}5455} &&\text{(ragam, 4 angka desimal)},\\[4pt]
+\sigma &= \sqrt{0{,}5455} = \boxed{0{,}7385} &&\text{(simpangan baku, 4 angka desimal)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Tanpa FKT, ragamnya akan menjadi 0,6667 — persis ragam binomial $np(1-p)$ dengan $p = 1/3$. FKT $9/11$ mengecilkannya menjadi 0,5455, dan rata-rata 1 vial terkontaminasi per sampel masuk akal untuk sampel 3 dari populasi yang sepertiganya terkontaminasi.
+
+**Jawaban akhir.** $P(X = 2) = \boxed{0{,}2182}$, $E(X) = \boxed{1}$, $\text{Var}(X) = \boxed{0{,}5455}$, dan $\sigma = \boxed{0{,}7385}$.
+
+</Langkah>
+</Contoh>

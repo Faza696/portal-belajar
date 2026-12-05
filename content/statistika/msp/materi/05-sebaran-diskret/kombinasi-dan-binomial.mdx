@@ -1,0 +1,410 @@
+---
+title: "Kombinasi dan binomial"
+description: "Menghitung banyak cara memilih dengan kombinasi, lalu memakai sebaran binomial untuk peluang X sukses dari n percobaan Bernoulli yang independen dengan peluang sukses p yang tetap."
+matkul: msp
+bab: 5
+urutan: 3
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Chapter 5.pdf hlm. 22–35, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+  - "docs/MSP_EXAM_BLUEPRINT.md §4 Bagian II.2a (transkrip UTS: binomial e-commerce p=0,05, n=10)"
+prasyarat: ["variabel-acak-diskret-nilai-harapan-dan-ragam"]
+estimasi_menit: 45
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah halaman ini kamu bisa melakukan hal-hal berikut.
+
+- Menyebutkan empat sifat percobaan binomial dan memeriksa apakah suatu soal memenuhi keempatnya sebelum memakai rumus.
+- Menghitung kombinasi ${}_nC_X = \frac{n!}{X!(n-X)!}$ sebagai banyak cara memilih $X$ sukses dari $n$ percobaan.
+- Menghitung peluang binomial $P(X) = \frac{n!}{X!(n-X)!} p^X (1-p)^{n-X}$, termasuk membaca tabel binomial seperti pada deck.
+- Menghitung rata-rata $\mu = np$, ragam $\sigma^2 = np(1-p)$, dan simpangan baku sebaran binomial serta menafsirkannya.
+
+</TujuanBelajar>
+
+<Catatan judul="Peta Bab 5 dan posisi bab (Chapter 5 hlm. 22–35)">
+
+Subbab 5.1 memberi distribusi peluang untuk satu variabel acak, dan 5.2 memasangkan dua variabel acak. Halaman ini mulai memakai distribusi yang sudah bernama: sebaran binomial adalah distribusi banyaknya sukses dari sejumlah percobaan yang diulang dengan aturan yang sama. Ia adalah sebaran diskret pertama dari tiga sebaran bernama di Bab 5, disusul Poisson (5.4) dan hipergeometrik (5.5).
+
+**Tag posisi bab: Pra-UTS.** Sesuai `docs/MSP_EXAM_BLUEPRINT.md`, binomial keluar di UTS Bagian II nomor 2a (QC e-commerce). Notasi $p$ di sini adalah peluang sukses pada satu percobaan sesuai deck Chapter 5 — bukan proporsi populasi $\pi$ yang dipakai pada bab inferensi.
+
+</Catatan>
+
+## Prasyarat
+
+Pelajari [Variabel acak diskret, nilai harapan dan ragam](../05-sebaran-diskret/variabel-acak-diskret-nilai-harapan-dan-ragam) terlebih dahulu.
+
+Ingat: dari 5.1 kamu membawa gagasan distribusi peluang (semua nilai yang mungkin beserta peluangnya, berjumlah 1) serta $E(X)$ dan $\sigma$ sebagai rata-rata dan jarak khas. Halaman ini tidak lagi mendaftar peluang satu per satu, melainkan menghitungnya dari satu rumus yang berlaku untuk seluruh nilai $X = 0, 1, \ldots, n$ sekaligus.
+
+## Gambaran dan intuisi
+
+Bayangkan tim QC memeriksa 10 pesanan dari sebuah toko online. Setiap pesanan hanya punya dua nasib: cacat atau tidak cacat. Bila peluang cacat tiap pesanan adalah 5% dan pesanan yang satu tidak memengaruhi pesanan lain, berapa peluang tepat 2 dari 10 pesanan itu cacat? Berapa rata-rata banyak cacatnya, dan seberapa besar penyebarannya?
+
+Pertanyaan seperti inilah yang dijawab sebaran binomial. Ia tidak menanyakan urutan cacatnya — dua pesanan cacat bisa berada di posisi mana pun — melainkan hanya *banyaknya* pesanan cacat. Karena urutannya bebas, kita harus menghitung dua hal: berapa banyak susunan yang menghasilkan tepat $X$ cacat, dan berapa peluang tiap susunan itu. Kombinasi menjawab pertanyaan pertama, dan pangkat $p^X (1-p)^{n-X}$ menjawab pertanyaan kedua.
+
+<BahasaGampang judul="Binomial itu menghitung sukses dari percobaan yang diulang">
+
+Ulangi percobaan yang sama sebanyak $n$ kali. Tiap percobaan hanya punya dua hasil, sukses dengan peluang $p$ atau gagal dengan peluang $1-p$, dan hasil percobaan yang satu tidak mengubah peluang percobaan berikutnya. Variabel acaknya adalah $X$ = banyak sukses. Sebaran binomial memberi peluang untuk tiap nilai $X$ yang mungkin.
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Sebuah survei menanyai 15 pelanggan; tiap pelanggan menjawab membeli atau tidak membeli, dan jawaban satu pelanggan tidak memengaruhi pelanggan lain. Apakah banyaknya jawaban membeli berdistribusi binomial?" jawaban="Ya, selama peluang membeli sama untuk tiap pelanggan. Banyak percobaan tetap (15), dua kategori saling lepas dan lengkap, peluang sukses konstan, dan observasi independen (hlm. 23–24)." judul="Cek cepat sebelum masuk rumus" />
+
+## Definisi formal
+
+<Definisi judul="Sifat sebaran binomial (hlm. 23–24)">
+
+Sebaran binomial berlaku bila empat sifat berikut terpenuhi:
+
+1. **Banyak observasi tetap, $n$.** Contoh deck: 15 lemparan koin, atau sepuluh lampu yang diambil dari gudang.
+2. **Dua kategori yang saling lepas dan lengkap.** Contoh: angka atau gambar pada tiap lemparan; lampu cacat atau tidak cacat. Keduanya lazim disebut *sukses* dan *gagal*, dengan peluang sukses $p$ dan peluang gagal $1-p$. Perhatikan: "sukses" di sini adalah label untuk kejadian yang sedang dihitung, bukan kejadian yang baik — pada contoh komputer cacat, yang disebut sukses justru komputer yang cacat.
+3. **Peluang sukses konstan pada tiap observasi.** Peluang mendapat gambar sama pada setiap lemparan koin.
+4. **Observasi independen.** Hasil satu observasi tidak memengaruhi hasil observasi lain. Deck menyebut dua cara pengambilan yang memenuhi syarat ini: populasi tak hingga tanpa pengembalian, atau populasi hingga dengan pengembalian.
+
+Bila satu saja sifat ini gugur — misalnya pengambilan tanpa pengembalian dari populasi kecil — sebaran binomial tidak lagi tepat; kasus itulah yang dibahas sebaran hipergeometrik pada 5.5.
+
+</Definisi>
+
+<Definisi judul="Kombinasi: banyak cara memilih (hlm. 26–28)">
+
+**Kombinasi** ${}_nC_X$ adalah banyak cara memilih $X$ objek dari $n$ objek tanpa memperhatikan urutan:
+
+$$
+{}_nC_X = \binom{n}{X} = \frac{n!}{X!(n-X)!},
+$$
+
+dengan $n! = n(n-1)(n-2)\cdots(2)(1)$, $X! = X(X-1)\cdots(2)(1)$, dan $0! = 1$ menurut definisi.
+
+Deck memotivasinya dengan pertanyaan sederhana: bila sukses berarti mendapat sisi angka paling sedikit dua kali dari tiga lemparan koin seimbang, susunan suksesnya adalah HHT, HTH, THH, dan HHH — empat cara. Untuk situasi yang lebih rumit, mendaftar susunan satu per satu tidak lagi praktis, dan rumus kombinasi inilah yang menghitungnya. Contoh deck: banyak kombinasi 3 sendok es krim dari 31 rasa adalah ${}_{31}C_3 = 4495$.
+
+</Definisi>
+
+<KamusSimbol judul="Kamus simbol subbab ini">
+
+| Simbol | Arti | Contoh pada halaman ini |
+| --- | --- | --- |
+| $n$ | Banyak percobaan (ukuran sampel) | $10$ pesanan diperiksa |
+| $X$ | Banyak sukses dalam sampel | $X = 2$ pesanan cacat |
+| $p$ | Peluang sukses pada satu percobaan | $0{,}05$ |
+| $1-p$ | Peluang gagal pada satu percobaan | $0{,}95$ |
+| ${}_nC_X$ | Banyak cara memilih $X$ sukses dari $n$ | ${}_{10}C_2 = 45$ |
+| $\mu$, $\sigma^2$, $\sigma$ | Rata-rata, ragam, simpangan baku binomial | $0{,}5$; $0{,}475$; $0{,}6892$ |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Peluang binomial (hlm. 29)" latex={'P(X) = \\frac{n!}{X!(n-X)!} p^X (1-p)^{n-X}'}>
+
+$$
+P(X) = \frac{n!}{X!(n-X)!} \, p^X (1-p)^{n-X}.
+$$
+
+**Cara membaca rumus ini.** Suku $p^X (1-p)^{n-X}$ adalah peluang *satu* susunan tertentu dengan $X$ sukses dan $n-X$ gagal: tiap sukses menyumbang faktor $p$ dan tiap gagal menyumbang faktor $1-p$, dan karena percobaannya independen, faktor-faktor itu dikalikan. Suku $\frac{n!}{X!(n-X)!}$ menghitung *berapa banyak* susunan seperti itu ada, karena suksesnya boleh berada di posisi mana pun. Peluang $P(X)$ adalah hasil kali keduanya: banyak susunan dikali peluang tiap susunan. Di sini $X$ = banyak sukses dalam sampel ($X = 0, 1, 2, \ldots, n$), $n$ = ukuran sampel, dan $p$ = peluang sukses.
+
+</Rumus>
+
+<Rumus judul="Rata-rata, ragam, dan simpangan baku binomial (hlm. 34)" latex={'\\mu = E(X) = np, \\qquad \\sigma^2 = np(1-p), \\qquad \\sigma = \\sqrt{np(1-p)}'}>
+
+$$
+\mu = E(X) = np, \qquad \sigma^2 = np(1-p), \qquad \sigma = \sqrt{np(1-p)}.
+$$
+
+**Cara membaca rumus ini.** Rata-rata banyak sukses adalah banyak percobaan dikali peluang sukses tiap percobaan: dari 10 pesanan dengan peluang cacat 5%, rata-rata cacatnya $10 \times 0{,}05 = 0{,}5$ per kelompok. Ragamnya $np(1-p)$ selalu lebih kecil daripada rata-ratanya $np$ karena dikali faktor $(1-p)$ yang kurang dari 1; semakin dekat $p$ ke 0 atau 1, semakin kecil penyebarannya karena hasilnya semakin bisa diramalkan. Akar kuadratnya, $\sigma$, adalah jarak khas banyak sukses dari rata-ratanya, dalam satuan sukses.
+
+Bentuk sebarannya bergantung pada $n$ dan $p$ (hlm. 32 dan 35): dengan $n = 5$ dan $p = 0{,}1$ sebarannya menumpuk di kiri ($\mu = 0{,}5$, $\sigma = 0{,}6708$), sedangkan dengan $n = 5$ dan $p = 0{,}5$ sebarannya simetris di tengah ($\mu = 2{,}5$, $\sigma = 1{,}1180$). Pusat sebaran selalu berada di sekitar $np$.
+
+</Rumus>
+
+<KapanDipakai judul="Sinyal kata kunci di soal">
+
+- Frasa **"dari $n$ percobaan"**, **"tepat $X$ sukses"**, atau **"banyaknya yang cacat/membeli/menang"** dengan dua hasil tiap percobaan menunjuk sebaran binomial.
+- Kata **"dengan pengembalian"** atau populasi yang sangat besar menjaga peluang tetap konstan, sehingga binomial berlaku; kata **"tanpa pengembalian"** dari populasi kecil menunjuk hipergeometrik (5.5).
+- Pertanyaan **"rata-rata banyak sukses"** dijawab $\mu = np$ tanpa perlu menghitung peluang satu per satu.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+1. **Periksa empat sifat binomial.** Pastikan $n$ tetap, hanya dua kategori, $p$ konstan, dan observasi independen. Kenapa: rumus binomial diturunkan dari keempat sifat itu; bila satu gugur, angka yang keluar tidak lagi menggambarkan soalnya.
+2. **Tetapkan $n$, $X$, dan $p$ dari soal.** Tentukan kejadian mana yang dihitung sebagai sukses. Kenapa: $p$ haruslah peluang kejadian yang dihitung, bukan peluang kejadian baiknya — pada soal cacat, suksesnya adalah cacat.
+3. **Hitung kombinasinya, ${}_nC_X$.** Sederhanakan faktorial dengan mencoret faktor yang sama sebelum mengalikan. Kenapa: kombinasi adalah banyak susunan sukses; tanpa faktor ini kamu hanya menghitung peluang satu susunan tertentu.
+4. **Hitung $p^X$ dan $(1-p)^{n-X}$, lalu kalikan ketiganya.** Simpan presisi penuh selama perhitungan dan bulatkan di akhir. Kenapa: peluang tiap susunan adalah hasil kali faktor sukses dan gagal karena percobaannya independen.
+5. **Untuk rata-rata dan penyebaran, pakai $\mu = np$ dan $\sigma = \sqrt{np(1-p)}$.** Kenapa: kedua rumus ini merangkum seluruh distribusi tanpa menjumlahkan $P(X)$ satu per satu seperti pada 5.1.
+6. **Cek kewajaran jawaban.** Peluang harus berada di antara 0 dan 1, dan $\mu$ harus berada di antara 0 dan $n$. Kenapa: kedua cek ini menangkap tertukarnya $p$ dan $1-p$ yang paling sering terjadi.
+
+## Contoh soal
+
+<Contoh judul="Satu sukses dari lima observasi dengan p = 0,1" tingkat="mudah" id="ex-msp-05-03-001" hasil="0.32805">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Peluang sukses tiap observasi adalah $0{,}1$ (hlm. 30). Kita menanyakan tepat satu sukses dari lima observasi, jadi $X = 1$, $n = 5$, dan $p = 0{,}1$.
+
+**Ditanya.** $P(X = 1)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Keempat sifat binomial terpenuhi oleh konstruksi soal: lima observasi tetap, dua hasil, peluang konstan, independen. Pakai rumus peluang binomial: hitung kombinasinya lebih dulu, lalu peluang satu susunannya.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung kombinasi dan peluang susunan">
+
+$$
+\begin{aligned}
+P(X = 1) &= \frac{5!}{1!(5-1)!} (0{,}1)^1 (1 - 0{,}1)^{5-1} &&\text{(rumus binomial, hlm. 29)}\\
+&= \frac{5!}{1! \, 4!} (0{,}1) (0{,}9)^4 &&\text{(substitusi } n = 5, X = 1, p = 0{,}1\text{)}\\
+&= (5)(0{,}1)(0{,}6561) &&\text{(kombinasinya 5; } 0{,}9^4 = 0{,}6561\text{)}\\
+&= \boxed{0{,}32805} &&\text{(peluang tepat satu sukses, hlm. 30)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Hasilnya di antara 0 dan 1. Nilai ini adalah peluang terbesar pada sebaran $n = 5$, $p = 0{,}1$ yang rata-ratanya $\mu = 0{,}5$, masuk akal karena 1 adalah nilai bulat terdekat di atas rata-rata.
+
+**Jawaban akhir.** $P(X = 1) = \boxed{0{,}32805}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Dua komputer cacat dari sepuluh dengan p = 0,02" tingkat="sedang" id="ex-msp-05-03-002" hasil="0.0153">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Peluang membeli komputer cacat adalah $0{,}02$ (hlm. 31). Di sini sukses berarti komputer cacat, dan kita menanyakan tepat 2 komputer cacat dari 10, jadi $X = 2$, $n = 10$, dan $p = 0{,}02$.
+
+**Ditanya.** $P(X = 2)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Sama seperti contoh sebelumnya, tetapi kombinasinya ${}_{10}C_2 = 45$ dan pangkat gagalnya $(0{,}98)^8$. Hitung kombinasi dengan mencoret faktorial, lalu kalikan ketiga faktornya dengan presisi penuh.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung kombinasi, lalu peluangnya">
+
+$$
+\begin{aligned}
+P(X = 2) &= \frac{10!}{2!(10-2)!} (0{,}02)^2 (1 - 0{,}02)^{10-2} &&\text{(rumus binomial)}\\
+&= \frac{10 \times 9}{2 \times 1} (0{,}0004) (0{,}98)^8 &&\text{(coret } 8! \text{ pada kombinasi)}\\
+&= (45)(0{,}0004)(0{,}8508) &&\text{(kombinasi 45; } 0{,}98^8 \approx 0{,}8508\text{)}\\
+&= \boxed{0{,}0153} &&\text{(peluang tepat dua cacat; deck menulis 0,01531)}.
+\end{aligned}
+$$
+
+<Gambar src="/materi-berbayar/msp/binomial-bentuk-np.png" alt="Dua diagram batang PMF binomial n=5: p=0,1 menumpuk di kiri dengan rata-rata 0,5, dan p=0,5 simetris di tengah dengan rata-rata 2,5." width={1280} height={608} caption="Bentuk binomial bergantung pada n dan p (hlm. 32 dan 35): pusat sebaran berada di sekitar np." />
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Rata-rata cacatnya $\mu = np = 10 \times 0{,}02 = 0{,}2$, jadi 2 cacat adalah sepuluh kali rata-rata; peluangnya yang kecil, sekitar 1,5%, masuk akal.
+
+**Jawaban akhir.** $P(X = 2) = \boxed{0{,}0153}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Membaca tabel binomial dan karakteristiknya" tingkat="ujian" id="ex-msp-05-03-003" hasil="0.2522, 3.5, 1.5083">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Tabel binomial deck (hlm. 33) untuk $n = 10$ memuat baris $X$ dan kolom $p$. Contoh deck membaca $P(X = 3 \mid n = 10, p = 0{,}35) = 0{,}2522$ dan $P(X = 2 \mid n = 10, p = 0{,}75) = 0{,}0004$.
+
+**Ditanya.** Untuk $n = 10$ dan $p = 0{,}35$: (a) $P(X = 3)$ dari rumus, untuk mencocokkan tabel. (b) $\mu$ dan $\sigma$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Tabel hanyalah rumus binomial yang sudah dihitung untuk banyak pasangan $(n, p)$. Hitung $P(X = 3)$ dengan rumus dan bandingkan dengan entri tabel, lalu pakai rumus karakteristik $\mu = np$ dan $\sigma = \sqrt{np(1-p)}$.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Cocokkan rumus dengan tabel">
+
+$$
+\begin{aligned}
+P(X = 3) &= \frac{10!}{3!(10-3)!} (0{,}35)^3 (0{,}65)^7 &&\text{(rumus binomial)}\\
+&= (120)(0{,}042875)(0{,}0490) &&\text{(kombinasi 120; kedua pangkatnya)}\\
+&= \boxed{0{,}2522} &&\text{(sama dengan entri tabel hlm. 33)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung rata-rata dan simpangan baku">
+
+$$
+\begin{aligned}
+\mu &= np = (10)(0{,}35) = \boxed{3{,}5} &&\text{(rata-rata banyak sukses, hlm. 34)},\\[4pt]
+\sigma &= \sqrt{np(1-p)} = \sqrt{(10)(0{,}35)(0{,}65)} = \sqrt{2{,}275} = \boxed{1{,}5083} &&\text{(simpangan baku, 4 angka desimal)}.
+\end{aligned}
+$$
+
+<Gambar src="/materi-berbayar/msp/binomial-pmf-berbagai-p.png" alt="Kurva PMF binomial n=10 untuk p=0,1, p=0,5, dan p=0,9, dengan pusat yang bergeser mengikuti np." width={1280} height={640} caption="PMF binomial n=10 untuk tiga nilai p: pusat sebaran bergeser mengikuti rata-rata np." />
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Peluang terbesar pada tabel untuk $p = 0{,}35$ berada di $X = 3$ dan $X = 4$, mengapit rata-rata $3{,}5$ — persis pola yang diharapkan dari sebaran yang berpusat di $np$.
+
+**Jawaban akhir.** $P(X = 3) = \boxed{0{,}2522}$, $\mu = \boxed{3{,}5}$, dan $\sigma = \boxed{1{,}5083}$.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Lupa faktor kombinasi.** Menghitung $P(X)$ hanya sebagai $p^X (1-p)^{n-X}$.
+
+</Salah>
+<Benar>
+
+**Kalikan banyak susunannya.** $p^X (1-p)^{n-X}$ adalah peluang satu susunan tertentu; peluang tepat $X$ sukses harus dikali ${}_nC_X$ karena suksesnya boleh berada di posisi mana pun (hlm. 26–29).
+
+</Benar>
+
+<Salah>
+
+**Menukar $p$ dan $1-p$.** Pada soal komputer cacat, memakai $p = 0{,}98$ karena mengira sukses harus kejadian yang baik.
+
+</Salah>
+<Benar>
+
+**$p$ adalah peluang kejadian yang dihitung.** Pada contoh deck, suksesnya adalah komputer cacat sehingga $p = 0{,}02$ (hlm. 31). Tetapkan dulu kejadian yang dihitung, baru beri label sukses.
+
+</Benar>
+
+<Salah>
+
+**Memakai binomial untuk pengambilan tanpa pengembalian dari populasi kecil.** Misalnya mengambil 3 dari 10 komputer tanpa pengembalian lalu memakai $p$ yang tetap.
+
+</Salah>
+<Benar>
+
+**Tanpa pengembalian dari populasi hingga adalah hipergeometrik.** Binomial mensyaratkan peluang konstan dan independensi (populasi tak hingga, atau dengan pengembalian); kasus tanpa pengembalian dibahas di 5.5 (hlm. 24 dan 43–44).
+
+</Benar>
+
+<Salah>
+
+**Menghitung simpangan baku sebagai $\sqrt{np}$.** Melupakan faktor $(1-p)$.
+
+</Salah>
+<Benar>
+
+**Ragam binomial adalah $np(1-p)$.** Faktor $(1-p)$ membuat ragam selalu lebih kecil daripada rata-rata $np$; simpangan bakunya $\sigma = \sqrt{np(1-p)}$ (hlm. 34).
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Tag posisi bab: Pra-UTS.** Binomial keluar di UTS Bagian II nomor 2a; $p$ di sini adalah peluang sukses satu percobaan sesuai deck.
+- **Empat sifat binomial:** $n$ tetap, dua kategori, $p$ konstan, observasi independen (hlm. 23–24).
+- **Kombinasi:** ${}_nC_X = \frac{n!}{X!(n-X)!}$ menghitung banyak susunan $X$ sukses (hlm. 27).
+- **Peluang binomial:** $P(X) = \frac{n!}{X!(n-X)!} p^X (1-p)^{n-X}$ (hlm. 29).
+- **Karakteristik:** $\mu = np$, $\sigma^2 = np(1-p)$, $\sigma = \sqrt{np(1-p)}$; bentuk sebaran berpusat di sekitar $np$ (hlm. 34–35).
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="05-sebaran-diskret" subbab="kombinasi-dan-binomial" />
+
+Latihan berikut meniru gaya soal dosen menurut `docs/MSP_EXAM_BLUEPRINT.md`: **Bagian I** menguji alasan dan interpretasi bisnis (esai), **Bagian II** adalah studi kasus hitungan bertahap. Kerjakan dulu sendiri, lalu buka kunci pembahasannya.
+
+<Contoh judul="Bagian I · Kenapa peluang sukses harus konstan dan observasi harus independen?" tingkat="ujian" id="ex-msp-05-03-004" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Deck mensyaratkan peluang sukses yang konstan dan observasi yang independen untuk sebaran binomial (hlm. 23–24).
+
+**Ditanya.** Jelaskan kenapa kedua syarat itu diperlukan, dan beri contoh bisnis yang melanggar salah satunya.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Telusuri rumus binomial dari dua faktornya: peluang satu susunan hanya bisa ditulis $p^X (1-p)^{n-X}$ bila tiap percobaan berpeluang sama dan tidak saling memengaruhi. Lalu beri contoh pelanggaran dan sebutkan sebaran penggantinya.
+
+</Langkah>
+<Langkah judul="Jawab · Dua syarat yang menopang rumus">
+
+Rumus $P(X) = {}_nC_X \, p^X (1-p)^{n-X}$ berdiri di atas dua tiang. Tiang pertama adalah peluang yang konstan: faktor $p^X (1-p)^{n-X}$ mengandaikan tiap sukses berpeluang $p$ yang sama dan tiap gagal berpeluang $1-p$ yang sama, di posisi mana pun. Bila peluangnya berubah antar-percobaan — misalnya peluang pelanggan membeli naik setelah promosi dimulai di tengah survei — tidak ada lagi satu $p$ yang mewakili seluruh percobaan, dan pangkat dalam rumus kehilangan maknanya.
+
+Tiang kedua adalah independensi: peluang satu susunan dihitung dengan *mengalikan* peluang tiap percobaan, dan perkalian itu hanya sah bila hasil satu percobaan tidak mengubah peluang percobaan berikutnya. Contoh pelanggarannya adalah pengambilan tanpa pengembalian dari populasi kecil: mengambil satu komputer cacat dari 10 komputer menurunkan peluang cacat pada pengambilan berikutnya dari $4/10$ menjadi $3/9$. Untuk kasus seperti itu deck menyediakan sebaran hipergeometrik (hlm. 43–44), yang memang dirancang untuk trial yang dependen. Jadi kedua syarat bukan hiasan definisi; keduanya adalah alasan rumus binomial berbentuk seperti itu.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian I · Aplikasi binomial di dunia bisnis" tingkat="ujian" id="ex-msp-05-03-005" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Deck mendaftar aplikasi binomial: pabrik melabeli barang cacat atau layak, perusahaan memenangkan kontrak atau tidak, responden survei menjawab akan membeli atau tidak, pelamar menerima atau menolak tawaran kerja, dan tim menang atau kalah (hlm. 25).
+
+**Ditanya.** Pilih dua aplikasi dan jelaskan untuk masing-masing apa $n$, $X$, dan $p$-nya, serta keputusan bisnis apa yang dibantu oleh $\mu = np$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Untuk tiap aplikasi, tetapkan kejadian yang dihitung sebagai sukses, lalu tafsirkan rata-rata $np$ sebagai angka perencanaan: banyak cacat yang diharapkan, atau banyak pembeli yang diharapkan.
+
+</Langkah>
+<Langkah judul="Jawab · Dua aplikasi dengan tafsiran perencanaannya">
+
+Pada **QC pabrik**, misalkan $n$ adalah banyak barang yang diperiksa dalam satu batch, $X$ adalah banyak barang cacat, dan $p$ adalah peluang satu barang cacat. Rata-rata $\mu = np$ memberi tahu banyak cacat yang *diharapkan* per batch; bila rata-rata ini naik dari minggu ke minggu, itu sinyal proses produksinya bergeser, dan $\sigma = \sqrt{np(1-p)}$ memberi tahu seberapa besar fluktuasi batch yang masih wajar sebelum perlu diselidiki.
+
+Pada **survei pemasaran**, misalkan $n$ adalah banyak responden, $X$ adalah banyak yang menjawab akan membeli, dan $p$ adalah peluang satu responden menjawab membeli. Di sini $\mu = np$ adalah banyak pembeli yang diharapkan dari kelompok sebesar itu, yang menjadi dasar peramalan penjualan awal; peluang $P(X)$ untuk nilai tertentu membantu menilai seberapa yakin perusahaan bahwa pembelinya mencapai target minimum. Pada kedua aplikasi, nilai binomialnya bukan pada satu angka peluang, melainkan pada gambaran lengkapnya: rata-rata untuk perencanaan, simpangan baku untuk kewaspadaan, dan peluang tiap nilai untuk menilai risiko.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian II · Studi kasus QC e-commerce (soal UTS Bagian II.2a)" tingkat="ujian" id="ex-msp-05-03-006" hasil="0.0746, 0.5, 0.6892">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Sebuah toko online memeriksa $n = 10$ pesanan; peluang satu pesanan cacat adalah $p = 0{,}05$, dan pesanan yang satu tidak memengaruhi pesanan lain (blueprint §4 Bagian II.2a). Sukses di sini berarti pesanan cacat.
+
+**Ditanya.** (a) $P(X = 2)$. (b) $\mu$. (c) $\sigma$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Keempat sifat binomial terpenuhi: 10 pesanan tetap, dua hasil, peluang cacat konstan, independen. Hitung peluang tepat dua cacat dengan rumus binomial, lalu rata-rata dan simpangan bakunya dengan rumus karakteristik.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung peluang tepat dua cacat">
+
+$$
+\begin{aligned}
+P(X = 2) &= \frac{10!}{2!(10-2)!} (0{,}05)^2 (0{,}95)^{8} &&\text{(rumus binomial)}\\
+&= (45)(0{,}0025)(0{,}6634) &&\text{(kombinasi 45; kedua pangkatnya)}\\
+&= \boxed{0{,}0746} &&\text{(peluang tepat dua cacat, 4 angka desimal)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung rata-rata dan simpangan baku">
+
+$$
+\begin{aligned}
+\mu &= np = (10)(0{,}05) = \boxed{0{,}5} &&\text{(rata-rata cacat per 10 pesanan)},\\[4pt]
+\sigma &= \sqrt{np(1-p)} = \sqrt{(10)(0{,}05)(0{,}95)} = \sqrt{0{,}475} = \boxed{0{,}6892} &&\text{(simpangan baku, 4 angka desimal)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Rata-rata $0{,}5$ cacat per 10 pesanan berarti kebanyakan kelompok berisi 0 atau 1 cacat; peluang tepat 2 cacat sebesar $0{,}0746$ berada di ekor kanan sebaran, masuk akal.
+
+**Jawaban akhir.** $P(X = 2) = \boxed{0{,}0746}$, $\mu = \boxed{0{,}5}$, dan $\sigma = \boxed{0{,}6892}$.
+
+</Langkah>
+</Contoh>
