@@ -1,0 +1,344 @@
+---
+title: "Logaritma Umum dan Invers Trigonometri"
+description: "Menggeneralisasi logaritma natural ke basis a sebagai invers a pangkat x: rumus ganti basis, turunan a pangkat x dan log basis a, diferensiasi logaritmik untuk pangkat variabel, lalu membatasi domain sinus, kosinus, tangen, dan sekan agar inversnya ada beserta hukum pencoretan dan identitas komposisinya."
+matkul: kalkulus
+bab: 8
+urutan: 2
+gratis: false
+ujian: uas
+sumber:
+  - "WhatsApp Image 2026-11-18 at 14.20.48.pdf hlm. 11–12, 14–15"
+  - "WhatsApp Image 2026-11-18 at 14.20.48.pdf hlm. 16–20"
+prasyarat: ["fungsi-invers-ln-dan-eksponensial"]
+estimasi_menit: 75
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Menjelaskan logaritma basis $a$ sebagai invers dari $a^x$ untuk $a > 0$, $a \ne 1$, dan $x > 0$, serta menyebutkan sifat monotonnya: naik untuk $a > 1$ dan turun untuk $0 < a < 1$.
+- Memakai rumus ganti basis $\log_a x = \frac{\ln x}{\ln a}$ untuk menghitung logaritma basis apa pun dari $\ln$, dan membuktikan rumus itu dari definisi invers.
+- Menurunkan $a^x$ menjadi $a^x \ln a$ dan $\log_a x$ menjadi $\frac{1}{x \ln a}$ dengan menuliskan $a^x = e^{x \ln a}$ dan $\log_a x = \frac{\ln x}{\ln a}$.
+- Menurunkan pangkat yang basis dan pangkatnya sama-sama berubah, seperti $x^x$ dan $x^{\sin x}$, dengan diferensiasi logaritmik: ambil $\ln$ kedua ruas, turunkan, lalu kalikan kembali dengan fungsi semula.
+- Menjelaskan pembatasan domain yang membuat $\arcsin$, $\arccos$, $\arctan$, dan $\operatorname{arcsec}$ ada sebagai fungsi, lengkap dengan domain dan range masing-masing.
+- Memakai hukum pencoretan invers trigonometri beserta syarat domain dan range-nya, menghitung nilai khusus, dan menyederhanakan komposisi seperti $\sin(\arctan x)$ dan sudut ganda seperti $\sin(2 \arctan x)$ dengan segitiga siku-siku.
+
+## Prasyarat
+
+Bekal utama halaman ini adalah subbab sebelumnya, fungsi invers, $\ln$, dan $e^x$. Dari sana kamu sudah bisa membalik sebuah fungsi dengan menukar domain dan range, memeriksa invers dengan dua identitas komposisi, dan membatasi domain fungsi yang tidak satu-satu agar inversnya ada; kedua gagasan itu dipakai persis di halaman ini, pertama untuk membalik $a^x$ menjadi $\log_a x$, lalu untuk membalik sinus, kosinus, tangen, dan sekan yang tidak satu-satu pada domain alaminya. Kamu juga sudah memakai $\frac{d}{dx} \ln(g(x)) = \frac{g'(x)}{g(x)}$ dan $\frac{d}{dx} e^{g(x)} = e^{g(x)} g'(x)$; turunan $a^x$ dan $\log_a x$ di halaman ini tidak lain adalah kedua pola itu setelah basis $a$ dituliskan ulang sebagai pangkat dari $e$. Terakhir, identitas $\ln(x^r) = r \ln x$ dari subbab sebelumnya adalah mesin di balik diferensiasi logaritmik: mengambil $\ln$ dari $x^x$ mengubah pangkat variabel menjadi perkalian $x \ln x$ yang bisa diturunkan dengan aturan perkalian.
+
+## Gambaran dan intuisi
+
+Kalkulator ilmiah punya dua tombol logaritma: $\log$ untuk basis $10$ dan $\ln$ untuk basis $e$. Pertanyaan yang dijawab halaman ini adalah: apakah logaritma basis $10$, basis $2$, atau basis $\frac{1}{2}$ adalah fungsi baru yang harus dipelajari dari nol? Jawabannya tidak. Logaritma basis $a$ adalah mesin pembalik dari $a^x$, persis seperti $\ln x$ adalah mesin pembalik dari $e^x$ pada subbab sebelumnya, dan semua mesin pembalik itu ternyata adalah $\ln x$ yang diskalakan dengan konstanta $\frac{1}{\ln a}$. Itulah isi rumus ganti basis $\log_a x = \frac{\ln x}{\ln a}$: menghitung $\log_4 32$ tidak memerlukan tombol khusus, cukup bagi $\ln 32$ dengan $\ln 4$. Gambar pertama memperlihatkan tiga mesin pembalik itu sekaligus. Ketiganya melewati titik $(1, 0)$ karena $a^0 = 1$ untuk basis apa pun, jadi $\log_a 1 = 0$ selalu. Yang membedakan adalah arahnya: untuk basis lebih dari $1$, seperti $10$ dan $e$, logaritmanya naik; untuk basis di antara $0$ dan $1$, seperti $\frac{1}{2}$, logaritmanya turun, karena $a^x$ sendiri turun pada basis itu dan invers fungsi turun adalah fungsi turun. Perhatikan juga bahwa $\ln x$ menanjak lebih curam daripada $\log_{10} x$: karena $\ln x = \frac{\log_{10} x}{\log_{10} e}$ dan $\log_{10} e \approx 0{,}4343 < 1$, membagi dengan bilangan kurang dari $1$ memperbesar nilai, jadi kurva $\ln$ adalah kurva $\log_{10}$ yang diregangkan tegak.
+
+<Gambar
+  src="/materi-berbayar/kalkulus/log-umum-basis.png"
+  alt="Grafik y sama dengan log basis 10 x, y sama dengan ln x, dan y sama dengan log basis setengah x yang semuanya melewati titik 1 koma 0, dengan dua kurva pertama naik dan kurva basis setengah turun"
+  width={1680}
+  height={735}
+  caption="Logaritma basis 10, ln, dan basis 1/2 semuanya melewati (1, 0) karena a⁰ = 1 untuk basis apa pun. Basis di atas 1 memberi fungsi naik, basis di antara 0 dan 1 memberi fungsi turun, dan ln adalah log basis 10 yang diregangkan tegak oleh faktor 1/log₁₀ e menurut rumus ganti basis."
+/>
+
+Mesin kedua halaman ini adalah invers fungsi trigonometri, dan masalahnya adalah syarat satu-satu dari subbab sebelumnya. Sinus mengirim $\frac{\pi}{6}$ dan $\frac{5\pi}{6}$ sama-sama ke $\frac{1}{2}$, jadi dari keluaran $\frac{1}{2}$ kita tidak tahu sudut mana yang dipakai, persis seperti mesin $x^2$ yang mengirim $2$ dan $-2$ sama-sama ke $4$. Jalan keluarnya juga sama: batasi domainnya terlebih dahulu. Sinus dibatasi pada $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, tempat ia naik tegas dari $-1$ ke $1$, dan inversnya pada domain terbatas itu disebut $\arcsin$. Kosinus dibatasi pada $[0, \pi]$, tempat ia turun tegas dari $1$ ke $-1$, dan inversnya adalah $\arccos$. Tangen dibatasi pada $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ dan sekan pada $\left[0, \frac{\pi}{2}\right) \cup \left(\frac{\pi}{2}, \pi\right]$. Gambar kedua memperlihatkan akibatnya: grafik $\arcsin$ dan $\arccos$ hanya hidup pada $x$ di antara $-1$ dan $1$ karena range sinus dan kosinus terbatas, sedangkan grafik $\arctan$ hidup untuk semua $x$ tetapi terkurung di antara asimtot $y = -\frac{\pi}{2}$ dan $y = \frac{\pi}{2}$ karena range-nya adalah interval terbatas itu. Kurungan inilah yang membuat hukum pencoretan $\arcsin(\sin x) = x$ hanya berlaku untuk $x$ di dalam range $\arcsin$, seperti yang akan terlihat pada Contoh 3.
+
+<Gambar
+  src="/materi-berbayar/kalkulus/invers-trig-terbatas.png"
+  alt="Grafik y sama dengan arcsin x dari titik minus 1 koma minus pi per 2 ke 1 koma pi per 2, y sama dengan arccos x dari minus 1 koma pi ke 1 koma 0, dan y sama dengan arctan x yang terkurung di antara asimtot minus pi per 2 dan pi per 2"
+  width={1680}
+  height={735}
+  caption="Invers trigonometri lahir dari pembatasan domain: arcsin hanya menerima x di antara −1 dan 1 dengan range −π/2 sampai π/2, arccos menerima x yang sama dengan range 0 sampai π, dan arctan menerima semua x tetapi range-nya terkurung di antara asimtot −π/2 dan π/2."
+/>
+
+Satu catatan jujur tentang sumber: halaman dosen pada berkas `WhatsApp Image 2026-11-18 at 14.20.48.pdf` hlm. 11–12 dan 14–15 untuk logaritma umum serta hlm. 16–20 untuk invers trigonometri tersimpan di repo hanya sebagai gambar tanpa render yang bisa dibaca di lingkungan kerja ini, jadi halaman-halaman itu tidak disalin baris demi baris di halaman ini. Yang dipakai adalah daftar isinya yang tercatat pada silabus Kalkulus: definisi log basis $a$ sebagai invers $a^x$ dengan monotoni untuk $a > 1$ atau $0 < a < 1$, rumus ganti basis dan turunan beserta bukti, contoh log basis $10$, dua cara menurunkan $x^x$, dan contoh pangkat fungsi trigonometri; serta pembatasan domain untuk $\arcsin$, $\arccos$, $\arctan$, dan $\operatorname{arcsec}$, hukum pencoretan beserta syarat domain dan range, hubungan $\operatorname{arcsec}$ dengan $\arccos$, nilai khusus, identitas komposisi dengan segitiga, tanda akar, dan contoh sudut ganda. Contoh dan soal pada halaman ini adalah adaptasi yang mengikuti daftar isi itu dan diverifikasi skrip, bukan salinan soal dosen. Turunan $\arcsin$, $\arccos$, $\arctan$, dan $\operatorname{arcsec}$ tidak dimuat halaman ini karena daftar isi sumber untuk invers trigonometri menekankan domain, pencoretan, nilai khusus, dan identitas komposisi. Berkas `WhatsApp Image 2026-11-25 at 14.40.35.pdf` dan `UAS KALKULUS 1 2024 (BU JULITA).jpg` yang disebut pada antrean pemilik tidak ditemukan sebagai ekstrak di repo, jadi tidak ada soal UAS yang dikarang di halaman ini.
+
+## Definisi formal
+
+<Definisi judul="Logaritma basis a dan invers fungsi trigonometri">
+
+Misalkan $a > 0$ dan $a \ne 1$. Fungsi $a^x$ mempunyai invers karena monoton tegas: naik untuk $a > 1$ dan turun untuk $0 < a < 1$. Inversnya disebut **logaritma basis $a$** dan didefinisikan untuk $x > 0$ oleh
+
+$$
+y = \log_a x \iff a^y = x,
+$$
+
+dengan domain $x > 0$ dan range semua bilangan real. Akibatnya berlaku identitas invers $a^{\log_a x} = x$ untuk $x > 0$ dan $\log_a(a^x) = x$ untuk semua $x$, serta $\log_a 1 = 0$ dan $\log_a a = 1$. Kasus khusus yang dipakai terus adalah $\log_{10} x$, yang ditulis $\log x$ pada kalkulator, dan $\log_e x = \ln x$ dari subbab sebelumnya.
+
+**Invers fungsi trigonometri** didefinisikan dengan membatasi domain fungsi asalnya agar monoton tegas:
+
+| Fungsi | Domain terbatas fungsi asal | Domain invers | Range invers |
+|---|---|---|---|
+| $\arcsin x$ | $\sin$ pada $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ | $[-1, 1]$ | $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ |
+| $\arccos x$ | $\cos$ pada $[0, \pi]$ | $[-1, 1]$ | $[0, \pi]$ |
+| $\arctan x$ | $\tan$ pada $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ | semua bilangan real | $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ |
+| $\operatorname{arcsec} x$ | $\sec$ pada $\left[0, \frac{\pi}{2}\right) \cup \left(\frac{\pi}{2}, \pi\right]$ | $(-\infty, -1] \cup [1, \infty)$ | $\left[0, \frac{\pi}{2}\right) \cup \left(\frac{\pi}{2}, \pi\right]$ |
+
+Artinya, $y = \arcsin x$ berarti $\sin y = x$ dengan $y$ di dalam $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, dan pola yang sama berlaku untuk tiga fungsi lainnya: nilai invers selalu adalah sudut satu-satunya di dalam range terbatas itu yang fungsi trigonometrinya sama dengan $x$.
+
+</Definisi>
+
+Bedah makna definisi itu sebelum dipakai. Definisi $\log_a x$ adalah definisi invers yang sama persis dengan subbab sebelumnya: $\log_a x$ menjawab pertanyaan "pangkat berapa yang harus diberikan kepada $a$ agar hasilnya $x$?" Syarat $a \ne 1$ diperlukan karena $1^x$ selalu $1$, jadi basis $1$ tidak satu-satu dan tidak punya invers; syarat $x > 0$ diperlukan karena $a^y$ selalu positif, jadi bilangan negatif dan nol tidak pernah menjadi keluaran $a^x$ dan tidak punya logaritma. Sifat monotonnya dibaca dari fungsi asalnya: $a^x$ naik untuk $a > 1$ dan turun untuk $0 < a < 1$, dan invers mempertahankan arah monoton itu, seperti terlihat pada Gambar pertama. Untuk invers trigonometri, kalimat kuncinya adalah "sudut satu-satunya di dalam range terbatas". Nilai $\arcsin \frac{1}{2}$ adalah $\frac{\pi}{6}$, bukan $\frac{5\pi}{6}$, karena $\frac{5\pi}{6}$ berada di luar range $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ meskipun sinusnya juga $\frac{1}{2}$. Range $\arccos$ yang terletak di $[0, \pi]$ berarti $\arccos$ tidak pernah negatif, dan range $\operatorname{arcsec}$ yang mengecualikan $\frac{\pi}{2}$ mencerminkan bahwa sekan tidak terdefinisi di sudut itu. Setiap nilai invers trigonometri pada halaman ini dipilih oleh range terbatas itu, dan hampir semua kesalahan pada topik ini berasal dari lupa memeriksanya.
+
+<KamusSimbol judul="Simbol pada halaman ini">
+
+| Simbol | Arti | Contoh |
+|---|---|---|
+| $\log_a x$ | logaritma basis $a$: invers dari $a^x$, yaitu pangkat yang diberikan kepada $a$ agar hasilnya $x$ | $\log_4 32 = \frac{5}{2}$ pada Contoh 1 |
+| $\log x$ | logaritma basis $10$ (tombol $\log$ pada kalkulator) | $\log 1000 = 3$ |
+| $\log_a x = \frac{\ln x}{\ln a}$ | rumus ganti basis: semua logaritma adalah $\ln$ yang diskalakan | Contoh 1 |
+| $\frac{d}{dx} a^x = a^x \ln a$ | turunan eksponensial basis umum | $(2^x)' = 2^x \ln 2$ |
+| $\frac{d}{dx} \log_a x = \frac{1}{x \ln a}$ | turunan logaritma basis umum | $(\log_{10} x)'$ di $x = 10$ pada Contoh 1 |
+| $\arcsin x$, $\arccos x$ | sudut di $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ resp. $[0, \pi]$ yang sinus resp. kosinusnya $x$ | $\arcsin \frac{1}{2} = \frac{\pi}{6}$ pada Contoh 3 |
+| $\arctan x$, $\operatorname{arcsec} x$ | sudut di $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ resp. $\left[0, \frac{\pi}{2}\right) \cup \left(\frac{\pi}{2}, \pi\right]$ yang tangen resp. sekannya $x$ | $\arctan 1 = \frac{\pi}{4}$ pada Contoh 3 |
+| $\operatorname{arcsec} x = \arccos \frac{1}{x}$ | hubungan arcsec dengan arccos untuk $\lvert x \rvert \ge 1$ | $\operatorname{arcsec} 2 = \frac{\pi}{3}$ |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Ganti basis, turunan a pangkat x dan log basis a, diferensiasi logaritmik, pencoretan invers trigonometri">
+
+**Rumus ganti basis.** Untuk $a > 0$, $a \ne 1$, dan $x > 0$:
+
+$$
+\log_a x = \frac{\ln x}{\ln a}.
+$$
+
+Buktinya satu baris dari definisi invers: tuliskan $y = \log_a x$, yang berarti $a^y = x$; ambil $\ln$ kedua ruas dan pakai identitas pangkat $\ln(a^y) = y \ln a$ untuk memperoleh $y \ln a = \ln x$, lalu bagi dengan $\ln a$.
+
+**Turunan eksponensial dan logaritma basis umum.** Tuliskan $a^x = e^{x \ln a}$ dan $\log_a x = \frac{\ln x}{\ln a}$, lalu pakai aturan rantai dari subbab sebelumnya:
+
+$$
+\frac{d}{dx} a^x = a^x \ln a, \qquad \frac{d}{dx} \log_a x = \frac{1}{x \ln a} \quad (x > 0).
+$$
+
+Bentuk kompositnya mengikuti aturan rantai yang sama: $\frac{d}{dx} a^{g(x)} = a^{g(x)} \ln a \cdot g'(x)$ dan $\frac{d}{dx} \log_a(g(x)) = \frac{g'(x)}{g(x) \ln a}$.
+
+**Diferensiasi logaritmik.** Untuk pangkat yang basis dan pangkatnya sama-sama berubah, seperti $y = x^x$ dengan $x > 0$, ambil $\ln$ kedua ruas, turunkan, lalu kalikan kembali dengan $y$:
+
+$$
+\ln y = x \ln x, \qquad \frac{y'}{y} = \ln x + 1, \qquad y' = x^x (\ln x + 1).
+$$
+
+Cara kedua yang setara adalah menuliskan $x^x = e^{x \ln x}$ dan memakai aturan rantai eksponensial; kedua cara memberi hasil yang sama, seperti diperlihatkan pada Contoh 2.
+
+**Hukum pencoretan invers trigonometri.** Komposisi fungsi trigonometri dengan inversnya selalu tercoret pada domain invers, tetapi urutan sebaliknya hanya tercoret di dalam range terbatas:
+
+$$
+\sin(\arcsin x) = x \quad (-1 \le x \le 1), \qquad \arcsin(\sin x) = x \quad \left(-\frac{\pi}{2} \le x \le \frac{\pi}{2}\right),
+$$
+
+$$
+\cos(\arccos x) = x \quad (-1 \le x \le 1), \qquad \arccos(\cos x) = x \quad (0 \le x \le \pi),
+$$
+
+$$
+\tan(\arctan x) = x \quad (\text{semua } x), \qquad \arctan(\tan x) = x \quad \left(-\frac{\pi}{2} < x < \frac{\pi}{2}\right),
+$$
+
+$$
+\operatorname{arcsec} x = \arccos \frac{1}{x} \quad (\lvert x \rvert \ge 1).
+$$
+
+**Identitas komposisi dari segitiga.** Dengan segitiga siku-siku yang sudutnya adalah nilai invers, untuk tanda akar yang ditentukan oleh range terbatas:
+
+$$
+\sin(\arctan x) = \frac{x}{\sqrt{1 + x^2}}, \qquad \cos(\arctan x) = \frac{1}{\sqrt{1 + x^2}}, \qquad \cos(\arcsin x) = \sqrt{1 - x^2}, \qquad \tan(\arcsin x) = \frac{x}{\sqrt{1 - x^2}}.
+$$
+
+</Rumus>
+
+Bedah makna rumus itu. Rumus ganti basis mengatakan tidak ada logaritma yang benar-benar baru: $\log_a x$ adalah $\ln x$ dibagi konstanta $\ln a$, jadi grafiknya adalah grafik $\ln$ yang diregangkan atau dimampatkan tegak, persis seperti pada Gambar pertama. Konstanta $\ln a$ itu pula yang menjelaskan kedua turunan basis umum. Turunan $a^x$ memuat faktor $\ln a$ karena $a^x$ adalah $e^x$ yang pangkatnya diskalakan: menuliskan $a^x = e^{x \ln a}$ memperlihatkan bahwa $a^x$ adalah eksponensial natural dari fungsi linear $x \ln a$, dan aturan rantai menyumbang faktor kemiringan $\ln a$. Untuk $a = e$ faktor itu adalah $\ln e = 1$ dan rumusnya kembali menjadi $(e^x)' = e^x$ dari subbab sebelumnya; untuk $a = 2$ faktornya $\ln 2 \approx 0{,}6931$, jadi $2^x$ tumbuh lebih lambat daripada $e^x$. Turunan $\log_a x$ adalah resiprokalnya dalam arti yang sama: karena $\log_a x = \frac{\ln x}{\ln a}$, turunannya adalah $\frac{1}{x}$ dibagi $\ln a$, dan untuk $a = e$ pembaginya $1$ sehingga kembali menjadi $\frac{1}{x}$. Tanda $\ln a$ juga menjelaskan monotoni pada Gambar pertama: $\ln a$ positif untuk $a > 1$ sehingga turunan $\log_a x$ positif, dan $\ln a$ negatif untuk $0 < a < 1$ sehingga turunannya negatif.
+
+Diferensiasi logaritmik adalah jalan keluar untuk pangkat yang tidak bisa ditangani aturan pangkat maupun aturan eksponensial sendirian. Pada $x^x$, basisnya berubah dan pangkatnya juga berubah, jadi aturan pangkat $x \cdot x^{x-1}$ salah karena menganggap pangkatnya konstan, dan aturan $x^x \ln x$ salah karena menganggap basisnya konstan. Mengambil $\ln$ mengubah pangkat menjadi perkalian $x \ln x$, yang turunannya memuat kedua sumbangan itu sekaligus, dan hasil akhirnya $x^x (\ln x + 1)$ adalah jumlah dari kedua tebakan yang salah itu. Cara kedua, menuliskan $x^x = e^{x \ln x}$, adalah ide yang sama dengan pakaian berbeda: pangkat variabel dituliskan sebagai eksponensial natural dari $x \ln x$ lalu aturan rantai bekerja. Kedua cara selalu memberi hasil yang sama karena keduanya adalah perhitungan yang sama, dan Contoh 2 memperlihatkan keduanya.
+
+Hukum pencoretan adalah dua identitas komposisi dari subbab sebelumnya yang dibaca dengan kacamata domain. Urutan $\sin(\arcsin x)$ selalu tercoret karena $\arcsin x$ menurut definisi adalah sudut yang sinusnya $x$. Urutan sebaliknya, $\arcsin(\sin x)$, hanya tercoret bila $x$ sudah berada di dalam range $\arcsin$, karena di luar range itu $\arcsin$ mengembalikan sudut lain di dalam range yang sinusnya sama. Identitas komposisi dari segitiga adalah teorema Pythagoras yang bekerja: untuk $\theta = \arctan x$ berlaku $\tan \theta = x$, jadi segitiga dengan sisi depan $x$ dan sisi samping $1$ mempunyai sisi miring $\sqrt{1 + x^2}$, dan dari segitiga itu dibaca $\sin \theta = \frac{x}{\sqrt{1 + x^2}}$ dan $\cos \theta = \frac{1}{\sqrt{1 + x^2}}$. Tanda akarnya bukan pilihan bebas: $\cos(\arcsin x)$ memakai akar positif karena $\arcsin x$ berada di $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ tempat kosinus tidak negatif, dan $\sin(\arccos x) = \sqrt{1 - x^2}$ memakai akar positif karena $\arccos x$ berada di $[0, \pi]$ tempat sinus tidak negatif. Range terbatas menentukan tanda, dan itulah sebabnya identitas komposisi tidak pernah memuat $\pm$.
+
+<KapanDipakai judul="Sinyal kata kunci soal">
+
+- Kata **"hitung $\log_a x$ tanpa kalkulator basis $a$"** berarti rumus ganti basis $\frac{\ln x}{\ln a}$, lalu sederhanakan dengan sifat pangkat $\ln$, seperti pada Contoh 1. Periksa hasilnya dengan identitas invers $a^{\log_a x} = x$.
+- Turunan berbentuk **$a^{g(x)}$** berarti tuliskan sebagai $e^{g(x) \ln a}$ atau langsung pakai $a^{g(x)} \ln a \cdot g'(x)$: eksponensialnya tetap, dikalikan $\ln a$ dan turunan pangkatnya. Jangan pakai aturan pangkat untuk basis konstan berpangkat variabel.
+- Pangkat yang **basis dan pangkatnya sama-sama memuat $x$**, seperti $x^x$ atau $x^{\sin x}$, berarti diferensiasi logaritmik: ambil $\ln$ kedua ruas, turunkan dengan aturan perkalian, lalu kalikan dengan fungsi semula, seperti pada Contoh 2.
+- Nilai **$\arcsin$, $\arccos$, $\arctan$, $\operatorname{arcsec}$ dari bilangan khusus** berarti cari sudut di dalam range terbatas yang fungsi trigonometrinya sama dengan bilangan itu, seperti pada Contoh 3. Selalu sebutkan range-nya sebelum menjawab.
+- Komposisi **$\arcsin(\sin x)$ atau $\arctan(\tan x)$** berarti periksa dulu apakah $x$ berada di dalam range inversnya; bila tidak, jawabannya adalah sudut lain di dalam range dengan nilai trigonometri yang sama, seperti pada Contoh 3.
+- Komposisi **$\sin(\arctan x)$, $\cos(\arcsin x)$, atau sudut ganda $\sin(2 \arctan x)$** berarti gambar segitiga siku-sikunya, baca sinus dan kosinus sudutnya dari sisi-sisinya, lalu pakai rumus sudut ganda, seperti pada Contoh 4. Tanda akar ditentukan oleh range, bukan dipilih bebas.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+**Logaritma basis umum dan diferensiasi logaritmik** (diberikan $\log_a x$, $a^{g(x)}$, atau pangkat variabel):
+
+1. **Langkah 1.** Untuk menghitung $\log_a x$, tuliskan rumus ganti basis $\log_a x = \frac{\ln x}{\ln a}$, lalu sederhanakan pembilang dan penyebut dengan identitas pangkat $\ln$ sampai hasilnya bilangan yang dikenal. Periksa dengan $a^{\log_a x} = x$.
+2. **Langkah 2.** Untuk menurunkan $a^{g(x)}$, tuliskan $a^{g(x)} = e^{g(x) \ln a}$ atau langsung pakai pola $a^{g(x)} \ln a \cdot g'(x)$: eksponensialnya tetap, dikalikan $\ln a$, dikalikan turunan pangkatnya. Untuk menurunkan $\log_a(g(x))$, pakai $\frac{g'(x)}{g(x) \ln a}$.
+3. **Langkah 3.** Untuk pangkat variabel $y = f(x)^{g(x)}$, ambil $\ln$ kedua ruas menjadi $\ln y = g(x) \ln f(x)$, turunkan kedua ruas dengan aturan perkalian dan rantai untuk memperoleh $\frac{y'}{y}$, lalu kalikan dengan $y$ semula. Cara setaranya adalah menuliskan $y = e^{g(x) \ln f(x)}$ dan memakai aturan rantai eksponensial.
+4. **Langkah 4.** Periksa jawaban dengan satu titik: substitusikan nilai $x$ yang mudah ke turunan dan bandingkan dengan hasil bagi selisih numerik, atau periksa identitas invers $a^{\log_a x} = x$ untuk nilai logaritma.
+
+**Invers trigonometri** (diberikan nilai invers, komposisi, atau sudut ganda):
+
+1. **Langkah 1.** Sebutkan range terbatasnya terlebih dahulu: $\arcsin$ di $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, $\arccos$ di $[0, \pi]$, $\arctan$ di $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, $\operatorname{arcsec}$ di $\left[0, \frac{\pi}{2}\right) \cup \left(\frac{\pi}{2}, \pi\right]$. Jawaban harus berada di dalam range itu.
+2. **Langkah 2.** Untuk nilai khusus, cari sudut di dalam range itu yang fungsi trigonometrinya sama dengan bilangan yang diberikan, memakai nilai sudut istimewa $\frac{\pi}{6}$, $\frac{\pi}{4}$, $\frac{\pi}{3}$, dan $\frac{\pi}{2}$.
+3. **Langkah 3.** Untuk komposisi $\arcsin(\sin x)$ dan sejenisnya, periksa apakah $x$ berada di dalam range inversnya. Bila ya, jawabannya $x$; bila tidak, cari sudut lain di dalam range dengan nilai trigonometri yang sama memakai simetri sinus, kosinus, atau tangen.
+4. **Langkah 4.** Untuk komposisi seperti $\sin(\arctan x)$ atau sudut ganda seperti $\sin(2 \arctan x)$, gambar segitiga siku-siku dengan sudut $\theta$ sama dengan nilai inversnya, tentukan ketiga sisinya dengan teorema Pythagoras, baca $\sin \theta$ dan $\cos \theta$ dari segitiga, lalu pakai rumus sudut ganda bila perlu. Tanda akar mengikuti range: akar positif untuk $\cos(\arcsin x)$ dan $\sin(\arccos x)$.
+
+**Pola sumber dosen.** Halaman logaritma umum dosen memuat definisi log basis $a$ sebagai invers $a^x$, monotoni untuk $a > 1$ atau $0 < a < 1$, rumus ganti basis dan turunan beserta bukti, contoh log basis $10$, dua cara menurunkan $x^x$, dan contoh pangkat fungsi trigonometri. Halaman invers trigonometri memuat pembatasan domain untuk $\arcsin$, $\arccos$, $\arctan$, dan $\operatorname{arcsec}$, hukum pencoretan beserta syarat domain dan range, hubungan $\operatorname{arcsec}$ dengan $\arccos$, nilai khusus, identitas komposisi dengan segitiga, tanda akar, dan contoh sudut ganda. Contoh 1 mengikuti ganti basis dan log basis $10$ dosen, Contoh 2 mengikuti dua cara menurunkan $x^x$ dosen, Contoh 3 mengikuti nilai khusus dan pencoretan dosen, dan Contoh 4 mengikuti identitas komposisi segitiga dan sudut ganda dosen.
+
+## Contoh soal
+
+<FokusUAS judul="Pola soal logaritma umum dan invers trigonometri pada Fokus UAS Bab 8">
+
+Pemetaan Fokus UAS Bab 8 pada kurikulum menyebut turunan invers, $\ln$, $e^x$, $a^x$, invers trigonometri, dan limit bentuk $e$ sebagai topik yang keluar di UAS 2024 No. 1, 3 dan UAS 2025 No. 1, dan inventaris sumber mencatat UAS Kalkulus 1 2025 berfokus pada Bab 6–8. Berkas foto `UAS KALKULUS 1 2024 (BU JULITA).jpg` yang disebut pemilik tidak ditemukan sebagai ekstrak di repo, jadi pola di bawah ini disusun dari topik kurikulum itu dan dari daftar isi halaman dosen, bukan dari soal UAS yang dikarang. Kunci polanya ada empat: logaritma basis apa pun dihitung dengan ganti basis ke $\ln$ dan diperiksa dengan identitas invers $a^{\log_a x} = x$ (Contoh 1), pangkat variabel selalu diturunkan dengan diferensiasi logaritmik atau penulisan ulang sebagai $e^{x \ln x}$ dan kedua cara memberi hasil yang sama (Contoh 2), nilai invers trigonometri selalu adalah sudut satu-satunya di dalam range terbatas sehingga pencoretan $\arcsin(\sin x)$ gagal di luar range itu (Contoh 3), dan komposisi serta sudut ganda invers trigonometri selalu dibaca dari segitiga siku-siku dengan tanda akar yang ditentukan range (Contoh 4). Turunan $\arcsin$, $\arccos$, $\arctan$, dan $\operatorname{arcsec}$ tidak menjadi pola halaman ini karena daftar isi sumber untuk invers trigonometri menekankan domain, pencoretan, nilai khusus, dan identitas komposisi.
+
+</FokusUAS>
+
+### Ganti basis dan turunan log basis 10 (contoh log basis 10 dosen)
+
+<Contoh id="ex-kal-08-02-001" tingkat="mudah" hasil="5/2">
+
+Contoh ini mengerjakan rumus ganti basis secara terpandu: logaritma basis $4$ dihitung dari $\ln$, diperiksa dengan identitas invers, lalu turunan log basis $10$ dihitung dari pola yang sama.
+
+**Diketahui.** Bilangan $\log_4 32$ dan fungsi $h(x) = \log_{10} x$.
+
+**Ditanya.** Nilai $\log_4 32$ dan nilai $h'(10)$.
+
+**Jawab.** Menurut rumus ganti basis, $\log_4 32 = \frac{\ln 32}{\ln 4}$. Sederhanakan pembilang dan penyebut dengan identitas pangkat $\ln(x^r) = r \ln x$:
+
+$$
+\begin{aligned}
+\log_4 32 &= \frac{\ln 32}{\ln 4} && \text{(rumus ganti basis)}\\
+&= \frac{\ln 2^5}{\ln 2^2} && \text{(tuliskan sebagai pangkat dua)}\\
+&= \frac{5 \ln 2}{2 \ln 2} && \text{(identitas pangkat } \ln(x^r) = r \ln x\text{)}\\
+&= \frac{5}{2} && \text{(coret } \ln 2 \ne 0\text{),}
+\end{aligned}
+$$
+
+jadi $\boxed{\log_4 32 = \frac{5}{2}}$.
+
+Untuk turunannya, tuliskan $h(x) = \log_{10} x = \frac{\ln x}{\ln 10}$ menurut rumus ganti basis. Karena $\ln 10$ adalah konstanta, turunan $\ln x$ yaitu $\frac{1}{x}$ cukup dibagi konstanta itu:
+
+$$
+h'(x) = \frac{1}{\ln 10} \cdot \frac{1}{x} = \frac{1}{x \ln 10}, \qquad h'(10) = \frac{1}{10 \ln 10} \approx \boxed{0{,}0434}.
+$$
+
+**Cek.** Periksa nilai logaritmanya dengan identitas invers: $4^{5/2} = (\sqrt{4})^5 = 2^5 = 32$, jadi memang $\log_4 32 = \frac{5}{2}$. Untuk turunannya, bandingkan dengan turunan $\ln x$ di titik yang sama: $(\ln x)'$ di $x = 10$ adalah $\frac{1}{10} = 0{,}1$, dan $h'(10)$ lebih kecil dengan faktor $\frac{1}{\ln 10} \approx 0{,}4343$, persis peregangan tegak pada Gambar pertama. Cek numerik dengan hasil bagi selisih: $\frac{\log_{10} 10{,}01 - \log_{10} 10}{0{,}01} \approx \frac{1{,}00043 - 1}{0{,}01} \approx 0{,}043$, cocok dengan $0{,}0434$.
+
+</Contoh>
+
+### Dua cara menurunkan $x^x$ (diferensiasi logaritmik dosen)
+
+<Contoh id="ex-kal-08-02-002" tingkat="sedang" hasil="6.7726">
+
+Contoh ini mengikuti dua cara menurunkan $x^x$ pada sumber dosen: diferensiasi logaritmik dan penulisan ulang sebagai $e^{x \ln x}$, lalu keduanya dibandingkan di satu titik.
+
+**Diketahui.** Fungsi $y = x^x$ dengan $x > 0$.
+
+**Ditanya.** Turunan $y'$ dan nilai $y'(2)$.
+
+**Jawab.** Aturan pangkat tidak berlaku karena pangkatnya berubah, dan aturan eksponensial tidak berlaku karena basisnya berubah. Cara pertama adalah diferensiasi logaritmik. Ambil $\ln$ kedua ruas dan pakai identitas pangkat:
+
+$$
+\begin{aligned}
+\ln y &= \ln(x^x) && \text{(ambil } \ln \text{ kedua ruas)}\\
+&= x \ln x && \text{(identitas pangkat } \ln(x^r) = r \ln x\text{).}
+\end{aligned}
+$$
+
+Turunkan kedua ruas: ruas kiri menjadi $\frac{y'}{y}$ menurut aturan rantai $\ln$, dan ruas kanan diturunkan dengan aturan perkalian:
+
+$$
+\begin{aligned}
+\frac{y'}{y} &= \ln x + x \cdot \frac{1}{x} && \text{(aturan perkalian pada } x \ln x\text{)}\\
+&= \ln x + 1 && \text{(sederhanakan),}
+\end{aligned}
+$$
+
+lalu kalikan kembali dengan $y = x^x$ untuk memperoleh $y' = x^x (\ln x + 1)$.
+
+Cara kedua adalah menuliskan $x^x$ sebagai eksponensial natural. Karena $x = e^{\ln x}$ menurut identitas invers, berlaku $x^x = (e^{\ln x})^x = e^{x \ln x}$ menurut sifat pangkat. Turunkan dengan aturan rantai eksponensial:
+
+$$
+\frac{d}{dx} e^{x \ln x} = e^{x \ln x} \cdot \frac{d}{dx}(x \ln x) = x^x (\ln x + 1),
+$$
+
+persis hasil cara pertama. Di $x = 2$ diperoleh $y'(2) = 2^2 (\ln 2 + 1) = 4(\ln 2 + 1) \approx \boxed{6{,}7726}$.
+
+**Cek.** Cek numerik dengan hasil bagi selisih: $\frac{2{,}001^{2{,}001} - 2^2}{0{,}001} \approx \frac{4{,}0068 - 4}{0{,}001} \approx 6{,}8$, cocok dengan $6{,}7726$. Perhatikan mengapa kedua tebakan sederhana salah: aturan pangkat memberi $x \cdot x^{x-1} = x^x$, yang di $x = 2$ bernilai $4$, dan aturan eksponensial memberi $x^x \ln x$, yang di $x = 2$ bernilai $4 \ln 2 \approx 2{,}7726$; jawaban yang benar $6{,}7726$ adalah jumlah keduanya, karena basis dan pangkat sama-sama berubah dan keduanya menyumbang. Pola yang sama menangani pangkat fungsi trigonometri: untuk $y = x^{\sin x}$ berlaku $\ln y = \sin x \ln x$, jadi $\frac{y'}{y} = \cos x \ln x + \frac{\sin x}{x}$ dan $y' = x^{\sin x} \left(\cos x \ln x + \frac{\sin x}{x}\right)$, yang di $x = \frac{\pi}{2}$ bernilai $\frac{\pi}{2} \cdot \frac{2}{\pi} = 1$.
+
+</Contoh>
+
+### Nilai khusus dan pencoretan invers trigonometri (nilai khusus dosen)
+
+<Contoh id="ex-kal-08-02-003" tingkat="sedang" hasil="1.5708">
+
+Contoh ini mengikuti nilai khusus dan hukum pencoretan pada sumber dosen: setiap nilai invers dipilih oleh range terbatasnya, dan pencoretan diperiksa syaratnya.
+
+**Diketahui.** Nilai $\arcsin \frac{1}{2}$, $\arccos \frac{1}{2}$, dan komposisi $\arcsin\left(\sin \frac{3\pi}{4}\right)$.
+
+**Ditanya.** Nilai $\arcsin \frac{1}{2} + \arccos \frac{1}{2}$ dan nilai $\arcsin\left(\sin \frac{3\pi}{4}\right)$.
+
+**Jawab.** Nilai $\arcsin \frac{1}{2}$ adalah sudut di dalam range $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ yang sinusnya $\frac{1}{2}$. Sudut istimewa dengan sinus $\frac{1}{2}$ adalah $\frac{\pi}{6}$, yang berada di dalam range itu, jadi $\arcsin \frac{1}{2} = \frac{\pi}{6}$. Nilai $\arccos \frac{1}{2}$ adalah sudut di dalam range $[0, \pi]$ yang kosinusnya $\frac{1}{2}$, yaitu $\frac{\pi}{3}$, jadi $\arccos \frac{1}{2} = \frac{\pi}{3}$. Jumlahnya adalah
+
+$$
+\arcsin \frac{1}{2} + \arccos \frac{1}{2} = \frac{\pi}{6} + \frac{\pi}{3} = \frac{\pi}{6} + \frac{2\pi}{6} = \frac{3\pi}{6} = \frac{\pi}{2} \approx \boxed{1{,}5708}.
+$$
+
+Untuk komposisinya, periksa dulu syarat pencoretan: $\arcsin(\sin x) = x$ hanya berlaku untuk $x$ di dalam $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, sedangkan $\frac{3\pi}{4}$ berada di luar range itu, jadi pencoretan langsung tidak berlaku. Hitung dari dalam: $\sin \frac{3\pi}{4} = \frac{\sqrt{2}}{2}$, lalu $\arcsin \frac{\sqrt{2}}{2}$ adalah sudut di dalam $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ yang sinusnya $\frac{\sqrt{2}}{2}$, yaitu $\frac{\pi}{4}$. Jadi $\boxed{\arcsin\left(\sin \frac{3\pi}{4}\right) = \frac{\pi}{4}}$, bukan $\frac{3\pi}{4}$.
+
+**Cek.** Jumlah $\frac{\pi}{2}$ masuk akal karena untuk sudut lancip berlaku $\arcsin x + \arccos x = \frac{\pi}{2}$: pada segitiga siku-siku kedua sudut lancipnya berjumlah $\frac{\pi}{2}$, dan sinus sudut yang satu adalah kosinus sudut yang lain. Untuk komposisinya, $\frac{\pi}{4}$ dan $\frac{3\pi}{4}$ memang mempunyai sinus yang sama karena keduanya simetris terhadap $\frac{\pi}{2}$, tetapi hanya $\frac{\pi}{4}$ yang berada di dalam range $\arcsin$, jadi hanya sudut itulah yang bisa menjadi keluaran $\arcsin$. Cek range-nya: $\frac{\pi}{4}$ berada di dalam $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ seperti dituntut definisi pada Gambar kedua.
+
+</Contoh>
+
+### Identitas komposisi segitiga dan sudut ganda (sudut ganda dosen)
+
+<Contoh id="ex-kal-08-02-004" tingkat="ujian" hasil="4/5">
+
+Contoh ini menggabungkan identitas komposisi dengan segitiga dan rumus sudut ganda pada sumber dosen: sudut $\arctan x$ digambar sebagai segitiga, sinus dan kosinusnya dibaca dari sisi-sisinya, lalu sudut gandanya dihitung.
+
+**Diketahui.** Sudut $\theta = \arctan \frac{1}{2}$.
+
+**Ditanya.** Nilai $\sin(2\theta) = \sin\left(2 \arctan \frac{1}{2}\right)$.
+
+**Jawab.** Menurut definisi $\arctan$, berlaku $\tan \theta = \frac{1}{2}$ dengan $\theta$ di dalam range $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$. Gambar segitiga siku-siku dengan sudut $\theta$, sisi depan $1$, dan sisi samping $2$, sesuai dengan $\tan \theta = \frac{\text{depan}}{\text{samping}} = \frac{1}{2}$. Sisi miringnya menurut teorema Pythagoras adalah $\sqrt{1^2 + 2^2} = \sqrt{5}$. Dari segitiga itu dibaca
+
+$$
+\sin \theta = \frac{\text{depan}}{\text{miring}} = \frac{1}{\sqrt{5}}, \qquad \cos \theta = \frac{\text{samping}}{\text{miring}} = \frac{2}{\sqrt{5}},
+$$
+
+dengan tanda positif karena $\theta$ berada di kuadran pertama untuk $x = \frac{1}{2} > 0$. Sekarang pakai rumus sudut ganda $\sin(2\theta) = 2 \sin \theta \cos \theta$:
+
+$$
+\begin{aligned}
+\sin(2\theta) &= 2 \sin \theta \cos \theta && \text{(rumus sudut ganda)}\\
+&= 2 \cdot \frac{1}{\sqrt{5}} \cdot \frac{2}{\sqrt{5}} && \text{(substitusikan dari segitiga)}\\
+&= \frac{4}{5} && \text{(kalikan; } \sqrt{5} \cdot \sqrt{5} = 5\text{),}
+\end{aligned}
+$$
+
+jadi $\boxed{\sin\left(2 \arctan \frac{1}{2}\right) = \frac{4}{5}}$.
+
+**Cek.** Hasil ini adalah kasus khusus identitas umum $\sin(2 \arctan x) = \frac{2x}{1 + x^2}$, yang diperoleh dari segitiga yang sama untuk $x$ umum: $\sin \theta = \frac{x}{\sqrt{1 + x^2}}$ dan $\cos \theta = \frac{1}{\sqrt{1 + x^2}}$ memberi $2 \sin \theta \cos \theta = \frac{2x}{1 + x^2}$. Untuk $x = \frac{1}{2}$ identitas itu memberi $\frac{2 \cdot \frac{1}{2}}{1 + \frac{1}{4}} = \frac{1}{5/4} = \frac{4}{5}$, cocok dengan hasil segitiga. Cek numeriknya: $\arctan \frac{1}{2} \approx 0{,}4636$ radian, jadi $2\theta \approx 0{,}9273$ radian dan $\sin 0{,}9273 \approx 0{,}8 = \frac{4}{5}$. Perhatikan tanda akarnya: $\cos \theta = \frac{1}{\sqrt{1 + x^2}}$ memakai akar positif untuk semua $x$ karena range $\arctan$ adalah $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ tempat kosinus selalu positif, jadi identitasnya tidak pernah memuat $\pm$.
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum judul="Empat jebakan yang paling sering muncul">
+
+- **Menurunkan $a^x$ dengan aturan pangkat.** Aturan pangkat $x \cdot a^{x-1}$ berlaku untuk basis variabel berpangkat konstan, sedangkan pada $a^x$ basisnya konstan dan pangkatnya variabel. Turunan yang benar adalah $a^x \ln a$: untuk $2^x$ di $x = 0$ aturan pangkat memberi $0$, padahal turunan sebenarnya adalah $\ln 2 \approx 0{,}6931$. Cek cepatnya adalah kasus $a = e$: aturan pangkat memberi $x e^{x-1}$, yang di $x = 0$ bernilai $0$, sedangkan $(e^x)'$ di $x = 0$ adalah $1$.
+- **Mencoret $\arcsin(\sin x)$ menjadi $x$ untuk semua $x$.** Pencoretan itu hanya berlaku untuk $x$ di dalam range $\arcsin$, yaitu $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$. Penyangkalnya: $\arcsin(\sin \pi) = \arcsin 0 = 0$, bukan $\pi$, dan pada Contoh 3 berlaku $\arcsin\left(\sin \frac{3\pi}{4}\right) = \frac{\pi}{4}$. Urutan sebaliknya, $\sin(\arcsin x) = x$, memang selalu berlaku pada $[-1, 1]$; kedua urutan tidak simetris.
+- **Menghilangkan faktor $\ln a$ pada turunan $\log_a x$.** Turunan $\log_{10} x$ adalah $\frac{1}{x \ln 10}$, bukan $\frac{1}{x}$. Di $x = 10$ jawaban yang benar adalah $0{,}0434$ pada Contoh 1, sedangkan $\frac{1}{x}$ memberi $0{,}1$. Faktor $\ln a$ hanya hilang untuk $a = e$ karena $\ln e = 1$, dan itulah sebabnya kesalahan ini tidak terlihat pada $\ln x$.
+- **Menuliskan $\pm$ pada akar identitas komposisi.** Identitas $\cos(\arcsin x) = \sqrt{1 - x^2}$ memakai akar positif saja, karena $\arcsin x$ berada di $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$ tempat kosinus tidak negatif; menuliskan $\pm\sqrt{1 - x^2}$ berarti mengabaikan range terbatas yang mendefinisikan $\arcsin$. Hal yang sama berlaku untuk $\sin(\arccos x) = \sqrt{1 - x^2}$ dengan akar positif karena $\arccos x$ berada di $[0, \pi]$ tempat sinus tidak negatif.
+
+</KesalahanUmum>
+
+Satu jebakan tambahan yang halus: $\operatorname{arcsec} x$ adalah invers dari sekan, bukan resiprokal dari $\arccos x$. Hubungan yang benar adalah $\operatorname{arcsec} x = \arccos \frac{1}{x}$ untuk $\lvert x \rvert \ge 1$, karena $\sec \theta = x$ berarti $\cos \theta = \frac{1}{x}$. Untuk $x = 2$ hubungan itu memberi $\operatorname{arcsec} 2 = \arccos \frac{1}{2} = \frac{\pi}{3}$, sedangkan resiprokal $\frac{1}{\arccos 2}$ tidak terdefinisi karena $\arccos 2$ sendiri tidak ada. Periksa selalu domainnya: $\operatorname{arcsec}$ hanya menerima $\lvert x \rvert \ge 1$, persis range sekan.
+
+## Ringkasan
+
+Logaritma basis $a$ adalah invers dari $a^x$ untuk $a > 0$, $a \ne 1$, dan $x > 0$: naik untuk $a > 1$ dan turun untuk $0 < a < 1$, selalu melewati $(1, 0)$ (Gambar pertama). Rumus ganti basis $\log_a x = \frac{\ln x}{\ln a}$ membuktikan bahwa semua logaritma adalah $\ln$ yang diskalakan, dan dari penulisan $a^x = e^{x \ln a}$ diperoleh turunan $\frac{d}{dx} a^x = a^x \ln a$ dan $\frac{d}{dx} \log_a x = \frac{1}{x \ln a}$ (Contoh 1). Pangkat yang basis dan pangkatnya sama-sama berubah diturunkan dengan diferensiasi logaritmik atau penulisan ulang sebagai eksponensial natural, dan kedua cara memberi hasil yang sama, seperti $(x^x)' = x^x (\ln x + 1)$ (Contoh 2). Invers trigonometri lahir dari pembatasan domain: $\arcsin$ ber-range $\left[-\frac{\pi}{2}, \frac{\pi}{2}\right]$, $\arccos$ ber-range $[0, \pi]$, $\arctan$ ber-range $\left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$, dan $\operatorname{arcsec}$ ber-range $\left[0, \frac{\pi}{2}\right) \cup \left(\frac{\pi}{2}, \pi\right]$ (Gambar kedua), dengan $\operatorname{arcsec} x = \arccos \frac{1}{x}$. Hukum pencoretan $\sin(\arcsin x) = x$ selalu berlaku pada domain invers, sedangkan $\arcsin(\sin x) = x$ hanya berlaku di dalam range terbatas (Contoh 3). Komposisi dan sudut ganda dibaca dari segitiga siku-siku dengan tanda akar yang ditentukan range, seperti $\sin(2 \arctan x) = \frac{2x}{1 + x^2}$ (Contoh 4).
+
+## Latihan
+
+Kerjakan soal-soal berikut dari bank soal subbab ini. Untuk setiap soal hitungan, biasakan memeriksa tiga hal sebelum melihat pembahasan: apakah nilai logaritmamu lulus identitas invers $a^{\log_a x} = x$, apakah faktor $\ln a$ dan turunan pangkat pada $a^{g(x)}$ sudah ikut, dan apakah jawaban invers trigonometrimu berada di dalam range terbatasnya.
+
+<Latihan bab="08-fungsi-invers-dan-transenden" subbab="logaritma-umum-dan-invers-trigonometri" />
