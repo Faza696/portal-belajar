@@ -1,0 +1,193 @@
+---
+title: "Batas, Supremum, Infimum, dan Kelengkapan"
+description: "Himpunan terbatas, batas atas dan batas bawah, supremum sebagai batas atas terkecil dan infimum sebagai batas bawah terbesar, hubungannya dengan maksimum dan minimum, cara membuktikan kandidat batas, serta aksioma kelengkapan yang membedakan R dari Q."
+matkul: kalkulus
+bab: 1
+urutan: 3
+gratis: false
+ujian: pra-uts
+sumber:
+  - "materi 1.pdf hlm. 4–6"
+  - "materi 1.pdf hlm. 11–12, 70"
+  - "materi 1.pdf hlm. 64–65 (latihan 16 Oktober no. 1–2)"
+prasyarat: ["struktur-dan-urutan-bilangan-real"]
+estimasi_menit: 50
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Menentukan apakah suatu himpunan bilangan terbatas di atas, terbatas di bawah, atau terbatas, dan menyebutkan batas atas serta batas bawahnya.
+- Menentukan supremum (batas atas terkecil) dan infimum (batas bawah terbesar) suatu himpunan, termasuk memutuskan apakah keduanya merupakan anggota himpunan.
+- Menjelaskan hubungan supremum dengan maksimum dan infimum dengan minimum: maksimum adalah supremum yang menjadi anggota, dan sebaliknya.
+- Membuktikan bahwa suatu bilangan adalah supremum dengan dua langkah baku: ia batas atas, dan tidak ada batas atas yang lebih kecil.
+- Menyebutkan aksioma kelengkapan $\mathbb{R}$ dan menjelaskan mengapa $\mathbb{Q}$ tidak memilikinya.
+
+## Prasyarat
+
+Subbab 1.2 tentang struktur urutan bilangan real: trikotomi, transitivitas, dan sifat rapat $\mathbb{Q}$. Sifat rapat dipakai terus pada halaman ini: untuk memeriksa apakah suatu batas "terkecil", kita selalu bertanya apakah masih ada bilangan lain yang lebih dekat ke himpunan. Jika aturan ketaksamaan masih goyah, buka kembali subbab 1.2.
+
+## Gambaran dan intuisi
+
+Ambil himpunan $(0, 2)$, semua bilangan real strictly di antara 0 dan 2. Berapa bilangan terbesarnya? Tidak ada: untuk setiap calon, katakan $1{,}99$, selalu ada anggota yang lebih besar, misalnya $1{,}999$. Tetapi ada bilangan yang berperan sebagai "atap" himpunan ini: angka 2. Ia bukan anggota, namun setiap bilangan yang lebih kecil darinya gagal menjadi atap, karena selalu ada anggota himpunan yang melewatinya. Atap yang pas-pasan seperti inilah supremum: batas atas yang terkecil. Cerminnya di lantai adalah infimum: batas bawah yang terbesar.
+
+Mengapa konsep ini penting sampai dosen memberinya satu subbab? Karena maksimum dan minimum sering tidak ada — himpunan terbuka seperti $(0, 2)$ tidak punya keduanya — sedangkan kalkulus terus-menerus membutuhkan "nilai ekstrem yang pas". Aksioma kelengkapan menjamin supremum selalu ada untuk setiap himpunan tak kosong yang terbatas di atas. Jaminan inilah yang kelak menopang Teorema Nilai Pertengahan, eksistensi maksimum pada interval tertutup, dan definisi integral.
+
+<Gambar
+  src="/materi-berbayar/kalkulus/supremum-interval-terbuka.png"
+  alt="Garis bilangan dengan ruas dari 0 sampai 2 diarsir tebal: kedua ujungnya lingkaran kosong berlabel inf sama dengan 0 bukan anggota dan sup sama dengan 2 bukan anggota, titik 1 di tengah berlabel anggota interval"
+  width={1680}
+  height={735}
+  caption="Himpunan (0, 2): supremum 2 dan infimum 0 keduanya bukan anggota, jadi himpunan ini tidak mempunyai maksimum maupun minimum (Contoh 2)."
+/>
+
+Satu catatan jujur tentang sumber: halaman-halaman `materi 1.pdf` tersimpan di repo sebagai berkas gambar tanpa render yang bisa dibaca di lingkungan kerja ini, sehingga isi halaman ini disusun mengikuti peta silabus Kalkulus untuk subbab 1.3 (hlm. 4–6, 11–12, 70, dan latihan hlm. 64–65) dengan contoh-contoh adaptasi yang diverifikasi skrip, bukan salinan soal dosen.
+
+## Definisi formal
+
+<Definisi judul="Batas atas, batas bawah, supremum, infimum">
+
+Misalkan $S \subseteq \mathbb{R}$ tak kosong. Bilangan $u$ adalah **batas atas** $S$ jika $x \le u$ untuk setiap $x \in S$; $S$ **terbatas di atas** jika mempunyai batas atas. Bilangan $\ell$ adalah **batas bawah** jika $\ell \le x$ untuk setiap $x \in S$.
+
+**Supremum** $S$, ditulis $\sup S$, adalah batas atas yang terkecil: $u = \sup S$ jika (1) $u$ batas atas $S$, dan (2) setiap $v < u$ bukan batas atas $S$. **Infimum** $\inf S$ adalah batas bawah yang terbesar, dengan definisi cermin.
+
+**Maksimum** $S$ adalah anggota $S$ yang menjadi batas atas; **minimum** adalah anggota yang menjadi batas bawah. Jadi $\max S$ ada tepat ketika $\sup S \in S$, dan $\min S$ ada tepat ketika $\inf S \in S$.
+
+</Definisi>
+
+Bedah definisi itu. Syarat (2) punya bentuk kerja yang jauh lebih berguna: $u = \sup S$ tepat ketika $u$ batas atas dan untuk setiap $\varepsilon > 0$ ada anggota $x \in S$ dengan $x > u - \varepsilon$. Artinya anggota himpunan bisa sedekat mungkin ke supremum dari bawah, walaupun tidak pernah mencapainya. Bentuk $\varepsilon$ inilah yang dipakai pada pembuktian kandidat batas di kelas, dan ia adalah penampilan pertama gaya epsilon yang akan mendominasi bab limit.
+
+<KamusSimbol judul="Simbol pada halaman ini">
+
+| Simbol | Arti | Contoh |
+|---|---|---|
+| $\sup S$ | supremum: batas atas terkecil $S$ | $\sup (0, 2) = 2$ |
+| $\inf S$ | infimum: batas bawah terbesar $S$ | $\inf (0, 2) = 0$ |
+| $\max S$, $\min S$ | anggota terbesar dan terkecil $S$, bila ada | $\max \{1, 2, 3\} = 3$ |
+| $\varepsilon$ | galat positif sembarang yang kecil | syarat $x > \sup S - \varepsilon$ |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Aksioma kelengkapan dan prosedur membuktikan supremum">
+
+**Aksioma kelengkapan $\mathbb{R}$:** setiap himpunan tak kosong $S \subseteq \mathbb{R}$ yang terbatas di atas mempunyai supremum di $\mathbb{R}$.
+
+**Prosedur membuktikan $u = \sup S$:**
+
+1. Tunjukkan $u$ batas atas: untuk setiap $x \in S$, berlaku $x \le u$.
+2. Tunjukkan tidak ada batas atas yang lebih kecil: untuk setiap $\varepsilon > 0$, temukan $x \in S$ dengan $x > u - \varepsilon$ (atau tunjukkan setiap $v < u$ dilewati oleh suatu anggota $S$).
+
+Hubungan yang selalu berlaku bila keduanya ada: $\inf S \le \sup S$, dan untuk himpunan hingga, $\sup S = \max S$ serta $\inf S = \min S$.
+
+</Rumus>
+
+Bedah rumus itu. Aksioma kelengkapan adalah satu-satunya aksioma yang membedakan $\mathbb{R}$ dari $\mathbb{Q}$: himpunan $\{x \in \mathbb{Q} : x > 0, x^2 < 2\}$ terbatas di atas di $\mathbb{Q}$ (misalnya oleh $3/2$), tetapi supremumnya $\sqrt{2}$ bukan bilangan rasional, jadi di dalam $\mathbb{Q}$ himpunan itu tidak mempunyai supremum. Di $\mathbb{R}$ lubang seperti itu tidak ada: garis bilangan real "lengkap", tanpa celah. Inilah jawaban atas lubang-lubang $\mathbb{Q}$ yang disinggung pada subbab 1.2.
+
+<Gambar
+  src="/materi-berbayar/kalkulus/supremum-barisan-batas.png"
+  alt="Dua panel titik barisan: panel atas 1 per n menurun menuju garis putus-putus inf sama dengan 0 yang tidak pernah dicapai; panel bawah (n tambah 1) per n menurun menuju inf sama dengan 1 yang tidak pernah dicapai, dengan sup sama dengan 2 pada n sama dengan 1"
+  width={1680}
+  height={735}
+  caption="Himpunan nilai barisan: {1/n} mempunyai infimum 0 yang tak pernah dicapai, sedangkan {(n+1)/n} mempunyai supremum 2 (anggota pertama) dan infimum 1 yang tak pernah dicapai (Contoh 2 dan latihan)."
+/>
+
+## Prosedur langkah demi langkah
+
+**Prosedur menentukan supremum dan infimum.**
+
+1. Tulis himpunan dalam bentuk yang anggotanya mudah dibayangkan (interval, daftar, atau pola barisan).
+2. Tebak kandidat batas dari gambar atau pola: ujung interval, nilai limit pola, atau anggota ekstrem.
+3. Periksa apakah kandidat itu batas: apakah semua anggota $\le$ kandidat (untuk sup) atau $\ge$ kandidat (untuk inf).
+4. Periksa kepas-pasan: apakah ada batas yang lebih dekat? Pakai uji $\varepsilon$ atau sifat rapat: di antara kandidat dan anggota selalu bisa disisipkan bilangan lain.
+5. Putuskan keanggotaan: kandidat anggota himpunan $\Rightarrow$ ia maksimum/minimum; bukan anggota $\Rightarrow$ maksimum/minimum tidak ada, tetapi sup/inf tetap ada.
+
+## Contoh soal
+
+<Contoh id="ex-kal-01-03-001" tingkat="mudah" hasil="5, 1">
+
+**Diketahui.** $S = \{1, 2, 3, 4, 5\}$.
+
+**Ditanya.** $\sup S$ dan $\inf S$.
+
+**Langkah 1.** Himpunan hingga: batas atas terkecil adalah anggota terbesarnya dan batas bawah terbesar adalah anggota terkecilnya.
+
+**Langkah 2.** Anggota terbesar 5 dan terkecil 1, keduanya anggota $S$, jadi keduanya juga maksimum dan minimum.
+
+$$
+\begin{aligned}
+(\sup S, \inf S) &= \boxed{5, 1} &&\text{(anggota ekstrem himpunan hingga)}.
+\end{aligned}
+$$
+
+**Cek.** Setiap batas atas $S$ sekurang-kurangnya 5, dan 5 sendiri batas atas, jadi 5 yang terkecil.
+
+</Contoh>
+
+<Contoh id="ex-kal-01-03-002" tingkat="sedang" hasil="2, 0, 1, 0">
+
+**Diketahui.** Dua himpunan: $A = (0, 2)$ dan $B = \{1/n : n \in \mathbb{N}\} = \{1, 1/2, 1/3, \ldots\}$.
+
+**Ditanya.** $\sup A$, $\inf A$, $\sup B$, dan $\inf B$.
+
+**Langkah 1.** Untuk $A$: setiap anggota $< 2$ dan bisa sedekat mungkin ke 2, jadi $\sup A = 2$; cerminnya $\inf A = 0$. Keduanya bukan anggota $A$.
+
+**Langkah 2.** Untuk $B$: anggota terbesarnya $1$ (pada $n = 1$), jadi $\sup B = 1$ dan ia maksimum. Nilai $1/n$ menurun menuju 0 tetapi tidak pernah 0, dan setiap bilangan positif $v$ dilewati dari bawah oleh $1/n$ untuk $n$ besar, jadi $\inf B = 0$, bukan anggota.
+
+$$
+\begin{aligned}
+(\sup A, \inf A, \sup B, \inf B) &= \boxed{2, 0, 1, 0} &&\text{(dua batas bukan anggota, satu anggota, satu bukan)}.
+\end{aligned}
+$$
+
+**Cek.** Uji $\varepsilon$ untuk $\inf B$: untuk setiap $\varepsilon > 0$, pilih $n > 1/\varepsilon$ maka $1/n < \varepsilon$, jadi tidak ada batas bawah positif.
+
+</Contoh>
+
+<Contoh id="ex-kal-01-03-003" tingkat="ujian" hasil="1.4142">
+
+**Diketahui.** $S = \{x \in \mathbb{R} : x > 0, x^2 < 2\}$.
+
+**Ditanya.** $\sup S$ sampai 4 angka desimal, dengan alasan kelengkapan.
+
+**Langkah 1.** $S$ tak kosong ($1 \in S$ karena $1 < 2$) dan terbatas di atas oleh $3/2$ sebab $x^2 < 2 < (3/2)^2$ untuk $x > 0$ menyiratkan $x < 3/2$. Aksioma kelengkapan menjamin $\sup S$ ada di $\mathbb{R}$; sebut ia $s$.
+
+**Langkah 2.** Andaikan $s^2 < 2$: dengan sifat rapat, ada bilangan di antara $s$ dan $\sqrt{2}$ yang masih berkuadrat $< 2$ dan lebih besar dari $s$, bertentangan dengan $s$ batas atas. Andaikan $s^2 > 2$: ada bilangan lebih kecil dari $s$ yang kuadratnya masih $> 2$ dan menjadi batas atas yang lebih kecil, bertentangan dengan kepas-pasan $s$. Jadi $s^2 = 2$, yaitu $s = \sqrt{2}$.
+
+$$
+\begin{aligned}
+\sup S &= \sqrt{2} &&\text{(satu-satunya real positif berkuadrat 2)}\\
+&= \boxed{1.4142} &&\text{(4 angka desimal)}.
+\end{aligned}
+$$
+
+**Cek.** Di $\mathbb{Q}$ himpunan yang sama tidak mempunyai supremum, karena $\sqrt{2} \notin \mathbb{Q}$ — tepat lubang yang ditutup aksioma kelengkapan.
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+- **Menyamakan supremum dengan maksimum.** $\sup (0, 2) = 2$ ada, tetapi maksimumnya tidak ada karena $2 \notin (0, 2)$. Supremum tidak wajib anggota; maksimum wajib.
+- **Mengira himpunan tak terbatas punya supremum "tak hingga".** $\sup \mathbb{N}$ tidak ada di $\mathbb{R}$; aksioma kelengkapan hanya berlaku untuk himpunan yang terbatas di atas.
+- **Membuktikan kandidat batas hanya dengan satu syarat.** Menunjukkan suatu bilangan adalah batas atas belum cukup: harus juga ditunjukkan tidak ada batas atas yang lebih kecil, misalnya dengan uji $\varepsilon$.
+- **Menganggap infimum barisan menurun adalah nilai yang dicapai di ujung.** $\{1/n\}$ tidak pernah mencapai 0; infimum adalah batas yang didekati, bukan nilai akhir.
+- **Mengira $\mathbb{Q}$ juga lengkap.** Himpunan rasional dengan $x^2 < 2$ adalah penyangkalnya: terbatas di atas tetapi supremumnya irasional.
+
+</KesalahanUmum>
+
+## Ringkasan
+
+- Batas atas adalah atap; supremum adalah atap terendah yang masih menutupi himpunan. Infimum adalah cerminnya di lantai.
+- Maksimum = supremum yang menjadi anggota; minimum = infimum yang menjadi anggota. Himpunan terbuka sering punya sup/inf tetapi tidak punya maks/min.
+- Bukti supremum selalu dua langkah: batas atas, lalu kepas-pasan lewat uji $\varepsilon$.
+- Aksioma kelengkapan: setiap himpunan tak kosong yang terbatas di atas mempunyai supremum di $\mathbb{R}$ — sifat yang tidak dimiliki $\mathbb{Q}$, dan fondasi seluruh kalkulus sesudah ini.
+
+## Latihan
+
+Kerjakan soal-soal berikut dari bank soal subbab ini. Untuk setiap himpunan, putuskan empat hal secara berurutan: batas atas, supremum, apakah supremum itu anggota, dan cerminnya untuk infimum.
+
+<Latihan bab="01-himpunan-dan-bilangan-real" subbab="supremum-infimum-dan-kelengkapan" />
