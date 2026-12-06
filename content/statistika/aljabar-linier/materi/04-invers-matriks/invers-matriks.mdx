@@ -29,21 +29,25 @@ Kamu memerlukan tiga bekal dari bab sebelumnya. Pertama, determinan dari subbab 
 
 ## Gambaran dan intuisi
 
-Invers matriks adalah "tombol undo" untuk perkalian matriks. Kamu sudah kenal idenya dari bilangan biasa: perkalian dengan $3$ dibatalkan oleh pembagian dengan $3$, karena $3 \cdot \frac{1}{3} = 1$. Kalau $3x = 12$, kamu "membagi kedua ruas dengan $3$" dan mendapatkan $x = 4$. Matriks bekerja dengan cara yang sama — hanya saja "pembaginya" bukan satu bilangan, melainkan satu matriks: inversnya.
+Pada bilangan biasa, kalau kamu mengalikan angka dengan $3$, cara membatalkannya adalah membagi dengan $3$ atau mengalikan dengan $\frac{1}{3}$ karena $3 \cdot \frac{1}{3} = 1$. Matriks persegi juga punya "kebalikan" seperti itu yang kita sebut **invers matriks** ($A^{-1}$).
 
-Hubungannya dengan Bab 3 begini: di sana kamu menyelesaikan satu SPL dengan OBE sampai EBT. Bila ruas kanan $\mathbf{b}$ berganti, seluruh OBE itu harus diulang dari awal. Invers adalah cara menyimpan hasil pekerjaan OBE itu sekali saja: hitung $A^{-1}$ satu kali, lalu setiap ruas kanan baru cukup dikalikan dengannya. Itulah alasan bab ini datang sesudah SPL dan OBE, bukan sebelumnya — dan metode $[A \mid I]$ di bawah ini akan terasa seperti OBE Bab 3 yang direkam.
+Bedanya, pembatal untuk matriks bukanlah angka, melainkan satu matriks lain yang kalau dikalikan dengan $A$ menghasilkan matriks identitas $I$.
 
-Bayangkan sebuah mesin yang mengubah vektor masukan $\mathbf{x}$ menjadi keluaran $\mathbf{b}$ lewat perkalian $A\mathbf{x} = \mathbf{b}$. Kalau kamu hanya tahu keluarannya $\mathbf{b}$ dan ingin tahu masukannya $\mathbf{x}$, kamu butuh mesin kedua yang membatalkan mesin pertama: itulah $A^{-1}$. Kalikan kedua ruas dengan $A^{-1}$ dari kiri, maka $A^{-1}A\mathbf{x} = A^{-1}\mathbf{b}$, dan karena $A^{-1}A = I$, kamu mendapatkan $\mathbf{x} = A^{-1}\mathbf{b}$. Satu perkalian matriks-vektor, selesai — tidak perlu mengulang eliminasi dari nol.
+Kenapa invers ini sangat berguna? Di Bab 3, setiap kali ruas kanan $\mathbf{b}$ pada SPL $A\mathbf{x} = \mathbf{b}$ berubah, kamu harus mengulang OBE dari nol lagi.
 
-Tapi tidak semua matriks punya tombol undo. Membagi dengan nol tidak bisa; begitu pula matriks dengan determinan nol tidak punya invers. Sama seperti $0 \cdot x = 0$ yang tidak bisa dibalik untuk mencari $x$, matriks singular "menghancurkan" informasi: dua vektor masukan yang berbeda bisa keluar sebagai vektor yang sama, sehingga tidak ada mesin yang bisa mengembalikan keduanya sekaligus. Itulah sebabnya syarat $\det(A) \ne 0$ muncul di mana-mana di halaman ini.
+Dengan punya $A^{-1}$, kamu cukup menghitungnya sekali saja, lalu tinggal kalikan $\mathbf{x} = A^{-1}\mathbf{b}$ untuk ruas kanan apa pun yang muncul!
 
-<BahasaGampang judul="Invers itu tombol undo">
+Sayangnya, tidak semua matriks punya invers. Sama seperti kita dilarang membagi dengan $0$, matriks yang determinannya $0$ (singular) telah "menggencet" ruang sehingga informasi awalnya hilang dan tidak bisa dibalik lagi.
 
-Perkalian matriks $A$ seperti memasukkan angka ke mesin. Invers $A^{-1}$ adalah mesin kedua yang mengembalikan keluaran ke masukan semula: $A^{-1}(A\mathbf{x}) = \mathbf{x}$. Syaratnya cuma satu: mesin pertama tidak boleh "menghancurkan" informasi — dan itu persis syarat determinannya tidak nol. Kalau determinannya nol, mesin itu sudah membuang sebagian informasi masukan, jadi tidak ada mesin kedua yang bisa mengembalikannya.
+<BahasaGampang judul="Invers itu tombol Undo untuk perkalian matriks">
+
+Bayangkan mengalikan matriks $A$ pada $\mathbf{x}$ seperti mengolah bahan mentah menjadi hasil $A\mathbf{x} = \mathbf{b}$. Invers $A^{-1}$ adalah tombol Undo yang mengembalikan hasil $\mathbf{b}$ persis ke bahan awal $\mathbf{x}$ lewat satu perkalian: $\mathbf{x} = A^{-1}\mathbf{b}$.
+
+Syarat agar tombol Undo itu ada cuma satu: $\det(A) \ne 0$. Kalau $\det(A) = 0$, dua bahan berbeda bisa berubah menjadi hasil yang sama, jadi tidak ada tombol Undo yang sanggup menebak asalnya!
 
 </BahasaGampang>
 
-<CekPaham pertanyaan="Matriks $A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$: apakah ia punya invers? Kenapa?" jawaban="Tidak punya invers, karena determinannya $\det(A) = 1 \cdot 4 - 2 \cdot 2 = 0$. Baris keduanya adalah dua kali baris pertama, jadi $A$ menghancurkan informasi dan tidak bisa dibalik." judul="Cek paham: matriks tanpa invers" />
+<CekPaham pertanyaan="Matriks $A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$: apakah matriks ini punya invers? Kenapa?" jawaban="Tidak punya invers, karena determinannya $\det(A) = 1 \cdot 4 - 2 \cdot 2 = 0$. Baris keduanya adalah dua kali baris pertama, jadi $A$ menghancurkan informasi dan tidak bisa dibalik." judul="Cek paham: matriks tanpa invers" />
 
 ## Definisi formal
 
@@ -74,7 +78,7 @@ Bedah definisi itu pelan-pelan, karena ada tiga hal yang sering dibaca setengah-
 
 </KamusSimbol>
 
-Satu hal yang perlu kamu sadari sejak awal: definisi di atas tidak memberi tahu **cara** mencari invers — ia hanya memberi tahu kapan suatu matriks berhak disebut invers. Tiga cara mencarinya ada di bagian Rumus dan Prosedur di bawah: rumus langsung untuk $2 \times 2$, rumus umum via adjoin, dan metode OBE pada $[A \mid I]$. Ketiganya diakhiri dengan pengecekan yang sama: kalikan $A$ dengan hasilmu; kalau hasilnya $I$, inversmu benar.
+Satu hal yang perlu kamu sadari sejak awal: definisi di atas tidak memberi tahu **cara** mencari invers — definisi itu hanya memberi tahu kapan suatu matriks berhak disebut invers. Tiga cara mencarinya ada di bagian Rumus dan Prosedur di bawah: rumus langsung untuk $2 \times 2$, rumus umum via adjoin, dan metode OBE pada $[A \mid I]$. Ketiganya diakhiri dengan pengecekan yang sama: kalikan $A$ dengan hasilmu; kalau hasilnya $I$, inversmu benar.
 
 ## Rumus
 
@@ -122,11 +126,11 @@ $$
 
 </Rumus>
 
-Rumus ini adalah jalan pintas dari sifat pemeriksaan adjoin yang kamu kenal dari Bab 2.2, yaitu $A \cdot \mathrm{adj}(A) = \det(A) \cdot I$. Bagi kedua ruas dengan $\det(A)$ (yang tak nol), maka $A \cdot \left(\frac{1}{\det(A)}\mathrm{adj}(A)\right) = I$ — dan matriks di dalam kurung itulah $A^{-1}$, menurut definisi. Dengan kata lain: adjoin hampir menjadi invers; ia hanya "kelebihan faktor" sebesar $\det(A)$, dan membaginya dengan determinan memperbaiki faktor itu.
+Rumus ini adalah jalan pintas dari sifat pemeriksaan adjoin yang kamu kenal dari Bab 2.2, yaitu $A \cdot \mathrm{adj}(A) = \det(A) \cdot I$. Bagi kedua ruas dengan $\det(A)$ (yang tak nol), maka $A \cdot \left(\frac{1}{\det(A)}\mathrm{adj}(A)\right) = I$ — dan matriks di dalam kurung itulah $A^{-1}$, menurut definisi. Dengan kata lain: adjoin hampir menjadi invers; adjoin hanya "kelebihan faktor" sebesar $\det(A)$, dan membaginya dengan determinan memperbaiki faktor itu.
 
 ### Memakai invers untuk memecahkan $A\mathbf{x} = \mathbf{b}$
 
-Invers bukan sekadar "jawaban akhir" — ia adalah alat pemecah SPL. Bila $A$ invertible dan kamu menghadapi sistem $A\mathbf{x} = \mathbf{b}$, kalikan kedua ruas dari kiri dengan $A^{-1}$:
+Invers bukan sekadar "jawaban akhir" — invers adalah alat pemecah SPL. Bila $A$ invertible dan kamu menghadapi sistem $A\mathbf{x} = \mathbf{b}$, kalikan kedua ruas dari kiri dengan $A^{-1}$:
 
 $$
 A^{-1}A\mathbf{x} = A^{-1}\mathbf{b} \quad \Longrightarrow \quad I\mathbf{x} = A^{-1}\mathbf{b} \quad \Longrightarrow \quad \mathbf{x} = A^{-1}\mathbf{b}.
@@ -136,7 +140,7 @@ Pemecahannya tunggal, dan kamu tidak perlu mengulang eliminasi: satu perkalian m
 
 ### Jembatan ke Bab 9: rumus $A = UV^{-1}$
 
-Di Bab 9 kamu akan menghadapi soal seperti ini: diketahui sebuah transformasi linear $T$ memetakan vektor-vektor basis $\mathbf{v}_1, \mathbf{v}_2$ ke $\mathbf{u}_1 = T(\mathbf{v}_1)$ dan $\mathbf{u}_2 = T(\mathbf{v}_2)$; tentukan matriks standar $A$ dari $T$. Dua istilah itu belum kamu kenal, jadi baca begini: transformasi linear $T$ adalah mesin yang mengubah satu vektor menjadi vektor lain (Bab 5 akan memperkenalkan vektornya, Bab 9 mesinnya), dan matriks standar $A$ adalah matriks yang menjalankan mesin itu lewat perkalian, $T(\mathbf{x}) = A\mathbf{x}$. Di sini $\mathbf{v}_1, \mathbf{v}_2$ cukup kamu baca sebagai dua vektor masukan pilihan dan $\mathbf{u}_1, \mathbf{u}_2$ sebagai keluarannya. Jawabannya memakai invers: susun $V$ dari kolom-kolom $\mathbf{v}_1, \mathbf{v}_2$ dan $U$ dari kolom-kolom $\mathbf{u}_1, \mathbf{u}_2$, maka $A = UV^{-1}$. Alasannya: kita ingin $A$ mengirim setiap kolom $V$ ke kolom $U$ yang bersesuaian, yaitu $AV = U$. Kalikan kedua ruas dari kanan dengan $V^{-1}$: $AVV^{-1} = UV^{-1}$, dan karena $VV^{-1} = I$, diperoleh $A = UV^{-1}$. Contoh angka: $V = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ dan $U = \begin{pmatrix} 2 & 3 \\ 1 & 1 \end{pmatrix}$. Invers $V$ (rumus $2 \times 2$, determinannya $1$) adalah $V^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}$, sehingga $A = UV^{-1} = \begin{pmatrix} 2 \cdot 1 + 3 \cdot 0 & 2 \cdot (-1) + 3 \cdot 1 \\ 1 \cdot 1 + 1 \cdot 0 & 1 \cdot (-1) + 1 \cdot 1 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 0 \end{pmatrix}$. Cek: $AV = \begin{pmatrix} 2 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 3 \\ 1 & 1 \end{pmatrix} = U$ ✓ — jadi $A$ memang memetakan setiap kolom $V$ ke kolom $U$ yang bersesuaian. Detail lengkapnya ada di Bab 9; di sini cukup kamu catat bahwa rumus $A = UV^{-1}$ adalah alasan pertama kenapa invers $2 \times 2$ harus kamu kuasai sampai lancar.
+Di Bab 9 kamu akan menghadapi soal seperti ini: diketahui sebuah transformasi linear $T$ memetakan vektor-vektor basis $\mathbf{v}_1, \mathbf{v}_2$ ke $\mathbf{u}_1 = T(\mathbf{v}_1)$ dan $\mathbf{u}_2 = T(\mathbf{v}_2)$; tentukan matriks standar $A$ dari $T$. Dua istilah itu belum kamu kenal, jadi baca begini: transformasi linear $T$ adalah mesin yang mengubah satu vektor menjadi vektor lain (Bab 5 akan memperkenalkan vektornya, Bab 9 mesinnya), dan matriks standar $A$ adalah matriks yang menjalankan mesin itu lewat perkalian, $T(\mathbf{x}) = A\mathbf{x}$. Di sini $\mathbf{v}_1, \mathbf{v}_2$ cukup kamu baca sebagai dua vektor input pilihan dan $\mathbf{u}_1, \mathbf{u}_2$ sebagai outputnya. Jawabannya memakai invers: susun $V$ dari kolom-kolom $\mathbf{v}_1, \mathbf{v}_2$ dan $U$ dari kolom-kolom $\mathbf{u}_1, \mathbf{u}_2$, maka $A = UV^{-1}$. Alasannya: kita ingin $A$ mengirim setiap kolom $V$ ke kolom $U$ yang bersesuaian, yaitu $AV = U$. Kalikan kedua ruas dari kanan dengan $V^{-1}$: $AVV^{-1} = UV^{-1}$, dan karena $VV^{-1} = I$, diperoleh $A = UV^{-1}$. Contoh angka: $V = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ dan $U = \begin{pmatrix} 2 & 3 \\ 1 & 1 \end{pmatrix}$. Invers $V$ (rumus $2 \times 2$, determinannya $1$) adalah $V^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}$, sehingga $A = UV^{-1} = \begin{pmatrix} 2 \cdot 1 + 3 \cdot 0 & 2 \cdot (-1) + 3 \cdot 1 \\ 1 \cdot 1 + 1 \cdot 0 & 1 \cdot (-1) + 1 \cdot 1 \end{pmatrix} = \begin{pmatrix} 2 & 1 \\ 1 & 0 \end{pmatrix}$. Cek: $AV = \begin{pmatrix} 2 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 3 \\ 1 & 1 \end{pmatrix} = U$ ✓ — jadi $A$ memang memetakan setiap kolom $V$ ke kolom $U$ yang bersesuaian. Detail lengkapnya ada di Bab 9; di sini cukup kamu catat bahwa rumus $A = UV^{-1}$ adalah alasan pertama kenapa invers $2 \times 2$ harus kamu kuasai sampai lancar.
 
 <KapanDipakai judul="Sinyal kata kunci soal">
 
@@ -419,14 +423,12 @@ Kesembilan entrinya membentuk $I$, jadi inversnya benar.
 
 <Ringkasan>
 
-- $A$ persegi disebut **invertible** bila ada $B$ dengan $AB = BA = I$; $B$ itu ditulis $A^{-1}$ dan tunggal.
-- Rumus $2 \times 2$: $A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$ — tukar diagonal, ubah tanda luar diagonal, bagi determinan.
-- Syarat invertible: $\det(A) \ne 0$. Bila determinannya nol, $A$ singular dan tidak punya invers.
-- Rumus umum via adjoin: $A^{-1} = \frac{1}{\det(A)}\mathrm{adj}(A)$, dari sifat $A \cdot \mathrm{adj}(A) = \det(A) \cdot I$.
-- Metode $[A \mid I]$: reduksi OBE (notasi $b_i$) sampai sisi kiri menjadi $I$ (EBT); sisi kanan yang terbaca adalah $A^{-1}$. Baris nol di sisi kiri berarti $A$ singular.
-- Sifat invers: $(A^{-1})^{-1} = A$; $(AB)^{-1} = B^{-1}A^{-1}$ (urutan terbalik); $(A^t)^{-1} = (A^{-1})^t$; $(kA)^{-1} = \frac{1}{k}A^{-1}$; $\det(A^{-1}) = \frac{1}{\det(A)}$.
-- Pemakaian: pemecahan $A\mathbf{x} = \mathbf{b}$ adalah $\mathbf{x} = A^{-1}\mathbf{b}$; di Bab 9, matriks standar dari peta basis dihitung dengan $A = UV^{-1}$.
-- Selalu periksa: hitung $A \cdot A^{-1}$ entri per entri — hasilnya harus $I$.
+- **Definisi & syarat:** matriks persegi $A$ **invertible** jika dan hanya jika $\det(A) \ne 0$, artinya ada matriks tunggal $A^{-1}$ sehingga $AA^{-1} = A^{-1}A = I$. Jika $\det(A) = 0$, $A$ singular dan tidak punya invers.
+- **Rumus cepat $2 \times 2$:** $A^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$, yaitu tukar diagonal utama, balik tanda entri luar diagonal, lalu bagi determinan.
+- **Cara umum $n \times n$:** bisa lewat adjoin $A^{-1} = \frac{1}{\det(A)}\mathrm{adj}(A)$ atau lewat OBE pada $[A \mid I]$ sampai sisi kiri menjadi $I$ dan sisi kanan berubah jadi $A^{-1}$ (jika muncul baris nol di kiri, $A$ singular).
+- **Sifat penting:** $(A^{-1})^{-1} = A$, $(A^t)^{-1} = (A^{-1})^t$, $(kA)^{-1} = \frac{1}{k}A^{-1}$, dan $\det(A^{-1}) = \frac{1}{\det(A)}$. Hati-hati pada perkalian karena urutannya dibalik: $(AB)^{-1} = B^{-1}A^{-1}$.
+- **Kegunaan:** menyelesaikan SPL menjadi $\mathbf{x} = A^{-1}\mathbf{b}$, dan di Bab 9 dipakai untuk mencari matriks standar $A = UV^{-1}$.
+- **Cek wajib:** kalikan kembali $A \cdot A^{-1}$ entri demi entri; hasilnya wajib persis matriks identitas $I$.
 
 </Ringkasan>
 

@@ -28,17 +28,23 @@ Kamu memerlukan subbab 2.1, [Determinan: Permutasi, Reduksi Baris, dan Eselon](/
 
 ## Gambaran dan intuisi
 
-Metode diagonal berhenti di $3 \times 3$. Untuk matriks $4 \times 4$ seperti matriks koefisien di subbab 2.1, tidak ada enam diagonal yang bisa disalin — dan di situlah ekspansi kofaktor masuk. Idenya sederhana: daripada menghitung satu determinan besar sekaligus, pecah matriks itu menjadi determinan-determinan kecil yang sudah kamu kuasai, lalu gabungkan dengan tanda yang tepat.
+Metode diagonal hanya bisa dipakai sampai ukuran $3 \times 3$. Begitu bertemu matriks $4 \times 4$ seperti di subbab 2.1, trik menyalin dua kolom itu tidak mempan lagi.
 
-Bayangkan kamu diminta menghitung luas sebuah lahan yang bentuknya aneh. Cara paling mudah adalah memotong lahan itu menjadi petak-petak persegi panjang yang luasnya gampang dihitung, lalu menjumlahkan luas petak-petak itu — dengan catatan, ada petak yang harus dikurangkan, bukan ditambahkan, karena posisinya. Ekspansi kofaktor bekerja persis seperti itu: setiap entri pada satu baris (atau kolom) yang kamu pilih menjadi "petak", minornya adalah determinan matriks yang tersisa setelah baris dan kolom entri itu dicoret, dan tanda $(-1)^{i+j}$ menentukan apakah petak itu ditambahkan atau dikurangkan.
+Di sinilah **ekspansi kofaktor** menyelamatkan kita. Alih-alih menghitung determinan raksasa sekaligus, kita memecahnya menjadi beberapa determinan lebih kecil yang sudah kamu kuasai, lalu menjumlahkannya dengan tanda selang-seling.
 
-<BahasaGampang judul="Kofaktor itu determinan kecil bertanda">
+Bayangkan kamu mengukur luas bidang berbentuk rumit dengan memotongnya menjadi petak-petak persegi yang gampang dihitung. Bedanya di sini, setiap petak punya tanda plus atau minus bergantian seperti papan catur, dan nol pada baris atau kolom pilihanmu otomatis membuang petak yang tidak perlu dihitung.
 
-Pilih satu baris. Untuk setiap entri di baris itu, coret baris dan kolomnya, lalu hitung determinan matriks kecil yang tersisa — itulah minornya. Kalikan minor itu dengan entrinya dan dengan tanda papan catur $(-1)^{i+j}$ (plus bila $i+j$ genap, minus bila ganjil). Jumlahkan semua hasil itu, dan kamu mendapatkan determinan matriks besarnya. Adjoin hanyalah langkah berikutnya: kumpulkan semua kofaktor menjadi satu matriks, lalu balik matriks itu (transpose).
+<BahasaGampang judul="Kofaktor itu jurus pecah matriks dengan pola papan catur">
+
+Pilih satu baris atau kolom yang paling banyak angka nolnya biar kerjamu hemat. Untuk setiap angka tak nol di situ, tutup baris dan kolomnya lalu hitung determinan sisa matriksnya (itu **minor**).
+
+Kalikan minor tadi dengan tanda papan catur $(-1)^{i+j}$ untuk dapat **kofaktor**, lalu kalikan dengan angkanya dan jumlahkan semuanya. Untuk membuat **adjoin**, kumpulkan semua kofaktor jadi satu matriks lalu balik baris menjadi kolom (transpose).
 
 </BahasaGampang>
 
-Tanda papan catur itu layak dihafal polanya, bukan rumusnya: baris pertama bertanda $+ - + - \dots$, baris kedua $- + - + \dots$, baris ketiga $+ - + - \dots$, dan seterusnya. Kalau kamu lupa apakah $C_{23}$ bertanda plus atau minus, hitung saja $2 + 3 = 5$ (ganjil, jadi minus) atau lihat papan caturnya: baris 2 kolom 3 adalah petak minus.
+Pola papan catur itu gampang diingat tanpa menghafal rumus. Baris pertama mulai dengan $+ - + - \dots$, baris kedua $- + - + \dots$, baris ketiga $+ - + - \dots$, dan seterusnya bergantian.
+
+Jadi kalau kamu lupa tanda $C_{23}$, cukup hitung $2 + 3 = 5$ (ganjil berarti minus), atau bayangkan saja petak baris 2 kolom 3 pada papan catur.
 
 <CekPaham pertanyaan="Kamu menghitung determinan 4×4 dengan ekspansi sepanjang baris pertama. Baris itu berisi (3, 0, 0, 1). Berapa banyak minor 3×3 yang benar-benar harus kamu hitung?" jawaban="Dua saja: minor untuk entri 3 dan minor untuk entri 1. Entri 0 tidak menyumbang apa-apa, jadi minornya tidak perlu dihitung." judul="Cek paham: pilih baris yang banyak nolnya" />
 
@@ -361,11 +367,12 @@ Hasilnya $\begin{pmatrix} 64 & 0 & 0 \\ 0 & 64 & 0 \\ 0 & 0 & 64 \end{pmatrix} =
 
 ## Ringkasan
 
-- Minor $M_{ij}$ adalah determinan matriks sisa setelah baris $i$ dan kolom $j$ dicoret; kofaktor $C_{ij} = (-1)^{i+j} M_{ij}$ dengan tanda papan catur (pada Contoh 1: $M_{11} = 16$, $C_{11} = 16$, $M_{12} = 10$, $C_{12} = -10$).
-- Ekspansi kofaktor: $\det(A) = \sum_j a_{ij} C_{ij}$ sepanjang baris mana pun, atau $\sum_i a_{ij} C_{ij}$ sepanjang kolom mana pun; pilih baris atau kolom dengan nol terbanyak (pada Contoh 2: ekspansi sepanjang kolom pertama memberi $\det = -1$).
-- Matriks kofaktor mengumpulkan semua $C_{ij}$ pada posisinya; adjoin $\mathrm{adj}(A)$ adalah transpose matriks kofaktor (pada Contoh 3: $\mathrm{adj}(A) = \begin{pmatrix} 12 & 4 & 12 \\ 6 & 2 & -10 \\ -16 & 16 & 16 \end{pmatrix}$).
-- Sifat pemeriksaan adjoin: $A \cdot \mathrm{adj}(A) = \det(A) \cdot I$; pada Contoh 3, $A \cdot \mathrm{adj}(A) = 64I$ dengan $\det(A) = 64$.
-- Untuk matriks $4 \times 4$, ekspansi pada baris atau kolom yang paling banyak nolnya adalah cara yang paling hemat; metode diagonal tidak berlaku di sana.
+- **Minor $M_{ij}$:** adalah determinan submatriks sisa setelah baris ke-$i$ dan kolom ke-$j$ dicoret (hasilnya bilangan, bukan matriks).
+- **Kofaktor $C_{ij}$:** adalah minor yang dikali tanda papan catur, $C_{ij} = (-1)^{i+j} M_{ij}$ (pada Contoh 1: $M_{12} = 10$, tetapi $C_{12} = -10$).
+- **Ekspansi kofaktor:** hitung $\det(A) = \sum_j a_{ij} C_{ij}$ sepanjang baris mana pun atau $\sum_i a_{ij} C_{ij}$ sepanjang kolom mana pun. Selalu pilih baris atau kolom dengan nol terbanyak (pada Contoh 2 hasilnya $-1$).
+- **Adjoin $\mathrm{adj}(A)$:** susun semua kofaktor $C_{ij}$ menjadi matriks kofaktor, lalu **transpose** menjadi $\mathrm{adj}(A)$ (pada Contoh 3: $\mathrm{adj}(A) = \begin{pmatrix} 12 & 4 & 12 \\ 6 & 2 & -10 \\ -16 & 16 & 16 \end{pmatrix}$).
+- **Cek wajib adjoin:** gunakan $A \cdot \mathrm{adj}(A) = \det(A) \cdot I$. Pada Contoh 3 dengan $\det(A) = 64$, hasil kalinya persis $64I$.
+- **Strategi ukuran $4 \times 4$:** metode diagonal tidak berlaku di sini, jadi pilih ekspansi kofaktor pada baris/kolom yang banyak nolnya atau reduksi baris.
 
 ## Latihan
 

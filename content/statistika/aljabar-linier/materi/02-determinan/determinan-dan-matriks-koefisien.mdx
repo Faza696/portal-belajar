@@ -30,19 +30,23 @@ Kamu memerlukan Bab 1.3, [Perkalian Matriks, Transpose, dan Ax](/belajar), terut
 
 ## Gambaran dan intuisi
 
-Di Bab 1.3 kamu sudah bertemu $Ax$ sebagai mesin: matriks $A$ mengubah vektor peubah $x$ menjadi vektor ruas kanan $b$. Pertanyaan yang belum dijawab di sana adalah: apakah mesin itu bisa dibalik? Kalau setiap $b$ punya tepat satu $x$ yang menghasilkannya, mesin itu bisa dibalik dan SPL-nya selalu punya solusi tunggal. Kalau ada $b$ yang tidak bisa dihasilkan, atau ada $x$ bukan nol yang mesin itu kirim ke nol, mesin itu tidak bisa dibalik.
+Di Bab 1.3 kamu sudah melihat $Ax = b$ sebagai sebuah proses: matriks $A$ mengubah vektor $x$ menjadi $b$. Sekarang muncul pertanyaan besar: kalau kita tahu $b$, bisakah kita melacak balik ke tepat satu $x$?
 
-Determinan adalah satu bilangan yang menjawab pertanyaan itu. Untuk matriks persegi (matriks kuadrat $n \times n$ dari Bab 1.1), $\det(A) \ne 0$ berarti mesinnya bisa dibalik: setiap $b$ punya tepat satu $x$. Sebaliknya, $\det(A) = 0$ berarti mesinnya "mengempiskan" ruang: ada arah bukan nol yang dipetakan ke nol, sehingga persamaan homogen $Ax = 0$ punya solusi selain $x = 0$. Hubungan dua arah ini adalah fakta kunci yang akan dipakai berulang kali di bab ini; buktinya baru lengkap di Bab 4, saat matriks invers diperkenalkan. Untuk sekarang, perlakukan hubungan itu sebagai tes yang diberikan: tugasmu di bab ini adalah menghitung $\det(A)$ dengan benar, lalu membaca kesimpulan tesnya.
+Jawabannya ternyata bisa diringkas oleh **satu angka saja** dari matriks persegi $A$, yaitu **determinan** ($\det(A)$). Jika $\det(A) \ne 0$, prosesnya aman dan $Ax = b$ selalu punya satu solusi unik.
 
-<BahasaGampang judul="Determinan itu tes bisa-dibalik atau tidak">
+Sebaliknya, jika $\det(A) = 0$, proses $A$ itu "membocorkan" atau memadatkan ruang. Ada arah $x$ yang bukan nol ikut lenyap menjadi nol, sehingga $Ax = 0$ punya solusi tak trivial selain $x = 0$.
 
-Anggap $A$ adalah resep yang mengubah bahan $x$ menjadi hidangan $b$. Determinan adalah angka tes resep itu. Kalau tesnya bukan nol, resepnya bisa dibalik: dari hidangan apa pun kamu bisa menemukan tepat satu bahan yang menghasilkannya. Kalau tesnya nol, resep itu kehilangan informasi: ada bahan bukan nol yang hasilnya nol, persis seperti resep yang mengabaikan salah satu bahannya. Untuk SPL homogen $Ax = 0$, tes nol berarti ada solusi bukan nol; tes bukan nol berarti satu-satunya solusi adalah $x = 0$.
+<BahasaGampang judul="Determinan itu angka cek: masih utuh atau sudah gepeng?">
+
+Bayangkan matriks $A$ sebagai mesin pres yang mengubah kotak persegi menjadi bentuk miring. Nilai $|\det(A)|$ adalah faktor pengali luas (untuk $2 \times 2$) atau volume (untuk $3 \times 3$) kotak setelah dipres!
+
+Kalau $\det(A) \ne 0$, kotaknya masih punya isi sehingga prosesnya bisa dibalik. Kalau $\det(A) = 0$, kotaknya sudah gepeng jadi garis atau bidang datar bervolume nol, informasi hilang, dan tidak bisa dibalik lagi.
 
 </BahasaGampang>
 
-Geometri di balik tes itu juga layak dibayangkan. Untuk matriks $2 \times 2$, nilai mutlak determinan adalah luas jajar genjang yang dibentuk dua kolom matriks itu. Kalau determinannya nol, kedua kolom itu segaris, jajar genjangnya mengempis menjadi garis dengan luas nol, dan mesinnya tidak bisa dibalik. Untuk matriks $3 \times 3$, nilai mutlak determinan adalah volume paralelepipedum (balok miring tiga dimensi) yang dibentuk tiga kolomnya; determinan nol berarti ketiga kolom itu sebidang dan volumenya nol. Metode diagonal di bawah ini hanyalah cara menghitung luas dan volume itu dari entri-entri matriks.
+Satu hal praktis sebelum kamu mulai menghitung: angka determinan sangat sensitif terhadap tanda minus. Matriks $\begin{pmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix}$ berdeterminan $2$, sedangkan $\begin{pmatrix} 1 & -2 & -1 \\ 2 & 1 & 3 \\ 3 & 0 & 0 \end{pmatrix}$ berdeterminan $-15$.
 
-Dua matriks $3 \times 3$ yang hampir sama bisa punya determinan yang sangat berbeda. Sebagai contoh, matriks $\begin{pmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix}$ berdeterminan $2$, sedangkan matriks $\begin{pmatrix} 1 & -2 & -1 \\ 2 & 1 & 3 \\ 3 & 0 & 0 \end{pmatrix}$ berdeterminan $-15$. Satu tanda minus di sana-sini mengubah seluruh jawabannya — itulah sebabnya keenam hasil kali diagonal harus ditulis satu per satu, tidak boleh dihitung di kepala.
+Karena itu, saat memakai metode diagonal $3 \times 3$, biasakan menulis keenam hasil kalinya satu per satu di kertas. Jangan mengandalkan hitungan di kepala supaya satu tanda minus tidak mengacaukan hasil akhir.
 
 <CekPaham pertanyaan="Sebuah matriks koefisien 3×3 berdeterminan 0. Apa yang bisa kamu simpulkan tentang SPL homogen Ax = 0 yang memakai matriks itu?" jawaban="SPL homogen itu punya solusi tak trivial, yaitu solusi selain x = 0. Determinan nol berarti ada arah bukan nol yang dipetakan ke nol." judul="Cek paham: determinan nol" />
 
@@ -442,15 +446,14 @@ Sebagai penutup contoh, bandingkan dengan matriks koefisien yang determinannya n
 
 ## Ringkasan
 
-- Determinan adalah jumlah semua hasil kali elementer bertanda: tanda $+$ bila permutasi kolomnya genap, tanda $-$ bila ganjil. Jumlah inversi menentukan genap atau ganjilnya: $(6, 1, 3, 4, 5, 2)$ mempunyai 8 inversi (genap), $(1, 3, 2)$ mempunyai 1 inversi (ganjil).
-- Untuk $2 \times 2$: $\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$. Untuk $3 \times 3$: metode diagonal, yaitu jumlah tiga hasil kali diagonal turun dikurangi jumlah tiga hasil kali diagonal naik.
-- Metode diagonal hanya berlaku untuk $3 \times 3$; untuk $4 \times 4$ atau lebih besar, pakai ekspansi kofaktor (subbab 2.2) atau reduksi baris.
-- Teorema 1: satu baris nol berarti determinan $0$. Teorema 2: matriks segitiga berdeterminan hasil kali diagonal utamanya (contoh $5 \times 5$ segitiga atas di atas berdeterminan $-1296$).
-- Teorema 3: tukar baris membalik tanda, mengeluarkan faktor $k$ mengalikan determinan dengan $k$, menambahkan kelipatan baris tidak mengubah determinan (contoh reduksi ke EB di atas memberi $\det = 165$).
-- Teorema 4: $\det(A) = \det(A^t)$; semua yang berlaku untuk baris juga berlaku untuk kolom.
-- $\det(A) \ne 0$ berarti SPL homogen $Ax = 0$ hanya punya solusi trivial dan SPL tak homogen $Ax = b$ punya tepat satu solusi untuk setiap $b$.
-- $\det(A) = 0$ berarti SPL homogen $Ax = 0$ punya solusi tak trivial; untuk SPL tak homogen, lanjutkan dengan OBE (Bab 3).
-- Pada contoh matriks koefisien $4 \times 4$ (dengan $a_{23} = -8$), diperoleh $\det(MK) = 48 \ne 0$, sehingga SPL homogennya hanya punya solusi trivial dan keempat matriks pembangunnya bebas linear.
+- **Definisi umum:** determinan adalah jumlah semua hasil kali elementer bertanda. Tanda $+$ diberikan jika permutasi kolomnya punya jumlah inversi genap (misalnya $(6,1,3,4,5,2)$ dengan 8 inversi), dan $-$ jika ganjil (misalnya $(1,3,2)$ dengan 1 inversi).
+- **Rumus cepat $2 \times 2$ dan $3 \times 3$:** untuk $2 \times 2$ pakai $ad - bc$. Untuk $3 \times 3$ pakai metode diagonal (jumlah 3 diagonal turun dikurangi jumlah 3 diagonal naik).
+- **Batas metode diagonal:** metode diagonal **hanya** sah untuk $3 \times 3$. Untuk $4 \times 4$ ke atas, gunakan reduksi baris (OBE) atau ekspansi kofaktor di subbab 2.2.
+- **Teorema 1 & 2:** jika ada satu baris (atau kolom) berisi nol semua, $\det(A) = 0$. Jika matriks berbentuk segitiga, $\det(A)$ langsung sama dengan hasil kali diagonal utamanya (seperti contoh $5 \times 5$ bernilai $-1296$).
+- **Teorema 3 (efek OBE):** tukar dua baris membalik tanda determinan, keluarkan faktor $k$ dari satu baris mengalikan determinan dengan $k$, dan tambah kelipatan baris tidak mengubah determinan.
+- **Teorema 4:** $\det(A) = \det(A^t)$, sehingga sifat baris juga otomatis berlaku untuk kolom.
+- **Arti untuk SPL:** $\det(A) \ne 0$ berarti $Ax = 0$ hanya punya solusi trivial dan $Ax = b$ punya solusi tunggal. Jika $\det(A) = 0$, $Ax = 0$ punya solusi tak trivial dan $Ax = b$ harus dicek dengan OBE (Bab 3).
+- **Contoh $4 \times 4$:** pada matriks koefisien dengan $a_{23} = -8$, didapat $\det(MK) = 48 \ne 0$, artinya SPL homogennya hanya punya solusi trivial.
 
 ## Latihan
 
