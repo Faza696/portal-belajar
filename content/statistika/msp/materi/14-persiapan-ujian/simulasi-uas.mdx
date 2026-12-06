@@ -525,6 +525,203 @@ Tafsiran: setiap tambahan 1 jam belajar per minggu berasosiasi dengan kenaikan r
 
 **Jebakan Ujian.** Menafsirkan $b_0 = 47{,}9333$ sebagai "nilai mahasiswa yang tidak belajar sama sekali" adalah ekstrapolasi, karena $x = 0$ berada di luar rentang data 1 sampai 10 jam. Intersep di sini hanya jangkar matematis garis, bukan ramalan yang sah.
 
+### Paket C — Tantangan dan Jebakan Ujian: Kasus Gabungan, Cek Asumsi, Kesalahan Umum
+
+#### Soal C1 — Esai: Korelasi, Kausalitas, dan Makna R²
+
+**Soal.** Sebuah laporan menulis: "Korelasi antara belanja iklan dan penjualan adalah $r = 0{,}99$ dengan $R^2 = 0{,}98$, jadi belanja iklan terbukti menyebabkan penjualan naik." Nilai kebenaran kesimpulan tersebut dan jelaskan makna $R^2$ yang sah.
+
+**Kisi-kisi / Cara Cepat Pilih Uji.** Korelasi dan regresi mengukur asosiasi linear, bukan mekanisme sebab-akibat. $R^2$ adalah proporsi variasi $Y$ yang dijelaskan model linear $X$ pada data yang diamati.
+
+**Pembahasan.** Nilai $r = 0{,}99$ menyatakan titik-titik data nyaris membentuk garis lurus menaik. Nilai $R^2 = 0{,}98$ menyatakan 98% variasi penjualan pada data tersebut sejalan dengan variasi belanja iklan melalui garis regresi.
+
+Kedua angka tersebut tidak membuktikan arah sebab. Penjualan yang naik bisa saja mendorong perusahaan menambah iklan (sebab terbalik), atau keduanya digerakkan faktor ketiga seperti musim belanja dan promosi harga (perancu).
+
+Kesimpulan yang sah berbunyi: belanja iklan berasosiasi sangat kuat dan positif dengan penjualan pada data ini. Klaim sebab-akibat memerlukan desain percobaan terkendali atau pengendalian perancu, bukan sekadar garis regresi yang rapat.
+
+**Jebakan Ujian.** Membaca $R^2 = 0{,}98$ sebagai "98% penjualan disebabkan oleh iklan" adalah kesalahan tafsir klasik. Persentase pada $R^2$ adalah bagian variasi yang dijelaskan model, bukan bagian hasil yang disebabkan peubah penjelas.
+
+#### Soal C2 — Selang Kepercayaan t: Jebakan Memakai Z pada Sampel Kecil
+
+**Soal.** Skor kepuasan layanan dari sampel acak $n = 16$ pelanggan menghasilkan rataan $\bar{x} = 78{,}5$ dengan simpangan baku sampel $S = 6{,}0$; data diasumsikan normal dan $\sigma$ tidak diketahui. Susun selang kepercayaan 95% untuk rataan skor populasi $\mu$ dan jelaskan kenapa tabel $Z$ tidak boleh dipakai di sini.
+
+**Kisi-kisi / Cara Cepat Pilih Uji.** $\sigma$ tidak diketahui pada sampel kecil berarti selang memakai nilai kritis $t$ dengan derajat bebas $n - 1 = 15$. Tabel $Z$ akan menghasilkan selang yang terlalu sempit.
+
+**Pembahasan.** Langkah 1 — galat baku:
+
+$$
+\begin{aligned}
+S_{\bar{x}} &= \frac{S}{\sqrt{n}} = \frac{6{,}0}{\sqrt{16}} = \frac{6{,}0}{4} = 1{,}5000.
+\end{aligned}
+$$
+
+Langkah 2 — margin dengan nilai kritis $t_{0{,}025;\,15} = 2{,}1314$:
+
+$$
+\begin{aligned}
+\text{margin} &= 2{,}1314 \times 1{,}5000 = 3{,}1972.
+\end{aligned}
+$$
+
+Langkah 3 — batas selang:
+
+$$
+\begin{aligned}
+\text{batas bawah} &= 78{,}5 - 3{,}1972 = 75{,}3028,\\
+\text{batas atas} &= 78{,}5 + 3{,}1972 = 81{,}6972.
+\end{aligned}
+$$
+
+Selang kepercayaan 95% untuk $\mu$ adalah $(75{,}3028;\ 81{,}6972)$. Alasan $t$ wajib dipakai: penyebut galat baku mengandung $S$ yang berfluktuasi antar-sampel, dan sebaran $t$ membayar fluktuasi tersebut dengan ekor yang lebih tebal.
+
+**Jebakan Ujian.** Memakai $Z_{0{,}025} = 1{,}96$ menghasilkan margin $2{,}9400$ dan selang $(75{,}5600;\ 81{,}4400)$ yang terlihat lebih presisi. Selang tersebut semu: tingkat kepercayaan sebenarnya di bawah 95% karena ketidakpastian $S$ tidak dibayar.
+
+#### Soal C3 — Uji t Berpasangan: Skor Sebelum dan Sesudah Pelatihan
+
+**Soal.** Delapan karyawan mengikuti pelatihan dan dinilai sebelum serta sesudah pelatihan. Selisih skor $D = \text{sesudah} - \text{sebelum}$ untuk kedelapan karyawan adalah 2, 4, 1, 5, 3, 2, 4, 3. Pada taraf nyata $\alpha = 0{,}05$, ujilah dugaan bahwa pelatihan menaikkan rataan skor.
+
+**Kisi-kisi / Cara Cepat Pilih Uji.** Orang yang sama diukur dua kali berarti desain berpasangan: analisis berjalan pada satu sampel selisih $D$. Statistiknya adalah uji $t$ satu sampel atas $\bar{D}$ dengan derajat bebas $n - 1$.
+
+**Pembahasan.** Langkah 1 — hipotesis: $H_0: \mu_D \le 0$ melawan $H_1: \mu_D > 0$, dengan $\alpha = 0{,}05$ ekor kanan dan $n = 8$ pasangan.
+
+Langkah 2 — rataan dan simpangan baku selisih:
+
+$$
+\begin{aligned}
+\bar{D} &= \frac{2 + 4 + 1 + 5 + 3 + 2 + 4 + 3}{8} = \frac{24}{8} = 3{,}0000,\\
+S_D &= \sqrt{\frac{(2-3)^2 + (4-3)^2 + (1-3)^2 + (5-3)^2 + (3-3)^2 + (2-3)^2 + (4-3)^2 + (3-3)^2}{8 - 1}}\\
+&= \sqrt{\frac{1 + 1 + 4 + 4 + 0 + 1 + 1 + 0}{7}} = \sqrt{\frac{12}{7}} = 1{,}3093.
+\end{aligned}
+$$
+
+Langkah 3 — statistik uji:
+
+$$
+\begin{aligned}
+S_{\bar{D}} &= \frac{S_D}{\sqrt{n}} = \frac{1{,}3093}{\sqrt{8}} = 0{,}4629,\\
+t &= \frac{\bar{D} - 0}{S_{\bar{D}}} = \frac{3{,}0000}{0{,}4629} = 6{,}4807.
+\end{aligned}
+$$
+
+Langkah 4 — nilai kritis ekor kanan pada derajat bebas 7 adalah $t_{0{,}05;\,7} = 1{,}8946$ dengan nilai-$p \approx 0{,}0002$. Karena $6{,}4807 > 1{,}8946$, keputusan yang sah adalah **menolak $H_0$**.
+
+Langkah 5 — kesimpulan bisnis: pada taraf nyata 5%, terdapat cukup bukti bahwa pelatihan menaikkan rataan skor karyawan. Kenaikan rataan teramati adalah 3,0000 poin per karyawan.
+
+**Jebakan Ujian.** Memperlakukan skor sebelum dan sesudah sebagai dua sampel independen membuang informasi pasangan. Galat bakunya membengkak karena perbedaan kemampuan antar-karyawan ikut terhitung sebagai derau, dan uji yang seharusnya menolak bisa berubah menjadi gagal menolak.
+
+#### Soal C4 — Chi-Square dengan Frekuensi Harapan Kecil: Gabung Kategori Dulu
+
+**Soal.** Survei 108 responden mencatat merek kopi favorit (A, B, C) dan kelompok usia (muda, tua). Merek A dipilih 30 responden muda dan 20 responden tua; merek B dipilih 28 responden muda dan 22 responden tua; merek C dipilih 2 responden muda dan 6 responden tua. Pada taraf nyata $\alpha = 0{,}05$, ujilah apakah pilihan merek berhubungan dengan kelompok usia.
+
+**Kisi-kisi / Cara Cepat Pilih Uji.** Tabel kontingensi berarti uji chi-square independensi, tetapi syarat $E_{ij} \ge 5$ wajib diperiksa sebelum menghitung. Sel yang melanggar syarat digabung dengan kategori tetangganya dan derajat bebas disesuaikan.
+
+**Pembahasan.** Langkah 1 — hipotesis: $H_0$: pilihan merek dan kelompok usia saling bebas, melawan $H_1$: keduanya berhubungan. Total baris adalah A 50, B 50, C 8; total kolom adalah muda 60 dan tua 48.
+
+Langkah 2 — frekuensi harapan tabel awal:
+
+| Merek | Muda | Tua |
+|---|---:|---:|
+| A | 27,7778 | 22,2222 |
+| B | 27,7778 | 22,2222 |
+| C | 4,4444 | 3,5556 |
+
+Dua sel merek C berada di bawah 5, jadi aproksimasi chi-square pada tabel 3×2 tidak sah. Statistik $\chi^2 = 3{,}4290$ yang terhitung dari tabel tersebut tidak boleh dipakai untuk keputusan.
+
+Langkah 3 — gabung merek B dan C menjadi satu kategori "B atau C" (30 muda, 28 tua; total 58). Tabel baru 2×2 mempunyai frekuensi harapan 27,7778; 22,2222; 32,2222; dan 25,7778, seluruhnya memenuhi syarat.
+
+Langkah 4 — statistik uji tabel gabungan:
+
+$$
+\begin{aligned}
+\chi^2 &= \frac{(30-27{,}7778)^2}{27{,}7778} + \frac{(20-22{,}2222)^2}{22{,}2222} + \frac{(30-32{,}2222)^2}{32{,}2222} + \frac{(28-25{,}7778)^2}{25{,}7778}\\
+&= 0{,}1778 + 0{,}2222 + 0{,}1533 + 0{,}1916 = 0{,}7448.
+\end{aligned}
+$$
+
+Langkah 5 — derajat bebas $(2-1)(2-1) = 1$ memberi nilai kritis $\chi^2_{0{,}05;\,1} = 3{,}8415$ dengan nilai-$p \approx 0{,}3881$. Karena $0{,}7448 < 3{,}8415$, keputusan yang sah adalah **gagal menolak $H_0$**.
+
+Langkah 6 — kesimpulan bisnis: sesudah penggabungan yang sah, data tidak memberi bukti cukup bahwa pilihan merek berhubungan dengan kelompok usia. Segmentasi promosi berdasarkan usia belum didukung data survei ini.
+
+**Jebakan Ujian.** Tetap melaporkan keputusan dari tabel 3×2 awal adalah kesalahan prosedur, bukan sekadar kesalahan angka. Penggabungan kategori mengubah tabel dan derajat bebas, jadi seluruh perhitungan sesudahnya wajib memakai tabel gabungan.
+
+#### Soal C5 — ANOVA Ukuran Kelompok Tidak Sama: Rataan Keseluruhan Berbobot
+
+**Soal.** Produktivitas tiga shift kerja diamati dengan ukuran kelompok berbeda. Shift pagi ($n_1 = 4$): 42, 45, 44, 43. Shift siang ($n_2 = 5$): 38, 40, 39, 41, 37. Shift malam ($n_3 = 6$): 35, 36, 34, 37, 35, 36. Pada taraf nyata $\alpha = 0{,}05$, ujilah apakah rataan produktivitas ketiga shift sama, dan sebutkan pemeriksaan asumsi yang relevan.
+
+**Kisi-kisi / Cara Cepat Pilih Uji.** Satu faktor tiga taraf dengan $n$ tidak sama tetap ANOVA satu arah, tetapi rataan keseluruhan wajib berbobot menurut $n_i$. Rataan dari rataan kelompok hanya sah bila seluruh $n_i$ sama.
+
+**Pembahasan.** Langkah 1 — hipotesis: $H_0: \mu_1 = \mu_2 = \mu_3$, melawan $H_1$: minimal satu rataan berbeda. Rataan kelompok adalah $\bar{x}_1 = 43{,}5000$, $\bar{x}_2 = 39{,}0000$, dan $\bar{x}_3 = 35{,}5000$, dengan $N = 4 + 5 + 6 = 15$.
+
+Langkah 2 — rataan keseluruhan berbobot:
+
+$$
+\begin{aligned}
+\bar{\bar{x}} &= \frac{4(43{,}5000) + 5(39{,}0000) + 6(35{,}5000)}{15} = \frac{174 + 195 + 213}{15} = \frac{582}{15} = 38{,}8000.
+\end{aligned}
+$$
+
+Langkah 3 — jumlah kuadrat:
+
+$$
+\begin{aligned}
+SSB &= 4(43{,}5000 - 38{,}8000)^2 + 5(39{,}0000 - 38{,}8000)^2 + 6(35{,}5000 - 38{,}8000)^2\\
+&= 88{,}3600 + 0{,}2000 + 65{,}3400 = 153{,}9000,\\
+SSW &= 5{,}0000 + 10{,}0000 + 5{,}5000 = 20{,}5000,\\
+SST &= 153{,}9000 + 20{,}5000 = 174{,}4000.
+\end{aligned}
+$$
+
+Langkah 4 — kuadrat tengah dan statistik $F$:
+
+$$
+\begin{aligned}
+MSB &= \frac{153{,}9000}{3 - 1} = 76{,}9500,\\
+MSW &= \frac{20{,}5000}{15 - 3} = 1{,}7083,\\
+F &= \frac{76{,}9500}{1{,}7083} = 45{,}0439.
+\end{aligned}
+$$
+
+Langkah 5 — nilai kritis $F_{0{,}05;\,2;\,12} = 3{,}8853$ dengan nilai-$p < 0{,}001$. Karena $45{,}0439 > 3{,}8853$, keputusan yang sah adalah **menolak $H_0$**.
+
+Langkah 6 — cek asumsi dan kesimpulan: ragam sampel ketiga shift adalah $1{,}6667$, $2{,}5000$, dan $1{,}1000$; rasio terbesar terhadap terkecil sekitar 2,3 sehingga asumsi ragam sama masih wajar, dan normalitas tiap kelompok diasumsikan dari desain pengamatan. Kesimpulan bisnisnya: rataan produktivitas ketiga shift tidak semuanya sama, dengan shift malam terendah; penjadwalan dan supervisi shift malam layak ditinjau lebih dulu.
+
+**Jebakan Ujian.** Menghitung rataan keseluruhan sebagai $(43{,}5 + 39{,}0 + 35{,}5)/3 = 39{,}3333$ adalah keliru saat $n_i$ berbeda. Angka tersebut menggeser $SSB$ dan seluruh tabel ANOVA, jadi bobot $n_i$ wajib masuk sejak langkah pertama.
+
+#### Soal C6 — Regresi Square Feet: Membaca Slope dan Bahaya Ekstrapolasi
+
+**Soal.** Enam gerai ritel mencatat luas lantai $X$ dalam *square feet*: 1000, 1500, 2000, 2500, 3000, 3500 dan penjualan bulanan $Y$ dalam juta rupiah: 120, 165, 210, 260, 300, 355. Tentukan persamaan regresi, ramalkan penjualan gerai seluas 2800 *square feet*, hitung $r$ dan $R^2$, lalu nilai apakah ramalan untuk gerai seluas 10000 *square feet* dapat dipercaya.
+
+**Kisi-kisi / Cara Cepat Pilih Uji.** Regresi linear sederhana dengan $X$ bersatuan *square feet* mengikuti satuan resmi Bab 13. Slope dibaca per satu *square feet*, jadi terjemahkan juga per 100 *square feet* agar masuk akal bisnis.
+
+**Pembahasan.** Langkah 1 — rataan dan jumlah kuadrat simpangan: $\bar{x} = 2250{,}0000$, $\bar{y} = 235{,}0000$, $S_{xx} = 4375000{,}0000$, $S_{xy} = 407500{,}0000$, dan $S_{yy} = 38000{,}0000$.
+
+Langkah 2 — koefisien regresi:
+
+$$
+\begin{aligned}
+b_1 &= \frac{407500{,}0000}{4375000{,}0000} = 0{,}0931,\\
+b_0 &= 235{,}0000 - 0{,}0931(2250{,}0000) = 25{,}4286,\\
+\hat{y} &= 25{,}4286 + 0{,}0931x.
+\end{aligned}
+$$
+
+Langkah 3 — ramalan pada $x = 2800$: $\hat{y} = 25{,}4286 + 0{,}0931(2800) = 286{,}2286$ juta rupiah. Nilai $x = 2800$ berada di dalam rentang data 1000 sampai 3500, jadi ramalan ini adalah interpolasi yang sah.
+
+Langkah 4 — korelasi dan determinasi:
+
+$$
+\begin{aligned}
+r &= \frac{407500{,}0000}{\sqrt{4375000{,}0000 \times 38000{,}0000}} = 0{,}9994,\\
+R^2 &= (0{,}9994)^2 = 0{,}9988.
+\end{aligned}
+$$
+
+Tafsiran slope: setiap tambahan 1 *square feet* luas lantai berasosiasi dengan kenaikan rataan penjualan sekitar 0,0931 juta rupiah, atau sekitar 9,3100 juta rupiah per 100 *square feet*. Sebesar 99,88% variasi penjualan keenam gerai dijelaskan oleh hubungan linear dengan luas lantai.
+
+Langkah 5 — penilaian ekstrapolasi: garis memberi $\hat{y}(10000) = 956{,}8571$ juta rupiah, tetapi angka tersebut tidak dapat dipercaya. Nilai $x = 10000$ jauh di luar rentang pengamatan, dan pola linear pada gerai kecil belum tentu berlanjut pada gerai raksasa.
+
+**Jebakan Ujian.** Melaporkan ramalan 10000 *square feet* sebagai angka resmi adalah ekstrapolasi yang dilarang dalam pembahasan regresi. Jebakan kedua adalah membaca slope 0,0931 sebagai "pengaruhnya kecil" tanpa mengonversi satuan; per 100 *square feet* pengaruhnya adalah 9,3100 juta rupiah.
+
 ### Arsip Soal Asli UAS MSP 2025 — Soal 2: ANOVA Kelembaban Tanah
 
 Blok ini membahas soal asli dari arsip ujian, bukan soal karangan portal. Sumbernya adalah berkas `UAS MSP 2025.xlsx` lembar **Soal 2** (Departemen Statistika UNPAD) yang tersimpan di `research/msp/sumber/`.
