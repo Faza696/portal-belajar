@@ -3,6 +3,7 @@ import { BookOpen, Flame } from 'lucide-react';
 import { getUasChapters } from '@/config/curriculum';
 import { site } from '@/config/sites';
 import { ThemeButton } from './theme-button';
+import { ProfileAvatarButton } from './profile-avatar-button';
 
 export function SiteHeader({ variant = 'app' }: { variant?: 'app' | 'landing' }) {
   if (variant === 'landing') {
@@ -38,9 +39,12 @@ export function SiteHeader({ variant = 'app' }: { variant?: 'app' | 'landing' })
         {hasUas && <Link className="nav-uas" href="/uas"><Flame size={15} aria-hidden /> Fokus UAS</Link>}
         <Link href="/belajar">Belajar</Link>
         <Link href="/latihan">Latihan</Link>
-        <Link href="/leaderboard">Profil</Link>
-        <ThemeButton />
       </nav>
+      <div className="head-actions">
+        <ThemeButton />
+        <span className="nav-divider" aria-hidden="true" />
+        <ProfileAvatarButton />
+      </div>
     </div>
   </header>;
 }
