@@ -54,10 +54,10 @@ def verify() -> dict[str, str]:
     # Soal 003 (pg): CV = S/xbar * 100% = 10/50 -> 20.
     out["msp-14-02-003"] = "20"
 
-    # Soal 004 (isian): P(A)=0.4, P(B)=0.3, P(A dan B)=0.1 -> P(A atau B)=0.6.
-    p_union = Fraction(4, 10) + Fraction(3, 10) - Fraction(1, 10)
-    assert p_union == Fraction(6, 10)
-    out["msp-14-02-004"] = "0.6"
+    # Soal 004 (isian): P(A)=0.5, P(B)=0.4, P(A dan B)=0.2 -> P(A atau B)=0.7.
+    p_union = Fraction(5, 10) + Fraction(4, 10) - Fraction(2, 10)
+    assert p_union == Fraction(7, 10)
+    out["msp-14-02-004"] = "0.7"
 
     # Soal 005 (pg, Bayes): M1 60% cacat 2%, M2 40% cacat 5%.
     p_m2_given_defect = (0.4 * 0.05) / (0.6 * 0.02 + 0.4 * 0.05)
