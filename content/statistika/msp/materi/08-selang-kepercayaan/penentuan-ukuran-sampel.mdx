@@ -1,0 +1,427 @@
+---
+title: "Penentuan Ukuran Sampel"
+description: "Membalik rumus margin galat untuk menentukan ukuran sampel rataan dan proporsi sebelum data dikumpulkan, termasuk memilih nilai pilot atau nilai konservatif dan membulatkan selalu ke atas."
+matkul: msp
+bab: 8
+urutan: 5
+ujian: uas
+gratis: false
+sumber:
+  - "Chapter 7 (1)_merged.pdf hlm. 64–70, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+  - "Chapter08.ppt slide 27–33"
+  - "materi dan pengerjaan soal.pdf hlm. 1 (foto papan: rumus ukuran sampel proporsi, dibaca visual)"
+  - "docs/MSP_EXAM_BLUEPRINT.md §2.2 (estimasi selang kepercayaan sebagai fokus UAS)"
+prasyarat: ["selang-kepercayaan-rataan", "selang-proporsi-dan-ukuran-sampel"]
+estimasi_menit: 60
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah mempelajari halaman ini, kamu dapat menguasai lima keterampilan penting untuk ujian:
+
+- Menjelaskan margin galat $e$ sebagai setengah lebar selang yang ditetapkan sebagai target sebelum data dikumpulkan.
+- Menurunkan rumus **ukuran sampel untuk rataan** $n = (Z\sigma/e)^2$ dari margin galat $e = Z\sigma/\sqrt{n}$, termasuk cara menduga $\sigma$ dengan sampel pilot bila $\sigma$ tidak diketahui.
+- Menurunkan rumus **ukuran sampel untuk proporsi** $n = Z^2\pi(1-\pi)/e^2$, dan memilih antara nilai pilot dan nilai konservatif $\pi = 0{,}50$ dengan alasan yang benar.
+- Membulatkan ukuran sampel **selalu ke atas** dan membuktikan dengan margin tercapai kenapa pembulatan ke bawah menggagalkan target ketepatan.
+- Menjelaskan skala kuadratik $n \propto 1/e^2$: mengecilkan margin menjadi separuhnya menuntut sampel empat kali lipat.
+
+</TujuanBelajar>
+
+<Catatan judul="Peta Bab 8 dan posisi bab (Chapter 7 hlm. 64–70)">
+
+Subbab 8.1–8.4 membentuk selang kepercayaan dari data yang sudah terkumpul. Halaman ini membalik arah berpikir: margin galat $e$ ditetapkan lebih dulu, lalu ukuran sampel $n$ dipecahkan dari rumus margin — untuk rataan maupun proporsi. Foto papan dosen (hlm. 1) menulis rumus ukuran sampel proporsi $n = Z_{\alpha/2}^2\pi(1-\pi)/e^2$ berdampingan dengan rumus selang proporsi, dengan $e$ sebagai margin error. Isi halaman ini dipecah dari paruh kedua subbab 8.4 pada batch B-12 agar tiap subbab punya satu fokus yang utuh.
+
+**Tag posisi bab: Fokus Utama UAS.** Sesuai `docs/MSP_EXAM_BLUEPRINT.md` §2.2, estimasi selang kepercayaan adalah fokus utama UAS; penentuan ukuran sampel adalah alat perencanaan survei yang diujikan bersama estimasi, karena ia memakai margin galat yang sama dengan selang di 8.2 dan 8.4.
+
+</Catatan>
+
+## Prasyarat
+
+Pelajari [Selang kepercayaan rataan](selang-kepercayaan-rataan) dan [Proporsi satu populasi](selang-proporsi-dan-ukuran-sampel) terlebih dahulu.
+
+Ingat: dari 8.2 kamu membawa margin galat selang $Z$ untuk rataan, $e = Z_{\alpha/2}\sigma/\sqrt{n}$, beserta nilai kritis $Z$ (1,645 untuk 90%, 1,96 untuk 95%, 2,58 untuk 99%). Dari 8.4 kamu membawa margin galat selang proporsi, $e = Z_{\alpha/2}\sqrt{\pi(1-\pi)/n}$, dengan faktor keragaman $\pi(1-\pi)$ yang mencapai maksimum $0{,}25$ pada $\pi = 0{,}50$. Halaman ini membalik kedua rumus margin itu untuk mencari $n$ sebelum data dikumpulkan.
+
+## Gambaran dan intuisi
+
+Bayangkan kamu ingin menduga proporsi produk cacat dengan ketepatan $\pm 3\%$ pada kepercayaan 95%. Berapa banyak produk yang harus diperiksa? Terlalu sedikit, selangnya terlalu lebar untuk berguna; terlalu banyak, biaya pemeriksaan membengkak. Rumus ukuran sampel membalik rumus margin galat: margin yang ditargetkan ditetapkan, lalu $n$ dipecahkan dari persamaan itu. Karena $n$ muncul di dalam akar, hubungan antara $n$ dan margin bersifat kuadratik: mengecilkan margin menjadi separuhnya menuntut sampel empat kali lipat. Fakta terakhir ini adalah alasan kenapa ketepatan survei mahal, dan kenapa pilihan nilai pilot atau nilai konservatif pada rumus proporsi berdampak besar pada biaya.
+
+<BahasaGampang judul="Rumus ukuran sampel adalah rumus selang yang dibaca terbalik">
+
+Margin galat $e$ adalah setengah lebar selang yang kamu izinkan. Pada rumus rataan, $e = Z\sigma/\sqrt{n}$ dipecahkan untuk $n$ menjadi $n = (Z\sigma/e)^2$. Pada rumus proporsi, $e = Z\sqrt{\pi(1-\pi)/n}$ dipecahkan menjadi $n = Z^2\pi(1-\pi)/e^2$. Keduanya berkata hal yang sama: $n$ sebanding dengan kuadrat nilai kritis dan kuadrat keragaman, serta berbanding terbalik dengan kuadrat margin yang ditoleransi. Menuntut margin dua kali lebih ketat berarti membayar sampel empat kali lebih besar, pada tingkat kepercayaan dan keragaman yang sama.
+
+</BahasaGampang>
+
+<AlurVisual
+  judul="Alur Cepat Penentuan Ukuran Sampel"
+  langkah={[
+    { label: "1. Target", judul: "Tetapkan e dan kepercayaan", ringkas: "Margin yang ditoleransi dan tingkat kepercayaan menentukan nilai kritis Z sebelum data dikumpulkan.", warna: "sky" },
+    { label: "2. Keragaman", judul: "Duga sigma atau pi", ringkas: "Pakai nilai yang diketahui, sampel pilot, atau nilai konservatif pi = 0,50 untuk proporsi.", warna: "teal" },
+    { label: "3. Balik Rumusnya", judul: "n dari margin e", ringkas: "Pecahkan n dari rumus margin, lalu bulatkan selalu ke atas dan periksa margin tercapainya.", warna: "emerald" },
+  ]}
+/>
+
+## Definisi formal
+
+<Definisi judul="Margin galat dan penentuan ukuran sampel">
+
+Merujuk pada hlm. 64, **ukuran sampel yang diperlukan** dapat dicari untuk mencapai **margin galat** (*margin of error*) $e$ yang diinginkan pada tingkat kepercayaan $(1-\alpha)$ tertentu. Margin galat juga disebut **galat penarikan sampel** (*sampling error*): ia adalah besarnya ketidaktepatan pendugaan parameter populasi, yaitu bilangan yang ditambahkan dan dikurangkan pada penduga titik untuk membentuk selang kepercayaan. Jadi $e$ bukan besaran baru; ia adalah margin galat yang sudah kamu kenal dari halaman sebelumnya, hanya saja sekarang nilainya ditetapkan lebih dulu sebagai target dan $n$ yang dipecahkan.
+
+Untuk **rataan**, penentuan ukuran sampel memerlukan tiga hal (hlm. 65): tingkat kepercayaan yang diinginkan $(1-\alpha)$ yang menentukan nilai kritis $Z$, galat penarikan sampel yang dapat diterima $e$, dan simpangan baku $\sigma$. Dari hubungan $e = Z\sigma/\sqrt{n}$, penyelesaian untuk $n$ memberi:
+
+$$n = \left(\frac{Z\sigma}{e}\right)^2.$$
+
+Bila $\sigma$ tidak diketahui, $\sigma$ dapat diduga saat memakai rumus ini (hlm. 67): pakailah nilai $\sigma$ yang diharapkan **paling tidak sebesar** $\sigma$ sebenarnya, atau ambil sampel pilot dan duga $\sigma$ dengan simpangan baku sampel $S$.
+
+Untuk **proporsi**, penentuan ukuran sampel memerlukan tiga hal (hlm. 68): tingkat kepercayaan yang diinginkan $(1-\alpha)$ yang menentukan nilai kritis $Z$, galat penarikan sampel yang dapat diterima $e$, dan proporsi "sukses" sebenarnya $\pi$. Nilai $\pi$ dapat diduga dengan sampel pilot bila perlu, **atau secara konservatif dipakai $\pi = 0{,}50$**. Dari hubungan $e = Z\sqrt{\pi(1-\pi)/n}$, penyelesaian untuk $n$ memberi:
+
+$$n = \frac{Z^2\,\pi(1-\pi)}{e^2}.$$
+
+Nilai hasil kedua rumus hampir selalu bukan bilangan bulat. Karena $n$ adalah banyaknya pengamatan, hasil itu **selalu dibulatkan ke atas** ke bilangan bulat berikutnya; pembulatan ke bawah atau ke terdekat menyisakan margin tercapai yang lebih besar daripada target $e$, seperti dibuktikan secara numerik pada Contoh 2 dan 3.
+
+</Definisi>
+
+<KamusSimbol judul="Simbol-simbol kunci pada penentuan ukuran sampel">
+
+<TabelGeser judul="Daftar simbol penentuan ukuran sampel">
+
+| Simbol | Arti dalam bahasa biasa | Contoh angka |
+| --- | --- | --- |
+| $e$ | Margin galat yang ditargetkan (*sampling error*) | $0{,}03$ untuk $\pm 3\%$ (Contoh 3) |
+| $1 - \alpha$ | Tingkat kepercayaan selang | $0{,}95$ untuk selang 95% |
+| $Z_{\alpha/2}$ | Nilai kritis normal baku | $1{,}96$ untuk 95%, $1{,}645$ untuk 90% |
+| $\sigma$ | Simpangan baku populasi (rumus rataan) | $45$ (Contoh 2) |
+| $S$ | Simpangan baku sampel pilot, penduga $\sigma$ | Dipakai bila $\sigma$ tidak diketahui |
+| $\pi$ | Proporsi populasi yang diduga (parameter) | $0{,}12$ dari pilot (Contoh 3) |
+| $p$ | Proporsi sampel pilot, penduga $\pi$ | $0{,}12$ (Contoh 3) |
+| $n$ | Ukuran sampel yang diperlukan | $220$ (Contoh 2), $2401$ (Contoh 3) |
+
+</TabelGeser>
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Ukuran sampel untuk rataan dari margin galat" latex={'n = \\left(\\frac{Z_{\\alpha/2}\\,\\sigma}{e}\\right)^2'}>
+
+Rumus ini adalah rumus margin selang rataan yang dipecahkan untuk $n$. Mulai dari margin galat selang $Z$ untuk rataan, $e = Z_{\alpha/2}\,\sigma/\sqrt{n}$. Kalikan kedua ruas dengan $\sqrt{n}$ dan bagi dengan $e$ untuk memperoleh $\sqrt{n} = Z_{\alpha/2}\sigma/e$, lalu kuadratkan kedua ruas untuk memperoleh $n = (Z_{\alpha/2}\sigma/e)^2$. Bacaan lisan rumus ini: ukuran sampel membesar sebanding kuadrat keragaman populasi dan kuadrat nilai kritis, serta mengecil sebanding kuadrat margin yang ditoleransi. Menggandakan $\sigma$ melipatgandakan $n$ menjadi empat kali; mengecilkan $e$ menjadi separuhnya juga melipatgandakan $n$ menjadi empat kali. Bila $\sigma$ tidak diketahui, $\sigma$ pada rumus ini diganti dengan dugaan yang tidak lebih kecil dari $\sigma$ sebenarnya, misalnya $S$ dari sampel pilot (hlm. 67), agar $n$ yang diperoleh tidak kurang dari yang dibutuhkan.
+
+</Rumus>
+
+<Rumus judul="Ukuran sampel untuk proporsi dari margin galat" latex={'n = \\frac{Z_{\\alpha/2}^2\\,\\pi(1-\\pi)}{e^2}'}>
+
+Rumus ini adalah rumus margin selang proporsi yang dipecahkan untuk $n$. Mulai dari margin galat selang proporsi, $e = Z_{\alpha/2}\sqrt{\pi(1-\pi)/n}$. Kuadratkan kedua ruas menjadi $e^2 = Z_{\alpha/2}^2\,\pi(1-\pi)/n$, lalu selesaikan untuk $n$ menjadi $n = Z_{\alpha/2}^2\,\pi(1-\pi)/e^2$. Faktor $\pi(1-\pi)$ adalah parabola yang mencapai maksimum $0{,}25$ pada $\pi = 0{,}50$; itulah alasan nilai $\pi = 0{,}50$ disebut **konservatif**: ia memberi $n$ terbesar yang mungkin untuk $e$ dan kepercayaan yang sama, sehingga margin target tercapai berapa pun $\pi$ sebenarnya (hlm. 68). Bila sampel pilot memberi dugaan $\pi$ yang dapat dipercaya, misalnya $p = 0{,}12$, faktornya hanya $0{,}12 \times 0{,}88 = 0{,}1056$ dan $n$ yang dibutuhkan jauh lebih kecil, tetapi jaminan marginnya sekarang bergantung pada ketepatan dugaan pilot itu.
+
+</Rumus>
+
+<KapanDipakai judul="Kapan memakai pilot dan kapan memakai nilai konservatif 0,50">
+
+Sinyal penentunya adalah **ada tidaknya dugaan awal yang dapat dipercaya tentang $\pi$ (atau $\sigma$)**. Pakai **nilai pilot** bila soal memberi hasil sampel pendahuluan, misalnya "sampel pilot menghasilkan $p = 0{,}12$", dan pilot itu cukup besar untuk dipercaya; $n$ yang diperoleh adalah $n$ terkecil yang mencapai target **bila** dugaan pilot itu tepat. Pakai **nilai konservatif $\pi = 0{,}50$** bila tidak ada pilot, atau pilotnya terlalu kecil untuk dipercaya, atau soal menuntut jaminan margin tercapai untuk semua kemungkinan $\pi$; harganya adalah $n$ yang lebih besar, sampai $0{,}25/0{,}1056 \approx 2{,}37$ kali $n$ pilot pada Contoh 3. Untuk rataan, padanannya adalah memakai $\sigma$ yang diharapkan paling tidak sebesar $\sigma$ sebenarnya (hlm. 67): dugaan $\sigma$ yang terlalu kecil menghasilkan $n$ yang terlalu kecil dan margin yang meleset dari target. Pada kedua rumus, $e$ untuk proporsi selalu ditulis sebagai proporsi ($0{,}03$ untuk $\pm 3\%$), bukan sebagai persen ($3$).
+
+</KapanDipakai>
+
+<Catatan judul="Cara Excel untuk ukuran sampel">
+
+Buku sumber adalah buku berbasis Excel, walaupun ekstrak slide untuk bab ini tidak mencetak rumus selnya. Fungsi Excel yang setara dan terverifikasi terhadap angka sumber adalah: `NORM.S.INV(1-alfa/2)` untuk $Z_{\alpha/2}$, serta `ROUNDUP` (atau `CEILING.MATH`) untuk membulatkan ukuran sampel ke atas, misalnya `=ROUNDUP((1,645*45/5)^2;0)` menghasilkan $220$ dan `=ROUNDUP(1,96^2*0,5*0,5/0,03^2;0)` menghasilkan $1068$.
+
+</Catatan>
+
+## Prosedur langkah demi langkah
+
+**Prosedur — ukuran sampel dari margin galat yang ditargetkan:**
+
+1. **Tetapkan tiga masukan.** Tulis tingkat kepercayaan $1 - \alpha$ (yang menentukan $Z_{\alpha/2}$), margin galat yang dapat diterima $e$, dan keragaman awalnya: $\sigma$ untuk rataan atau $\pi$ untuk proporsi (hlm. 65 dan 68).
+2. **Duga keragaman awal bila belum diketahui.** Untuk rataan, pakai $\sigma$ yang diharapkan paling tidak sebesar $\sigma$ sebenarnya atau $S$ dari sampel pilot (hlm. 67). Untuk proporsi, pakai $p$ dari sampel pilot atau nilai konservatif $\pi = 0{,}50$ (hlm. 68). Nyatakan pilihanmu dan alasannya.
+3. **Tulis $e$ dalam satuan yang benar.** Untuk proporsi, $e$ adalah proporsi ($0{,}03$ untuk $\pm 3\%$), bukan persen ($3$). Untuk rataan, $e$ memakai satuan data asal.
+4. **Substitusikan ke rumus $n$.** Untuk rataan, $n = (Z_{\alpha/2}\sigma/e)^2$; untuk proporsi, $n = Z_{\alpha/2}^2\,\pi(1-\pi)/e^2$. Tulis substitusinya lengkap sampai hasil desimalnya.
+5. **Bulatkan selalu ke atas.** Ukuran sampel adalah bilangan bulat berikutnya di atas hasil desimal itu, berapa pun kecilnya bagian desimalnya. Jangan membulatkan ke bawah dan jangan membulatkan ke terdekat.
+6. **Periksa margin tercapai.** Hitung kembali margin pada $n$ hasil pembulatan dan pada $n - 1$; margin pada $n$ harus tidak melebihi $e$, sedangkan margin pada $n - 1$ harus melebihi $e$. Pemeriksaan ini membuktikan pembulatan ke atas memang diperlukan.
+
+## Contoh soal
+
+<Gambar
+  src="/materi-berbayar/msp/ukuran-sampel-vs-margin.png"
+  alt="Kurva ukuran sampel melawan margin galat untuk proporsi pilot dan konservatif serta untuk rataan sigma 45"
+  width={1680}
+  height={736}
+  caption="Contoh 2 dan 3: panel kiri memperlihatkan n proporsi pada kepercayaan 95% untuk pilot 0,12 melawan konservatif 0,50, dengan titik 451 dan 1068 pada e = 0,03 serta 1015 dan 2401 pada e = 0,02. Panel kanan adalah n rataan untuk sigma = 45 pada kepercayaan 90%, dengan titik e = 5 menuju n = 220."
+/>
+
+<Contoh judul="Ukuran sampel rataan: sigma 20, margin 4, kepercayaan 95 persen" tingkat="mudah" id="ex-msp-08-05-001" hasil="97" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+*Sumber: Adaptasi (pola contoh penentuan ukuran sampel untuk rataan hlm. 65–66 dengan angka yang bersih untuk latihan pertama).*
+
+**Diketahui.** Simpangan baku populasi diketahui $\sigma = 20$. Rataan populasi ingin diduga dengan ketepatan $\pm 4$ pada kepercayaan 95%.
+
+**Ditanya.** Berapa ukuran sampel yang diperlukan?
+
+</Langkah>
+<Langkah judul="Langkah 1 · Tiga masukan dan substitusi">
+
+**Langkah 1 (tiga masukan).** Tingkat kepercayaan 95% menentukan nilai kritis $Z_{0{,}025} = 1{,}96$. Margin yang dapat diterima adalah $e = 4$, dalam satuan data asal. Simpangan bakunya $\sigma = 20$.
+
+**Langkah 2 (keragaman awal).** $\sigma$ sudah diketahui, jadi tidak diperlukan sampel pilot pada contoh ini.
+
+**Langkah 3–4 (substitusi).** Ukuran sampel untuk rataan adalah:
+
+$$
+\begin{aligned}
+n &= \left(\frac{Z\sigma}{e}\right)^2 = \left(\frac{1{,}96 \times 20}{4}\right)^2 \\
+  &= \left(\frac{39{,}2}{4}\right)^2 = (9{,}8)^2 = 96{,}04.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Pembulatan ke atas dan pemeriksaan margin">
+
+**Langkah 5 (bulatkan ke atas).** Hasil $96{,}04$ dibulatkan **ke atas** menjadi:
+
+$$
+n = \boxed{97}.
+$$
+
+**Langkah 6 (periksa margin tercapai).** Margin pada $n = 97$ adalah $e = 1{,}96 \times 20/\sqrt{97} \approx 3{,}98$, tidak melebihi target 4. Margin pada $n = 96$ adalah $1{,}96 \times 20/\sqrt{96} \approx 4{,}0008$, yang **melebihi** target 4 walaupun hanya pada desimal keempat. Jadi $n = 96$ gagal memenuhi ketepatan $\pm 4$ yang dituntut; inilah alasan pembulatan ukuran sampel tidak pernah ke bawah dan tidak pernah ke terdekat.
+
+**Jawaban akhir.** Ukuran sampel yang diperlukan adalah $\mathbf{97}$ pengamatan.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Ukuran sampel rataan: sigma 45, margin 5, kepercayaan 90 persen" tingkat="sedang" id="ex-msp-08-05-002" hasil="220" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+*Sumber: Chapter 7 (1)_merged.pdf hlm. 66 (contoh penentuan ukuran sampel untuk rataan).*
+
+**Diketahui.** Simpangan baku populasi diketahui $\sigma = 45$. Rataan populasi ingin diduga dengan ketepatan $\pm 5$ pada kepercayaan 90%.
+
+**Ditanya.** Berapa ukuran sampel yang diperlukan?
+
+</Langkah>
+<Langkah judul="Langkah 1 · Tiga masukan dan substitusi">
+
+**Langkah 1 (tiga masukan).** Tingkat kepercayaan 90% menentukan nilai kritis $Z_{0{,}05} = 1{,}645$ (hlm. 65 dan tabel nilai kritis pada 8.2). Margin yang dapat diterima adalah $e = 5$, dalam satuan data asal. Simpangan bakunya $\sigma = 45$.
+
+**Langkah 2 (keragaman awal).** $\sigma$ sudah diketahui, jadi tidak diperlukan sampel pilot pada contoh ini. Bila $\sigma$ tidak diketahui, $\sigma$ pada rumus diganti dugaan yang tidak lebih kecil dari $\sigma$ sebenarnya, misalnya $S$ dari sampel pilot (hlm. 67).
+
+**Langkah 3–4 (substitusi).** Ukuran sampel untuk rataan adalah:
+
+$$
+\begin{aligned}
+n &= \left(\frac{Z\sigma}{e}\right)^2 = \left(\frac{1{,}645 \times 45}{5}\right)^2 \\
+  &= \left(\frac{74{,}025}{5}\right)^2 = (14{,}805)^2 = 219{,}19.
+\end{aligned}
+$$
+
+Hasil $219{,}19$ sama dengan angka pada hlm. 66. Nilai kritis eksak dari scipy, $1{,}6449$, memberi $219{,}15$; selisih pembulatan tabel ini tidak mengubah bilangan bulat berikutnya.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Pembulatan ke atas dan pemeriksaan margin">
+
+**Langkah 5 (bulatkan ke atas).** Ukuran sampel harus bilangan bulat dan margin target harus tercapai, sehingga $219{,}19$ dibulatkan **ke atas** menjadi:
+
+$$
+n = \boxed{220}.
+$$
+
+**Langkah 6 (periksa margin tercapai).** Margin pada $n = 220$ adalah $e = 1{,}645 \times 45/\sqrt{220} \approx 4{,}99$, tidak melebihi target 5. Margin pada $n = 219$ adalah $1{,}645 \times 45/\sqrt{219} \approx 5{,}00$ lebih tepatnya $5{,}0017$ dengan nilai kritis eksak, yang **melebihi** target 5. Jadi $n = 219$ gagal memenuhi ketepatan $\pm 5$ yang dituntut, walaupun hanya meleset pada desimal ketiga; inilah alasan pembulatan ukuran sampel tidak pernah ke bawah dan tidak pernah ke terdekat.
+
+**Jawaban akhir.** Ukuran sampel yang diperlukan adalah $\mathbf{220}$ pengamatan, persis kesimpulan hlm. 66.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Ukuran sampel proporsi cacat: pilot melawan konservatif pada margin 2 persen" tingkat="ujian" id="ex-msp-08-05-003" hasil="2401" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+*Sumber: Adaptasi (pola contoh hlm. 68–70 dengan margin diperketat menjadi $\pm 2\%$ untuk melatih keputusan pilot melawan konservatif).*
+
+**Diketahui.** Proporsi cacat sebenarnya dalam populasi besar ingin diduga dengan ketepatan $\pm 2\%$ pada kepercayaan 95%. Sampel pilot menghasilkan $p = 0{,}12$, tetapi pilot itu kecil sehingga ketepatannya diragukan.
+
+**Ditanya.** (a) Hitung $n$ dengan nilai pilot $0{,}12$! (b) Hitung $n$ dengan nilai konservatif $\pi = 0{,}50$! (c) Putuskan $n$ mana yang harus dipakai bila margin $\pm 2\%$ harus terjamin, dan jelaskan risikonya bila $n$ pilot tetap dipakai!
+
+</Langkah>
+<Langkah judul="Langkah 1 · Masukan dan perhitungan pilot">
+
+**Langkah 1 (tiga masukan).** Kepercayaan 95% menentukan $Z_{0{,}025} = 1{,}96$. Margin yang dapat diterima adalah $e = 0{,}02$ sebagai proporsi, bukan 2 sebagai persen. Keragaman awalnya adalah $\pi$ yang belum diketahui, dengan dua calon nilai: pilot $0{,}12$ dan konservatif $0{,}50$ (hlm. 68).
+
+**Langkah 2–4 (bagian a, nilai pilot).** Dengan $\pi$ diduga $0{,}12$, faktor keragamannya adalah $0{,}12 \times 0{,}88 = 0{,}1056$, sehingga:
+
+$$
+\begin{aligned}
+n &= \frac{Z^2\,\pi(1-\pi)}{e^2} = \frac{(1{,}96)^2 \times 0{,}12 \times 0{,}88}{(0{,}02)^2} \\
+  &= \frac{3{,}8416 \times 0{,}1056}{0{,}0004} = \frac{0{,}4057}{0{,}0004} = 1014{,}18.
+\end{aligned}
+$$
+
+**Langkah 5 (bulatkan ke atas).** Hasil $1014{,}18$ dibulatkan ke atas menjadi $n = 1015$. Sebagai pembanding, pada margin sumber $\pm 3\%$ perhitungan yang sama memberi $450{,}74 \to 451$ (hlm. 70); memperketat margin dari $0{,}03$ menjadi $0{,}02$ melipatgandakan $n$ mentah dengan faktor $(0{,}03/0{,}02)^2 = 2{,}25$, persis sifat $n \propto 1/e^2$ pada panel kiri gambar ukuran sampel.
+
+</Langkah>
+<Langkah judul="Langkah 2 · Perhitungan konservatif dan keputusan">
+
+**Bagian b (nilai konservatif).** Dengan $\pi = 0{,}50$, faktor keragamannya mencapai maksimum $0{,}50 \times 0{,}50 = 0{,}25$, sehingga:
+
+$$
+\begin{aligned}
+n &= \frac{(1{,}96)^2 \times 0{,}50 \times 0{,}50}{(0{,}02)^2} \\
+  &= \frac{3{,}8416 \times 0{,}25}{0{,}0004} = \frac{0{,}9604}{0{,}0004} = 2401{,}00.
+\end{aligned}
+$$
+
+Hasil itu sudah bulat, sehingga $n = \boxed{2401}$. Pada margin sumber $\pm 3\%$, nilai konservatif yang sama memberi $1067{,}11 \to 1068$. Perbandingan kedua jawaban pada $e = 0{,}02$ adalah $2401/1015 \approx 2{,}37$, sama dengan perbandingan faktor keragamannya $0{,}25/0{,}1056 \approx 2{,}37$.
+
+**Bagian c (keputusan dan risiko).** Bila margin $\pm 2\%$ harus **terjamin** tercapai berapa pun $\pi$ sebenarnya, yang dipakai adalah $n = 2401$, karena $\pi = 0{,}50$ memberi $n$ terbesar yang mungkin untuk $e$ dan kepercayaan ini; untuk setiap $\pi$ lain, $n$ yang dibutuhkan lebih kecil. Risiko memakai $n = 1015$ dari pilot adalah jaminan itu hilang: seandainya $\pi$ sebenarnya ternyata $0{,}50$, margin yang tercapai pada $n = 1015$ adalah $1{,}96\sqrt{0{,}25/1015} \approx 0{,}0308$, jauh di atas target $0{,}02$. Jadi $n$ pilot hanya sah bila dugaan pilot $0{,}12$ memang dapat dipercaya; karena soal menyatakan pilotnya kecil dan diragukan, keputusan yang benar adalah nilai konservatif.
+
+**Langkah 6 (periksa margin tercapai).** Pada $n = 2401$ dengan $\pi = 0{,}50$, marginnya $1{,}96\sqrt{0{,}25/2401} = 0{,}02$ tepat pada target (dengan nilai kritis eksak, $0{,}01999$), sedangkan pada $n = 2400$ marginnya sedikit di atas $0{,}02$. Pada $n = 1015$ dengan $\pi = 0{,}12$, marginnya $1{,}96\sqrt{0{,}1056/1015} \approx 0{,}01999$, juga tepat pada target **bila** $\pi$ memang $0{,}12$.
+
+**Jawaban akhir.** Dengan pilot $0{,}12$ diperlukan $1015$ pengamatan; dengan nilai konservatif $0{,}50$ diperlukan $\mathbf{2401}$ pengamatan, dan nilai konservatif itulah yang harus dipakai bila margin $\pm 2\%$ harus terjamin.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Membulatkan ukuran sampel ke bawah atau ke terdekat.** Hasil rumus $219{,}19$ dibulatkan menjadi $219$ karena "lebih dekat", atau dibiarkan sebagai $219{,}19$ pengamatan.
+
+</Salah>
+<Benar>
+
+**Ukuran sampel selalu dibulatkan ke atas.** Pada Contoh 2, margin pada $n = 219$ adalah $5{,}0017$, melebihi target $e = 5$, sedangkan margin pada $n = 220$ adalah $4{,}9903$, memenuhi target. Pembulatan ke bawah menyerahkan ketepatan yang dijanjikan, dan $n$ desimal tidak punya arti sebagai banyaknya pengamatan. Aturan yang sama berlaku pada Contoh 3: $1014{,}18$ menjadi $1015$ dan $450{,}74$ menjadi $451$ (hlm. 70), bukan $1014$ atau $450$.
+
+</Benar>
+
+<Salah>
+
+**Memasukkan $e$ sebagai persen pada rumus proporsi.** Untuk target $\pm 3\%$ dipakai $e = 3$ pada $n = Z^2\pi(1-\pi)/e^2$, menghasilkan $n$ yang sangat kecil dan tampak "murah".
+
+</Salah>
+<Benar>
+
+**$e$ pada rumus proporsi adalah proporsi, bukan persen.** Target $\pm 3\%$ berarti $e = 0{,}03$ (hlm. 70 menulis $e = .03$ secara eksplisit). Memakai $e = 3$ memberi $n = 3{,}8416 \times 0{,}25/9 \approx 0{,}11$, yang dibulatkan ke atas menjadi 1 pengamatan: hasil yang absurd dan tanda pasti satuan $e$ tertukar. Periksa selalu: $e$ untuk proporsi berada di antara 0 dan 1, sedangkan $e$ untuk rataan memakai satuan data asal (pada Contoh 2, $e = 5$ dalam satuan $X$).
+
+</Benar>
+
+<Salah>
+
+**Membaca $\pi = 0{,}50$ sebagai tebakan bahwa proporsinya 50%.** Nilai konservatif ditolak karena "tidak ada alasan proporsi cacatnya 50%", lalu diganti tebakan lain yang lebih kecil tanpa pilot.
+
+</Salah>
+<Benar>
+
+**$\pi = 0{,}50$ adalah maksimum faktor keragaman, bukan tebakan.** Faktor $\pi(1-\pi)$ adalah parabola dengan puncak $0{,}25$ pada $\pi = 0{,}50$; memakai nilai itu memberi $n$ terbesar yang mungkin untuk $e$ dan kepercayaan yang sama, sehingga margin target tercapai untuk **semua** nilai $\pi$ (hlm. 68). Ia dipakai justru ketika tidak ada dugaan pilot yang dapat dipercaya, seperti pada Contoh 3, dan harganya adalah $n$ yang lebih besar ($2401$ melawan $1015$). Menggantinya dengan tebakan kecil tanpa dasar pilot menghilangkan jaminan margin itu.
+
+</Benar>
+
+<Salah>
+
+**Mengira margin separuh cukup dibayar sampel dua kali lipat.** Untuk memperketat ketepatan dari $\pm 4\%$ menjadi $\pm 2\%$, ukuran sampel digandakan saja dari hasil sebelumnya.
+
+</Salah>
+<Benar>
+
+**$n$ berskala kuadratik terhadap margin: $n \propto 1/e^2$.** Mengecilkan $e$ menjadi separuhnya melipatgandakan $n$ menjadi **empat** kali, bukan dua kali. Pada Contoh 3, memperketat margin dari $0{,}03$ menjadi $0{,}02$ saja (bukan separuhnya) sudah melipatgandakan $n$ mentah dengan faktor $(0{,}03/0{,}02)^2 = 2{,}25$. Inilah alasan ketepatan survei mahal: setiap tuntutan margin yang lebih ketat dibayar secara kuadratik.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Ukuran sampel rataan:** dari $e = Z_{\alpha/2}\sigma/\sqrt{n}$ diperoleh $n = (Z_{\alpha/2}\sigma/e)^2$. Bila $\sigma$ tidak diketahui, pakai dugaan yang tidak lebih kecil dari $\sigma$ sebenarnya atau $S$ dari sampel pilot. Contoh sumber: $\sigma = 45$, $e = 5$, 90% memberi $219{,}19 \to 220$.
+- **Ukuran sampel proporsi:** dari $e = Z_{\alpha/2}\sqrt{\pi(1-\pi)/n}$ diperoleh $n = Z_{\alpha/2}^2\,\pi(1-\pi)/e^2$. Nilai $\pi$ diduga dari pilot atau secara konservatif diambil $0{,}50$, yaitu maksimum $\pi(1-\pi)$. Contoh sumber pada $e = 0{,}03$, 95%: pilot $0{,}12$ memberi $450{,}74 \to 451$, konservatif $0{,}50$ memberi $1067{,}11 \to 1068$.
+- **Pembulatan dan skala:** $n$ selalu dibulatkan ke atas, karena $n - 1$ menyisakan margin di atas target. Kedua rumus berskala $n \propto 1/e^2$: mengecilkan margin menjadi separuhnya melipatgandakan $n$ menjadi empat kali, dan menaikkan kepercayaan atau keragaman juga menaikkan $n$ secara kuadratik.
+- **Tag posisi bab: Fokus Utama UAS** — rumus ukuran sampel adalah alat perencanaan survei yang diujikan bersama estimasi UAS, dan margin $e$ yang ditargetkan di sini adalah margin yang sama dengan setengah lebar selang di 8.2 dan 8.4.
+
+</Ringkasan>
+
+<CekPaham
+  judul="Cek cepat: kenapa pilot yang salah bisa menggagalkan margin?"
+  pertanyaan="Sebuah tim memakai n = 451 dari pilot p = 0,12 untuk target margin ±3% pada kepercayaan 95%, padahal proporsi sebenarnya ternyata 0,50. Berapa margin yang sebenarnya tercapai pada n = 451 itu, dan n berapa yang seharusnya dipakai agar margin ±3% terjamin untuk semua pi?"
+  jawaban="Margin tercapai pada n = 451 dengan pi = 0,50 adalah 1,96 akar(0,25/451) = 0,0461, yaitu ±4,61 persen poin, jauh di atas target ±3 persen poin. Pilot yang meleset membuat n terlalu kecil karena faktor keragaman sebenarnya 0,25 lebih besar daripada faktor pilot 0,1056. Agar margin ±3% terjamin untuk semua pi, dipakai nilai konservatif pi = 0,50 yang memberi n = 1068, seperti pada perhitungan sumber e = 0,03."
+/>
+
+## Latihan
+
+<Latihan bab="08-selang-kepercayaan" subbab="penentuan-ukuran-sampel" />
+
+Latihan berikut meniru gaya soal dosen menurut `docs/MSP_EXAM_BLUEPRINT.md`: **Bagian I** menguji alasan dan interpretasi bisnis (esai), **Bagian II** adalah studi kasus hitungan bertahap. Kerjakan dulu sendiri, lalu buka kunci pembahasannya.
+
+<Contoh judul="Bagian I · Kenapa margin separuh menuntut sampel empat kali lipat" tingkat="ujian" id="ex-msp-08-05-004" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Rumus ukuran sampel rataan adalah $n = (Z_{\alpha/2}\sigma/e)^2$ dan untuk proporsi $n = Z_{\alpha/2}^2\,\pi(1-\pi)/e^2$ (hlm. 65 dan 68). Sebuah perusahaan ingin memperketat ketepatan dugaan proporsi cacatnya dari $\pm 4\%$ menjadi $\pm 2\%$ pada kepercayaan yang sama, dan manajernya mengira cukup menggandakan ukuran sampel.
+
+**Ditanya.** Jelaskan (a) mengapa mengecilkan margin menjadi separuhnya menuntut sampel empat kali lipat, bukan dua kali lipat, dan (b) apa yang terjadi pada margin tercapai bila perusahaan hanya menggandakan $n$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Bagian (a) dijawab dari struktur rumus: $e$ berada di penyebut dan dikuadratkan, karena $n$ muncul di dalam akar pada rumus margin asalnya. Bagian (b) dijawab dengan membalik hubungan itu: margin tercapai mengecil sebanding $1/\sqrt{n}$, sehingga menggandakan $n$ hanya mengecilkan margin dengan faktor $\sqrt{2}$.
+
+</Langkah>
+<Langkah judul="Jawab · Kuadrat di penyebut dan akar pada margin tercapai">
+
+(a) Pada rumus margin asalnya, $n$ berada di dalam akar: $e = Z\sigma/\sqrt{n}$ untuk rataan dan $e = Z\sqrt{\pi(1-\pi)/n}$ untuk proporsi. Mengpecahkan $n$ dari persamaan itu memindahkan akar menjadi kuadrat di penyebut, sehingga $n$ sebanding dengan $1/e^2$. Mengganti $e$ dengan $e/2$ mengubah faktor $1/e^2$ menjadi $1/(e/2)^2 = 4/e^2$: ukuran sampel menjadi **empat kali** lipat. Intuisinya: galat baku mengecil sebanding $1/\sqrt{n}$, jadi untuk mengecilkan galat baku menjadi separuhnya, $n$ harus membesar empat kali agar $\sqrt{n}$ menjadi dua kali lipat.
+
+(b) Bila perusahaan hanya menggandakan $n$, margin tercapai mengecil dengan faktor $1/\sqrt{2} \approx 0{,}707$: dari $\pm 4\%$ menjadi sekitar $\pm 2{,}83\%$, bukan $\pm 2\%$ yang ditargetkan. Perusahaan membayar dua kali lipat biaya pemeriksaan tetapi tetap gagal memenuhi ketepatan yang dijanjikan. Inilah alasan perencanaan ukuran sampel tidak boleh dilakukan dengan aturan linear "margin separuh, sampel dua kali": hubungan yang benar adalah kuadratik, dan kesalahan ini adalah salah satu jebakan paling mahal dalam perencanaan survei.
+
+Konsekuensi bisnisnya langsung terasa pada anggaran: tuntutan ketepatan yang tampak sepele, misalnya dari $\pm 3\%$ menjadi $\pm 2\%$, sudah menaikkan $n$ dengan faktor $2{,}25$ seperti pada Contoh 3. Karena itu target margin harus dipilih dengan sadar biaya, bukan sekadar "semakin kecil semakin baik".
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian II · Studi kasus perencanaan survei QC dengan pilot" tingkat="ujian" id="ex-msp-08-05-005" hasil="908, 1537">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Tim QC sebuah platform e-commerce ingin menduga proporsi pesanan cacat dengan ketepatan $\pm 2{,}5\%$ pada kepercayaan 95%. Sampel pilot terhadap 200 pesanan menemukan 36 pesanan cacat, sehingga $p = 36/200 = 0{,}18$.
+
+**Ditanya.** (a) Ukuran sampel dengan nilai pilot $0{,}18$. (b) Ukuran sampel dengan nilai konservatif $\pi = 0{,}50$. (c) Mana yang dipakai bila pilot 200 pesanan dianggap cukup besar untuk dipercaya?
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Prosedur ukuran sampel proporsi: $e = 0{,}025$ sebagai proporsi, $Z_{0{,}025} = 1{,}96$, lalu substitusikan kedua calon $\pi$ ke $n = Z^2\pi(1-\pi)/e^2$ dan bulatkan ke atas. Bagian (c) dibaca dari status pilot: pilot yang cukup besar dan dapat dipercaya membenarkan nilai pilot; nilai konservatif hanya wajib bila jaminan margin untuk semua $\pi$ yang dituntut.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Ukuran sampel dengan nilai pilot">
+
+$$
+\begin{aligned}
+n &= \frac{Z^2\,\pi(1-\pi)}{e^2} &&\text{(rumus ukuran sampel proporsi)}\\
+&= \frac{(1{,}96)^2 \times 0{,}18 \times 0{,}82}{(0{,}025)^2} &&\text{(substitusi pilot }0{,}18\text{)}\\
+&= \frac{3{,}8416 \times 0{,}1476}{0{,}000625} &&\text{(perkalian)}\\
+&= \frac{0{,}5670}{0{,}000625} &&\text{(pembagian)}\\
+&= 907{,}20, &&\text{(hasil desimal)}\\[4pt]
+n &= \boxed{908} &&\text{(bulatkan ke atas)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Ukuran sampel dengan nilai konservatif">
+
+$$
+\begin{aligned}
+n &= \frac{(1{,}96)^2 \times 0{,}50 \times 0{,}50}{(0{,}025)^2} &&\text{(substitusi konservatif }0{,}50\text{)}\\
+&= \frac{3{,}8416 \times 0{,}25}{0{,}000625} &&\text{(perkalian)}\\
+&= \frac{0{,}9604}{0{,}000625} &&\text{(pembagian)}\\
+&= 1536{,}58, &&\text{(hasil desimal)}\\[4pt]
+n &= \boxed{1537} &&\text{(bulatkan ke atas)}.
+\end{aligned}
+$$
+
+**Cek.** Perbandingan kedua ukuran sampel adalah $1537/908 \approx 1{,}69$, sama dengan perbandingan faktor keragamannya $0{,}25/0{,}1476 \approx 1{,}69$. Margin tercapai pada $n = 1537$ dengan $\pi = 0{,}50$ tidak melebihi $0{,}025$, sedangkan pada $n = 1536$ marginnya sedikit di atas $0{,}025$.
+
+</Langkah>
+<Langkah judul="Cek dan interpretasi">
+
+Pilot terhadap 200 pesanan dengan 36 cacat memberi $p = 0{,}18$ yang cukup stabil (sukses dan gagal yang diharapkan jauh di atas 5), sehingga nilai pilot dapat dipercaya dan ukuran sampel yang dipakai adalah $n = 908$. Nilai konservatif $1537$ hanya wajib bila margin $\pm 2{,}5\%$ harus terjamin untuk semua kemungkinan $\pi$, misalnya bila pilotnya sangat kecil atau tidak ada. Keputusan bisnisnya: memakai pilot menghemat sekitar 629 pemeriksaan, dengan risiko yang diterima secara sadar bahwa jaminan margin bergantung pada ketepatan dugaan pilot $0{,}18$.
+
+</Langkah>
+</Contoh>

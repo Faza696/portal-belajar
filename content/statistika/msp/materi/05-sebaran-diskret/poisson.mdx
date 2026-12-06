@@ -1,0 +1,391 @@
+---
+title: "Poisson"
+description: "Menghitung peluang banyaknya kejadian dalam satu area kesempatan dengan sebaran Poisson P(X) = e^-λ λ^X / X!, termasuk mengonversi λ antarinterval waktu."
+matkul: msp
+bab: 5
+urutan: 4
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Chapter 5.pdf hlm. 36–42, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+  - "docs/MSP_EXAM_BLUEPRINT.md §4 Bagian II.2b (transkrip UTS: Poisson helpdesk λ=3 per 15 menit)"
+prasyarat: ["variabel-acak-diskret-nilai-harapan-dan-ragam", "kombinasi-dan-binomial"]
+estimasi_menit: 40
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah halaman ini kamu bisa melakukan hal-hal berikut.
+
+- Menjelaskan gagasan area kesempatan dan empat sifat sebaran Poisson, serta membedakannya dari percobaan binomial.
+- Menghitung peluang Poisson $P(X) = \frac{e^{-\lambda} \lambda^X}{X!}$ untuk nilai $X$ tertentu, termasuk membaca tabel Poisson seperti pada deck.
+- Mengonversi $\lambda$ dari satu interval waktu ke interval lain secara proporsional sebelum menghitung peluang.
+- Menjelaskan kenapa rata-rata dan ragam sebaran Poisson sama-sama $\lambda$, dan menafsirkan akibatnya untuk perencanaan kapasitas.
+
+</TujuanBelajar>
+
+<Catatan judul="Peta Bab 5 dan posisi bab (Chapter 5 hlm. 36–42)">
+
+Subbab 5.3 menghitung sukses dari sejumlah percobaan yang tetap. Halaman ini mengubah pertanyaannya: tidak ada lagi $n$ percobaan, melainkan satu bentangan waktu, luas, atau volume tempat kejadian bisa muncul berkali-kali — berapa peluang kejadian itu muncul tepat $X$ kali? Sebaran Poisson menjawabnya dengan satu parameter saja, $\lambda$, yaitu rata-rata banyak kejadian per satuan area kesempatan.
+
+**Tag posisi bab: Pra-UTS.** Sesuai `docs/MSP_EXAM_BLUEPRINT.md`, Poisson keluar di UTS Bagian II nomor 2b (helpdesk dengan $\lambda = 3$ per 15 menit). Proses Poisson di sini juga menjadi latar sebaran eksponensial pada 6.4, yang menanyakan jarak waktu antar-kejadian.
+
+</Catatan>
+
+## Prasyarat
+
+Pelajari [Variabel acak diskret, nilai harapan dan ragam](../05-sebaran-diskret/variabel-acak-diskret-nilai-harapan-dan-ragam) dan [Kombinasi dan binomial](../05-sebaran-diskret/kombinasi-dan-binomial) terlebih dahulu.
+
+Ingat: dari 5.1 kamu membawa distribusi peluang diskret beserta $E(X)$ dan $\sigma$. Dari 5.3 kamu membawa sebaran binomial, yang membutuhkan $n$ percobaan dan peluang sukses $p$. Halaman ini memakai kerangka yang berbeda: yang tetap bukan banyak percobaannya, melainkan rata-rata laju kejadiannya, $\lambda$.
+
+## Gambaran dan intuisi
+
+Bayangkan meja helpdesk sebuah perusahaan. Tiket bantuan masuk tidak menentu: dalam 15 menit bisa masuk 0 tiket, bisa 2, bisa 5. Tidak ada "percobaan" yang diulang di sini — yang ada adalah bentangan waktu 15 menit tempat tiket bisa muncul kapan saja. Bila rata-rata tiket yang masuk adalah 3 per 15 menit, berapa peluang tepat 4 tiket masuk dalam 15 menit berikutnya? Berapa peluang tidak ada tiket sama sekali?
+
+Sebaran Poisson dibangun untuk pertanyaan persis seperti itu. Ia hanya membutuhkan satu angka, $\lambda$ (lambda), yaitu rata-rata banyak kejadian dalam satu area kesempatan. Dari satu angka itu, peluang untuk tiap banyak kejadian $X = 0, 1, 2, \ldots$ dapat dihitung — termasuk peluang tidak terjadi apa-apa, $P(X = 0) = e^{-\lambda}$.
+
+<BahasaGampang judul="Poisson itu menghitung kejadian di dalam satu bentangan">
+
+Binomial menghitung sukses dari $n$ percobaan yang jelas batasnya. Poisson menghitung kejadian yang muncul di dalam satu bentangan — satu menit, satu hari, satu permukaan cat mobil — tanpa batas atas banyaknya kejadian. Satu-satunya yang perlu diketahui adalah rata-rata laju kejadiannya, $\lambda$.
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Banyaknya goresan pada cat mobil dan banyaknya komputer yang rusak dalam sehari: kenapa keduanya contoh Poisson, bukan binomial?" jawaban="Keduanya menghitung kejadian di dalam satu area kesempatan (satu permukaan cat, satu hari) tanpa banyak percobaan yang tetap. Itulah contoh deck hlm. 36; binomial membutuhkan n percobaan dengan dua hasil tiap percobaan." judul="Cek cepat sebelum masuk rumus" />
+
+## Definisi formal
+
+<Definisi judul="Area kesempatan (hlm. 36)">
+
+**Area kesempatan** adalah satuan atau interval kontinu — waktu, volume, atau luas sejenisnya — tempat lebih dari satu kejadian dapat terjadi. Contoh deck: banyaknya goresan pada cat mobil, banyaknya gigitan nyamuk pada seseorang, dan banyaknya komputer yang rusak dalam sehari.
+
+</Definisi>
+
+<Definisi judul="Sifat sebaran Poisson (hlm. 37)">
+
+Sebaran Poisson dipakai bila empat sifat berikut terpenuhi:
+
+1. Kita ingin menghitung berapa kali suatu kejadian terjadi dalam satu area kesempatan tertentu.
+2. Peluang kejadian terjadi pada satu area kesempatan sama untuk semua area kesempatan.
+3. Banyak kejadian pada satu area kesempatan independen terhadap banyak kejadian pada area kesempatan lain.
+4. Peluang dua kejadian atau lebih terjadi dalam satu area kesempatan mendekati nol bila area kesempatannya semakin kecil.
+
+Rata-rata banyak kejadian per satuan adalah $\lambda$.
+
+</Definisi>
+
+<KamusSimbol judul="Kamus simbol subbab ini">
+
+| Simbol | Arti | Contoh pada halaman ini |
+| --- | --- | --- |
+| $X$ | Banyak kejadian dalam satu area kesempatan | $X = 4$ tiket masuk |
+| $\lambda$ | Rata-rata banyak kejadian per area kesempatan | $3$ tiket per 15 menit |
+| $e$ | Konstanta matematika $\approx 2{,}71828$ | $e^{-3} \approx 0{,}0498$ |
+| $X!$ | Faktorial $X$ | $4! = 24$ |
+| $P(X)$ | Peluang tepat $X$ kejadian | $P(X = 4) = 0{,}1680$ |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Peluang Poisson (hlm. 38)" latex={'P(X) = \\frac{e^{-\\lambda} \\lambda^X}{X!}'}>
+
+$$
+P(X) = \frac{e^{-\lambda} \, \lambda^X}{X!}.
+$$
+
+**Cara membaca rumus ini.** Di sini $X$ adalah banyak kejadian dalam satu area kesempatan, $\lambda$ adalah banyak kejadian yang diharapkan (rata-ratanya), dan $e$ adalah konstanta matematika yang kira-kira $2{,}71828$. Faktor $\lambda^X / X!$ menimbang nilai $X$ yang dekat dengan rata-rata $\lambda$ paling besar, sedangkan faktor $e^{-\lambda}$ adalah penormal yang membuat seluruh peluang berjumlah 1. Kasus khususnya yang paling sering ditanyakan: peluang tidak ada kejadian sama sekali adalah $P(X = 0) = e^{-\lambda}$, karena $\lambda^0 = 1$ dan $0! = 1$.
+
+Satu sifat yang membedakan Poisson dari sebaran lain di bab ini: **rata-rata dan ragamnya sama**, keduanya $\lambda$, sehingga simpangan bakunya $\sigma = \sqrt{\lambda}$. Artinya, semakin besar laju rata-ratanya, semakin besar pula penyebarannya — dan perbandingan keduanya terkunci: kamu tidak bisa mengubah rata-rata tanpa ikut mengubah ragamnya.
+
+</Rumus>
+
+<KapanDipakai judul="Sinyal kata kunci di soal">
+
+- Frasa **"rata-rata $\lambda$ kejadian per ..."** (per menit, per hari, per meter persegi) diikuti pertanyaan **"peluang tepat $X$ kejadian"** menunjuk sebaran Poisson.
+- Bila interval pada soal berbeda dari interval $\lambda$ yang diberikan — misalnya $\lambda$ per jam tetapi soal menanyakan per 15 menit — **konversikan $\lambda$ lebih dulu** secara proporsional.
+- Pertanyaan **"peluang tidak ada kejadian"** adalah $P(X = 0) = e^{-\lambda}$, bukan 0 dan bukan $1 - \lambda$.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+1. **Tetapkan area kesempatannya dan $\lambda$ untuk area itu.** Bila soal menanyakan interval yang berbeda, konversikan: $\lambda_{\text{baru}} = \lambda_{\text{lama}} \times \frac{\text{interval baru}}{\text{interval lama}}$. Kenapa: $\lambda$ selalu melekat pada satu satuan area kesempatan; memakai $\lambda$ per jam untuk pertanyaan per 15 menit akan menggelembungkan seluruh peluang.
+2. **Tetapkan $X$ yang ditanyakan.** Bedakan "tepat $X$", "paling banyak $X$", dan "paling sedikit $X$". Kenapa: rumus Poisson memberi peluang satu nilai; pertanyaan kumulatif harus dijumlahkan dari nilai-nilai penyusunnya.
+3. **Substitusikan ke $P(X) = \frac{e^{-\lambda} \lambda^X}{X!}$.** Hitung $e^{-\lambda}$, $\lambda^X$, dan $X!$ secara terpisah, lalu gabungkan. Kenapa: memisahkan ketiga faktor mencegah kesalahan pangkat dan faktorial yang paling sering terjadi.
+4. **Untuk pertanyaan kumulatif, jumlahkan peluang nilai penyusunnya** atau pakai komplemennya bila lebih pendek. Kenapa: kejadian "paling banyak 1" adalah gabungan saling lepas dari $X = 0$ dan $X = 1$, jadi peluangnya adalah jumlah keduanya.
+5. **Tafsirkan dengan satuan area kesempatannya.** Sebutkan peluangnya sebagai peluang dalam interval yang ditanyakan. Kenapa: angka Poisson tanpa interval tidak bermakna, karena $\lambda$ berubah bila intervalnya berubah.
+
+## Contoh soal
+
+<Contoh judul="Peluang dua kejadian dengan λ = 0,50" tingkat="mudah" id="ex-msp-05-04-001" hasil="0.0758">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Rata-rata banyak kejadian adalah $\lambda = 0{,}50$ per area kesempatan (hlm. 40).
+
+**Ditanya.** $P(X = 2)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Substitusikan $\lambda = 0{,}50$ dan $X = 2$ ke rumus Poisson, hitung ketiga faktornya terpisah, lalu cocokkan dengan tabel Poisson deck.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Substitusikan ke rumus Poisson">
+
+$$
+\begin{aligned}
+P(X = 2) &= \frac{e^{-0{,}50} (0{,}50)^2}{2!} &&\text{(rumus Poisson, hlm. 38)}\\
+&= \frac{(0{,}6065)(0{,}25)}{2} &&\text{(} e^{-0{,}50} \approx 0{,}6065; \; (0{,}50)^2 = 0{,}25\text{)}\\
+&= \boxed{0{,}0758} &&\text{(sama dengan entri tabel Poisson hlm. 40)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Pada $\lambda = 0{,}50$, peluang terbesar adalah $P(X = 0) = 0{,}6065$ dan peluang menurun untuk $X$ yang lebih besar, jadi $P(X = 2) = 0{,}0758$ yang kecil masuk akal (hlm. 41).
+
+**Jawaban akhir.** $P(X = 2) = \boxed{0{,}0758}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Tujuh mobil masuk tempat parkir dalam semenit" tingkat="sedang" id="ex-msp-05-04-002" hasil="0.1044">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Rata-rata 5 mobil masuk tempat parkir per menit (hlm. 39), jadi $\lambda = 5$ untuk area kesempatan satu menit.
+
+**Ditanya.** Peluang tepat 7 mobil masuk dalam satu menit tertentu, $P(X = 7)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Area kesempatan pada soal sama dengan area kesempatan $\lambda$ (satu menit), jadi tidak perlu konversi. Substitusikan $X = 7$ dan $\lambda = 5$ ke rumus Poisson.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Substitusikan X = 7 dan λ = 5">
+
+$$
+\begin{aligned}
+P(X = 7) &= \frac{e^{-5} \cdot 5^7}{7!} &&\text{(rumus Poisson)}\\
+&= \frac{(0{,}0067)(78125)}{5040} &&\text{(} e^{-5} \approx 0{,}0067; \; 5^7 = 78125; \; 7! = 5040\text{)}\\
+&= \boxed{0{,}1044} &&\text{(peluang 7 mobil; deck menulis 0,104)}.
+\end{aligned}
+$$
+
+Artinya, ada peluang sekitar 10,4% bahwa tepat 7 mobil masuk dalam satu menit tertentu.
+
+<Gambar src="/materi-berbayar/msp/poisson-pmf-berbagai-lambda.png" alt="Kurva PMF Poisson untuk lambda 0,5, 3, dan 5, dengan pusat yang bergeser mengikuti lambda." width={1280} height={640} caption="PMF Poisson untuk tiga nilai λ: pusat sebaran berada di sekitar λ, dan ragamnya sama dengan λ (hlm. 41–42)." />
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Rata-ratanya 5 mobil per menit dengan simpangan baku $\sqrt{5} \approx 2{,}24$; nilai 7 berada kurang dari satu simpangan baku di atas rata-rata, jadi peluang 0,1044 yang cukup besar masuk akal.
+
+**Jawaban akhir.** $P(X = 7) = \boxed{0{,}1044}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Peluang paling banyak satu tiket dengan λ = 3" tingkat="ujian" id="ex-msp-05-04-003" hasil="0.1991">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Tiket helpdesk masuk dengan rata-rata $\lambda = 3$ per 15 menit.
+
+**Ditanya.** Peluang paling banyak satu tiket masuk dalam 15 menit berikutnya, $P(X \le 1)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+"Paling banyak satu" adalah gabungan dua nilai yang saling lepas, $X = 0$ dan $X = 1$. Hitung peluang masing-masing dengan rumus Poisson, lalu jumlahkan — jangan memasukkan $X = 1$ saja ke rumus dan berhenti.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung P(X = 0) dan P(X = 1)">
+
+$$
+\begin{aligned}
+P(X = 0) &= \frac{e^{-3} \cdot 3^0}{0!} = e^{-3} = 0{,}0498 &&\text{(peluang tidak ada tiket)},\\[4pt]
+P(X = 1) &= \frac{e^{-3} \cdot 3^1}{1!} = (0{,}0498)(3) = 0{,}1494 &&\text{(peluang tepat satu tiket)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Jumlahkan kedua peluangnya">
+
+$$
+\begin{aligned}
+P(X \le 1) &= P(X = 0) + P(X = 1) &&\text{(gabungan saling lepas)}\\
+&= 0{,}0498 + 0{,}1494 &&\text{(jumlahkan keduanya)}\\
+&= \boxed{0{,}1991} &&\text{(peluang paling banyak satu tiket)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Dengan rata-rata 3 tiket per 15 menit, 15 menit yang sepi (0 atau 1 tiket) memang bukan kejadian yang paling mungkin; peluang sekitar 20% masuk akal, dan komplemennya $P(X \ge 2) = 0{,}8009$ melengkapi total menjadi 1.
+
+**Jawaban akhir.** $P(X \le 1) = \boxed{0{,}1991}$.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Memakai $\lambda$ tanpa mengonversi interval.** Diberi rata-rata 12 kejadian per jam, lalu memakai $\lambda = 12$ untuk pertanyaan per 15 menit.
+
+</Salah>
+<Benar>
+
+**Konversikan $\lambda$ secara proporsional.** $\lambda$ per 15 menit adalah $12 \times \frac{15}{60} = 3$. $\lambda$ selalu melekat pada satu area kesempatan; interval yang berbeda berarti $\lambda$ yang berbeda.
+
+</Benar>
+
+<Salah>
+
+**Menjawab pertanyaan kumulatif dengan satu nilai.** Menghitung $P(X = 1)$ padahal soal menanyakan $P(X \le 1)$.
+
+</Salah>
+<Benar>
+
+**Jumlahkan nilai penyusunnya.** $P(X \le 1) = P(X = 0) + P(X = 1)$ karena kedua nilai itu saling lepas. Rumus Poisson hanya memberi peluang satu nilai pada satu waktu.
+
+</Benar>
+
+<Salah>
+
+**Mengira ragam Poisson bisa diatur terpisah dari rata-ratanya.** Memakai $\lambda$ sebagai rata-rata tetapi simpangan baku dari data lain.
+
+</Salah>
+<Benar>
+
+**Rata-rata dan ragam Poisson sama-sama $\lambda$.** Simpangan bakunya $\sigma = \sqrt{\lambda}$; satu parameter mengunci pusat sekaligus penyebaran sebarannya.
+
+</Benar>
+
+<Salah>
+
+**Memakai binomial untuk kejadian dalam bentangan waktu.** Mencari $n$ dan $p$ untuk soal tiket per 15 menit.
+
+</Salah>
+<Benar>
+
+**Bentangan tanpa percobaan tetap adalah Poisson.** Binomial membutuhkan $n$ percobaan dengan dua hasil; Poisson menghitung kejadian dalam satu area kesempatan dengan laju rata-rata $\lambda$ (hlm. 36–37).
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Tag posisi bab: Pra-UTS.** Poisson keluar di UTS Bagian II nomor 2b dan menjadi latar sebaran eksponensial pada 6.4.
+- **Area kesempatan** adalah satuan kontinu (waktu, volume, luas) tempat kejadian dapat muncul berkali-kali (hlm. 36).
+- **Peluang Poisson:** $P(X) = \frac{e^{-\lambda} \lambda^X}{X!}$, dengan $P(X = 0) = e^{-\lambda}$ (hlm. 38).
+- **Konversi interval:** $\lambda$ diskalakan proporsional bila interval soal berbeda dari interval $\lambda$ yang diberikan.
+- **Karakteristik:** rata-rata dan ragam sama-sama $\lambda$, sehingga $\sigma = \sqrt{\lambda}$; bentuk sebaran berpusat di sekitar $\lambda$ (hlm. 41–42).
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="05-sebaran-diskret" subbab="poisson" />
+
+Latihan berikut meniru gaya soal dosen menurut `docs/MSP_EXAM_BLUEPRINT.md`: **Bagian I** menguji alasan dan interpretasi bisnis (esai), **Bagian II** adalah studi kasus hitungan bertahap. Kerjakan dulu sendiri, lalu buka kunci pembahasannya.
+
+<Contoh judul="Bagian I · Binomial atau Poisson: membaca sinyal soal" tingkat="ujian" id="ex-msp-05-04-004" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Sebaran binomial membutuhkan banyak percobaan tetap dengan dua hasil (hlm. 23–24), sedangkan sebaran Poisson menghitung kejadian dalam satu area kesempatan (hlm. 36–37).
+
+**Ditanya.** Jelaskan cara membedakan soal binomial dan soal Poisson dari bunyi soalnya, dengan satu contoh bisnis untuk masing-masing.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Cari dua sinyal: apakah soal memberi banyak percobaan $n$ dan peluang sukses $p$, atau memberi laju rata-rata $\lambda$ per satuan waktu/ruang. Lalu uji dengan contoh yang sekilas mirip tetapi berbeda strukturnya.
+
+</Langkah>
+<Langkah judul="Jawab · Percobaan tetap melawan bentangan">
+
+Soal **binomial** selalu menyebut banyak percobaan yang tetap dan dua hasil untuk tiap percobaan: "dari 10 pesanan yang diperiksa, berapa peluang tepat 2 cacat" memberi $n = 10$ dan $p = 0{,}05$. Ada batas atas yang jelas — suksesnya tidak mungkin melebihi 10.
+
+Soal **Poisson** tidak memberi percobaan, melainkan bentangan dan laju rata-rata: "tiket masuk rata-rata 3 per 15 menit, berapa peluang tepat 4 tiket masuk" memberi $\lambda = 3$ tanpa $n$ dan tanpa $p$. Banyak kejadiannya tidak berbatas atas; yang tetap hanyalah rata-rata lajunya.
+
+Uji cepatnya adalah menanyakan: "bisakah saya menghitung berapa kali percobaannya dilakukan?" Bila ya dan tiap percobaan hanya punya dua hasil, itu binomial. Bila yang bisa dihitung hanyalah rata-rata kejadian per satuan waktu, luas, atau volume, itu Poisson. Menukar keduanya berarti mengarang $n$ dan $p$ yang tidak diberikan soal, atau mengabaikan $n$ yang justru menjadi inti soalnya.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian I · Makna rata-rata sama dengan ragam pada Poisson" tingkat="ujian" id="ex-msp-05-04-005" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Pada sebaran Poisson, rata-rata dan ragam sama-sama $\lambda$, sehingga $\sigma = \sqrt{\lambda}$.
+
+**Ditanya.** Jelaskan akibat praktisnya untuk perencanaan kapasitas helpdesk yang rata-rata menerima 3 tiket per 15 menit.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Hitung simpangan bakunya dari $\lambda$, lalu tafsirkan: kapasitas yang disiapkan tepat sebesar rata-rata akan sering terlampaui, dan besarnya kelampauan khas ditentukan oleh $\sqrt{\lambda}$.
+
+</Langkah>
+<Langkah judul="Jawab · Kapasitas rata-rata tidak pernah cukup">
+
+Dengan $\lambda = 3$, simpangan baku banyak tiket per 15 menit adalah $\sqrt{3} \approx 1{,}73$ tiket. Artinya, jumlah tiket dalam satu interval biasanya menyimpang sekitar 1–2 tiket dari rata-rata 3 — interval dengan 5 atau 6 tiket bukan kejadian luar biasa, melainkan bagian normal dari sebarannya.
+
+Akibat praktisnya: petugas yang disiagakan hanya untuk menangani tepat 3 tiket per 15 menit akan kewalahan pada kira-kira separuh interval, karena sebarannya menyebar di kedua sisi rata-rata. Perencanaan yang masuk akal memakai rata-rata ditambah margin sebesar beberapa simpangan baku, misalnya menyiapkan kapasitas untuk 6–7 tiket. Sifat rata-rata-sama-dengan-ragam juga berarti margin itu tumbuh lebih lambat daripada lajunya: bila $\lambda$ naik empat kali lipat, simpangan bakunya hanya naik dua kali lipat, sehingga operasi yang lebih besar relatif lebih mudah diramalkan daripada operasi kecil.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian II · Studi kasus helpdesk (soal UTS Bagian II.2b)" tingkat="ujian" id="ex-msp-05-04-006" hasil="0.1680, 0.0498">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Tiket bantuan masuk ke meja helpdesk dengan rata-rata $\lambda = 3$ per 15 menit (blueprint §4 Bagian II.2b). Area kesempatannya adalah satu interval 15 menit.
+
+**Ditanya.** (a) $P(X = 4)$. (b) $P(X = 0)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Interval soal sama dengan interval $\lambda$, jadi tidak perlu konversi. Substitusikan $\lambda = 3$ untuk $X = 4$ dan $X = 0$ secara terpisah; untuk $X = 0$ rumusnya menyusut menjadi $e^{-\lambda}$.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung P(X = 4)">
+
+$$
+\begin{aligned}
+P(X = 4) &= \frac{e^{-3} \cdot 3^4}{4!} &&\text{(rumus Poisson)}\\
+&= \frac{(0{,}0498)(81)}{24} &&\text{(} e^{-3} \approx 0{,}0498; \; 3^4 = 81; \; 4! = 24\text{)}\\
+&= \boxed{0{,}1680} &&\text{(peluang tepat empat tiket)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung P(X = 0)">
+
+$$
+\begin{aligned}
+P(X = 0) &= \frac{e^{-3} \cdot 3^0}{0!} &&\text{(rumus Poisson untuk } X = 0\text{)}\\
+&= e^{-3} &&\text{(} 3^0 = 1 \text{ dan } 0! = 1\text{)}\\
+&= \boxed{0{,}0498} &&\text{(peluang tidak ada tiket masuk)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Dengan rata-rata 3 tiket, nilai 4 berada dekat pusat sebaran sehingga peluangnya 0,1680 cukup besar, sedangkan interval kosong hanya berpeluang 0,0498 — keduanya konsisten dengan sebaran yang berpusat di 3.
+
+**Jawaban akhir.** $P(X = 4) = \boxed{0{,}1680}$ dan $P(X = 0) = \boxed{0{,}0498}$.
+
+</Langkah>
+</Contoh>

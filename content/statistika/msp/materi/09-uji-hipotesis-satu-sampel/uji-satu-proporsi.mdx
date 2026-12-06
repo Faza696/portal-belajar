@@ -23,7 +23,7 @@ Setelah halaman ini kamu bisa melakukan empat hal berikut:
 
 - Mengenali kapan suatu kasus memakai **uji satu proporsi** (variabel kategorik dua hasil: *sukses* vs. *gagal*).
 - Memeriksa syarat kecukupan sampel untuk pendekatan normal, yaitu $n\pi_0 \ge 5$ dan $n(1 - \pi_0) \ge 5$.
-- Menghitung statistik uji $Z_{\text{hit}}$ satu proporsi dan memahami mengapa galat bakunya memakai $\pi_0$ (bukan $\hat{p}$).
+- Menghitung statistik uji $Z_{\text{hit}}$ satu proporsi dan memahami mengapa galat bakunya memakai $\pi_0$ (bukan $p$).
 - Menentukan keputusan lewat **nilai kritis** ($Z_{\alpha}$ / $Z_{\alpha/2}$) maupun ***p-value*** untuk uji dua sisi, ekor kanan, dan ekor kiri.
 
 </TujuanBelajar>
@@ -31,6 +31,12 @@ Setelah halaman ini kamu bisa melakukan empat hal berikut:
 ## Prasyarat
 
 Kamu sudah menguasai alur tujuh langkah pada [Konsep dan prosedur pengujian hipotesis](./konsep-dan-prosedur-pengujian) serta pembacaan tabel $Z$ pada [Uji Z satu rataan](./uji-z-satu-rataan). Bedanya, di sini data kita berupa **persentase / hitungan kejadian**, bukan rata-rata angka kontinu.
+
+<Catatan judul="Peta bab">
+
+**Tag posisi bab: Fokus Utama UAS** — uji satu proporsi adalah pintu masuk keluarga uji proporsi yang berlanjut ke dua proporsi (10.4) dan chi-square (10.6–10.7); pola uji $Z$ ekor kanan dengan syarat $n\pi_0 \ge 5$ muncul pada UAS MSP 2025 No. 3.
+
+</Catatan>
 
 ## Gambaran dan intuisi
 
@@ -48,7 +54,7 @@ Pada uji rataan, kita butuh menaksir dua hal terpisah: rataan ($\mu$) dan ragam 
 <AlurVisual
   judul="Alur Cepat Uji Satu Proporsi"
   langkah={[
-    { label: "1. Cek Data", judul: "Kategorik 2 Hasil", ringkas: "Hitung cacah sukses X dari n pengamatan sehingga p̂ = X/n.", warna: "sky" },
+    { label: "1. Cek Data", judul: "Kategorik 2 Hasil", ringkas: "Hitung cacah sukses X dari n pengamatan sehingga p = X/n.", warna: "sky" },
     { label: "2. Cek Syarat", judul: "nπ₀ ≥ 5 & n(1−π₀) ≥ 5", ringkas: "Pastikan pendekatan normal sah memakai π₀ dari H₀.", warna: "teal" },
     { label: "3. Uji Z", judul: "Hitung Z & Putuskan", ringkas: "Gunakan galat baku √(π₀(1−π₀)/n) lalu bandingkan dengan batas Z.", warna: "emerald" },
   ]}
@@ -56,18 +62,40 @@ Pada uji rataan, kita butuh menaksir dua hal terpisah: rataan ($\mu$) dan ragam 
 
 ## Definisi formal
 
+### Kamus simbol subbab ini
+
+<KamusSimbol judul="Simbol-simbol kunci pada Uji satu proporsi">
+
+<TabelGeser judul="Daftar simbol Uji satu proporsi">
+
+| Simbol | Arti dalam bahasa biasa | Contoh angka pada kasus pemasaran |
+| --- | --- | --- |
+| $\pi$ | Proporsi populasi sebenarnya (nilai yang tidak diketahui) | Proporsi respons seluruh penerima surat |
+| $\pi_0$ | Nilai proporsi patokan yang diklaim di $H_0$ | $0{,}08$ |
+| $X$ | Cacah kejadian "sukses" dalam sampel | $30$ respons |
+| $n$ | Ukuran sampel | $500$ penerima |
+| $p = X/n$ | Proporsi sampel (penduga titik bagi $\pi$) | $0{,}06$ |
+| $\sqrt{\dfrac{\pi_0(1 - \pi_0)}{n}}$ | Galat baku proporsi **di bawah $H_0$** (memakai $\pi_0$, bukan $p$) | $0{,}012133$ |
+| $Z_{\text{hit}}$ | Statistik uji $Z$ (jarak $p$ dari $\pi_0$ dalam satuan galat baku) | $-1{,}6485$ |
+| $Z_{\alpha}$ / $Z_{\alpha/2}$ | Nilai kritis Normal baku satu sisi / dua sisi | $\pm 1{,}96$ (dua sisi, $\alpha = 0{,}05$) |
+| *p-value* | Peluang mendapat $Z$ seekstrem ini atau lebih ekstrem jika $H_0$ benar | $0{,}0993$ |
+
+</TabelGeser>
+
+</KamusSimbol>
+
 <Definisi judul="Proporsi populasi, proporsi sampel, dan syarat aproksimasi normal">
 
 **Uji satu proporsi** digunakan untuk variabel **kategorik dua hasil** (*Chapter 9.pdf* hlm. 44–45):
 
 - **Sukses (*success*)**: pengamatan yang memiliki karakteristik yang sedang diamati (istilah teknis—tidak selalu berarti hal positif; misalnya balita terinfeksi atau ibu hamil mengalami sakit kepala bisa ditetapkan sebagai *sukses*).
 - **Gagal (*failure*)**: pengamatan yang tidak memiliki karakteristik tersebut.
-- **Proporsi populasi** dilambangkan **$\pi$** (buku teks *Chapter 9.pdf*) atau **$p$** (slide UNPAD *Pengujian Hipotesis.pptx*), sedangkan nilai patokan di $H_0$ ditulis **$\pi_0$** atau **$p_0$**.
+- **Proporsi populasi** dilambangkan **$\pi$** (buku teks *Chapter 9.pdf*), sedangkan nilai patokan di $H_0$ ditulis **$\pi_0$** (nilai $\pi$ di bawah hipotesis nol).
 - **Proporsi sampel** adalah rasio banyaknya sukses ($X$) terhadap ukuran sampel ($n$):
 
-$$\hat{p} = \frac{X}{n} \qquad \text{(pada buku teks juga ditulis } p = \frac{X}{n}\text{)}.$$
+$$p = \frac{X}{n}.$$
 
-**Syarat aproksimasi normal** (*Chapter 9.pdf* hlm. 45): jika **$n\pi_0 \ge 5$** dan **$n(1 - \pi_0) \ge 5$**, sebaran penarikan sampel $\hat{p}$ di bawah $H_0$ mendekati distribusi normal dengan rataan $\mu_{\hat{p}} = \pi_0$ dan simpangan baku $\sigma_{\hat{p}} = \sqrt{\frac{\pi_0(1 - \pi_0)}{n}}$.
+**Syarat aproksimasi normal** (*Chapter 9.pdf* hlm. 45): jika **$n\pi_0 \ge 5$** dan **$n(1 - \pi_0) \ge 5$**, sebaran penarikan sampel $p$ di bawah $H_0$ mendekati distribusi normal dengan rataan $\mu_{p} = \pi_0$ dan simpangan baku $\sigma_{p} = \sqrt{\frac{\pi_0(1 - \pi_0)}{n}}$.
 
 </Definisi>
 
@@ -78,7 +106,7 @@ Jangan bingung bila melihat dua gaya simbol di kuliah:
 - **Buku teks (*Chapter 9.pdf* hlm. 44–49):** proporsi populasi = $\pi$ (bukan konstanta lingkaran $3{,}14$!), proporsi sampel = $p$.
 - **Slide UNPAD (*Pengujian Hipotesis.pptx* slide 12–14):** proporsi populasi di $H_0$ = $p_0$, proporsi sampel = $\hat{p}$ (*p-hat*).
 
-Keduanya bermakna **sama persis**. Di halaman ini kita memakai **$\pi_0$** untuk patokan populasi dan **$\hat{p}$** untuk proporsi sampel agar tidak pernah tertukar.
+Keduanya bermakna **sama persis**. Notasi portal dikunci mengikuti dosen/Levine: proporsi populasi **$\pi$** (dengan $\pi_0$ untuk nilai patokan di $H_0$) dan proporsi sampel **$p$**; simbol $\hat{p}$/$p_0$ dari slide UNPAD hanya disebut sekali di catatan ini sebagai jembatan baca dan tidak dipakai dalam rumus portal.
 
 </Catatan>
 
@@ -90,17 +118,17 @@ Pada **UAS MSP 2025 No. 3**, soal menguji apakah pemberian obat *erythromycin* p
 
 ## Rumus
 
-<Rumus judul="Statistik uji Z satu proporsi" latex={'Z_{\\text{hit}} = \\frac{\\hat{p} - \\pi_0}{\\sqrt{\\dfrac{\\pi_0(1 - \\pi_0)}{n}}}, \\quad \\text{dengan } \\hat{p} = \\frac{X}{n}'}>
+<Rumus judul="Statistik uji Z satu proporsi" latex={'Z_{\\text{hit}} = \\frac{\p - \\pi_0}{\\sqrt{\\dfrac{\\pi_0(1 - \\pi_0)}{n}}}, \\quad \\text{dengan } \p = \\frac{X}{n}'}>
 
-$$Z_{\text{hit}} = \frac{\hat{p} - \pi_0}{\sqrt{\dfrac{\pi_0(1 - \pi_0)}{n}}}, \qquad \text{dengan } \hat{p} = \frac{X}{n}$$
+$$Z_{\text{hit}} = \frac{p - \pi_0}{\sqrt{\dfrac{\pi_0(1 - \pi_0)}{n}}}, \qquad \text{dengan } p = \frac{X}{n}$$
 
 **Arti simbol dan syarat berlaku** (*Chapter 9.pdf* hlm. 45–46; *Pengujian Hipotesis.pptx* slide 13):
 
 - $Z_{\text{hit}}$: **statistik uji $Z$ hitung** yang mengikuti distribusi Normal baku $N(0,1)$ saat $H_0$ benar.
-- $\hat{p} = X/n$: **proporsi sampel**, yaitu jumlah kejadian sukses ($X$) dibagi ukuran sampel ($n$).
-- $\pi_0$ (atau $p_0$): **proporsi populasi patokan** yang tercantum di hipotesis nol $H_0$.
+- $p = X/n$: **proporsi sampel**, yaitu jumlah kejadian sukses ($X$) dibagi ukuran sampel ($n$).
+- $\pi_0$: **proporsi populasi patokan** yang tercantum di hipotesis nol $H_0$.
 - $n$: **ukuran sampel**, wajib memenuhi syarat aproksimasi normal **$n\pi_0 \ge 5$** dan **$n(1 - \pi_0) \ge 5$**.
-- $\sqrt{\frac{\pi_0(1 - \pi_0)}{n}}$: **galat baku proporsi di bawah $H_0$**—wajib memakai **$\pi_0$**, bukan $\hat{p}$, karena seluruh uji hipotesis dimulai dari asumsi $H_0$ benar.
+- $\sqrt{\frac{\pi_0(1 - \pi_0)}{n}}$: **galat baku proporsi di bawah $H_0$**—wajib memakai **$\pi_0$**, bukan $p$, karena seluruh uji hipotesis dimulai dari asumsi $H_0$ benar.
 
 </Rumus>
 
@@ -116,7 +144,7 @@ $$Z_{\text{hit}} = \frac{\hat{p} - \pi_0}{\sqrt{\dfrac{\pi_0(1 - \pi_0)}{n}}}, \
 
 1. **Tetapkan kategori sukses dan rumuskan $H_0$ serta $H_1$** memakai proporsi populasi $\pi$ (ubah persen ke desimal, mis. $8\% \to 0{,}08$).
 2. **Periksa syarat aproksimasi normal** dengan menghitung $n\pi_0$ dan $n(1 - \pi_0)$; keduanya minimal $5$.
-3. **Hitung proporsi sampel** $\hat{p} = X / n$.
+3. **Hitung proporsi sampel** $p = X / n$.
 4. **Tentukan wilayah kritik** dari tabel $Z$ sesuai arah $H_1$ dan taraf nyata $\alpha$.
 5. **Hitung galat baku memakai $\pi_0$**, lalu hitung $Z_{\text{hit}}$, bandingkan dengan batas wilayah kritik (atau hitung *p-value*), dan tulis simpulan dalam konteks soal.
 
@@ -155,11 +183,11 @@ Kedua syarat terpenuhi, sehingga Uji $Z$ sah dipakai. Pada uji dua sisi dengan $
 </Langkah>
 <Langkah judul="Langkah 2 · Hitung proporsi sampel, galat baku, dan Z hitung">
 
-Hitung proporsi sampel $\hat{p}$ dan substitusikan bersama $\pi_0 = 0{,}08$:
+Hitung proporsi sampel $p$ dan substitusikan bersama $\pi_0 = 0{,}08$:
 
 $$
 \begin{aligned}
-\hat{p} &= \frac{X}{n} = \frac{30}{500} = 0{,}06,\\
+p &= \frac{X}{n} = \frac{30}{500} = 0{,}06,\\
 \text{Galat baku} &= \sqrt{\frac{\pi_0(1 - \pi_0)}{n}} = \sqrt{\frac{0{,}08(0{,}92)}{500}} = \sqrt{0{,}0001472} \approx 0{,}012133,\\
 Z_{\text{hit}} &= \frac{0{,}06 - 0{,}08}{0{,}012133} = \frac{-0{,}02}{0{,}012133} \approx \boxed{-1{,}6485}.
 \end{aligned}
@@ -200,7 +228,7 @@ Cek syarat aproksimasi normal: $n\pi_0 = 500(0{,}05) = 25 \ge 5$ dan $n(1 - \pi_
 
 $$
 \begin{aligned}
-\hat{p} &= \frac{30}{500} = 0{,}06,\\
+p &= \frac{30}{500} = 0{,}06,\\
 \text{Galat baku} &= \sqrt{\frac{0{,}05(0{,}95)}{500}} = \sqrt{0{,}000095} \approx 0{,}009747,\\
 Z_{\text{hit}} &= \frac{0{,}06 - 0{,}05}{0{,}009747} = \frac{+0{,}01}{0{,}009747} \approx \boxed{1{,}0260}.
 \end{aligned}
@@ -239,7 +267,7 @@ Cek syarat aproksimasi normal: $n\pi_0 = 200(0{,}30) = 60 \ge 5$ dan $n(1 - \pi_
 
 $$
 \begin{aligned}
-\hat{p} &= \frac{76}{200} = 0{,}38,\\
+p &= \frac{76}{200} = 0{,}38,\\
 \text{Galat baku} &= \sqrt{\frac{0{,}30(0{,}70)}{200}} = \sqrt{\frac{0{,}21}{200}} = \sqrt{0{,}00105} \approx 0{,}032404,\\
 Z_{\text{hit}} &= \frac{0{,}38 - 0{,}30}{0{,}032404} = \frac{0{,}08}{0{,}032404} \approx \boxed{2{,}4689}.
 \end{aligned}
@@ -261,7 +289,7 @@ $$
 
 <Salah>
 
-**Memakai $\hat{p}$ (proporsi sampel) di dalam galat baku uji hipotesis.** Menghitung penyebut $\sqrt{\hat{p}(1-\hat{p})/n}$ seperti pada rumus selang kepercayaan.
+**Memakai $p$ (proporsi sampel) di dalam galat baku uji hipotesis.** Menghitung penyebut $\sqrt{p(1-p)/n}$ seperti pada rumus selang kepercayaan.
 
 </Salah>
 <Benar>
@@ -283,7 +311,7 @@ $$
 
 <Salah>
 
-**Memasukkan angka persen mentah tanpa diubah ke desimal.** Menulis $\hat{p} = 6$ dan $\pi_0 = 8$ sehingga $1 - \pi_0$ bernilai negatif.
+**Memasukkan angka persen mentah tanpa diubah ke desimal.** Menulis $p = 6$ dan $\pi_0 = 8$ sehingga $1 - \pi_0$ bernilai negatif.
 
 </Salah>
 <Benar>
@@ -298,9 +326,9 @@ $$
 
 <Ringkasan>
 
-- **Fungsi:** Uji satu proporsi dipakai untuk variabel kategorik dua hasil (sukses/gagal) dengan proporsi sampel $\hat{p} = X/n$.
+- **Fungsi:** Uji satu proporsi dipakai untuk variabel kategorik dua hasil (sukses/gagal) dengan proporsi sampel $p = X/n$.
 - **Syarat aproksimasi normal:** $n\pi_0 \ge 5$ dan $n(1 - \pi_0) \ge 5$.
-- **Statistik uji:** $Z_{\text{hit}} = \dfrac{\hat{p} - \pi_0}{\sqrt{\pi_0(1-\pi_0)/n}}$ (penyebut wajib memakai $\pi_0$, bukan $\hat{p}$).
+- **Statistik uji:** $Z_{\text{hit}} = \dfrac{p - \pi_0}{\sqrt{\pi_0(1-\pi_0)/n}}$ (penyebut wajib memakai $\pi_0$, bukan $p$).
 - **Keputusan:** bandingkan $Z_{\text{hit}}$ dengan batas kritis $Z$ ($\pm Z_{\alpha/2}$ untuk dua sisi, $+Z_{\alpha}$ untuk ekor kanan, $-Z_{\alpha}$ untuk ekor kiri).
 
 </Ringkasan>
@@ -314,3 +342,64 @@ $$
 ## Latihan
 
 <Latihan bab="09-uji-hipotesis-satu-sampel" subbab="uji-satu-proporsi" />
+
+<Contoh judul="Bagian I · Kenapa galat baku uji proporsi memakai π₀, bukan p dari sampel" tingkat="ujian" id="ex-msp-09-04-004" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Statistik uji satu proporsi adalah $Z_{\text{hit}} = (p - \pi_0)/\sqrt{\pi_0(1 - \pi_0)/n}$. Penyebutnya memakai $\pi_0$ dari hipotesis nol, bukan proporsi sampel $p$ yang baru saja dihitung dari data — berbeda dengan selang kepercayaan proporsi (Bab 8) yang memakai $p$ di dalam galat bakunya.
+
+**Ditanya.** Jelaskan (a) kenapa galat baku uji hipotesis wajib memakai $\pi_0$, dan (b) kenapa selang kepercayaan justru memakai $p$ — serta apa akibatnya bila kedua pemakaian ini tertukar.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Bagian (a) dijawab dari prinsip dasar uji hipotesis: seluruh perhitungan peluang dilakukan **dengan mengandaikan $H_0$ benar**, sehingga sebaran $p$ yang relevan adalah sebaran di bawah $\pi = \pi_0$. Bagian (b) dijawab dari tujuan selang kepercayaan: di sana tidak ada nilai patokan yang diandaikan, jadi satu-satunya taksiran ragam yang tersedia berasal dari data sendiri, yaitu $p$.
+
+</Langkah>
+<Langkah judul="Jawab · Satu andaian, dua galat baku yang berbeda tugas">
+
+(a) Uji hipotesis bertanya: *"Jika $H_0$ benar ($\pi = \pi_0$), seberapa langka hasil sampel seperti ini?"* Karena pertanyaan itu diajukan di dunia $H_0$, sebaran penarikan sampel $p$ yang dipakai adalah sebaran dengan rataan $\pi_0$ dan galat baku $\sqrt{\pi_0(1 - \pi_0)/n}$. Memakai $p$ di penyebut berarti mengukur kelangkaan hasil sampel dengan penggaris yang dibuat dari hasil sampel itu sendiri — andaian $H_0$ yang sedang diuji ikut bocor ke alat ukurnya, dan peluang ekor yang dihitung tidak lagi berarti "peluang bila $H_0$ benar".
+
+(b) Selang kepercayaan menjawab pertanyaan yang berbeda: *"Nilai $\pi$ mana saja yang masih masuk akal dilihat dari data ini?"* Di sana tidak ada $\pi_0$ yang diandaikan, sehingga ragam $\pi(1 - \pi)$ tidak punya nilai untuk dimasukkan selain taksirannya dari data, $p(1 - p)$. Akibat tertukarnya kedua pemakaian ini: memakai $p$ pada uji hipotesis menggeser $Z$ hitung (terutama saat $p$ jauh dari $\pi_0$) dan dapat membalik keputusan pada kasus perbatasan; memakai $\pi_0$ pada selang kepercayaan membuat selang bergantung pada klaim yang belum tentu benar. Aturan praktisnya: **uji hipotesis memakai $\pi_0$ (dunia $H_0$), selang kepercayaan memakai $p$ (dunia data)**.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian II · Studi kasus QC e-commerce: uji Z satu proporsi ekor kanan" tingkat="ujian" id="ex-msp-09-04-005" hasil="2.5000">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Sebuah toko daring mengklaim proporsi pesanan yang dikirim terlambat tidak lebih dari 4% dari seluruh pesanan. Tim QC menduga proporsi keterlambatan sebenarnya **lebih** dari 4%. Dari sampel acak 600 pesanan, tercatat 36 pesanan terlambat. Taraf nyata $\alpha = 0{,}05$; nilai kritis ekor kanan $Z_{0{,}05} = 1{,}645$.
+
+**Ditanya.** Uji dugaan tim QC dengan uji $Z$ satu proporsi, lalu simpulkan dalam konteks QC.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Dugaan "lebih dari" menentukan uji ekor kanan, $H_1: \pi > 0{,}04$. Sebelum menghitung, periksa syarat aproksimasi normal $n\pi_0 \ge 5$ dan $n(1 - \pi_0) \ge 5$. Galat baku wajib memakai $\pi_0 = 0{,}04$ (bukan $p$), dan proporsi sampelnya $p = 36/600 = 0{,}06$.
+
+</Langkah>
+<Langkah judul="Jawab · Cek syarat, Z hitung, dan keputusan QC">
+
+**Langkah 1 — Hipotesis.** $H_0: \pi \le 0{,}04$ melawan $H_1: \pi > 0{,}04$ (uji ekor kanan).
+
+**Langkah 2 — Syarat aproksimasi normal.** $n\pi_0 = 600 \times 0{,}04 = 24 \ge 5$ dan $n(1 - \pi_0) = 600 \times 0{,}96 = 576 \ge 5$; kedua syarat terpenuhi sehingga uji $Z$ sah dipakai.
+
+**Langkah 3 — Statistik uji.**
+
+$$
+\begin{aligned}
+Z_{\text{hit}} &= \frac{p - \pi_0}{\sqrt{\pi_0(1 - \pi_0)/n}} \\
+&= \frac{0{,}06 - 0{,}04}{\sqrt{0{,}04 \times 0{,}96/600}} \\
+&= \frac{0{,}02}{0{,}008} \\
+&= \boxed{2{,}5000}.
+\end{aligned}
+$$
+
+**Langkah 4 — Keputusan.** Karena $Z_{\text{hit}} = 2{,}5000 > 1{,}645$, statistik uji jatuh di daerah penolakan: **tolak $H_0$** (*p-value* ekor kanan $\approx 0{,}0062 < 0{,}05$, konsisten).
+
+**Kesimpulan.** Pada taraf nyata 5%, data QC memberikan bukti yang cukup bahwa proporsi pesanan terlambat lebih dari klaim 4%. Selisih 2 poin persentase (6% teramati melawan 4% klaim) setara 2,5 galat baku — terlalu jauh untuk dijelaskan kebetulan sampel — sehingga proses pengiriman perlu diaudit sebelum keterlambatan menimbulkan keluhan dan pengembalian dana.
+
+**Cek.** Seandainya galat baku keliru memakai $p = 0{,}06$, penyebutnya menjadi $\sqrt{0{,}06 \times 0{,}94/600} \approx 0{,}0097$ dan $Z$ menyusut ke sekitar $2{,}06$; keputusannya kebetulan sama, tetapi prosedurnya salah karena uji hipotesis wajib mengandaikan $H_0$ benar dengan $\pi_0 = 0{,}04$.
+
+</Langkah>
+</Contoh>

@@ -1,0 +1,427 @@
+---
+title: "Normal dan Standardisasi"
+description: "Menghitung peluang sebaran normal dengan transformasi Z = (X−μ)/σ, membaca Tabel Z kumulatif Φ(z), memanipulasi luas kurva secara manual, dan invers normal X = μ + Zσ."
+matkul: msp
+bab: 6
+urutan: 1
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Chapter 6.pdf hlm. 1–27, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+  - "docs/MSP_EXAM_BLUEPRINT.md §4 Bagian I.4 (latar belakang Z-score) dan II.4 (normal lampu LED μ=2000, σ=200)"
+prasyarat: ["variabel-acak-diskret-nilai-harapan-dan-ragam", "ukuran-penyebaran-dan-bentuk"]
+estimasi_menit: 60
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah halaman ini kamu bisa melakukan hal-hal berikut.
+
+- Menjelaskan sifat sebaran normal dan peran parameter $\mu$ dan $\sigma$ pada bentuk kurvanya.
+- Mengubah nilai $X$ menjadi nilai baku $Z = \frac{X - \mu}{\sigma}$ dan menafsirkan $Z$ sebagai jarak dari rata-rata dalam satuan simpangan baku.
+- Membaca Tabel Z kumulatif $\Phi(z) = P(Z < z)$ dan menjembatani dengan tabel $A(z) = P(0 < Z < z)$ yang dipakai bab-bab berikutnya.
+- Menghitung peluang normal untuk satu sisi, dua nilai, dan ekor kanan dengan manipulasi luas dan simetri secara manual, termasuk bila petunjuk nilai tabel terbatas.
+- Mencari nilai $X$ dari peluang yang diketahui (invers normal) dengan $X = \mu + Z\sigma$.
+
+</TujuanBelajar>
+
+<Catatan judul="Peta Bab 6 dan posisi bab (Chapter 6 hlm. 1–27)">
+
+Bab 5 menghitung peluang dari variabel yang bisa dihitung nilainya satu per satu. Bab ini berpindah ke variabel kontinu — ketebalan, waktu, suhu, tinggi (hlm. 3) — yang nilainya mengisi seluruh interval. Subbab ini adalah yang terpenting di bab ini: sebaran normal dan transformasi $Z$ adalah fondasi Tabel Z untuk seluruh inferensi di Bab 7–13.
+
+**Tag posisi bab: Pra-UTS + Fondasi Wajib UAS.** Sesuai `docs/MSP_EXAM_BLUEPRINT.md`, normal dan invers normal keluar di UTS Bagian I nomor 4 (latar belakang Z-score) dan Bagian II nomor 4 (lampu LED), dan cara membaca Tabel Z dipakai lagi di hampir semua soal UAS.
+
+Catatan koreksi sumber: label gambar pada hlm. 20 deck menulis $\sigma = 10$ padahal contohnya memakai $\sigma = 5{,}0$ — salah cetak itu tidak disalin di sini; seluruh hitungan memakai $\sigma = 5{,}0$ sesuai teks contohnya.
+
+</Catatan>
+
+## Prasyarat
+
+Pelajari [Variabel acak diskret, nilai harapan dan ragam](../05-sebaran-diskret/variabel-acak-diskret-nilai-harapan-dan-ragam) dan [Ukuran penyebaran dan bentuk](../03-ukuran-deskriptif/ukuran-penyebaran-dan-bentuk) terlebih dahulu.
+
+Ingat: dari 5.1 kamu membawa gagasan variabel acak dan nilai harapan; di sini variabelnya kontinu sehingga peluang dibaca sebagai luas, bukan sebagai peluang satu nilai. Dari 3.3 kamu membawa z-score deskriptif sebagai ukuran posisi relatif — halaman ini mengubah alat baca posisi itu menjadi alat hitung peluang yang sesungguhnya.
+
+## Gambaran dan intuisi
+
+Bayangkan waktu unduh sebuah berkas gambar dari internet. Rata-ratanya 8,0 detik dengan simpangan baku 5,0 detik (hlm. 19). Berapa peluang unduhan berikutnya selesai dalam waktu kurang dari 8,6 detik? Pertanyaannya tidak bisa dijawab dengan menghitung nilai satu per satu, karena waktu unduh bisa bernilai apa pun — 8,61 detik, 8,612 detik, dan seterusnya tanpa batas.
+
+Sebaran normal menjawab pertanyaan seperti itu dengan kurva berbentuk lonceng: peluang adalah luas di bawah kurva pada interval yang ditanyakan. Kuncinya adalah transformasi $Z$: setiap sebaran normal, apa pun $\mu$ dan $\sigma$-nya, bisa diubah menjadi satu sebaran baku yang sama ($\mu = 0$, $\sigma = 1$), sehingga cukup ada satu tabel untuk semuanya.
+
+<BahasaGampang judul="Z itu penggaris bersama untuk semua kurva normal">
+
+Menghitung peluang normal langsung dari rumus densitasnya membutuhkan integral. Transformasi $Z$ menghindari itu: kurangi nilai $X$ dengan rata-ratanya, lalu bagi dengan simpangan bakunya. Hasilnya menyatakan "berapa simpangan baku jarak nilai ini dari rata-rata" — satuan aslinya hilang, dan semua kurva normal menjadi satu kurva baku yang peluangnya sudah ditabelkan.
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Nilai X = 200 pada sebaran dengan μ = 100 dan σ = 50 menghasilkan Z = 2,0. Apa arti angka 2,0 itu?" jawaban="X = 200 berjarak dua simpangan baku (2 × 50 satuan) di atas rata-rata 100 (hlm. 12). Z bukan nilai X-nya, melainkan jaraknya dari rata-rata yang diukur dengan penggaris σ." judul="Cek cepat sebelum masuk rumus" />
+
+## Definisi formal
+
+<Definisi judul="Variabel acak kontinu (hlm. 3)">
+
+**Variabel acak kontinu** adalah variabel yang dapat mengambil nilai apa pun pada suatu kontinum (tak terhitung banyaknya nilai), misalnya ketebalan suatu benda, waktu yang dibutuhkan untuk menyelesaikan tugas, suhu suatu larutan, dan tinggi badan. Nilai yang dapat diambilnya hanya dibatasi oleh ketelitian alat ukur.
+
+</Definisi>
+
+<Definisi judul="Sifat sebaran normal (hlm. 4)">
+
+Sebaran normal:
+
+1. Berbentuk lonceng (*bell shaped*) dan simetris.
+2. Rata-rata, median, dan modusnya sama.
+3. Letaknya ditentukan oleh rata-rata $\mu$; penyebarannya ditentukan oleh simpangan baku $\sigma$.
+4. Rentang teoretis variabelnya tak hingga: dari $-\infty$ sampai $+\infty$.
+
+</Definisi>
+
+<Definisi judul="Sebaran normal baku (hlm. 8–11)">
+
+Sebaran normal dengan kombinasi $\mu$ dan $\sigma$ apa pun dapat ditransformasikan menjadi **sebaran normal baku** (sebaran $Z$), yang rata-ratanya 0 dan simpangan bakunya 1. Nilai di atas rata-rata menghasilkan nilai $Z$ positif; nilai di bawah rata-rata menghasilkan nilai $Z$ negatif.
+
+</Definisi>
+
+<KamusSimbol judul="Kamus simbol subbab ini">
+
+| Simbol | Arti | Contoh pada halaman ini |
+| --- | --- | --- |
+| $X$ | Variabel acak kontinu | Waktu unduh (detik) |
+| $\mu$ | Rata-rata populasi | $8{,}0$ detik |
+| $\sigma$ | Simpangan baku populasi | $5{,}0$ detik |
+| $Z$ | Nilai baku $X$ | $Z = 0{,}12$ untuk $X = 8{,}6$ |
+| $\Phi(z)$ | Luas kumulatif $P(Z < z)$ dari Tabel Z deck | $\Phi(2{,}00) = 0{,}9772$ |
+| $A(z)$ | Luas $P(0 < Z < z)$ dari tabel 0–z bab berikutnya | $A(2{,}00) = 0{,}4772$ |
+| $e$, $\pi$ | Konstanta matematika $\approx 2{,}71828$ dan $\approx 3{,}14159$ | Muncul pada rumus densitas |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Densitas normal dan transformasi Z (hlm. 5 dan 9)" latex={'f(X) = \\frac{1}{\\sqrt{2\\pi}\\sigma} e^{-\\frac{1}{2}\\left(\\frac{X-\\mu}{\\sigma}\\right)^2}, \\quad Z = \\frac{X-\\mu}{\\sigma}'}>
+
+$$
+f(X) = \frac{1}{\sqrt{2\pi}\,\sigma} \, e^{-\frac{1}{2}\left(\frac{X-\mu}{\sigma}\right)^2},
+\qquad
+Z = \frac{X - \mu}{\sigma}.
+$$
+
+**Cara membaca rumus ini.** Pada rumus densitas, $e \approx 2{,}71828$ dan $\pi \approx 3{,}14159$ adalah konstanta matematika, $\mu$ adalah rata-rata populasi, dan $\sigma$ adalah simpangan baku populasi. Faktor $\frac{1}{\sqrt{2\pi}\,\sigma}$ adalah penormal yang membuat luas total di bawah kurva tepat 1. Pangkatnya berbentuk negatif kuadrat dari $\frac{X-\mu}{\sigma}$ — persis $Z$ — sehingga densitas terbesar terjadi tepat di $X = \mu$ dan menurun simetris ke kedua sisi; semakin jauh $X$ dari $\mu$ dalam satuan $\sigma$, semakin kecil densitasnya.
+
+Transformasi $Z = \frac{X-\mu}{\sigma}$ menerjemahkan nilai $X$ ke sebaran normal baku: kurangi dengan rata-rata, lalu bagi dengan simpangan baku. Densitas baku yang dihasilkan adalah $f(Z) = \frac{1}{\sqrt{2\pi}} e^{-Z^2/2}$ (hlm. 10). Mengubah $\mu$ menggeser kurva ke kiri atau kanan; mengubah $\sigma$ memperlebar atau menyempitkan penyebarannya (hlm. 6–7).
+
+Peluang diukur oleh **luas di bawah kurva** (hlm. 14): $P(a \le X \le b)$ adalah luas antara $a$ dan $b$, dan peluang satu nilai tunggal adalah nol. Luas totalnya 1,0 dan kurvanya simetris, sehingga separuh luas berada di atas rata-rata dan separuh di bawahnya (hlm. 15).
+
+</Rumus>
+
+<KapanDipakai judul="Sinyal kata kunci di soal">
+
+- Frasa **"X berdistribusi normal dengan rata-rata μ dan simpangan baku σ"** diikuti pertanyaan peluang interval menunjuk transformasi $Z$ lalu Tabel Z.
+- Pertanyaan **"peluang lebih dari ..."** adalah ekor kanan: hitung $1 - \Phi(z)$, jangan membaca tabelnya secara terbalik.
+- Pertanyaan **"cari X sehingga ...% data berada di bawahnya"** adalah invers normal: cari $Z$ dari peluangnya di tabel, lalu $X = \mu + Z\sigma$.
+- Bila petunjuk soal hanya memberi beberapa nilai tabel, gunakan **simetri** dan **luas total 1** untuk menurunkan luas yang tidak diberikan.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+1. **Gambar kurva normalnya dalam satuan $X$** dan tandai interval yang ditanyakan (hlm. 18). Kenapa: gambar menentukan apakah yang dicari adalah luas kiri, kanan, atau di antara dua nilai — kesalahan paling sering adalah mengarsir sisi yang salah.
+2. **Terjemahkan nilai $X$ menjadi nilai $Z$** dengan $Z = \frac{X-\mu}{\sigma}$. Kenapa: Tabel Z hanya berlaku untuk sebaran baku $\mu = 0$, $\sigma = 1$; satuan asli $X$ harus dihilangkan lebih dulu.
+3. **Baca luas dari Tabel Z kumulatif** $\Phi(z) = P(Z < z)$ (hlm. 16–17): baris memberi $z$ sampai satu desimal, kolom memberi desimal keduanya. Kenapa: tabel deck memberi luas dari $-\infty$ sampai $z$, bukan luas dari 0 sampai $z$.
+4. **Manipulasi luas bila perlu:** ekor kanan $P(Z > z) = 1 - \Phi(z)$; di antara dua nilai $P(z_1 < Z < z_2) = \Phi(z_2) - \Phi(z_1)$; simetri $\Phi(-z) = 1 - \Phi(z)$. Kenapa: tabel hanya memberi satu jenis luas, dan ketiga manipulasi ini menurunkan semua jenis lain darinya.
+5. **Untuk invers normal, balik urutannya:** cari $Z$ yang luas kumulatifnya sama dengan peluang yang diketahui, lalu hitung $X = \mu + Z\sigma$ (hlm. 25–27). Kenapa: soal invers memberi luas dan menanyakan batasnya, jadi tabel dibaca dari dalam ke luar.
+
+<Gambar src="/materi-berbayar/msp/normal-parameter-dan-standardisasi.png" alt="Dua panel: pengaruh μ dan σ pada bentuk kurva normal, dan standardisasi X=200 menjadi Z=2,0." width={1280} height={640} caption="Mengubah μ menggeser kurva, mengubah σ mengubah lebarnya (hlm. 6–7); standardisasi mengubah skala tanpa mengubah distribusinya (hlm. 12–13)." />
+
+<Gambar src="/materi-berbayar/msp/normal-luas-dan-simetri.png" alt="Dua panel arsiran: luas kumulatif Φ(2,00)=0,9772 dari tabel deck dan luas A(2,00)=0,4772 dari tabel 0–z." width={1280} height={640} caption="Dua konvensi tabel: deck memakai luas kumulatif Φ(z) (hlm. 16), bab-bab berikutnya memakai luas 0–z A(z). Keduanya dihubungkan oleh Φ(z) = 0,5 + A(z)." />
+
+## Contoh soal
+
+<Contoh judul="Nilai Z untuk X = 200" tingkat="mudah" id="ex-msp-06-01-001" hasil="2.0">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** $X$ berdistribusi normal dengan rata-rata 100 dan simpangan baku 50 (hlm. 12).
+
+**Ditanya.** Nilai $Z$ untuk $X = 200$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Substitusikan langsung ke $Z = \frac{X-\mu}{\sigma}$, lalu tafsirkan hasilnya sebagai jarak dalam satuan simpangan baku.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Substitusikan X, μ, dan σ">
+
+$$
+\begin{aligned}
+Z &= \frac{X - \mu}{\sigma} &&\text{(transformasi baku, hlm. 9)}\\
+&= \frac{200 - 100}{50} &&\text{(} X = 200; \; \mu = 100; \; \sigma = 50\text{)}\\
+&= \frac{100}{50} = \boxed{2{,}0} &&\text{(dua simpangan baku di atas rata-rata)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** $X = 200$ berada dua simpangan baku (2 × 50 satuan) di atas rata-rata 100, dan tandanya positif karena $X$ di atas rata-rata (hlm. 11–12). Distribusinya sama, hanya skalanya yang berubah (hlm. 13).
+
+**Jawaban akhir.** $Z = \boxed{2{,}0}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Peluang waktu unduh kurang dari 8,6 detik" tingkat="sedang" id="ex-msp-06-01-002" hasil="0.5478">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Waktu unduh $X$ normal dengan $\mu = 8{,}0$ dan $\sigma = 5{,}0$ (hlm. 19). Label gambar hlm. 20 yang menulis $\sigma = 10$ adalah salah cetak; contohnya memakai $\sigma = 5{,}0$.
+
+**Ditanya.** $P(X < 8{,}6)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Terjemahkan 8,6 menjadi $Z$, lalu baca luas kumulatifnya dari Tabel Z: baris 0,1 dan kolom 0,02.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Ubah 8,6 menjadi Z dan baca tabel">
+
+$$
+\begin{aligned}
+Z &= \frac{8{,}6 - 8{,}0}{5{,}0} = \frac{0{,}6}{5{,}0} = 0{,}12 &&\text{(transformasi baku)},\\
+P(X < 8{,}6) &= P(Z < 0{,}12) = \Phi(0{,}12) &&\text{(luas kumulatif)},\\
+&= \boxed{0{,}5478} &&\text{(baris 0,1 kolom 0,02, hlm. 21)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Nilai 8,6 hanya sedikit di atas rata-rata 8,0, jadi luas di kirinya sedikit di atas 0,5 — 0,5478 masuk akal.
+
+**Jawaban akhir.** $P(X < 8{,}6) = \boxed{0{,}5478}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Ekor kanan dan luas di antara dua nilai" tingkat="ujian" id="ex-msp-06-01-003" hasil="0.4522, 0.0478">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Waktu unduh yang sama: $\mu = 8{,}0$, $\sigma = 5{,}0$, dan $\Phi(0{,}12) = 0{,}5478$ dari contoh sebelumnya.
+
+**Ditanya.** (a) $P(X > 8{,}6)$. (b) $P(8 < X < 8{,}6)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Tabel hanya memberi luas kiri. Ekor kanan adalah komplemennya terhadap luas total 1; luas di antara dua nilai adalah selisih dua luas kumulatif.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Ekor kanan sebagai komplemen">
+
+$$
+\begin{aligned}
+P(X > 8{,}6) &= P(Z > 0{,}12) = 1 - P(Z \le 0{,}12) &&\text{(luas total 1, hlm. 15)}\\
+&= 1 - 0{,}5478 = \boxed{0{,}4522} &&\text{(hlm. 22)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Luas di antara dua nilai sebagai selisih">
+
+$$
+\begin{aligned}
+P(8 < X < 8{,}6) &= P(0 < Z < 0{,}12) &&\text{(} X = 8 \text{ menjadi } Z = 0\text{)}\\
+&= \Phi(0{,}12) - \Phi(0) = 0{,}5478 - 0{,}5000 &&\text{(selisih dua luas kumulatif)}\\
+&= \boxed{0{,}0478} &&\text{(hlm. 24)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Luas di antara 8 dan 8,6 adalah irisan tipis di dekat pusat kurva; 0,0478 yang kecil masuk akal, dan $0{,}4522 + 0{,}5478 = 1$ melengkapi luas total.
+
+**Jawaban akhir.** $P(X > 8{,}6) = \boxed{0{,}4522}$ dan $P(8 < X < 8{,}6) = \boxed{0{,}0478}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Invers normal: batas 20% waktu unduh tercepat" tingkat="ujian" id="ex-msp-06-01-004" hasil="3.80">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Waktu unduh normal dengan $\mu = 8{,}0$ dan $\sigma = 5{,}0$ (hlm. 25).
+
+**Ditanya.** Nilai $X$ sehingga 20% waktu unduh lebih kecil dari $X$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Ini soal invers: peluangnya diketahui (0,2000), batasnya yang dicari. Cari $Z$ yang luas kumulatifnya 0,2000 di dalam tabel, lalu kembalikan ke satuan $X$ dengan $X = \mu + Z\sigma$.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Cari Z untuk luas 0,2000, lalu ubah ke X">
+
+$$
+\begin{aligned}
+\Phi(Z) &= 0{,}2000 \;\Rightarrow\; Z = -0{,}84 &&\text{(baris } -0{,}8 \text{ kolom } 0{,}04\text{, hlm. 26)},\\
+X &= \mu + Z\sigma = 8{,}0 + (-0{,}84)(5{,}0) &&\text{(rumus invers, hlm. 27)}\\
+&= 8{,}0 - 4{,}20 = \boxed{3{,}80} &&\text{(detik)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Karena 20% berada di bawah rata-rata, $Z$ harus negatif dan $X$ harus di bawah 8,0 — 3,80 detik memenuhi keduanya.
+
+**Jawaban akhir.** 20% waktu unduh lebih kecil dari $\boxed{3{,}80}$ detik.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Membaca Tabel Z sebagai luas 0–z.** Menganggap entri tabel untuk $z = 2{,}00$ adalah 0,9772 *dan* sekaligus luas antara 0 dan 2.
+
+</Salah>
+<Benar>
+
+**Tabel deck adalah luas kumulatif $\Phi(z)$.** Entri 0,9772 adalah $P(Z < 2{,}00)$ dari $-\infty$ (hlm. 16). Luas 0–z-nya adalah $A(2{,}00) = 0{,}9772 - 0{,}5 = 0{,}4772$. Kedua konvensi dihubungkan oleh $\Phi(z) = 0{,}5 + A(z)$ untuk $z > 0$; bab-bab berikutnya memakai $A(z)$.
+
+</Benar>
+
+<Salah>
+
+**Menjawab ekor kanan dengan luas kiri.** Menulis $P(Z > 0{,}12) = 0{,}5478$ karena itulah angka yang terbaca di tabel.
+
+</Salah>
+<Benar>
+
+**Ekor kanan adalah komplemen.** $P(Z > 0{,}12) = 1 - 0{,}5478 = 0{,}4522$ (hlm. 22). Gambar arsirannya dulu, baru baca tabel.
+
+</Benar>
+
+<Salah>
+
+**Menganggap $P(X = 8{,}6)$ bernilai positif.** Mencari peluang satu nilai persis pada sebaran kontinu.
+
+</Salah>
+<Benar>
+
+**Peluang satu nilai kontinu adalah nol.** Peluang adalah luas (hlm. 14); satu titik tidak punya lebar, jadi $P(X = 8{,}6) = 0$ dan $P(X < 8{,}6) = P(X \le 8{,}6)$.
+
+</Benar>
+
+<Salah>
+
+**Menyalin label $\sigma = 10$ dari gambar hlm. 20.** Memakai $\sigma = 10$ untuk contoh waktu unduh.
+
+</Salah>
+<Benar>
+
+**Contohnya memakai $\sigma = 5{,}0$.** Teks hlm. 19–20 menyatakan simpangan baku 5,0 dan hitungannya $\frac{8{,}6-8{,}0}{5{,}0} = 0{,}12$; label 10 pada gambar adalah salah cetak deck.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Tag posisi bab: Pra-UTS + Fondasi Wajib UAS.** Normal/Z keluar di UTS I.4 dan II.4, dan Tabel Z menjadi fondasi seluruh inferensi Bab 7–13.
+- **Sifat normal:** lonceng simetris, rata-rata = median = modus, letak oleh $\mu$, penyebaran oleh $\sigma$, rentang $-\infty$ sampai $+\infty$ (hlm. 4).
+- **Transformasi baku:** $Z = \frac{X-\mu}{\sigma}$ mengubah sebaran normal apa pun menjadi sebaran baku $\mu = 0$, $\sigma = 1$ (hlm. 8–9); inversnya $X = \mu + Z\sigma$ (hlm. 27).
+- **Peluang adalah luas:** luas total 1, separuh di tiap sisi rata-rata, peluang satu nilai nol (hlm. 14–15).
+- **Dua konvensi tabel:** deck memakai $\Phi(z) = P(Z < z)$ (hlm. 16–17); bab berikutnya memakai $A(z) = P(0 < Z < z)$, dengan jembatan $\Phi(z) = 0{,}5 + A(z)$.
+- **Manipulasi manual:** ekor kanan $1 - \Phi(z)$, di antara dua nilai selisih $\Phi$, simetri $\Phi(-z) = 1 - \Phi(z)$ — cukup untuk soal dengan petunjuk nilai tabel terbatas.
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="06-sebaran-kontinu" subbab="normal-dan-standardisasi" />
+
+Latihan berikut meniru gaya soal dosen menurut `docs/MSP_EXAM_BLUEPRINT.md`: **Bagian I** menguji alasan dan interpretasi bisnis (esai), **Bagian II** adalah studi kasus hitungan bertahap. Kerjakan dulu sendiri, lalu buka kunci pembahasannya.
+
+<Contoh judul="Bagian I · Latar belakang Z-score (soal UTS Bagian I.4)" tingkat="ujian" id="ex-msp-06-01-005" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Setiap sebaran normal dapat ditransformasikan menjadi sebaran normal baku dengan $\mu = 0$ dan $\sigma = 1$ (hlm. 8).
+
+**Ditanya.** Jelaskan latar belakang transformasi Z-score dan kenapa Tabel Z cukup memakai $\mu = 0$, $\sigma = 1$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Jawab dari dua arah: apa masalahnya tanpa transformasi (tak hingga banyaknya pasangan $\mu, \sigma$ dan integral densitas), dan apa yang dilakukan transformasi terhadap kurvanya (menggeser dan menskalakan tanpa mengubah bentuk).
+
+</Langkah>
+<Langkah judul="Jawab · Satu tabel untuk semua kurva normal">
+
+Peluang normal adalah luas di bawah kurva densitas, dan menghitung luas itu langsung berarti mengintegralkan $f(X) = \frac{1}{\sqrt{2\pi}\,\sigma} e^{-\frac{1}{2}\left(\frac{X-\mu}{\sigma}\right)^2}$ — integral yang tidak punya rumus tertutup sederhana. Lebih buruk lagi, setiap pasangan $\mu$ dan $\sigma$ menghasilkan kurva yang berbeda, sehingga tanpa transformasi kita membutuhkan tabel terpisah untuk setiap kombinasi rata-rata dan simpangan baku.
+
+Transformasi $Z = \frac{X-\mu}{\sigma}$ menyelesaikan kedua masalah sekaligus. Mengurangi $X$ dengan $\mu$ menggeser kurva sehingga pusatnya di 0; membaginya dengan $\sigma$ menskalakan lebarnya sehingga simpangan bakunya 1. Bentuk kurvanya tidak berubah — distribusinya sama, hanya skalanya yang berubah (hlm. 13) — sehingga luas pada interval $X$ mana pun sama persis dengan luas pada interval $Z$ padanannya. Karena semua sebaran normal runtuh menjadi satu sebaran baku yang sama, satu Tabel Z untuk $\mu = 0$, $\sigma = 1$ cukup untuk semua soal: hitung $Z$-nya, lalu baca luasnya. Itulah sebabnya $Z$ juga bermakna sebagai jarak terstandar: nilai dari dua sebaran berbeda bisa dibandingkan secara adil karena keduanya dinyatakan dalam satuan simpangan baku.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian II · Studi kasus lampu LED (soal UTS Bagian II.4)" tingkat="ujian" id="ex-msp-06-01-006" hasil="0.7745, 0.0228, 1671">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Umur lampu LED $X$ normal dengan $\mu = 2000$ jam dan $\sigma = 200$ jam (blueprint §4 Bagian II.4). Petunjuk tabel terbatas: $\Phi(1{,}00) = 0{,}8413$, $\Phi(1{,}50) = 0{,}9332$, $\Phi(2{,}00) = 0{,}9772$, dan $Z = -1{,}645$ untuk luas kiri 5%.
+
+**Ditanya.** (a) $P(1800 \le X \le 2300)$. (b) $P(X > 2400)$. (c) Batas garansi: umur $X$ sehingga hanya 5% lampu berumur di bawahnya.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Ubah ketiga batas menjadi $Z$, lalu pakai manipulasi luas: (a) selisih dua luas kumulatif dengan simetri untuk sisi negatif, (b) komplemen ekor kanan, (c) invers dengan $Z$ yang diberikan petunjuk.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Peluang umur antara 1800 dan 2300 jam">
+
+$$
+\begin{aligned}
+Z_1 &= \frac{1800 - 2000}{200} = -1{,}00, \qquad Z_2 = \frac{2300 - 2000}{200} = 1{,}50 &&\text{(transformasi baku)},\\
+P(1800 \le X \le 2300) &= \Phi(1{,}50) - \Phi(-1{,}00) &&\text{(selisih luas kumulatif)}\\
+&= 0{,}9332 - (1 - 0{,}8413) &&\text{(simetri: } \Phi(-1{,}00) = 1 - \Phi(1{,}00)\text{)}\\
+&= 0{,}9332 - 0{,}1587 = \boxed{0{,}7745} &&\text{(peluang umur di interval itu)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Peluang umur lebih dari 2400 jam">
+
+$$
+\begin{aligned}
+Z &= \frac{2400 - 2000}{200} = 2{,}00 &&\text{(transformasi baku)},\\
+P(X > 2400) &= 1 - \Phi(2{,}00) = 1 - 0{,}9772 = \boxed{0{,}0228} &&\text{(ekor kanan)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 3 · Batas garansi 5% (invers normal)">
+
+$$
+\begin{aligned}
+X &= \mu + Z\sigma = 2000 + (-1{,}645)(200) &&\text{(invers dengan } Z \text{ petunjuk)}\\
+&= 2000 - 329 = \boxed{1671} &&\text{(jam)}.
+\end{aligned}
+$$
+
+Artinya, produsen dapat memberi garansi 1671 jam dan hanya sekitar 5% lampu yang akan gagal sebelum batas itu.
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Interval 1800–2300 membentang dari 1 simpangan baku di bawah sampai 1,5 di atas rata-rata, jadi memuat sebagian besar luas — 0,7745 masuk akal. Ekor di atas 2 simpangan baku memang kecil (0,0228), dan batas garansi 5% harus di bawah rata-rata — 1671 jam memenuhi.
+
+**Jawaban akhir.** $P(1800 \le X \le 2300) = \boxed{0{,}7745}$, $P(X > 2400) = \boxed{0{,}0228}$, batas garansi $\boxed{1671}$ jam.
+
+</Langkah>
+</Contoh>

@@ -71,6 +71,17 @@ def verify() -> dict[str, object]:
     assert abs(q5_pval - 0.0990) < 1e-12
     results["msp-09-04-005"] = f"{q5_pval:.4f}"
 
+    # Bagian II (retrofit B-13): QC e-commerce — uji Z satu proporsi ekor kanan
+    # H0: pi <= 0.04 vs H1: pi > 0.04, n = 600, X = 36, alpha = 0.05
+    n_b2, x_b2, pi_b2 = 600, 36, 0.04
+    p_b2 = x_b2 / n_b2
+    se_b2 = math.sqrt(pi_b2 * (1 - pi_b2) / n_b2)
+    z_b2 = (p_b2 - pi_b2) / se_b2
+    pval_b2 = float(stats.norm.sf(z_b2))
+    assert n_b2 * pi_b2 == 24 and n_b2 * (1 - pi_b2) == 576
+    assert abs(se_b2 - 0.008) < 1e-12 and abs(z_b2 - 2.5) < 1e-12 and z_b2 > 1.64485
+    results["ex-msp-09-04-005"] = f"{z_b2:.4f}"
+
     return {
         "verify_map": results,
         "details": {

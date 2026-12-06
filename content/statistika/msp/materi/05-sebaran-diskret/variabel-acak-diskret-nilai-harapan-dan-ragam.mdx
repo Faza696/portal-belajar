@@ -1,0 +1,414 @@
+---
+title: "Variabel acak diskret, nilai harapan dan ragam"
+description: "Membedakan variabel acak diskret dan kontinu, membaca distribusi peluang diskret, lalu menghitung nilai harapan E(X) sebagai rata-rata tertimbang dan ragam serta simpangan bakunya."
+matkul: msp
+bab: 5
+urutan: 1
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Chapter 5.pdf hlm. 1–11, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+prasyarat: ["ruang-sampel-dan-pendekatan-peluang"]
+estimasi_menit: 40
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah halaman ini kamu bisa melakukan hal-hal berikut.
+
+- Menjelaskan perbedaan variabel acak diskret dan kontinu beserta contoh bisnisnya, seperti yang ditanyakan pada soal UTS Bagian I.
+- Membaca dan memeriksa distribusi peluang variabel acak diskret: semua nilai yang mungkin beserta peluangnya, yang berjumlah 1.
+- Menghitung nilai harapan $E(X) = \sum X_i P(X_i)$ dan menjelaskan kenapa ia adalah rata-rata tertimbang sekaligus titik keseimbangan distribusi.
+- Menghitung ragam $\sigma^2$ dan simpangan baku $\sigma$ variabel acak diskret, dan menafsirkan keduanya sebagai ukuran risiko atau penyebaran hasil.
+
+</TujuanBelajar>
+
+<Catatan judul="Peta Bab 5 dan posisi bab (Chapter 5 hlm. 1–11)">
+
+Bab 4 berhenti pada peluang kejadian: berapa peluang kartu wajah, berapa peluang sumur berhasil bila diketahui dites. Bab 5 mengubah pertanyaannya: hasil percobaan yang tidak pasti kini diberi *angka*, dan kita bertanya berapa rata-rata angka itu dalam jangka panjang dan seberapa besar penyebarannya. Halaman ini membangun bahasa barunya — variabel acak, distribusi peluang, nilai harapan, ragam — yang dipakai seluruh sisa Bab 5 (kovarians dan portofolio, binomial, Poisson, hipergeometrik) dan Bab 6.
+
+**Tag posisi bab: Pra-UTS.** Sesuai `docs/MSP_EXAM_BLUEPRINT.md`, Bab 5 adalah materi pra-UTS; perbedaan diskret vs kontinu adalah soal UTS Bagian I nomor 1. Konsep variabel acak di sini juga fondasi distribusi sampling dan teorema limit pusat pada Bab 7 (Fondasi UAS), jadi kuasai betul beda "nilai yang mungkin" dan "peluang tiap nilai".
+
+</Catatan>
+
+## Prasyarat
+
+Pelajari [Ruang sampel dan pendekatan peluang](../04-peluang-dasar/ruang-sampel-dan-pendekatan-peluang) terlebih dahulu.
+
+Ingat: di Bab 4, peluang selalu melekat pada *kejadian* ("kartu wajah", "sumur berhasil"). Di halaman ini kejadian itu diterjemahkan menjadi *bilangan*: misalnya $X$ = banyaknya sisi angka dari dua lemparan koin. Seluruh rumus Bab 4 tentang peluang kejadian tetap berlaku; yang baru adalah cara merangkum bilangan-bilangan itu menjadi rata-rata dan penyebaran.
+
+## Gambaran dan intuisi
+
+Bayangkan sebuah toko online yang setiap hari menerima pesanan. Jumlah pesanan cacat hari ini tidak bisa diramalkan persis: bisa 0, 1, 2, atau 3. Tetapi toko itu tetap harus mengambil keputusan — berapa petugas QC yang disiagakan, berapa anggaran pengembalian dana yang disiapkan. Untuk keputusan seperti itu, "tidak tahu persis" tidak cukup; yang dibutuhkan adalah *rata-rata jangka panjang* jumlah cacat dan *seberapa jauh* jumlah harian biasanya menyimpang dari rata-rata itu.
+
+Dua angka itulah yang dibangun halaman ini. Nilai harapan $E(X)$ menjawab "rata-rata berapa", dan ragam $\sigma^2$ beserta simpangan baku $\sigma$ menjawab "biasanya meleset seberapa jauh". Keduanya dihitung dari satu tabel sederhana: semua nilai yang mungkin diambil $X$, beserta peluang masing-masing.
+
+<BahasaGampang judul="Variabel acak itu label angka untuk hasil yang belum pasti">
+
+Variabel acak bukan "variabel yang acak-acakan". Ia adalah aturan yang memberi label angka pada setiap hasil percobaan yang belum terjadi: lempar dua koin, hitung sisi angkanya, dapat angka 0, 1, atau 2. Begitu labelnya angka, kamu bisa merata-ratakan, mengukur penyebaran, dan membandingkan risiko — hal yang tidak bisa dilakukan pada label kata seperti "angka" dan "gambar".
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Jumlah pesanan cacat per hari dan lama pengiriman per pesanan: mana yang diskret, mana yang kontinu?" jawaban="Jumlah pesanan cacat adalah diskret karena berasal dari proses menghitung (0, 1, 2, ...). Lama pengiriman adalah kontinu karena berasal dari pengukuran dan bisa bernilai apa pun di antara dua angka, misalnya 2,37 hari (hlm. 3)." judul="Cek cepat sebelum masuk rumus" />
+
+## Definisi formal
+
+<Definisi judul="Variabel acak diskret dan kontinu (hlm. 3–5)">
+
+**Variabel acak** mewakili nilai numerik yang mungkin muncul dari suatu kejadian yang tidak pasti. **Variabel acak diskret** menghasilkan nilai dari proses *menghitung* (misalnya banyaknya kelas yang diambil, banyaknya sisi angka), sehingga nilainya dapat didaftar satu per satu. **Variabel acak kontinu** menghasilkan nilai dari proses *mengukur* (misalnya gaji tahunan atau berat badan), sehingga nilainya bisa apa pun pada suatu interval.
+
+Deck Bab 5 membahas variabel diskret; variabel kontinu dibahas Bab 6 (hlm. 5).
+
+</Definisi>
+
+<Definisi judul="Distribusi peluang diskret (hlm. 6)">
+
+**Distribusi peluang** variabel acak diskret adalah daftar saling lepas dari semua nilai numerik yang mungkin diambil variabel itu, beserta peluang terjadinya masing-masing nilai. Contoh deck: banyaknya kelas yang diambil mahasiswa bernilai 2, 3, 4, atau 5 dengan peluang $0{,}2$, $0{,}4$, $0{,}24$, dan $0{,}16$.
+
+</Definisi>
+
+<KamusSimbol judul="Kamus simbol subbab ini">
+
+| Simbol | Arti | Contoh pada halaman ini |
+| --- | --- | --- |
+| $X$ | Variabel acak diskret | Banyaknya sisi angka dari 2 koin |
+| $X_i$ | Nilai ke-$i$ yang mungkin diambil $X$ | $0, 1, 2$ |
+| $P(X_i)$ | Peluang $X$ bernilai $X_i$ | $P(X=1) = 0{,}5$ |
+| $E(X)$ atau $\mu$ | Nilai harapan (rata-rata) $X$ | $E(X) = 1{,}0$ untuk 2 koin |
+| $\sigma^2$ | Ragam $X$ | $0{,}50$ untuk 2 koin |
+| $\sigma$ | Simpangan baku $X$ | $0{,}707$ untuk 2 koin |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Nilai harapan variabel acak diskret (hlm. 8)" latex={'\\mu = E(X) = \\sum_{i=1}^{N} X_i P(X_i)'}>
+
+$$
+\mu = E(X) = \sum_{i=1}^{N} X_i \, P(X_i).
+$$
+
+**Cara membaca rumus ini.** Setiap nilai yang mungkin dikalikan peluangnya, lalu semuanya dijumlahkan. Ini persis rata-rata tertimbang yang kamu kenal dari Bab 3, dengan satu beda penting: bobotnya bukan frekuensi teramati, melainkan *peluang* — jadi $E(X)$ adalah rata-rata yang diharapkan dalam jangka panjang, sebelum percobaan dilakukan. Nilai yang berpeluang besar menarik rata-rata lebih kuat ke arahnya; karena itu $E(X)$ adalah titik keseimbangan distribusi, dan ia tidak harus sama dengan salah satu nilai $X_i$.
+
+</Rumus>
+
+<Rumus judul="Ragam dan simpangan baku variabel acak diskret (hlm. 10)" latex={'\\sigma^2 = \\sum_{i=1}^{N} [X_i - E(X)]^2 P(X_i), \\qquad \\sigma = \\sqrt{\\sigma^2}'}>
+
+$$
+\sigma^2 = \sum_{i=1}^{N} [X_i - E(X)]^2 \, P(X_i), \qquad \sigma = \sqrt{\sigma^2}.
+$$
+
+**Cara membaca rumus ini.** Untuk tiap nilai, hitung jaraknya dari rata-rata, kuadratkan jarak itu (supaya jarak negatif dan positif sama-sama menyumbang dan jarak jauh dihukum lebih berat), lalu timbang dengan peluangnya. Hasilnya adalah rata-rata tertimbang dari kuadrat jarak — ukuran penyebaran dalam satuan kuadrat. Akar kuadratnya, $\sigma$, mengembalikan ukuran itu ke satuan asli $X$, sehingga bisa dibaca sebagai "jarak khas" hasil percobaan dari rata-ratanya. Semakin besar $\sigma$, semakin berisiko atau tidak menentu variabelnya.
+
+</Rumus>
+
+<KapanDipakai judul="Sinyal kata kunci di soal">
+
+- Frasa **"rata-rata yang diharapkan"**, **"nilai harapan"**, atau **"dalam jangka panjang"** berarti $E(X) = \sum X_i P(X_i)$.
+- Kata **"risiko"**, **"penyebaran"**, atau **"seberapa bervariasi"** berarti ragam dan simpangan baku, bukan nilai harapan.
+- Tabel berisi **nilai dan peluang** selalu diperiksa dulu jumlah peluangnya: harus tepat 1 sebelum rumus apa pun dipakai.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+1. **Daftarkan semua nilai $X_i$ dan peluangnya.** Pastikan daftarnya saling lepas dan lengkap, lalu jumlahkan peluangnya. Kenapa: rumus $E(X)$ dan $\sigma^2$ hanya sah bila total peluangnya 1; tabel yang jumlahnya bukan 1 pasti salah baca.
+2. **Hitung nilai harapan.** Kalikan tiap nilai dengan peluangnya, lalu jumlahkan. Kenapa: inilah rata-rata tertimbang yang menjadi pusat distribusi dan titik acuan untuk ragam.
+3. **Hitung ragam.** Untuk tiap nilai, kurangkan $E(X)$, kuadratkan, kalikan peluangnya, lalu jumlahkan. Kenapa: ragam mengukur jarak khas dari pusat yang baru kamu hitung, jadi urutannya tidak boleh dibalik.
+4. **Ambil akar kuadrat untuk simpangan baku.** Kenapa: $\sigma$ bersatuan sama dengan $X$ sehingga bisa ditafsirkan langsung, sedangkan $\sigma^2$ bersatuan kuadrat.
+5. **Tafsirkan dalam konteks soal.** Sebutkan rata-rata jangka panjangnya dan jarak khasnya dengan satuan yang benar. Kenapa: angka tanpa tafsiran tidak menjawab keputusan bisnis yang melatarbelakangi soal.
+
+## Contoh soal
+
+<Contoh judul="Lempar 2 koin: nilai harapan dan simpangan baku banyak sisi angka" tingkat="mudah" id="ex-msp-05-01-001" hasil="1, 0.7071">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Dua koin dilempar dan $X$ = banyaknya sisi angka (hlm. 7). Distribusinya: $P(X=0) = 1/4 = 0{,}25$, $P(X=1) = 2/4 = 0{,}50$, $P(X=2) = 1/4 = 0{,}25$.
+
+**Ditanya.** $E(X)$ dan $\sigma$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Tabelnya sudah lengkap dan jumlah peluangnya $0{,}25 + 0{,}50 + 0{,}25 = 1$. Hitung nilai harapan sebagai rata-rata tertimbang, lalu ragam sebagai rata-rata tertimbang kuadrat jarak dari rata-rata itu.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung nilai harapan">
+
+$$
+\begin{aligned}
+E(X) &= (0)(0{,}25) + (1)(0{,}50) + (2)(0{,}25) &&\text{(rumus nilai harapan, hlm. 8)}\\
+&= 0 + 0{,}50 + 0{,}50 &&\text{(kalikan tiap nilai dengan peluangnya)}\\
+&= \boxed{1{,}0} &&\text{(rata-rata banyak sisi angka)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung ragam dan simpangan baku">
+
+$$
+\begin{aligned}
+\sigma^2 &= (0-1)^2 (0{,}25) + (1-1)^2 (0{,}50) + (2-1)^2 (0{,}25) &&\text{(rumus ragam, hlm. 10–11)}\\
+&= (1)(0{,}25) + (0)(0{,}50) + (1)(0{,}25) &&\text{(kuadratkan jarak dari } E(X) = 1\text{)}\\
+&= 0{,}50 &&\text{(ragam)},\\[4pt]
+\sigma &= \sqrt{0{,}50} &&\text{(akar kuadrat ragam)}\\
+&= \boxed{0{,}7071} &&\text{(simpangan baku, 4 angka desimal)}.
+\end{aligned}
+$$
+
+<Gambar src="/materi-berbayar/msp/variabel-acak-pmf.png" alt="Dua diagram batang distribusi peluang: banyak sisi angka dari 2 koin (0,25; 0,50; 0,25) dan banyak kelas diambil (0,2; 0,4; 0,24; 0,16)." width={1280} height={608} caption="Distribusi peluang diskret (hlm. 6–7): tinggi batang adalah peluang tiap nilai; total tinggi seluruh batang adalah 1." />
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Distribusinya simetris di sekitar 1, jadi nilai harapannya memang tepat di tengah, dan simpangan bakunya kurang dari 1 karena hasil hanya bisa menyimpang paling jauh 1 dari rata-rata.
+
+**Jawaban akhir.** $E(X) = \boxed{1{,}0}$ dan $\sigma = \boxed{0{,}7071}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Banyak kelas yang diambil: nilai harapan 3,36" tingkat="sedang" id="ex-msp-05-01-002" hasil="3.36">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Distribusi banyaknya kelas yang diambil mahasiswa (hlm. 6 dan 9): $X = 2$ berpeluang $0{,}2$; $X = 3$ berpeluang $0{,}4$; $X = 4$ berpeluang $0{,}24$; $X = 5$ berpeluang $0{,}16$.
+
+**Ditanya.** $E(X)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Sama seperti contoh sebelumnya: rata-rata tertimbang keempat nilai dengan peluangnya sebagai bobot. Perhatikan bahwa hasilnya boleh bukan bilangan bulat, karena ia adalah rata-rata jangka panjang, bukan banyak kelas satu mahasiswa tertentu.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Timbang tiap nilai dengan peluangnya">
+
+$$
+\begin{aligned}
+E(X) &= 2(0{,}2) + 3(0{,}4) + 4(0{,}24) + 5(0{,}16) &&\text{(rumus nilai harapan)}\\
+&= 0{,}4 + 1{,}2 + 0{,}96 + 0{,}8 &&\text{(kalikan tiap pasangan)}\\
+&= \boxed{3{,}36} &&\text{(rata-rata banyak kelas, hlm. 9)}.
+\end{aligned}
+$$
+
+Artinya, rata-rata mahasiswa mengambil 3,36 kelas — persis tafsiran dosen di hlm. 9.
+
+<Gambar src="/materi-berbayar/msp/nilai-harapan-keseimbangan.png" alt="Diagram batang distribusi banyak kelas dengan garis tegak merah pada 3,36 sebagai titik keseimbangan." width={1280} height={576} caption="Nilai harapan 3,36 adalah titik keseimbangan distribusi banyak kelas: batang di kirinya dan kanannya saling menyeimbangkan." />
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Jumlah peluangnya $0{,}2 + 0{,}4 + 0{,}24 + 0{,}16 = 1{,}00$, dan $3{,}36$ terletak di antara nilai terkecil 2 dan terbesar 5, lebih dekat ke 3 karena nilai 3 berpeluang paling besar.
+
+**Jawaban akhir.** $E(X) = \boxed{3{,}36}$ kelas.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Ragam dan simpangan baku banyak kelas" tingkat="ujian" id="ex-msp-05-01-003" hasil="0.9504, 0.9749">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Distribusi banyak kelas yang sama seperti contoh sebelumnya, dengan $E(X) = 3{,}36$ yang sudah dihitung.
+
+**Ditanya.** $\sigma^2$ dan $\sigma$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Ragam adalah rata-rata tertimbang kuadrat jarak dari $3{,}36$. Hitung jarak tiap nilai, kuadratkan, timbang dengan peluangnya, lalu jumlahkan; simpangan baku adalah akar kuadratnya. Simpan presisi penuh selama perhitungan dan bulatkan di akhir.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung kuadrat jarak tertimbang tiap nilai">
+
+$$
+\begin{aligned}
+\sigma^2 &= (2 - 3{,}36)^2 (0{,}2) + (3 - 3{,}36)^2 (0{,}4) + (4 - 3{,}36)^2 (0{,}24) + (5 - 3{,}36)^2 (0{,}16) &&\text{(rumus ragam)}\\
+&= (1{,}8496)(0{,}2) + (0{,}1296)(0{,}4) + (0{,}4096)(0{,}24) + (2{,}6896)(0{,}16) &&\text{(kuadratkan jaraknya)}\\
+&= 0{,}36992 + 0{,}05184 + 0{,}098304 + 0{,}430336 &&\text{(timbang dengan peluang)}\\
+&= \boxed{0{,}9504} &&\text{(ragam, satuan kelas kuadrat)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Ambil akar kuadratnya">
+
+$$
+\begin{aligned}
+\sigma &= \sqrt{0{,}9504} &&\text{(akar kuadrat ragam)}\\
+&= \boxed{0{,}9749} &&\text{(simpangan baku, 4 angka desimal)}.
+\end{aligned}
+$$
+
+Artinya, banyak kelas seorang mahasiswa biasanya menyimpang sekitar $0{,}97$ kelas dari rata-rata $3{,}36$.
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Simpangan baku $0{,}9749$ masuk akal: nilai-nilai hanya membentang dari 2 sampai 5, jadi jarak khas dari rata-rata tidak mungkin melebihi jarak terjauhnya, $1{,}64$.
+
+**Jawaban akhir.** $\sigma^2 = \boxed{0{,}9504}$ dan $\sigma = \boxed{0{,}9749}$ kelas.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Mengira nilai harapan harus salah satu nilai $X$.** Menolak $E(X) = 3{,}36$ karena tidak ada mahasiswa yang mengambil 3,36 kelas.
+
+</Salah>
+<Benar>
+
+**Nilai harapan adalah rata-rata jangka panjang.** Ia adalah titik keseimbangan distribusi (hlm. 9), bukan hasil satu percobaan, jadi ia boleh — dan biasanya — bukan salah satu nilai $X_i$.
+
+</Benar>
+
+<Salah>
+
+**Menukar diskret dan kontinu.** Menyebut lama pengiriman diskret karena dicatat dalam hari bulat di laporan, atau jumlah pesanan kontinu karena angkanya besar.
+
+</Salah>
+<Benar>
+
+**Bedanya ada pada prosesnya, bukan pencatatannya.** Diskret berasal dari menghitung (jumlah pesanan, jumlah cacat); kontinu berasal dari mengukur (lama pengiriman, berat, gaji) dan bisa bernilai apa pun pada intervalnya (hlm. 3).
+
+</Benar>
+
+<Salah>
+
+**Memakai rumus ragam data sampel Bab 3 untuk variabel acak.** Membagi jumlah kuadrat jarak dengan $n - 1$.
+
+</Salah>
+<Benar>
+
+**Ragam variabel acak ditimbang peluang, bukan dibagi $n-1$.** $\sigma^2 = \sum [X_i - E(X)]^2 P(X_i)$ (hlm. 10): ini ragam *populasi* distribusi, dengan peluang sebagai bobot yang berjumlah 1.
+
+</Benar>
+
+<Salah>
+
+**Melaporkan ragam sebagai "jarak khas" tanpa akar kuadrat.** Menyebut penyebaran banyak kelas adalah $0{,}9504$ kelas.
+
+</Salah>
+<Benar>
+
+**Ragam bersatuan kuadrat; jarak khas adalah simpangan baku.** Penyebaran banyak kelas adalah $\sigma = 0{,}9749$ kelas; $0{,}9504$ adalah ragamnya dalam kelas kuadrat.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Tag posisi bab: Pra-UTS.** Perbedaan diskret vs kontinu adalah soal UTS Bagian I nomor 1; konsep variabel acak menjadi fondasi Bab 7.
+- **Variabel acak diskret** berasal dari menghitung dan nilainya dapat didaftar; **kontinu** berasal dari mengukur (hlm. 3–5).
+- **Distribusi peluang** mendaftar semua nilai yang mungkin beserta peluangnya, berjumlah 1 (hlm. 6).
+- **Nilai harapan**: $E(X) = \sum X_i P(X_i)$, rata-rata tertimbang dan titik keseimbangan distribusi (hlm. 8).
+- **Ragam dan simpangan baku**: $\sigma^2 = \sum [X_i - E(X)]^2 P(X_i)$ dan $\sigma = \sqrt{\sigma^2}$ (hlm. 10).
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="05-sebaran-diskret" subbab="variabel-acak-diskret-nilai-harapan-dan-ragam" />
+
+Latihan berikut meniru gaya soal dosen menurut `docs/MSP_EXAM_BLUEPRINT.md`: **Bagian I** menguji alasan dan interpretasi bisnis (esai), **Bagian II** adalah studi kasus hitungan bertahap. Kerjakan dulu sendiri, lalu buka kunci pembahasannya.
+
+<Contoh judul="Bagian I · Diskret vs kontinu dengan contoh bisnis (soal UTS Bagian I.1)" tingkat="ujian" id="ex-msp-05-01-004" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Soal UTS Bagian I nomor 1 meminta perbedaan variabel acak diskret dan kontinu beserta dua contoh dari dunia bisnis/manajemen.
+
+**Ditanya.** Jelaskan perbedaannya dan berikan contoh bisnisnya.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Mulai dari prosesnya — menghitung melawan mengukur (hlm. 3) — lalu beri dua contoh bisnis untuk masing-masing, dan tutup dengan akibat praktisnya: nilai diskret bisa didaftar dan diberi peluang satu per satu, nilai kontinu tidak.
+
+</Langkah>
+<Langkah judul="Jawab · Menghitung melawan mengukur">
+
+Variabel acak **diskret** menghasilkan nilai dari proses menghitung, sehingga nilainya terpisah-pisah dan dapat didaftar: 0, 1, 2, dan seterusnya. Contoh bisnisnya: banyaknya pesanan cacat per hari di sebuah toko online, dan banyaknya pelanggan yang datang ke kasir dalam satu jam. Untuk variabel seperti ini masuk akal menanyakan peluang tepat satu nilai, misalnya $P(X = 2)$.
+
+Variabel acak **kontinu** menghasilkan nilai dari proses mengukur, sehingga nilainya bisa apa pun pada suatu interval. Contoh bisnisnya: lama pengiriman satu pesanan (bisa 2,37 hari), dan berat satu paket (bisa 1,842 kg). Untuk variabel kontinu, peluang selalu menanyakan interval, bukan satu titik persis.
+
+Perbedaan ini menentukan seluruh cara menghitungnya: Bab 5 memberi peluang pada tiap nilai diskret dan menjumlahkannya, sedangkan Bab 6 menghitung peluang kontinu sebagai luas di bawah kurva. Menukar keduanya adalah sumber kesalahan yang paling mendasar di bab ini.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian I · Kenapa E(X) = 3,36 bukan berarti ada mahasiswa mengambil 3,36 kelas?" tingkat="ujian" id="ex-msp-05-01-005" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Distribusi banyak kelas (hlm. 6) memberi $E(X) = 3{,}36$, padahal setiap mahasiswa mengambil bilangan bulat kelas.
+
+**Ditanya.** Jelaskan makna angka 3,36 itu untuk keputusan kampus, misalnya perencanaan ruang kuliah.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Tafsirkan nilai harapan sebagai rata-rata jangka panjang dan titik keseimbangan, lalu hubungkan dengan keputusan yang memakai rata-rata, bukan nilai individu.
+
+</Langkah>
+<Langkah judul="Jawab · Rata-rata jangka panjang, bukan nilai individu">
+
+$3{,}36$ adalah rata-rata banyak kelas *per mahasiswa* bila pola pengambilan ini berlangsung terus: dari 100 mahasiswa, total kelas yang diambil diharapkan sekitar 336. Tidak ada mahasiswa yang mengambil 3,36 kelas, sama seperti tidak ada keluarga yang mempunyai 2,4 anak — rata-rata memang tidak wajib menjadi nilai yang mungkin.
+
+Untuk perencanaan, justru angka inilah yang berguna: kampus yang melayani 5.000 mahasiswa dapat mengharapkan sekitar $5.000 \times 3{,}36 = 16.800$ kursi kelas terisi, dan menyiapkan ruang serta dosen berdasarkan total itu. Simpangan bakunya, $0{,}9749$, memberi tahu seberapa jauh kebutuhan satu mahasiswa menyimpang dari rata-rata, sehingga perencanaan tidak kaget oleh variasi antar-mahasiswa.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian II · Studi kasus QC e-commerce: cacat per batch" tingkat="ujian" id="ex-msp-05-01-006" hasil="0.75, 0.7875, 0.8874">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Tim QC sebuah toko online mencatat banyaknya produk cacat $X$ per batch produksi dengan distribusi: $P(X=0) = 0{,}5$, $P(X=1) = 0{,}3$, $P(X=2) = 0{,}15$, $P(X=3) = 0{,}05$.
+
+**Ditanya.** (a) $E(X)$. (b) $\sigma^2$ dan $\sigma$. (c) Tafsiran untuk penyediaan petugas QC.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Ini distribusi peluang diskret lengkap (jumlah peluangnya 1), jadi pakai rumus nilai harapan lalu ragam persis seperti contoh banyak kelas. Tafsirannya: rata-rata cacat per batch dan jarak khasnya.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung nilai harapan">
+
+$$
+\begin{aligned}
+E(X) &= (0)(0{,}5) + (1)(0{,}3) + (2)(0{,}15) + (3)(0{,}05) &&\text{(rumus nilai harapan)}\\
+&= 0 + 0{,}3 + 0{,}3 + 0{,}15 &&\text{(kalikan tiap pasangan)}\\
+&= \boxed{0{,}75} &&\text{(rata-rata cacat per batch)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Hitung ragam dan simpangan baku">
+
+$$
+\begin{aligned}
+\sigma^2 &= (0 - 0{,}75)^2 (0{,}5) + (1 - 0{,}75)^2 (0{,}3) + (2 - 0{,}75)^2 (0{,}15) + (3 - 0{,}75)^2 (0{,}05) &&\text{(rumus ragam)}\\
+&= (0{,}5625)(0{,}5) + (0{,}0625)(0{,}3) + (1{,}5625)(0{,}15) + (5{,}0625)(0{,}05) &&\text{(kuadratkan jaraknya)}\\
+&= 0{,}28125 + 0{,}01875 + 0{,}234375 + 0{,}253125 &&\text{(timbang dengan peluang)}\\
+&= \boxed{0{,}7875} &&\text{(ragam)},\\[4pt]
+\sigma &= \sqrt{0{,}7875} = \boxed{0{,}8874} &&\text{(simpangan baku, 4 angka desimal)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Jumlah peluangnya $0{,}5 + 0{,}3 + 0{,}15 + 0{,}05 = 1{,}00$, dan simpangan baku $0{,}8874$ lebih kecil dari rentang nilai 0–3, masuk akal.
+
+**Jawaban akhir.** $E(X) = \boxed{0{,}75}$ cacat per batch, $\sigma^2 = \boxed{0{,}7875}$, $\sigma = \boxed{0{,}8874}$: rata-rata kurang dari satu cacat per batch, dengan penyimpangan khas sekitar $0{,}89$ cacat, sehingga petugas QC perlu disiagakan untuk batch dengan 2–3 cacat yang sesekali muncul.
+
+</Langkah>
+</Contoh>

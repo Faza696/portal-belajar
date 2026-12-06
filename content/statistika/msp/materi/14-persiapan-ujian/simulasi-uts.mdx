@@ -1,0 +1,228 @@
+---
+title: "Simulasi UTS MSP (20 soal Bab 1–6)"
+description: "Paket simulasi Ujian Tengah Semester MSP: 20 soal auto-verifiable mencakup Bab 1–6 (deskriptif, peluang, sebaran diskret Binomial/Poisson/Hipergeometrik, sebaran kontinu Normal/Seragam/Eksponensial dan QQ-plot) mengikuti pola soal dosen, lengkap dengan pembahasan langkah demi langkah."
+matkul: msp
+bab: 14
+urutan: 2
+ujian: pra-uts
+gratis: false
+sumber:
+  - "Subbab MSP Bab 1–6 pada portal ini (Levine dkk., Statistics for Managers Using Microsoft Excel, edisi ke-5, Pearson Prentice-Hall, 2008)"
+  - "docs/MSP_EXAM_BLUEPRINT.md §4 (transkrip soal UTS dosen: kovarians, Binomial, Poisson, Hipergeometrik + FKT, Normal/Z/invers, QQ-plot, seragam, eksponensial)"
+prasyarat: ["normal-dan-standardisasi", "hipergeometrik-dan-perbandingan-sebaran"]
+estimasi_menit: 90
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah mengerjakan simulasi ini kamu dapat melakukan hal-hal berikut.
+
+- Mengukur kesiapanmu menghadapi UTS MSP pada cakupan Bab 1–6 dalam kondisi menyerupai ujian: 20 soal, campuran konsep dan hitungan terapan.
+- Mengidentifikasi bab mana yang masih bocor — deskriptif, peluang, sebaran diskret, atau sebaran kontinu — dari pola kesalahanmu.
+- Melatih refleks memilih sebaran yang tepat (Binomial vs Poisson vs Hipergeometrik) dan memanipulasi luas kurva normal secara manual.
+
+</TujuanBelajar>
+
+## Prasyarat
+
+Simulasi ini mengasumsikan kamu sudah mempelajari Bab 1–6. Dua subbab penutup cakupannya adalah [Normal dan standardisasi](normal-dan-standardisasi) dan [Hipergeometrik dan perbandingan sebaran](hipergeometrik-dan-perbandingan-sebaran); bila salah satu dari keduanya masih terasa asing, selesaikan dulu sebelum simulasi. Untuk peta rumus satu halaman, buka [Cheat Sheet Rumus Final](cheat-sheet-rumus-final) sebelum mulai — lalu tutup saat mengerjakan, seperti ujian sesungguhnya.
+
+## Gambaran dan intuisi
+
+<Catatan judul="Peta bab">
+
+**Tag posisi bab: Pra-UTS (simulasi)** — paket ini mencakup Bab 1–6 persis seperti batas UTS dosen: variabel acak diskret vs kontinu, kovarians, Binomial, Poisson, Hipergeometrik (+ FKT), Normal & Z-score & invers normal, QQ-plot, seragam kontinu, dan eksponensial.
+
+</Catatan>
+
+Bayangkan ini adalah gladi bersih: 20 soal dalam 90 menit, tanpa membuka materi. Soal-soalnya sengaja mencampur dua gaya dosen — pertanyaan konsep yang menuntut alasan (kenapa sebaran ini, bukan yang itu) dan hitungan terapan bertahap (hitung peluangnya, lalu rataan dan simpangan bakunya). Kerjakan berurutan, tandai soal yang membuatmu berhenti lebih dari dua menit, dan setelah selesai cocokkan pola kesalahanmu dengan peta bab: kesalahan berulang pada satu bab berarti bab itulah yang perlu diulang, bukan seluruh materi.
+
+<BahasaGampang judul="Simulasi mengukur, bukan mengajar">
+
+Nilai simulasi bukan vonis; ia adalah alat diagnosis. Satu soal salah karena salah baca tabel Z berbeda obatnya dengan satu soal salah karena tidak tahu kapan memakai Poisson. Pembahasan tiap soal menunjukkan langkah lengkapnya agar kamu bisa membedakan keduanya.
+
+</BahasaGampang>
+
+## Definisi formal
+
+<Definisi judul="Cakupan dan komposisi Simulasi UTS">
+
+Paket ini berisi **20 soal auto-verifiable** (pilihan ganda, benar-salah, dan isian numerik; tanpa uraian) dengan komposisi: Bab 1–3 deskriptif dan skala (5 soal), Bab 4 peluang dan Bayes (2 soal), Bab 5 sebaran diskret dan kovarians (6 soal), Bab 6 sebaran kontinu dan QQ-plot (7 soal). Tingkat kesulitan tersebar dari mudah (konsep dan substitusi langsung) sampai ujian (invers normal, hipergeometrik, Bayes). Semua angka kunci diverifikasi skrip Python/SciPy pada `scripts/verify/msp/14_simulasi-uts.py`.
+
+</Definisi>
+
+## Rumus
+
+<Rumus judul="Rumus yang paling sering dipakai pada simulasi ini" latex={'P(X=x) = \\binom{n}{x} p^x (1-p)^{n-x}, \\quad P(X=x) = \\frac{e^{-\\lambda} \\lambda^x}{x!}, \\quad P(X=x) = \\frac{\\binom{A}{x}\\binom{N-A}{n-x}}{\\binom{N}{n}}, \\quad Z = \\frac{X-\\mu}{\\sigma}, \\quad P(X > x) = e^{-\\lambda x}'}>
+
+Lima rumus di atas menanggung sebagian besar soal hitungan simulasi ini. Sisanya adalah deskriptif (median, IQR, pagar pencilan, koefisien variasi), aturan peluang (penjumlahan dan Bayes), dan pembacaan konsep (tanda kovarians, pola QQ-plot, skala pengukuran, tafsir korelasi nol). Peta lengkapnya ada pada [Cheat Sheet Rumus Final](cheat-sheet-rumus-final).
+
+</Rumus>
+
+## Prosedur langkah demi langkah
+
+1. **Siapkan kondisi ujian:** 90 menit, tanpa membuka materi atau cheat sheet; kalkulator dan Tabel Z boleh, seperti petunjuk nilai tabel terbatas pada ujian dosen.
+2. **Kerjakan berurutan** dan jangan terpaku: bila satu soal berhenti lebih dari dua menit, tandai dan lanjut.
+3. **Gambar dulu untuk soal normal:** arsir luas yang ditanya sebelum membaca tabel, agar tidak tertukar antara luas kiri, kanan, dan antara.
+4. **Pilih sebaran dari bunyi soal:** $n$ tetap dan independen → Binomial; kejadian per selang dengan laju konstan → Poisson; tanpa pengembalian dari populasi terbatas → Hipergeometrik.
+5. **Sesudah selesai,** buka pembahasan tiap soal yang salah dan catat bab asalnya; ulangi subbab dengan kesalahan terbanyak.
+
+## Contoh soal
+
+<Contoh judul="Rataan data kecil" tingkat="mudah" id="ex-msp-14-02-001" hasil="5">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Data: 2, 4, 6, 8.
+
+**Ditanya.** Rataan $\bar{x}$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Jumlahkan semua nilai lalu bagi banyaknya data.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Jumlahkan dan bagi">
+
+$$
+\begin{aligned}
+\bar{x} &= \frac{2 + 4 + 6 + 8}{4} = \frac{20}{4} = \boxed{5} &&\text{(rataan aritmetik)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Nilai 5 berada di tengah data (antara 4 dan 6), sebagaimana rataan data simetris harus berada.
+
+**Jawaban akhir.** $\bar{x} = \boxed{5}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Peluang Binomial tepat 3 sukses" tingkat="sedang" id="ex-msp-14-02-002" hasil="0.2668">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** $X \sim \text{Binomial}(n = 10, p = 0{,}3)$.
+
+**Ditanya.** $P(X = 3)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Substitusikan ke pmf binomial: koefisien memilih posisi 3 sukses dari 10 percobaan, dikali peluang 3 sukses dan 7 gagal.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Koefisien dan pangkat">
+
+$$
+\begin{aligned}
+\binom{10}{3} &= 120 &&\text{(cara memilih 3 sukses)},\\
+0{,}3^3 &= 0{,}027, \quad 0{,}7^7 = 0{,}08235 &&\text{(peluang sukses dan gagal)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Kalikan">
+
+$$
+\begin{aligned}
+P(X = 3) &= 120 \times 0{,}027 \times 0{,}08235 = \boxed{0{,}2668} &&\text{(pmf binomial)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Rataan binomial adalah $np = 3$, jadi $x = 3$ adalah nilai paling mungkin; peluang 0,2668 sebagai peluang terbesar masuk akal.
+
+**Jawaban akhir.** $P(X = 3) = \boxed{0{,}2668}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Peluang ekor kanan normal (gaya UTS lampu LED)" tingkat="ujian" id="ex-msp-14-02-003" hasil="0.0668">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Umur lampu $X$ normal dengan $\mu = 2000$ jam dan $\sigma = 200$ jam.
+
+**Ditanya.** $P(X > 2300)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Ubah 2300 menjadi $Z$, gambar ekor kanannya, lalu ambil komplemen luas kumulatif — persis manipulasi luas manual yang dituntut petunjuk tabel terbatas pada ujian dosen.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Standardisasi dan komplemen">
+
+$$
+\begin{aligned}
+Z &= \frac{2300 - 2000}{200} = \frac{300}{200} = 1{,}5 &&\text{(transformasi baku)},\\
+P(X > 2300) &= P(Z > 1{,}5) = 1 - \Phi(1{,}5) = 1 - 0{,}9332 = \boxed{0{,}0668} &&\text{(ekor kanan = komplemen)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** 2300 berada 1,5 simpangan baku di atas rata-rata, jadi ekor kanannya harus jauh di bawah 0,5 — 0,0668 masuk akal. Menjawab 0,9332 berarti menjawab luas kiri, jebakan klasik nomor 2 pada cheat sheet.
+
+**Jawaban akhir.** $P(X > 2300) = \boxed{0{,}0668}$.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Memilih Binomial untuk pengambilan tanpa pengembalian.** Memakai $p$ konstan padahal tiap pengambilan mengubah komposisi populasi.
+
+</Salah>
+<Benar>
+
+**Tanpa pengembalian dari populasi terbatas adalah hipergeometrik.** Peluang sukses berubah tiap pengambilan, jadi gunakan kombinasi $\binom{A}{x}\binom{N-A}{n-x}/\binom{N}{n}$ — dan ingat faktor koreksi populasi terbatas pada ragamnya.
+
+</Benar>
+
+<Salah>
+
+**Menjawab peluang normal dari angka pertama yang terbaca di tabel.** Membaca $\Phi(z)$ lalu langsung menuliskannya sebagai jawaban untuk $P(X > x)$.
+
+</Salah>
+<Benar>
+
+**Gambar arsirannya dulu.** Ekor kanan adalah komplemen ($1 - \Phi(z)$), luas antara adalah selisih dua kumulatif. Tabel hanya memberi luas kiri; sisanya adalah manipulasi luas dan simetri.
+
+</Benar>
+
+<Salah>
+
+**Menyimpulkan $r = 0$ berarti tidak ada hubungan.** Mengabaikan diagram pencar karena korelasinya nol.
+
+</Salah>
+<Benar>
+
+**Korelasi hanya membaca hubungan linear.** Hubungan melengkung yang kuat dapat berkorelasi mendekati nol. Pencar wajib menyertai angka korelasi.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+- **Tag posisi bab: Pra-UTS (simulasi)** — 20 soal Bab 1–6 mengikuti batas dan gaya UTS dosen.
+- **Tiga sebaran diskret dibedakan dari desainnya:** Binomial ($n$ tetap, independen), Poisson (kejadian per selang, laju konstan), Hipergeometrik (tanpa pengembalian).
+- **Soal normal selalu dimulai dari gambar arsiran**, lalu manipulasi luas: komplemen untuk ekor kanan, selisih untuk luas antara, invers untuk mencari nilai $X$.
+- **Diagnosis sesudah simulasi:** kelompokkan kesalahanmu per bab; bab dengan kesalahan terbanyak adalah prioritas pengulanganmu.
+
+## Latihan
+
+<Latihan bab="14-persiapan-ujian" subbab="simulasi-uts" />
+
+Kerjakan 20 soal berikut dalam 90 menit tanpa membuka materi. Pembahasan langkah demi langkah tersedia pada tiap soal sesudah kamu menjawab.

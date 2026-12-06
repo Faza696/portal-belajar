@@ -1,0 +1,359 @@
+---
+title: "Sebaran Eksponensial"
+description: "Menghitung peluang waktu antar-kedatangan dengan sebaran eksponensial P(X < x) = 1 − e^(−λx), rata-rata 1/λ, dan kaitan proses Poisson (banyak kejadian) dengan eksponensial (jarak antar-kejadian)."
+matkul: msp
+bab: 6
+urutan: 4
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Chapter 6.pdf hlm. 38–40, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+  - "docs/MSP_EXAM_BLUEPRINT.md §4 Bagian II.5b (eksponensial server λ=0,02 per hari)"
+prasyarat: ["poisson", "variabel-acak-diskret-nilai-harapan-dan-ragam"]
+estimasi_menit: 40
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah halaman ini kamu bisa melakukan hal-hal berikut.
+
+- Menjelaskan gagasan sebaran eksponensial sebagai model waktu antar-kedatangan dalam proses Poisson.
+- Menghitung $P(X < x) = 1 - e^{-\lambda x}$ dan ekornya $P(X > x) = e^{-\lambda x}$, termasuk mengonversi satuan waktu $\lambda$ dan $x$ agar sepadan.
+- Menyebutkan rata-rata waktu antar-kedatangan $1/\lambda$ dan menafsirkannya.
+- Membedakan pertanyaan Poisson (berapa banyak kejadian) dari pertanyaan eksponensial (berapa lama menunggu kejadian berikutnya).
+
+</TujuanBelajar>
+
+<Catatan judul="Peta Bab 6 dan posisi bab (Chapter 6 hlm. 38–40)">
+
+Subbab 5.4 menghitung *banyaknya* kejadian dalam satu bentangan waktu. Halaman penutup bab ini membalik pertanyaannya: dalam proses yang sama, *berapa lama* jarak antara dua kejadian berurutan? Jawabannya adalah sebaran eksponensial — pasangan kontinu dari proses Poisson.
+
+**Tag posisi bab: Pra-UTS.** Sesuai `docs/MSP_EXAM_BLUEPRINT.md`, eksponensial keluar di UTS Bagian II nomor 5b (server dengan $\lambda = 0{,}02$ per hari).
+
+</Catatan>
+
+## Prasyarat
+
+Pelajari [Poisson](../05-sebaran-diskret/poisson) dan [Variabel acak diskret, nilai harapan dan ragam](../05-sebaran-diskret/variabel-acak-diskret-nilai-harapan-dan-ragam) terlebih dahulu.
+
+Ingat: dari 5.4 kamu membawa proses Poisson dengan laju rata-rata $\lambda$ kejadian per satuan waktu. Halaman ini memakai $\lambda$ yang sama, tetapi variabelnya kini waktu tunggu antar-kejadian — kontinu, bukan cacahan.
+
+## Gambaran dan intuisi
+
+Bayangkan loket layanan yang kedatangan pelanggannya mengikuti proses Poisson dengan rata-rata 15 pelanggan per jam (hlm. 40). Berapa peluang pelanggan berikutnya datang dalam waktu kurang dari tiga menit setelah pelanggan sebelumnya? Pertanyaannya bukan lagi "berapa banyak yang datang", melainkan "berapa lama menunggu yang berikutnya".
+
+Sebaran eksponensial menjawabnya dengan satu parameter yang sama, $\lambda$: semakin besar laju kedatangannya, semakin pendek waktu tunggu khasnya, dan peluang menunggu lebih lama dari $x$ menyusut secara eksponensial mengikuti $e^{-\lambda x}$.
+
+<BahasaGampang judul="Poisson menghitung, eksponensial menunggu">
+
+Proses yang sama bisa ditanya dua cara. Poisson: "berapa kejadian dalam satu jam?" — jawabannya bilangan cacah. Eksponensial: "berapa lama sampai kejadian berikutnya?" — jawabannya waktu kontinu. Keduanya memakai $\lambda$ yang sama: rata-rata waktu antar-kejadian adalah $1/\lambda$, kebalikan dari laju kejadiannya.
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Server mengalami gangguan rata-rata 0,02 kali per hari. Rata-rata berapa hari jarak antar-gangguan?" jawaban="1/λ = 1/0,02 = 50 hari. λ adalah laju per hari, jadi waktu tunggu rata-ratanya adalah kebalikannya." judul="Cek cepat sebelum masuk rumus" />
+
+## Definisi formal
+
+<Definisi judul="Sebaran eksponensial (hlm. 38–39)">
+
+**Sebaran eksponensial** dipakai untuk memodelkan lamanya waktu antara dua kejadian (waktu antar-kedatangan), misalnya waktu antara truk yang tiba di dermaga bongkar, waktu antara transaksi di mesin ATM, dan waktu antara panggilan telepon ke operator utama. Sebaran ini ditentukan oleh satu parameter, rata-ratanya $\lambda$ (lambda) — yaitu rata-rata banyak kedatangan per satuan waktu.
+
+</Definisi>
+
+<KamusSimbol judul="Kamus simbol subbab ini">
+
+| Simbol | Arti | Contoh pada halaman ini |
+| --- | --- | --- |
+| $X$ | Waktu antar-kedatangan | Waktu antar-gangguan server (hari) |
+| $\lambda$ | Rata-rata banyak kedatangan per satuan waktu | $0{,}02$ per hari; $15$ per jam |
+| $e$ | Konstanta matematika $\approx 2{,}71828$ | $e^{-0{,}6} \approx 0{,}5488$ |
+| $1/\lambda$ | Rata-rata waktu antar-kedatangan | $50$ hari |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Peluang waktu antar-kedatangan (hlm. 39)" latex={'P(X < x) = 1 - e^{-\\lambda x}, \\quad P(X > x) = e^{-\\lambda x}'}>
+
+$$
+P(X < x) = 1 - e^{-\lambda x}, \qquad P(X > x) = e^{-\lambda x},
+$$
+
+dengan $e \approx 2{,}71828$, $\lambda$ rata-rata banyak kedatangan per satuan waktu, dan $X$ variabel kontinu dengan $0 < X < \infty$.
+
+**Cara membaca rumus ini.** Peluang menunggu *lebih lama* dari $x$ adalah $e^{-\lambda x}$: pada $x = 0$ nilainya 1 (pasti menunggu lebih dari nol), lalu menyusut secara eksponensial — semakin besar $\lambda$ (kejadian semakin sering) atau semakin besar $x$ (tuntutan menunggu semakin lama), semakin kecil peluangnya. Peluang menunggu *kurang* dari $x$ adalah komplemennya, $1 - e^{-\lambda x}$. Rata-rata waktu tunggunya adalah $1/\lambda$: laju 15 per jam berarti rata-rata satu kedatangan tiap $1/15$ jam, yaitu 4 menit. Satuan $\lambda$ dan $x$ wajib sepadan — $\lambda$ per jam menuntut $x$ dalam jam.
+
+</Rumus>
+
+<KapanDipakai judul="Sinyal kata kunci di soal">
+
+- Frasa **"waktu antara dua kejadian"**, **"waktu sampai kejadian berikutnya"**, atau **"jarak antar-kedatangan"** menunjuk eksponensial, bukan Poisson.
+- Pertanyaan **"peluang menunggu lebih dari x"** adalah langsung $e^{-\lambda x}$; **"kurang dari x"** adalah $1 - e^{-\lambda x}$.
+- Bila satuan $x$ berbeda dari satuan $\lambda$ (misalnya $\lambda$ per jam, $x$ dalam menit), **konversikan salah satunya lebih dulu** — kesalahan satuan adalah jebakan utama soal ini (hlm. 40).
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+1. **Tetapkan $\lambda$ dan satuan waktunya.** Kenapa: $\lambda$ melekat pada satuan (per jam, per hari); seluruh hitungan mengikuti satuan itu.
+2. **Konversikan $x$ ke satuan $\lambda$** bila perlu (misalnya 3 menit $= 0{,}05$ jam). Kenapa: pangkat $\lambda x$ harus tak berdimensi; mencampur jam dengan menit mengacaukan hasilnya.
+3. **Pilih arah peluangnya:** $P(X < x) = 1 - e^{-\lambda x}$ atau $P(X > x) = e^{-\lambda x}$. Kenapa: keduanya adalah komplemen satu sama lain; memilih yang salah membalik jawaban.
+4. **Substitusikan dan hitung $e^{-\lambda x}$**, lalu komplemenkan bila perlu. Kenapa: satu-satunya hitungan adalah satu pangkat eksponensial.
+5. **Tafsirkan dengan satuan waktunya** dan, bila ditanyakan, sebutkan rata-rata $1/\lambda$. Kenapa: angka peluang tanpa satuan waktu tidak bermakna pada sebaran ini.
+
+<Gambar src="/materi-berbayar/msp/eksponensial-densitas-dan-ekor.png" alt="Kurva densitas eksponensial λ=0,02 per hari dengan arsiran ekor X lebih dari 30 hari seluas 0,5488." width={1280} height={640} caption="Densitas eksponensial menurun sejak nol; luas ekor di kanan 30 hari adalah P(X > 30) = 0,5488 untuk λ = 0,02 per hari (hlm. 39)." />
+
+## Contoh soal
+
+<Contoh judul="Kedatangan pelanggan kurang dari tiga menit (contoh deck)" tingkat="mudah" id="ex-msp-06-04-001" hasil="0.5276">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Pelanggan tiba di loket layanan dengan laju 15 per jam (hlm. 40), jadi $\lambda = 15$ per jam.
+
+**Ditanya.** Peluang waktu antar-kedatangan dua pelanggan berurutan kurang dari tiga menit.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Satuan $\lambda$ adalah jam, jadi tiga menit harus diubah menjadi 0,05 jam lebih dulu. Lalu substitusikan ke $1 - e^{-\lambda x}$.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Konversikan satuan, lalu substitusikan">
+
+$$
+\begin{aligned}
+x &= 3 \text{ menit} = \frac{3}{60} = 0{,}05 \text{ jam} &&\text{(samakan satuan dengan } \lambda\text{)},\\
+P(X < 0{,}05) &= 1 - e^{-(15)(0{,}05)} = 1 - e^{-0{,}75} &&\text{(rumus eksponensial, hlm. 39)}\\
+&= \boxed{0{,}5276} &&\text{(peluang menunggu kurang dari 3 menit)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Rata-rata waktu antar-kedatangan adalah $1/15$ jam = 4 menit; tiga menit berada di bawah rata-rata itu, jadi peluang menunggu kurang dari tiga menit sedikit di atas separuh — 0,5276 masuk akal.
+
+**Jawaban akhir.** $P(X < 3 \text{ menit}) = \boxed{0{,}5276}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Gangguan server berikutnya dalam 10 hari" tingkat="sedang" id="ex-msp-06-04-002" hasil="0.1813">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Gangguan server mengikuti proses Poisson dengan $\lambda = 0{,}02$ per hari (blueprint §4 Bagian II.5b).
+
+**Ditanya.** Peluang gangguan berikutnya terjadi dalam waktu kurang dari 10 hari, $P(X < 10)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Satuan sudah sepadan (hari). Substitusikan $\lambda = 0{,}02$ dan $x = 10$ ke $1 - e^{-\lambda x}$.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Substitusikan λ dan x">
+
+$$
+\begin{aligned}
+P(X < 10) &= 1 - e^{-(0{,}02)(10)} = 1 - e^{-0{,}2} &&\text{(rumus eksponensial)}\\
+&= 1 - 0{,}8187 = \boxed{0{,}1813} &&\text{(peluang gangguan dalam 10 hari)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Rata-rata jarak antar-gangguan adalah $1/0{,}02 = 50$ hari; 10 hari jauh di bawah rata-rata itu, jadi peluang gangguan secepat itu memang kecil — 0,1813 masuk akal.
+
+**Jawaban akhir.** $P(X < 10) = \boxed{0{,}1813}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Server bertahan lebih dari 30 hari tanpa gangguan" tingkat="ujian" id="ex-msp-06-04-003" hasil="0.5488">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Server yang sama: $\lambda = 0{,}02$ per hari.
+
+**Ditanya.** Peluang waktu antar-gangguan lebih dari 30 hari, $P(X > 30)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Ini arah ekor: pakai langsung $P(X > x) = e^{-\lambda x}$ tanpa komplemen tambahan.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Hitung ekornya langsung">
+
+$$
+\begin{aligned}
+P(X > 30) &= e^{-(0{,}02)(30)} = e^{-0{,}6} &&\text{(peluang menunggu lebih lama)}\\
+&= \boxed{0{,}5488} &&\text{(peluang bertahan lebih dari 30 hari)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Komplemennya $P(X < 30) = 1 - 0{,}5488 = 0{,}4512$; karena 30 hari di bawah rata-rata 50 hari, peluang menunggu lebih lama dari 30 hari memang sedikit di atas separuh.
+
+**Jawaban akhir.** $P(X > 30) = \boxed{0{,}5488}$.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Mencampur satuan waktu.** Memakai $\lambda = 15$ per jam dengan $x = 3$ (menit) langsung pada pangkat.
+
+</Salah>
+<Benar>
+
+**Samakan satuan lebih dulu.** Tiga menit adalah $0{,}05$ jam, sehingga pangkatnya $(15)(0{,}05) = 0{,}75$ (hlm. 40). Pangkat $\lambda x$ harus tak berdimensi.
+
+</Benar>
+
+<Salah>
+
+**Membalik arah peluang.** Menulis $P(X > 30) = 1 - e^{-0{,}6}$.
+
+</Salah>
+<Benar>
+
+**Ekor kanan adalah $e^{-\lambda x}$ itu sendiri.** $P(X > x) = e^{-\lambda x}$ dan $P(X < x) = 1 - e^{-\lambda x}$; keduanya komplemen, jangan ditukar.
+
+</Benar>
+
+<Salah>
+
+**Memakai Poisson untuk pertanyaan waktu tunggu.** Menghitung peluang cacahan untuk soal "berapa lama sampai kejadian berikutnya".
+
+</Salah>
+<Benar>
+
+**Cacahan adalah Poisson, waktu tunggu adalah eksponensial.** Keduanya berbagi $\lambda$ yang sama (5.4 dan halaman ini); yang membedakan adalah variabelnya — banyak kejadian melawan jarak antar-kejadian.
+
+</Benar>
+
+<Salah>
+
+**Menganggap $\lambda$ sebagai rata-rata waktu tunggu.** Membaca $\lambda = 0{,}02$ per hari sebagai "rata-rata 0,02 hari".
+
+</Salah>
+<Benar>
+
+**$\lambda$ adalah laju; rata-rata tunggunya $1/\lambda$.** $\lambda = 0{,}02$ per hari berarti rata-rata jarak antar-kejadian $1/0{,}02 = 50$ hari.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- **Tag posisi bab: Pra-UTS.** Eksponensial keluar di UTS Bagian II nomor 5b.
+- **Definisi:** model waktu antar-kedatangan (truk di dermaga, transaksi ATM, panggilan telepon) dengan satu parameter $\lambda$ (hlm. 38–39).
+- **Rumus:** $P(X < x) = 1 - e^{-\lambda x}$ dan $P(X > x) = e^{-\lambda x}$ untuk $0 < X < \infty$ (hlm. 39).
+- **Rata-rata:** waktu antar-kedatangan rata-rata adalah $1/\lambda$; satuan $\lambda$ dan $x$ wajib sepadan (hlm. 40).
+- **Kaitan Poisson:** $\lambda$ yang sama mengatur banyak kejadian (Poisson, 5.4) dan jarak antar-kejadian (eksponensial).
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="06-sebaran-kontinu" subbab="sebaran-eksponensial" />
+
+Latihan berikut meniru gaya soal dosen menurut `docs/MSP_EXAM_BLUEPRINT.md`: **Bagian I** menguji alasan dan interpretasi bisnis (esai), **Bagian II** adalah studi kasus hitungan bertahap. Kerjakan dulu sendiri, lalu buka kunci pembahasannya.
+
+<Contoh judul="Bagian I · Poisson melawan eksponensial: dua pertanyaan satu proses" tingkat="ujian" id="ex-msp-06-04-004" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Proses Poisson dengan laju $\lambda$ mengatur banyak kejadian per satuan waktu (5.4); sebaran eksponensial mengatur waktu antar-kedatangan pada proses yang sama (hlm. 38).
+
+**Ditanya.** Jelaskan perbedaan pertanyaan yang dijawab kedua sebaran itu dengan satu contoh bisnis yang sama.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Ambil satu proses (gangguan server, $\lambda = 0{,}02$ per hari), lalu rumuskan satu pertanyaan cacahan dan satu pertanyaan waktu tunggu, dan tunjukkan variabelnya berbeda.
+
+</Langkah>
+<Langkah judul="Jawab · Berapa banyak melawan berapa lama">
+
+Ambil gangguan server dengan $\lambda = 0{,}02$ per hari. Pertanyaan **Poisson** menanyakan cacahan: "berapa peluang tepat 2 gangguan terjadi dalam 100 hari?" Variabelnya diskret (0, 1, 2, ...), dijawab dengan $P(X) = \frac{e^{-\lambda} \lambda^X}{X!}$ setelah $\lambda$ diskalakan ke 100 hari. Pertanyaan **eksponensial** menanyakan waktu tunggu: "berapa peluang gangguan berikutnya baru terjadi setelah lebih dari 30 hari?" Variabelnya kontinu (waktu), dijawab dengan $P(X > 30) = e^{-(0{,}02)(30)}$.
+
+Keduanya adalah dua sisi proses yang sama: laju $\lambda$ yang besar berarti banyak kejadian per satuan waktu (Poisson) sekaligus waktu tunggu yang pendek (eksponensial, rata-rata $1/\lambda$). Uji cepatnya adalah melihat variabel pada soal: bila yang ditanyakan "berapa kali/berapa banyak", itu Poisson; bila yang ditanyakan "berapa lama sampai", itu eksponensial. Menukar keduanya berarti menjawab pertanyaan yang tidak ditanyakan.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian I · Makna rata-rata 1/λ untuk perencanaan" tingkat="ujian" id="ex-msp-06-04-005" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Pada sebaran eksponensial, rata-rata waktu antar-kedatangan adalah $1/\lambda$.
+
+**Ditanya.** Jelaskan makna praktisnya untuk tim pemeliharaan server dengan $\lambda = 0{,}02$ gangguan per hari.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Hitung $1/\lambda$, lalu tafsirkan sebagai jarak khas antar-gangguan — dan ingatkan bahwa rata-rata bukan jaminan: peluang gangguan jauh lebih cepat tetap ada dan bisa dihitung.
+
+</Langkah>
+<Langkah judul="Jawab · Rata-rata 50 hari bukan berarti aman 50 hari">
+
+Dengan $\lambda = 0{,}02$ per hari, rata-rata jarak antar-gangguan adalah $1/0{,}02 = 50$ hari. Bagi tim pemeliharaan, angka ini adalah patokan perencanaan: dalam jangka panjang gangguan datang kira-kira sekali per 50 hari, sehingga jadwal inspeksi dan anggaran perbaikan bisa disusun mengikuti ritme itu.
+
+Tetapi rata-rata bukan janji. Sebaran eksponensial menyebar lebar: peluang gangguan berikutnya datang dalam 10 hari saja adalah $1 - e^{-0{,}2} = 0{,}1813$, dan peluang server bertahan lebih dari 30 hari hanya $e^{-0{,}6} = 0{,}5488$. Artinya, hampir separuh gangguan datang lebih cepat dari 30 hari meskipun rata-ratanya 50 hari. Perencanaan yang hanya berpatokan pada rata-rata akan sering kecolongan; yang benar adalah memakai seluruh sebarannya — misalnya menyiapkan prosedur darurat untuk gangguan yang datang dalam hitungan hari, karena peluangnya hampir satu dari lima.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian II · Studi kasus server (soal UTS Bagian II.5b)" tingkat="ujian" id="ex-msp-06-04-006" hasil="0.5488, 0.1813">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Waktu antar-gangguan server $X$ eksponensial dengan $\lambda = 0{,}02$ per hari (blueprint §4 Bagian II.5b).
+
+**Ditanya.** (a) $P(X > 30)$. (b) $P(X < 10)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+(a) adalah ekor langsung $e^{-\lambda x}$; (b) adalah komplemennya $1 - e^{-\lambda x}$. Satuan sudah sepadan (hari), jadi tidak ada konversi.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Peluang bertahan lebih dari 30 hari">
+
+$$
+\begin{aligned}
+P(X > 30) &= e^{-(0{,}02)(30)} = e^{-0{,}6} &&\text{(ekor kanan)}\\
+&= \boxed{0{,}5488} &&\text{(peluang tanpa gangguan selama 30 hari)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Peluang gangguan dalam 10 hari">
+
+$$
+\begin{aligned}
+P(X < 10) &= 1 - e^{-(0{,}02)(10)} = 1 - e^{-0{,}2} &&\text{(komplemen ekor)}\\
+&= 1 - 0{,}8187 = \boxed{0{,}1813} &&\text{(peluang gangguan cepat)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Rata-rata jarak antar-gangguan $1/0{,}02 = 50$ hari. Ambang 30 hari di bawah rata-rata memberi peluang bertahan sedikit di atas separuh (0,5488), dan ambang 10 hari yang jauh lebih pendek memberi peluang gangguan yang kecil (0,1813) — keduanya sejalan.
+
+**Jawaban akhir.** $P(X > 30) = \boxed{0{,}5488}$ dan $P(X < 10) = \boxed{0{,}1813}$.
+
+</Langkah>
+</Contoh>

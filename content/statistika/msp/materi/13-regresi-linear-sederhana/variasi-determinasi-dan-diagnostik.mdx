@@ -1,15 +1,15 @@
 ---
-title: "Variasi, determinasi, dan diagnostik regresi"
-description: "Menilai seberapa baik garis regresi menjelaskan data: memecah variasi total menjadi SST = SSR + SSE, membaca koefisien determinasi r kuadrat dan galat baku estimasi Se, memeriksa asumsi LINE lewat residual, dan menguji autokorelasi dengan statistik Durbin-Watson."
+title: "Variasi dan ukuran kecocokan (r kuadrat dan galat baku estimasi)"
+description: "Menilai seberapa baik garis regresi menjelaskan data: memecah variasi total menjadi SST = SSR + SSE, membaca koefisien determinasi r kuadrat dan galat baku estimasi Se, serta membaca R Square dan Standard Error pada keluaran Excel."
 matkul: msp
 bab: 13
 urutan: 2
 ujian: uas
 gratis: false
 sumber:
-  - "Chapter13 fix.ppt slide 24–47, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+  - "Chapter13 fix.ppt slide 24–34, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
 prasyarat: ["model-dan-estimasi-ols"]
-estimasi_menit: 75
+estimasi_menit: 60
 ---
 
 ## Tujuan belajar
@@ -21,36 +21,38 @@ Setelah mempelajari halaman ini, kamu dapat menguasai empat keterampilan penting
 - Memecah **variasi total** $Y$ menjadi bagian yang dijelaskan garis dan bagian yang tersisa: $SST = SSR + SSE$, lengkap dengan rumus definisi tiap jumlah kuadrat dan cek penjumlahannya.
 - Menghitung dan menafsirkan **koefisien determinasi** $r^2 = SSR/SST = 1 - SSE/SST$ sebagai proporsi variasi $Y$ yang dijelaskan oleh $X$, membedakannya dari korelasi $r$, dan menyebut batas tafsirnya dengan benar.
 - Menghitung **galat baku estimasi** $S_e = \sqrt{SSE/(n-2)}$ dalam satuan $Y$, membandingkannya secara relatif terhadap besar nilai $Y$, dan membaca *R Square* serta *Standard Error* pada keluaran Excel *Regression*.
-- Memeriksa **asumsi LINE** lewat analisis residual (plot residual terhadap $X$, tampilan normalitas, dan urutan waktu) serta menguji **autokorelasi** pada data runtut waktu dengan statistik **Durbin–Watson** $D$ beserta zona keputusan $d_L$ dan $d_U$.
 
 </TujuanBelajar>
 
 ## Prasyarat
 
-Pastikan kamu sudah lancar memakai [Model dan estimasi OLS (regresi linear sederhana)](model-dan-estimasi-ols), karena halaman ini melanjutkan garis yang sama persis: data rumah 10 observasi dengan $Y$ harga dalam ribuan dolar, $X$ luas dalam *square feet*, dan persamaan dugaan $\hat{y} = 98{,}2483 + 0{,}10977x$. Residual $e_i = Y_i - \hat{y}_i$ yang pada halaman sebelumnya hanya dipakai untuk memeriksa jumlahnya nol, di sini menjadi bahan utama: residual dikuadratkan dan dijumlahkan untuk mengukur kecocokan, lalu digambar untuk memeriksa asumsi. Kemampuan menghitung rataan $\bar{x}$ dan $\bar{y}$ serta jumlah kuadrat $S_{xx}$, $S_{xy}$, dan $S_{yy}$ juga dipakai kembali; perhatikan bahwa $S_{yy}$ dari halaman sebelumnya adalah $SST$ di halaman ini.
+Pastikan kamu sudah lancar memakai [Model dan estimasi OLS (regresi linear sederhana)](model-dan-estimasi-ols), karena halaman ini melanjutkan garis yang sama persis: data rumah 10 observasi dengan $Y$ harga dalam ribuan dolar, $X$ luas dalam *square feet*, dan persamaan dugaan $\hat{y} = 98{,}2483 + 0{,}10977x$. Residual $e_i = Y_i - \hat{y}_i$ yang pada halaman sebelumnya hanya dipakai untuk memeriksa jumlahnya nol, di sini dikuadratkan dan dijumlahkan untuk mengukur kecocokan; pemeriksaan residualnya sendiri adalah cakupan subbab berikutnya. Kemampuan menghitung rataan $\bar{x}$ dan $\bar{y}$ serta jumlah kuadrat $S_{xx}$, $S_{xy}$, dan $S_{yy}$ juga dipakai kembali; perhatikan bahwa $S_{yy}$ dari halaman sebelumnya adalah $SST$ di halaman ini.
 
 ## Gambaran dan intuisi
 
+<Catatan judul="Peta bab">
+
+**Tag posisi bab: Fokus Utama UAS** — subbab ini menilai garis OLS dari subbab 13.1 pada data rumah yang sama, dengan satuan luas **square feet** yang dikunci mengikuti tabel data slide 15 dan prediksi slide 22 (catatan salah ketik satuan slide 14 ada pada subbab 13.1), lalu pemeriksaan residualnya dibedah pada subbab 13.3 dan inferensinya pada subbab 13.4.
+
+</Catatan>
+
 Pada halaman sebelumnya agen real estat memperoleh garis $\hat{y} = 98{,}2483 + 0{,}10977x$ dan prediksi 317,7838 ribu dolar untuk rumah seluas 2.000 *square feet*. Pertanyaan yang belum terjawab adalah: seberapa jauh garis ini boleh dipercaya? Harga kesepuluh rumah menyebar dari 199 sampai 405 ribu dolar. Sebagian sebaran itu sejalan dengan perbedaan luas rumah, tetapi sebagian lain tetap ada walaupun luasnya sama: dua rumah berluas 1.700 *square feet* harganya 279 dan 255 ribu dolar.
 
-Halaman ini memberi dua penggaris untuk pertanyaan itu, lalu satu pemeriksaan kesehatan untuk garisnya. Penggaris pertama bersifat relatif: berapa persen sebaran harga yang sejalan dengan sebaran luas? Itulah $r^2$. Penggaris kedua bersifat mutlak: seberapa jauh harga nyata biasanya menyimpang dari garis, dalam ribuan dolar? Itulah $S_e$. Pemeriksaan kesehatannya adalah melihat residual: bila garis lurus memang bentuk yang tepat dan galatnya berperilaku baik, residual akan tampak acak; bila ada pola melengkung, corong, atau gelombang menurut waktu, garisnya perlu dipertanyakan walaupun $r^2$-nya terlihat tinggi.
+Halaman ini memberi dua penggaris untuk pertanyaan itu. Penggaris pertama bersifat relatif: berapa persen sebaran harga yang sejalan dengan sebaran luas? Itulah $r^2$. Penggaris kedua bersifat mutlak: seberapa jauh harga nyata biasanya menyimpang dari garis, dalam ribuan dolar? Itulah $S_e$. Pemeriksaan kesehatannya — melihat apakah residual berperilaku baik — adalah cakupan subbab berikutnya.
 
-<BahasaGampang judul="Dua penggaris kecocokan dan satu pemeriksaan residual">
+<BahasaGampang judul="Dua penggaris kecocokan: persen dan jarak">
 
 Bayangkan variasi harga rumah sebagai satu kue utuh. **SST** adalah ukuran kue itu: jumlah kuadrat selisih tiap harga terhadap harga rataan. Garis regresi memotong kue menjadi dua: **SSR**, bagian yang sejalan dengan perbedaan luas rumah, dan **SSE**, sisa yang tidak dijelaskan luas. Keduanya selalu berjumlah sama dengan kue utuhnya: $SST = SSR + SSE$.
 
 **$r^2$** adalah ukuran potongan pertama sebagai pecahan dari kue utuh. Nilai $r^2 = 0{,}58$ berarti 58% variasi harga sejalan dengan variasi luas, sedangkan 42% sisanya berasal dari faktor lain dan goyangan individu. **$S_e$** mengukur potongan sisa dengan penggaris lain: ia adalah simpangan baku residual, yaitu jarak khas harga nyata dari garis, dalam ribuan dolar. $r^2$ menjawab "berapa persen", $S_e$ menjawab "berapa ribu dolar".
 
-Terakhir, **residual** $e_i$ adalah jarak bertanda tiap rumah dari garis. Menggambar residual terhadap luas, terhadap urutan waktu, dan sebagai histogram adalah cara memeriksa apakah asumsi di balik garis masih masuk akal. Untuk data yang dikumpulkan dari waktu ke waktu, **statistik Durbin–Watson** $D$ merangkum pemeriksaan urutan itu menjadi satu angka antara 0 dan 4.
-
 </BahasaGampang>
 
 <AlurVisual
-  judul="Alur Cepat Menilai dan Memeriksa Garis Regresi"
+  judul="Alur Cepat Menilai Kecocokan Garis Regresi"
   langkah={[
     { label: "1. Pecah Variasinya", judul: "SST = SSR + SSE", ringkas: "Hitung ketiga jumlah kuadrat dari ybar, yhat, dan residual. Cek penjumlahannya sebelum lanjut.", warna: "sky" },
     { label: "2. Ukur Kecocokannya", judul: "r Kuadrat dan Se", ringkas: "r kuadrat = SSR/SST untuk persen variasi terjelaskan; Se = akar(SSE/(n-2)) untuk jarak khas dalam satuan Y.", warna: "teal" },
-    { label: "3. Periksa Residualnya", judul: "LINE dan Durbin-Watson", ringkas: "Plot residual vs X dan vs waktu, cek normalitas kasar, lalu uji autokorelasi dengan D bila datanya runtut waktu.", warna: "emerald" },
   ]}
 />
 
@@ -78,9 +80,9 @@ Satu redaksi sumber pada slide 28 perlu diluruskan sejak awal. Slide itu menulis
 
 </Definisi>
 
-<KamusSimbol judul="Simbol-simbol kunci pada variasi dan diagnostik regresi">
+<KamusSimbol judul="Simbol-simbol kunci pada variasi dan ukuran kecocokan">
 
-<TabelGeser judul="Daftar simbol variasi, determinasi, dan diagnostik">
+<TabelGeser judul="Daftar simbol variasi dan determinasi">
 
 | Simbol | Arti dalam bahasa biasa | Contoh angka pada Contoh 2–3 (rumah) |
 | --- | --- | --- |
@@ -90,31 +92,10 @@ Satu redaksi sumber pada slide 28 perlu diluruskan sejak awal. Slide itu menulis
 | $r^2$ | Koefisien determinasi: pecahan variasi $Y$ yang dijelaskan $X$ | $0{,}5808$ (58,08%) |
 | $r$ | Korelasi sampel: akar $r^2$ bertanda sama dengan $b_1$ | $0{,}7621$ |
 | $S_e$ | Galat baku estimasi: jarak khas $Y$ dari garis, satuan $Y$ | $41{,}3303$ ribu dolar |
-| $e_i$ | Residual observasi ke-$i$: $Y_i - \hat{y}_i$ | $-49{,}3883$ sampai $64{,}3326$ |
-| $D$ | Statistik Durbin–Watson: pengukur autokorelasi residual runtut waktu | $1{,}0049$ (contoh sumber) |
-| $d_L$, $d_U$ | Batas bawah dan atas tabel Durbin–Watson untuk $n$ dan $k$ | $1{,}29$ dan $1{,}45$ ($n=25$, $k=1$) |
-| $k$ | Banyak peubah independen pada tabel Durbin–Watson | $1$ pada regresi sederhana |
 
 </TabelGeser>
 
 </KamusSimbol>
-
-<Definisi judul="Asumsi regresi L.I.N.E dan analisis residual">
-
-Merujuk pada slide 35, model regresi linear sederhana bertumpu pada empat asumsi yang dirangkum sebagai **L.I.N.E**:
-
-- **L — Linearitas** (*linearity*): hubungan antara $X$ dan $Y$ adalah linear, sehingga rataan $Y$ untuk tiap $X$ memang terletak pada satu garis lurus.
-- **I — Independensi galat** (*independence of errors*): nilai galat saling bebas secara statistik; galat satu observasi tidak memberi tahu galat observasi lain.
-- **N — Normalitas galat** (*normality of errors*): nilai galat berdistribusi normal untuk setiap nilai $X$ yang diberikan.
-- **E — Ragam sama** (*equal variance*, homoskedastisitas): distribusi peluang galat memiliki ragam yang konstan pada semua taraf $X$.
-
-Karena galat populasi $\varepsilon_i$ tidak teramati, keempat asumsi itu diperiksa lewat padanan sampelnya, yaitu residual $e_i = Y_i - \hat{y}_i$ (slide 36). **Analisis residual** (*residual analysis*) memeriksa asumsi linearitas, mengevaluasi independensi, mengevaluasi distribusi normal, dan memeriksa kesamaan ragam untuk semua taraf $X$, terutama dengan menggambar residual terhadap $X$ (atau terhadap $\hat{y}$, yang pada regresi sederhana memberi pola yang sama karena $\hat{y}$ adalah fungsi linear $X$).
-
-Pola yang dicari pada plot residual adalah sebagai berikut. Untuk **linearitas** (slide 37): residual yang menyebar acak di sekitar garis nol mendukung bentuk linear, sedangkan residual yang membentuk lengkungan sistematis (misalnya positif di kedua ujung dan negatif di tengah, atau sebaliknya) menandakan hubungan yang tidak linear. Untuk **independensi** (slide 38): residual yang tampak acak mendukung independensi, sedangkan residual yang berkelompok menurut urutan pengamatan (misalnya beruntun positif lalu beruntun negatif) menandakan ketergantungan. Untuk **normalitas** (slide 39): residual diperiksa dengan tampilan batang-dan-daun (*stem-and-leaf*), plot kotak-dan-kumis (*box-and-whisker*), histogram residual, dan plot peluang normal (*normal probability plot*); tampilan yang kira-kira simetris berbentuk lonceng dan titik plot peluang yang mengikuti garis lurus mendukung normalitas. Untuk **ragam sama** (slide 40): pita residual yang lebarnya kira-kira tetap sepanjang $X$ mendukung ragam konstan, sedangkan pita yang melebar atau menyempit membentuk corong menandakan ragam tidak sama.
-
-**Autokorelasi** (*autocorrelation*) adalah korelasi galat (residual) dari waktu ke waktu (slide 42–43). Ia hanya bermakna bila data dikumpulkan menurut urutan waktu, dan keberadaannya melanggar asumsi independensi. **Statistik Durbin–Watson** $D$ dipakai untuk menguji autokorelasi itu: hipotesis nolnya menyatakan residual tidak berkorelasi, sedangkan hipotesis alternatifnya menyatakan autokorelasi ada (slide 44). Untuk uji satu sisi autokorelasi positif, hipotesisnya dirumuskan $H_0$: autokorelasi positif tidak ada, melawan $H_1$: autokorelasi positif ada (slide 45). Nilai $D$ yang mungkin berada pada $0 \le D \le 4$; $D$ harus mendekati 2 bila $H_0$ benar, $D$ di bawah 2 dapat menandakan autokorelasi positif, dan $D$ di atas 2 dapat menandakan autokorelasi negatif (slide 44).
-
-</Definisi>
 
 ## Rumus
 
@@ -158,66 +139,30 @@ $$S_e = \sqrt{\frac{SSE}{n-2}} = \sqrt{\frac{\sum_{i=1}^{n} (Y_i - \hat{y}_i)^2}
 
 </Rumus>
 
-<Rumus judul="Statistik Durbin-Watson D dan zona keputusannya" latex={'D = \\frac{\\sum_{t=2}^{n} (e_t - e_{t-1})^2}{\\sum_{t=1}^{n} e_t^2}'}>
+<KapanDipakai judul="Kapan ukuran kecocokan dipakai, dan kapan bukan">
 
-$$D = \frac{\sum_{t=2}^{n} (e_t - e_{t-1})^2}{\sum_{t=1}^{n} e_t^2}, \qquad 0 \le D \le 4$$
+Pakai partisi $SST = SSR + SSE$, $r^2$, dan $S_e$ setiap kali kamu selesai menduga garis dan ingin melaporkan **seberapa baik** garis itu menjelaskan data: kata kunci soal adalah "berapa persen variasi ... dijelaskan", "koefisien determinasi", "galat baku estimasi", atau keluaran Excel yang memuat *R Square* dan *Standard Error*. Pemeriksaan residual dan uji Durbin–Watson adalah langkah berikutnya pada subbab 13.3, sebelum garisnya dipakai untuk inferensi.
 
-**Terjemahan lisan dan arti setiap simbol** (slide 42–47):
-
-- **Pembilang:** jumlah kuadrat **selisih residual yang berurutan** menurut waktu. Bila residual yang berurutan mirip satu sama lain (tanda sama beruntun, besar berdekatan), selisihnya kecil dan pembilangnya kecil. Bila residual berurutan meloncat-loncat berlawanan tanda, selisihnya besar dan pembilangnya besar.
-- **Penyebut:** jumlah kuadrat residual itu sendiri, yaitu $SSE$. Pembagian ini membuat $D$ tidak bersatuan dan selalu berada antara 0 dan 4.
-- **Titik patokan 2:** bila residual tidak berkorelasi, selisih berurutan yang diharapkan membuat $D$ berada di sekitar 2. Nilai $D$ yang jauh di bawah 2 menandakan autokorelasi **positif** (residual berurutan cenderung searah), sedangkan $D$ yang jauh di atas 2 menandakan autokorelasi **negatif** (residual berurutan cenderung berbalik arah).
-- **Zona keputusan dua sisi:** tabel Durbin–Watson memberi dua batas, $d_L$ (batas bawah) dan $d_U$ (batas atas), untuk ukuran sampel $n$ dan banyak peubah independen $k$ (pada regresi sederhana $k = 1$). Untuk uji dua sisi $H_0$: residual tidak berkorelasi, keputusannya adalah: tolak $H_0$ dengan autokorelasi positif bila $D < d_L$; tak tentu (*inconclusive*) bila $d_L \le D \le d_U$; gagal menolak $H_0$ bila $d_U < D < 4 - d_U$; tak tentu bila $4 - d_U \le D \le 4 - d_L$; dan tolak $H_0$ dengan autokorelasi negatif bila $D > 4 - d_L$. Zona tak tentu adalah kekhasan uji ini: di wilayah itu tabel tidak cukup tajam untuk memutuskan, dan kesimpulan yang jujur adalah menyatakan uji belum dapat memutuskan, bukan memaksakan salah satu keputusan.
-- **Uji satu sisi autokorelasi positif** (bentuk yang dipakai sumber pada slide 45–47): $H_0$: autokorelasi positif tidak ada, melawan $H_1$: autokorelasi positif ada, dengan aturan tolak $H_0$ bila $D < d_L$, tak tentu bila $d_L \le D \le d_U$, dan gagal menolak $H_0$ bila $D > d_U$. Statistik $D$ dapat dihitung dengan Excel dari residual keluaran *Regression* (slide 45), tetapi Excel tidak memberi nilai $d_L$ dan $d_U$; kedua batas itu dibaca dari tabel Durbin–Watson.
-- **Kapan dipakai:** hanya untuk data yang dikumpulkan dari waktu ke waktu dengan urutan waktu yang bermakna. Mengurutkan data rumah menurut luas lalu menghitung $D$ tidak menguji apa pun tentang waktu, karena urutan luas bukan urutan pengamatan. Kesalahan ini dibahas pada bagian Kesalahan umum.
-
-</Rumus>
-
-<KapanDipakai judul="Kapan ukuran kecocokan dan diagnostik dipakai, dan kapan bukan">
-
-Pakai partisi $SST = SSR + SSE$, $r^2$, dan $S_e$ setiap kali kamu selesai menduga garis dan ingin melaporkan **seberapa baik** garis itu menjelaskan data: kata kunci soal adalah "berapa persen variasi ... dijelaskan", "koefisien determinasi", "galat baku estimasi", atau keluaran Excel yang memuat *R Square* dan *Standard Error*. Pakai analisis residual setiap kali asumsi garis perlu diperiksa sebelum garisnya dipakai untuk prediksi atau inferensi. Pakai Durbin–Watson hanya bila observasinya berurutan menurut waktu dan pertanyaannya adalah apakah residualnya berkorelasi dari waktu ke waktu.
-
-Jangan memakai $r^2$ untuk membuktikan sebab-akibat, untuk membuktikan bentuk linearnya benar, atau untuk membandingkan model dengan peubah dependen yang berbeda satuan. Jangan memakai $S_e$ tanpa menyebut satuan $Y$ dan skala datanya. Jangan memakai $D$ pada data lintas-seksi (*cross-section*) yang urutannya tidak bermakna, dan jangan membaca $D$ yang dekat 2 sebagai bukti mutlak bahwa residual pasti bebas: keputusan yang benar selalu melalui zona $d_L$ dan $d_U$ untuk $n$ dan $k$ yang sesuai.
+Jangan memakai $r^2$ untuk membuktikan sebab-akibat, untuk membuktikan bentuk linearnya benar, atau untuk membandingkan model dengan peubah dependen yang berbeda satuan. Jangan memakai $S_e$ tanpa menyebut satuan $Y$ dan skala datanya.
 
 </KapanDipakai>
 
-<Catatan judul="Tentang Excel pada subbab ini: Regression Statistics, ANOVA, dan Residual Output">
+<Catatan judul="Tentang Excel pada subbab ini: Regression Statistics dan ANOVA">
 
-Keluaran Excel *Regression* untuk data rumah (slide 31 dan 33) sekarang dibaca lebih jauh daripada halaman sebelumnya. Blok *Regression Statistics* memberi *Multiple R* $0{,}76211$ (yaitu $|r|$), *R Square* $0{,}58082$ (yaitu $r^2$), *Adjusted R Square* $0{,}52842$ (penyesuaian $r^2$ terhadap derajat bebas yang baru bermakna penuh pada regresi berganda, jadi di sini cukup dikenali), *Standard Error* $41{,}33032$ (yaitu $S_e$), dan *Observations* $10$. Blok ANOVA-nya memberi baris *Regression* dengan $SS = 18.934{,}9348$ (yaitu $SSR$, db $1$), baris *Residual* dengan $SS = 13.665{,}5652$ (yaitu $SSE$, db $8$, $MS = 1.708{,}1957$), dan baris *Total* dengan $SS = 32.600{,}5000$ (yaitu $SST$, db $9$). Perhatikan bahwa $S_e$ adalah akar kuadrat tengah residual: $\sqrt{1.708{,}1957} = 41{,}3303$. Kolom $F$, *Significance F*, *t Stat*, dan *P-value* pada keluaran yang sama adalah bahan inferensi subbab berikutnya dan belum dibedah di sini.
-
-Blok *Residual Output* (slide 41) memberi nilai dugaan (*Predicted House Price*) dan residual (*Residuals*) untuk tiap rumah, persis sama dengan kolom $\hat{y}_i$ dan $e_i$ pada Contoh 3. Dari blok inilah plot residual dan statistik Durbin–Watson dihitung: salin kolom residualnya menurut urutan pengamatan yang bermakna, gambar terhadap $X$ untuk memeriksa linearitas dan ragam sama, gambar sebagai histogram untuk cek kasar normalitas, dan untuk data runtut waktu hitung $D$ dari selisih residual yang berurutan. Sumber menyimpulkan dari keluaran residual rumah bahwa tidak tampak pelanggaran asumsi regresi apa pun (slide 41); kesimpulan itu dibedah batasnya pada Contoh 3, karena $n = 10$ membuat semua cek visual hanya bersifat kasar.
+Keluaran Excel *Regression* untuk data rumah (slide 31 dan 33) sekarang dibaca lebih jauh daripada halaman sebelumnya. Blok *Regression Statistics* memberi *Multiple R* $0{,}76211$ (yaitu $|r|$), *R Square* $0{,}58082$ (yaitu $r^2$), *Adjusted R Square* $0{,}52842$ (penyesuaian $r^2$ terhadap derajat bebas yang baru bermakna penuh pada regresi berganda, jadi di sini cukup dikenali), *Standard Error* $41{,}33032$ (yaitu $S_e$), dan *Observations* $10$. Blok ANOVA-nya memberi baris *Regression* dengan $SS = 18.934{,}9348$ (yaitu $SSR$, db $1$), baris *Residual* dengan $SS = 13.665{,}5652$ (yaitu $SSE$, db $8$, $MS = 1.708{,}1957$), dan baris *Total* dengan $SS = 32.600{,}5000$ (yaitu $SST$, db $9$). Perhatikan bahwa $S_e$ adalah akar kuadrat tengah residual: $\sqrt{1.708{,}1957} = 41{,}3303$. Kolom $F$, *Significance F*, *t Stat*, dan *P-value* pada keluaran yang sama adalah bahan inferensi subbab 13.4 dan belum dibedah di sini.
 
 </Catatan>
 
-<Gambar
-  src="/materi-berbayar/msp/regresi-residual-vs-x.png"
-  alt="Plot residual harga rumah terhadap luas dan histogram residual dengan garis nol dan pita plus minus Se"
-  width={1680}
-  height={736}
-  caption="Contoh 3: residual 10 rumah menyebar di kedua sisi nol tanpa lengkungan atau corong yang jelas, dan histogramnya tidak menunjukkan kemencengan ekstrem. Dengan n = 10, cek ini hanya kasar: tidak tampak pelanggaran bukan berarti asumsi terbukti benar."
-/>
-
 ## Prosedur langkah demi langkah
 
-Ikuti **7 langkah** berikut untuk menilai dan memeriksa garis regresi yang sudah diduga. Langkah 1–3 mengukur kecocokan, Langkah 4–6 memeriksa asumsi, dan Langkah 7 merumuskan kesimpulan yang jujur tentang batas garisnya.
+Ikuti **4 langkah** berikut untuk mengukur kecocokan garis regresi yang sudah diduga.
 
 1. **Hitung nilai dugaan dan residual.** Untuk tiap observasi, hitung $\hat{y}_i = b_0 + b_1 x_i$ dan $e_i = Y_i - \hat{y}_i$. Periksa $\sum e_i = 0$; bila tidak nol, garis atau hitungannya salah dan langkah berikutnya belum boleh dimulai.
 2. **Hitung partisi variasi.** Hitung $SST = \sum (Y_i - \bar{y})^2$, $SSR = \sum (\hat{y}_i - \bar{y})^2$, dan $SSE = \sum e_i^2$, satu transformasi per baris. Periksa identitas $SST = SSR + SSE$ sebelum memakai angka mana pun.
 3. **Hitung $r^2$, $r$, dan $S_e$ beserta tafsirnya.** Hitung $r^2 = SSR/SST$ dan periksa dengan $1 - SSE/SST$; ambil $r$ sebagai akar $r^2$ bertanda sama dengan $b_1$; hitung $S_e = \sqrt{SSE/(n-2)}$. Tafsirkan $r^2$ sebagai persen variasi $Y$ yang dijelaskan $X$, dan $S_e$ sebagai jarak khas dalam satuan $Y$ yang dinilai relatif terhadap skala $Y$.
-4. **Gambar residual terhadap $X$ (atau $\hat{y}$).** Periksa linearitas (pola acak melawan lengkungan sistematis) dan ragam sama (pita tetap melawan corong melebar atau menyempit) pada gambar yang sama. Sebutkan pola yang benar-benar terlihat, bukan pola yang diharapkan.
-5. **Periksa normalitas secara kasar.** Gambar histogram residual (dan, bila tersedia, plot kotak atau plot peluang normal). Dengan sampel kecil, nyatakan dengan jujur bahwa cek ini hanya mampu menangkap pelanggaran yang kasar; ketiadaan pola mencolok bukan bukti normalitas.
-6. **Periksa independensi menurut urutan pengamatan.** Bila data dikumpulkan menurut waktu, gambar residual terhadap urutan waktu dan hitung statistik Durbin–Watson $D$. Baca $d_L$ dan $d_U$ dari tabel untuk $n$ dan $k$ yang sesuai, lalu putuskan melalui zona keputusan, termasuk menyatakan tak tentu bila $D$ jatuh di zona itu. Bila data bukan runtut waktu, nyatakan bahwa uji Durbin–Watson tidak dipakai dan independensi dinilai dari rancangan pengumpulan datanya.
-7. **Tulis kesimpulan kecocokan dan batasnya.** Sebutkan $r^2$ dan $S_e$ dengan satuan dan skala yang benar, pola residual yang teramati untuk tiap asumsi LINE, keputusan Durbin–Watson bila relevan, dan batas tafsirnya: kecocokan yang terukur tidak membuktikan sebab-akibat, bentuk linear yang pasti benar, atau asumsi yang terbukti terpenuhi.
+4. **Tulis kesimpulan kecocokan dan batasnya.** Sebutkan $r^2$ dan $S_e$ dengan satuan dan skala yang benar, serta batas tafsirnya: kecocokan yang terukur tidak membuktikan sebab-akibat atau bentuk linear yang pasti benar. Pemeriksaan residual (asumsi LINE dan Durbin–Watson) dilanjutkan pada subbab 13.3 sebelum garisnya dipakai untuk inferensi.
 
 ## Contoh soal
-
-<Gambar
-  src="/materi-berbayar/msp/regresi-durbin-watson-zona.png"
-  alt="Zona keputusan Durbin-Watson untuk n 25 k 1 dengan penanda D contoh sumber dan plot residual adaptasi berurutan waktu"
-  width={1680}
-  height={832}
-  caption="Contoh 4: panel atas menunjukkan lima zona keputusan Durbin-Watson untuk n = 25, k = 1 (slide 47) dan posisi D contoh sumber yang jatuh di zona tolak autokorelasi positif. Panel bawah menunjukkan residual adaptasi 12 bulan yang bertanda sama beruntun, pola khas autokorelasi positif."
-/>
 
 <Contoh judul="Enam titik: memecah SST menjadi SSR dan SSE lalu membaca r kuadrat" tingkat="mudah" id="ex-msp-13-02-001" hasil="0.9000" hitungan={true}>
 <Langkah judul="Diketahui dan ditanya">
@@ -261,7 +206,10 @@ Sehingga $b_1 = 21/17{,}5 = 1{,}2$ dan $b_0 = 6 - 1{,}2 \times 3{,}5 = 6 - 4{,}2
 <Langkah judul="Langkah 3 · Hitung r kuadrat dan tafsirkan">
 
 $$
-r^2 = \frac{SSR}{SST} = \frac{25{,}2}{28} = \boxed{0{,}9000}, \qquad \text{cek: } 1 - \frac{SSE}{SST} = 1 - \frac{2{,}8}{28} = 1 - 0{,}1 = 0{,}9.
+\begin{aligned}
+r^2 &= \frac{SSR}{SST} = \frac{25{,}2}{28} = \boxed{0{,}9000}, \\
+\text{cek: } 1 - \frac{SSE}{SST} &= 1 - \frac{2{,}8}{28} = 1 - 0{,}1 = 0{,}9.
+\end{aligned}
 $$
 
 Korelasinya adalah $r = +\sqrt{0{,}9} = 0{,}9487$, bertanda positif sama dengan slope $b_1 = 1{,}2$. Sebagai pelengkap, galat baku estimasinya adalah $S_e = \sqrt{2{,}8/(6-2)} = \sqrt{0{,}7} = 0{,}8367$ satuan $Y$.
@@ -314,7 +262,10 @@ $$SSE = \sum e_i^2 = 13.665{,}5652.$$
 <Langkah judul="Langkah 2 · Hitung r kuadrat, korelasi, dan tafsirkan">
 
 $$
-r^2 = \frac{SSR}{SST} = \frac{18.934{,}9348}{32.600{,}5000} = \boxed{0{,}5808}, \qquad \text{cek: } 1 - \frac{13.665{,}5652}{32.600{,}5000} = 1 - 0{,}4192 = 0{,}5808.
+\begin{aligned}
+r^2 &= \frac{SSR}{SST} = \frac{18.934{,}9348}{32.600{,}5000} = \boxed{0{,}5808}, \\
+\text{cek: } 1 - \frac{13.665{,}5652}{32.600{,}5000} &= 1 - 0{,}4192 = 0{,}5808.
+\end{aligned}
 $$
 
 Korelasinya adalah $r = +\sqrt{0{,}5808} = 0{,}7621$, bertanda positif sama dengan slope, persis angka *Multiple R* $0{,}76211$ pada keluaran Excel. Nilai $r^2$ ini sama dengan *R Square* $0{,}58082$ pada slide 31 (perbedaan pada desimal terakhir adalah pembulatan tampilan).
@@ -324,90 +275,28 @@ Korelasinya adalah $r = +\sqrt{0{,}5808} = 0{,}7621$, bertanda positif sama deng
 </Langkah>
 </Contoh>
 
-<Contoh judul="Diagnostik residual rumah: galat baku estimasi dan pemeriksaan LINE" tingkat="sedang" id="ex-msp-13-02-003" hasil="41.3303" hitungan={true}>
+<Contoh judul="Data rumah: galat baku estimasi Se dan penilaian relatifnya" tingkat="ujian" id="ex-msp-13-02-003" hasil="41.3303" hitungan={true}>
 <Langkah judul="Diketahui dan ditanya">
 
-*Sumber: Chapter13 fix.ppt slide 32–34 (galat baku estimasi dan perbandingannya), slide 35–40 (asumsi LINE dan pola residual), dan slide 41 (Excel Residual Output untuk data rumah).*
+*Sumber: Chapter13 fix.ppt slide 32–34 (galat baku estimasi dan perbandingannya).*
 
-**Diketahui.** Residual kesepuluh rumah dari Contoh 2 (keluaran *Residual Output* slide 41): $-6{,}9232$; $38{,}1233$; $-5{,}8535$; $3{,}9372$; $-19{,}9928$; $-49{,}3883$; $48{,}7975$; $-43{,}1793$; $64{,}3326$; dan $-29{,}8535$, dengan $SSE = 13.665{,}5652$ dan $n = 10$. Plot residual terhadap $X$ dan histogram residualnya ditampilkan pada gambar di bagian Rumus.
+**Diketahui.** Residual kesepuluh rumah dari Contoh 2: $-6{,}9232$; $38{,}1233$; $-5{,}8535$; $3{,}9372$; $-19{,}9928$; $-49{,}3883$; $48{,}7975$; $-43{,}1793$; $64{,}3326$; dan $-29{,}8535$, dengan $SSE = 13.665{,}5652$ dan $n = 10$.
 
-**Ditanya.** (a) Hitung galat baku estimasi $S_e$ dan tafsirkan secara relatif! (b) Periksa keempat asumsi LINE dari residualnya dan rumuskan kesimpulan diagnostik yang jujur!
+**Ditanya.** Hitung galat baku estimasi $S_e$ dan tafsirkan secara relatif terhadap skala harga rumah!
 
 </Langkah>
 <Langkah judul="Langkah 1 · Hitung Se dan nilai secara relatif">
 
 $$
-S_e = \sqrt{\frac{SSE}{n-2}} = \sqrt{\frac{13.665{,}5652}{10-2}} = \sqrt{1.708{,}1957} = \boxed{41{,}3303} \text{ (ribuan dolar)}.
+\begin{aligned}
+S_e &= \sqrt{\frac{SSE}{n-2}} \\
+&= \sqrt{\frac{13.665{,}5652}{10-2}} \\
+&= \sqrt{1.708{,}1957} \\
+&= \boxed{41{,}3303} \text{ (ribuan dolar)}.
+\end{aligned}
 $$
 
-Angka ini sama dengan *Standard Error* $41{,}33032$ pada keluaran Excel dan dengan akar kuadrat tengah residual pada tabel ANOVA-nya. **Tafsir relatifnya** (slide 34): jarak khas harga nyata dari garis adalah sekitar \$41.330. Terhadap harga rataan $286{,}5$ ribu dolar, jarak khas itu adalah $41{,}3303 / 286{,}5 \approx 14{,}4\%$ dari harga rataan, dan terhadap rentang harga 199–405 ribu dolar, pita $\pm S_e$ pada gambar mencakup 6 dari 10 residual, sedangkan kesepuluh residual berada di dalam pita $\pm 2S_e$. Residual terbesar adalah rumah 9 sebesar $+64{,}3326$ ribu dolar (sekitar $1{,}56 S_e$ di atas garis) dan rumah 6 sebesar $-49{,}3883$ ribu dolar (sekitar $1{,}19 S_e$ di bawah garis). Jadi garis luas rumah memberi tebakan rataan yang berguna, tetapi harga satu rumah tertentu tetap dapat menyimpang puluhan ribu dolar dari garisnya.
-
-</Langkah>
-<Langkah judul="Langkah 2 · Periksa LINE satu per satu dari gambar residual">
-
-**Linearitas.** Pada plot residual terhadap $X$, titik-titik menyebar di kedua sisi garis nol tanpa lengkungan sistematis yang jelas (tidak tampak pola positif di kedua ujung dan negatif di tengah, atau sebaliknya). Dengan hanya 10 titik, lengkungan yang halus tidak akan terlihat, jadi kesimpulan yang tepat adalah "tidak tampak pelanggaran linearitas yang kasar", bukan "linearitas terbukti".
-
-**Independensi.** Kesepuluh rumah adalah sampel lintas-seksi, bukan pengamatan berurutan menurut waktu, sehingga urutan baris pada tabel bukan urutan waktu dan statistik Durbin–Watson **tidak dipakai** untuk data ini. Independensi di sini dinilai dari rancangan pengumpulan datanya (sampel acak rumah yang berbeda), bukan dari pola urutan residualnya.
-
-**Normalitas.** Histogram residual tidak menunjukkan kemencengan ekstrem atau titik yang terpisah jauh sendirian: residual tersebar dari $-49{,}3883$ sampai $64{,}3326$ dengan tumpukan di sekitar nol. Akan tetapi histogram dari 10 titik hampir tidak berdaya membedakan distribusi normal dari banyak distribusi lain, sehingga cek ini hanya mampu menangkap pelanggaran yang sangat kasar.
-
-**Ragam sama.** Lebar sebaran residual tidak tampak melebar atau menyempit secara sistematis mengikuti $X$: residual besar muncul baik pada luas kecil (rumah 9, $1.425$ *square feet*, $+64{,}3326$) maupun luas besar (rumah 7 dan 8), dan residual kecil juga muncul di kedua ujung. Tidak tampak bentuk corong yang jelas, dengan catatan yang sama bahwa 10 titik memberi daya deteksi yang rendah.
-
-**Jawaban akhir.** Galat baku estimasinya adalah $\mathbf{41{,}3303}$ ribu dolar, yaitu jarak khas harga dari garis sebesar sekitar 14,4% dari harga rataan. Pemeriksaan residual tidak menunjukkan pelanggaran asumsi yang kasar — sejalan dengan kesimpulan sumber pada slide 41 bahwa tampaknya tidak ada asumsi regresi yang dilanggar — tetapi dengan $n = 10$ kesimpulan itu adalah "tidak tampak pelanggaran", bukan bukti bahwa keempat asumsi LINE pasti terpenuhi.
-
-</Langkah>
-</Contoh>
-
-<Contoh judul="Durbin-Watson: contoh penjualan sumber n = 25 dan perhitungan penuh adaptasi 12 bulan" tingkat="ujian" id="ex-msp-13-02-004" hasil="1.0049" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
-
-*Sumber: Chapter13 fix.ppt slide 42–47 (autokorelasi, statistik Durbin–Watson, dan contoh n = 25). Bagian adaptasi ditandai jujur karena residual mentah contoh sumber tidak tercantum pada ekstrak slide.*
-
-**Diketahui.** Sebuah model regresi penjualan diuji autokorelasinya dengan statistik Durbin–Watson. Pada contoh sumber, ukuran sampelnya $n = 25$ dengan $k = 1$ peubah independen, jumlah kuadrat selisih residual yang berurutan adalah $3.296{,}18$, dan jumlah kuadrat residualnya adalah $3.279{,}98$ (slide 46). Tabel Durbin–Watson untuk $n = 25$ dan $k = 1$ memberi $d_L = 1{,}29$ dan $d_U = 1{,}45$ (slide 47). Hipotesis yang diuji adalah $H_0$: autokorelasi positif tidak ada, melawan $H_1$: autokorelasi positif ada (slide 45).
-
-Sebagai latihan perhitungan penuh dari data mentah, dipakai pula adaptasi berikut: penjualan bulanan selama 12 bulan ($Y$, ribu unit) diregresikan terhadap indeks bulan ($t = 1$ sampai $12$) dengan data $Y$: $25{,}5$; $26{,}5$; $27{,}5$; $27{,}5$; $27{,}5$; $28{,}0$; $28{,}0$; $29{,}0$; $31{,}5$; $34{,}5$; $37{,}5$; dan $40{,}0$.
-
-**Ditanya.** (a) Hitung statistik Durbin–Watson contoh sumber dan putuskan ujinya! (b) Hitung $D$ adaptasi dari data mentah langkah demi langkah dan tafsirkan polanya!
-
-</Langkah>
-<Langkah judul="Langkah 1 · Hitung D contoh sumber dan putuskan melalui zona dL dan dU">
-
-Statistik Durbin–Watson adalah rasio kedua jumlah yang diberikan sumber:
-
-$$D = \frac{\sum_{t=2}^{n} (e_t - e_{t-1})^2}{\sum_{t=1}^{n} e_t^2} = \frac{3.296{,}18}{3.279{,}98} = \boxed{1{,}0049}.$$
-
-Nilai ini berada jauh di bawah patokan 2 dan, yang menentukan, berada di bawah batas bawah tabel: $D = 1{,}0049 < d_L = 1{,}29$. Pada zona keputusan uji satu sisi autokorelasi positif, wilayah $D < d_L$ adalah wilayah penolakan (gambar zona pada awal bagian Contoh soal).
-
-**Keputusan dan kesimpulan.** Tolak $H_0$ dan simpulkan bahwa terdapat autokorelasi positif yang signifikan pada residual model penjualan tersebut (slide 47). Akibatnya, asumsi independensi galat dilanggar dan model linear itu bukan model yang tepat untuk memprediksi penjualan sebelum autokorelasinya ditangani. Perhatikan batas buktinya: ekstrak slide hanya memuat kedua jumlah kuadratnya, bukan residual mentah ke-25 observasi, sehingga yang terverifikasi di sini adalah rasio $D$ dan keputusannya terhadap $d_L$ dan $d_U$; langkah per residual ditunjukkan penuh pada adaptasi berikut.
-
-</Langkah>
-<Langkah judul="Langkah 2 · Hitung D adaptasi dari data mentah, residual demi residual">
-
-Garis kuadrat terkecil adaptasi adalah $\hat{y} = 22{,}7045 + 1{,}1608t$ (dari $\bar{t} = 6{,}5$, $\bar{y} = 30{,}25$, $S_{tt} = 143$, dan $S_{ty} = 166$). Residual menurut urutan waktunya adalah:
-
-| $t$ | $Y_t$ | $\hat{y}_t$ | $e_t$ | $(e_t - e_{t-1})^2$ | $e_t^2$ |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-| $1$ | $25{,}5$ | $23{,}8654$ | $1{,}6346$ | — | $2{,}6719$ |
-| $2$ | $26{,}5$ | $25{,}0262$ | $1{,}4738$ | $0{,}0259$ | $2{,}1721$ |
-| $3$ | $27{,}5$ | $26{,}1871$ | $1{,}3129$ | $0{,}0259$ | $1{,}7237$ |
-| $4$ | $27{,}5$ | $27{,}3479$ | $0{,}1521$ | $1{,}3474$ | $0{,}0231$ |
-| $5$ | $27{,}5$ | $28{,}5087$ | $-1{,}0087$ | $1{,}3474$ | $1{,}0175$ |
-| $6$ | $28{,}0$ | $29{,}6696$ | $-1{,}6696$ | $0{,}4367$ | $2{,}7876$ |
-| $7$ | $28{,}0$ | $30{,}8304$ | $-2{,}8304$ | $1{,}3474$ | $8{,}0112$ |
-| $8$ | $29{,}0$ | $31{,}9913$ | $-2{,}9913$ | $0{,}0259$ | $8{,}9478$ |
-| $9$ | $31{,}5$ | $33{,}1521$ | $-1{,}6521$ | $1{,}7930$ | $2{,}7295$ |
-| $10$ | $34{,}5$ | $34{,}3129$ | $0{,}1871$ | $3{,}3833$ | $0{,}0350$ |
-| $11$ | $37{,}5$ | $35{,}4738$ | $2{,}0262$ | $3{,}3833$ | $4{,}1055$ |
-| $12$ | $40{,}0$ | $36{,}6346$ | $3{,}3654$ | $1{,}7930$ | $11{,}3259$ |
-| **Jumlah** |  |  |  | $14{,}9087$ | $45{,}5507$ |
-
-(Jumlah pada tabel dihitung dari nilai sebelum pembulatan tampilan.) Statistiknya adalah:
-
-$$D = \frac{14{,}9087}{45{,}5507} = 0{,}3273.$$
-
-**Tafsir pola.** Nilai $D = 0{,}3273$ berada sangat jauh di bawah 2, dan gambar residual berurutan waktu pada panel bawah memperlihatkan sebabnya: residual positif beruntun pada bulan 1–4, negatif beruntun pada bulan 5–9, lalu positif lagi pada bulan 10–12. Residual yang berurutan sangat mirip satu sama lain sehingga selisih berurutannya kecil, persis pola autokorelasi positif. Keputusan formal untuk adaptasi ini memerlukan $d_L$ dan $d_U$ tabel Durbin–Watson untuk $n = 12$ dan $k = 1$, yang tidak tercantum pada ekstrak slide sumber, sehingga halaman ini tidak mengklaim batas tabel untuk adaptasi; keputusan formal yang terverifikasi penuh adalah keputusan contoh sumber pada Langkah 1.
-
-**Jawaban akhir.** Statistik Durbin–Watson contoh sumber adalah $\mathbf{1{,}0049}$, yang berada di bawah $d_L = 1{,}29$ sehingga $H_0$ ditolak: terdapat autokorelasi positif yang signifikan dan model linear penjualan itu tidak tepat dipakai untuk prediksi sebelum autokorelasinya ditangani. Adaptasi 12 bulan memberi $D = 0{,}3273$ dengan pola residual bertanda sama beruntun yang memperlihatkan mekanisme autokorelasi positif langkah demi langkah.
+Angka ini sama dengan *Standard Error* $41{,}33032$ pada keluaran Excel dan dengan akar kuadrat tengah residual pada tabel ANOVA-nya. **Tafsir relatifnya** (slide 34): jarak khas harga nyata dari garis adalah sekitar \$41.330. Terhadap harga rataan $286{,}5$ ribu dolar, jarak khas itu adalah $41{,}3303 / 286{,}5 \approx 14{,}4\%$ dari harga rataan, dan terhadap rentang harga 199–405 ribu dolar, pita $\pm S_e$ mencakup 6 dari 10 residual, sedangkan kesepuluh residual berada di dalam pita $\pm 2S_e$ (gambar residualnya ada pada subbab 13.3). Residual terbesar adalah rumah 9 sebesar $+64{,}3326$ ribu dolar (sekitar $1{,}56 S_e$ di atas garis) dan rumah 6 sebesar $-49{,}3883$ ribu dolar (sekitar $1{,}19 S_e$ di bawah garis). Jadi garis luas rumah memberi tebakan rataan yang berguna, tetapi harga satu rumah tertentu tetap dapat menyimpang puluhan ribu dolar dari garisnya.
 
 </Langkah>
 </Contoh>
@@ -460,28 +349,6 @@ $$D = \frac{14{,}9087}{45{,}5507} = 0{,}3273.$$
 
 </Benar>
 
-<Salah>
-
-**Membaca plot residual terbalik.** Menyimpulkan "residual menyebar acak, jadi hubungan ini tidak linear" atau "residual membentuk corong, jadi ragamnya sama".
-
-</Salah>
-<Benar>
-
-**Sebaran acak di sekitar nol adalah pola yang diharapkan.** Residual yang menyebar tanpa pola di sekitar garis nol mendukung linearitas dan ragam yang kira-kira konstan. Yang menandakan pelanggaran adalah pola sistematisnya: lengkungan (positif di kedua ujung, negatif di tengah, atau sebaliknya) untuk linearitas, dan pita yang melebar atau menyempit membentuk corong untuk ragam sama. Bacalah polanya, bukan sekadar ada-tidaknya titik di atas dan di bawah nol, karena residual garis OLS memang selalu berada di kedua sisi nol dan berjumlah nol.
-
-</Benar>
-
-<Salah>
-
-**Memakai Durbin–Watson pada data bukan runtut waktu, atau membaca $D$ dekat 2 sebagai bukti pasti bebas autokorelasi.** Mengurutkan 10 rumah menurut luas lalu menghitung $D$, atau menulis "$D = 1{,}9$ dekat 2, jadi residual terbukti independen" tanpa melihat tabel.
-
-</Salah>
-<Benar>
-
-**$D$ hanya untuk urutan waktu, dan keputusannya melalui zona $d_L$ dan $d_U$.** Autokorelasi adalah korelasi residual dari waktu ke waktu; urutan luas rumah bukan urutan pengamatan, sehingga $D$ pada urutan itu tidak menguji apa pun. Untuk data runtut waktu pun, $D$ tidak diputuskan dengan kedekatannya pada 2 semata: bandingkan dengan $d_L$ dan $d_U$ untuk $n$ dan $k$ yang sesuai, dan nyatakan tak tentu bila $D$ jatuh di zona antara keduanya. Gagal menolak $H_0$ berarti tidak ada bukti autokorelasi yang cukup, bukan bukti bahwa residual pasti bebas.
-
-</Benar>
-
 </KesalahanUmum>
 
 ## Ringkasan
@@ -491,8 +358,8 @@ $$D = \frac{14{,}9087}{45{,}5507} = 0{,}3273.$$
 - **Partisi variasi:** $(Y_i - \bar{y}) = (\hat{y}_i - \bar{y}) + (Y_i - \hat{y}_i)$ menghasilkan $SST = SSR + SSE$ dengan $SST = \sum (Y_i - \bar{y})^2$, $SSR = \sum (\hat{y}_i - \bar{y})^2$, dan $SSE = \sum e_i^2$. Identitas penjumlahannya adalah cek hitungan yang wajib dilakukan; pada data rumah $32.600{,}5000 = 18.934{,}9348 + 13.665{,}5652$.
 - **Koefisien determinasi:** $r^2 = SSR/SST = 1 - SSE/SST$ adalah pecahan variasi $Y$ yang dijelaskan $X$, selalu pada $0 \le r^2 \le 1$; $r^2 = 1$ berarti semua titik tepat pada garis dan $r^2 = 0$ berarti garis terbaiknya mendatar. Korelasi $r$ adalah akar $r^2$ bertanda sama dengan $b_1$ (rumah: $r^2 = 0{,}5808$, $r = 0{,}7621$); penulisan "$r^2 = -1$" pada slide 28 adalah kekeliruan notasi sumber untuk $r = -1$. $r^2$ tidak membuktikan sebab-akibat atau kebenaran bentuk linear.
 - **Galat baku estimasi:** $S_e = \sqrt{SSE/(n-2)}$ adalah jarak khas $Y$ dari garis dalam satuan $Y$ (rumah: $41{,}3303$ ribu dolar, sekitar 14,4% dari harga rataan), selalu dinilai relatif terhadap skala $Y$ dan sama dengan akar kuadrat tengah residual pada tabel ANOVA Excel. $r^2$ menjawab "berapa persen", $S_e$ menjawab "berapa satuan $Y$"; laporan kecocokan menyebut keduanya.
-- **Asumsi LINE dan residual:** Linearitas, independensi galat, normalitas galat, dan ragam sama diperiksa lewat residual $e_i$: lengkungan sistematis melawan sebaran acak untuk linearitas, corong melawan pita tetap untuk ragam sama, histogram dan plot peluang untuk normalitas, dan urutan waktu untuk independensi. Dengan sampel kecil, kesimpulan yang jujur adalah "tidak tampak pelanggaran kasar", bukan bukti asumsi terpenuhi.
-- **Durbin–Watson:** $D = \sum_{t=2}^{n} (e_t - e_{t-1})^2 / \sum e_t^2$ pada $0 \le D \le 4$ menguji autokorelasi residual runtut waktu; $D$ dekat 2 sejalan dengan $H_0$, jauh di bawah 2 menandakan autokorelasi positif, jauh di atas 2 menandakan autokorelasi negatif, dan keputusan formalnya melalui zona $d_L$ dan $d_U$ termasuk zona tak tentu. Contoh sumber $n = 25$, $k = 1$ memberi $D = 1{,}0049 < d_L = 1{,}29$, sehingga $H_0$ ditolak. Inferensi slope dan korelasi adalah cakupan subbab berikutnya.
+
+- **Tag posisi bab: Fokus Utama UAS.**
 
 </Ringkasan>
 
@@ -505,3 +372,76 @@ $$D = \frac{14{,}9087}{45{,}5507} = 0{,}3273.$$
 ## Latihan
 
 <Latihan bab="13-regresi-linear-sederhana" subbab="variasi-determinasi-dan-diagnostik" />
+
+<Contoh judul="Bagian I · Dua penggaris kecocokan: kenapa r kuadrat dan Se harus dilaporkan bersama" tingkat="ujian" id="ex-msp-13-02-004" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Garis harga rumah dari subbab ini memberi $r^2 = 0{,}5808$ dan $S_e = 41{,}3303$ ribu dolar.
+
+**Ditanya.** Jelaskan kenapa kedua angka itu mengukur kecocokan dari sisi yang berbeda, dan apa yang hilang bila laporan hanya menyebut salah satunya!
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Kuncinya adalah satuan dan skala. $r^2$ adalah pecahan tanpa satuan: ia membandingkan variasi yang dijelaskan garis dengan variasi total pada data yang sama, sehingga ia tidak memberi tahu seberapa besar kesalahan garisnya dalam satuan praktis. $S_e$ adalah jarak dalam satuan $Y$: ia memberi tahu kesalahan khasnya, tetapi tanpa pembanding skala ia tidak memberi tahu apakah jarak itu besar atau kecil secara relatif. Keduanya bersama-sama menjawab "berapa persen" dan "berapa ribu dolar".
+
+</Langkah>
+<Langkah judul="Jawab · Pecahan relatif melawan jarak mutlak">
+
+$r^2 = 0{,}5808$ berarti 58,08% variasi harga rumah sejalan dengan variasi luasnya. Angka ini relatif: seandainya semua harga rumah dikalikan sepuluh (satuan berubah), $r^2$ tetap 0,5808, karena pembilang dan penyebutnya sama-sama membesar. Ia juga tidak memberi tahu apakah garisnya cukup tepat untuk dipakai menebak: garis dapat menjelaskan pecahan variasi yang besar tetapi tetap menyisakan kesalahan khas yang besar dalam dolar bila variasi total harganya memang besar.
+
+$S_e = 41{,}3303$ ribu dolar menjawab sisi yang lain: harga nyata khasnya berjarak sekitar \$41.330 dari garis, atau sekitar 14,4% dari harga rataan 286,5 ribu dolar. Angka ini mutlak dan bersatuan, sehingga ia langsung dapat dinilai secara praktis — agen real estat dapat membandingkannya dengan harga rumah yang sedang ditebak. Tetapi $S_e$ sendirian tidak memberi tahu pecahan variasi yang dijelaskan: $S_e$ yang sama pada data berharga jutaan dolar akan terasa sangat kecil, sedangkan pada data berharga puluhan ribu dolar akan terasa sangat besar.
+
+Bila hanya $r^2$ yang dilaporkan, pembaca tahu garisnya menjelaskan 58% variasi tetapi tidak tahu bahwa tebakan satu rumah masih dapat meleset puluhan ribu dolar. Bila hanya $S_e$ yang dilaporkan, pembaca tahu jarak khasnya tetapi tidak tahu apakah luas memang menjelaskan sebagian besar variasi harga atau hanya sebagian kecilnya. Laporan kecocokan yang lengkap karena itu menyebut keduanya, persis seperti keluaran Excel yang memuat *R Square* dan *Standard Error* berdampingan — dan keduanya tetap tidak membuktikan sebab-akibat atau kebenaran bentuk linear, yang diperiksa lewat residual pada subbab berikutnya.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian II · Studi kasus pelatihan karyawan: partisi variasi, r kuadrat, dan Se" tingkat="ujian" id="ex-msp-13-02-005" hasil="0.9670">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Sebuah perusahaan mencatat jam pelatihan $X$ (jam) dan skor produktivitas $Y$ (poin) untuk 6 karyawan: $X$: $2, 4, 6, 8, 10, 12$; $Y$: $10, 15, 16, 22, 23, 29$.
+
+**Ditanya.** Hitung garis OLS-nya, pecah variasinya menjadi $SST = SSR + SSE$, lalu tentukan $r^2$ dan $S_e$ beserta tafsirnya!
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Hitung dulu garisnya dari $S_{xx}$ dan $S_{xy}$, lalu nilai dugaan dan residual tiap karyawan. Dari residual diperoleh $SSE$, dari nilai dugaan diperoleh $SSR$, dan dari simpangan $Y$ terhadap rataannya diperoleh $SST$; identitas $SST = SSR + SSE$ menjadi cek sebelum $r^2 = SSR/SST$ dan $S_e = \sqrt{SSE/(n-2)}$ dihitung.
+
+</Langkah>
+<Langkah judul="Jawab · Garis, partisi, lalu dua penggaris kecocokan">
+
+**Langkah 1 — Garis OLS.** Rataannya adalah $\bar{x} = 42/6 = 7$ dan $\bar{y} = 115/6 = 19{,}1667$. Jumlah kuadratnya adalah $S_{xx} = 25 + 9 + 1 + 1 + 9 + 25 = 70$ dan $S_{xy} = 45{,}8333 + 12{,}5 + 3{,}1667 + 2{,}8333 + 11{,}5 + 49{,}1667 = 125$, sehingga:
+
+$$
+b_1 = \frac{125}{70} = 1{,}7857, \qquad b_0 = 19{,}1667 - 1{,}7857 \times 7 = 19{,}1667 - 12{,}5 = 6{,}6667.
+$$
+
+Persamaan dugaannya adalah $\hat{y} = 6{,}6667 + 1{,}7857x$, dengan nilai dugaan $10{,}2381$; $13{,}8095$; $17{,}3810$; $20{,}9524$; $24{,}5238$; dan $28{,}0952$, serta residual $-0{,}2381$; $1{,}1905$; $-1{,}3810$; $1{,}0476$; $-1{,}5238$; dan $0{,}9048$ (berjumlah nol, sesuai sifat OLS).
+
+**Langkah 2 — Partisi variasi.**
+
+$$
+\begin{aligned}
+SST &= \sum (Y_i - \bar{y})^2 = 230{,}8333, \\
+SSR &= \sum (\hat{y}_i - \bar{y})^2 = 223{,}2143, \\
+SSE &= \sum e_i^2 = 7{,}6190.
+\end{aligned}
+$$
+
+**Cek identitas.** $SSR + SSE = 223{,}2143 + 7{,}6190 = 230{,}8333 = SST$ ✓.
+
+**Langkah 3 — $r^2$ dan $S_e$.**
+
+$$
+\begin{aligned}
+r^2 &= \frac{SSR}{SST} = \frac{223{,}2143}{230{,}8333} = \boxed{0{,}9670}, \\
+S_e &= \sqrt{\frac{7{,}6190}{6-2}} = \sqrt{1{,}9048} = 1{,}3801 \text{ poin}.
+\end{aligned}
+$$
+
+**Kesimpulan.** Sebanyak 96,70% variasi skor produktivitas sejalan dengan variasi jam pelatihan melalui garis, dan jarak khas skor nyata dari garis adalah sekitar 1,38 poin — kecil terhadap skor yang berkisar 10–29 poin. Kedua angka itu adalah pernyataan tentang kecocokan pada enam karyawan ini, bukan bukti bahwa menambah jam pelatihan pasti menaikkan skor seseorang: data ini pengamatan, dan karyawan yang berlatih lebih lama bisa saja berbeda sejak awal.
+
+</Langkah>
+</Contoh>

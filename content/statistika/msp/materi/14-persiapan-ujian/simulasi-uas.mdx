@@ -1,0 +1,227 @@
+---
+title: "Simulasi UAS MSP (20 soal Bab 7–13)"
+description: "Paket simulasi Ujian Akhir Semester MSP: 20 soal auto-verifiable mencakup Bab 7 (distribusi sampling dan TLP), Bab 8–10 (selang kepercayaan dan uji hipotesis satu/dua sampel termasuk proporsi pi dan chi-square), Bab 11 (ANOVA), dan Bab 13 (regresi linear sederhana satuan square feet), lengkap dengan pembahasan langkah demi langkah."
+matkul: msp
+bab: 14
+urutan: 3
+ujian: uas
+gratis: false
+sumber:
+  - "Subbab MSP Bab 7–13 pada portal ini (Levine dkk., Statistics for Managers Using Microsoft Excel, edisi ke-5, Pearson Prentice-Hall, 2008)"
+  - "docs/MSP_EXAM_BLUEPRINT.md §2 (fokus utama UAS: distribusi sampling dan CLT, estimasi interval, uji hipotesis 1 dan 2 populasi, chi-square/proporsi, ANOVA, regresi dan korelasi)"
+prasyarat: ["teorema-limit-pusat", "inferensi-slope-dan-korelasi"]
+estimasi_menit: 90
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah mengerjakan simulasi ini kamu dapat melakukan hal-hal berikut.
+
+- Mengukur kesiapanmu menghadapi UAS MSP pada cakupan Bab 7–13: distribusi sampling, selang kepercayaan, uji hipotesis satu dan dua sampel, chi-square, ANOVA, dan regresi.
+- Melatih refleks memilih uji yang tepat dari bunyi soal memakai pohon keputusan pada cheat sheet.
+- Mengidentifikasi titik macet pada jembatan Bab 6 → 7 → 8 → 9–10: dari kurva normal, ke rataan sampel, ke selang, lalu ke keputusan uji.
+
+</TujuanBelajar>
+
+## Prasyarat
+
+Simulasi ini mengasumsikan seluruh Bab 7–13 sudah dipelajari. Dua penanda ujungnya adalah [Teorema Limit Pusat](teorema-limit-pusat) sebagai fondasi inferensi dan [Inferensi slope dan korelasi](inferensi-slope-dan-korelasi) sebagai penutup regresi. Untuk peta rumus dan pohon keputusan memilih uji, buka [Cheat Sheet Rumus Final](cheat-sheet-rumus-final) sebelum mulai — lalu tutup saat mengerjakan, seperti ujian sesungguhnya.
+
+## Gambaran dan intuisi
+
+<Catatan judul="Peta bab">
+
+**Tag posisi bab: Fokus Utama UAS (simulasi)** — paket ini mencakup Bab 7 (Fondasi UAS: distribusi sampling dan CLT) serta Bab 8–13 (estimasi, uji hipotesis, chi-square, ANOVA, regresi *square feet*). Notasi proporsi populasi adalah $\pi$ di seluruh paket; satuan regresi adalah *square feet* (catatan salah ketik satuan slide 14 ada pada subbab 13.1).
+
+</Catatan>
+
+Bayangkan ini adalah gladi bersih UAS: 20 soal dalam 90 menit. Hampir semua soal inferensi pada dasarnya menanyakan hal yang sama dengan pakaian berbeda: seberapa jauh statistik sampel boleh menyimpang dari klaim populasi sebelum kita berhenti percaya pada klaim itu? Selang kepercayaan menjawabnya dengan rentang, uji hipotesis dengan keputusan, dan keduanya berdiri di atas galat baku yang sama. Bila kamu bisa melihat benang merah itu, soal-soal di paket ini akan terasa seperti satu soal yang diulang dengan data berbeda.
+
+<BahasaGampang judul="Satu galat baku, banyak pakaian">
+
+Galat baku $\sigma/\sqrt{n}$ (atau $\sqrt{\pi(1-\pi)/n}$ untuk proporsi) adalah penggarisnya. Selang mengukur $\pm$ beberapa penggaris dari $\bar{x}$; uji mengukur berapa penggaris jarak $\bar{x}$ dari klaim $H_0$. Kuasai penggarisnya, dan separuh paket ini selesai.
+
+</BahasaGampang>
+
+## Definisi formal
+
+<Definisi judul="Cakupan dan komposisi Simulasi UAS">
+
+Paket ini berisi **20 soal auto-verifiable** (pilihan ganda, benar-salah, dan isian numerik; tanpa uraian) dengan komposisi: Bab 7 distribusi sampling dan TLP (3 soal), Bab 8 selang kepercayaan dan ukuran sampel (4 soal), Bab 9 uji hipotesis satu sampel (4 soal), Bab 10 uji dua sampel dan chi-square (6 soal), Bab 11 ANOVA (1 soal), Bab 13 regresi (2 soal). Semua angka kunci diverifikasi skrip Python/SciPy pada `scripts/verify/msp/14_simulasi-uas.py`.
+
+</Definisi>
+
+## Rumus
+
+<Rumus judul="Rumus yang paling sering dipakai pada simulasi ini" latex={'\\sigma_{\\bar{x}} = \\frac{\\sigma}{\\sqrt{n}}, \\quad \\bar{x} \\pm Z \\frac{\\sigma}{\\sqrt{n}}, \\quad \\bar{x} \\pm t \\frac{S}{\\sqrt{n}}, \\quad Z = \\frac{p - \\pi_0}{\\sqrt{\\pi_0(1-\\pi_0)/n}}, \\quad \\chi^2 = \\sum \\frac{(O-E)^2}{E}, \\quad F = \\frac{MSB}{MSW}, \\quad \\hat{y} = b_0 + b_1 x'}>
+
+Tujuh rumus di atas menanggung sebagian besar soal hitungan paket ini. Penentu pemilihannya adalah pohon keputusan pada [Cheat Sheet Rumus Final](cheat-sheet-rumus-final): $\sigma$ diketahui atau tidak, satu atau dua sampel, berpasangan atau independen, rataan atau proporsi atau kategori.
+
+</Rumus>
+
+## Prosedur langkah demi langkah
+
+1. **Siapkan kondisi ujian:** 90 menit, tanpa membuka materi; kalkulator serta Tabel Z, t, F, dan chi-square boleh, seperti ujian dosen.
+2. **Untuk tiap soal, jalankan pohon keputusan dulu:** apa yang dibandingkan, berapa kelompok, berpasangan atau tidak, $\sigma$ diketahui atau tidak, arah hipotesisnya.
+3. **Tulis galat baku sebelum statistik uji:** hampir semua kesalahan inferensi berawal dari penyebut yang salah (lupa $\sqrt{n}$, memakai $p$ padahal uji meminta $\pi_0$, atau mengurangkan ragam yang seharusnya dijumlahkan).
+4. **Keputusan ditulis dengan bahasa yang sah:** "menolak $H_0$" atau "gagal menolak $H_0$", lalu kesimpulan kontekstualnya — tidak pernah "menerima $H_0$".
+5. **Sesudah selesai,** kelompokkan kesalahanmu per bab dan ulangi subbab dengan kesalahan terbanyak.
+
+## Contoh soal
+
+<Contoh judul="Galat baku rataan sampel" tingkat="mudah" id="ex-msp-14-03-001" hasil="3">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Populasi dengan $\sigma = 30$, sampel $n = 100$.
+
+**Ditanya.** Galat baku rataan sampel.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Galat baku adalah simpangan baku populasi dibagi akar ukuran sampel.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Substitusikan σ dan n">
+
+$$
+\begin{aligned}
+\sigma_{\bar{x}} &= \frac{\sigma}{\sqrt{n}} = \frac{30}{\sqrt{100}} = \frac{30}{10} = \boxed{3} &&\text{(galat baku rataan)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Rataan 100 pengamatan sepuluh kali lebih stabil daripada satu pengamatan; angka 3 terhadap $\sigma = 30$ masuk akal.
+
+**Jawaban akhir.** $\sigma_{\bar{x}} = \boxed{3}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Batas bawah selang kepercayaan Z" tingkat="sedang" id="ex-msp-14-03-002" hasil="75.1">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** $\bar{x} = 80$, $\sigma = 20$ diketahui, $n = 64$, tingkat kepercayaan 95%.
+
+**Ditanya.** Batas bawah selang kepercayaan untuk $\mu$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+$\sigma$ diketahui berarti nilai kritis Z. Batas bawah adalah rataan sampel dikurangi margin $Z \times$ galat baku.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Galat baku dan margin">
+
+$$
+\begin{aligned}
+\sigma_{\bar{x}} &= \frac{20}{\sqrt{64}} = \frac{20}{8} = 2{,}5 &&\text{(galat baku)},\\
+\text{margin} &= 1{,}96 \times 2{,}5 = 4{,}9 &&\text{(} Z_{0{,}025} = 1{,}96 \text{ untuk 95\%)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Batas bawah">
+
+$$
+\begin{aligned}
+\text{batas bawah} &= 80 - 4{,}9 = \boxed{75{,}1} &&\text{(batas bawah SK 95\%)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** Selang lengkapnya $(75{,}1; 84{,}9)$ berpusat pada $\bar{x} = 80$, sebagaimana selang yang berpusat pada penduga titik harusnya.
+
+**Jawaban akhir.** Batas bawah $= \boxed{75{,}1}$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Statistik F ANOVA satu arah" tingkat="ujian" id="ex-msp-14-03-003" hasil="8">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** ANOVA satu arah menghasilkan kuadrat tengah antar-kelompok $MSB = 240$ dan kuadrat tengah dalam-kelompok $MSW = 30$.
+
+**Ditanya.** Statistik uji $F$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+$F$ ANOVA adalah rasio variasi antar-rataan kelompok terhadap variasi acak di dalam kelompok. Rasio jauh di atas 1 berarti rataan kelompok tidak semuanya sama.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Rasio kuadrat tengah">
+
+$$
+\begin{aligned}
+F &= \frac{MSB}{MSW} = \frac{240}{30} = \boxed{8} &&\text{(statistik uji ANOVA)}.
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan jawaban akhir">
+
+**Cek.** $F = 8$ jauh di atas nilai kritis F yang lazim (sekitar 3–4 untuk derajat bebas kecil), jadi keputusan yang diharapkan adalah menolak $H_0$ kesamaan rataan, lalu melanjutkan ke uji lanjut Tukey–Kramer.
+
+**Jawaban akhir.** $F = \boxed{8}$.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Galat baku uji proporsi memakai $p$ sampel.** Menghitung penyebut uji satu proporsi dengan $\sqrt{p(1-p)/n}$.
+
+</Salah>
+<Benar>
+
+**Uji memakai $\pi_0$, selang memakai $p$.** Di bawah $H_0$ proporsi populasi dianggap $\pi_0$, jadi galat baku uji memakai $\pi_0$. Selang kepercayaan tidak punya $H_0$, jadi memakai $p$. Menukar keduanya mengubah statistik uji dan batas selang.
+
+</Benar>
+
+<Salah>
+
+**Ragam selisih dikurangkan.** Menulis galat baku dua rataan sebagai $\sqrt{\sigma_1^2/n_1 - \sigma_2^2/n_2}$.
+
+</Salah>
+<Benar>
+
+**Ragam selisih dua peubah independen dijumlahkan.** $\text{Var}(\bar{x}_1 - \bar{x}_2) = \sigma_1^2/n_1 + \sigma_2^2/n_2$. Ketidakpastian kedua sampel menumpuk, bukan saling meniadakan.
+
+</Benar>
+
+<Salah>
+
+**Menyimpulkan "menerima $H_0$" atau menafsirkan nilai-$p$ sebagai peluang $H_0$ benar.** Keduanya mengubah keputusan statistik menjadi klaim kepastian yang tidak pernah diberikan uji.
+
+</Salah>
+<Benar>
+
+**Keputusan yang sah: menolak atau gagal menolak $H_0$.** Nilai-$p$ adalah peluang data seekstrem itu bila $H_0$ benar; gagal menolak berarti bukti belum cukup, bukan $H_0$ terbukti.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+- **Tag posisi bab: Fokus Utama UAS (simulasi)** — 20 soal Bab 7–13 mengikuti fokus UAS pada blueprint.
+- **Satu penggaris untuk semua inferensi:** galat baku $\sigma/\sqrt{n}$ atau $\sqrt{\pi(1-\pi)/n}$; selang dan uji hanya berbeda cara membacanya.
+- **Pohon keputusan menentukan keluarga uji** sebelum angka apa pun dihitung: kategori → chi-square, ragam → F, 3+ rataan → ANOVA, $\sigma$ diketahui → Z, tidak → t.
+- **Satuan regresi adalah *square feet***, dan slope dibaca sebagai perubahan rataan $Y$ per satu *square foot*, bukan sebab-akibat.
+
+## Latihan
+
+<Latihan bab="14-persiapan-ujian" subbab="simulasi-uas" />
+
+Kerjakan 20 soal berikut dalam 90 menit tanpa membuka materi. Pembahasan langkah demi langkah tersedia pada tiap soal sesudah kamu menjawab.

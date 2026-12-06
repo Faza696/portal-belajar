@@ -1,0 +1,407 @@
+---
+title: "Distribusi Proporsi Sampel"
+description: "Menghitung galat baku proporsi sampel σ_p = √(π(1−π)/n) dan peluang proporsi sampel dengan aproksimasi normal, mengikuti contoh Proposition A dari deck."
+matkul: msp
+bab: 7
+urutan: 4
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Chapter 7 (1)_merged.pdf hlm. 32–37, Statistics for Managers Using Microsoft Excel, edisi ke-5 (Pearson Prentice-Hall, 2008)"
+  - "Chapter07.ppt slide 32–37"
+  - "docs/MSP_EXAM_BLUEPRINT.md §2.2–2.3 (distribusi sampling sebagai fondasi inferensi UAS)"
+prasyarat: ["teorema-limit-pusat", "kombinasi-dan-binomial"]
+estimasi_menit: 45
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah halaman ini kamu bisa melakukan hal-hal berikut.
+
+- Membedakan proporsi populasi $\pi$ dari proporsi sampel $p = X/n$ dan menyebutkan rentangnya (hlm. 32).
+- Menjelaskan kenapa banyaknya "sukses" dalam sampel mengikuti sebaran binomial dan apa akibatnya bagi distribusi $p$ (hlm. 32).
+- Menghitung galat baku proporsi $\sigma_p = \sqrt{\pi(1-\pi)/n}$ dan nilai $Z = (p - \pi)/\sigma_p$ (hlm. 33).
+- Menghitung peluang proporsi sampel dengan aproksimasi normal, termasuk memeriksa syarat pemakaiannya (hlm. 34–36).
+
+</TujuanBelajar>
+
+<Catatan judul="Peta Bab 7 dan posisi bab (Chapter 7 hlm. 32–37)">
+
+Tiga subbab sebelumnya membahas rataan sampel. Halaman ini adalah padanannya untuk data kategorik: yang dirata-ratakan bukan lagi nilai numerik, melainkan indikator "punya karakteristik atau tidak" — dan rata-rata indikator itu adalah proporsi. Deck menutup bab dengan ringkasan (hlm. 37): jenis sampel, kelayakan dan kesalahan survei, distribusi sampling, distribusi rataan (populasi normal dan teorema limit pusat), distribusi proporsi, dan perhitungan peluang dari distribusi sampling.
+
+**Tag posisi bab: Fondasi Wajib UAS.** Sesuai `docs/MSP_EXAM_BLUEPRINT.md` §2.2–2.3, distribusi proporsi sampel adalah fondasi langsung selang kepercayaan proporsi (Bab 8), uji satu proporsi (Bab 9), dan uji dua proporsi (Bab 10) di UAS — semua memakai $\sigma_p$ dan nilai $Z$ dari halaman ini.
+
+Catatan notasi terkunci: proporsi populasi ditulis $\pi$ dan proporsi sampel ditulis $p$, mengikuti deck dan konvensi Levine. Beberapa teks lain menulis proporsi sampel sebagai $\hat p$; itu hanya jembatan baca — rumus di portal ini selalu memakai $p$ untuk sampel dan $\pi$ untuk populasi. (Huruf $p$ pada Bab 5 adalah peluang sukses binomial, konteks yang berbeda.)
+
+</Catatan>
+
+## Prasyarat
+
+Pelajari [Teorema limit pusat](teorema-limit-pusat) dan [Kombinasi dan binomial](../05-sebaran-diskret/kombinasi-dan-binomial) terlebih dahulu.
+
+Ingat: dari 5.3 kamu membawa sebaran binomial — banyaknya sukses $X$ dalam $n$ percobaan bebas berpeluang sukses $\pi$ mempunyai $E(X) = n\pi$ dan $\operatorname{Var}(X) = n\pi(1-\pi)$. Dari 7.3 kamu membawa gagasan bahwa rataan sampel mendekati normal untuk $n$ besar. Proporsi sampel adalah rataan dari indikator 0/1, jadi kedua bekal itu bertemu persis di halaman ini.
+
+## Gambaran dan intuisi
+
+Sebuah jajak pendapat menyatakan 40% pemilih mendukung Proposition A (contoh deck, hlm. 34). Angka 40% itu bukan hasil menghitung semua pemilih — itu proporsi dari sebuah sampel. Pertanyaan yang dijawab halaman ini: kalau proporsi populasi sebenarnya memang $\pi = 0{,}4$ dan kita mengambil sampel 200 pemilih, seberapa besar peluang proporsi sampelnya jatuh di antara $0{,}40$ dan $0{,}45$? Jawabannya membutuhkan distribusi dari $p$ — sama seperti 7.2 membutuhkan distribusi dari $\bar X$.
+
+Kunci intuisi: proporsi sampel adalah rataan. Beri nilai 1 untuk pemilih pendukung dan 0 untuk bukan pendukung; rata-rata 200 nilai itu persis $p$. Karena itu semua yang kamu pelajari tentang rataan sampel berlaku — hanya saja ragam satu indikator 0/1 adalah $\pi(1-\pi)$, sehingga galat bakunya menjadi $\sqrt{\pi(1-\pi)/n}$.
+
+<BahasaGampang judul="p itu rataan yang menyamar">
+
+$p = X/n$ terlihat seperti pecahan biasa, tetapi $X$ adalah jumlah $n$ indikator 0/1, jadi $p$ adalah rata-rata indikator-indikator itu. Akibatnya $p$ berpusat di $\pi$ (rata-rata indikator populasi) dan menyebar dengan galat baku $\sqrt{\pi(1-\pi)/n}$ — persis pola $\bar X$ dengan $\sigma$ diganti $\sqrt{\pi(1-\pi)}$. Satu hal yang khas: galat baku proporsi bergantung pada $\pi$ itu sendiri, dan paling besar ketika $\pi = 0{,}5$.
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Dalam sampel 200 pemilih, 86 orang mendukung Proposition A. Berapa p, dan apakah p bisa bernilai 1,2?" jawaban="p = 86/200 = 0,43. Tidak bisa: proporsi sampel selalu memenuhi 0 ≤ p ≤ 1 (hlm. 32), karena X tidak mungkin melebihi n." judul="Cek cepat sebelum masuk definisi" />
+
+## Definisi formal
+
+<Definisi judul="Proporsi populasi dan proporsi sampel (hlm. 32)">
+
+Proporsi populasi yang mempunyai suatu karakteristik dilambangkan $\pi$. Proporsi sampel $p$ memberikan penduga bagi $\pi$:
+
+$$p = \frac{X}{n} = \frac{\text{banyaknya item dalam sampel yang mempunyai karakteristik}}{\text{ukuran sampel}}.$$
+
+Selalu berlaku $0 \le p \le 1$. Banyaknya item berkarakteristik $X$ mengikuti sebaran binomial (dengan asumsi pengambilan dengan pengembalian dari populasi terbatas, atau tanpa pengembalian dari populasi tak hingga), sehingga distribusi $p$ adalah distribusi binomial yang diskalakan dengan $1/n$.
+
+</Definisi>
+
+<KamusSimbol judul="Kamus simbol subbab ini">
+
+| Simbol | Arti | Contoh pada halaman ini |
+| --- | --- | --- |
+| $\pi$ | Proporsi populasi yang berkarakteristik | $\pi = 0{,}4$ pendukung Proposition A |
+| $X$ | Banyaknya item berkarakteristik dalam sampel | $X$ dari $n = 200$ pemilih |
+| $p = X/n$ | Proporsi sampel (penduga $\pi$) | $p$ di antara $0{,}40$ dan $0{,}45$ |
+| $\sigma_p$ | Galat baku proporsi $\sqrt{\pi(1-\pi)/n}$ | $0{,}0346$ untuk $\pi = 0{,}4$, $n = 200$ |
+| $Z$ | Nilai baku proporsi sampel $(p-\pi)/\sigma_p$ | $Z = 1{,}44$ untuk $p = 0{,}45$ |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Galat baku dan nilai Z proporsi (hlm. 33)" latex={'\\sigma_p = \\sqrt{\\frac{\\pi(1-\\pi)}{n}}, \\quad Z = \\frac{p - \\pi}{\\sigma_p}'}>
+
+$$
+\sigma_p = \sqrt{\frac{\pi(1-\pi)}{n}},
+\qquad
+Z = \frac{p - \pi}{\sigma_p}.
+$$
+
+**Cara membaca rumus ini.** Pembilang di dalam akar, $\pi(1-\pi)$, adalah ragam satu indikator 0/1: indikator bernilai 1 dengan peluang $\pi$ dan 0 dengan peluang $1-\pi$, sehingga ragamnya $\pi - \pi^2 = \pi(1-\pi)$. Membaginya dengan $n$ adalah pola rataan sampel dari 7.2 (ragam rataan = ragam individu dibagi $n$), dan akarnya mengubah ragam menjadi simpangan baku. Bentuk $\pi(1-\pi)$ mencapai maksimum $0{,}25$ pada $\pi = 0{,}5$ dan menyusut ke nol di kedua ujung — populasi yang hampir seragam (semua mendukung atau semua menolak) menghasilkan proporsi sampel yang hampir tidak bervariasi, sedangkan populasi yang terbelah rata adalah yang paling sulit diduga. Nilai $Z$ mengukur jarak proporsi sampel dari $\pi$ dalam satuan galat baku, persis seperti $Z$ rataan di 7.2.
+
+**Syarat berlaku.** Distribusi eksak $p$ adalah binomial (hlm. 32); aproksimasi normalnya dipakai deck untuk menghitung peluang (hlm. 34–36) dan bekerja baik bila banyaknya sukses dan gagal yang diharapkan tidak terlalu kecil — aturan praktis yang menyertainya adalah $n\pi \ge 5$ dan $n(1-\pi) \ge 5$. Bila syarat itu gagal (misalnya $\pi$ sangat kecil dengan $n$ sedang), hitung peluangnya langsung dari binomial seperti di 5.3.
+
+</Rumus>
+
+<KapanDipakai judul="Sinyal kata kunci di soal">
+
+- Frasa **"proporsi populasi"** atau **"persentase sebenarnya"** menunjuk $\pi$; frasa **"proporsi sampel"** atau **"dari sampel diperoleh ..."** menunjuk $p$.
+- Pertanyaan **"peluang proporsi sampel di antara ... dan ..."** menunjuk aproksimasi normal: hitung $\sigma_p$, standardisasi kedua batas, lalu selisih luas kumulatif.
+- Bila $n\pi$ atau $n(1-\pi)$ kurang dari 5, tinggalkan aproksimasi normal dan pakai binomial eksak dari 5.3.
+- Pertanyaan **"berapa galat baku proporsi"** hanya menuntut $\sqrt{\pi(1-\pi)/n}$ — jangan tertukar dengan $\sqrt{p(1-p)/n}$; versi dengan $p$ adalah galat baku *terduga* untuk selang kepercayaan (Bab 8), sedangkan di halaman ini $\pi$ diketahui.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+1. **Tulis $\pi$ dan $n$, lalu periksa syarat aproksimasi:** $n\pi \ge 5$ dan $n(1-\pi) \ge 5$. Kenapa: aproksimasi normal untuk $p$ adalah pendekatan terhadap binomial; pada ekor yang terlalu tipis pendekatannya buruk.
+2. **Hitung galat baku** $\sigma_p = \sqrt{\pi(1-\pi)/n}$ dengan presisi penuh. Kenapa: semua batas proporsi akan diukur dengan penggaris ini; membulatkannya terlalu awal menggeser $Z$.
+3. **Standardisasi setiap batas** $p$ dengan $Z = (p - \pi)/\sigma_p$. Kenapa: Tabel Z hanya mengenal skala baku, sama seperti pada rataan sampel.
+4. **Baca luas dari Tabel Z kumulatif** $\Phi(z) = P(Z \le z)$ dan manipulasi seperlunya: di antara dua batas adalah selisih dua luas kumulatif; ekor kanan adalah $1 - \Phi(z)$; ekor kiri memakai simetri. Kenapa: deck membaca luas kumulatif lalu menguranginya dengan $0{,}5$ untuk luas dari pusat (hlm. 36) — manipulasi yang sama seperti di 6.1.
+5. **Cek kewajaran:** peluang harus di antara 0 dan 1, dan batas yang lebih jauh dari $\pi$ dalam satuan galat baku harus memberi ekor yang lebih kecil. Kenapa: cek ini menangkap kesalahan tertukarnya $\pi$ dan $p$ yang paling sering terjadi.
+
+<Gambar src="/materi-berbayar/msp/proporsi-sampel-aproksimasi-normal.png" alt="Batang binomial untuk n=200 dan pi=0,4 pada skala proporsi, ditindih kurva normal dengan arsiran antara 0,40 dan 0,45 seluas 0,4251." width={1440} height={672} caption="Distribusi eksak $p$ adalah binomial yang diskalakan (batang biru); kurva normal $N(\pi, \sigma_p)$ menempel rapat padanya untuk $n = 200$, $\pi = 0{,}4$ (hlm. 34–36)." />
+
+## Contoh soal
+
+<Contoh judul="Galat baku proporsi Proposition A (contoh deck)" tingkat="mudah" id="ex-msp-07-04-001" hasil="0.0346">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Proporsi sebenarnya pemilih yang mendukung Proposition A adalah $\pi = 0{,}4$, dan sampel berukuran $n = 200$ (hlm. 34).
+
+**Ditanya.** Galat baku proporsi sampelnya.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Langsung ke rumus galat baku proporsi (hlm. 33): yang dibutuhkan hanya $\pi$ dan $n$. Jaga presisi penuh sampai langkah terakhir karena angka ini akan dipakai lagi sebagai penyebut $Z$ pada contoh berikutnya.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Substitusi dan hitung">
+
+$$
+\begin{aligned}
+\sigma_p &= \sqrt{\frac{\pi(1-\pi)}{n}} &&\text{(rumus galat baku proporsi)}\\
+&= \sqrt{\frac{0{,}4(1-0{,}4)}{200}} &&\text{(substitusi)}\\
+&= \sqrt{\frac{0{,}24}{200}} &&\text{(perkalian di pembilang)}\\
+&= \sqrt{0{,}0012} &&\text{(pembagian)}\\
+&\approx \boxed{0{,}0346}. &&\text{(akar kuadrat, dibulatkan 4 desimal)}
+\end{aligned}
+$$
+
+Deck menulis nilai yang sama sebagai $0{,}03464$ (hlm. 35).
+
+</Langkah>
+<Langkah judul="Cek">
+
+Galat baku $0{,}0346$ berarti proporsi sampel dari 200 pemilih lazim menyimpang sekitar $3{,}5$ poin persentase dari $0{,}40$. Angka ini masuk akal: simpangan baku satu indikator adalah $\sqrt{0{,}24} \approx 0{,}49$, dan merata-ratakan 200 indikator membaginya dengan $\sqrt{200} \approx 14{,}14$ menjadi $0{,}49/14{,}14 \approx 0{,}0346$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Peluang proporsi sampel antara 0,40 dan 0,45 (contoh deck)" tingkat="sedang" id="ex-msp-07-04-002" hasil="0.4251">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** $\pi = 0{,}4$ dan $n = 200$ seperti contoh sebelumnya (hlm. 34), dengan $\sigma_p = 0{,}03464$.
+
+**Ditanya.** $P(0{,}40 \le p \le 0{,}45)$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Syarat aproksimasi terpenuhi jauh ($n\pi = 80$ dan $n(1-\pi) = 120$), jadi pakai aproksimasi normal seperti deck: standardisasi kedua batas, lalu baca luas kumulatifnya. Batas bawah persis di pusat $\pi$, sehingga luasnya adalah luas dari $0$ sampai $Z$ batas atas — deck menghitungnya sebagai $P(Z \le 1{,}44) - 0{,}5$ (hlm. 36).
+
+</Langkah>
+<Langkah judul="Langkah 1 · Standardisasi kedua batas (hlm. 35)">
+
+$$
+\begin{aligned}
+Z_{\text{bawah}} &= \frac{0{,}40 - 0{,}40}{0{,}03464} = 0, &&\text{(batas bawah persis di pusat)}\\[4pt]
+Z_{\text{atas}} &= \frac{0{,}45 - 0{,}40}{0{,}03464} &&\text{(substitusi)}\\
+&= \frac{0{,}05}{0{,}03464} &&\text{(pengurangan)}\\
+&\approx 1{,}44. &&\text{(pembagian; nilai presisi 1,4434 dibaca 1,44 di tabel)}
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Baca luas dari tabel kumulatif (hlm. 36)">
+
+$$
+\begin{aligned}
+P(0{,}40 \le p \le 0{,}45) &\approx P(0 \le Z \le 1{,}44) &&\text{(aproksimasi normal)}\\
+&= P(Z \le 1{,}44) - 0{,}5 &&\text{(luas kumulatif dikurangi separuh kiri)}\\
+&= 0{,}9251 - 0{,}5 &&\text{(nilai Tabel Z kumulatif)}\\
+&= \boxed{0{,}4251}. &&\text{(pengurangan)}
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan interpretasi">
+
+Luas dari pusat sampai $1{,}44$ galat baku memang harus sedikit di bawah $0{,}5$ — hasil $0{,}4251$ masuk akal. Dengan fungsi kumulatif presisi penuh pada $Z = 1{,}4434$ diperoleh $0{,}4255$; selisih $0{,}0004$ semata-mata pembulatan tabel, dan sesuai standar proyek nilai tabel dosen yang dipakai. Interpretasinya: bila dukungan sebenarnya $40\%$, sekitar $42{,}5\%$ sampel berukuran 200 akan menghasilkan proporsi sampel antara $40\%$ dan $45\%$.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Peluang proporsi cacat melebihi ambang QC" tingkat="ujian" id="ex-msp-07-04-003" hasil="0.0228">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Proporsi cacat sebenarnya pada sebuah lini produksi adalah $\pi = 0{,}10$. QC mengambil sampel acak $n = 400$ unit.
+
+**Ditanya.** Peluang proporsi cacat sampel melebihi $0{,}13$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Periksa syarat aproksimasi lebih dulu ($n\pi = 40$, $n(1-\pi) = 360$, keduanya jauh di atas 5), lalu urutan baku: galat baku, standardisasi batas, ekor kanan sebagai komplemen.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Galat baku">
+
+$$
+\begin{aligned}
+\sigma_p &= \sqrt{\frac{\pi(1-\pi)}{n}} &&\text{(rumus galat baku proporsi)}\\
+&= \sqrt{\frac{0{,}10 \times 0{,}90}{400}} &&\text{(substitusi)}\\
+&= \sqrt{\frac{0{,}09}{400}} &&\text{(perkalian)}\\
+&= \sqrt{0{,}000225} &&\text{(pembagian)}\\
+&= 0{,}015. &&\text{(akar kuadrat)}
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Standardisasi batas 0,13">
+
+$$
+\begin{aligned}
+Z &= \frac{p - \pi}{\sigma_p} &&\text{(nilai Z proporsi)}\\
+&= \frac{0{,}13 - 0{,}10}{0{,}015} &&\text{(substitusi)}\\
+&= \frac{0{,}03}{0{,}015} &&\text{(pengurangan)}\\
+&= 2{,}00. &&\text{(pembagian)}
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 3 · Ekor kanan">
+
+$$
+\begin{aligned}
+P(p > 0{,}13) &\approx P(Z > 2{,}00) &&\text{(aproksimasi normal)}\\
+&= 1 - \Phi(2{,}00) &&\text{(komplemen luas kumulatif)}\\
+&= 1 - 0{,}9772 &&\text{(nilai Tabel Z kumulatif)}\\
+&= \boxed{0{,}0228}. &&\text{(pengurangan)}
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan interpretasi">
+
+Batas $0{,}13$ berjarak dua galat baku di atas $\pi = 0{,}10$, jadi ekornya sekitar $2{,}3\%$ — konsisten dengan aturan dua simpangan baku. Artinya, bila proporsi cacat sebenarnya memang $10\%$, hanya sekitar $2{,}28\%$ sampel 400 unit yang akan menunjukkan proporsi cacat di atas $13\%$; temuan seperti itu layak dicurigai sebagai pergeseran proses, bukan kebetulan sampling.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+<Salah>
+
+Menulis proporsi populasi sebagai $p$ dan proporsi sampel sebagai $\pi$ (atau memakai $\hat p$ dan $p_0$ gaya teks lain) di tengah hitungan.
+
+</Salah>
+<Benar>
+
+Notasi terkunci portal mengikuti deck: $\pi$ untuk populasi, $p$ untuk sampel (hlm. 32). Tertukar keduanya membalik tanda $Z$ dan merusak interpretasi.
+
+</Benar>
+<Salah>
+
+Memakai $\sqrt{p(1-p)/n}$ sebagai galat baku pada soal peluang proporsi sampel.
+
+</Salah>
+<Benar>
+
+Pada soal distribusi sampling, $\pi$ diketahui sehingga galat bakunya $\sqrt{\pi(1-\pi)/n}$ (hlm. 33). Versi dengan $p$ adalah galat baku terduga untuk selang kepercayaan (Bab 8), ketika $\pi$ justru tidak diketahui.
+
+</Benar>
+<Salah>
+
+Menghitung $Z$ proporsi dengan penyebut $\sqrt{\pi(1-\pi)}$ tanpa membagi $n$.
+
+</Salah>
+<Benar>
+
+$p$ adalah rataan $n$ indikator, jadi ragamnya $\pi(1-\pi)/n$ dan galat bakunya akar dari itu. Melupakan $n$ membuat $Z$ terlalu kecil dan peluangnya jauh meleset.
+
+</Benar>
+<Salah>
+
+Memakai aproksimasi normal untuk $\pi = 0{,}01$ dengan $n = 100$ karena "n-nya sudah besar".
+
+</Salah>
+<Benar>
+
+Yang menentukan adalah banyaknya sukses yang diharapkan: $n\pi = 1 < 5$, jadi distribusinya sangat menceng dan aproksimasi normal buruk. Hitung dengan binomial eksak dari 5.3.
+
+</Benar>
+<Salah>
+
+Membaca $P(0{,}40 \le p \le 0{,}45)$ langsung sebagai $\Phi(1{,}44) = 0{,}9251$.
+
+</Salah>
+<Benar>
+
+$\Phi(1{,}44)$ adalah luas dari $-\infty$ sampai $1{,}44$. Luas dari pusat sampai batas atas adalah $\Phi(1{,}44) - 0{,}5 = 0{,}4251$ (hlm. 36) — selalu cocokkan arsiran dengan jenis luas yang diberikan tabel.
+
+</Benar>
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- $\pi$ adalah proporsi populasi, $p = X/n$ proporsi sampel dengan $0 \le p \le 1$; $X$ berdistribusi binomial sehingga $p$ adalah binomial yang diskalakan (hlm. 32).
+- Galat baku proporsi $\sigma_p = \sqrt{\pi(1-\pi)/n}$ dan nilai $Z = (p-\pi)/\sigma_p$ (hlm. 33); $\sigma_p$ terbesar pada $\pi = 0{,}5$.
+- Peluang proporsi sampel dihitung dengan aproksimasi normal bila $n\pi \ge 5$ dan $n(1-\pi) \ge 5$; contoh deck: $\pi = 0{,}4$, $n = 200$ memberi $\sigma_p = 0{,}0346$ dan $P(0{,}40 \le p \le 0{,}45) = 0{,}4251$ (hlm. 34–36).
+- Bab 7 tuntas: metode sampling (7.1), distribusi rataan (7.2), teorema limit pusat (7.3), distribusi proporsi (7.4) — persis ringkasan bab pada hlm. 37.
+- **Tag posisi bab: Fondasi Wajib UAS** — $\sigma_p$ dan $Z$ proporsi di halaman ini dipakai lagi pada selang kepercayaan proporsi (Bab 8) dan uji proporsi (Bab 9–10).
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="07-penarikan-sampel" subbab="distribusi-proporsi-sampel" />
+
+Latihan berikut meniru gaya soal dosen menurut `docs/MSP_EXAM_BLUEPRINT.md`: **Bagian I** menguji alasan dan interpretasi bisnis (esai), **Bagian II** adalah studi kasus hitungan bertahap. Kerjakan dulu sendiri, lalu buka kunci pembahasannya.
+
+<Contoh judul="Bagian I · Kenapa galat baku proporsi terbesar pada π = 0,5" tingkat="ujian" id="ex-msp-07-04-004" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Galat baku proporsi adalah $\sigma_p = \sqrt{\pi(1-\pi)/n}$ (hlm. 33).
+
+**Ditanya.** Jelaskan kenapa $\sigma_p$ mencapai maksimum pada $\pi = 0{,}5$, dan apa artinya bagi perencanaan survei yang proporsi populasinya belum diketahui.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Jawab dari ragam satu indikator: $\pi(1-\pi)$ adalah hasil kali dua bilangan yang jumlahnya tetap 1, dan hasil kali seperti itu maksimum ketika keduanya sama. Lalu terjemahkan ke praktik: tanpa tahu $\pi$, rancangan paling aman memakai $\pi = 0{,}5$.
+
+</Langkah>
+<Langkah judul="Jawab · Populasi yang terbelah rata paling sulit diduga">
+
+Satu indikator 0/1 berragam $\pi(1-\pi)$. Karena kedua faktornya berjumlah tetap, $\pi + (1-\pi) = 1$, hasil kalinya maksimum ketika keduanya seimbang, yaitu $\pi = 0{,}5$ dengan nilai $0{,}25$. Intuisinya langsung terasa: bila hampir semua populasi berkarakteristik ($\pi$ dekat 1) atau hampir tidak ada ($\pi$ dekat 0), hampir setiap sampel akan menunjukkan proporsi yang sama — tidak banyak yang bisa bervariasi. Sebaliknya, populasi yang terbelah rata menghasilkan sampel yang paling tidak menentu: setiap pengambilan bisa condong ke sisi mana pun, sehingga proporsi sampelnya menyebar paling lebar.
+
+Bagi perencanaan survei, akibatnya praktis: $\sigma_p$ terbesar pada $\pi = 0{,}5$, jadi ukuran sampel yang dihitung dengan $\pi = 0{,}5$ adalah ukuran yang **paling konservatif** — cukup besar untuk $\pi$ berapa pun. Inilah alasan rumus ukuran sampel untuk proporsi di Bab 8 memakai $0{,}25$ sebagai nilai $\pi(1-\pi)$ bila tidak ada dugaan awal tentang $\pi$: perencana membayar dengan sampel yang lebih besar untuk menjamin ketelitian pada keadaan terburuk.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian II · Studi kasus konversi e-commerce" tingkat="ujian" id="ex-msp-07-04-005" hasil="0.0177, 0.0446">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Tingkat konversi historis sebuah toko daring adalah $\pi = 0{,}25$. Pada hari kampanye, $n = 600$ pengunjung diamati sebagai sampel acak. Petunjuk tabel terbatas: $\Phi(1{,}70) = 0{,}9554$.
+
+**Ditanya.** (a) Galat baku proporsi konversi sampel. (b) Peluang proporsi konversi sampel melebihi $0{,}28$ bila tingkat sebenarnya tetap $0{,}25$.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Periksa syarat aproksimasi ($n\pi = 150$, $n(1-\pi) = 450$), lalu urutan baku proporsi: galat baku, standardisasi batas $0{,}28$, ekor kanan sebagai komplemen. Nilai $Z$ presisi akan dibulatkan ke nilai tabel terdekat sesuai petunjuk.
+
+</Langkah>
+<Langkah judul="Langkah 1 · Galat baku">
+
+$$
+\begin{aligned}
+\sigma_p &= \sqrt{\frac{\pi(1-\pi)}{n}} &&\text{(rumus galat baku proporsi)}\\
+&= \sqrt{\frac{0{,}25 \times 0{,}75}{600}} &&\text{(substitusi)}\\
+&= \sqrt{\frac{0{,}1875}{600}} &&\text{(perkalian)}\\
+&= \sqrt{0{,}0003125} &&\text{(pembagian)}\\
+&\approx \boxed{0{,}0177}. &&\text{(akar kuadrat, dibulatkan 4 desimal)}
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 2 · Standardisasi batas 0,28">
+
+$$
+\begin{aligned}
+Z &= \frac{p - \pi}{\sigma_p} &&\text{(nilai Z proporsi)}\\
+&= \frac{0{,}28 - 0{,}25}{0{,}01768} &&\text{(substitusi, galat baku presisi penuh)}\\
+&= \frac{0{,}03}{0{,}01768} &&\text{(pengurangan)}\\
+&\approx 1{,}70. &&\text{(pembagian; nilai presisi 1,697 dibaca 1,70 di tabel)}
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Langkah 3 · Ekor kanan">
+
+$$
+\begin{aligned}
+P(p > 0{,}28) &\approx P(Z > 1{,}70) &&\text{(aproksimasi normal)}\\
+&= 1 - \Phi(1{,}70) &&\text{(komplemen luas kumulatif)}\\
+&= 1 - 0{,}9554 &&\text{(nilai tabel dari petunjuk)}\\
+&= \boxed{0{,}0446}. &&\text{(pengurangan)}
+\end{aligned}
+$$
+
+</Langkah>
+<Langkah judul="Cek dan interpretasi">
+
+Batas $0{,}28$ berjarak sekitar $1{,}7$ galat baku di atas $\pi = 0{,}25$, jadi ekornya sekitar $4{,}5\%$ — di antara ekor satu galat baku ($16\%$) dan dua galat baku ($2{,}3\%$), masuk akal. Dengan fungsi kumulatif presisi penuh diperoleh $0{,}0448$; selisihnya hanya pembulatan tabel. Interpretasi bisnisnya: bila konversi sebenarnya tidak berubah dari $25\%$, hanya sekitar $4{,}5\%$ hari dengan 600 pengunjung yang akan menunjukkan konversi sampel di atas $28\%$ — cukup jarang untuk membuat tim pemasaran bertanya apakah kampanyenya benar-benar bekerja, dan pertanyaan itu dijawab formal dengan uji proporsi di Bab 9.
+
+</Langkah>
+</Contoh>

@@ -37,13 +37,20 @@ def verify():
     df_1b = n_1b - 1
     t_crit_1b = round(float(t.ppf(1 - 0.01, df_1b)), 4)
 
+    # ex-msp-09-01-005: Bagian II studi kasus waktu layanan (right-tail Z test, alpha=0.05)
+    mu_b2, xbar_b2, sigma_b2, n_b2 = 5.0, 5.45, 1.2, 36
+    se_b2 = sigma_b2 / (n_b2 ** 0.5)
+    z_crit_b2 = round(float(norm.ppf(1 - 0.05)), 3)
+    z_stat_b2 = round((xbar_b2 - mu_b2) / se_b2, 2)
+
     return {
         "ex-msp-09-01-001": fmt((half_alpha_1, conf_1, table_area_1, z_crit_1)),
         "ex-msp-09-01-002": fmt((conf_2, power_2)),
         "ex-msp-09-01-003": f"{df_1a}, {t_crit_1a:.4f}",
-        "msp-09-01-002": fmt((half_alpha_q2,)),
-        "msp-09-01-003": fmt((conf_q3, power_q3)),
-        "msp-09-01-004": f"{df_1b}, {t_crit_1b:.4f}",
+        "ex-msp-09-01-005": fmt((z_crit_b2, z_stat_b2)),
+        "msp-09-01-003": fmt((half_alpha_q2,)),
+        "msp-09-01-005": fmt((conf_q3 * power_q3,)),
+        "msp-09-01-006": f"{df_1b}, {t_crit_1b:.4f}",
     }
 
 

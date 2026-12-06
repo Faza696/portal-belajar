@@ -86,7 +86,7 @@ def verify() -> dict[str, Any]:
     assert abs(ex1["f_hit"] - 27.0) < 1e-9
     assert abs(ex1["f_crit"] - 5.143252849784718) < 1e-9
     assert ex1["f_hit"] > ex1["f_crit"]
-    results["ex-msp-11-01-001"] = f"{ex1['f_hit']:.4f}"
+    results["ex-msp-11-02-001"] = f"{ex1['f_hit']:.4f}"
 
     # ------------------------------------------------------------------
     # Contoh 2 (sedang, Sumber): tiga club golf, Chapter 11.pdf hlm. 23-28
@@ -111,7 +111,7 @@ def verify() -> dict[str, Any]:
     assert abs(club_vars[0] - 108.2) < 1e-9
     assert abs(club_vars[1] - 77.5) < 1e-9
     assert abs(club_vars[2] - 94.2) < 1e-9
-    results["ex-msp-11-01-002"] = f"{ex2['f_hit']:.4f}"
+    results["ex-msp-11-02-002"] = f"{ex2['f_hit']:.4f}"
 
     # ------------------------------------------------------------------
     # Contoh 3 (sedang, Adaptasi): membaca tabel ANOVA jadi (gaya Excel)
@@ -124,7 +124,7 @@ def verify() -> dict[str, Any]:
     assert abs(ex3["f_hit"] - 3.0) < 1e-9
     assert abs(ex3["f_crit"] - 3.238871517453585) < 1e-9
     assert ex3["f_hit"] < ex3["f_crit"]
-    results["ex-msp-11-01-003"] = f"{ex3['f_hit']:.4f}"
+    results["ex-msp-11-02-003"] = f"{ex3['f_hit']:.4f}"
 
     # ------------------------------------------------------------------
     # Contoh 4 (ujian, Adaptasi): data mentah n tak sama (grand mean tertimbang)
@@ -142,16 +142,28 @@ def verify() -> dict[str, Any]:
     # Grand mean tak tertimbang (rata-rata dari tiga rataan) sebagai jebakan:
     unweighted = (13.5 + 17.0 + 21.0) / 3.0
     assert abs(unweighted - 17.166666666666668) < 1e-9
-    results["ex-msp-11-01-004"] = f"{ex4['f_hit']:.4f}"
+    results["ex-msp-11-02-004"] = f"{ex4['f_hit']:.4f}"
 
     # ------------------------------------------------------------------
-    # Bank Soal MSP 11.1-11.2 (auto-verifiable)
+    # Bagian II (latihan blueprint): tiga lini produksi, n = 4/lini
+    # A 20,22,24,26; B 26,28,30,32; C 32,34,36,38 -> SSA=288, SSW=60, F=21.60
+    # ------------------------------------------------------------------
+    b2 = anova_from_raw([[20, 22, 24, 26], [26, 28, 30, 32], [32, 34, 36, 38]])
+    assert abs(b2["ssa"] - 288.0) < 1e-9
+    assert abs(b2["ssw"] - 60.0) < 1e-9
+    assert abs(b2["f_hit"] - 21.6) < 1e-9
+    assert abs(b2["f_crit"] - 4.25649472909375) < 1e-9
+    assert b2["f_hit"] > b2["f_crit"]
+    results["ex-msp-11-02-006"] = f"{b2['f_hit']:.4f}"
+
+    # ------------------------------------------------------------------
+    # Bank Soal MSP 11.2 (auto-verifiable; ID digeser dari 11-01 pada B-14)
     # ------------------------------------------------------------------
     # msp-11-01-003 (isian): A 2,4,6; B 5,7,9; C 8,10,12
     # SSA=54, SSW=24, MSA=27, MSW=4 -> F=6.75
     q3 = anova_from_raw([[2, 4, 6], [5, 7, 9], [8, 10, 12]])
     assert abs(q3["f_hit"] - 6.75) < 1e-9
-    results["msp-11-01-003"] = f"{q3['f_hit']:.2f}"
+    results["msp-11-02-003"] = f"{q3['f_hit']:.2f}"
 
     # msp-11-01-004 (pg): tabel SSA=120 df2, SSW=180 df9
     # MSA=60, MSW=20 -> F=3.00; Fcrit(0.05;2,9)~4.2565 -> gagal menolak H0
@@ -159,7 +171,7 @@ def verify() -> dict[str, Any]:
     assert abs(q4["f_hit"] - 3.0) < 1e-9
     assert abs(q4["f_crit"] - 4.25649472909375) < 1e-9
     assert q4["f_hit"] < q4["f_crit"]
-    results["msp-11-01-004"] = f"{q4['f_hit']:.2f}"
+    results["msp-11-02-004"] = f"{q4['f_hit']:.2f}"
 
     # msp-11-01-005 (isian): n tak sama A 10,12,14; B 15,17,19,21; C 20,22
     # grand=150/9; SSA=110, SSW=30, MSA=55, MSW=5 -> F=11.00
@@ -167,7 +179,7 @@ def verify() -> dict[str, Any]:
     assert abs(q5["ssa"] - 110.0) < 1e-9
     assert abs(q5["ssw"] - 30.0) < 1e-9
     assert abs(q5["f_hit"] - 11.0) < 1e-9
-    results["msp-11-01-005"] = f"{q5['f_hit']:.2f}"
+    results["msp-11-02-005"] = f"{q5['f_hit']:.2f}"
 
     # Ilustrasi peluang galat keluarga uji t berulang (bukan kunci konten):
     fw3 = 1.0 - 0.95 ** 3

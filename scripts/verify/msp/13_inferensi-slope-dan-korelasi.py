@@ -130,7 +130,7 @@ def verify() -> dict[str, Any]:
     ex1 = inference([1, 2, 3, 4, 5, 6], [3, 5, 4, 7, 8, 9])
     assert abs(ex1["sb1"] - 0.2) < 1e-12
     assert abs(ex1["t_slope"] - 6.0) < 1e-9
-    results["ex-msp-13-03-001"] = f"{ex1['t_slope']:.4f}"
+    results["ex-msp-13-04-001"] = f"{ex1['t_slope']:.4f}"
 
     # ------------------------------------------------------------------
     # Contoh 2 (sedang, Sumber rumah slide 50-51): uji t slope penuh.
@@ -141,7 +141,7 @@ def verify() -> dict[str, Any]:
     assert abs(ex2["t_slope"] - EXCEL_T) < 5e-5
     assert abs(ex2["p_t"] - EXCEL_P) < 5e-6
     assert abs(ex2["t_crit"] - EXCEL_TCRIT) < 5e-5
-    results["ex-msp-13-03-002"] = f"{ex2['t_slope']:.4f}"
+    results["ex-msp-13-04-002"] = f"{ex2['t_slope']:.4f}"
 
     # ------------------------------------------------------------------
     # Contoh 3 (sedang, Sumber rumah slide 53-56): uji F + SK slope 95%.
@@ -151,7 +151,7 @@ def verify() -> dict[str, Any]:
     assert abs(ex2["p_f"] - EXCEL_P) < 5e-6
     assert abs(ex2["ci_lo"] - EXCEL_CI_LO) < 5e-6
     assert abs(ex2["ci_hi"] - EXCEL_CI_HI) < 5e-6
-    results["ex-msp-13-03-003"] = f"{ex2['f_stat']:.4f}"
+    results["ex-msp-13-04-003"] = f"{ex2['f_stat']:.4f}"
 
     # ------------------------------------------------------------------
     # Contoh 4 (ujian, Adaptasi): X 1..8, Y 2,4,5,4,6,7,8,9.
@@ -159,23 +159,35 @@ def verify() -> dict[str, Any]:
     # Hasil: t korelasi (= t slope).
     # ------------------------------------------------------------------
     ex4 = inference([1, 2, 3, 4, 5, 6, 7, 8], [2, 4, 5, 4, 6, 7, 8, 9])
-    results["ex-msp-13-03-004"] = f"{ex4['t_r']:.4f}"
+    results["ex-msp-13-04-004"] = f"{ex4['t_r']:.4f}"
 
     # ------------------------------------------------------------------
     # Bank Soal MSP 13.4 (auto-verifiable)
     # ------------------------------------------------------------------
-    # msp-13-03-003 (isian t2): b1=2.5, Se=4, Sxx=100 -> Sb1=0.4, t=6.25
+    # msp-13-04-003 (isian t2): b1=2.5, Se=4, Sxx=100 -> Sb1=0.4, t=6.25
     q3_sb1 = 4.0 / float(np.sqrt(100.0))
     q3_t = 2.5 / q3_sb1
-    results["msp-13-03-003"] = f"{q3_t:.2f}"
+    results["msp-13-04-003"] = f"{q3_t:.2f}"
 
-    # msp-13-03-004 (pg t2): SSR=200, SSE=300, n=12 -> F=200/30=6.67
+    # msp-13-04-004 (pg t2): SSR=200, SSE=300, n=12 -> F=200/30=6.67
     q4_f = 200.0 / (300.0 / 10.0)
-    results["msp-13-03-004"] = f"{q4_f:.2f}"
+    results["msp-13-04-004"] = f"{q4_f:.2f}"
 
-    # msp-13-03-005 (isian t3): batas bawah SK 95% slope Contoh 1
+    # msp-13-04-005 (isian t3): batas bawah SK 95% slope Contoh 1
     # b1=1.2, Sb1=0.2, df=4 -> 1.2 - 2.7764*0.2 = 0.6447 -> 0.64
-    results["msp-13-03-005"] = f"{ex1['ci_lo']:.2f}"
+    results["msp-13-04-005"] = f"{ex1['ci_lo']:.2f}"
+
+
+    # ------------------------------------------------------------------
+    # Bagian II (ujian, Adaptasi): biaya iklan vs penjualan 5 bulan
+    # (data Bagian II subbab 13.1). b1=2.4, SSE=0.8, Se=0.5164,
+    # Sb1=0.0816, t=29.3939, df=3, SK 95% (2.1402, 2.6598).
+    # Hasil: t slope.
+    # ------------------------------------------------------------------
+    ex6 = inference([2, 4, 6, 8, 10], [14, 19, 23, 29, 33])
+    assert abs(ex6["sse"] - 0.8) < 1e-9
+    assert abs(ex6["t_slope"] - 29.3939) < 5e-5
+    results["ex-msp-13-04-006"] = f"{ex6['t_slope']:.4f}"
 
     return {
         "verify_map": results,
@@ -183,6 +195,7 @@ def verify() -> dict[str, Any]:
             "ex1_mudah": ex1,
             "ex2_rumah": ex2,
             "ex4_ujian": ex4,
+            "ex6_bagian2": ex6,
             "q3": {"b1": 2.5, "se": 4.0, "sxx": 100.0, "sb1": float(q3_sb1), "t": float(q3_t)},
             "q4": {"ssr": 200.0, "sse": 300.0, "n": 12.0, "f": float(q4_f)},
         },

@@ -54,6 +54,19 @@ def verify(details=False):
     cheb = {k: Fraction(k * k - 1, k * k) for k in (2, 3, 4)}
     assert cheb[2] == Fraction(3, 4) and cheb[3] == Fraction(8, 9) and cheb[4] == Fraction(15, 16)
 
+    # Latihan Bagian II (ex-msp-03-04-007): enam gudang sebagai populasi lengkap
+    gudang = [4, 6, 8, 10, 12, 14]
+    g_mu = Fraction(sum(gudang), len(gudang))
+    g_ss = sum((Fraction(x) - g_mu) ** 2 for x in gudang)
+    g_var = g_ss / len(gudang)
+    g_sd = math.sqrt(float(g_var))
+    assert g_mu == 9 and g_ss == 70 and g_var == Fraction(35, 3)
+    assert f"{g_sd:.4f}" == "3.4157"
+    assert f"{float(g_mu) - 2 * g_sd:.4f}" == "2.1687"
+    assert f"{float(g_mu) + 2 * g_sd:.4f}" == "15.8313"
+    # Rasio ragam sampel terhadap ragam populasi = N/(N-1) = 6/5
+    assert (g_ss / (len(gudang) - 1)) / g_var == Fraction(6, 5)
+
     # Soal 003: populasi 4, 6, 8, 10, 12
     small = [4, 6, 8, 10, 12]
     sm = Fraction(sum(small), len(small))
@@ -62,17 +75,19 @@ def verify(details=False):
 
     results = {
         # Contoh 1 (mudah): membaca keluaran Excel hlm. 41, mean dan jangkauan diverifikasi manual
-        "ex-msp-03-03-001": f"{fmt(mean)}, {max(PRICES) - min(PRICES)}",
+        "ex-msp-03-04-001": f"{fmt(mean)}, {max(PRICES) - min(PRICES)}",
         # Contoh 2 (sedang): populasi melawan sampel pada harga rumah yang sama
-        "ex-msp-03-03-002": f"{fmt(pop_var)}, {pop_sd:.4f}, {fmt(samp_var)}, {samp_sd:g}",
+        "ex-msp-03-04-002": f"{fmt(pop_var)}, {pop_sd:.4f}, {fmt(samp_var)}, {samp_sd:g}",
         # Contoh 3 (sedang): interval aturan empiris SAT hlm. 49
-        "ex-msp-03-03-003": ", ".join(f"{a}, {b}" for a, b in bands),
+        "ex-msp-03-04-003": ", ".join(f"{a}, {b}" for a, b in bands),
         # Contoh 4 (ujian): Chebyshev k = 2 (75%) dan k = 3 (88,8889%), interval SAT mu +/- 2 sigma
-        "ex-msp-03-03-004": f"{float(cheb[2] * 100):g}, {float(cheb[3] * 100):.4f}, {bands[1][0]}, {bands[1][1]}",
+        "ex-msp-03-04-004": f"{float(cheb[2] * 100):g}, {float(cheb[3] * 100):.4f}, {bands[1][0]}, {bands[1][1]}",
+        # Latihan Bagian II: mu, sigma^2, sigma, batas bawah/atas Chebyshev k = 2
+        "ex-msp-03-04-007": f"{fmt(g_mu)}, {float(g_var):.4f}, {g_sd:.4f}, {float(g_mu) - 2 * g_sd:.4f}, {float(g_mu) + 2 * g_sd:.4f}",
         # Soal hitungan
-        "msp-03-03-003": f"{pop_sd_small:.4f}",
-        "msp-03-03-004": f"{bands[1][0]}, {bands[1][1]}",
-        "msp-03-03-005": f"{float(cheb[4] * 100):g}",
+        "msp-03-04-003": f"{pop_sd_small:.4f}",
+        "msp-03-04-004": f"{bands[1][0]}, {bands[1][1]}",
+        "msp-03-04-005": f"{float(cheb[4] * 100):g}",
     }
     if details:
         print(f"mean = {fmt(mean)}, SS = {fmt(ss)}, N = {n}")
