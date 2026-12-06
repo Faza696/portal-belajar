@@ -1,0 +1,416 @@
+---
+title: "Uji kebaikan-suai chi-square"
+description: "Menguji apakah distribusi frekuensi satu variabel kategorik cocok dengan distribusi yang diklaim, dengan statistik chi-square = jumlah (O-E)^2/E, derajat bebas k-1-m, dan syarat frekuensi harapan minimal 5."
+matkul: msp
+bab: 10
+urutan: 6
+ujian: uas
+gratis: false
+sumber:
+  - "Disusun dari teori baku chi-square dan docs/MSP_EXAM_BLUEPRINT.md §2.2 (sumber dosen chi-square belum ada di repo — Risk R-2; lihat catatan kejujuran di halaman ini)"
+prasyarat: ["konsep-dan-prosedur-pengujian", "uji-satu-proporsi"]
+estimasi_menit: 45
+---
+
+## Tujuan belajar
+
+<TujuanBelajar>
+
+Setelah mempelajari halaman ini, kamu dapat menguasai empat keterampilan penting untuk ujian:
+
+- Menghitung **frekuensi harapan** $E_i = n\pi_{i0}$ untuk tiap kategori dari proporsi yang diklaim pada $H_0$, dan memeriksa **syarat $E_i \geq 5$** sebelum statistik uji boleh dipakai.
+- Menghitung **statistik uji $\chi^2 = \sum (O_i - E_i)^2/E_i$** beserta **derajat bebasnya $\text{db} = k - 1 - m$**, termasuk mengurangi satu derajat bebas untuk tiap parameter yang ditaksir dari data yang sama.
+- Menjalankan **uji kebaikan-suai** dengan prosedur 7 langkah (selalu ekor kanan), lengkap dengan *p-value*, dan menulis kesimpulan dalam konteks soal tanpa mengklaim distribusi klaim "terbukti benar".
+- Memutuskan **kapan uji chi-square menggantikan uji satu proporsi** di Subbab 9.4: satu proporsi menguji satu kategori, chi-square menguji seluruh distribusi $k$ kategori sekaligus.
+
+</TujuanBelajar>
+
+## Prasyarat
+
+Pastikan kamu sudah lancar menjalankan [Konsep dan prosedur pengujian hipotesis](../09-uji-hipotesis-satu-sampel/konsep-dan-prosedur-pengujian) — kerangka 7 langkahnya dipakai utuh di sini — dan [Uji satu proporsi](../09-uji-hipotesis-satu-sampel/uji-satu-proporsi), karena subbab ini adalah perluasannya: di 9.4 kamu menguji **satu** proporsi populasi $\pi$ melawan nilai klaim $\pi_0$; di sini kamu menguji **seluruh** vektor proporsi $(\pi_1, \dots, \pi_k)$ sekaligus melawan distribusi yang diklaim. Notasi yang dipakai mengikuti keputusan terkunci portal: $\pi$ untuk proporsi populasi, $p$ untuk proporsi sampel.
+
+<Catatan judul="Peta bab">
+
+**Tag posisi bab: Fokus Utama UAS** — uji kebaikan-suai adalah pintu masuk keluarga chi-square di Bab 10: satu statistik $\chi^2$ yang sama dipakai lagi untuk tabel kontingensi di Subbab 10.7.
+
+**Catatan kejujuran sumber (Risk R-2):** sumber dosen untuk topik chi-square **belum ada di repo** portal ini. Halaman ini disusun dari teori baku chi-square dan pola soal di `docs/MSP_EXAM_BLUEPRINT.md` §2.2, dengan seluruh angka diverifikasi skrip Python — bukan dari slide dosen. Bila deck dosen tersedia kemudian, halaman ini wajib dicocokkan ulang terhadapnya.
+
+</Catatan>
+
+## Gambaran dan intuisi
+
+Bayangkan sebuah toko daring mengklaim bahwa keluhan pelanggannya terbagi sebagai berikut: 50% soal pengiriman, 25% soal produk rusak, 15% soal pembayaran, dan 10% soal lain-lain. Tim mutu mengambil 300 keluhan terakhir dan menghitung pembagiannya. Hasilnya tidak persis sama dengan klaim — tetapi apakah selisihnya cukup besar untuk menyatakan klaim itu keliru, atau masih wajar sebagai goyangan acak?
+
+Pertanyaan seperti inilah yang dijawab uji kebaikan-suai (*goodness-of-fit*): **apakah distribusi frekuensi yang diamati cocok (*fit*) dengan distribusi yang diklaim?** Alatnya membandingkan dua barisan angka untuk tiap kategori: frekuensi **amatan** $O_i$ (yang benar-benar terhitung dari sampel) dan frekuensi **harapan** $E_i$ (yang seharusnya muncul bila klaim pada $H_0$ benar). Kalau klaim benar, kedua barisan itu hanya berbeda karena kebetulan sampling. Kalau selisihnya terlalu besar di banyak kategori, klaimnya patut ditolak.
+
+<BahasaGampang judul="Chi-square adalah jumlah 'jarak terstandar kuadrat' antara amatan dan harapan">
+
+Statistik $\chi^2 = \sum (O_i - E_i)^2/E_i$ bisa dibaca sebagai jumlah, atas semua kategori, dari **selisih amatan–harapan yang dikuadratkan lalu dibagi harapannya**. Pembagian dengan $E_i$ bukan hiasan: selisih 10 pada kategori yang harapannya 150 adalah goyangan kecil (10/150), sedangkan selisih 10 pada kategori yang harapannya 12 adalah penyimpangan besar. Dengan membagi oleh $E_i$, tiap kategori dinilai **relatif terhadap ukurannya sendiri**, sehingga kategori besar dan kecil bisa dijumlahkan secara adil.
+
+Karena setiap suku adalah kuadrat dibagi bilangan positif, $\chi^2$ **tidak pernah negatif**, dan nilai $0$ berarti amatan persis sama dengan harapan di semua kategori. Semakin besar $\chi^2$, semakin jauh data dari klaim — inilah sebabnya daerah penolakannya **selalu di ekor kanan**: hanya $\chi^2$ yang terlalu besar yang menolak $H_0$.
+
+</BahasaGampang>
+
+<AlurVisual
+  judul="Alur Cepat Uji Kebaikan-Suai Chi-Square"
+  langkah={[
+    { label: "1. Tulis Klaim", judul: "Proporsi Klaim per Kategori", ringkas: "Nyatakan distribusi pada H0 sebagai proporsi pi_i0 yang jumlahnya 1, untuk k kategori yang saling lepas dan mencakup semua kemungkinan.", warna: "sky" },
+    { label: "2. Hitung Harapan", judul: "E = n x pi Klaim", ringkas: "Kalikan tiap proporsi klaim dengan ukuran sampel n. Periksa semua E minimal 5; bila ada yang kurang, gabungkan kategori yang berdekatan.", warna: "teal" },
+    { label: "3. Jumlahkan Jarak", judul: "Chi-Square dan db = k - 1 - m", ringkas: "Jumlahkan (O-E) kuadrat dibagi E atas semua kategori. Kurangi derajat bebas dengan m, banyaknya parameter yang ditaksir dari data.", warna: "emerald" },
+  ]}
+/>
+
+## Definisi formal
+
+<Definisi judul="Uji kebaikan-suai, frekuensi harapan, dan statistik chi-square">
+
+**Uji kebaikan-suai chi-square** adalah uji satu sampel untuk data kategorik yang menguji apakah distribusi populasi dari satu variabel kategorik dengan $k$ kategori mengikuti distribusi yang ditentukan pada hipotesis nol.
+
+- **Hipotesis nol $H_0$:** proporsi populasi tiap kategori sama dengan nilai klaimnya, $\pi_i = \pi_{i0}$ untuk semua $i = 1, \dots, k$, dengan $\sum \pi_{i0} = 1$.
+- **Hipotesis alternatif $H_1$:** paling sedikit satu proporsi populasi berbeda dari klaimnya. Perhatikan $H_1$ tidak menyebut kategori mana yang menyimpang — uji ini bersifat menyeluruh (*omnibus*).
+- **Frekuensi amatan $O_i$:** banyaknya pengamatan sampel yang jatuh pada kategori $i$, dengan $\sum O_i = n$.
+- **Frekuensi harapan $E_i$:** banyaknya pengamatan yang diharapkan pada kategori $i$ **bila $H_0$ benar**, yaitu $E_i = n\pi_{i0}$, dengan $\sum E_i = n$.
+- **Statistik uji:** $\chi^2_{\text{hit}} = \sum_{i=1}^{k} \dfrac{(O_i - E_i)^2}{E_i}$, yang bila $H_0$ benar dan syaratnya terpenuhi mengikuti distribusi chi-square dengan derajat bebas $\text{db} = k - 1 - m$.
+
+<KamusSimbol judul="Simbol-simbol kunci pada uji kebaikan-suai">
+
+- $k$ — banyaknya kategori (sel) sesudah penggabungan kategori yang frekuensi harapannya kurang dari 5.
+- $O_i$ — frekuensi amatan kategori $i$ dari sampel.
+- $E_i$ — frekuensi harapan kategori $i$ di bawah $H_0$: $E_i = n\pi_{i0}$.
+- $\pi_{i0}$ — proporsi klaim kategori $i$ pada $H_0$ (jumlahnya 1).
+- $m$ — banyaknya parameter distribusi klaim yang **ditaksir dari data yang sama** (misalnya $\lambda$ Poisson pada Contoh 3); tiap taksiran mengurangi satu derajat bebas.
+- $\text{db} = k - 1 - m$ — derajat bebas distribusi chi-square pembanding.
+- $\chi^2_{\alpha;\text{db}}$ — nilai kritis ekor kanan: nilai yang dilampaui dengan peluang $\alpha$ bila $H_0$ benar.
+
+</KamusSimbol>
+
+**Syarat pemakaian (wajib dicek, bukan formalitas):**
+
+1. Data berasal dari **sampel acak** dan tiap pengamatan jatuh pada **tepat satu** kategori (kategori saling lepas dan mencakup semua kemungkinan).
+2. **Setiap frekuensi harapan $E_i \geq 5$.** Ini syarat aproksimasi chi-square: bila ada $E_i < 5$, gabungkan kategori itu dengan kategori tetangga yang bermakna sebelum menghitung $\chi^2$ — dan penggabungan itu mengurangi $k$ (lihat Contoh 3). Syaratnya pada $E_i$, **bukan** pada $O_i$.
+3. Frekuensi yang dipakai adalah **cacah (count)**, bukan persentase atau proporsi — statistik $\chi^2$ dibangun dari cacah.
+
+</Definisi>
+
+## Rumus
+
+<Rumus judul="Frekuensi harapan, statistik chi-square, dan derajat bebas" latex={'E_i = n\\pi_{i0}, \\qquad \\chi^2_{\\text{hit}} = \\sum_{i=1}^{k} \\frac{(O_i - E_i)^2}{E_i}, \\qquad \\text{db} = k - 1 - m'}>
+
+$$
+E_i = n\pi_{i0}, \qquad
+\chi^2_{\text{hit}} = \sum_{i=1}^{k} \frac{(O_i - E_i)^2}{E_i}, \qquad
+\text{db} = k - 1 - m.
+$$
+
+**Bedah rumus.** Tiga hal yang wajib kamu pahami, bukan hafalkan:
+
+- **Kenapa dikuadratkan?** Selisih $O_i - E_i$ bisa positif (kategori muncul lebih sering dari klaim) atau negatif (lebih jarang). Tanpa kuadrat, selisih positif dan negatif antar-kategori akan saling meniadakan dan menyembunyikan ketidakcocokan. Kuadrat membuat semua penyimpangan, ke arah mana pun, menambah nilai $\chi^2$.
+- **Kenapa dibagi $E_i$?** Karena keragaman alami cacah kategori sebanding dengan besar harapannya: kategori berharapan 150 wajar bergoyang ±10, kategori berharapan 12 tidak. Pembagian menstandarkan tiap selisih terhadap goyangan wajarnya, persis semangat standardisasi $Z$ di Bab 6.
+- **Kenapa $\text{db} = k - 1 - m$?** Karena $\sum O_i = \sum E_i = n$, selisih-selisih $O_i - E_i$ tidak bebas semua: selisih terakhir ditentukan oleh selisih lainnya, jadi hilang 1 derajat bebas. Lalu, tiap parameter klaim yang kamu **taksir dari data yang sama** (misalnya memakai rata-rata sampel sebagai $\lambda$ Poisson) membuat $E_i$ ikut menyesuaikan diri ke data, sehingga hilang lagi 1 derajat bebas per parameter. Lupa mengurangi $m$ adalah kesalahan klasik pada soal kecocokan distribusi bernama (Poisson, normal, binomial).
+
+**Daerah penolakan selalu ekor kanan:** tolak $H_0$ bila $\chi^2_{\text{hit}} > \chi^2_{\alpha;\text{db}}$, atau setara, bila *p-value* $= P(\chi^2_{\text{db}} > \chi^2_{\text{hit}}) < \alpha$. Nilai kritis yang sering dipakai pada $\alpha = 0{,}05$: db 1 → 3,8415; db 2 → 5,9915; db 3 → 7,8147; db 4 → 9,4877; db 5 → 11,0705.
+
+</Rumus>
+
+<KapanDipakai judul="Kapan chi-square menggantikan uji satu proporsi (9.4)?">
+
+- Pakai **uji satu proporsi (9.4)** bila pertanyaanmu hanya tentang **satu** kategori melawan sisanya, misalnya "apakah proporsi pelanggan puas sama dengan 0,80?" — datanya biner (puas/tidak puas).
+- Pakai **uji kebaikan-suai** bila pertanyaanmu tentang **seluruh pola** $k \geq 3$ kategori sekaligus, misalnya "apakah pembagian keluhan ke empat jenis mengikuti klaim 50/25/15/10?" Menjalankan empat uji proporsi terpisah untuk pertanyaan ini adalah keliru: taraf nyata gabungannya membengkak dan pola keseluruhannya tidak pernah diuji.
+- Kasus khusus: untuk $k = 2$ kategori, uji kebaikan-suai setara dengan uji dua sisi satu proporsi ($\chi^2 = Z^2$). Di portal ini kasus dua kategori tetap dikerjakan dengan uji proporsi 9.4 agar arah penyimpangannya terlihat.
+
+</KapanDipakai>
+
+<Catatan judul="Fungsi Excel untuk uji kebaikan-suai">
+
+- Nilai kritis ekor kanan: `=CHISQ.INV.RT(alpha, db)`.
+- *P-value* dari statistik uji: `=CHISQ.DIST.RT(chi2hit, db)`.
+- Uji langsung dari dua rentang frekuensi: `=CHISQ.TEST(rentang_O, rentang_E)` mengembalikan *p-value* uji kebaikan-suai — perhatikan fungsi ini tidak mengurangi derajat bebas untuk parameter yang ditaksir, jadi untuk kasus seperti Contoh 3 hitung $\chi^2$ manual lalu pakai `CHISQ.DIST.RT` dengan $\text{db} = k - 1 - m$.
+
+</Catatan>
+
+<Gambar
+  src="/materi-berbayar/msp/chi-square-distribusi-db.png"
+  alt="Kurva distribusi chi-square untuk derajat bebas 1, 3, 5, dan 10"
+  width={1200}
+  height={630}
+  caption="Distribusi chi-square selalu hidup di nilai tak-negatif dan menceng ke kanan. Semakin besar derajat bebasnya, kurva bergeser ke kanan dan makin menyerupai lonceng — karena itu nilai kritis membesar bersama db."
+/>
+
+## Prosedur langkah demi langkah
+
+Ikuti **7 langkah baku MSP** berikut untuk setiap soal uji kebaikan-suai.
+
+1. **Rumuskan $H_0$ dan $H_1$.** Tulis $H_0$ sebagai distribusi klaim lengkap: $\pi_i = \pi_{i0}$ untuk semua kategori. $H_1$: paling sedikit satu $\pi_i \neq \pi_{i0}$. Uji ini tidak punya versi "satu sisi" dalam arti arah proporsi — daerah penolakannya selalu ekor kanan $\chi^2$.
+2. **Tetapkan taraf nyata $\alpha$**, ukuran sampel $n$, dan tabel frekuensi amatan $O_i$ per kategori.
+3. **Pilih statistik uji dan alasannya.** Nyatakan bahwa kamu memakai **uji kebaikan-suai chi-square** karena satu sampel kategorik diuji melawan distribusi klaim yang ditentukan penuh pada $H_0$. Sebutkan $k$ dan $m$ (parameter yang ditaksir dari data, bila ada).
+4. **Hitung frekuensi harapan dan cek syarat.** Hitung $E_i = n\pi_{i0}$ untuk tiap kategori, lalu periksa semua $E_i \geq 5$. Bila ada yang kurang, gabungkan kategori berdekatan (dan catat $k$ barunya) sebelum melangkah.
+5. **Hitung statistik uji dengan substitusi lengkap.** Susun tabel $O_i$, $E_i$, $O_i - E_i$, $(O_i - E_i)^2$, dan $(O_i - E_i)^2/E_i$; jumlahkan kolom terakhir menjadi $\chi^2_{\text{hit}}$. Tulis satu transformasi per baris.
+6. **Ambil keputusan statistik.** Bandingkan $\chi^2_{\text{hit}}$ dengan $\chi^2_{\alpha;\text{db}}$ pada $\text{db} = k - 1 - m$ (tolak $H_0$ bila $\chi^2_{\text{hit}}$ lebih besar), atau bandingkan *p-value* dengan $\alpha$.
+7. **Tulis kesimpulan dalam konteks masalah.** Bila menolak: "terdapat cukup bukti bahwa distribusi … tidak mengikuti klaim …" dan sebutkan kategori dengan sumbangan $(O-E)^2/E$ terbesar sebagai petunjuk arah penyimpangan. Bila gagal menolak: "belum terdapat cukup bukti untuk menyatakan distribusi … menyimpang dari klaim …" — bukan "klaim terbukti benar".
+
+## Contoh soal
+
+<Gambar
+  src="/materi-berbayar/msp/chi-square-daerah-penolakan.png"
+  alt="Kurva chi-square db 5 dengan daerah penolakan ekor kanan dan posisi chi-square hitung Contoh 1"
+  width={1200}
+  height={630}
+  caption="Contoh 1: chi-square hitung 3,0000 jauh di kiri nilai kritis 11,0705 (db 5, alpha 0,05), sehingga H0 gagal ditolak. Daerah penolakan uji kebaikan-suai selalu ekor kanan."
+/>
+
+<Contoh judul="Dadu 120 lemparan: apakah dadunya adil?" tingkat="mudah" id="ex-msp-10-06-001" hasil="3.0000" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Sebuah dadu dilempar $120$ kali. Frekuensi mata 1 sampai 6 berturut-turut adalah $18, 22, 15, 25, 19, 21$. Klaim yang diuji: dadu adil, $\pi_i = 1/6$ untuk tiap mata. Taraf nyata $\alpha = 0{,}05$.
+
+**Ditanya.** Uji apakah data sejalan dengan klaim dadu adil.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Satu sampel kategorik dengan $k = 6$ kategori diuji melawan distribusi klaim yang ditentukan penuh (seragam $1/6$), jadi alatnya uji kebaikan-suai chi-square dengan $m = 0$ (tidak ada parameter yang ditaksir). Frekuensi harapannya sama untuk semua mata: $E_i = 120 \times 1/6 = 20$, jelas memenuhi syarat $E_i \geq 5$. Derajat bebasnya $\text{db} = 6 - 1 - 0 = 5$.
+
+</Langkah>
+<Langkah judul="Jawab · Hipotesis, statistik uji, dan keputusan">
+
+**Langkah 1 — Hipotesis.** $H_0: \pi_i = 1/6$ untuk semua mata (dadu adil) melawan $H_1$: paling sedikit satu mata berproporsi tidak sama dengan $1/6$.
+
+**Langkah 2 — Tabel hitungan.**
+
+| Mata | $O_i$ | $E_i$ | $O_i - E_i$ | $(O_i - E_i)^2$ | $(O_i-E_i)^2/E_i$ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 18 | 20 | $-2$ | 4 | 0,20 |
+| 2 | 22 | 20 | $2$ | 4 | 0,20 |
+| 3 | 15 | 20 | $-5$ | 25 | 1,25 |
+| 4 | 25 | 20 | $5$ | 25 | 1,25 |
+| 5 | 19 | 20 | $-1$ | 1 | 0,05 |
+| 6 | 21 | 20 | $1$ | 1 | 0,05 |
+
+**Langkah 3 — Statistik uji.**
+
+$$
+\chi^2_{\text{hit}} = 0{,}20 + 0{,}20 + 1{,}25 + 1{,}25 + 0{,}05 + 0{,}05 = \boxed{3{,}0000}.
+$$
+
+**Langkah 4 — Keputusan.** Nilai kritis $\chi^2_{0{,}05;5} = 11{,}0705$. Karena $\chi^2_{\text{hit}} = 3{,}0000 < 11{,}0705$ (*p-value* $\approx 0{,}7000 > 0{,}05$), **gagal menolak $H_0$**: pada taraf nyata $5\%$, belum terdapat cukup bukti bahwa dadu tidak adil. Perhatikan bahasanya — data *sejalan* dengan dadu adil, bukan *membuktikan* dadu adil.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Penjualan empat lini produk vs klaim pangsa" tingkat="sedang" id="ex-msp-10-06-002" hasil="2.1500" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Manajemen mengklaim pangsa penjualan empat lini produk adalah $\pi = (0{,}40;\ 0{,}30;\ 0{,}20;\ 0{,}10)$. Sampel acak $200$ transaksi memberi cacah penjualan $(70, 66, 42, 22)$ untuk lini 1–4. Taraf nyata $\alpha = 0{,}05$.
+
+**Ditanya.** Uji apakah pembagian penjualan sejalan dengan klaim manajemen.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Klaimnya berupa distribusi proporsi yang tidak seragam, jadi frekuensi harapannya berbeda per kategori: $E_i = 200\pi_{i0}$. Semua $E_i$ harus dicek $\geq 5$ — yang terkecil $200 \times 0{,}10 = 20$, aman. Tidak ada parameter ditaksir ($m = 0$), sehingga $\text{db} = 4 - 1 = 3$.
+
+</Langkah>
+<Langkah judul="Jawab · Harapan, statistik uji, dan keputusan">
+
+**Langkah 1 — Frekuensi harapan.** $E = (200 \times 0{,}40;\ 200 \times 0{,}30;\ 200 \times 0{,}20;\ 200 \times 0{,}10) = (80, 60, 40, 20)$.
+
+**Langkah 2 — Statistik uji.**
+
+$$
+\chi^2_{\text{hit}} = \frac{(70-80)^2}{80} + \frac{(66-60)^2}{60} + \frac{(42-40)^2}{40} + \frac{(22-20)^2}{20}
+= 1{,}25 + 0{,}60 + 0{,}10 + 0{,}20 = \boxed{2{,}1500}.
+$$
+
+**Langkah 3 — Keputusan.** Nilai kritis $\chi^2_{0{,}05;3} = 7{,}8147$. Karena $2{,}1500 < 7{,}8147$ (*p-value* $\approx 0{,}5419$), **gagal menolak $H_0$**: pada taraf nyata $5\%$, belum terdapat cukup bukti bahwa pangsa penjualan menyimpang dari klaim manajemen. Sumbangan terbesar berasal dari lini 1 ($1{,}25$ dari total $2{,}15$) — lini itu terjual lebih sedikit dari klaim, tetapi selisihnya masih dalam goyangan wajar.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Ujian: apakah banyak keluhan harian mengikuti Poisson? (parameter ditaksir, kategori digabung)" tingkat="ujian" id="ex-msp-10-06-003" hasil="0.4871" hitungan={true}>
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Selama $50$ hari, banyaknya keluhan pelanggan per hari tercatat sebagai berikut: 0 keluhan pada 15 hari, 1 pada 17 hari, 2 pada 10 hari, 3 pada 6 hari, dan 4 atau lebih pada 2 hari. Taraf nyata $\alpha = 0{,}05$.
+
+**Ditanya.** Uji apakah banyak keluhan harian mengikuti distribusi Poisson.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Ini soal kebaikan-suai melawan **keluarga distribusi** (Poisson), bukan distribusi yang ditentukan penuh: nilai $\lambda$ tidak diberikan, jadi harus ditaksir dari data yang sama dengan rata-rata sampel — itu berarti $m = 1$ dan derajat bebas berkurang satu. Sesudah $\lambda$ ditaksir, frekuensi harapan tiap kategori dihitung dari peluang Poisson; kategori ekor yang harapannya di bawah 5 wajib digabung sebelum $\chi^2$ dihitung.
+
+</Langkah>
+<Langkah judul="Jawab · Taksir lambda, gabung kategori, lalu uji">
+
+**Langkah 1 — Taksir $\lambda$.** Rata-rata keluhan per hari:
+
+$$
+\hat{\lambda} = \frac{0(15) + 1(17) + 2(10) + 3(6) + 4(2)}{50} = \frac{63}{50} = 1{,}26.
+$$
+
+**Langkah 2 — Frekuensi harapan dari Poisson(1,26).** Dengan $P(X = x) = e^{-1{,}26} 1{,}26^x / x!$:
+
+| $x$ | $O$ | $P(X=x)$ | $E = 50 \cdot P$ |
+| --- | ---: | ---: | ---: |
+| 0 | 15 | 0,2837 | 14,1827 |
+| 1 | 17 | 0,3574 | 17,8702 |
+| 2 | 10 | 0,2252 | 11,2582 |
+| 3 | 6 | 0,0946 | 4,7285 |
+| 4+ | 2 | 0,0392 | 1,9604 |
+
+Kategori $x = 4+$ berharapan $1{,}9604 < 5$ (dan $x = 3$ pun $4{,}7285 < 5$), sehingga keduanya **digabung** menjadi kategori "$\geq 3$" dengan $O = 8$ dan $E = 4{,}7285 + 1{,}9604 = 6{,}6889$. Kini $k = 4$ kategori dan semua $E_i \geq 5$.
+
+**Langkah 3 — Statistik uji.**
+
+$$
+\chi^2_{\text{hit}} = \frac{(15-14{,}1827)^2}{14{,}1827} + \frac{(17-17{,}8702)^2}{17{,}8702} + \frac{(10-11{,}2582)^2}{11{,}2582} + \frac{(8-6{,}6889)^2}{6{,}6889} \approx \boxed{0{,}4871}.
+$$
+
+**Langkah 4 — Keputusan.** Derajat bebasnya $\text{db} = k - 1 - m = 4 - 1 - 1 = 2$, nilai kritis $\chi^2_{0{,}05;2} = 5{,}9915$. Karena $0{,}4871 < 5{,}9915$ (*p-value* $\approx 0{,}7838$), **gagal menolak $H_0$**: pada taraf nyata $5\%$, belum terdapat cukup bukti bahwa banyak keluhan harian menyimpang dari distribusi Poisson — model Poisson layak dipakai untuk perencanaan kapasitas layanan. Perhatikan dua jebakan yang baru saja kamu hindari: menggabung kategori berharapan kecil **dan** mengurangi derajat bebas karena $\lambda$ ditaksir.
+
+</Langkah>
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+<Salah>
+
+**Memakai persentase, bukan cacah.** Menghitung $(O_i - E_i)^2/E_i$ dengan $O_i, E_i$ berupa persen.
+
+</Salah>
+<Benar>
+
+**Selalu pakai frekuensi cacah.** Statistik $\chi^2$ dibangun dari cacah; persen memberi angka yang salah skala dan keputusan yang tidak dapat dipercaya.
+
+</Benar>
+
+<Salah>
+
+**Lupa syarat $E_i \geq 5$ (atau mengeceknya pada $O_i$).** Membiarkan kategori berharapan kecil ikut dihitung apa adanya.
+
+</Salah>
+<Benar>
+
+**Cek syaratnya pada frekuensi harapan, lalu gabungkan bila perlu.** Kategori dengan $E_i < 5$ digabung dengan tetangganya sebelum $\chi^2$ dihitung — dan penggabungan mengurangi $k$ (lihat Contoh 3).
+
+</Benar>
+
+<Salah>
+
+**Lupa mengurangi $m$ pada derajat bebas.** Memakai $\text{db} = k - 1$ padahal parameter distribusi klaim ditaksir dari data yang sama.
+
+</Salah>
+<Benar>
+
+**Kurangi satu derajat bebas per parameter yang ditaksir.** $\text{db} = k - 1 - m$; db yang terlalu besar membuat nilai kritis terlalu besar dan uji terlalu mudah gagal menolak.
+
+</Benar>
+
+<Salah>
+
+**Mengira uji ini dua sisi.** Menganggap $\chi^2$ yang sangat kecil juga menolak $H_0$ ke arah sebaliknya.
+
+</Salah>
+<Benar>
+
+**Daerah penolakan selalu ekor kanan.** $\chi^2$ kecil berarti data *cocok* dengan klaim; tidak ada "ekor kiri" untuk ditolak.
+
+</Benar>
+
+<Salah>
+
+**Menyimpulkan klaim terbukti benar saat gagal menolak.** Menulis "distribusi terbukti mengikuti klaim" sesudah $\chi^2_{\text{hit}}$ di bawah nilai kritis.
+
+</Salah>
+<Benar>
+
+**Pakai bahasa gagal menolak.** Tulis "belum terdapat cukup bukti bahwa distribusi menyimpang dari klaim" — persis bahasa yang sama dengan uji-uji Bab 9.
+
+</Benar>
+
+<Salah>
+
+**Menjalankan $k$ uji proporsi terpisah untuk pertanyaan distribusi.** Menguji tiap kategori satu per satu pada $\alpha = 0{,}05$.
+
+</Salah>
+<Benar>
+
+**Satu pertanyaan distribusi, satu uji kebaikan-suai.** Uji terpisah membengkakkan peluang salah tipe I gabungan dan tidak menguji pola keseluruhannya.
+
+</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+- Uji kebaikan-suai chi-square menguji **seluruh distribusi** satu variabel kategorik ($k$ kategori) melawan distribusi klaim pada $H_0$, dengan $E_i = n\pi_{i0}$ dan $\chi^2_{\text{hit}} = \sum (O_i - E_i)^2/E_i$.
+- Derajat bebasnya $\text{db} = k - 1 - m$: kurangi 1 karena total cacah tetap, dan kurangi lagi $m$ untuk tiap parameter yang ditaksir dari data yang sama.
+- Syarat wajib: sampel acak, kategori saling lepas dan mencakup semua, cacah (bukan persen), dan **setiap $E_i \geq 5$** — gabungkan kategori bila perlu.
+- Daerah penolakan **selalu ekor kanan**; gagal menolak bukan bukti klaim benar.
+- Satu kategori → uji satu proporsi (9.4); seluruh pola $k \geq 3$ kategori → uji kebaikan-suai. Statistik yang sama dipakai untuk tabel kontingensi di 10.7.
+- **Tag posisi bab: Fokus Utama UAS.**
+
+<CekPaham
+  pertanyaan="Sebuah soal meminta menguji apakah distribusi 5 kategori mengikuti klaim tertentu, tetapi satu kategori berfrekuensi harapan 3,2. Apa langkah yang benar sebelum menghitung chi-square?"
+  pilihan={["Tetap hitung chi-square apa adanya karena syaratnya pada frekuensi amatan", "Gabungkan kategori itu dengan kategori tetangga, lalu hitung ulang k dan derajat bebasnya", "Buang kategori itu dari data dan kurangi n", "Ganti taraf nyata menjadi 0,01 agar syaratnya longgar"]}
+  jawaban={1}
+  penjelasan="Syarat aproksimasi chi-square berlaku pada frekuensi harapan: setiap E_i harus minimal 5. Kategori berharapan 3,2 digabung dengan kategori tetangga yang bermakna; penggabungan mengurangi k sehingga derajat bebas db = k - 1 - m ikut berubah. Membuang kategori mengubah n dan merusak total, sedangkan mengganti alpha tidak memperbaiki aproksimasinya."
+/>
+
+## Latihan
+
+<Latihan bab="10-uji-dua-sampel" subbab="uji-kebaikan-suai-chi-square" />
+
+<Contoh judul="Bagian I · Kapan chi-square menggantikan uji satu proporsi?" tingkat="ujian" id="ex-msp-10-06-004" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Di Subbab 9.4 kamu menguji satu proporsi populasi $\pi$ melawan klaim $\pi_0$ dengan statistik $Z$. Di subbab ini kamu menguji seluruh vektor proporsi $(\pi_1, \dots, \pi_k)$ melawan distribusi klaim dengan statistik $\chi^2$.
+
+**Ditanya.** Jelaskan (a) pertanyaan penelitian seperti apa yang dijawab masing-masing uji, (b) kenapa menjalankan $k$ uji proporsi terpisah bukan pengganti uji kebaikan-suai, dan (c) apa hubungan kedua uji pada kasus $k = 2$ kategori.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Bedakan dari **pertanyaannya**: satu proporsi bertanya tentang satu kategori melawan gabungan sisanya; kebaikan-suai bertanya tentang pola keseluruhan. Bagian (b) dijawab dari taraf nyata gabungan: $k$ uji pada $\alpha = 0{,}05$ masing-masing memberi peluang menolak keliru yang jauh lebih besar dari 5% secara keseluruhan. Bagian (c) dijawab dari identitas $\chi^2 = Z^2$ untuk dua kategori.
+
+</Langkah>
+<Langkah judul="Jawab · Satu kategori vs seluruh pola">
+
+(a) Uji satu proporsi menjawab pertanyaan biner: "apakah proporsi kategori ini sama dengan klaim?" — misalnya proporsi pelanggan puas sama dengan 0,80. Uji kebaikan-suai menjawab pertanyaan pola: "apakah pembagian ke seluruh kategori mengikuti klaim?" — misalnya pangsa empat lini produk mengikuti 40/30/20/10. Pertanyaan kedua tidak bisa dijawab satu uji proporsi karena tidak ada satu pun kategori yang menjadi fokus tunggalnya; penyimpangan bisa tersebar di beberapa kategori sekaligus.
+
+(b) Menjalankan empat uji proporsi terpisah pada $\alpha = 0{,}05$ berarti empat kesempatan menolak $H_0$ secara keliru. Peluang paling sedikit satu penolakan keliru jauh di atas 5%, sehingga kesimpulan "distribusi menyimpang" bisa muncul hanya karena banyaknya pengujian, bukan karena datanya. Uji kebaikan-suai mengendalikan ini dengan satu statistik menyeluruh pada satu taraf nyata.
+
+(c) Untuk $k = 2$, kedua uji setara secara matematis: $\chi^2$ kebaikan-suai dengan db $= 1$ sama dengan kuadrat statistik $Z$ uji dua sisi satu proporsi. Portal ini tetap memakai uji proporsi untuk dua kategori karena statistik $Z$ memperlihatkan **arah** penyimpangannya (proporsi sampel di atas atau di bawah klaim), sedangkan $\chi^2$ yang selalu positif menyembunyikan arah itu.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian II · Studi kasus QC e-commerce: distribusi jenis keluhan vs klaim manajemen" tingkat="ujian" id="ex-msp-10-06-005" hasil="4.3400">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Manajemen platform e-commerce mengklaim keluhan pelanggan terbagi: pengiriman 50%, produk rusak 25%, pembayaran 15%, lain-lain 10%. Tim mutu mengambil sampel acak $300$ keluhan dan memperoleh cacah $(132, 84, 51, 33)$. Taraf nyata $\alpha = 0{,}05$.
+
+**Ditanya.** Uji apakah distribusi jenis keluhan sejalan dengan klaim manajemen, dan sebutkan kategori yang paling menyumbang penyimpangan.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Satu sampel kategorik, $k = 4$, klaim ditentukan penuh ($m = 0$): uji kebaikan-suai dengan $\text{db} = 3$. Frekuensi harapannya $E = 300 \times (0{,}50; 0{,}25; 0{,}15; 0{,}10) = (150, 75, 45, 30)$ — semua $\geq 5$, syarat terpenuhi. Nilai kritis $\chi^2_{0{,}05;3} = 7{,}8147$.
+
+</Langkah>
+<Langkah judul="Jawab · Statistik uji, keputusan, dan kategori penyumbang terbesar">
+
+**Langkah 1 — Statistik uji.**
+
+$$
+\chi^2_{\text{hit}} = \frac{(132-150)^2}{150} + \frac{(84-75)^2}{75} + \frac{(51-45)^2}{45} + \frac{(33-30)^2}{30}
+= 2{,}16 + 1{,}08 + 0{,}80 + 0{,}30 = \boxed{4{,}3400}.
+$$
+
+**Langkah 2 — Keputusan.** Karena $\chi^2_{\text{hit}} = 4{,}3400 < 7{,}8147$ (*p-value* $\approx 0{,}2270 > 0{,}05$), **gagal menolak $H_0$**: pada taraf nyata $5\%$, belum terdapat cukup bukti bahwa distribusi jenis keluhan menyimpang dari klaim manajemen.
+
+**Langkah 3 — Interpretasi bisnis.** Sumbangan terbesar berasal dari keluhan pengiriman ($2{,}16$ dari total $4{,}34$): keluhan pengiriman tercatat $132$, lebih sedikit dari harapan $150$ — arahnya justru lebih baik dari klaim. Keluhan produk rusak sedikit di atas harapan ($84$ vs $75$), layak dipantau pada sampel berikutnya, tetapi pada data ini selisihnya masih dalam goyangan wajar. Kesimpulan manajerialnya: tidak ada dasar statistik untuk menyatakan pola keluhan berubah; alokasi perbaikan tetap mengikuti klaim sampai bukti yang lebih kuat terkumpul.
+
+</Langkah>
+</Contoh>
