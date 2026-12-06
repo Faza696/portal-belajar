@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Compass, LineChart } from "lucide-react";
 import { UasNormalTool } from "./uas-normal-tool";
 import { UasTestWizard } from "./uas-test-wizard";
@@ -17,15 +17,32 @@ export function UasToolsHub({
 }) {
   const [activeTab, setActiveTab] = useState<UasToolTab>(defaultTab);
   const baseId = useId();
+  const normalTabRef = useRef<HTMLButtonElement>(null);
+  const wizardTabRef = useRef<HTMLButtonElement>(null);
   const normalTabId = `${baseId}-tab-normal`;
   const wizardTabId = `${baseId}-tab-wizard`;
   const normalPanelId = `${baseId}-panel-normal`;
   const wizardPanelId = `${baseId}-panel-wizard`;
 
+  useEffect(() => {
+    setActiveTab(defaultTab);
+  }, [defaultTab]);
+
   function handleTabKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault();
-      setActiveTab((prev) => (prev === "normal" ? "wizard" : "normal"));
+      const next: UasToolTab = activeTab === "normal" ? "wizard" : "normal";
+      setActiveTab(next);
+      if (next === "normal") normalTabRef.current?.focus();
+      else wizardTabRef.current?.focus();
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      setActiveTab("normal");
+      normalTabRef.current?.focus();
+    } else if (event.key === "End") {
+      event.preventDefault();
+      setActiveTab("wizard");
+      wizardTabRef.current?.focus();
     }
   }
 
@@ -38,9 +55,11 @@ export function UasToolsHub({
         onKeyDown={handleTabKeyDown}
       >
         <button
+          ref={normalTabRef}
           id={normalTabId}
           type="button"
           role="tab"
+          tabIndex={activeTab === "normal" ? 0 : -1}
           aria-selected={activeTab === "normal"}
           aria-controls={normalPanelId}
           className={`${styles.tabBtn} ${activeTab === "normal" ? styles.tabBtnActive : ""}`}
@@ -50,9 +69,11 @@ export function UasToolsHub({
           <span>Simulator Kurva Normal &amp; Tabel Z</span>
         </button>
         <button
+          ref={wizardTabRef}
           id={wizardTabId}
           type="button"
           role="tab"
+          tabIndex={activeTab === "wizard" ? 0 : -1}
           aria-selected={activeTab === "wizard"}
           aria-controls={wizardPanelId}
           className={`${styles.tabBtn} ${activeTab === "wizard" ? styles.tabBtnActive : ""}`}
