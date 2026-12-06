@@ -41,6 +41,8 @@ Jadi sebenarnya tidak ada konsep yang benar-benar asing di sini. Yang baru adala
 
 Bayangkan matriks $A$ sebagai mesin yang menerima vektor input $x$ lalu mengeluarkan vektor output $Ax$.
 
+Di statistika, ruang kolom adalah semua prediksi yang sanggup dihasilkan model, dan ruang null adalah arah yang tidak mengubah prediksi.
+
 Semua output yang sanggup dihasilkan mesin adalah **ruang kolom**, semua input yang dilempar ke nol adalah **ruang null**, dan bahan penyusun tiap baris mesinnya adalah **ruang baris**.
 
 Kabar baiknya, kamu cuma perlu satu kali OBE untuk membaca ketiganya—asal ingat aturan emas ini: OBE menjaga ruang baris dan ruang solusi tetap utuh, tapi **mengubah ruang kolom**, jadi basis ruang kolom wajib diambil dari matriks awal!
@@ -89,7 +91,9 @@ Misalkan $A$ matriks $m\times n$ dengan baris $r_1, \ldots, r_m$ dan kolom $c_1,
 
 Perhatikan tempat hidupnya baik-baik, karena di sinilah kesalahan pertama biasanya terjadi. Ruang baris dan ruang solusi sama-sama hidup di $\mathbb R^n$, ruang tempat $x$ tinggal, sedangkan ruang kolom hidup di $\mathbb R^m$, ruang tempat $Ax$ tinggal. Untuk matriks $A_{3\times 4}$: baris $r_i \in \mathbb R^4$ dan kolom $c_j \in \mathbb R^3$.
 
-Ketiga ruang itu dibaca dari satu bentuk eselon, tetapi dengan aturan ambil yang berbeda. Baris tak nol pada bentuk eselon adalah basis ruang baris. Kolom **awal** (sebelum OBE) yang posisinya menjadi kolom pivot adalah basis ruang kolom. Dan setiap peubah bebas pada solusi $Ax = 0$ menyumbang satu vektor arah basis ruang solusi. Alasan aturan ambilnya berbeda adalah isi teorema berikutnya.
+Ketiga ruang itu dibaca dari satu bentuk eselon, tetapi dengan aturan ambil yang berbeda. Baris tak nol pada bentuk eselon adalah basis ruang baris. Kolom **awal** (sebelum OBE) yang posisinya menjadi kolom pivot adalah basis ruang kolom.
+
+Dan setiap peubah bebas pada solusi $Ax = 0$ menyumbang satu vektor arah basis ruang solusi. Alasan aturan ambilnya berbeda adalah isi teorema berikutnya.
 
 <Teorema judul="Apa yang dipertahankan OBE, dan teorema rank–nullitas">
 
@@ -103,9 +107,13 @@ Misalkan $E$ bentuk eselon (EB) dari $A$ yang diperoleh dengan OBE. Maka:
 
 </Teorema>
 
-Bedah makna teorema itu sebelum dipakai. Butir pertama dan kedua adalah alasan kita boleh mengerjakan OBE dengan tenang untuk ruang baris dan ruang solusi: ruangnya tidak berubah, jadi basis yang dibaca dari bentuk eselon adalah basis ruang yang sama. Butir ketiga adalah peringatan sebaliknya: untuk ruang kolom, bentuk eselon hanya memberi tahu **posisi** pivotnya, bukan vektor basisnya. Vektor basisnya tetap kolom awal $A$ pada posisi itu, karena kolom awal itulah yang membangun semua hasil $Ax$.
+Bedah makna teorema itu sebelum dipakai. Butir pertama dan kedua adalah alasan kita boleh mengerjakan OBE dengan tenang untuk ruang baris dan ruang solusi: ruangnya tidak berubah, jadi basis yang dibaca dari bentuk eselon adalah basis ruang yang sama. Butir ketiga adalah peringatan sebaliknya: untuk ruang kolom, bentuk eselon hanya memberi tahu **posisi** pivotnya, bukan vektor basisnya.
 
-Butir keempat mengatakan ruang baris dan ruang kolom selalu berdimensi sama walaupun hidup di ruang yang berbeda ($\mathbb R^n$ melawan $\mathbb R^m$). Keduanya sama-sama menghitung banyak pivot: pivot dihitung per baris untuk ruang baris dan per kolom untuk ruang kolom, dan pivotnya adalah pivot yang sama. Butir kelima adalah hitungan Gambar kedua: $n$ kolom terbagi habis menjadi kolom pivot dan kolom bebas, jadi rank ditambah nullitas selalu $n$. Inilah alat cek tercepat di bab ini: bila rank dan nullitas yang kamu hitung tidak berjumlah $n$, salah satunya pasti keliru.
+Vektor basisnya tetap kolom awal $A$ pada posisi itu, karena kolom awal itulah yang membangun semua hasil $Ax$.
+
+Butir keempat mengatakan ruang baris dan ruang kolom selalu berdimensi sama walaupun hidup di ruang yang berbeda ($\mathbb R^n$ melawan $\mathbb R^m$). Keduanya sama-sama menghitung banyak pivot: pivot dihitung per baris untuk ruang baris dan per kolom untuk ruang kolom, dan pivotnya adalah pivot yang sama. Butir kelima adalah hitungan Gambar kedua: $n$ kolom terbagi habis menjadi kolom pivot dan kolom bebas, jadi rank ditambah nullitas selalu $n$.
+
+Inilah alat cek tercepat di bab ini: bila rank dan nullitas yang kamu hitung tidak berjumlah $n$, salah satunya pasti keliru.
 
 Satu akibat langsung dari definisi ruang kolom: SPL $Ax = b$ konsisten jika dan hanya jika $b \in \operatorname{Col}(A)$, karena $Ax$ persis adalah kombinasi linier kolom-kolom $A$ dengan koefisien komponen $x$. Pada Contoh 2, $c_1 + c_3$ tentu anggota $\operatorname{Col}(A)$, sedangkan $e_3 = (0, 0, 1)$ bukan, karena bidang $\operatorname{Col}(A)$ pada Gambar pertama tidak memuatnya.
 
@@ -139,7 +147,9 @@ Reduksi $A$ ke bentuk eselon tereduksi (EBT) $E$ dengan OBE, lalu:
 
 </Teorema>
 
-Bedah makna resep itu. Satu kali OBE cukup untuk ketiganya, karena ketiga ruang dibaca dari pivot yang sama: pivot menandai baris basis, kolom basis, dan peubah terikat sekaligus. Yang berbeda hanyalah dari mana vektor basisnya diambil. Untuk ruang baris, vektor basis boleh diambil dari bentuk eselon, karena OBE tidak mengubah ruang baris; baris awal yang menjadi baris pivot juga boleh, karena baris-baris itu bebas linier dan membangun ruang yang sama. Untuk ruang kolom, vektor basis **wajib** dari matriks awal, karena OBE mengubah ruang kolom; bentuk eselon hanya menunjukkan kolom mana yang diambil. Untuk ruang solusi, vektor basis dibangun dari persamaan eselon: peubah terikat dinyatakan dalam peubah bebas, lalu setiap peubah bebas digerakkan sendirian.
+Bedah makna resep itu. Satu kali OBE cukup untuk ketiganya, karena ketiga ruang dibaca dari pivot yang sama: pivot menandai baris basis, kolom basis, dan peubah terikat sekaligus. Yang berbeda hanyalah dari mana vektor basisnya diambil.
+
+Untuk ruang baris, vektor basis boleh diambil dari bentuk eselon, karena OBE tidak mengubah ruang baris; baris awal yang menjadi baris pivot juga boleh, karena baris-baris itu bebas linier dan membangun ruang yang sama. Untuk ruang kolom, vektor basis **wajib** dari matriks awal, karena OBE mengubah ruang kolom; bentuk eselon hanya menunjukkan kolom mana yang diambil. Untuk ruang solusi, vektor basis dibangun dari persamaan eselon: peubah terikat dinyatakan dalam peubah bebas, lalu setiap peubah bebas digerakkan sendirian.
 
 Cara lewat $A^t$ adalah wajah lain dari resep yang sama. Baris-baris $A$ menjadi kolom-kolom $A^t$, jadi $\operatorname{Row}(A) = \operatorname{Col}(A^t)$, dan basis ruang baris dapat dibaca sebagai basis ruang kolom dari $A^t$: kolom awal $A^t$ pada posisi pivotnya, yaitu baris awal $A$ yang menjadi baris pivot. Pada Contoh 2, cara ini memberi basis $\operatorname{Row}(A) = \{r_1, r_2\} = \{(-1, -2, -1, 1), (1, 2, 3, -1)\}$, setara dengan basis dari baris eselon $\{(1, 2, 0, -1), (0, 0, 1, 0)\}$.
 
@@ -173,7 +183,9 @@ Cara lewat $A^t$ adalah wajah lain dari resep yang sama. Baris-baris $A$ menjadi
 
 <FokusUAS judul="Pola soal ruang terkait matriks pada evaluasi">
 
-Pola soal pertama sering menguji penentuan basis ruang kolom, basis ruang baris, basis ruang solusi, dan rank dari satu matriks $3\times 3$. Kunci pola ini adalah satu kali OBE yang dibaca tiga kali: pivot memberi rank, kolom awal pivot memberi basis kolom, baris tak nol eselon memberi basis baris, dan peubah bebas memberi basis solusi (Contoh 3). Pola kedua adalah mencari basis dan dimensi ruang solusi SPL homogen tiga peubah, serta rank matriks $A_{3\times 4}$ (Contoh 2 dan Contoh 3). Pada kedua pola, teorema rank–nullitas adalah cek terakhir: rank ditambah nullitas harus sama dengan banyak kolom.
+Pola soal pertama sering menguji penentuan basis ruang kolom, basis ruang baris, basis ruang solusi, dan rank dari satu matriks $3\times 3$. Kunci pola ini adalah satu kali OBE yang dibaca tiga kali: pivot memberi rank, kolom awal pivot memberi basis kolom, baris tak nol eselon memberi basis baris, dan peubah bebas memberi basis solusi (Contoh 3). Pola kedua adalah mencari basis dan dimensi ruang solusi SPL homogen tiga peubah, serta rank matriks $A_{3\times 4}$ (Contoh 2 dan Contoh 3).
+
+Pada kedua pola, teorema rank–nullitas adalah cek terakhir: rank ditambah nullitas harus sama dengan banyak kolom.
 </FokusUAS>
 
 ### Tiga ruang dari matriks yang sudah eselon
@@ -231,13 +243,17 @@ $$
 
 **Jawab.** Matriksnya berukuran $3\times 4$, jadi ruang baris dan ruang solusi hidup di $\mathbb R^4$, ruang kolom di $\mathbb R^3$. Reduksi $A$ ke bentuk eselon tereduksi.
 
-**Langkah 1.** Siapkan kelipatan baris sumber $(1)b_1 = (-1, -2, -1, 1)$. Tambahkan pada baris target melalui $b_2 \leftarrow b_2 + (1)b_1$. Hasil barisnya $(1, 2, 3, -1) + (-1, -2, -1, 1) = (0, 0, 2, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+**Langkah 1.** Siapkan kelipatan baris sumber $(1)b_1 = (-1, -2, -1, 1)$. Tambahkan pada baris target melalui $b_2 \leftarrow b_2 + (1)b_1$. Hasil barisnya $(1, 2, 3, -1) + (-1, -2, -1, 1) = (0, 0, 2, 0)$.
+
+Baris sumber tetap memakai entri sebelum operasi.
 
 $$
 \begin{bmatrix} -1 & -2 & -1 & 1 \\ 0 & 0 & 2 & 0 \\ 1 & 2 & 2 & -1 \end{bmatrix}
 $$
 
-**Langkah 2.** Siapkan kelipatan baris sumber $(1)b_1 = (-1, -2, -1, 1)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (1)b_1$. Hasil barisnya $(1, 2, 2, -1) + (-1, -2, -1, 1) = (0, 0, 1, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+**Langkah 2.** Siapkan kelipatan baris sumber $(1)b_1 = (-1, -2, -1, 1)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (1)b_1$. Hasil barisnya $(1, 2, 2, -1) + (-1, -2, -1, 1) = (0, 0, 1, 0)$.
+
+Baris sumber tetap memakai entri sebelum operasi.
 
 $$
 \begin{bmatrix} -1 & -2 & -1 & 1 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 1 & 0 \end{bmatrix}
@@ -249,7 +265,9 @@ $$
 \begin{bmatrix} -1 & -2 & -1 & 1 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 1 & 0 \end{bmatrix}
 $$
 
-**Langkah 4.** Siapkan kelipatan baris sumber $(-1)b_2 = (0, 0, -1, 0)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (-1)b_2$. Hasil barisnya $(0, 0, 1, 0) + (0, 0, -1, 0) = (0, 0, 0, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+**Langkah 4.** Siapkan kelipatan baris sumber $(-1)b_2 = (0, 0, -1, 0)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (-1)b_2$. Hasil barisnya $(0, 0, 1, 0) + (0, 0, -1, 0) = (0, 0, 0, 0)$.
+
+Baris sumber tetap memakai entri sebelum operasi.
 
 $$
 \begin{bmatrix} -1 & -2 & -1 & 1 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}
@@ -261,7 +279,9 @@ $$
 \begin{bmatrix} 1 & 2 & 1 & -1 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}
 $$
 
-**Langkah 6.** Siapkan kelipatan baris sumber $(-1)b_2 = (0, 0, -1, 0)$. Tambahkan pada baris target melalui $b_1 \leftarrow b_1 + (-1)b_2$. Hasil barisnya $(1, 2, 1, -1) + (0, 0, -1, 0) = (1, 2, 0, -1)$. Baris sumber tetap memakai entri sebelum operasi.
+**Langkah 6.** Siapkan kelipatan baris sumber $(-1)b_2 = (0, 0, -1, 0)$. Tambahkan pada baris target melalui $b_1 \leftarrow b_1 + (-1)b_2$. Hasil barisnya $(1, 2, 1, -1) + (0, 0, -1, 0) = (1, 2, 0, -1)$.
+
+Baris sumber tetap memakai entri sebelum operasi.
 
 $$
 \begin{bmatrix} 1 & 2 & 0 & -1 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}
@@ -282,7 +302,9 @@ x_3 &= 0 && \text{(baris kedua)}.
 \end{aligned}
 $$
 
-Peubah terikatnya $x_1 = -2x_2 + x_4$ dan $x_3 = 0$, dengan $x_2$ dan $x_4$ bebas. Beri $x_2 = 1, x_4 = 0$: diperoleh vektor arah $(-2, 1, 0, 0)$. Beri $x_2 = 0, x_4 = 1$: diperoleh vektor arah $(1, 0, 0, 1)$. Jadi $\operatorname{Null}(A) = \operatorname{Span}\{(-2, 1, 0, 0), (1, 0, 0, 1)\}$, berdimensi $2$. Nullitasnya $2$, dan cek teorema terpenuhi: $2 + 2 = 4 = n$.
+Peubah terikatnya $x_1 = -2x_2 + x_4$ dan $x_3 = 0$, dengan $x_2$ dan $x_4$ bebas. Beri $x_2 = 1, x_4 = 0$: diperoleh vektor arah $(-2, 1, 0, 0)$. Beri $x_2 = 0, x_4 = 1$: diperoleh vektor arah $(1, 0, 0, 1)$.
+
+Jadi $\operatorname{Null}(A) = \operatorname{Span}\{(-2, 1, 0, 0), (1, 0, 0, 1)\}$, berdimensi $2$. Nullitasnya $2$, dan cek teorema terpenuhi: $2 + 2 = 4 = n$.
 
 **Cek.** Periksa kedua vektor arah: $A(-2, 1, 0, 0) = (2 - 2, -2 + 2, -2 + 2) = (0, 0, 0)$ dan $A(1, 0, 0, 1) = (-1 + 1, 1 - 1, 1 - 1) = (0, 0, 0)$. Keduanya memang anggota ruang solusi, dan karena bebas linier (komponen bebasnya membentuk pola identitas), keduanya basis. Sebagai uji ruang kolom: $c_1 + c_3 = (-2, 4, 3)$ adalah anggota $\operatorname{Col}(A)$ sehingga $Ax = (-2, 4, 3)$ konsisten, sedangkan $e_3 = (0, 0, 1)$ bukan anggota bidang itu sehingga $Ax = e_3$ tidak konsisten.
 
@@ -319,19 +341,25 @@ $$
 \begin{bmatrix} 1 & -1 & 2 & -1 \\ 2 & 1 & -2 & -2 \\ -1 & 2 & -4 & 1 \\ 3 & 0 & 0 & -3 \end{bmatrix}
 $$
 
-**Langkah 2.** Siapkan kelipatan baris sumber $(-2)b_1 = (-2, 2, -4, 2)$. Tambahkan pada baris target melalui $b_2 \leftarrow b_2 + (-2)b_1$. Hasil barisnya $(2, 1, -2, -2) + (-2, 2, -4, 2) = (0, 3, -6, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+**Langkah 2.** Siapkan kelipatan baris sumber $(-2)b_1 = (-2, 2, -4, 2)$. Tambahkan pada baris target melalui $b_2 \leftarrow b_2 + (-2)b_1$. Hasil barisnya $(2, 1, -2, -2) + (-2, 2, -4, 2) = (0, 3, -6, 0)$.
+
+Baris sumber tetap memakai entri sebelum operasi.
 
 $$
 \begin{bmatrix} 1 & -1 & 2 & -1 \\ 0 & 3 & -6 & 0 \\ -1 & 2 & -4 & 1 \\ 3 & 0 & 0 & -3 \end{bmatrix}
 $$
 
-**Langkah 3.** Siapkan kelipatan baris sumber $(1)b_1 = (1, -1, 2, -1)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (1)b_1$. Hasil barisnya $(-1, 2, -4, 1) + (1, -1, 2, -1) = (0, 1, -2, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+**Langkah 3.** Siapkan kelipatan baris sumber $(1)b_1 = (1, -1, 2, -1)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (1)b_1$. Hasil barisnya $(-1, 2, -4, 1) + (1, -1, 2, -1) = (0, 1, -2, 0)$.
+
+Baris sumber tetap memakai entri sebelum operasi.
 
 $$
 \begin{bmatrix} 1 & -1 & 2 & -1 \\ 0 & 3 & -6 & 0 \\ 0 & 1 & -2 & 0 \\ 3 & 0 & 0 & -3 \end{bmatrix}
 $$
 
-**Langkah 4.** Siapkan kelipatan baris sumber $(-3)b_1 = (-3, 3, -6, 3)$. Tambahkan pada baris target melalui $b_4 \leftarrow b_4 + (-3)b_1$. Hasil barisnya $(3, 0, 0, -3) + (-3, 3, -6, 3) = (0, 3, -6, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+**Langkah 4.** Siapkan kelipatan baris sumber $(-3)b_1 = (-3, 3, -6, 3)$. Tambahkan pada baris target melalui $b_4 \leftarrow b_4 + (-3)b_1$. Hasil barisnya $(3, 0, 0, -3) + (-3, 3, -6, 3) = (0, 3, -6, 0)$.
+
+Baris sumber tetap memakai entri sebelum operasi.
 
 $$
 \begin{bmatrix} 1 & -1 & 2 & -1 \\ 0 & 3 & -6 & 0 \\ 0 & 1 & -2 & 0 \\ 0 & 3 & -6 & 0 \end{bmatrix}
@@ -343,25 +371,33 @@ $$
 \begin{bmatrix} 1 & -1 & 2 & -1 \\ 0 & 1 & -2 & 0 \\ 0 & 3 & -6 & 0 \\ 0 & 3 & -6 & 0 \end{bmatrix}
 $$
 
-**Langkah 6.** Siapkan kelipatan baris sumber $(-3)b_2 = (0, -3, 6, 0)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (-3)b_2$. Hasil barisnya $(0, 3, -6, 0) + (0, -3, 6, 0) = (0, 0, 0, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+**Langkah 6.** Siapkan kelipatan baris sumber $(-3)b_2 = (0, -3, 6, 0)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (-3)b_2$. Hasil barisnya $(0, 3, -6, 0) + (0, -3, 6, 0) = (0, 0, 0, 0)$.
+
+Baris sumber tetap memakai entri sebelum operasi.
 
 $$
 \begin{bmatrix} 1 & -1 & 2 & -1 \\ 0 & 1 & -2 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 3 & -6 & 0 \end{bmatrix}
 $$
 
-**Langkah 7.** Siapkan kelipatan baris sumber $(-3)b_2 = (0, -3, 6, 0)$. Tambahkan pada baris target melalui $b_4 \leftarrow b_4 + (-3)b_2$. Hasil barisnya $(0, 3, -6, 0) + (0, -3, 6, 0) = (0, 0, 0, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+**Langkah 7.** Siapkan kelipatan baris sumber $(-3)b_2 = (0, -3, 6, 0)$. Tambahkan pada baris target melalui $b_4 \leftarrow b_4 + (-3)b_2$. Hasil barisnya $(0, 3, -6, 0) + (0, -3, 6, 0) = (0, 0, 0, 0)$.
+
+Baris sumber tetap memakai entri sebelum operasi.
 
 $$
 \begin{bmatrix} 1 & -1 & 2 & -1 \\ 0 & 1 & -2 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}
 $$
 
-**Langkah 8.** Siapkan kelipatan baris sumber $(1)b_2 = (0, 1, -2, 0)$. Tambahkan pada baris target melalui $b_1 \leftarrow b_1 + (1)b_2$. Hasil barisnya $(1, -1, 2, -1) + (0, 1, -2, 0) = (1, 0, 0, -1)$. Baris sumber tetap memakai entri sebelum operasi.
+**Langkah 8.** Siapkan kelipatan baris sumber $(1)b_2 = (0, 1, -2, 0)$. Tambahkan pada baris target melalui $b_1 \leftarrow b_1 + (1)b_2$. Hasil barisnya $(1, -1, 2, -1) + (0, 1, -2, 0) = (1, 0, 0, -1)$.
+
+Baris sumber tetap memakai entri sebelum operasi.
 
 $$
 \begin{bmatrix} 1 & 0 & 0 & -1 \\ 0 & 1 & -2 & 0 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{bmatrix}
 $$
 
-**Baca eselon.** Pivot berada pada kolom pertama dan kedua; peubah bebasnya $r$ dan $s$. Persamaannya $p - s = 0$ dan $q - 2r = 0$, jadi $p = s$ dan $q = 2r$. Beri $r = 1, s = 0$: diperoleh vektor arah $(0, 2, 1, 0)$. Beri $r = 0, s = 1$: diperoleh vektor arah $(1, 0, 0, 1)$. Jadi basis ruang solusinya $\{(0, 2, 1, 0), (1, 0, 0, 1)\}$ dan pemecahan umumnya
+**Baca eselon.** Pivot berada pada kolom pertama dan kedua; peubah bebasnya $r$ dan $s$. Persamaannya $p - s = 0$ dan $q - 2r = 0$, jadi $p = s$ dan $q = 2r$. Beri $r = 1, s = 0$: diperoleh vektor arah $(0, 2, 1, 0)$.
+
+Beri $r = 0, s = 1$: diperoleh vektor arah $(1, 0, 0, 1)$. Jadi basis ruang solusinya $\{(0, 2, 1, 0), (1, 0, 0, 1)\}$ dan pemecahan umumnya
 
 $$
 (p, q, r, s) = r(0, 2, 1, 0) + s(1, 0, 0, 1) = (s, 2r, r, s).
@@ -391,13 +427,17 @@ $$
 
 **Jawab.** Bagian (a) dulu. Reduksi $A$.
 
-**Langkah 1.** Siapkan kelipatan baris sumber $(2)b_1 = (2, 4, 6)$. Tambahkan pada baris target melalui $b_2 \leftarrow b_2 + (2)b_1$. Hasil barisnya $(-2, 1, 0) + (2, 4, 6) = (0, 5, 6)$. Baris sumber tetap memakai entri sebelum operasi.
+**Langkah 1.** Siapkan kelipatan baris sumber $(2)b_1 = (2, 4, 6)$. Tambahkan pada baris target melalui $b_2 \leftarrow b_2 + (2)b_1$. Hasil barisnya $(-2, 1, 0) + (2, 4, 6) = (0, 5, 6)$.
+
+Baris sumber tetap memakai entri sebelum operasi.
 
 $$
 \begin{bmatrix} 1 & 2 & 3 \\ 0 & 5 & 6 \\ -1 & 3 & 3 \end{bmatrix}
 $$
 
-**Langkah 2.** Siapkan kelipatan baris sumber $(1)b_1 = (1, 2, 3)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (1)b_1$. Hasil barisnya $(-1, 3, 3) + (1, 2, 3) = (0, 5, 6)$. Baris sumber tetap memakai entri sebelum operasi.
+**Langkah 2.** Siapkan kelipatan baris sumber $(1)b_1 = (1, 2, 3)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (1)b_1$. Hasil barisnya $(-1, 3, 3) + (1, 2, 3) = (0, 5, 6)$.
+
+Baris sumber tetap memakai entri sebelum operasi.
 
 $$
 \begin{bmatrix} 1 & 2 & 3 \\ 0 & 5 & 6 \\ 0 & 5 & 6 \end{bmatrix}
@@ -409,13 +449,17 @@ $$
 \begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & \tfrac65 \\ 0 & 5 & 6 \end{bmatrix}
 $$
 
-**Langkah 4.** Siapkan kelipatan baris sumber $(-5)b_2 = (0, -5, -6)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (-5)b_2$. Hasil barisnya $(0, 5, 6) + (0, -5, -6) = (0, 0, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+**Langkah 4.** Siapkan kelipatan baris sumber $(-5)b_2 = (0, -5, -6)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (-5)b_2$. Hasil barisnya $(0, 5, 6) + (0, -5, -6) = (0, 0, 0)$.
+
+Baris sumber tetap memakai entri sebelum operasi.
 
 $$
 \begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & \tfrac65 \\ 0 & 0 & 0 \end{bmatrix}
 $$
 
-**Langkah 5.** Siapkan kelipatan baris sumber $(-2)b_2 = (0, -2, -\tfrac{12}{5})$. Tambahkan pada baris target melalui $b_1 \leftarrow b_1 + (-2)b_2$. Hasil barisnya $(1, 2, 3) + (0, -2, -\tfrac{12}{5}) = (1, 0, \tfrac35)$. Baris sumber tetap memakai entri sebelum operasi.
+**Langkah 5.** Siapkan kelipatan baris sumber $(-2)b_2 = (0, -2, -\tfrac{12}{5})$. Tambahkan pada baris target melalui $b_1 \leftarrow b_1 + (-2)b_2$. Hasil barisnya $(1, 2, 3) + (0, -2, -\tfrac{12}{5}) = (1, 0, \tfrac35)$.
+
+Baris sumber tetap memakai entri sebelum operasi.
 
 $$
 \begin{bmatrix} 1 & 0 & \tfrac35 \\ 0 & 1 & \tfrac65 \\ 0 & 0 & 0 \end{bmatrix}
@@ -429,7 +473,9 @@ $$
 
 Nullitasnya $1$, dan $2 + 1 = 3 = n$.
 
-Bagian (b): perhatikan persamaan pertama dan ketiga pada SPL homogen sama persis, jadi syaratnya tinggal dua. Kurangkan persamaan kedua dari persamaan pertama: $(p + 2q + 3r) - (p + 2q - 3r) = 6r = 0$, jadi $r = 0$. Substitusikan ke persamaan pertama: $p + 2q = 0$, jadi $p = -2q$ dengan $q$ bebas. Beri $q = 1$: vektor arah $(-2, 1, 0)$. Basis ruang solusinya $\{(-2, 1, 0)\}$ dan dimensinya $1$. Rank matriks koefisiennya $2$ (dua persamaan yang benar-benar berbeda), dan $2 + 1 = 3 = n$.
+Bagian (b): perhatikan persamaan pertama dan ketiga pada SPL homogen sama persis, jadi syaratnya tinggal dua. Kurangkan persamaan kedua dari persamaan pertama: $(p + 2q + 3r) - (p + 2q - 3r) = 6r = 0$, jadi $r = 0$. Substitusikan ke persamaan pertama: $p + 2q = 0$, jadi $p = -2q$ dengan $q$ bebas.
+
+Beri $q = 1$: vektor arah $(-2, 1, 0)$. Basis ruang solusinya $\{(-2, 1, 0)\}$ dan dimensinya $1$. Rank matriks koefisiennya $2$ (dua persamaan yang benar-benar berbeda), dan $2 + 1 = 3 = n$.
 
 **Cek.** Untuk bagian (a): $A(-3, -6, 5) = (-3 - 12 + 15, 6 - 6 + 0, 3 - 18 + 15) = (0, 0, 0)$. Untuk bagian (b): $(-2, 1, 0)$ memenuhi $-2 + 2 + 0 = 0$ dan $-2 + 2 - 0 = 0$. Keduanya benar, dan pada kedua bagian rank ditambah nullitas sama dengan banyak kolom, sebagaimana dituntut teorema.
 
