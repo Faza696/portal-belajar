@@ -125,10 +125,10 @@ body.portal ::selection {
 .masthead-landing .nav-learn-landing {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   padding: .35rem .8rem;
   border-radius: 999px;
-  color: var(--primary-deep) !important;
+  color: var(--primary-deep);
   font-weight: 750;
   transition: background-color 150ms ease, color 150ms ease;
 }
@@ -136,7 +136,7 @@ body.portal ::selection {
   background: color-mix(in srgb, var(--primary) 10%, var(--panel));
 }
 .dark .masthead-landing .nav-learn-landing {
-  color: #f8fafc;
+  color: #e2e8f0;
 }
 .dark .masthead-landing .nav-learn-landing:hover {
   color: var(--primary-deep);
@@ -205,6 +205,11 @@ body.portal ::selection {
   background: var(--panel-subtle);
   color: var(--ink);
 }
+.masthead nav a[aria-current="page"]:not(.nav-uas) {
+  background: color-mix(in srgb, var(--primary) 13%, var(--panel));
+  color: var(--primary-deep);
+  font-weight: 750;
+}
 @media (max-width: 420px) {
   .masthead:not(.masthead-landing) nav a:not(.nav-uas) {
     padding-inline: .45rem;
@@ -222,9 +227,12 @@ body.portal ::selection {
   color: var(--uas) !important;
   font-weight: 750 !important;
   font-size: .85rem !important;
-  transition: filter 150ms ease, transform 120ms ease;
+  touch-action: manipulation;
+  transition: filter 150ms ease, transform 120ms ease, box-shadow 150ms ease;
 }
 .nav-uas:hover { text-decoration: none !important; filter: brightness(.96); transform: translateY(-1px); }
+.nav-uas:active { transform: translateY(0); }
+.nav-uas[aria-current="page"] { box-shadow: 0 0 0 2px color-mix(in srgb, var(--uas-border) 45%, transparent); }
 .theme-button {
   display: grid;
   place-items: center;
@@ -237,16 +245,17 @@ body.portal ::selection {
   color: var(--muted);
   cursor: pointer;
   touch-action: manipulation;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
 }
 .theme-button:hover { background: var(--panel-subtle); border-color: var(--border-strong); color: var(--ink); }
+.theme-button:active { transform: translateY(1px); }
 .head-actions { display: flex; align-items: center; gap: .6rem; }
 .nav-divider { width: 1px; height: 24px; background: var(--border-strong); flex-shrink: 0; }
 .profile-avatar-btn {
   display: inline-grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 9999px;
   flex-shrink: 0;
   touch-action: manipulation;
@@ -337,8 +346,13 @@ body.portal ::selection {
   background: #dbf5ee;
   border: 1px solid #76b7a9;
 }
-a.fondasi-uas-pill { min-height: 40px; }
-a.uas-pill { min-height: 40px; }
+.dark .fondasi-uas-pill {
+  background: rgba(13, 148, 136, 0.24);
+  color: #5eead4;
+  border-color: rgba(45, 212, 191, 0.35);
+}
+a.fondasi-uas-pill { min-height: 44px; }
+a.uas-pill { min-height: 44px; }
 .pra-uts-pill {
   background: var(--pra-uts-bg);
   color: var(--muted);
@@ -380,10 +394,13 @@ a.uas-pill { min-height: 40px; }
 /* Center short equations without putting the start of a long equation outside the scroll area. */
 .katex-display {
   max-width: 100%;
+  margin-block: 1.05rem;
+  padding-block: .2rem;
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
+  scrollbar-width: thin;
 }
 .katex-display > .katex > .katex-html {
   inline-size: max-content;
@@ -425,4 +442,8 @@ a.uas-pill { min-height: 40px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+@media print {
+  body.portal { background: #ffffff; color: #0f172a; }
+  .masthead, .reading-progress-track, .skip-link, .site-footer { display: none !important; }
 }

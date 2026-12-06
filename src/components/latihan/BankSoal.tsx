@@ -119,7 +119,14 @@ function KartuSoal({ soal, nomor, status, simpan }: {
           {opsi.map((opsiTeks, index) => {
             const nilai = soal.tipe === "pg" ? PILIHAN[index] : opsiTeks;
             const selected = isi === nilai;
-            return <label className={`${styles.option} ${selected ? styles.optionSelected : ""}`} key={nilai}>
+            const optionStateClass = selected
+              ? status === "benar"
+                ? styles.optionCorrect
+                : status === "salah"
+                  ? styles.optionWrong
+                  : styles.optionSelected
+              : "";
+            return <label className={`${styles.option} ${optionStateClass}`} key={nilai}>
               <input
                 className={styles.optionRadio}
                 type="radio"
