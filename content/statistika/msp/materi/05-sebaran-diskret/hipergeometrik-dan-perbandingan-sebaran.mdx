@@ -42,13 +42,17 @@ Ingat: dari 5.3 kamu membawa kombinasi ${}_nC_X$ dan syarat binomial — peluang
 
 ## Gambaran dan intuisi
 
-Bayangkan sebuah departemen mempunyai 10 komputer, dan 4 di antaranya terpasang perangkat lunak ilegal. Auditor memeriksa 3 komputer yang dipilih acak. Berapa peluang tepat 2 dari 3 komputer yang diperiksa itu terpasang perangkat lunak ilegal?
+Bayangkan sebuah departemen punya 10 komputer, dan 4 di antaranya terpasang perangkat lunak ilegal. Suatu hari auditor datang dan memeriksa 3 komputer yang dipilih acak. Berapa peluang tepat 2 dari 3 komputer itu terpasang perangkat lunak ilegal?
 
-Soal ini tidak bisa dijawab dengan binomial. Begitu satu komputer diperiksa, komputer itu tidak dikembalikan ke kelompok, sehingga peluang komputer berikutnya berubah: dari $4/10$ menjadi $3/9$ atau $4/9$ bergantung hasil pertama. Populasinya hingga dan menyusut, dan trial-nya dependen. Sebaran hipergeometrik dirancang persis untuk situasi ini: ia menghitung peluang dari kombinasi — berapa cara memilih sukses dan gagal dari populasi, dibagi seluruh cara memilih sampelnya.
+Soal ini tidak bisa dijawab dengan binomial. Begitu satu komputer selesai diperiksa, komputer itu tidak dikembalikan ke kelompok — jadi peluang komputer berikutnya ikut berubah, dari $4/10$ menjadi $3/9$ atau $4/9$ tergantung hasil pertama.
+
+Populasinya terbatas dan menyusut setiap pengambilan, dan tiap trial bergantung pada trial sebelumnya. Sebaran hipergeometrik dirancang persis untuk situasi ini: peluangnya dihitung dari kombinasi — banyak cara memilih sukses dan gagal dari populasi, dibagi seluruh cara memilih sampelnya.
 
 <BahasaGampang judul="Hipergeometrik itu mengambil tanpa mengembalikan">
 
-Binomial mengandaikan setiap pengambilan melihat populasi yang sama, seperti mengembalikan bola ke dalam kotak. Hipergeometrik mengandaikan bolanya *tidak* dikembalikan: kotak menyusut, peluang berubah tiap pengambilan, dan yang dihitung adalah komposisi sampel yang terambil dari populasi yang diketahui persis isinya.
+Bayangkan satu toples berisi 10 permen: 4 rasa stroberi dan 6 rasa jeruk. Kamu mengambil 3 permen tanpa melihat, lalu memakannya — tidak ada permen yang kembali ke toples.
+
+Hipergeometrik menjawab pertanyaan seperti "berapa peluang tepat 2 dari 3 permen itu stroberi?" Kuncinya: isi toples berubah setiap pengambilan, jadi peluangnya ikut berubah dari satu pengambilan ke pengambilan berikutnya.
 
 </BahasaGampang>
 
@@ -99,7 +103,9 @@ $$
 \mu = E(X) = \frac{nA}{N}, \qquad \sigma = \sqrt{\frac{nA(N-A)}{N^2} \cdot \frac{N-n}{N-1}}.
 $$
 
-**Cara membaca rumus ini.** Rata-ratanya adalah ukuran sampel dikali proporsi sukses dalam populasi, $A/N$: dari 3 komputer yang diperiksa dari populasi yang $4/10$-nya ilegal, rata-rata yang ilegal adalah $3 \times 0{,}4 = 1{,}2$. Ragamnya menyerupai ragam binomial $np(1-p)$ dengan $p = A/N$, tetapi dikali **faktor koreksi populasi terbatas (FKT)** $\frac{N-n}{N-1}$. FKT selalu kurang dari 1 (untuk $n > 1$), dan maknanya masuk akal: karena sampel tanpa pengembalian menyapu sebagian populasi, komposisi sampel lebih terikat pada komposisi populasi, sehingga penyebarannya lebih kecil daripada pengambilan dengan pengembalian. Bila sampelnya adalah seluruh populasi ($n = N$), FKT menjadi nol dan ragamnya nol — memang tidak ada lagi ketidakpastian.
+**Cara membaca rumus ini.** Rata-ratanya adalah ukuran sampel dikali proporsi sukses dalam populasi, $A/N$: dari 3 komputer yang diperiksa dari populasi yang $4/10$-nya ilegal, rata-rata yang ilegal adalah $3 \times 0{,}4 = 1{,}2$. Ragamnya menyerupai ragam binomial $np(1-p)$ dengan $p = A/N$, tetapi dikali **faktor koreksi populasi terbatas (FKT)** $\frac{N-n}{N-1}$.
+
+FKT selalu kurang dari 1 (untuk $n > 1$), dan maknanya masuk akal: karena sampel tanpa pengembalian menyapu sebagian populasi, komposisi sampel lebih terikat pada komposisi populasi, sehingga penyebarannya lebih kecil daripada pengambilan dengan pengembalian. Bila sampelnya adalah seluruh populasi ($n = N$), FKT menjadi nol dan ragamnya nol — memang tidak ada lagi ketidakpastian.
 
 </Rumus>
 
@@ -169,6 +175,8 @@ Artinya, peluang 2 dari 3 komputer yang dipilih terpasang perangkat lunak ilegal
 
 Pakai rumus karakteristik hlm. 46: rata-rata adalah $nA/N$, dan ragam adalah $\frac{nA(N-A)}{N^2}$ dikali FKT $\frac{N-n}{N-1}$. Hitung FKT-nya secara eksplisit agar terlihat koreksinya.
 
+**Kenapa distribusi ini yang dipilih.** Sinyal pada soal adalah populasi kecil yang komposisinya diketahui persis, $N = 10$ dengan $A = 4$, dan sampel yang diambil tanpa pengembalian. Binomial tidak cocok karena peluang sukses berubah setelah tiap pengambilan, sehingga ragam wajib dikoreksi FKT agar tidak terlalu besar.
+
 </Langkah>
 <Langkah judul="Langkah 1 · Hitung rata-rata">
 
@@ -211,6 +219,8 @@ $$
 <Langkah judul="Ide/Strategi Pengerjaan">
 
 "Paling sedikit satu" lebih pendek dihitung lewat komplemennya: satu dikurangi peluang tidak ada cacat sama sekali, $P(X = 0)$. Hitung $P(X = 0)$ dengan rumus hipergeometrik, lalu kurangkan dari 1.
+
+**Kenapa distribusi ini yang dipilih.** Sinyal pada soal adalah lot terbatas $N = 15$ dengan $A = 5$ cacat yang diketahui, dan pengambilan $n = 4$ tanpa pengembalian untuk pemeriksaan. Binomial tidak cocok karena komposisi lot menyusut setiap pengambilan dan peluang cacat berikutnya bergantung pada hasil sebelumnya, sedangkan Poisson tidak cocok karena soal bukan tentang laju kejadian per interval.
 
 </Langkah>
 <Langkah judul="Langkah 1 · Hitung peluang nol cacat">
@@ -301,12 +311,20 @@ $$
 <Ringkasan>
 
 - **Tag posisi bab: Pra-UTS.** Hipergeometrik + FKT adalah soal UTS Bagian II nomor 3; perbandingan tiga sebaran adalah soal Bagian I nomor 3.
-- **Hipergeometrik** berlaku untuk populasi hingga tanpa pengembalian; trial-nya dependen (hlm. 43–44).
-- **Peluang hipergeometrik:** $P(X) = \frac{\binom{A}{X} \binom{N-A}{n-X}}{\binom{N}{n}}$ (hlm. 45).
-- **Karakteristik:** $\mu = \frac{nA}{N}$ dan $\sigma^2 = \frac{nA(N-A)}{N^2} \cdot \frac{N-n}{N-1}$, dengan FKT $\frac{N-n}{N-1}$ (hlm. 46).
-- **Perbandingan:** binomial = $n$ percobaan independen dengan $p$ tetap; Poisson = kejadian dalam bentangan dengan laju $\lambda$; hipergeometrik = sampel tanpa pengembalian dari populasi hingga.
+- **Hipergeometrik** dipakai untuk populasi hingga yang diambil tanpa pengembalian; tiap trial-nya dependen (hlm. 43–44).
+- **Peluang hipergeometrik:** $P(X) = \frac{\binom{A}{X} \binom{N-A}{n-X}}{\binom{N}{n}}$ — banyak cara memilih sampel berisi tepat $X$ sukses, dibagi seluruh cara memilih sampel (hlm. 45).
+- **Karakteristik:** $\mu = \frac{nA}{N}$ dan $\sigma^2 = \frac{nA(N-A)}{N^2} \cdot \frac{N-n}{N-1}$; faktor $\frac{N-n}{N-1}$ adalah FKT (hlm. 46).
+- **Perbandingan:** binomial untuk $n$ percobaan independen dengan $p$ tetap; Poisson untuk kejadian dalam satu bentangan dengan laju $\lambda$; hipergeometrik untuk sampel tanpa pengembalian dari populasi hingga.
 
 </Ringkasan>
+
+**Kenapa bab ini fondasi wajib UAS:** Pengambilan tanpa pengembalian dan Faktor Koreksi Populasi (FKT) muncul kembali pada standard error proporsi dan rataan untuk populasi terbatas. Perbandingan tiga sebaran di subbab ini juga melatih pemilihan model, keterampilan yang menentukan rumus sejak langkah pertama soal UAS.
+
+**Jebakan Ujian yang Sering Bikin Keliru:**
+
+- Memakai binomial dengan $p = A/N$ yang tetap untuk pengambilan tanpa pengembalian. Peluang berubah setelah tiap pengambilan, jadi model yang tepat adalah hipergeometrik.
+- Melupakan FKT pada ragam, atau malah menerapkan FKT pada rata-rata. FKT $\frac{N-n}{N-1}$ hanya mengoreksi ragam dan simpangan baku; rata-rata tetap $\mu = \frac{nA}{N}$.
+- Tertukar antara $N$ dan $n$, atau antara $A$ dan $N-A$. $N$ adalah populasi dan $n$ adalah sampel; tertukar satu saja membalik seluruh hitungan kombinasi.
 
 ## Latihan
 
@@ -357,7 +375,9 @@ Bayangkan dua cara mengambil: dengan pengembalian, sampel bisa berisi sukses yan
 
 Pada pengambilan dengan pengembalian, populasi tidak pernah berubah: sampel bisa kebetulan berisi sukses semua atau gagal semua, karena setiap pengambilan menghadapi peluang yang sama. Pada pengambilan tanpa pengembalian, populasi *menahan* sampelnya: begitu beberapa sukses terambil, sisa sukses di populasi berkurang, sehingga pengambilan berikutnya lebih kecil peluangnya menghasilkan sukses lagi. Mekanisme penahan-diri inilah yang mengecilkan penyebaran.
 
-FKT mengukur kekuatan penahan itu. Bila sampelnya kecil dibandingkan populasi ($n$ jauh lebih kecil dari $N$), FKT mendekati 1 dan hipergeometrik hampir sama dengan binomial — populasi hampir tidak terasa menyusut. Bila sampelnya mendekati seluruh populasi, FKT mendekati 0: sampel hampir pasti mencerminkan populasi persis, dan ketidakpastiannya hilang. Contoh komputer pada halaman ini memperlihatkannya dengan angka: ragam binomial setaranya 0,72 menyusut menjadi 0,56 setelah dikali FKT $7/9$.
+FKT mengukur kekuatan penahan itu. Bila sampelnya kecil dibandingkan populasi ($n$ jauh lebih kecil dari $N$), FKT mendekati 1 dan hipergeometrik hampir sama dengan binomial — populasi hampir tidak terasa menyusut.
+
+Bila sampelnya mendekati seluruh populasi, FKT mendekati 0: sampel hampir pasti mencerminkan populasi persis, dan ketidakpastiannya hilang. Contoh komputer pada halaman ini memperlihatkannya dengan angka: ragam binomial setaranya 0,72 menyusut menjadi 0,56 setelah dikali FKT $7/9$.
 
 </Langkah>
 </Contoh>
