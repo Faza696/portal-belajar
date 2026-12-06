@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { BookOpen, Clock, Flame, ListChecks, ArrowRight, Layers } from 'lucide-react';
+import type { ComponentPropsWithoutRef } from 'react';
 import type { MDXComponents } from 'mdx/types';
 import defaultComponents from 'fumadocs-ui/mdx';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
@@ -44,6 +45,11 @@ export default async function Material({ params }: Params) {
   const components = {
     ...defaultComponents,
     ...materiComponents,
+    table: (props: ComponentPropsWithoutRef<'table'>) => (
+      <div className="reader-table-scroll" role="region" aria-label="Tabel materi dapat digeser" tabIndex={0}>
+        <table {...props} />
+      </div>
+    ),
     Latihan: (props: { bab: string; subbab: string; jumlah?: number }) => (
       <div className="reader-exercises"><Latihan {...props} soal={questions} site={SITE} /></div>
     ),

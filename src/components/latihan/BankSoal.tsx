@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import {
   BookOpenCheck, CheckCircle2, ChevronDown, ChevronUp,
   Filter, Flame, Lightbulb, RotateCcw, Sparkles, XCircle,
@@ -132,9 +132,9 @@ function KartuSoal({ soal, nomor, status, simpan }: {
               <span className={styles.optionKey} aria-hidden>
                 {soal.tipe === "pg" ? nilai : (opsiTeks === "Benar" ? "B" : "S")}
               </span>
-              <span className={styles.optionContent}>
+              <div className={styles.optionContent}>
                 <Markdown>{opsiTeks}</Markdown>
-              </span>
+              </div>
             </label>;
           })}
         </div>
@@ -243,6 +243,15 @@ function KumpulanSoal({ soal, site, licenseId = "gratis", filter, defaultFokus =
   const [status, setStatus] = useState("");
   const [ulangan, setUlangan] = useState<string[] | null>(null);
   const [sesi, setSesi] = useState(0);
+
+  useEffect(() => {
+    setFokus(Object.hasOwn(examScopeLabels, defaultFokus) ? defaultFokus : "");
+  }, [defaultFokus]);
+
+  const questionIndexMap = useMemo(
+    () => new Map(soal.map((item, idx) => [item.id, idx + 1])),
+    [soal],
+  );
 
   useEffect(() => {
     const muat = () => setProgres(bacaStatus(key));
@@ -356,7 +365,7 @@ function KumpulanSoal({ soal, site, licenseId = "gratis", filter, defaultFokus =
       </div>
     </div>
 
-    {aktif.map((item) => <KartuSoal key={item.id + "-" + sesi} soal={item} nomor={soal.indexOf(item) + 1} status={progres[item.id]} simpan={(nilai, answer) => simpan(item.id, nilai, answer)} />)}
+    {aktif.map((item) => <KartuSoal key={item.id + "-" + sesi} soal={item} nomor={questionIndexMap.get(item.id) ?? 1} status={progres[item.id]} simpan={(nilai, answer) => simpan(item.id, nilai, answer)} />)}
     {!aktif.length && <p className={styles.emptyNote}>{soal.length ? "Tidak ada soal dengan filter ini." : "Belum ada soal yang tersedia."}</p>}
   </div>;
 }
