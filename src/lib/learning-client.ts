@@ -71,8 +71,15 @@ export function syncLearning(site: string, nickname?: string): Promise<Leaderboa
         snapshot = await request({ action: 'award', ...stored.activity });
         saveActivity(site, stored.activity, true);
       } catch (error) {
-        if (!(error instanceof LearningRequestError) || ![400, 404, 422].includes(error.status)) throw error;
-        localStorage.removeItem(key);
+        if (error instanceof LearningRequestError && [400, 404, 422].includes(error.status)) {
+          localStorage.removeItem(key);
+          continue;
+        }
+        // Kegagalan sementara (429/5xx/jaringan) pada satu aktivitas tertunda
+        // tidak boleh menggagalkan seluruh sinkronisasi: snapshot peringkat
+        // yang sudah berhasil dimuat tetap dipakai, dan aktivitas ini dicoba
+        // lagi pada sinkronisasi berikutnya.
+        break;
       }
     }
     return snapshot;

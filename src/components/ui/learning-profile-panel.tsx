@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Check } from 'lucide-react';
 import { getLearningTier, LEARNING_TIERS, parseNickname, XP_BY_SOURCE, type LeaderboardSnapshot } from '@/lib/learning-profile';
 import { syncLearning } from '@/lib/learning-client';
@@ -20,7 +20,11 @@ export function LearningProfilePanel({ site, full = false }: { site: string; ful
   const [notice, setNotice] = useState('');
   const [saving, setSaving] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [draftAvatar, setDraftAvatar] = useState<PortalAvatar | null>(null);
+  const [avatarSaved, setAvatarSaved] = useState(false);
+  const savedTimer = useRef<number | undefined>(undefined);
   const avatar = usePortalAvatar();
+  useEffect(() => () => window.clearTimeout(savedTimer.current), []);
   useEffect(() => {
     let active = true;
     function refresh() {
@@ -50,6 +54,18 @@ export function LearningProfilePanel({ site, full = false }: { site: string; ful
   function chooseAvatar(value: PortalAvatar) {
     try { window.localStorage.setItem(AVATAR_STORAGE_KEY, value); } catch { /* penyimpanan tidak tersedia */ }
     window.dispatchEvent(new Event(AVATAR_CHANGE_EVENT));
+  }
+
+  const pickerAvatar = draftAvatar ?? avatar;
+  const avatarDirty = draftAvatar !== null && draftAvatar !== avatar;
+
+  function saveAvatar() {
+    if (!avatarDirty || !draftAvatar) return;
+    chooseAvatar(draftAvatar);
+    setDraftAvatar(null);
+    setAvatarSaved(true);
+    window.clearTimeout(savedTimer.current);
+    savedTimer.current = window.setTimeout(() => setAvatarSaved(false), 2500);
   }
 
   const user = board?.profile;
@@ -93,26 +109,34 @@ export function LearningProfilePanel({ site, full = false }: { site: string; ful
       {user?.rank ? <strong>Peringkat #{user.rank} dari {board.total} siswa</strong> : <p>Daftarkan nama untuk masuk peringkat.</p>}
     </>}
     <p role="status" data-kind={noticeKind} className={styles.notice}>{notice || (!board ? 'Memuat profil…' : '')}</p>
-    {!board && notice && <button onClick={() => setAttempt(value => value + 1)}>Coba lagi</button>}
-    {!full ? <Link href="/leaderboard">Buka profil dan peringkat →</Link> : board && <>
+    {!board && notice && <div className={styles.errorActions}>
+      <button type="button" onClick={() => setAttempt(value => value + 1)}>Coba lagi</button>
+      {!full && <Link className={styles.profileLink} href="/leaderboard">Buka profil dan peringkat →</Link>}
+    </div>}
+    {!full ? (board ? <Link className={styles.profileLink} href="/leaderboard">Buka profil dan peringkat →</Link> : null) : board && <>
       <div className={styles.picker}>
         <h3>Pilih Avatar</h3>
         <div className={styles.pickerRow} role="group" aria-label="Pilih avatar">
           {AVATAR_CHOICES.map(choice => {
-            const selected = avatar === choice.value;
+            const selected = pickerAvatar === choice.value;
             return <button
               key={choice.value}
               type="button"
               className={styles.pickBtn}
               data-selected={selected}
               aria-pressed={selected}
-              onClick={() => chooseAvatar(choice.value)}
+              onClick={() => { setDraftAvatar(choice.value); setAvatarSaved(false); }}
             >
               <Image src={AVATAR_SRC[choice.value]} alt="" width={56} height={56} />
               <span>{choice.label}</span>
               {selected && <span className={styles.pickCheck} aria-hidden="true"><Check size={13} strokeWidth={3.5} /></span>}
             </button>;
           })}
+        </div>
+        <div className={styles.pickerActions}>
+          <button type="button" className={styles.saveAvatarBtn} disabled={!avatarDirty} onClick={saveAvatar}>Simpan avatar</button>
+          {avatarSaved && <span className={styles.savedNote} role="status"><Check size={14} strokeWidth={3} aria-hidden="true" /> Tersimpan</span>}
+          {avatarDirty && <span className={styles.draftNote}>Belum disimpan</span>}
         </div>
       </div>
       <form onSubmit={save}>
