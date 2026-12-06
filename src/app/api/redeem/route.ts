@@ -1,8 +1,7 @@
 import { z } from 'zod';
 import { SITE } from '@/config/sites';
-import { ACCESS_MAX_AGE, issueAccessToken } from '@/lib/access';
+import { accessCookieOptions, issueAccessToken } from '@/lib/access';
 import { normalizeAccessNext } from '@/lib/access-next';
-import { cookieOptions } from '@/lib/server/admin-auth';
 import { DbError, rpc, type License } from '@/lib/server/db';
 import { body, clientIp, email, HttpError, json, rate, route, sameOrigin, userAgent } from '@/lib/server/http';
 import { normalizeCode } from '@/lib/server/ids';
@@ -10,6 +9,7 @@ import { normalizeCode } from '@/lib/server/ids';
 const input = z.object({
   email, code: z.string().max(100).transform(normalizeCode).pipe(z.string().regex(/^[23456789ABCDEFGHJKLMNPQRSTUVWXYZ]{10}$/)),
   deviceId: z.uuid().transform((value) => value.toLowerCase()), next: z.string().max(2048).optional(),
+  rememberMe: z.boolean().default(true),
 });
 
 export const POST = route(async (request) => {
@@ -30,9 +30,9 @@ export const POST = route(async (request) => {
     }
     throw error;
   }
-  const token = await issueAccessToken(license.id, data.deviceId, license.expires_at, license.device_binding_id);
+  const token = await issueAccessToken(license.id, data.deviceId, license.expires_at, license.device_binding_id, data.rememberMe);
   const response = json({ next: normalizeAccessNext(data.next) });
-  const options = { ...cookieOptions, maxAge: ACCESS_MAX_AGE };
+  const options = accessCookieOptions(data.rememberMe);
   response.cookies.set('akses', token, options);
   response.cookies.set('did', data.deviceId, options);
   return response;

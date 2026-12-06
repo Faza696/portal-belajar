@@ -29,8 +29,12 @@ export async function proxy(request: NextRequest) {
   } else {
     response = NextResponse.next();
   }
-  if (check.refresh) response.cookies.set('akses', check.refresh, accessCookieOptions);
-  if (check.revoked) response.cookies.set('akses', '', { ...accessCookieOptions, maxAge: 0 });
+  if (check.refresh && check.access) {
+    const options = accessCookieOptions(check.access.rememberMe ?? true);
+    response.cookies.set('akses', check.refresh, options);
+    response.cookies.set('did', check.access.did, options);
+  }
+  if (check.revoked) response.cookies.set('akses', '', { ...accessCookieOptions(false), maxAge: 0 });
   for (const [header, value] of Object.entries(privateHeaders)) {
     if (header === 'Cache-Control' || !isFree) response.headers.set(header, value);
   }
