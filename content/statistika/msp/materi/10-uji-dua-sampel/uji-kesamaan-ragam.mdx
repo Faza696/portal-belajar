@@ -29,7 +29,9 @@ Setelah mempelajari halaman ini, kamu dapat menguasai empat keterampilan penting
 
 ## Prasyarat
 
-Pastikan kamu sudah lancar menjalankan [Uji t dua rataan (ragam tidak diketahui)](./dua-rataan-ragam-tidak-diketahui), karena subbab ini menjawab pertanyaan yang di sana masih kamu putuskan berdasarkan dugaan: apakah ragam kedua populasi, $\sigma_1^2$ dan $\sigma_2^2$, dapat dianggap sama? Di Subbab 10.2 kamu memilih jalur *pooled* bila ragamnya dianggap sama dan jalur Welch bila tidak. Di sini kamu belajar menguji anggapan itu secara formal dengan data. Kamu juga perlu mengingat kerangka 7 langkah pengujian dari [Konsep dan prosedur pengujian hipotesis](../09-uji-hipotesis-satu-sampel/konsep-dan-prosedur-pengujian): rumuskan hipotesis, tetapkan $\alpha$, pilih statistik uji beserta alasannya, tentukan daerah kritis, hitung, putuskan, lalu simpulkan dalam konteks soal.
+Pastikan kamu sudah lancar menjalankan [Uji t dua rataan (ragam tidak diketahui)](./dua-rataan-ragam-tidak-diketahui), karena subbab ini menjawab pertanyaan yang di sana masih kamu putuskan berdasarkan dugaan: apakah ragam kedua populasi, $\sigma_1^2$ dan $\sigma_2^2$, dapat dianggap sama? Di Subbab 10.2 kamu memilih jalur *pooled* bila ragamnya dianggap sama dan jalur Welch bila tidak.
+
+Di sini kamu belajar menguji anggapan itu secara formal dengan data. Kamu juga perlu mengingat kerangka 7 langkah pengujian dari [Konsep dan prosedur pengujian hipotesis](../09-uji-hipotesis-satu-sampel/konsep-dan-prosedur-pengujian): rumuskan hipotesis, tetapkan $\alpha$, pilih statistik uji beserta alasannya, tentukan daerah kritis, hitung, putuskan, lalu simpulkan dalam konteks soal.
 
 <Catatan judul="Peta bab">
 
@@ -39,11 +41,17 @@ Pastikan kamu sudah lancar menjalankan [Uji t dua rataan (ragam tidak diketahui)
 
 ## Gambaran dan intuisi
 
-Bayangkan dua lini pengisian botol di sebuah pabrik minuman. Keduanya sama-sama mengisi rata-rata $500$ mL, tetapi Lini A hasil isinya menyebar jauh dari target, sedangkan Lini B hasilnya rapat di sekitar $500$ mL. Rata-ratanya sama, tetapi **konsistensinya** berbeda. Bagi pabrik, perbedaan konsistensi itu sama pentingnya dengan perbedaan rata-rata: lini yang tidak konsisten menghasilkan lebih banyak botol yang kurang isi atau meluber.
+Bayangkan dua lini pengisian botol di sebuah pabrik minuman. Keduanya sama-sama mengisi rata-rata $500$ mL, tetapi Lini A hasil isinya menyebar jauh dari target, sedangkan Lini B hasilnya rapat di sekitar $500$ mL.
 
-Pertanyaan penelitian di subbab ini adalah apakah keragaman dua populasi memang berbeda, atau perbedaan ragam sampel yang kamu amati, $s_1^2$ dan $s_2^2$, masih dapat dijelaskan oleh goyangan acak. Alat ujinya bukan selisih, melainkan **rasio** kedua ragam sampel. Kalau kedua populasi sebenarnya sama ragamnya, rasio itu diharapkan berada di sekitar angka $1$. Kalau rasionya terlalu jauh dari $1$ (terlalu besar atau terlalu kecil), kita mulai curiga ragam populasinya memang berbeda.
+Rata-ratanya sama, tetapi **konsistensinya** berbeda. Bagi pabrik, perbedaan konsistensi itu sama pentingnya dengan perbedaan rata-rata: lini yang tidak konsisten menghasilkan lebih banyak botol yang kurang isi atau meluber.
+
+Pertanyaan penelitian di subbab ini adalah apakah keragaman dua populasi memang berbeda, atau perbedaan ragam sampel yang kamu amati, $s_1^2$ dan $s_2^2$, masih dapat dijelaskan oleh goyangan acak. Alat ujinya bukan selisih, melainkan **rasio** kedua ragam sampel. Rasio dipilih karena keragaman adalah besaran skala: pernyataan "dua kali lebih menyebar" jauh lebih bermakna daripada selisih ragam mentah yang bergantung pada satuan pengukuran.
+
+Kalau kedua populasi sebenarnya sama ragamnya, rasio itu diharapkan berada di sekitar angka $1$. Kalau rasionya terlalu jauh dari $1$ (terlalu besar atau terlalu kecil), kita mulai curiga ragam populasinya memang berbeda.
 
 <BahasaGampang judul="F adalah perbandingan keragaman, dan angka 1 adalah titik netralnya">
+
+Bayangkan dua pemanah menembak target yang sama. Tembakan pemanah pertama rapat mengumpul di dekat pusat, sedangkan tembakan pemanah kedua menyebar ke mana-mana. Rata-rata posisi tembakan keduanya bisa saja sama-sama di pusat, tetapi sebaran tembakannya jelas berbeda — dan perbedaan sebaran itulah yang diukur uji $F$.
 
 Statistik $F = s_1^2/s_2^2$ menjawab pertanyaan sederhana: "ragam sampel 1 berapa kali ragam sampel 2?" Nilai $F = 1$ berarti kedua ragam sampel persis sama. Nilai $F = 4$ berarti ragam sampel 1 empat kali ragam sampel 2. Nilai $F = 0{,}25$ berarti ragam sampel 1 hanya seperempat ragam sampel 2 (atau, dibaca sebaliknya, ragam sampel 2 empat kali ragam sampel 1).
 
@@ -105,7 +113,9 @@ Asumsi yang dipakai sumber:
 
 Ada dua cara menulis statistik $F$ yang sama-sama benar asal dipakai konsisten, dan sumber subbab ini memuat keduanya.
 
-**Konvensi label tetap** (*Chapter 10.pdf* hlm. 44–48): populasi 1 selalu di pembilang dan populasi 2 selalu di penyebut, mengikuti label yang kamu tetapkan di awal. Nilai $F_{\text{hit}}$ boleh lebih besar atau lebih kecil dari $1$. Uji dua sisi memakai dua batas, $F_L$ dan $F_U$, masing-masing seluas $\alpha/2$. Halaman ini memakai konvensi ini sebagai jalur utama karena arah hipotesis satu sisi (misalnya "mesin baru lebih konsisten", $\sigma_1^2 < \sigma_2^2$) terbaca apa adanya.
+**Konvensi label tetap** (*Chapter 10.pdf* hlm. 44–48): populasi 1 selalu di pembilang dan populasi 2 selalu di penyebut, mengikuti label yang kamu tetapkan di awal. Nilai $F_{\text{hit}}$ boleh lebih besar atau lebih kecil dari $1$. Uji dua sisi memakai dua batas, $F_L$ dan $F_U$, masing-masing seluas $\alpha/2$.
+
+Halaman ini memakai konvensi ini sebagai jalur utama karena arah hipotesis satu sisi (misalnya "mesin baru lebih konsisten", $\sigma_1^2 < \sigma_2^2$) terbaca apa adanya.
 
 **Konvensi ragam lebih besar di atas** (*Pengujian Hipotesis.pptx* slide 21): ragam sampel yang lebih besar selalu ditaruh di pembilang, sehingga $F_{\text{hit}} \ge 1$ dan uji dua sisi cukup memakai satu batas atas. Konvensi ini melipat kedua ekor menjadi satu, jadi batas atasnya harus dibaca pada peluang ekor yang sesuai dengan taraf dua sisi yang kamu inginkan, dan pasangan derajat bebasnya mengikuti urutan terbalik itu (pembilang = kelompok berragam lebih besar). Membalik $F$ tanpa ikut membalik pasangan derajat bebas dan batas kritisnya adalah kesalahan yang mengubah keputusan.
 
@@ -122,7 +132,7 @@ $$F_{\text{hit}} = \frac{s_1^2}{s_2^2}, \qquad \text{db}_{\text{pembilang}} = n_
 **Terjemahan lisan dan arti setiap simbol** (*Chapter 10.pdf* hlm. 44–45):
 
 - **Pembilang $s_1^2$:** ragam sampel populasi 1, yaitu kuadrat simpangan baku sampelnya. Statistik $F$ membandingkan **ragam**, bukan simpangan baku, jadi langkah pertama selalu menguadratkan $s$ menjadi $s^2$.
-- **Penyebut $s_2^2$:** ragam sampel populasi 2. Rasio $s_1^2/s_2^2$ bernilai $1$ bila kedua ragam sampel sama, lebih dari $1$ bila sampel 1 lebih menyebar, dan kurang dari $1$ bila sampel 1 lebih rapat.
+- **Penyebut $s_2^2$:** ragam sampel populasi 2. Rasio $s_1^2/s_2^2$ bernilai $1$ bila kedua ragam sampel sama, lebih dari $1$ bila sampel 1 lebih menyebar, dan kurang dari $1$ bila sampel 1 lebih rapat. Rasio yang sama dari sampel yang lebih besar adalah bukti yang lebih kuat, karena taksiran ragamnya lebih stabil.
 - **Dua derajat bebas:** tidak seperti uji $t$ yang hanya punya satu derajat bebas, distribusi $F$ ditentukan oleh **pasangan** derajat bebas. Derajat bebas pembilang mengikuti kelompok di pembilang ($n_1 - 1$) dan derajat bebas penyebut mengikuti kelompok di penyebut ($n_2 - 1$). Menukar urutan kedua derajat bebas ini menghasilkan distribusi $F$ yang berbeda.
 - **Cara membaca tabel $F$:** nilai kritis dicari dari tabel $F$ dengan derajat bebas pembilang menentukan **kolom** dan derajat bebas penyebut menentukan **baris**. Perhatikan juga peluang ekor yang dipakai tabelmu (kebanyakan tabel $F$ disusun untuk ekor kanan), karena batas bawah uji dua sisi tidak dibaca langsung dari tabel yang sama, melainkan dihitung dengan rumus kebalikan di bawah.
 
@@ -410,7 +420,9 @@ Derajat bebasnya $n_1 + n_2 - 2 = 38$, sehingga batas kritis dua sisi pada $\alp
 </Langkah>
 <Langkah judul="Langkah 3 · Cek jalur Welch, bedah batas tafsir, dan simpulkan">
 
-**Cek.** Seandainya kamu tidak mengasumsikan ragam sama (jalur Welch di Subbab 10.2), galat bakunya adalah $\sqrt{144/20 + 100/20} = \sqrt{12{,}2} \approx 3{,}4928$ dan statistik ujinya sama persis, $t_{\text{Welch}} \approx 2{,}2904$, karena $n_1 = n_2$ membuat kedua galat baku berimpit. Derajat bebas efektif Welch–Satterthwaite adalah $\text{db}_{\text{eff}} \approx 36{,}80 \to 36$ dengan batas $t_{0{,}025;\, 36} = 2{,}0281$, sehingga keputusannya tetap menolak $H_0$. Kesepakatan kedua jalur ini menenangkan, tetapi tidak mengubah batas tafsir Bagian (a): uji $F$ yang gagal menolak $H_0$ tidak membuktikan ragam populasi sama, ia hanya menyatakan data tidak memberi bukti yang cukup untuk menyatakan ragamnya berbeda. Pada soal ujian, sebutkan urutan logikanya secara eksplisit (uji ragam dulu, baru pilih jalur uji rataan) dan akhiri dengan kesimpulan rataan, bukan berhenti di kesimpulan ragam.
+**Cek.** Seandainya kamu tidak mengasumsikan ragam sama (jalur Welch di Subbab 10.2), galat bakunya adalah $\sqrt{144/20 + 100/20} = \sqrt{12{,}2} \approx 3{,}4928$ dan statistik ujinya sama persis, $t_{\text{Welch}} \approx 2{,}2904$, karena $n_1 = n_2$ membuat kedua galat baku berimpit. Derajat bebas efektif Welch–Satterthwaite adalah $\text{db}_{\text{eff}} \approx 36{,}80 \to 36$ dengan batas $t_{0{,}025;\, 36} = 2{,}0281$, sehingga keputusannya tetap menolak $H_0$.
+
+Kesepakatan kedua jalur ini menenangkan, tetapi tidak mengubah batas tafsir Bagian (a): uji $F$ yang gagal menolak $H_0$ tidak membuktikan ragam populasi sama, uji itu hanya menyatakan data tidak memberi bukti yang cukup untuk menyatakan ragamnya berbeda. Pada soal ujian, sebutkan urutan logikanya secara eksplisit (uji ragam dulu, baru pilih jalur uji rataan) dan akhiri dengan kesimpulan rataan, bukan berhenti di kesimpulan ragam.
 
 **Jawaban akhir.** Statistik uji ragamnya adalah $F_{\text{hit}} = \mathbf{1{,}4400}$. **Bagian (a): gagal menolak $H_0$** kesamaan ragam pada $\alpha = 0{,}05$ karena $0{,}3958 < 1{,}4400 < 2{,}5265$, sehingga jalur *pooled* layak dipakai. **Bagian (b): tolak $H_0$** kesamaan rataan pada $\alpha = 0{,}05$ karena $t_{\text{hit}} = 2{,}2904 > 2{,}0244$, sehingga terdapat cukup bukti bahwa rata-rata skor Metode A dan Metode B berbeda, dengan Metode A lebih tinggi.
 
@@ -493,10 +505,12 @@ Derajat bebasnya $n_1 + n_2 - 2 = 38$, sehingga batas kritis dua sisi pada $\alp
 
 <Ringkasan>
 
+- **Ide inti:** Keragaman dibandingkan secara perkalian, bukan penjumlahan — statistiknya rasio dua ragam sampel dengan titik netral $1$. Rasio yang terlalu jauh dari $1$ ke salah satu arah adalah bukti ragam populasinya berbeda.
 - **Syarat utama:** Dua sampel acak yang **independen** dari dua populasi berbeda, dengan populasi yang berdistribusi normal (uji $F$ ragam peka terhadap pelanggaran normalitas). Label populasi 1 dan 2 ditetapkan tertulis dan tidak ditukar di tengah jalan.
 - **Statistik uji:** $F_{\text{hit}} = s_1^2/s_2^2$ dengan derajat bebas pembilang $n_1 - 1$ (kolom tabel $F$) dan penyebut $n_2 - 1$ (baris tabel $F$). Nilai $1$ adalah titik netralnya: $F$ jauh di atas $1$ berarti sampel 1 lebih menyebar, $F$ jauh di bawah $1$ berarti sampel 1 lebih rapat.
 - **Nilai kritis:** $F_U$ dibaca langsung dari tabel $F$; $F_L = 1/F_U^{*}$ dengan $F_U^{*}$ dibaca pada derajat bebas **ditukar**. Tolak $H_0$ bila $F_{\text{hit}} < F_L$ (ekor kiri), $F_{\text{hit}} > F_U$ (ekor kanan), atau $F_{\text{hit}} < F_L$ maupun $F_{\text{hit}} > F_U$ (dua sisi, masing-masing seluas $\alpha/2$).
 - **Kaitan ke Subbab 10.2:** Hasil uji $F$ dipakai sebagai cek awal untuk memilih jalur uji $t$ dua rataan: ragam yang kompatibel dengan kesamaan mengarah ke jalur *pooled* ($s_p^2$, db $= n_1 + n_2 - 2$), sedangkan ragam yang terbukti berbeda mengarah ke jalur Welch (galat baku terpisah, $\text{db}_{\text{eff}}$). Gagal menolak $H_0$ pada uji $F$ bukan bukti ragam populasi sama.
+- **Jebakan ujian:** (1) Membagi simpangan baku $s_1/s_2$ alih-alih ragam $s_1^2/s_2^2$. (2) Menghitung $F_L = 1/F_U$ tanpa menukar derajat bebas. (3) Memakai $\alpha$ penuh di tiap ekor pada uji dua sisi, sehingga taraf nyata efektifnya dobel.
 - **Ringkasan Bab 10 (Chapter 10.pdf hlm. 52–53):** Bab ini telah membandingkan dua sampel independen dengan uji $Z$ dua rataan (10.1), uji $t$ ragam gabungan dan ragam terpisah beserta selang kepercayaannya (10.2), dua sampel berpasangan dengan uji $Z$/$t$ dan selang bagi selisih rataan (10.3), dua proporsi populasi dengan uji $Z$ berproporsi gabungan dan selang tak tergabung (10.4), dan terakhir uji $F$ untuk selisih dua ragam populasi beserta cara membaca nilai kritisnya dari tabel $F$ (10.5).
 
 </Ringkasan>
@@ -526,9 +540,13 @@ Bagian (a) dijawab dari bentuk distribusi $F$: statistiknya rasio dua besaran po
 </Langkah>
 <Langkah judul="Jawab · Rasio positif yang menceng kanan tidak punya cermin di titik 1">
 
-(a) Pada uji $Z$ dan $t$, statistik uji bisa negatif maupun positif dan sebarannya simetris di sekitar 0, sehingga batas dua sisinya tinggal $\pm$ nilai yang sama. Statistik $F = s_1^2/s_2^2$ tidak punya kemewahan itu: ia adalah rasio dua ragam yang selalu positif, menumpuk di dekat 0 pada sisi kiri dan membentang panjang ke kanan. Nilai $F = 1$ memang berarti kedua ragam sampel persis sama, tetapi $F = 2$ (ragam pertama dua kali ragam kedua) dan $F = 0{,}5$ (ragam pertama setengah ragam kedua) adalah penyimpangan yang sama besar secara perkalian — dan keduanya tidak berjarak sama dari 1 secara penjumlahan. Karena itu peluang $\alpha/2 = 0{,}025$ di ekor kiri habis pada selang sempit $(0, F_L)$ sedangkan peluang yang sama di ekor kanan baru habis jauh di $(F_U, \infty)$: batasnya memang tidak simetris, dan memang tidak boleh dipaksakan simetris.
+(a) Pada uji $Z$ dan $t$, statistik uji bisa negatif maupun positif dan sebarannya simetris di sekitar 0, sehingga batas dua sisinya tinggal $\pm$ nilai yang sama. Statistik $F = s_1^2/s_2^2$ tidak punya kemewahan itu: statistik $F$ adalah rasio dua ragam yang selalu positif, menumpuk di dekat 0 pada sisi kiri dan membentang panjang ke kanan. Nilai $F = 1$ memang berarti kedua ragam sampel persis sama, tetapi $F = 2$ (ragam pertama dua kali ragam kedua) dan $F = 0{,}5$ (ragam pertama setengah ragam kedua) adalah penyimpangan yang sama besar secara perkalian — dan keduanya tidak berjarak sama dari 1 secara penjumlahan.
 
-(b) Tabel $F$ baku hanya mencetak ekor kanan, jadi batas kiri harus diperoleh dari hubungan kebalikan. Jika $F$ berdistribusi $F$ dengan derajat bebas $(\text{db}_1, \text{db}_2)$, maka $1/F$ berdistribusi $F$ dengan derajat bebas yang **ditukar**, $(\text{db}_2, \text{db}_1)$. Akibatnya kejadian $F < F_L$ pada distribusi asal setara dengan kejadian $1/F > 1/F_L$ pada distribusi kebalikan, sehingga $F_L = 1/F_U^{*}$ dengan $F_U^{*}$ dibaca pada derajat bebas tertukar. Lupa menukar derajat bebas adalah kesalahan klasik di sini: angka yang kamu baca akan menjadi batas ekor kanan untuk pasangan derajat bebas yang salah, dan keputusan ujinya bisa berbalik.
+Karena itu peluang $\alpha/2 = 0{,}025$ di ekor kiri habis pada selang sempit $(0, F_L)$ sedangkan peluang yang sama di ekor kanan baru habis jauh di $(F_U, \infty)$: batasnya memang tidak simetris, dan memang tidak boleh dipaksakan simetris.
+
+(b) Tabel $F$ baku hanya mencetak ekor kanan, jadi batas kiri harus diperoleh dari hubungan kebalikan. Jika $F$ berdistribusi $F$ dengan derajat bebas $(\text{db}_1, \text{db}_2)$, maka $1/F$ berdistribusi $F$ dengan derajat bebas yang **ditukar**, $(\text{db}_2, \text{db}_1)$. Akibatnya kejadian $F < F_L$ pada distribusi asal setara dengan kejadian $1/F > 1/F_L$ pada distribusi kebalikan, sehingga $F_L = 1/F_U^{*}$ dengan $F_U^{*}$ dibaca pada derajat bebas tertukar.
+
+Lupa menukar derajat bebas adalah kesalahan klasik di sini: angka yang kamu baca akan menjadi batas ekor kanan untuk pasangan derajat bebas yang salah, dan keputusan ujinya bisa berbalik.
 
 </Langkah>
 </Contoh>
@@ -536,7 +554,9 @@ Bagian (a) dijawab dari bentuk distribusi $F$: statistiknya rasio dua besaran po
 <Contoh judul="Bagian II · Studi kasus dua mesin pengemas: uji F kesamaan ragam dua sisi" tingkat="ujian" id="ex-msp-10-05-006" hasil="4.0000">
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Sebuah pabrik makanan membandingkan konsistensi berat kemasan dua mesin pengemas. Mesin lama (Populasi 1): sampel $n_1 = 13$ kemasan memberi ragam sampel $s_1^2 = 4{,}0$ gram². Mesin baru (Populasi 2): sampel $n_2 = 11$ kemasan memberi ragam sampel $s_2^2 = 1{,}0$ gram². Taraf nyata $\alpha = 0{,}05$.
+**Diketahui.** Sebuah pabrik makanan membandingkan konsistensi berat kemasan dua mesin pengemas. Mesin lama (Populasi 1): sampel $n_1 = 13$ kemasan memberi ragam sampel $s_1^2 = 4{,}0$ gram².
+
+Mesin baru (Populasi 2): sampel $n_2 = 11$ kemasan memberi ragam sampel $s_2^2 = 1{,}0$ gram². Taraf nyata $\alpha = 0{,}05$.
 
 **Ditanya.** Uji apakah ragam berat kemasan kedua mesin berbeda, lalu nyatakan jalur uji $t$ dua rataan mana yang layak dipakai sesudahnya.
 
@@ -558,7 +578,7 @@ $$
 
 **Langkah 3 — Keputusan.** Karena $F_{\text{hit}} = 4{,}0000 > F_U = 3{,}6209$, statistik uji jatuh di daerah penolakan ekor kanan: **tolak $H_0$** (*p-value* dua sisi $\approx 0{,}0357 < 0{,}05$, konsisten).
 
-**Kesimpulan.** Pada taraf nyata 5%, data memberikan bukti bahwa ragam berat kemasan kedua mesin berbeda — ragam mesin lama kira-kira empat kali ragam mesin baru, jadi mesin baru nyata-nyata lebih konsisten. Konsekuensi proseduralnya langsung terasa di Subbab 10.2: karena kesamaan ragam ditolak, perbandingan rataan berat kedua mesin **tidak** boleh memakai uji $t$ ragam gabungan (*pooled*); jalur yang sah adalah uji $t$ ragam terpisah (Welch–Satterthwaite). Inilah peran uji $F$ sebagai cek awal: ia tidak menjawab pertanyaan rataan, tetapi menentukan rumus mana yang boleh dipakai untuk menjawabnya.
+**Kesimpulan.** Pada taraf nyata 5%, data memberikan bukti bahwa ragam berat kemasan kedua mesin berbeda — ragam mesin lama kira-kira empat kali ragam mesin baru, jadi mesin baru nyata-nyata lebih konsisten. Konsekuensi proseduralnya langsung terasa di Subbab 10.2: karena kesamaan ragam ditolak, perbandingan rataan berat kedua mesin **tidak** boleh memakai uji $t$ ragam gabungan (*pooled*); jalur yang sah adalah uji $t$ ragam terpisah (Welch–Satterthwaite). Inilah peran uji $F$ sebagai cek awal: uji $F$ tidak menjawab pertanyaan rataan, tetapi menentukan rumus mana yang boleh dipakai untuk menjawabnya.
 
 </Langkah>
 </Contoh>

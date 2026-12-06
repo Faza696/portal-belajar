@@ -39,17 +39,29 @@ Pastikan kamu sudah tuntas membaca [ANOVA satu arah (uji F dan tabel ANOVA)](./a
 
 ## Gambaran dan intuisi
 
-Di subbab sebelumnya, uji $F$ ANOVA pada tiga club golf menolak $H_0$ dengan sangat meyakinkan: $F_{\text{hit}} = 25{,}2755$ jauh melewati $F_U = 3{,}8853$. Tetapi perhatikan apa yang sebenarnya baru kamu ketahui. Kamu tahu *paling sedikit satu* rataan jarak club berbeda dari yang lain. Kamu belum tahu club mana yang berbeda dari club mana. Apakah Club 1 lebih jauh daripada Club 2? Apakah Club 2 dan Club 3 sebenarnya sama saja? Halaman ini menjawab pertanyaan lanjutan itu.
+Di subbab sebelumnya, uji $F$ ANOVA pada tiga club golf menolak $H_0$ dengan sangat meyakinkan: $F_{\text{hit}} = 25{,}2755$ jauh melewati $F_U = 3{,}8853$. Tetapi perhatikan apa yang sebenarnya baru kamu ketahui. Kamu tahu *paling sedikit satu* rataan jarak club berbeda dari yang lain.
 
-Godaan pertamamu mungkin mengulang uji $t$ untuk tiap pasangan: Club 1 vs Club 2, Club 1 vs Club 3, Club 2 vs Club 3. Masalahnya sama seperti yang membuat ANOVA diperlukan. Setiap uji $t$ pada $\alpha = 0{,}05$ memberi peluang $5\%$ salah menolak $H_0$ untuk pasangan itu. Dengan tiga pasangan, peluang paling sedikit satu pasangan keliru dinyatakan berbeda membengkak menjadi $1 - (0{,}95)^3 \approx 0{,}1426$, hampir tiga kali lipat dari yang kamu janjikan. Kamu akan terlalu sering "menemukan" perbedaan yang sebenarnya hanya kebetulan.
+Kamu belum tahu club mana yang berbeda dari club mana. Apakah Club 1 lebih jauh daripada Club 2? Apakah Club 2 dan Club 3 sebenarnya sama saja?
+
+Halaman ini menjawab pertanyaan lanjutan itu. Pertanyaan pasangan memang menggoda untuk dijawab dengan cara tercepat yang terlintas. Cara tercepat itu sayangnya justru cara yang paling menyesatkan.
+
+Godaan pertamamu mungkin mengulang uji $t$ untuk tiap pasangan: Club 1 vs Club 2, Club 1 vs Club 3, Club 2 vs Club 3. Masalahnya sama seperti yang membuat ANOVA diperlukan. Setiap uji $t$ pada $\alpha = 0{,}05$ memberi peluang $5\%$ salah menolak $H_0$ untuk pasangan itu.
+
+Dengan tiga pasangan, peluang paling sedikit satu pasangan keliru dinyatakan berbeda membengkak menjadi $1 - (0{,}95)^3 \approx 0{,}1426$. Angka itu hampir tiga kali lipat dari yang kamu janjikan. Kamu akan terlalu sering "menemukan" perbedaan yang sebenarnya hanya kebetulan.
 
 Prosedur **Tukey–Kramer** menyelesaikan masalah itu dengan satu batas pembanding bersama yang sudah dikoreksi untuk banyaknya pasangan. Alih-alih membandingkan tiap selisih rataan dengan batas uji $t$ biasa, kamu membandingkan semua selisih absolut pasangan dengan satu *critical range* yang dihitung dari rentang terstudentisasi. Pasangan yang selisihnya melewati batas itu dinyatakan berbeda signifikan, dan peluang galat untuk keseluruhan keluarga perbandingan tetap terjaga pada taraf $\alpha$ yang kamu pilih.
 
-Bagian kedua halaman ini berbalik memeriksa fondasinya. Uji $F$ ANOVA dan Tukey–Kramer sama-sama mengandaikan tiga hal: data acak dan saling bebas, populasi tiap kelompok normal, dan ragam antar kelompok sama. Asumsi ketiga dapat diperiksa secara formal dengan **uji Levene**: ubah tiap observasi menjadi jarak absolutnya dari median kelompoknya, lalu jalankan ANOVA satu arah biasa atas jarak-jarak itu. Kalau rata-rata jarak absolut antar kelompok tidak berbeda, belum ada bukti ragam kelompok-kelompok itu berbeda.
+Bagian kedua halaman ini berbalik memeriksa fondasinya. Uji $F$ ANOVA dan Tukey–Kramer sama-sama mengandaikan tiga hal: data acak dan saling bebas, populasi tiap kelompok normal, dan ragam antar kelompok sama. Asumsi ketiga dapat diperiksa secara formal dengan **uji Levene**.
+
+Caranya: ubah tiap observasi menjadi jarak absolutnya dari median kelompoknya, lalu jalankan ANOVA satu arah biasa atas jarak-jarak itu. Kalau rata-rata jarak absolut antar kelompok tidak berbeda, belum ada bukti ragam kelompok-kelompok itu berbeda. Jadi uji Levene pada dasarnya adalah ANOVA yang datanya sudah diubah menjadi "seberapa jauh tiap data menyebar dari pusat kelompoknya".
 
 <BahasaGampang judul="Tukey–Kramer memakai satu penggaris bersama untuk semua pasangan">
 
-Bayangkan kamu mengukur selisih rataan antar pasangan club dengan sebuah penggaris. Uji $t$ berpasangan memberi tiap pasangan penggarisnya sendiri yang pendek, sehingga selisih yang sebenarnya hanya goyangan acak mudah terlihat "signifikan" di salah satu pasangan. Tukey–Kramer memakai **satu penggaris yang lebih panjang** untuk semua pasangan: *critical range*. Panjangnya ditentukan oleh tiga hal: seberapa besar goyangan di dalam kelompok ($MSW$), seberapa banyak data tiap kelompok ($n_j$), dan seberapa banyak kelompok yang dibandingkan sekaligus ($c$, melalui nilai $Q_U$). Semakin banyak kelompok, semakin panjang penggarisnya, karena semakin banyak kesempatan kebetulan untuk berpura-pura menjadi perbedaan.
+Bayangkan kamu mengukur selisih rataan antar pasangan club dengan sebuah penggaris. Uji $t$ berpasangan memberi tiap pasangan penggarisnya sendiri yang pendek. Dengan penggaris pendek itu, selisih yang sebenarnya hanya goyangan acak mudah terlihat "signifikan" di salah satu pasangan.
+
+Tukey–Kramer memakai **satu penggaris yang lebih panjang** untuk semua pasangan: *critical range*. Panjang penggaris itu ditentukan oleh tiga hal: seberapa besar goyangan di dalam kelompok ($MSW$), seberapa banyak data tiap kelompok ($n_j$), dan seberapa banyak kelompok yang dibandingkan sekaligus ($c$, melalui nilai $Q_U$). Semakin banyak kelompok, semakin panjang penggarisnya, karena semakin banyak kesempatan kebetulan untuk berpura-pura menjadi perbedaan.
+
+Ingat kembali bahasa sinyal dan derau dari subbab sebelumnya: selisih rataan pasangan adalah sinyalnya, dan goyangan di dalam kelompok adalah deraunya. *Critical range* adalah batas seberapa kuat sinyal pasangan harus terdengar sebelum kamu berani menyebutnya perbedaan nyata. Batas itu sengaja dibuat lebih tinggi daripada batas uji $t$ biasa, karena kamu sedang mendengarkan banyak pasangan sekaligus.
 
 Untuk uji Levene, bahasa gampangnya begini: ragam adalah soal seberapa jauh data menyebar dari pusat kelompoknya. Jadi ukur saja jarak tiap data dari median kelompoknya, lalu tanyakan apakah rata-rata jarak itu berbeda antar kelompok dengan ANOVA biasa. Kalau rata-rata jaraknya berdekatan, sebaran kelompok-kelompok itu belum terbukti berbeda.
 
@@ -70,7 +82,9 @@ Untuk uji Levene, bahasa gampangnya begini: ragam adalah soal seberapa jauh data
 
 Merujuk pada *Chapter 11.pdf* hlm. 29–34, **prosedur Tukey–Kramer** adalah uji lanjut (*post-hoc*) yang memberi tahu rataan populasi mana saja yang berbeda signifikan, misalnya keadaan $\mu_1 = \mu_2 \neq \mu_3$. Prosedur ini dilakukan **sesudah** ANOVA menolak kesamaan semua rataan, memungkinkan perbandingan berpasangan (*pair-wise comparisons*), dan bekerja dengan membandingkan selisih absolut rataan sampel antar pasangan dengan *critical range*.
 
-Misalkan ANOVA satu arah memiliki $c$ kelompok dengan rataan sampel $\bar{x}_j$, ukuran sampel $n_j$, total observasi $n_T$, dan kuadrat tengah dalam kelompok $MSW$ berderajat bebas galat $n_T - c$. Untuk pasangan kelompok $j$ dan $j'$, selisih absolutnya adalah $|\bar{x}_j - \bar{x}_{j'}|$. Banyaknya pasangan yang dibandingkan adalah $c(c-1)/2$; untuk $c = 3$ ada tiga pasangan. Pasangan dinyatakan berbeda signifikan bila selisih absolutnya **lebih besar** daripada *critical range* pasangan tersebut.
+Misalkan ANOVA satu arah memiliki $c$ kelompok dengan rataan sampel $\bar{x}_j$, ukuran sampel $n_j$, dan total observasi $n_T$. Kuadrat tengah dalam kelompoknya adalah $MSW$ berderajat bebas galat $n_T - c$. Untuk pasangan kelompok $j$ dan $j'$, selisih absolutnya adalah $|\bar{x}_j - \bar{x}_{j'}|$.
+
+Banyaknya pasangan yang dibandingkan adalah $c(c-1)/2$; untuk $c = 3$ ada tiga pasangan. Pasangan dinyatakan berbeda signifikan bila selisih absolutnya **lebih besar** daripada *critical range* pasangan tersebut.
 
 **Asumsi ANOVA** yang dinyatakan sumber (hlm. 33) adalah:
 
@@ -84,7 +98,9 @@ $$H_0: \sigma_1^2 = \sigma_2^2 = \dots = \sigma_c^2 \qquad \text{vs.} \qquad H_1
 
 Langkah definisinya menurut sumber ada tiga: pertama, rumuskan hipotesis di atas; kedua, hitung nilai absolut selisih antara tiap observasi dan **median kelompoknya**, $Z_{ij} = |X_{ij} - \text{median}_j|$; ketiga, lakukan ANOVA satu arah atas nilai-nilai simpangan absolut tersebut. Statistik $F$ dari ANOVA atas $Z_{ij}$ itulah statistik uji Levene, dan daerah penolakannya ekor kanan seperti ANOVA biasa.
 
-Perhatikan pilihan pusatnya sejak awal: sumber halaman ini memakai **median** kelompok, bukan rataan kelompok. Bentuk berbasis median ini sering disebut bentuk Brown–Forsythe dari uji Levene. Bentuk klasik Levene memakai rataan kelompok sebagai pusat. Keduanya menguji hipotesis ragam yang sama, tetapi angka simpangan absolut dan nilai $F$-nya dapat berbeda. Halaman ini mengikuti sumber secara persis, yaitu pusat **median**, dan bentuk pusat rataan hanya disebut sebagai jembatan pembanding pada Contoh 3.
+Perhatikan pilihan pusatnya sejak awal: sumber halaman ini memakai **median** kelompok, bukan rataan kelompok. Bentuk berbasis median ini sering disebut bentuk Brown–Forsythe dari uji Levene. Bentuk klasik Levene memakai rataan kelompok sebagai pusat.
+
+Keduanya menguji hipotesis ragam yang sama, tetapi angka simpangan absolut dan nilai $F$-nya dapat berbeda. Halaman ini mengikuti sumber secara persis, yaitu pusat **median**. Bentuk pusat rataan hanya disebut sebagai jembatan pembanding pada Contoh 3.
 
 </Definisi>
 
@@ -116,7 +132,8 @@ $$\text{Critical Range} = Q_U \sqrt{\frac{MSW}{2} \left( \frac{1}{n_j} + \frac{1
 
 **Terjemahan lisan dan arti setiap simbol** (*Chapter 11.pdf* hlm. 30):
 
-- **$Q_U$:** nilai dari distribusi rentang terstudentisasi (*studentized range distribution*) dengan $c$ kelompok dan $n_T - c$ derajat bebas galat pada taraf $\alpha$ yang dipilih. Nilai ini dibaca dari tabel Lampiran E.9. $Q_U$ membesar bila $c$ membesar, karena semakin banyak kelompok berarti semakin banyak pasangan yang berkesempatan tampak berbeda hanya karena kebetulan. $Q_U$ mengecil bila derajat bebas galat membesar, karena $MSW$ diduga semakin teliti.
+- **$Q_U$:** nilai dari distribusi rentang terstudentisasi (*studentized range distribution*) dengan $c$ kelompok dan $n_T - c$ derajat bebas galat pada taraf $\alpha$ yang dipilih. Nilai ini dibaca dari tabel Lampiran E.9.
+- **Kenapa $Q_U$ berubah-ubah:** $Q_U$ membesar bila $c$ membesar, karena semakin banyak kelompok berarti semakin banyak pasangan yang berkesempatan tampak berbeda hanya karena kebetulan. $Q_U$ mengecil bila derajat bebas galat membesar, karena $MSW$ diduga semakin teliti. Inilah koreksi galat keluarga yang dibayar Tukey–Kramer di muka.
 - **$MSW$:** kuadrat tengah dalam kelompok dari tabel ANOVA, yaitu penduga ragam bersama di dalam kelompok. Akar dari $MSW$ adalah skala goyangan khas di dalam kelompok, dan *critical range* pada dasarnya adalah kelipatan $Q_U$ dari goyangan itu.
 - **Faktor $\sqrt{\frac{MSW}{2}\left(\frac{1}{n_j} + \frac{1}{n_{j'}}\right)}$:** penggaris galat baku selisih dua rataan yang memakai $MSW$ bersama, bukan ragam kedua kelompok itu saja. Inilah beda penting dari uji $t$ berpasangan biasa: Tukey–Kramer meminjam informasi ragam dari **semua** kelompok melalui $MSW$, bukan hanya dari dua kelompok yang sedang dibandingkan.
 - **Kasus ukuran sampel sama:** bila $n_j = n_{j'} = n$, rumus menyederhana menjadi $Q_U\sqrt{MSW/n}$, karena $\frac{MSW}{2}\left(\frac{1}{n} + \frac{1}{n}\right) = \frac{MSW}{n}$. Bentuk umum dengan $1/n_j + 1/n_{j'}$ yang berbeda per pasangan inilah sumbangan Kramer untuk ukuran sampel tak sama: pasangan dengan sampel lebih kecil mendapat *critical range* yang lebih besar, karena rataannya diduga lebih kasar.
@@ -144,8 +161,10 @@ $$Z_{ij} = |X_{ij} - \text{median}_j|, \qquad F_{\text{Levene}} = \frac{MSA^{*}}
 
 - **$Z_{ij}$:** jarak observasi ke-$i$ pada kelompok ke-$j$ dari median kelompoknya sendiri, tanpa peduli arahnya. Kelompok yang ragamnya besar akan menghasilkan $Z_{ij}$ yang rata-rata besar, karena datanya menyebar jauh dari pusatnya. Kelompok yang rapat menghasilkan $Z_{ij}$ yang rata-rata kecil.
 - **$MSA^{*}$ dan $MSW^{*}$:** kuadrat tengah antar dan dalam kelompok yang dihitung **dari data $Z_{ij}$**, bukan dari data asal. Tanda bintang dipakai lembar hitung JUNA untuk membedakannya dari $SSA$/$SSW$ ANOVA asal. Derajat bebasnya sama persis dengan ANOVA asal: pembilang $c - 1$, penyebut $n_T - c$.
-- **$F_{\text{Levene}}$:** rasio kedua kuadrat tengah atas simpangan absolut itu. Bila $H_0$ ragam sama benar, rata-rata simpangan absolut antar kelompok tidak berbeda sistematis, sehingga $F_{\text{Levene}}$ berada di sekitar $1$. Bila satu kelompok jauh lebih menyebar, rata-rata $Z_{ij}$ kelompok itu membesar, $MSA^{*}$ membengkak, dan $F_{\text{Levene}}$ membesar. Daerah penolakannya **ekor kanan**: tolak $H_0$ bila $F_{\text{Levene}} > F_U$ berderajat bebas $(c - 1, n_T - c)$, atau bila *p-value* $< \alpha$.
-- **Kaitan ke Subbab 10.5:** untuk $c = 2$, pertanyaan Levene sama dengan pertanyaan uji $F$ dua ragam, yaitu apakah $\sigma_1^2 = \sigma_2^2$. Bedanya, uji $F$ dua ragam membandingkan ragam sampel secara langsung dan diturunkan untuk populasi normal, sedangkan Levene membandingkan rata-rata simpangan absolut melalui ANOVA, sehingga ia tetap terdefinisi untuk $c$ kelompok sekaligus dan umumnya kurang peka terhadap pelanggaran normalitas. Pada data club, keduanya akan sampai pada keputusan yang sama (Contoh 3), tetapi jangan mencampur kedua statistiknya: $F$ dua ragam memakai $s_1^2/s_2^2$, Levene memakai ANOVA atas $Z_{ij}$.
+- **$F_{\text{Levene}}$:** rasio kedua kuadrat tengah atas simpangan absolut itu. Bila $H_0$ ragam sama benar, rata-rata simpangan absolut antar kelompok tidak berbeda sistematis, sehingga $F_{\text{Levene}}$ berada di sekitar $1$. Bila satu kelompok jauh lebih menyebar, rata-rata $Z_{ij}$ kelompok itu membesar, $MSA^{*}$ membengkak, dan $F_{\text{Levene}}$ membesar.
+- **Daerah penolakan Levene:** selalu **ekor kanan**, sama seperti ANOVA biasa. Tolak $H_0$ bila $F_{\text{Levene}} > F_U$ berderajat bebas $(c - 1, n_T - c)$, atau bila *p-value* $< \alpha$.
+- **Kaitan ke Subbab 10.5:** untuk $c = 2$, pertanyaan Levene sama dengan pertanyaan uji $F$ dua ragam, yaitu apakah $\sigma_1^2 = \sigma_2^2$. Bedanya, uji $F$ dua ragam membandingkan ragam sampel secara langsung dan diturunkan untuk populasi normal. Uji Levene membandingkan rata-rata simpangan absolut melalui ANOVA, sehingga uji Levene tetap terdefinisi untuk $c$ kelompok sekaligus dan umumnya kurang peka terhadap pelanggaran normalitas.
+- **Jangan mencampur kedua statistiknya:** pada data club, uji $F$ dua ragam dan uji Levene sampai pada keputusan yang sama (Contoh 3). Walaupun keputusannya sama, statistiknya berbeda: $F$ dua ragam memakai $s_1^2/s_2^2$, sedangkan Levene memakai ANOVA atas $Z_{ij}$.
 
 </Rumus>
 
@@ -369,7 +388,9 @@ $$
 </Langkah>
 <Langkah judul="Langkah 3 · Putuskan dan simpulkan dengan bahasa yang tepat">
 
-**Jawaban akhir.** Karena $F_{\text{Levene}} = \mathbf{0{,}0924} < F_U = 3{,}8853$, maka **gagal menolak $H_0$** pada $\alpha = 0{,}05$. Belum terdapat cukup bukti statistik bahwa ragam jarak ketiga club berbeda, sehingga asumsi kesamaan ragam untuk ANOVA dan Tukey–Kramer pada Contoh 2 tidak bertentangan dengan data ini. Perhatikan bahasanya: gagal menolak bukan berarti ragam ketiga club terbukti sama. Lembar JUNA menulis kesimpulan yang lebih kuat daripada itu; pada jawaban ujian, pakailah rumusan gagal menolak seperti di sini.
+**Jawaban akhir** — karena $F_{\text{Levene}} = \mathbf{0{,}0924} < F_U = 3{,}8853$, maka **gagal menolak $H_0$** pada $\alpha = 0{,}05$. Belum terdapat cukup bukti statistik bahwa ragam jarak ketiga club berbeda. Dengan begitu, asumsi kesamaan ragam untuk ANOVA dan Tukey–Kramer pada Contoh 2 tidak bertentangan dengan data ini.
+
+Perhatikan bahasanya: gagal menolak bukan berarti ragam ketiga club terbukti sama. Lembar JUNA menulis kesimpulan yang lebih kuat daripada itu. Pada jawaban ujian, pakailah rumusan gagal menolak seperti di sini.
 
 </Langkah>
 </Contoh>
@@ -500,7 +521,9 @@ dengan *p-value* $\approx 0{,}9033$. Maka **gagal menolak $H_0$** kesamaan ragam
 </Salah>
 <Benar>
 
-**Levene menguji ragam, dan gagal menolak bukan bukti kesamaan.** Hipotesis Levene selalu $H_0: \sigma_1^2 = \dots = \sigma_c^2$. Pada Contoh 3, $F_{\text{Levene}} = 0{,}0924$ dengan *p-value* $0{,}9124$ berarti belum ada bukti ragam berbeda, bukan ragam terbukti sama, dan ia tidak mengatakan apa-apa tentang rataan. Pertanyaan rataan tetap dijawab ANOVA dan Tukey–Kramer; pertanyaan ragam dijawab Levene (atau uji $F$ dua ragam untuk $c = 2$).
+**Levene menguji ragam, dan gagal menolak bukan bukti kesamaan** — hipotesis Levene selalu $H_0: \sigma_1^2 = \dots = \sigma_c^2$. Pada Contoh 3, $F_{\text{Levene}} = 0{,}0924$ dengan *p-value* $0{,}9124$ berarti belum ada bukti ragam berbeda, bukan ragam terbukti sama. Uji Levene juga tidak mengatakan apa-apa tentang rataan.
+
+Pertanyaan rataan tetap dijawab ANOVA dan Tukey–Kramer. Pertanyaan ragam dijawab Levene (atau uji $F$ dua ragam untuk $c = 2$).
 
 </Benar>
 
@@ -515,6 +538,7 @@ dengan *p-value* $\approx 0{,}9033$. Maka **gagal menolak $H_0$** kesamaan ragam
 - **Asumsi ANOVA:** Keacakan dan kebebasan (sampel acak atau penugasan acak, observasi saling bebas), normalitas tiap populasi kelompok, dan kesamaan ragam antar kelompok. Pelanggaran kebebasan merusak seluruh prosedur; pelanggaran normalitas dan kesamaan ragam membuat *p-value* $F$ dan Tukey–Kramer perlu dibaca hati-hati.
 - **Uji Levene (median):** Bentuk $Z_{ij} = |X_{ij} - \text{median}_j|$, jalankan ANOVA satu arah atas $Z_{ij}$, dan tolak $H_0: \sigma_1^2 = \dots = \sigma_c^2$ bila $F_{\text{Levene}} = MSA^{*}/MSW^{*} > F_U$ berderajat bebas $(c - 1, n_T - c)$. Gagal menolak berarti belum ada bukti ragam berbeda, bukan ragam terbukti sama. Untuk $c = 2$, pertanyaan yang sama dijawab uji $F$ dua ragam di Subbab 10.5.
 - **Angka jangkar club:** *Critical range* 5% adalah $16{,}2980$ (sumber $16{,}285$) dan ketiga pasangan berbeda signifikan; pada 1% pasangan Club 2–Club 3 tidak lagi signifikan. $F_{\text{Levene}}$ club adalah $0{,}0924$ (*p-value* $0{,}9124$), sehingga asumsi kesamaan ragam tidak bertentangan dengan data.
+- **Jebakan ujian:** (1) menjalankan Tukey–Kramer padahal ANOVA gagal menolak $H_0$; (2) mengganti Tukey–Kramer dengan uji $t$ berpasangan berulang tanpa koreksi; (3) memakai satu *critical range* bersama untuk data $n$ tak sama; (4) menyimpulkan ragam terbukti sama dari Levene yang gagal menolak, atau memakai Levene untuk menguji rataan.
 - **Tag posisi bab: Fokus Utama UAS.**
 
 </Ringkasan>
@@ -539,14 +563,20 @@ dengan *p-value* $\approx 0{,}9033$. Maka **gagal menolak $H_0$** kesamaan ragam
 </Langkah>
 <Langkah judul="Ide/Strategi Pengerjaan">
 
-Kuncinya adalah **peluang galat keluarga**: peluang paling sedikit satu pasangan keliru dinyatakan berbeda. Uji $F$ menyeluruh adalah penjaga gerbangnya — ia hanya membuka pintu bila data secara keseluruhan sudah memberi bukti bahwa tidak semua rataan sama. Tukey–Kramer kemudian membagi bukti itu ke pasangan-pasangan dengan satu *critical range* yang sudah dikoreksi untuk banyaknya pasangan.
+Kuncinya adalah **peluang galat keluarga**: peluang paling sedikit satu pasangan keliru dinyatakan berbeda. Uji $F$ menyeluruh adalah penjaga gerbangnya — pintu hanya dibuka bila data secara keseluruhan sudah memberi bukti bahwa tidak semua rataan sama. Tukey–Kramer kemudian membagi bukti itu ke pasangan-pasangan dengan satu *critical range* yang sudah dikoreksi untuk banyaknya pasangan.
 
 </Langkah>
 <Langkah judul="Jawab · Uji F adalah penjaga gerbang, Tukey–Kramer adalah pembagi bukti">
 
-Bayangkan $H_0$ benar: semua rataan populasi sama, dan selisih rataan sampel yang kamu lihat hanyalah goyangan acak. Dengan $c$ kelompok ada $c(c-1)/2$ pasangan. Setiap uji $t$ berpasangan pada $\alpha = 0{,}05$ membawa peluang $5\%$ salah menolak untuk pasangan itu, sehingga peluang paling sedikit satu pasangan keliru dinyatakan berbeda membengkak menjadi $1 - (1-\alpha)^{c(c-1)/2}$ — untuk $c = 3$ saja sudah $1 - (0{,}95)^3 \approx 0{,}1426$, hampir tiga kali janji $5\%$-mu. Semakin banyak kelompok, semakin pasti kamu "menemukan" perbedaan yang sebenarnya tidak ada. Itulah sebabnya uji $t$ berpasangan tanpa koreksi bukan jalan pintas: ia menjawab pertanyaan pasangan dengan harga galat yang tidak kamu sadari.
+Bayangkan $H_0$ benar: semua rataan populasi sama, dan selisih rataan sampel yang kamu lihat hanyalah goyangan acak. Dengan $c$ kelompok ada $c(c-1)/2$ pasangan. Setiap uji $t$ berpasangan pada $\alpha = 0{,}05$ membawa peluang $5\%$ salah menolak untuk pasangan itu.
 
-Urutan dua tahap menyelesaikan masalah itu dari dua sisi. Pertama, uji $F$ ANOVA bertanya satu pertanyaan menyeluruh — apakah sebaran rataan kelompok melebihi yang dapat dijelaskan goyangan di dalam kelompok — dengan peluang galat tepat sebesar $\alpha$. Bila jawabannya tidak (gagal menolak), bukti keseluruhan belum cukup untuk menyatakan ada perbedaan di mana pun, sehingga mencari pasangan yang "berbeda" sesudahnya berarti berburu di dalam kebisingan: pasangan dengan selisih terbesar selalu ada, bahkan pada data yang murni acak, dan menyatakannya signifikan adalah persis galat yang ingin dicegah. Kedua, bila $F$ menolak, barulah pertanyaan menyempit menjadi pasangan mana. Tukey–Kramer menjawabnya dengan satu *critical range* $Q_U\sqrt{\frac{MSW}{2}\left(\frac{1}{n_j} + \frac{1}{n_{j'}}\right)}$ yang nilai $Q_U$-nya membesar bersama $c$, sehingga peluang galat untuk **keseluruhan keluarga** pasangan tetap terjaga pada $\alpha$, bukan $\alpha$ per pasangan.
+Akibatnya, peluang paling sedikit satu pasangan keliru dinyatakan berbeda membengkak menjadi $1 - (1-\alpha)^{c(c-1)/2}$ — untuk $c = 3$ saja sudah $1 - (0{,}95)^3 \approx 0{,}1426$, hampir tiga kali janji $5\%$-mu. Semakin banyak kelompok, semakin pasti kamu "menemukan" perbedaan yang sebenarnya tidak ada. Itulah sebabnya uji $t$ berpasangan tanpa koreksi bukan jalan pintas: cara itu menjawab pertanyaan pasangan dengan harga galat yang tidak kamu sadari.
+
+Urutan dua tahap menyelesaikan masalah itu dari dua sisi. Pertama, uji $F$ ANOVA bertanya satu pertanyaan menyeluruh — apakah sebaran rataan kelompok melebihi yang dapat dijelaskan goyangan di dalam kelompok — dengan peluang galat tepat sebesar $\alpha$. Bila jawabannya tidak (gagal menolak), bukti keseluruhan belum cukup untuk menyatakan ada perbedaan di mana pun.
+
+Mencari pasangan yang "berbeda" sesudah gagal menolak berarti berburu di dalam kebisingan: pasangan dengan selisih terbesar selalu ada, bahkan pada data yang murni acak. Menyatakan pasangan itu signifikan adalah persis galat yang ingin dicegah. Kedua, bila $F$ menolak, barulah pertanyaan menyempit menjadi pasangan mana.
+
+Tukey–Kramer menjawab pertanyaan pasangan itu dengan satu *critical range* $Q_U\sqrt{\frac{MSW}{2}\left(\frac{1}{n_j} + \frac{1}{n_{j'}}\right)}$ yang nilai $Q_U$-nya membesar bersama $c$. Dengan koreksi itu, peluang galat untuk **keseluruhan keluarga** pasangan tetap terjaga pada $\alpha$, bukan $\alpha$ per pasangan.
 
 Makna praktisnya untuk keputusan bisnis langsung terasa. Misalkan tiga vendor dibandingkan dan $F$ ANOVA gagal menolak: kesimpulan yang sah adalah belum ada bukti rataan kinerja vendor berbeda, jadi memilih vendor berdasarkan rataan sampel terbesar sambil mengklaimnya "terbukti lebih baik" adalah klaim tanpa dasar. Sebaliknya, bila $F$ menolak dan Tukey–Kramer menyatakan hanya satu pasangan yang berbeda, keputusanmu terarah: hanya pasangan itu yang layak ditindaklanjuti, sedangkan pasangan lain yang gagal signifikan berarti belum terbukti berbeda — bukan terbukti sama.
 
@@ -563,7 +593,9 @@ Makna praktisnya untuk keputusan bisnis langsung terasa. Misalkan tiga vendor di
 </Langkah>
 <Langkah judul="Ide/Strategi Pengerjaan">
 
-Rataan tiap mesin adalah $500$, $506$, dan $512$ ml dengan grand mean $506$. Karena rataan berjarak sama persis $6$ ml, godaan awalnya adalah menyimpulkan ketiga pasangan berbeda. Tetapi keputusan pasangan tidak ditentukan oleh selisih rataan saja: ia dibandingkan dengan *critical range* yang memuat goyangan di dalam mesin ($MSW$) dan koreksi banyak pasangan ($Q_U$). Urutannya wajib: uji $F$ menyeluruh dulu sebagai syarat masuk, baru Tukey–Kramer.
+Rataan tiap mesin adalah $500$, $506$, dan $512$ ml dengan grand mean $506$. Karena rataan berjarak sama persis $6$ ml, godaan awalnya adalah menyimpulkan ketiga pasangan berbeda. Tetapi keputusan pasangan tidak ditentukan oleh selisih rataan saja.
+
+Selisih rataan dibandingkan dengan *critical range* yang memuat goyangan di dalam mesin ($MSW$) dan koreksi banyak pasangan ($Q_U$). Urutannya wajib: uji $F$ menyeluruh dulu sebagai syarat masuk, baru Tukey–Kramer.
 
 </Langkah>
 <Langkah judul="Jawab · Uji F dulu, lalu critical range Tukey–Kramer">
