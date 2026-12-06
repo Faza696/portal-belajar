@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, BookOpen, CheckCircle2, Flame, Lock, Sparkles } from 'lucide-react';
 import { SiteHeader } from '@/components/ui/site-header';
 import { getUasChapters } from '@/config/curriculum';
-import { formatRupiah, site } from '@/config/sites';
+import { formatRupiah, normalPracticeCourse, site } from '@/config/sites';
 import { getQuestions } from '@/lib/questions';
 import { getAuthorizedMaterialSource, getMaterialSource } from '@/lib/source';
 import styles from './uas.module.css';
@@ -36,6 +36,7 @@ export default async function UasHubPage() {
           questionCount: uasQuestions.filter((q) => q.bab === chapter.slug).length,
         })),
         uasQuestionCount: uasQuestions.length,
+        foundationCount: questions.filter((question) => question.ujian === 'fondasi-uas').length,
         pastExamCount,
       };
     }),
@@ -100,11 +101,19 @@ export default async function UasHubPage() {
                     </p>
                   </div>
                 </div>
-                {course.uasQuestionCount > 0 && (
-                  <Link className="action primary" href={`/latihan/${course.slug}?fokus=uas`}>
-                    Latihan UAS {course.title} <ArrowRight size={16} aria-hidden />
-                  </Link>
-                )}
+                <div className={styles.courseActions}>
+                  {course.slug === normalPracticeCourse?.slug && (
+                    <Link className="action" href="/uas/tabel-z">Berlatih membaca Tabel Z <ArrowRight size={16} aria-hidden /></Link>
+                  )}
+                  {course.foundationCount > 0 && (
+                    <Link className="action" href={`/latihan/${course.slug}?fokus=fondasi-uas`}>Latihan Fondasi UAS ({course.foundationCount})</Link>
+                  )}
+                  {course.uasQuestionCount > 0 && (
+                    <Link className="action primary" href={`/latihan/${course.slug}?fokus=uas`}>
+                      Latihan UAS {course.title} <ArrowRight size={16} aria-hidden />
+                    </Link>
+                  )}
+                </div>
               </header>
 
               <div className={styles.chapterGrid}>

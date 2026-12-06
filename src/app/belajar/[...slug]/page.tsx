@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { BookOpen, Clock, Flame, ListChecks, ArrowRight } from 'lucide-react';
+import { BookOpen, Clock, Flame, ListChecks, ArrowRight, Layers } from 'lucide-react';
 import type { MDXComponents } from 'mdx/types';
 import defaultComponents from 'fumadocs-ui/mdx';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
@@ -8,10 +8,11 @@ import { materiComponents } from '@/components/materi';
 import { Latihan } from '@/components/latihan/BankSoal';
 import { MarkRead } from '@/components/ui/reading-progress';
 import { ScrollProgressBar } from '@/components/ui/scroll-progress';
-import { getChapterMeta } from '@/config/curriculum';
+import { getChapterMeta, resolveExamScope } from '@/config/curriculum';
 import { SITE, site } from '@/config/sites';
 import { getQuestions } from '@/lib/questions';
 import { getMaterialSource } from '@/lib/source';
+import { getPrerequisiteSlugs, formatPrerequisiteSlug } from '@/lib/lesson-prerequisites';
 
 type Params = { params: Promise<{ slug: string[] }> };
 
@@ -31,8 +32,14 @@ export default async function Material({ params }: Params) {
   const chapterMeta = chapterSlug ? getChapterMeta(slug[0], chapterSlug) : undefined;
   const chapterPrefix = chapterSlug?.match(/^(\d+)(?:-|$)/)?.[1];
   const chapter = chapterPrefix ? Number(chapterPrefix) : undefined;
-  const ujian = page.data.ujian ?? chapterMeta?.ujian;
-  const questions = await getQuestions(slug[0]);
+  const ujian = resolveExamScope(chapterMeta?.ujian, page.data.ujian);
+  const [questions, prerequisiteSlugs] = await Promise.all([
+    getQuestions(slug[0]),
+    getPrerequisiteSlugs(page.path, page.data),
+  ]);
+  const prerequisites = prerequisiteSlugs.length
+    ? source.getPages().filter((lesson) => lesson.slugs[0] === slug[0] && lesson.url !== page.url)
+    : [];
   const Body = page.data.body;
   const components = {
     ...defaultComponents,
@@ -76,6 +83,9 @@ export default async function Material({ params }: Params) {
                 </Link>
               )}
               {ujian === 'pra-uts' && <span className="pra-uts-pill">Materi Pra-UTS</span>}
+              {ujian === 'fondasi-uas' && (
+                <span className="reader-foundation-pill"><Layers size={13} aria-hidden /> Fondasi UAS</span>
+              )}
               {chapter !== undefined && page.data.urutan !== undefined && (
                 <span className="reader-sub-pill">
                   <BookOpen size={13} aria-hidden /> Subbab {chapter}.{page.data.urutan}
@@ -85,6 +95,26 @@ export default async function Material({ params }: Params) {
                 <Clock size={13} aria-hidden /> {page.data.estimasi_menit} menit baca
               </span>
             </div>
+            {prerequisiteSlugs.length > 0 && (
+              <div className="reader-prerequisites">
+                <span id="reader-prerequisites-label">Prasyarat</span>
+                <ul aria-labelledby="reader-prerequisites-label">
+                  {prerequisiteSlugs.map((prerequisite) => {
+                    const matches = prerequisites.filter((lesson) => lesson.slugs.at(-1) === prerequisite);
+                    const lesson = matches.length === 1 ? matches[0] : undefined;
+                    return (
+                      <li key={prerequisite}>
+                        {lesson ? (
+                          <Link href={lesson.url}>{lesson.data.title}</Link>
+                        ) : (
+                          <span>{formatPrerequisiteSlug(prerequisite)} (Segera hadir)</span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
           </header>
           <DocsBody className="material reader-body">
             <Body components={components} />

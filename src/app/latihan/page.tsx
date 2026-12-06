@@ -14,6 +14,7 @@ export default async function PracticeIndex() {
     return {
       ...course,
       count: questions.length,
+      foundationCount: questions.filter((q) => q.ujian === 'fondasi-uas').length,
       uasCount: questions.filter((q) => q.ujian === 'uas').length,
       hasUasChapters: getUasChapters(course.slug).length > 0,
     };
@@ -36,6 +37,7 @@ export default async function PracticeIndex() {
       {courses.map((course) => <li className={styles.course} key={course.slug} data-color={course.color}>
         <div className={styles.courseTop}>
           <span className={styles.courseIcon}><ListChecks size={21} aria-hidden /></span>
+          {course.foundationCount > 0 && <Link href={`/latihan/${course.slug}?fokus=fondasi-uas`} className="fondasi-uas-pill">{course.foundationCount} soal Fondasi UAS</Link>}
           {course.uasCount > 0 && <span className="uas-pill"><Flame size={12} aria-hidden /> {course.uasCount} soal UAS</span>}
         </div>
         <h2>{course.title}</h2>

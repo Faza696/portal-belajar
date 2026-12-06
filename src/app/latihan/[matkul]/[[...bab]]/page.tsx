@@ -51,6 +51,7 @@ export default async function Practice({
       </nav>
       <h1>{activeChapter ? activeChapter.title : course.title}</h1>
       <p>
+        {activeChapter?.ujian === 'fondasi-uas' && <span className="fondasi-uas-pill">Fondasi UAS</span>}{' '}
         {activeChapter?.ujian === 'uas' && <span className="uas-pill" style={{ marginRight: '.55rem' }}>Fokus UAS</span>}
         {questions.length ? `${questions.length} soal tersedia` : 'Latihan belum tersedia'}
       </p>
@@ -62,6 +63,7 @@ export default async function Practice({
         {Array.from(chapters, ([slug, chapter]) => <li key={slug}>
           <Link href={`${path}/${slug}`} aria-current={slug === selected ? 'page' : undefined}>
             {chapter.title}
+            {chapter.ujian === 'fondasi-uas' && <em className="fondasi-uas-pill">Fondasi UAS</em>}
             {chapter.ujian === 'uas' && <em className={styles.uasTag}>UAS</em>}
             <span>{chapter.count} soal</span>
           </Link>

@@ -4,8 +4,23 @@ import { join } from 'node:path';
 import { parse } from 'yaml';
 import { bankSoalSchema } from '../../scripts/soal-schema';
 import { SITE, site } from '@/config/sites';
-import { getChapterMeta } from '@/config/curriculum';
+import { getChapterMeta, resolveExamScope } from '@/config/curriculum';
 import { getAccess } from '@/lib/access';
+
+// Keep the bank's shared question checks while accepting the additional presentation scope.
+function parseQuestions(raw: unknown) {
+  const foundations = new Set<number>();
+  const questions = Array.isArray(raw) ? raw.map((row: unknown, i) => {
+    if (row && typeof row === 'object' && 'ujian' in row && row.ujian === 'fondasi-uas') {
+      foundations.add(i);
+      return { ...row, ujian: undefined };
+    }
+    return row;
+  }) : raw;
+  return bankSoalSchema.parse(questions).map((question, i) => ({
+    ...question, ujian: foundations.has(i) ? 'fondasi-uas' as const : question.ujian,
+  }));
+}
 
 export async function getQuestions(course: string, { publicOnly = false } = {}) {
   if (!site.courses.some(({ slug }) => slug === course)) return [];
@@ -20,7 +35,7 @@ export async function getQuestions(course: string, { publicOnly = false } = {}) 
     .sort((a, b) => a.name.localeCompare(b.name))
     .map(async ({ name }) => {
       const raw: unknown = parse(await readFile(join(directory, name), 'utf8'));
-      return bankSoalSchema.parse(raw)
+      return parseQuestions(raw)
         .filter((question) => hasAccess || question.gratis)
         .map((question) => {
           const babSlug = name.replace(/\.ya?ml$/, '');
@@ -29,7 +44,7 @@ export async function getQuestions(course: string, { publicOnly = false } = {}) 
             ...question,
             bab: babSlug,
             judulBab: meta ? `Bab ${meta.number} · ${meta.title}` : babSlug,
-            ujian: question.ujian ?? meta?.ujian,
+            ujian: resolveExamScope(meta?.ujian, question.ujian),
           };
         });
     }));

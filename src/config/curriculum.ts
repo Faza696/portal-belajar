@@ -1,4 +1,15 @@
-export type ExamScope = 'pra-uts' | 'uas';
+export const examScopeLabels = {
+  'pra-uts': 'Pra-UTS',
+  'fondasi-uas': 'Fondasi UAS',
+  uas: 'Fokus UAS',
+} as const;
+
+export type ExamScope = keyof typeof examScopeLabels;
+
+export function resolveExamScope(chapterScope?: ExamScope, explicitScope?: ExamScope): ExamScope | undefined {
+  if (chapterScope === 'fondasi-uas' && explicitScope === 'pra-uts') return chapterScope;
+  return explicitScope ?? chapterScope;
+}
 
 export type ChapterMeta = {
   slug: string;
@@ -15,8 +26,8 @@ export const CHAPTERS: Readonly<Record<string, readonly ChapterMeta[]>> = {
     { slug: '03-ukuran-deskriptif', number: 3, title: 'Ukuran Deskriptif Numerik', ujian: 'pra-uts' },
     { slug: '04-peluang-dasar', number: 4, title: 'Peluang Dasar & Teorema Bayes', ujian: 'pra-uts' },
     { slug: '05-sebaran-diskret', number: 5, title: 'Sebaran Peluang Diskret', ujian: 'pra-uts' },
-    { slug: '06-sebaran-kontinu', number: 6, title: 'Sebaran Peluang Kontinu', ujian: 'pra-uts' },
-    { slug: '07-penarikan-sampel', number: 7, title: 'Penarikan Sampel & TLP', ujian: 'pra-uts' },
+    { slug: '06-sebaran-kontinu', number: 6, title: 'Sebaran Peluang Kontinu', ujian: 'fondasi-uas' },
+    { slug: '07-penarikan-sampel', number: 7, title: 'Penarikan Sampel & TLP', ujian: 'fondasi-uas' },
     {
       slug: '08-selang-kepercayaan',
       number: 8,
@@ -146,5 +157,6 @@ export function getUasChapters(courseSlug: string): readonly ChapterMeta[] {
 export function formatChapterSidebarLabel(courseSlug: string, chapterSlug: string): string {
   const meta = getChapterMeta(courseSlug, chapterSlug);
   if (!meta) return humanizeChapterSlug(chapterSlug);
+  if (meta.ujian === 'fondasi-uas') return `Bab ${meta.number} · ${meta.title} [Fondasi UAS]`;
   return meta.ujian === 'uas' ? `Bab ${meta.number} · ${meta.title} [UAS]` : `Bab ${meta.number} · ${meta.title}`;
 }
