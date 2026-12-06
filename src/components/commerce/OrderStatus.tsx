@@ -44,7 +44,7 @@ export function OrderStatus({ initialOrder }: { initialOrder: string }) {
     <form className={`${styles.panel} ${styles.stack}`} onSubmit={lookup}>
       <label>Email<input autoComplete="email" type="email" maxLength={254} value={query.email} onChange={(event) => setQuery({ ...query, email: event.target.value })} disabled={busy} required /></label>
       <label>Nomor pesanan<input placeholder="ORD-ABC234" autoComplete="off" maxLength={30} value={query.publicId} onChange={(event) => setQuery({ ...query, publicId: event.target.value })} disabled={busy} required /></label>
-      <button className="action primary" disabled={busy}>Cek status</button>
+      <button className="action primary" disabled={busy} aria-busy={busy || undefined}>{busy ? 'Memeriksa…' : 'Cek status'}</button>
     </form>
     {error && <p className={styles.error} role="alert">{error}</p>}
     {feedback && <p className={styles.notice} role="status">{feedback}</p>}
@@ -54,7 +54,7 @@ export function OrderStatus({ initialOrder }: { initialOrder: string }) {
       {match.result.status === 'pending' && <p>Admin akan memeriksa bukti pembayaran. Proses ini dapat memakan waktu hingga 1×24 jam.</p>}
       {match.result.status === 'approved' && (match.result.emailSentAt ?
         <><p>Email kode akses dikirim pada {displayTime(match.result.emailSentAt)}. Periksa juga folder Spam atau Promosi.</p><Link className="action primary" href="/masuk">Masuk dengan kode</Link></> :
-        <><p>Pengiriman email kode akses belum berhasil. Kamu bisa meminta pengiriman ulang hingga tiga kali dalam 24 jam.</p><button className="action primary" disabled={busy} onClick={() => void resend()}>Kirim ulang kode</button></>)}
+        <><p>Pengiriman email kode akses belum berhasil. Kamu bisa meminta pengiriman ulang hingga tiga kali dalam 24 jam.</p><button className="action primary" disabled={busy} aria-busy={busy || undefined} onClick={() => void resend()}>{busy ? 'Mengirim…' : 'Kirim ulang kode'}</button></>)}
       {match.result.status === 'rejected' && <><p>{match.result.rejectReason}</p><Link className="action" href="/beli">Beli lagi</Link></>}
     </section>}
   </div>;

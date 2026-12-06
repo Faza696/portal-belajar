@@ -92,7 +92,7 @@ export default async function Dashboard() {
   return (
     <>
       <SiteHeader />
-      <main className={`shell ${styles.workspace}`}>
+      <main id="konten-utama" className={`shell ${styles.workspace}`}>
         <section className={styles.dashboardHero} aria-labelledby="dash-title">
           <div className={styles.heroGlow} aria-hidden />
           <div className={styles.dashboardHeroText}>

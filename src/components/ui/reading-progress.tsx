@@ -131,7 +131,7 @@ function ChapterModules({
                 </p>
               </div>
               {total > 0 && (
-                <div className={styles.segmentedBar} aria-label={`Progres ${chapter.title}: ${doneCount} dari ${total}`}>
+                <div className={styles.segmentedBar} role="progressbar" aria-label={`Progres ${chapter.title}: ${doneCount} dari ${total}`} aria-valuemin={0} aria-valuemax={total} aria-valuenow={doneCount}>
                   {chapter.lessons.map((lesson) => {
                     const isDone = completed.has(lesson.url);
                     return (
@@ -245,7 +245,7 @@ export function CourseSyllabusExplorer({
         )}
       </header>
 
-      <div className={styles.courseTabs} role="tablist" aria-label="Pilih mata kuliah">
+      <div className={styles.courseTabs} role="group" aria-label="Pilih mata kuliah">
         {availableCourses.map((course) => {
           const isSelected = course.slug === activeCourse.slug;
           const doneCount = course.pages.filter((p) => completed.has(p.url)).length;
@@ -253,8 +253,7 @@ export function CourseSyllabusExplorer({
             <button
               key={course.slug}
               type="button"
-              role="tab"
-              aria-selected={isSelected}
+              aria-pressed={isSelected}
               data-color={course.color}
               className={`${styles.courseTab} ${isSelected ? styles.courseTabActive : ''}`}
               onClick={() => setSelectedSlug(course.slug)}

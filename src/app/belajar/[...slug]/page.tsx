@@ -61,7 +61,7 @@ export default async function Material({ params }: Params) {
         tableOfContent={{ style: 'clerk', container: { className: 'reader-toc' } }}
         tableOfContentPopover={{ style: 'clerk' }}
       >
-        <div className="reader-card">
+        <div className="reader-card" id="konten-utama">
           <header className="reader-intro">
             <nav className="reader-crumb" aria-label="Lokasi materi">
               <ol>

@@ -234,33 +234,33 @@ export function UasNormalTool() {
         <div className={styles.controls}>
           <label>
             Yang dicari
-            <select value={mode} onChange={(event) => setMode(event.target.value === "inverse" ? "inverse" : "forward")}>
+            <select value={mode} aria-describedby="uas-normal-result" aria-invalid={Boolean(error)} onChange={(event) => setMode(event.target.value === "inverse" ? "inverse" : "forward")}>
               <option value="forward">Peluang dari batas X</option>
               <option value="inverse">Batas X dari peluang</option>
             </select>
           </label>
           <label>
             Daerah kurva
-            <select value={region} onChange={(event) => setRegion(event.target.value as NormalRegion)}>
+            <select value={region} aria-describedby="uas-normal-result" aria-invalid={Boolean(error)} onChange={(event) => setRegion(event.target.value as NormalRegion)}>
               {Object.entries(regions).map(([value, label]) => (
                 <option value={value} key={value}>{inverse && value === "between" ? "Tengah simetris" : label}</option>
               ))}
             </select>
           </label>
           <div className={styles.pair}>
-            <label>Rataan μ<input type="text" inputMode="decimal" value={mean} onChange={(event) => setMean(event.target.value)} /></label>
-            <label>Simpangan baku σ<input type="text" inputMode="decimal" value={deviation} onChange={(event) => setDeviation(event.target.value)} /></label>
+            <label>Rataan μ<input type="text" inputMode="decimal" value={mean} aria-describedby="uas-normal-result" aria-invalid={Boolean(error)} onChange={(event) => setMean(event.target.value)} /></label>
+            <label>Simpangan baku σ<input type="text" inputMode="decimal" value={deviation} aria-describedby="uas-normal-result" aria-invalid={Boolean(error)} onChange={(event) => setDeviation(event.target.value)} /></label>
           </div>
           {inverse ? (
-            <label>Luas seluruh daerah arsir (%)<input type="text" inputMode="decimal" value={percent} onChange={(event) => setPercent(event.target.value)} /></label>
+            <label>Luas seluruh daerah arsir (%)<input type="text" inputMode="decimal" value={percent} aria-describedby="uas-normal-result" aria-invalid={Boolean(error)} onChange={(event) => setPercent(event.target.value)} /></label>
           ) : (
             <div className={styles.pair}>
               <label>
                 {region === "between" ? "Batas bawah X" : region === "tails" ? "Batas kanan X" : "Batas X"}
-                <input type="text" inputMode="decimal" value={first} onChange={(event) => setFirst(event.target.value)} />
+                <input type="text" inputMode="decimal" value={first} aria-describedby="uas-normal-result" aria-invalid={Boolean(error)} onChange={(event) => setFirst(event.target.value)} />
               </label>
               {region === "between" ? (
-                <label>Batas atas X<input type="text" inputMode="decimal" value={last} onChange={(event) => setLast(event.target.value)} /></label>
+                <label>Batas atas X<input type="text" inputMode="decimal" value={last} aria-describedby="uas-normal-result" aria-invalid={Boolean(error)} onChange={(event) => setLast(event.target.value)} /></label>
               ) : null}
             </div>
           )}
@@ -277,7 +277,7 @@ export function UasNormalTool() {
           {lampCase ? (
             <p className={styles.scenario}>Umur lampu mengikuti distribusi normal dengan rataan 1.200 jam dan simpangan baku 100 jam. Pada umur berapa batas kelompok 5% lampu yang paling cepat padam?</p>
           ) : null}
-          <p className={styles.result} role="status">
+          <p className={styles.result} role="status" id="uas-normal-result">
             {error || (inverse
               ? "Batas X ≈ " + lowX + (twoBoundaries ? " dan " + highX : "") + (lampCase ? " jam" : "")
               : "Luas arsir ≈ " + format(exactArea) + " (" + format(100 * exactArea) + "%)")}

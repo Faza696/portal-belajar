@@ -171,6 +171,7 @@ export function ReaderSidebarItem({ item }: { item: PageTree.Item }) {
       <span className="sb-lesson-text">
         {subLabel && <span className="sb-lesson-code">{subLabel}</span>}
         <span className="sb-lesson-title">{item.name}</span>
+        {isDone && <span className="sr-only"> (selesai)</span>}
       </span>
     </Link>
   );

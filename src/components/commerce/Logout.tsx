@@ -20,7 +20,7 @@ export function Logout({ admin = false }: { admin?: boolean }) {
   }
 
   return <div className={styles.stack}>
-    <button type="button" className={admin ? 'action' : 'portal-logout'} onClick={() => void logout()} disabled={busy}>Keluar</button>
+    <button type="button" className="action" onClick={() => void logout()} disabled={busy} aria-busy={busy || undefined}>{busy ? 'Keluar…' : 'Keluar'}</button>
     {error && <span className={styles.error} role="alert">{error}</span>}
   </div>;
 }
