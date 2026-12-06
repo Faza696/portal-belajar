@@ -5,6 +5,10 @@ import { DbError, query, rpc, write, type License, type Order, type Product } fr
 import { accessEmail, deliverEmail, rejectionEmail } from './email';
 import { HttpError, rate, sameOrigin } from './http';
 import { accessCode } from './ids';
+import { orderLicense } from './orders';
+import { notifyAutoApproved } from './telegram';
+
+export const AUTO_APPROVE_DELAY_MS = 60_000;
 
 type Site = 'statistika' | 'umum';
 type RouteContext = { params: Promise<{ id: string }> };
@@ -102,4 +106,57 @@ export async function revokeLicense(id: string) {
   const [updated] = await write<Pick<License, 'id'>>('licenses', 'PATCH', { id: 'eq.' + id, select: 'id' }, { status: 'revoked' });
   if (!updated) throw new HttpError(404, 'Lisensi tidak ditemukan.');
   return updated;
+}
+
+export type AutoApproveResult = {
+  order: Order | null;
+  license: License | undefined;
+  autoApproved: boolean;
+};
+
+export async function autoApproveOrderIfEligible(orderId: string): Promise<AutoApproveResult> {
+  const [order] = await query<Order[]>('orders', { id: 'eq.' + orderId, limit: '1' });
+  if (!order) return { order: null, license: undefined, autoApproved: false };
+
+  if (order.status !== 'pending') {
+    const license = order.status === 'approved' ? await orderLicense(order) : undefined;
+    return { order, license, autoApproved: false };
+  }
+
+  const createdAtMs = Date.parse(order.created_at);
+  if (!Number.isFinite(createdAtMs) || Date.now() - createdAtMs < AUTO_APPROVE_DELAY_MS) {
+    return { order, license: undefined, autoApproved: false };
+  }
+
+  const product = await fulfillmentProduct(order.product_id);
+  const reference = 'AUTO-' + order.public_id;
+  let license: License;
+  try {
+    license = await approveOrder(order, product, reference);
+  } catch (error) {
+    if (error instanceof HttpError && error.status === 409) {
+      const [latest] = await query<Order[]>('orders', { id: 'eq.' + orderId, limit: '1' });
+      const existingLicense = latest?.status === 'approved' ? await orderLicense(latest) : undefined;
+      return { order: latest ?? order, license: existingLicense, autoApproved: false };
+    }
+    throw error;
+  }
+
+  const emailSent = await sendLicense(license, product.site);
+  await notifyAutoApproved(order, license, emailSent);
+
+  const reviewedAt = new Date().toISOString();
+  return {
+    order: {
+      ...order,
+      status: 'approved',
+      transaction_reference: reference,
+      reviewed_at: reviewedAt,
+    },
+    license: {
+      ...license,
+      email_sent_at: emailSent ? (license.email_sent_at ?? reviewedAt) : license.email_sent_at,
+    },
+    autoApproved: true,
+  };
 }
