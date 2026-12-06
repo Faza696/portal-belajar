@@ -8,10 +8,13 @@ import { buildApprovedButtons } from '@/lib/server/telegram';
 
 export const runtime = 'nodejs';
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 async function tg(token: string, method: string, payload: Record<string, unknown>) {
   await fetch(`https://api.telegram.org/bot${token}/${method}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
+    signal: AbortSignal.timeout(5000),
     body: JSON.stringify(payload),
   });
 }
@@ -120,8 +123,13 @@ export async function POST(request: Request) {
   const currentText = cb.message.caption ?? cb.message.text ?? '';
   const [action, targetId] = String(cb.data).split(':');
 
+  if (!targetId || !UUID_RE.test(targetId)) {
+    await tg(token, 'answerCallbackQuery', { callback_query_id: cb.id, text: 'ID pesanan/lisensi tidak valid.', show_alert: true });
+    return NextResponse.json({ ok: true });
+  }
+
   try {
-    if (action === 'approve' && targetId) {
+    if (action === 'approve') {
       let order: Order;
       try {
         order = await reviewOrder(targetId);
@@ -162,7 +170,7 @@ export async function POST(request: Request) {
         ].join('\n'),
         { inline_keyboard: buttons },
       );
-    } else if (action === 'reject' && targetId) {
+    } else if (action === 'reject') {
       let order: Order;
       try {
         order = await reviewOrder(targetId);
@@ -194,7 +202,7 @@ export async function POST(request: Request) {
         `DITOLAK - ${order.public_id}\nNama: ${order.full_name}`,
         { inline_keyboard: [] },
       );
-    } else if (action === 'revoke' && targetId) {
+    } else if (action === 'revoke') {
       await revokeLicense(targetId);
 
       await tg(token, 'answerCallbackQuery', { callback_query_id: cb.id, text: 'Lisensi dicabut!' });

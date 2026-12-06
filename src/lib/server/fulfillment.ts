@@ -142,7 +142,12 @@ export async function autoApproveOrderIfEligible(orderId: string): Promise<AutoA
     throw error;
   }
 
-  const emailSent = await sendLicense(license, product.site);
+  let emailSent = false;
+  try {
+    emailSent = await sendLicense(license, product.site);
+  } catch {
+    console.error('Pengiriman email auto-ACC gagal.');
+  }
   await notifyAutoApproved(order, license, emailSent);
 
   const reviewedAt = new Date().toISOString();
