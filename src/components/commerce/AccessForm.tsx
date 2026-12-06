@@ -103,6 +103,6 @@ export function AccessForm({ initialEmail, next, prefix, support }: {
       {error && <p className={styles.error} role="alert">{error}</p>}
       <button className="action primary" disabled={busy}>{busy ? 'Memeriksa…' : 'Masuk'}</button>
     </form>
-    <div className={styles.row}><Link href="/status">Cek status pesanan</Link><Link href="/beli">Beli akses</Link>{support && <a href={support} target="_blank" rel="noopener noreferrer">Hubungi admin</a>}</div>
+    <div className={styles.row}><Link className="action" href="/status">Cek status pesanan</Link><Link className="action" href="/beli">Beli akses</Link>{support && <a className="action" href={support} target="_blank" rel="noopener noreferrer">Hubungi admin</a>}</div>
   </div>;
 }

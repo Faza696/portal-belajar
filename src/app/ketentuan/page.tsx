@@ -22,7 +22,7 @@ export default function TermsPage() {
       </section>
       <section className={styles.panel}><h2>Pengembalian dana</h2>
         <p>Pengembalian dana tersedia jika terjadi kesalahan sistem.</p>
-        {phone && /^62\d{8,13}$/.test(phone) && <a href={`https://wa.me/${phone}`} target="_blank" rel="noopener noreferrer">Hubungi admin melalui WhatsApp</a>}
+        {phone && /^62\d{8,13}$/.test(phone) && <a className="action" href={`https://wa.me/${phone}`} target="_blank" rel="noopener noreferrer">Hubungi admin melalui WhatsApp</a>}
       </section>
     </div>
   </PageFrame>;

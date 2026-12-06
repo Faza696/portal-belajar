@@ -264,7 +264,7 @@ export function UasNormalTool() {
               ) : null}
             </div>
           )}
-          <button type="button" onClick={() => {
+          <button type="button" className="action" onClick={() => {
             setMode("inverse");
             setRegion("left");
             setMean("1200");

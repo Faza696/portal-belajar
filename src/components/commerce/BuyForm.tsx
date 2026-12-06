@@ -234,6 +234,6 @@ export function BuyForm({ price, qris, testMode }: {
       {error && <p className={styles.error} role="alert">{error}</p>}
       <div className={styles.row}><button type="button" className="action" disabled={sending || isAdvancing} aria-busy={(isAdvancing && pendingStep === 1) || undefined} onClick={() => advance(1)}>{isAdvancing && pendingStep === 1 ? <><Spinner /> Membuka…</> : 'Kembali'}</button><button className="action primary" disabled={!proof || sending || processing} aria-busy={sending || processing || undefined}>{sending ? <><Spinner /> Mengirim…</> : processing ? <><Spinner /> Memproses…</> : 'Kirim bukti pembayaran'}</button></div>
     </form>}
-    <Link href="/status"><PendingLinkLabel pendingLabel="Membuka status…">Sudah mengirim bukti? Cek status pesanan</PendingLinkLabel></Link>
+    <Link className="action" href="/status"><PendingLinkLabel pendingLabel="Membuka status…">Sudah mengirim bukti? Cek status pesanan</PendingLinkLabel></Link>
   </div>;
 }
