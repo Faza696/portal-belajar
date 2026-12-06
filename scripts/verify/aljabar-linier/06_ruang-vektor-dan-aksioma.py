@@ -287,6 +287,8 @@ def main():
     # --- Cek kunci bank soal subbab ini ---
     # huruf jawaban PG + nilai numerik opsi yang ditunjuk (soal hitungan)
     expected = {
+        "al-06-01-009": ("B", None),
+        "al-06-01-010": ("C", None),
         "al-06-01-001": ("C", None),
         "al-06-01-002": ("A", None),
         "al-06-01-003": ("D", "11"),
