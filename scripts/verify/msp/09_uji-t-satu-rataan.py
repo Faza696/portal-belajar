@@ -106,6 +106,18 @@ def verify() -> dict[str, object]:
     assert q5_n == 9 and q5_xbar == 22.0 and q5_ss == 32.0 and q5_s == 2.0 and abs(q5_t - 3.0) < 1e-12
     results["msp-09-03-005"] = f"{q5_t:.2f}"
 
+    # ------------------------------------------------------------------
+    # Bagian II (retrofit B-13): QC berat kemasan — uji t ekor kanan
+    # H0: mu <= 50 vs H1: mu > 50, n = 36, xbar = 52.4, S = 6, alpha = 0.05
+    # ------------------------------------------------------------------
+    se_b2 = 6.0 / math.sqrt(36)
+    t_b2 = (52.4 - 50.0) / se_b2
+    tcrit_b2 = float(stats.t.ppf(0.95, 35))
+    pval_b2 = float(stats.t.sf(t_b2, 35))
+    assert abs(se_b2 - 1.0) < 1e-12 and abs(t_b2 - 2.4) < 1e-12
+    assert abs(tcrit_b2 - 1.6896) < 1e-4 and t_b2 > tcrit_b2
+    results["ex-msp-09-03-005"] = f"{t_b2:.4f}"
+
     return {
         "verify_map": results,
         "details": {

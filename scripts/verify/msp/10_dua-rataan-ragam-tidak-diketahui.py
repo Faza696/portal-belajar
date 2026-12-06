@@ -149,6 +149,19 @@ def verify() -> dict[str, Any]:
     assert abs(q5_df - 17.64) < 1e-12
     results["msp-10-02-005"] = f"{q5_df:.2f}"
 
+    # ------------------------------------------------------------------
+    # Bagian II (retrofit B-13): dua kelas — uji t pooled dua sisi
+    # n1 = n2 = 16, xbar1 = 74, S1 = 8; xbar2 = 70, S2 = 8; alpha = 0.05
+    # ------------------------------------------------------------------
+    sp2_b2 = ((16 - 1) * (8.0 ** 2) + (16 - 1) * (8.0 ** 2)) / (16 + 16 - 2)
+    se_b2 = math.sqrt(sp2_b2 * (1.0 / 16 + 1.0 / 16))
+    t_b2 = (74.0 - 70.0) / se_b2
+    tcrit_b2 = float(stats.t.ppf(0.975, 30))
+    pval_b2 = float(2.0 * stats.t.sf(abs(t_b2), 30))
+    assert abs(sp2_b2 - 64.0) < 1e-12 and abs(tcrit_b2 - 2.0423) < 1e-4
+    assert abs(t_b2) < tcrit_b2  # gagal menolak H0
+    results["ex-msp-10-02-006"] = f"{t_b2:.4f}"
+
     return {
         "verify_map": results,
         "details": {

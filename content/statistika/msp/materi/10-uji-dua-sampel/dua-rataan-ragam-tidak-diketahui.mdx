@@ -33,6 +33,12 @@ Setelah mempelajari halaman ini, kamu dapat menguasai empat keterampilan penting
 
 Pastikan kamu sudah terbiasa membaca tabel distribusi Student's $t$ di [Uji t satu rataan](../09-uji-hipotesis-satu-sampel/uji-t-satu-rataan) dan memahami logika perbandingan dua populasi independen pada [Uji Z dua rataan (ragam diketahui)](./dua-rataan-ragam-diketahui). Halaman ini menjawab kondisi dunia nyata yang paling sering muncul di kuis dan UAS: **$\sigma_1$ dan $\sigma_2$ populasi tidak diketahui**.
 
+<Catatan judul="Peta bab">
+
+**Tag posisi bab: Fokus Utama UAS** — uji $t$ dua rataan (pooled vs Welch) adalah bentuk uji dua populasi yang paling sering keluar di UAS karena $\sigma_1, \sigma_2$ hampir tidak pernah diketahui; pola data mentah dua kelompok dengan keputusan perbatasan muncul persis pada UAS MSP 2025 No. 1d.
+
+</Catatan>
+
 ## Gambaran dan intuisi
 
 Bayangkan kamu menjadi analis keuangan di sebuah perusahaan sekuritas. Kamu mengambil sampel acak $21$ saham di bursa **NYSE** (rata-rata dividen $3{,}27\%$, simpangan baku sampel $S_1 = 1{,}30\%$) dan $25$ saham di bursa **NASDAQ** (rata-rata dividen $2{,}53\%$, simpangan baku sampel $S_2 = 1{,}16\%$).
@@ -61,6 +67,30 @@ Sebaliknya, bila ragam kedua populasi berbeda jauh ($\sigma_1^2 \neq \sigma_2^2$
 />
 
 ## Definisi formal
+
+### Kamus simbol subbab ini
+
+<KamusSimbol judul="Simbol-simbol kunci pada Uji t dua rataan (ragam tidak diketahui)">
+
+<TabelGeser judul="Daftar simbol Uji t dua rataan">
+
+| Simbol | Arti dalam bahasa biasa | Contoh angka pada kasus NYSE/NASDAQ |
+| --- | --- | --- |
+| $\mu_1, \mu_2$ | Rataan Populasi 1 dan Populasi 2 (nilai yang tidak diketahui) | Rataan *dividend yield* NYSE dan NASDAQ |
+| $\bar{X}_1, \bar{X}_2$ | Rataan sampel kedua kelompok | $3{,}27$ dan $2{,}53$ |
+| $S_1, S_2$ | Simpangan baku **sampel** kedua kelompok (penaksir $\sigma_1, \sigma_2$) | $1{,}30$ dan $1{,}16$ |
+| $S_1^2, S_2^2$ | Ragam sampel kedua kelompok (jangan dikuadratkan lagi bila soal sudah memberi ragam) | $1{,}69$ dan $1{,}3456$ |
+| $n_1, n_2$ | Ukuran sampel kedua kelompok | $21$ dan $25$ |
+| $S_p^2$ ($s_{\text{gab}}^2$) | Ragam gabungan terbobot $(n_1 - 1)$ dan $(n_2 - 1)$ (jalur ragam sama) | $1{,}5021$ |
+| $\text{db} = n_1 + n_2 - 2$ | Derajat bebas jalur ragam gabungan | $44$ |
+| $\text{db}_{\text{eff}}$ | Derajat bebas efektif Welch–Satterthwaite (jalur ragam berbeda; bulatkan ke bawah untuk tabel $t$) | $17$ pada Contoh 3 karton |
+| $\text{SE}_{\text{gab}}$ / $\text{SE}_{\text{Welch}}$ | Galat baku selisih dua rataan pada masing-masing jalur | $0{,}3628$ (gabungan) |
+| $t_{\text{hit}}$ | Statistik uji $t$ dua rataan | $2{,}040$ |
+| *p-value* | Peluang mendapat $t$ seekstrem ini atau lebih ekstrem jika $H_0$ benar | $0{,}0474$ |
+
+</TabelGeser>
+
+</KamusSimbol>
 
 <Definisi judul="Asumsi dan dua cabang Uji t dua rataan independen (σ₁, σ₂ tidak diketahui)">
 
@@ -482,3 +512,65 @@ Untuk uji ekor kanan dengan $\text{db} = 18$ pada $\alpha = 0{,}05$, nilai kriti
 ## Latihan
 
 <Latihan bab="10-uji-dua-sampel" subbab="dua-rataan-ragam-tidak-diketahui" />
+
+<Contoh judul="Bagian I · Pooled melawan Welch: kapan ragam boleh digabung dan kapan tidak" tingkat="ujian" id="ex-msp-10-02-005" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Uji $t$ dua rataan independen punya dua jalur: ragam gabungan (*pooled*) yang mengasumsikan $\sigma_1^2 = \sigma_2^2$ dan memakai $\text{db} = n_1 + n_2 - 2$, serta ragam terpisah (Welch) yang membiarkan $S_1^2$ dan $S_2^2$ berdiri sendiri dengan derajat bebas efektif $\text{db}_{\text{eff}}$.
+
+**Ditanya.** Jelaskan (a) kenapa penggabungan ragam memberi taksiran yang lebih stabil bila asumsi $\sigma_1^2 = \sigma_2^2$ benar, (b) apa risikonya bila ragam digabung padahal kedua ragam populasi sebenarnya berbeda jauh, dan (c) bagaimana memilih jalur di soal ujian.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Bagian (a) dijawab dari logika penaksiran: bila kedua populasi berbagi satu ragam yang sama, $S_1^2$ dan $S_2^2$ menaksir besaran yang sama sehingga menggabungkannya (terbobot derajat bebas) memakai seluruh informasi sekaligus. Bagian (b) dijawab dari arah sebaliknya: penggabungan memaksa satu angka untuk dua sebaran yang berbeda, menggeser galat baku dan derajat bebas. Bagian (c) dijawab dari urutan kerja soal: baca pernyataan asumsi di soal, atau periksa rasio ragam dengan Uji $F$ (10.5).
+
+</Langkah>
+<Langkah judul="Jawab · Satu ragam bersama melawan dua ragam yang berdiri sendiri">
+
+(a) Bila $\sigma_1^2 = \sigma_2^2 = \sigma^2$, maka $S_1^2$ dan $S_2^2$ adalah dua taksiran bebas bagi **satu** besaran yang sama. Rata-rata terbobot $S_p^2 = ((n_1 - 1)S_1^2 + (n_2 - 1)S_2^2)/(n_1 + n_2 - 2)$ memakai $n_1 + n_2 - 2$ derajat bebas informasi, lebih banyak daripada yang dimiliki masing-masing sampel sendiri, sehingga taksirannya lebih stabil dan nilai kritis $t$ pada $\text{db} = n_1 + n_2 - 2$ lebih kecil — uji menjadi lebih berdaya (lebih mudah mendeteksi selisih yang benar-benar ada) tanpa mengorbankan taraf nyata.
+
+(b) Bila ragam populasi sebenarnya berbeda jauh, $S_p^2$ adalah angka kompromi yang tidak mewakili populasi mana pun. Galat bakunya bisa terlalu kecil bagi kelompok yang sebenarnya lebih menyebar (membuat $t$ hitung tampak lebih ekstrem dan $H_0$ terlalu mudah ditolak) atau terlalu besar bagi kelompok yang sebenarnya rapat. Derajat bebasnya pun ikut salah: $\text{db} = n_1 + n_2 - 2$ mengklaim informasi sebanyak gabungan kedua sampel, padahal taksiran ragamnya tidak sah. Jalur Welch menghindari kedua masalah ini dengan membiarkan $S_1^2/n_1$ dan $S_2^2/n_2$ terpisah dan menurunkan derajat bebas efektif $\text{db}_{\text{eff}}$ yang selalu berada di antara $\min(n_1 - 1, n_2 - 1)$ dan $n_1 + n_2 - 2$ — lebih konservatif, tetapi tetap sah baik ragamnya sama maupun berbeda.
+
+(c) Di soal ujian, urutan memilihnya: pertama baca pernyataan soal — kalimat seperti *"diasumsikan ragam kedua populasi sama"* langsung menunjuk jalur pooled, sedangkan *"keragaman kedua perusahaan berbeda"* menunjuk Welch. Bila soal tidak menyatakan apa-apa, periksa rasio $F = S_{\text{besar}}^2/S_{\text{kecil}}^2$ terhadap batas kritis Uji $F$ (10.5): gagal menolak kesamaan ragam berarti pooled wajar dipakai; menolak berarti beralih ke Welch. Pada UAS 2025 No. 1d subbab ini, rasio ragamnya $1{,}1627$ jauh di bawah batas $4{,}0260$, sehingga jalur pooled sah — dan karena $n_1 = n_2$, jalur Welch kebetulan memberi $t$ hitung yang sama persis, hanya derajat bebasnya yang sedikit lebih kecil.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian II · Studi kasus dua kelas: uji t pooled dua sisi dari ringkasan sampel" tingkat="ujian" id="ex-msp-10-02-006" hasil="1.4142">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Sebuah lembaga kursus membandingkan rataan nilai akhir Kelas Reguler (Populasi 1) dan Kelas Intensif (Populasi 2). Simpangan baku populasi kedua kelas tidak diketahui, tetapi diasumsikan ragam kedua populasi sama. Sampel acak saling bebas: $n_1 = 16$ siswa Kelas Reguler memberi rataan $\bar{X}_1 = 74$ dan simpangan baku sampel $S_1 = 8$; $n_2 = 16$ siswa Kelas Intensif memberi rataan $\bar{X}_2 = 70$ dan simpangan baku sampel $S_2 = 8$. Taraf nyata $\alpha = 0{,}05$; nilai kritis $t_{0{,}025;\,30} = 2{,}0423$.
+
+**Ditanya.** Uji apakah rataan nilai kedua kelas berbeda dengan uji $t$ ragam gabungan, lalu simpulkan dalam konteks lembaga kursus.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Pertanyaan "apakah berbeda" tanpa arah menentukan uji dua sisi, $H_1: \mu_1 \neq \mu_2$. Karena $\sigma_1, \sigma_2$ tidak diketahui tetapi ragam diasumsikan sama, jalurnya pooled: hitung $S_p^2$ terbobot (di sini kedua $S$ sama, sehingga $S_p^2 = 64$), lalu $\text{SE} = \sqrt{S_p^2(1/n_1 + 1/n_2)}$ dan $\text{db} = 16 + 16 - 2 = 30$.
+
+</Langkah>
+<Langkah judul="Jawab · Ragam gabungan, t hitung, dan keputusan lembaga">
+
+**Langkah 1 — Hipotesis.** $H_0: \mu_1 - \mu_2 = 0$ melawan $H_1: \mu_1 - \mu_2 \neq 0$ (uji dua sisi).
+
+**Langkah 2 — Ragam gabungan dan galat baku.**
+
+$$
+S_p^2 = \frac{(16 - 1)(8^2) + (16 - 1)(8^2)}{16 + 16 - 2} = \frac{15 \times 64 + 15 \times 64}{30} = 64, \qquad \text{SE}_{\text{gab}} = \sqrt{64\left(\frac{1}{16} + \frac{1}{16}\right)} = \sqrt{8} \approx 2{,}8284.
+$$
+
+**Langkah 3 — Statistik uji.**
+
+$$
+t_{\text{hit}} = \frac{(\bar{X}_1 - \bar{X}_2) - 0}{\text{SE}_{\text{gab}}} = \frac{74 - 70}{2{,}8284} = \frac{4}{2{,}8284} \approx \boxed{1{,}4142}.
+$$
+
+**Langkah 4 — Keputusan.** Karena $|t_{\text{hit}}| = 1{,}4142 \le 2{,}0423$, statistik uji tidak jatuh di daerah penolakan: **gagal menolak $H_0$** (*p-value* dua sisi $\approx 0{,}1676 > 0{,}05$, konsisten).
+
+**Kesimpulan.** Pada taraf nyata 5%, data belum memberikan bukti yang cukup bahwa rataan nilai Kelas Reguler dan Kelas Intensif berbeda. Selisih 4 poin memang terlihat, tetapi hanya setara 1,41 galat baku — masih wajar muncul dari goyangan acak dua kelas berisi 16 siswa — sehingga lembaga belum layak mengklaim satu format kelas lebih unggul; menambah ukuran sampel adalah langkah berikutnya sebelum mengubah kebijakan jadwal atau biaya.
+
+**Cek.** Selang kepercayaan 95% bagi $\mu_1 - \mu_2$ adalah $4 \pm 2{,}0423 \times 2{,}8284$, yakni kira-kira $[-1{,}78;\; 9{,}78]$ poin; angka 0 berada di dalam selang, konsisten dengan keputusan gagal menolak $H_0$.
+
+</Langkah>
+</Contoh>

@@ -82,6 +82,14 @@ def verify() -> dict[str, object]:
     assert abs(q5_se - 1.0) < 1e-12 and abs(q5_z - 2.50) < 1e-12
     results["msp-10-01-005"] = f"{q5_z:.2f}"
 
+    # Bagian II (retrofit B-13): dua gudang — uji Z dua rataan dua sisi
+    # n1 = n2 = 100, sigma1 = sigma2 = 10, xbar1 = 205, xbar2 = 200, alpha = 0.05
+    se_b2 = math.sqrt((10.0 ** 2) / 100 + (10.0 ** 2) / 100)
+    z_b2 = (205.0 - 200.0) / se_b2
+    pval_b2 = float(2 * stats.norm.sf(abs(z_b2)))
+    assert abs(se_b2 - math.sqrt(2)) < 1e-12 and abs(z_b2) > 1.96
+    results["ex-msp-10-01-005"] = f"{z_b2:.4f}"
+
     return {
         "verify_map": results,
         "details": {
