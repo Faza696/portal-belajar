@@ -59,4 +59,5 @@ export const SITES = {
 
 export const SITE = process.env.SITE === 'umum' ? 'umum' : 'statistika';
 export const site = SITES[SITE];
+export const normalPracticeCourse = site.courses.find((course) => course.slug === 'msp');
 export const formatRupiah = (amount: number) => `Rp${amount.toLocaleString('id-ID')}`;

@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { awardLearning } from '@/lib/learning-client';
+import { examScopeLabels, type ExamScope } from '@/config/curriculum';
 import {
   ArrowRight, Bookmark, BookOpen, CheckCircle2, Circle,
   Clock, Flame, ListChecks, Play, Sparkles,
@@ -39,6 +41,7 @@ export function MarkRead({ site, path }: { site: string; path: string }) {
         const next = complete ? progress.complete.filter((url) => url !== path) : [...new Set([...progress.complete, path])];
         localStorage.setItem(key, JSON.stringify({ last: path, complete: next }));
         setComplete(!complete);
+        if (!complete) awardLearning(site, { source: 'read', target: path });
       }}
     >
       {complete ? <CheckCircle2 size={17} aria-hidden /> : <Circle size={17} aria-hidden />}
@@ -52,14 +55,14 @@ export type LessonItem = {
   url: string;
   urutan?: number;
   estimasiMenit?: number;
-  ujian?: 'pra-uts' | 'uas';
+  ujian?: ExamScope;
 };
 
 export type ChapterGroup = {
   slug: string;
   number?: number;
   title: string;
-  ujian?: 'pra-uts' | 'uas';
+  ujian?: ExamScope;
   lessons: LessonItem[];
 };
 
@@ -113,6 +116,7 @@ function ChapterModules({
                   {chapter.ujian === 'uas' && (
                     <span className="uas-pill"><Flame size={12} aria-hidden /> Fokus UAS</span>
                   )}
+                  {chapter.ujian === 'fondasi-uas' && <span className="fondasi-uas-pill">Fondasi UAS</span>}
                   {chapter.ujian === 'pra-uts' && (
                     <span className="pra-uts-pill">Pra-UTS</span>
                   )}
@@ -214,6 +218,7 @@ export function CourseSyllabusExplorer({
   subheading?: string;
 }) {
   const [progress, setProgress] = useState<Progress>(empty);
+  const [scope, setScope] = useState<ExamScope | ''>('');
   const availableCourses = courses.filter((c) => c.chapters.length > 0);
   const [selectedSlug, setSelectedSlug] = useState(availableCourses[0]?.slug ?? '');
 
@@ -223,6 +228,8 @@ export function CourseSyllabusExplorer({
 
   const completed = new Set(progress.complete);
   const activeCourse = availableCourses.find((c) => c.slug === selectedSlug) ?? availableCourses[0];
+
+  const visibleChapters = activeCourse.chapters.filter((chapter) => !scope || chapter.ujian === scope);
 
   return (
     <section className={styles.section} aria-labelledby="syllabus-heading">
@@ -260,12 +267,18 @@ export function CourseSyllabusExplorer({
         })}
       </div>
 
-      <ChapterModules
-        chapters={activeCourse.chapters}
+      <label className={styles.scopeFilter}>Fokus bab
+        <select value={scope} onChange={(event) => setScope(event.target.value as ExamScope | '')}>
+          <option value="">Semua</option>
+          {Object.entries(examScopeLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </select>
+      </label>
+      {visibleChapters.length === 0 ? <p role="status">Belum ada bab yang dapat kamu buka untuk fokus ini.</p> : <ChapterModules
+        chapters={visibleChapters}
         color={activeCourse.color}
         completed={completed}
         lastUrl={progress.last}
-      />
+      />}
     </section>
   );
 }

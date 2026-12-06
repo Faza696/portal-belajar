@@ -38,6 +38,7 @@ export function SiteHeader({ variant = 'app' }: { variant?: 'app' | 'landing' })
         {hasUas && <Link className="nav-uas" href="/uas"><Flame size={15} aria-hidden /> Fokus UAS</Link>}
         <Link href="/belajar">Belajar</Link>
         <Link href="/latihan">Latihan</Link>
+        <Link href="/leaderboard">Profil</Link>
         <ThemeButton />
       </nav>
     </div>

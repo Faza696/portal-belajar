@@ -329,6 +329,7 @@
    ========================================================= */
 .reader-page {
   color: var(--ink);
+  min-width: 0;
   max-width: 56rem;
   gap: 1.25rem;
   padding-top: clamp(.9rem, 2vw, 1.5rem) !important;
@@ -420,6 +421,7 @@
   font-variant-numeric: tabular-nums;
 }
 
+.reader-foundation-pill,
 .reader-sub-pill,
 .reader-time-pill {
   display: inline-flex;
@@ -444,11 +446,64 @@
   border: 1px solid var(--border);
 }
 
+.reader-foundation-pill {
+  background: #eef2ff;
+  color: #3730a3;
+  border: 1px solid #c7d2fe;
+}
+
+.dark .reader-foundation-pill {
+  background: #312e81;
+  color: #e0e7ff;
+  border-color: #6366f1;
+}
+
+.reader-prerequisites {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .45rem .65rem;
+  margin-block-start: .9rem;
+  color: var(--muted);
+  font-size: .83rem;
+}
+
+.reader-prerequisites > span { font-weight: 750; }
+
+.reader-prerequisites ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reader-prerequisites li { min-width: 0; }
+
+.reader-prerequisites li > :is(a, span) {
+  display: block;
+  padding: .22rem .62rem;
+  border-radius: .8rem;
+  border: 1px solid var(--border);
+  background: var(--panel-subtle);
+  overflow-wrap: anywhere;
+}
+
+.reader-prerequisites a {
+  color: var(--primary-deep);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .17em;
+}
+
 /* =========================================================
    Scannable Typography & Section Rhythm
    ========================================================= */
 .reader-body {
   width: 100%;
+  min-width: 0;
   max-width: none;
   line-height: 1.82;
   color: var(--ink);
@@ -609,8 +664,21 @@
   background: color-mix(in srgb, var(--panel-subtle) 50%, var(--panel));
 }
 
-.reader-body :where([tabindex="0"]) {
+.reader-body :where(div[tabindex="0"]:has(> table)) {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overscroll-behavior-x: contain;
+}
+
+.reader-body :where(pre) {
+  min-width: 0;
   max-width: 100%;
+  overflow-x: auto;
+}
+
+.reader-body :where(div[tabindex="0"]:has(> table)):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 /* Sticky desktop Table of Contents */
@@ -742,6 +810,10 @@
   .reader-card {
     border-radius: 14px;
     padding: 1rem .9rem;
+  }
+
+  .reader-body :where(th, td) {
+    padding-inline: .5rem;
   }
 
   .reader-body > ol > li {

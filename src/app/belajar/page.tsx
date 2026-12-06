@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { ArrowRight, BookOpen, CheckCircle2, Flame, Layers, ListChecks, Sparkles, Target } from 'lucide-react';
 import { SiteHeader } from '@/components/ui/site-header';
+import { LearningProfilePanel } from '@/components/ui/learning-profile-panel';
 import { ReadingDashboard, type ChapterGroup, type CourseDashboardItem } from '@/components/ui/reading-progress';
-import { getChapterMeta, getUasChapters, humanizeChapterSlug } from '@/config/curriculum';
-import { SITE, site } from '@/config/sites';
+import { getChapterMeta, getUasChapters, humanizeChapterSlug, resolveExamScope } from '@/config/curriculum';
+import { normalPracticeCourse, SITE, site } from '@/config/sites';
 import { getMaterialSource } from '@/lib/source';
 import { getQuestions } from '@/lib/questions';
 import styles from '../learning-workspace.module.css';
@@ -13,7 +14,6 @@ export const metadata = { title: 'Dashboard belajar' };
 export default async function Dashboard() {
   const pages = (await getMaterialSource()).getPages();
   const hasUas = site.courses.some((course) => getUasChapters(course.slug).length > 0);
-  const hasMsp = site.courses.some((course) => course.slug === 'msp');
 
   const courses: CourseDashboardItem[] = await Promise.all(site.courses.map(async (course) => {
     const coursePages = pages.filter((page) => page.slugs[0] === course.slug);
@@ -43,7 +43,7 @@ export default async function Dashboard() {
             url: lesson.url,
             urutan: lesson.data.urutan,
             estimasiMenit: lesson.data.estimasi_menit,
-            ujian: lesson.data.ujian ?? meta?.ujian,
+            ujian: resolveExamScope(meta?.ujian, lesson.data.ujian),
           })),
         };
       })
@@ -112,7 +112,7 @@ export default async function Dashboard() {
           </section>
         )}
 
-        {hasMsp && (
+        {normalPracticeCourse && (
           <section className={styles.section} aria-labelledby="dash-peta-uas-msp">
             <div className={styles.sectionHeader}>
               <div>
@@ -120,7 +120,7 @@ export default async function Dashboard() {
                 <h2 id="dash-peta-uas-msp">Peta Belajar UAS (Berdasarkan Pola UTS)</h2>
                 <p className={styles.sectionSub}>Berdasarkan naskah UTS MSP dari dosen pengampu: materi yang sudah keluar di UTS, konsep UTS yang tetap menjadi fondasi UAS, dan prioritas utama belajar UAS.</p>
               </div>
-              <Link className={styles.textLink} href="/uas">Buka Peta UAS <ArrowRight size={16} aria-hidden /></Link>
+              <Link className={styles.textLink} href={`/uas#uas-${normalPracticeCourse.slug}`}>Lihat bab UAS MSP <ArrowRight size={16} aria-hidden /></Link>
             </div>
             <div className={styles.examMapGrid}>
               <article className={styles.examMapCard}>
@@ -144,6 +144,7 @@ export default async function Dashboard() {
                   <li>Kovariansi (fondasi korelasi dan regresi)</li>
                   <li>Konsep variabel acak dan sampel</li>
                 </ul>
+                <Link className={styles.textLink} href="/uas/tabel-z">Berlatih membaca Tabel Z <ArrowRight size={16} aria-hidden /></Link>
               </article>
               <article className={styles.examMapCard}>
                 <h3><Flame size={17} aria-hidden /> Prioritas utama UAS</h3>
@@ -160,6 +161,7 @@ export default async function Dashboard() {
           </section>
         )}
 
+        <LearningProfilePanel site={SITE} />
         <ReadingDashboard courses={courses} site={SITE} />
       </main>
     </>

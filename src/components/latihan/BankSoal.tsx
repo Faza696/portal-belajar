@@ -5,16 +5,17 @@ import {
   BookOpenCheck, CheckCircle2, ChevronDown, ChevronUp,
   Filter, Flame, Lightbulb, RotateCcw, Sparkles, XCircle,
 } from "lucide-react";
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown, { type Components } from "react-markdown";
 import remarkMath from "remark-math";
 import remarkGfm from "remark-gfm";
 import rehypeKatex from "rehype-katex";
-import type { ExamScope } from "@/config/curriculum";
+import { examScopeLabels, type ExamScope } from "@/config/curriculum";
 import type { Soal } from "../../../scripts/soal-schema";
-import { normalizeAnswer, parseAnswerNumber } from "@/lib/answer-number";
+import { isCorrectAnswer } from "@/lib/grade-answer";
 import styles from "./latihan.module.css";
+import { awardLearning } from "@/lib/learning-client";
 
-export type SoalBab = Soal & { bab?: string; judulBab?: string; ujian?: ExamScope };
+export type SoalBab = Omit<Soal, "ujian"> & { bab?: string; judulBab?: string; ujian?: ExamScope };
 type Status = "benar" | "salah";
 type Progres = Record<string, Status>;
 export type DaftarSoalProps = {
@@ -29,17 +30,26 @@ const LEVEL = { 1: "Mudah", 2: "Sedang", 3: "Setara Ujian" } as const;
 const LEVEL_CLASS = { 1: "levelEasy", 2: "levelMedium", 3: "levelExam" } as const;
 const TIPES = { pg: "Pilihan ganda", isian: "Isian", uraian: "Uraian", "benar-salah": "Benar/salah" };
 
-function Markdown({ children }: { children: string }) {
-  return <div className={styles.markdown}><ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]}>{children}</ReactMarkdown></div>;
-}
+const markdownComponents: Components = {
+  table: ({ node: _node, ...props }) => (
+    <div className={styles.tableScroll} tabIndex={0} role="region" aria-label="Tabel soal">
+      <table {...props} />
+    </div>
+  ),
+};
 
-function periksa(soal: SoalBab, masukan: string) {
-  if (soal.tipe === "isian") {
-    const target = parseAnswerNumber(soal.jawaban);
-    const isi = parseAnswerNumber(masukan);
-    if (target !== null && isi !== null) return Math.abs(isi - target) <= (soal.toleransi ?? 0) + Number.EPSILON * Math.max(Math.abs(target), Math.abs(isi));
-  }
-  return normalizeAnswer(masukan) === normalizeAnswer(soal.jawaban);
+function Markdown({ children }: { children: string }) {
+  return (
+    <div className={styles.markdown}>
+      <ReactMarkdown
+        components={markdownComponents}
+        remarkPlugins={[remarkGfm, remarkMath]}
+        rehypePlugins={[rehypeKatex]}
+      >
+        {children}
+      </ReactMarkdown>
+    </div>
+  );
 }
 
 function bacaPenyimpanan(key: string): Record<string, unknown> {
@@ -59,7 +69,7 @@ function bacaStatus(key: string): Progres {
 }
 
 function KartuSoal({ soal, nomor, status, simpan }: {
-  soal: SoalBab; nomor: number; status?: Status; simpan: (status: Status) => void;
+  soal: SoalBab; nomor: number; status?: Status; simpan: (status: Status, answer?: string) => void;
 }) {
   const id = useId();
   const [isi, setIsi] = useState("");
@@ -82,6 +92,7 @@ function KartuSoal({ soal, nomor, status, simpan }: {
         <h3 id={id} className={styles.cardTitle}>Soal {nomor}</h3>
       </div>
       <div className={styles.badges}>
+        {soal.ujian && soal.ujian !== "uas" && <span className={soal.ujian + "-pill"}>{examScopeLabels[soal.ujian]}</span>}
         {soal.ujian === "uas" && <span className="uas-pill"><Flame size={12} aria-hidden /> Fokus UAS</span>}
         {isPastUas && <span className="uas-pill">Arsip UAS</span>}
         <span className={`${styles.pill} ${styles[LEVEL_CLASS[soal.tingkat]]}`}>{LEVEL[soal.tingkat]}</span>
@@ -97,7 +108,9 @@ function KartuSoal({ soal, nomor, status, simpan }: {
 
     <form onSubmit={(event) => {
       event.preventDefault();
-      if (isi.trim()) simpan(periksa(soal, isi) ? "benar" : "salah");
+      if (soal.tipe === "uraian" || !isi.trim()) return;
+      if (isCorrectAnswer(soal, isi)) simpan("benar", isi.trim());
+      else simpan("salah");
     }}>
       {(soal.tipe === "pg" || soal.tipe === "benar-salah") && <fieldset className={styles.options}>
         <legend>Pilih jawaban yang tepat</legend>
@@ -222,7 +235,7 @@ function KartuSoal({ soal, nomor, status, simpan }: {
 function KumpulanSoal({ soal, site, licenseId = "gratis", filter, defaultFokus = "" }: DaftarSoalProps & { filter: boolean }) {
   const key = "progres:" + site + ":" + licenseId;
   const [progres, setProgres] = useState<Progres>({});
-  const [fokus, setFokus] = useState(defaultFokus === "uas" || defaultFokus === "pra-uts" ? defaultFokus : "");
+  const [fokus, setFokus] = useState(Object.hasOwn(examScopeLabels, defaultFokus) ? defaultFokus : "");
   const [bab, setBab] = useState("");
   const [tingkat, setTingkat] = useState("");
   const [sumber, setSumber] = useState("");
@@ -241,7 +254,10 @@ function KumpulanSoal({ soal, site, licenseId = "gratis", filter, defaultFokus =
     };
   }, [key]);
 
-  function simpan(id: string, nilai: Status) {
+  function simpan(id: string, nilai: Status, answer?: string) {
+    if (nilai === "benar" && answer !== undefined) {
+      awardLearning(site, { source: "correct", target: id, answer });
+    }
     try {
       const gabungan = { ...bacaStatus(key), ...progres, [id]: nilai };
       localStorage.setItem(key, JSON.stringify({ ...bacaPenyimpanan(key), soal: gabungan }));
@@ -295,8 +311,7 @@ function KumpulanSoal({ soal, site, licenseId = "gratis", filter, defaultFokus =
         <label>Fokus ujian
           <select value={fokus} onChange={(event) => setFokus(event.target.value)}>
             <option value="">Semua fokus</option>
-            <option value="uas">Fokus UAS</option>
-            <option value="pra-uts">Materi Pra-UTS</option>
+            {Object.entries(examScopeLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
           </select>
         </label>
         <label>Bab
@@ -340,7 +355,7 @@ function KumpulanSoal({ soal, site, licenseId = "gratis", filter, defaultFokus =
       </div>
     </div>
 
-    {aktif.map((item) => <KartuSoal key={item.id + "-" + sesi} soal={item} nomor={soal.indexOf(item) + 1} status={progres[item.id]} simpan={(nilai) => simpan(item.id, nilai)} />)}
+    {aktif.map((item) => <KartuSoal key={item.id + "-" + sesi} soal={item} nomor={soal.indexOf(item) + 1} status={progres[item.id]} simpan={(nilai, answer) => simpan(item.id, nilai, answer)} />)}
     {!aktif.length && <p className={styles.emptyNote}>{soal.length ? "Tidak ada soal dengan filter ini." : "Belum ada soal yang tersedia."}</p>}
   </div>;
 }
