@@ -126,6 +126,20 @@ def verify() -> dict[str, Any]:
     results["ex-msp-13-01-004"] = f"{pred9:.4f}"
 
     # ------------------------------------------------------------------
+    # Latihan Bagian II (B-16, Adaptasi): biaya iklan (X, juta) vs penjualan
+    # (Y, juta), n=5. X: 2,4,6,8,10; Y: 14,19,23,29,33.
+    # xbar=6, ybar=23.6, Sxx=40, Sxy=96 -> b1=2.4, b0=9.2. yhat(7)=26. Hasil: yhat(7).
+    # ------------------------------------------------------------------
+    ex5 = ols([2, 4, 6, 8, 10], [14, 19, 23, 29, 33])
+    assert abs(ex5["sxx"] - 40.0) < 1e-9
+    assert abs(ex5["sxy"] - 96.0) < 1e-9
+    assert abs(ex5["b1"] - 2.4) < 1e-9
+    assert abs(ex5["b0"] - 9.2) < 1e-9
+    pred7 = predict(ex5["b0"], ex5["b1"], 7.0)
+    assert abs(pred7 - 26.0) < 1e-9
+    results["ex-msp-13-01-006"] = f"{pred7:.4f}"
+
+    # ------------------------------------------------------------------
     # Bank Soal MSP 13.1 (auto-verifiable)
     # ------------------------------------------------------------------
     # msp-13-01-003 (isian t2): X 1,2,3,5; Y 4,6,8,13 -> b1 = 19.75/8.75
@@ -153,6 +167,7 @@ def verify() -> dict[str, Any]:
             "ex2_rumah": {**ex2, "pred2000": pred2000},
             "ex3_excel": {"b0": EXCEL_B0, "b1": EXCEL_B1, "pred1500": pred1500},
             "ex4_ujian": {**ex4, "pred6": pred6, "pred9": pred9},
+            "latihan_bagian2": {**ex5, "pred7": pred7},
             "q3": q3,
             "q4": {"b0": 10.0, "b1": 2.5, "pred8": q4_pred},
             "q5": {**q5, "pred7": q5_pred},

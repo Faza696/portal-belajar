@@ -226,6 +226,31 @@ def verify() -> dict[str, Any]:
     results["ex-msp-11-04-004"] = f"{ex4['f_ab']:.4f}"
 
     # ------------------------------------------------------------------
+    # Latihan Bagian II (B-16, Adaptasi): kemasan x promo 2x2, n'=3
+    # A=Kemasan (Lama, Baru), B=Promo (Tanpa, Dengan). Rataan sel:
+    # A1: 20, 26 (baris 23); A2: 24, 38 (baris 31); kolom 22, 32; grand 27
+    # Data = rataan sel -1, rataan sel, rataan sel +1.
+    # SSA=192, SSB=300, SSAB=48, SSE=8, SST=548, MSE=1
+    # FA=192, FB=300, FAB=48 (semua tolak). Hasil: FAB.
+    # ------------------------------------------------------------------
+    ex5_cells = [
+        [[19, 20, 21], [25, 26, 27]],
+        [[23, 24, 25], [37, 38, 39]],
+    ]
+    ex5 = twoway_from_raw(ex5_cells)
+    assert abs(ex5["grand"] - 27.0) < 1e-9
+    assert abs(ex5["ssa"] - 192.0) < 1e-9
+    assert abs(ex5["ssb"] - 300.0) < 1e-9
+    assert abs(ex5["ssab"] - 48.0) < 1e-9
+    assert abs(ex5["sse"] - 8.0) < 1e-9
+    assert abs(ex5["sst"] - 548.0) < 1e-9
+    assert abs(ex5["f_a"] - 192.0) < 1e-9
+    assert abs(ex5["f_b"] - 300.0) < 1e-9
+    assert abs(ex5["f_ab"] - 48.0) < 1e-9
+    assert ex5["f_a"] > ex5["f_crit_a"] and ex5["f_b"] > ex5["f_crit_b"] and ex5["f_ab"] > ex5["f_crit_ab"]
+    results["ex-msp-11-04-006"] = f"{ex5['f_ab']:.4f}"
+
+    # ------------------------------------------------------------------
     # Bank Soal MSP 11.4 (auto-verifiable)
     # ------------------------------------------------------------------
     # msp-11-03-003 (isian): tabel SSA=90 df2, SSE=120 df12 -> FA=45/10=4.50
@@ -255,6 +280,7 @@ def verify() -> dict[str, Any]:
             "ex2_sedang": {"cells": ex2_cells, **ex2},
             "ex3_tabel": {"cell_means_in": [[8, 12], [10, 14], [12, 17]], "sse_in": 36.0, **ex3},
             "ex4_ujian": {"cells": ex4_cells, **ex4},
+            "latihan_bagian2": {"cells": ex5_cells, **ex5},
             "q3": q3,
             "q4": q4,
             "q5": {"cells": [[[2, 4], [6, 8]], [[4, 6], [8, 10]]], **q5},

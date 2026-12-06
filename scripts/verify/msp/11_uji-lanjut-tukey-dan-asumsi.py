@@ -182,6 +182,22 @@ def verify() -> dict[str, Any]:
     results["ex-msp-11-03-004"] = f"{t4['pairs'][0]['cr_scipy']:.4f}"
 
     # ------------------------------------------------------------------
+    # Latihan Bagian II (B-16, Adaptasi): tiga mesin pengisi, n=4 sama
+    # A 496,500,504,500 (500); B 502,506,510,506 (506); C 508,512,516,512 (512)
+    # SSA=288, SSW=96, MSW=10.6667, F=13.5 tolak H0; q(0.05;3,9)=3.9485
+    # CR=6.4479; selisih 6/12/6 -> hanya pasangan A-C signifikan. Hasil: CR.
+    # ------------------------------------------------------------------
+    g5 = [[496, 500, 504, 500], [502, 506, 510, 506], [508, 512, 516, 512]]
+    a5 = anova_from_raw(g5)
+    assert abs(a5["ssa"] - 288.0) < 1e-9 and abs(a5["ssw"] - 96.0) < 1e-9
+    assert abs(a5["f_hit"] - 13.5) < 1e-9 and a5["f_hit"] > a5["f_crit"]
+    t5 = tukey_kramer([500.0, 506.0, 512.0], [4, 4, 4], a5["msw"], 9)
+    assert abs(t5["q_scipy"] - 3.948492203457504) < 1e-9
+    assert abs(t5["pairs"][0]["cr_scipy"] - 6.44786076788567) < 1e-9
+    assert [p["sig_scipy"] for p in t5["pairs"]] == [0.0, 1.0, 0.0]
+    results["ex-msp-11-03-006"] = f"{t5['pairs'][0]['cr_scipy']:.4f}"
+
+    # ------------------------------------------------------------------
     # Bank Soal MSP 11.3 (auto-verifiable)
     # ------------------------------------------------------------------
     # msp-11-02-003 (isian): CR dengan QU tabel diberikan di soal
@@ -215,6 +231,7 @@ def verify() -> dict[str, Any]:
             "ex3_club_levene": {"groups": club, "levene_median": l3,
                                 "levene_mean_bridge": l3_mean},
             "ex4_ujian": {"groups": g4, "anova": a4, "tukey": t4, "levene": l4},
+            "latihan_bagian2": {"groups": g5, "anova": a5, "tukey": t5},
             "q3": {"cr": q3_cr},
             "q4": {"cr": q4_cr},
             "q5": {"levene": q5},
