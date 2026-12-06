@@ -58,11 +58,18 @@ def verify():
     z_q6 = round((49.1 - 50.0) / (2.4 / math.sqrt(16)), 2)
     alpha_q6 = table_tail_from_z(z_q6)
 
+    # ex-msp-09-02-006: Bagian II studi kasus QC berat kemasan (left-tail, alpha=0.05)
+    mu_b2, xbar_b2, sigma_b2, n_b2 = 500.0, 497.5, 8.0, 64
+    se_b2 = sigma_b2 / math.sqrt(n_b2)
+    z_stat_b2 = round((xbar_b2 - mu_b2) / se_b2, 2)
+    p_val_b2 = table_tail_from_z(z_stat_b2)
+
     return {
         "ex-msp-09-02-001": fmt((z_stat_1, p_val_1, ci_low_1, ci_high_1)),
         "ex-msp-09-02-002": fmt((z_crit_2, z_stat_2, p_val_2)),
         "ex-msp-09-02-003": fmt((z_stat_3, z_crit_3)),
         "ex-msp-09-02-004": fmt((z_batas_4, alpha_tersirat_4, xbar_5pct_4)),
+        "ex-msp-09-02-006": fmt((z_stat_b2, p_val_b2)),
         "msp-09-02-002": fmt((z_q2,)),
         "msp-09-02-003": fmt((p_val_q3,)),
         "msp-09-02-005": fmt((z_q5,)),
