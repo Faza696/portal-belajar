@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import Link, { useLinkStatus } from 'next/link';
+import { useEffect, useRef, useState, useTransition, type FormEvent } from 'react';
 import { z } from 'zod';
 import { buyerDetails, readBuyerDetails, type BuyerField } from '@/lib/buyer-details';
 import { ApiError, api, message } from './api';
@@ -9,6 +9,20 @@ import styles from './commerce.module.css';
 
 type Receipt = { publicId: string; email: string };
 const maxBytes = 5 * 1024 * 1024;
+
+function Spinner() {
+  return (
+    <svg className={styles.spinner} viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="3" opacity="0.25" />
+      <path d="M21 12a9 9 0 0 0-9-9" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function PendingLinkLabel({ children, pendingLabel }: { children: string; pendingLabel: string }) {
+  const { pending } = useLinkStatus();
+  return pending ? <><Spinner /> {pendingLabel}</> : <>{children}</>;
+}
 
 async function compress(file: File): Promise<Blob> {
   if (file.size === 0 || file.size > maxBytes) throw new Error('Pilih gambar berukuran maksimal 5 MB.');
@@ -49,6 +63,8 @@ export function BuyForm({ price, qris, testMode }: {
   const key = useRef<string | undefined>(undefined);
   const selection = useRef(0);
   const heading = useRef<HTMLHeadingElement>(null);
+  const [isAdvancing, startAdvance] = useTransition();
+  const [pendingStep, setPendingStep] = useState<number | null>(null);
 
   useEffect(() => {
     if (!proof) { setPreview(''); return; }
@@ -60,8 +76,27 @@ export function BuyForm({ price, qris, testMode }: {
   useEffect(() => { if (step > 0 || receipt) heading.current?.focus(); }, [step, receipt]);
 
   function advance(next: number) {
-    setError('');
-    setStep(next);
+    setPendingStep(next);
+    startAdvance(() => {
+      setError('');
+      setStep(next);
+      setPendingStep(null);
+    });
+  }
+
+  function stepButton(next: number, label: string, primary = false) {
+    const pending = isAdvancing && pendingStep === next;
+    return (
+      <button
+        type="button"
+        className={primary ? 'action primary' : 'action'}
+        disabled={isAdvancing}
+        aria-busy={pending || undefined}
+        onClick={() => advance(next)}
+      >
+        {pending ? <><Spinner /> Membuka…</> : label}
+      </button>
+    );
   }
 
   function continueToPayment(event: FormEvent<HTMLFormElement>) {
@@ -150,7 +185,7 @@ export function BuyForm({ price, qris, testMode }: {
     <h2 tabIndex={-1} ref={heading}>Pesanan diterima</h2>
     <p className={styles.code}>{receipt.publicId}</p>
     <p>Kode akses dikirim ke <strong>{receipt.email}</strong> maksimal 1×24 jam setelah pengajuan. Periksa folder Spam atau Promosi.</p>
-    <Link className="action primary" href={`/status?order=${encodeURIComponent(receipt.publicId)}`}>Cek status pesanan</Link>
+    <Link className="action primary" href={`/status?order=${encodeURIComponent(receipt.publicId)}`}><PendingLinkLabel pendingLabel="Membuka status…">Cek status pesanan</PendingLinkLabel></Link>
   </section>;
 
   return <div className={styles.stack}>
@@ -169,7 +204,7 @@ export function BuyForm({ price, qris, testMode }: {
       <input type="hidden" name="website" value={details.website} />
       <label className={styles.check}><input {...fieldAttributes('terms')} type="checkbox" value="true" required checked={details.terms} onChange={(event) => updateField('terms', event.target.checked)} /><span>Saya setuju dengan <Link href="/ketentuan" target="_blank">Ketentuan</Link>.</span></label>
       {fieldMessage('terms')}
-      <button type="submit" className="action primary" disabled={!qris && !testMode}>{proof ? 'Lanjut ke unggah' : 'Lanjut ke pembayaran'}</button>
+      <button type="submit" className="action primary" disabled={(!qris && !testMode) || isAdvancing} aria-busy={isAdvancing || undefined}>{isAdvancing ? <><Spinner /> Memproses…</> : proof ? 'Lanjut ke unggah' : 'Lanjut ke pembayaran'}</button>
     </form>}
     {step === 1 && <section className={styles.panel}>
       <h2 tabIndex={-1} ref={heading}>Pembayaran QRIS</h2>
@@ -187,18 +222,18 @@ export function BuyForm({ price, qris, testMode }: {
           <li>Simpan tangkapan layar transaksi berhasil dengan nominal, waktu, dan referensi transaksi terlihat.</li>
         </ol>
       </>}
-      <div className={styles.row}><button className="action" onClick={() => advance(0)}>Kembali</button><button className="action primary" onClick={() => advance(2)}>{testMode ? 'Lanjut ke unggah' : 'Saya sudah bayar'}</button></div>
+      <div className={styles.row}>{stepButton(0, 'Kembali')}{stepButton(2, testMode ? 'Lanjut ke unggah' : 'Saya sudah bayar', true)}</div>
     </section>}
     {step === 2 && <form className={`${styles.panel} ${styles.stack}`} onSubmit={submit}>
       <h2 tabIndex={-1} ref={heading}>Unggah bukti pembayaran</h2>
       <p>Kode akses akan dikirim ke <strong>{details.email}</strong> setelah pesanan disetujui.</p>
-      <label>Gambar bukti pembayaran<input type="file" accept=".jpg,.jpeg,.png,.webp,.heic,image/jpeg,image/png,image/webp,image/heic" onChange={(event) => void select(event.target.files?.[0])} disabled={sending} /><small>JPG, PNG, WebP, atau HEIC. Maksimal 5 MB.</small></label>
-      {processing && <p role="status">Memproses gambar…</p>}
+      <label>Gambar bukti pembayaran<input type="file" accept=".jpg,.jpeg,.png,.webp,.heic,image/jpeg,image/png,image/webp,image/heic" onChange={(event) => void select(event.target.files?.[0])} disabled={sending || processing} aria-busy={processing || undefined} /><small>JPG, PNG, WebP, atau HEIC. Maksimal 5 MB.</small></label>
+      {processing && <p role="status"><Spinner /> Memproses gambar…</p>}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {proof && preview && <img className={styles.proof} src={preview} alt="Pratinjau bukti pembayaran" />}
       {error && <p className={styles.error} role="alert">{error}</p>}
-      <div className={styles.row}><button type="button" className="action" disabled={sending} onClick={() => advance(1)}>Kembali</button><button className="action primary" disabled={!proof || sending || processing}>{sending ? 'Mengirim…' : 'Kirim bukti pembayaran'}</button></div>
+      <div className={styles.row}><button type="button" className="action" disabled={sending || isAdvancing} aria-busy={(isAdvancing && pendingStep === 1) || undefined} onClick={() => advance(1)}>{isAdvancing && pendingStep === 1 ? <><Spinner /> Membuka…</> : 'Kembali'}</button><button className="action primary" disabled={!proof || sending || processing} aria-busy={sending || processing || undefined}>{sending ? <><Spinner /> Mengirim…</> : processing ? <><Spinner /> Memproses…</> : 'Kirim bukti pembayaran'}</button></div>
     </form>}
-    <Link href="/status">Sudah mengirim bukti? Cek status pesanan</Link>
+    <Link href="/status"><PendingLinkLabel pendingLabel="Membuka status…">Sudah mengirim bukti? Cek status pesanan</PendingLinkLabel></Link>
   </div>;
 }

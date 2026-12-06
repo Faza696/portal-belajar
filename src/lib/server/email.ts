@@ -185,7 +185,6 @@ export function accessEmail(site: Site, license: {
 export function rejectionEmail(site: Site, order: { public_id: string; full_name: string }, reason: string): Message {
   const name = SITES[site].name;
   const buy = siteUrl(site, '/beli');
-  const logo = siteUrl(site, '/admin-assets/icon-192.png');
   const greeting = 'Halo ' + order.full_name + ',';
   const status = 'Pesanan ' + order.public_id + ' belum dapat kami setujui karena alasan berikut:';
 

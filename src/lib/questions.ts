@@ -1,4 +1,5 @@
 import 'server-only';
+import { cache } from 'react';
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parse } from 'yaml';
@@ -22,9 +23,18 @@ function parseQuestions(raw: unknown) {
   }));
 }
 
-export async function getQuestions(course: string, { publicOnly = false } = {}) {
-  if (!site.courses.some(({ slug }) => slug === course)) return [];
-  const hasAccess = !publicOnly && Boolean(await getAccess());
+type BankQuestion = ReturnType<typeof parseQuestions>[number] & {
+  bab: string;
+  judulBab: string;
+  ujian: ReturnType<typeof resolveExamScope>;
+};
+
+// Question banks are static content that only changes on deploy, so the
+// parsed bank is memoized per course in production. The per-user access
+// filter below still runs on every request with a fresh access check.
+const parsedBankCache = new Map<string, Promise<BankQuestion[]>>();
+
+async function loadParsedBank(course: string): Promise<BankQuestion[]> {
   const directory = join(process.cwd(), 'content', SITE, course, 'soal');
   const entries = await readdir(directory, { withFileTypes: true }).catch((error: NodeJS.ErrnoException) => {
     if (error.code === 'ENOENT') return [];
@@ -36,7 +46,6 @@ export async function getQuestions(course: string, { publicOnly = false } = {}) 
     .map(async ({ name }) => {
       const raw: unknown = parse(await readFile(join(directory, name), 'utf8'));
       return parseQuestions(raw)
-        .filter((question) => hasAccess || question.gratis)
         .map((question) => {
           const babSlug = name.replace(/\.ya?ml$/, '');
           const meta = getChapterMeta(course, babSlug);
@@ -49,4 +58,27 @@ export async function getQuestions(course: string, { publicOnly = false } = {}) 
         });
     }));
   return chapters.flat();
+}
+
+function getParsedBank(course: string): Promise<BankQuestion[]> {
+  if (process.env.NODE_ENV !== 'production') return loadParsedBank(course);
+  let cached = parsedBankCache.get(course);
+  if (!cached) {
+    cached = loadParsedBank(course);
+    parsedBankCache.set(course, cached);
+  }
+  return cached;
+}
+
+// React.cache deduplicates repeated calls within one request render
+// (for example a page and its layout asking for the same course).
+const getQuestionsForAccess = cache(async (course: string, publicOnly: boolean) => {
+  if (!site.courses.some(({ slug }) => slug === course)) return [];
+  const hasAccess = !publicOnly && Boolean(await getAccess());
+  const questions = await getParsedBank(course);
+  return hasAccess ? questions : questions.filter((question) => question.gratis);
+});
+
+export async function getQuestions(course: string, { publicOnly = false } = {}) {
+  return getQuestionsForAccess(course, publicOnly);
 }
