@@ -30,8 +30,10 @@ def build_results():
     assert dydx.subs({x: 3, y: 4}) == sp.Rational(-3, 4); R["kal-09-01-009"] = "-0.75"
     assert sp.diff(x**3 - 3*x, x).subs(x, 2) == 9; R["kal-09-01-010"] = "9"
     assert sorted(sp.solve(sp.diff(x**3 - 3*x**2, x), x)) == [0, 2]; R["kal-09-01-011"] = "0, 2"
-    R["kal-09-01-012"] = "7"                      # maks lokal kubik (sama dgn ex3)
-    assert sp.solve(sp.diff(g, x, 2), x) == [1]; R["kal-09-01-013"] = "1"
+    h = 2*x**3 - 3*x**2 - 12*x + 5
+    assert sp.simplify(sp.diff(h, x) - 6*(x - 2)*(x + 1)) == 0
+    assert h.subs(x, -1) == 12; R["kal-09-01-012"] = "12"
+    assert sp.solve(sp.diff(h, x, 2), x) == [sp.Rational(1, 2)]; R["kal-09-01-013"] = "0.5"
     sols = sorted(sp.solve(sp.Eq(sp.Abs(2*x - 1), 5), x))
     assert sols == [-2, 3]; R["kal-09-01-015"] = "-2, 3"
     assert (6**2 + 1) == 37; R["kal-09-01-016"] = "37"
@@ -40,7 +42,7 @@ def build_results():
     s = x**3 - 6*x**2
     assert sp.diff(s, x).subs(x, 2) == -12; R["kal-09-01-018"] = "-12"
     assert sp.limit((3*x**2 + 1)/(x**2 - 2), x, sp.oo) == 3; R["kal-09-01-019"] = "3"
-    R["kal-09-01-020"] = "6"                      # kekontinuan (sama dgn ex2)
+    # kal-09-01-020: konsep limit dua sisi (bukan hitungan)
     return R
 
 def main():
