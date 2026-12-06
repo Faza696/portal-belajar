@@ -6,7 +6,7 @@ import { isCorrectAnswer } from '@/lib/grade-answer';
 import { parseNickname, type LearningActivity } from '@/lib/learning-profile';
 import { getQuestions } from '@/lib/questions';
 import { awardActivity, getProgressStore, leaderboard, profileId } from '@/lib/server/learning-progress';
-import { HttpError, json, route, sameOrigin } from '@/lib/server/http';
+import { clientIp, HttpError, json, rate, route, sameOrigin } from '@/lib/server/http';
 import { getMaterialSource } from '@/lib/source';
 
 export const dynamic = 'force-dynamic';
@@ -77,6 +77,9 @@ export const POST = route(async (request: Request) => {
 
   const mutation = mutationSchema.parse(await request.json().catch(() => null));
   const session = identity(request as NextRequest);
+  // Batasi tebakan jawaban XP dan spam ganti nama: per profil dan per IP.
+  await rate('leaderboard', session.id, 120, 900);
+  await rate('leaderboard_ip', clientIp(request), 300, 900);
   if (mutation.action === 'profile') {
     const nickname = parseNickname(mutation.nickname);
     if (!nickname) throw new HttpError(400, 'Nama panggilan harus berisi 2–24 huruf, angka, spasi, atau tanda . _ -.');

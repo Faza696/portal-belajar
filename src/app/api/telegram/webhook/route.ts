@@ -1,4 +1,5 @@
-﻿import { NextResponse } from 'next/server';
+﻿import { timingSafeEqual } from 'node:crypto';
+import { NextResponse } from 'next/server';
 import { approveOrder, fulfillmentProduct, rejectOrder, reviewOrder, revokeLicense, sendLicense } from '@/lib/server/fulfillment';
 
 export const runtime = 'nodejs';
@@ -34,6 +35,17 @@ export async function POST(request: Request) {
   const adminChatId = process.env.TELEGRAM_CHAT_ID;
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
   if (!token || !adminChatId) return NextResponse.json({ ok: true });
+
+  // Bila webhook didaftarkan dengan secret_token, verifikasi header rahasia
+  // Telegram secara timing-safe. Chat ID saja bukan rahasia yang kuat.
+  const webhookSecret = process.env.TELEGRAM_WEBHOOK_SECRET;
+  if (webhookSecret) {
+    const provided = Buffer.from(request.headers.get('x-telegram-bot-api-secret-token') ?? '');
+    const expected = Buffer.from(webhookSecret);
+    if (provided.length !== expected.length || !timingSafeEqual(provided, expected)) {
+      return NextResponse.json({ ok: true });
+    }
+  }
 
   const update = await request.json().catch(() => null);
   const cb = update?.callback_query;
