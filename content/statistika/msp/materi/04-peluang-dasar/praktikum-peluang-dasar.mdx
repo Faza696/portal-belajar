@@ -44,13 +44,21 @@ Ingat: empat subbab sebelumnya memberi kamu seluruh rumus yang dipakai di lembar
 
 ## Gambaran dan intuisi
 
-Bayangkan kamu melempar satu koin 100 kali. Kamu tidak akan terkejut bila sisi angka muncul 47 kali, bukan tepat 50 kali. Peluang teoritisnya tetap $0{,}5$, tetapi hasil 100 lemparan adalah *satu* realisasi acak yang boleh menyimpang. Lempar 10.000 kali, dan proporsi sisi angka hampir pasti sangat dekat ke $0{,}5$.
+Bayangkan kamu melempar satu koin 100 kali. Kamu tidak akan terkejut bila sisi angka muncul 47 kali, bukan tepat 50 kali.
 
-Lembar praktikum ini melakukan persis hal itu di Excel, tetapi dengan dua percobaan yang lebih kaya. Simulasi A memilih 1 dari 439 mahasiswa secara acak sebanyak 100 kali, lalu mencatat kategori jenis kelamin dan pilihan mata kuliahnya. Simulasi B mengarang 100 sumur minyak: tiap sumur berhasil dengan peluang $0{,}4$, lalu dites dengan peluang yang bergantung pada hasil sumurnya. Dari 100 baris itu kamu menghitung peluang empiris — frekuensi teramati dibagi 100 — dan membandingkannya dengan peluang teoritis dari tabel dan rumus Bayes.
+Peluang teoritisnya tetap $0{,}5$, tetapi hasil 100 lemparan adalah *satu* realisasi acak yang boleh menyimpang. Lempar 10.000 kali, dan proporsi sisi angka hampir pasti sangat dekat ke $0{,}5$.
+
+Lembar praktikum ini melakukan persis hal itu di Excel, tetapi dengan dua percobaan yang lebih kaya. Simulasi A memilih 1 dari 439 mahasiswa secara acak sebanyak 100 kali, lalu mencatat kategori jenis kelamin dan pilihan mata kuliah tiap mahasiswa yang terpilih.
+
+Simulasi B mengarang 100 sumur minyak: tiap sumur berhasil dengan peluang $0{,}4$, lalu dites dengan peluang yang bergantung pada hasil sumurnya. Dari 100 baris itu kamu menghitung peluang empiris — frekuensi teramati dibagi 100 — dan membandingkannya dengan peluang teoritis dari tabel dan rumus Bayes.
 
 <BahasaGampang judul="Teoritis itu peta, empiris itu hasil jalan-jalanmu">
 
-Peluang teoritis adalah angka yang dijanjikan rumus sebelum percobaan dilakukan. Peluang empiris adalah angka yang kamu peroleh sesudah percobaan benar-benar dijalankan. Keduanya mengukur hal yang sama dari dua arah berlawanan: rumus memprediksi, simulasi memeriksa. Selisih kecil di antara keduanya pada 100 percobaan adalah hal yang wajar, bukan tanda rumusnya salah.
+Peta bilang jarak dari kampus ke pantai itu 10 km. Angka di peta itu rapi dan pasti, tapi belum kamu buktikan sendiri.
+
+Lalu kamu benar-benar berangkat sambil menyalakan odometer, dan hasil perjalananmu tercatat 10,4 km karena sempat mampir dan berputar sedikit. Peluang teoritis adalah angka di peta; peluang empiris adalah angka hasil jalanmu sendiri.
+
+Selisih kecil di antara keduanya pada 100 percobaan itu wajar. Selisih kecil itu bukan tanda petanya salah.
 
 </BahasaGampang>
 
@@ -185,6 +193,8 @@ Rumus Excel pada sel B111 adalah `=B110/B109`.
 
 Teoritisnya memakai aturan penjumlahan dari tabel: jumlahkan tiga sel yang memenuhi "Laki-laki atau Statistik" lalu bagi 439. Empirisnya memakai frekuensi cache ketiga kategori yang sama, dibagi 100. Keduanya mengukur kejadian yang sama dari dua arah.
 
+**Kenapa pendekatan ini yang dipilih.** Soal meminta dua versi angka untuk kejadian yang sama, satu dari tabel 439 orang dan satu dari cache 100 percobaan, jadi versi teoritis dan empiris memang harus dihitung berdampingan dan bukan dipilih salah satu. Aturan penjumlahan dipakai pada versi teoritis karena kata "atau" menggabungkan tiga sel tabel sekaligus. Frekuensi relatif dipakai pada versi empiris karena sumber angkanya adalah hasil percobaan yang teramati, bukan struktur tabel asal.
+
 </Langkah>
 <Langkah judul="Langkah 1 · Hitung peluang teoritis dari tabel">
 
@@ -232,6 +242,8 @@ Selisihnya adalah $0{,}73 - 0{,}6948 = \boxed{0{,}0352}$: pada 100 percobaan ini
 <Langkah judul="Ide/Strategi Pengerjaan">
 
 Teoritisnya adalah Teorema Bayes subbab 4.4: peluang dites adalah total kedua gabungan, dan peluang revisi adalah gabungan berhasil-dites dibagi total itu. Empirisnya membaca cache apa adanya: proporsi S, proporsi dites, dan proporsi S di antara yang dites.
+
+**Kenapa rumus ini yang dipakai.** Bagian teoritis memberi prior dan dua likelihood, susunan yang merupakan sinyal khas Teorema Bayes, sedangkan bagian empiris memberi hitungan sumur berhasil dan sumur dites dari simulasi. Membaca $P(S \mid D)$ empiris dengan penyebut 100 tidak cocok karena syarat dites menyusutkan kelompok pembanding menjadi 43 sumur saja. Memaksakan rumus Bayes pada angka empiris juga tidak perlu karena cache sudah menyediakan hitungan gabungan teramatinya.
 
 </Langkah>
 <Langkah judul="Langkah 1 · Hitung peluang teoritis dengan Bayes">
@@ -323,11 +335,19 @@ $$
 <Ringkasan>
 
 - **Tag posisi bab: Pra-UTS.** Praktikum ini menutup Bab 4 dengan mengerjakan ulang seluruh teori peluang dasar sebagai lembar Excel.
-- **Blok teori** lembar praktikum memuat peluang klasik $12/52$, tabel gabungan dan marjinal 439 mahasiswa, aturan penjumlahan, bersyarat, perkalian, dan tabel Bayes sumur minyak ($P(S) = 0{,}4$, $P(D \mid S) = 0{,}6$, $P(D \mid U) = 0{,}2$).
+- **Blok teori** lembar praktikum memuat peluang klasik $12/52$ dan tabel gabungan dan marjinal 439 mahasiswa. Di dalamnya juga ada aturan penjumlahan, bersyarat, perkalian, dan tabel Bayes sumur minyak ($P(S) = 0{,}4$, $P(D \mid S) = 0{,}6$, $P(D \mid U) = 0{,}2$).
 - **Simulasi A** memakai `RANDBETWEEN(1,439)` dan batas kumulatif $84, 229, 305, 439$; **Simulasi B** memakai dua `RAND()` dengan potongan peluang bersyarat.
-- **Peluang empiris** adalah frekuensi teramati dibagi banyaknya percobaan (`COUNTIF`/`COUNTIFS`); pada 100 percobaan tersimpan, $P(L \text{ atau } S)$ empiris $0{,}73$ melawan teoritis $0{,}6948$, dan $P(S \mid D)$ empiris $0{,}6512$ melawan teoritis $0{,}6667$.
+- **Peluang empiris** adalah frekuensi teramati dibagi banyaknya percobaan (`COUNTIF`/`COUNTIFS`). Pada 100 percobaan tersimpan, $P(L \text{ atau } S)$ empiris $0{,}73$ melawan teoritis $0{,}6948$, dan $P(S \mid D)$ empiris $0{,}6512$ melawan teoritis $0{,}6667$.
 
 </Ringkasan>
+
+**Kenapa bab ini fondasi wajib UAS:** Simulasi dan hukum bilangan besar memberi intuisi di balik distribusi sampling dan standard error yang menopang selang kepercayaan pada UAS. Tanpa intuisi itu, rumus selang mudah terasa seperti hafalan tanpa gambaran kenapa rata-rata sampel berkumpul di sekitar nilai populasi.
+
+**Jebakan Ujian yang Sering Bikin Keliru:**
+
+- Mengharapkan peluang empiris sama persis dengan peluang teoritis pada 100 percobaan, lalu menyimpulkan rumusnya salah hanya karena muncul selisih kecil.
+- Menghitung peluang bersyarat empiris dengan penyebut seluruh percobaan, padahal syarat menyusutkan penyebut ke kelompok yang memenuhi syarat saja.
+- Menukar peran `RAND` dan `RANDBETWEEN`, atau menyalin angka simulasi orang lain, padahal kedua fungsi itu bersifat volatil dan setiap perhitungan ulang menghasilkan bilangan acak baru.
 
 ## Latihan
 
