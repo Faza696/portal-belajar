@@ -25,7 +25,7 @@ export default async function PracticeIndex() {
   }));
   const totalQuestions = courses.reduce((sum, c) => sum + c.count, 0);
 
-  return <><SiteHeader /><main className={`shell ${styles.page}`}>
+  return <><SiteHeader /><main id="konten-utama" className={`shell ${styles.page}`}>
     <header className={styles.heroBanner}>
       <div>
         <span className={styles.heroPill}><ListChecks size={14} aria-hidden /> Latihan Terverifikasi</span>

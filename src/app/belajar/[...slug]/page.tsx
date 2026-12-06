@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { BookOpen, Clock, Flame, ListChecks, ArrowRight, Layers } from 'lucide-react';
+import { BookOpen, Clock, Compass, Flame, ListChecks, ArrowRight, Layers } from 'lucide-react';
 import type { ComponentPropsWithoutRef } from 'react';
 import type { MDXComponents } from 'mdx/types';
 import defaultComponents from 'fumadocs-ui/mdx';
@@ -10,7 +10,7 @@ import { Latihan } from '@/components/latihan/BankSoal';
 import { MarkRead } from '@/components/ui/reading-progress';
 import { ScrollProgressBar } from '@/components/ui/scroll-progress';
 import { getChapterMeta, resolveExamScope } from '@/config/curriculum';
-import { SITE, site } from '@/config/sites';
+import { normalPracticeCourse, SITE, site } from '@/config/sites';
 import { getQuestions } from '@/lib/questions';
 import { getMaterialSource } from '@/lib/source';
 import { getPrerequisiteSlugs, formatPrerequisiteSlug } from '@/lib/lesson-prerequisites';
@@ -132,10 +132,31 @@ export default async function Material({ params }: Params) {
               <div className="reader-completion-actions">
                 <MarkRead path={page.url} site={SITE} />
                 {course && (
-                  <Link href={`/latihan/${course.slug}`} className="reader-completion-practice">
+                  <Link
+                    href={
+                      ujian === 'uas'
+                        ? `/latihan/${course.slug}?fokus=uas`
+                        : ujian === 'fondasi-uas'
+                          ? `/latihan/${course.slug}?fokus=fondasi-uas`
+                          : `/latihan/${course.slug}`
+                    }
+                    className="reader-completion-practice"
+                  >
                     <ListChecks size={15} aria-hidden />
-                    <span>Latihan {course.title}</span>
+                    <span>
+                      {ujian === 'uas'
+                        ? 'Latihan Fokus UAS'
+                        : ujian === 'fondasi-uas'
+                          ? 'Latihan Fondasi UAS'
+                          : `Latihan ${course.title}`}
+                    </span>
                     <ArrowRight size={14} aria-hidden />
+                  </Link>
+                )}
+                {course?.slug === normalPracticeCourse?.slug && (ujian === 'uas' || ujian === 'fondasi-uas') && (
+                  <Link href="/uas/tabel-z" className="reader-completion-practice">
+                    <Compass size={15} aria-hidden />
+                    <span>Simulator Tabel Z</span>
                   </Link>
                 )}
               </div>

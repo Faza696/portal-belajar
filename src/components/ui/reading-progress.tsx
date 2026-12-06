@@ -40,6 +40,7 @@ export function MarkRead({ site, path }: { site: string; path: string }) {
         const progress = read(key);
         const next = complete ? progress.complete.filter((url) => url !== path) : [...new Set([...progress.complete, path])];
         localStorage.setItem(key, JSON.stringify({ last: path, complete: next }));
+        window.dispatchEvent(new Event('bacaan:ubah'));
         setComplete(!complete);
         if (!complete) awardLearning(site, { source: 'read', target: path });
       }}
@@ -222,7 +223,16 @@ export function CourseSyllabusExplorer({
   const availableCourses = courses.filter((c) => c.chapters.length > 0);
   const [selectedSlug, setSelectedSlug] = useState(availableCourses[0]?.slug ?? '');
 
-  useEffect(() => setProgress(read(`bacaan:${site}`)), [site]);
+  useEffect(() => {
+    const sync = () => setProgress(read(`bacaan:${site}`));
+    sync();
+    window.addEventListener('storage', sync);
+    window.addEventListener('bacaan:ubah', sync);
+    return () => {
+      window.removeEventListener('storage', sync);
+      window.removeEventListener('bacaan:ubah', sync);
+    };
+  }, [site]);
 
   if (availableCourses.length === 0) return null;
 
@@ -279,6 +289,7 @@ export function CourseSyllabusExplorer({
           </button>
           {Object.entries(examScopeLabels).map(([value, label]) => {
             const isActive = scope === value;
+            const count = activeCourse.chapters.filter((ch) => ch.ujian === value).length;
             return (
               <button
                 key={value}
@@ -287,7 +298,8 @@ export function CourseSyllabusExplorer({
                 className={`${styles.scopePill} ${isActive ? styles.scopePillActive : ''}`}
                 onClick={() => setScope(value as ExamScope)}
               >
-                {label}
+                <span>{label}</span>
+                <span className={styles.scopeCount}>{count}</span>
               </button>
             );
           })}
@@ -305,7 +317,16 @@ export function CourseSyllabusExplorer({
 
 export function ReadingDashboard({ site, courses }: { site: string; courses: CourseDashboardItem[] }) {
   const [progress, setProgress] = useState<Progress>(empty);
-  useEffect(() => setProgress(read(`bacaan:${site}`)), [site]);
+  useEffect(() => {
+    const sync = () => setProgress(read(`bacaan:${site}`));
+    sync();
+    window.addEventListener('storage', sync);
+    window.addEventListener('bacaan:ubah', sync);
+    return () => {
+      window.removeEventListener('storage', sync);
+      window.removeEventListener('bacaan:ubah', sync);
+    };
+  }, [site]);
   const completed = new Set(progress.complete);
   const lastCourse = courses.find((course) => course.pages.some(({ url }) => url === progress.last));
   const last = lastCourse?.pages.find(({ url }) => url === progress.last);
@@ -342,6 +363,9 @@ export function ReadingDashboard({ site, courses }: { site: string; courses: Cou
             const total = course.pages.length;
             const pct = total > 0 ? Math.round((finished / total) * 100) : 0;
             const first = course.pages.find(({ url }) => !completed.has(url)) ?? course.pages[0];
+            const uasLessons = course.chapters.filter((ch) => ch.ujian === 'uas').flatMap((ch) => ch.lessons);
+            const uasDone = uasLessons.filter(({ url }) => completed.has(url)).length;
+            const nextUas = uasLessons.find(({ url }) => !completed.has(url)) ?? uasLessons[0];
 
             return (
               <article className={styles.course} key={course.slug} data-color={course.color}>
@@ -362,18 +386,37 @@ export function ReadingDashboard({ site, courses }: { site: string; courses: Cou
                     <div className={styles.progressTrack} aria-hidden>
                       <div className={styles.progressFill} style={{ width: `${pct}%` }} />
                     </div>
+                    {uasLessons.length > 0 && (
+                      <p className={styles.uasProgressNote}>
+                        Fokus UAS: <strong>{uasDone}/{uasLessons.length}</strong> subbab selesai
+                      </p>
+                    )}
                   </div>
                 ) : <p>Belum ada materi yang bisa dibuka.</p>}
-                {(first || course.hasQuestions) && (
+                {(first || nextUas || course.hasQuestions) && (
                   <div className={styles.courseLinks}>
-                    {first && (
+                    {nextUas ? (
+                      <Link className={styles.courseBtnPrimary} href={nextUas.url}>
+                        <Flame size={14} aria-hidden />
+                        <span>{uasDone > 0 ? 'Lanjut Fokus UAS' : 'Mulai Fokus UAS'}</span>
+                        <ArrowRight size={15} aria-hidden />
+                      </Link>
+                    ) : first && (
                       <Link className={styles.courseBtnPrimary} href={first.url}>
                         {finished > 0 ? 'Lanjut belajar' : 'Mulai belajar'} <ArrowRight size={15} aria-hidden />
                       </Link>
                     )}
+                    {nextUas && first && (
+                      <Link className={styles.courseBtnSecondary} href={first.url}>
+                        Mulai dari awal
+                      </Link>
+                    )}
                     {course.hasQuestions && (
-                      <Link className={styles.courseBtnSecondary} href={`/latihan/${course.slug}`}>
-                        <ListChecks size={15} aria-hidden /> Bank soal
+                      <Link
+                        className={styles.courseBtnSecondary}
+                        href={uasLessons.length > 0 ? `/latihan/${course.slug}?fokus=uas` : `/latihan/${course.slug}`}
+                      >
+                        <ListChecks size={15} aria-hidden /> {uasLessons.length > 0 ? 'Latihan UAS' : 'Bank soal'}
                       </Link>
                     )}
                   </div>
