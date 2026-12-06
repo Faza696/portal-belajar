@@ -494,6 +494,17 @@ Untuk uji ekor kanan dengan $\text{db} = 18$ pada $\alpha = 0{,}05$, nilai kriti
 
 </Benar>
 
+<Salah>
+
+**Membulatkan $\text{db}_{\text{eff}}$ ke atas — atau diam-diam memakai $\text{db} = n_1 + n_2 - 2$ — pada jalur Welch.** Derajat bebas yang lebih besar membuat batas kritis $t$ lebih kecil, sehingga $H_0$ jadi terlalu mudah ditolak.
+
+</Salah>
+<Benar>
+
+**Bulatkan $\text{db}_{\text{eff}}$ ke bawah ke bilangan bulat terdekat.** Pembulatan ke bawah bersifat konservatif: batas kritisnya sedikit lebih besar, mengimbangi ketidakpastian rumus Welch–Satterthwaite. Derajat bebas pooled $n_1 + n_2 - 2$ hanya sah bila ragam kedua populasi benar-benar digabung.
+
+</Benar>
+
 </KesalahanUmum>
 
 ## Ringkasan
@@ -505,7 +516,7 @@ Untuk uji ekor kanan dengan $\text{db} = 18$ pada $\alpha = 0{,}05$, nilai kriti
 - **Jalur Ragam Sama ($\sigma_1^2 = \sigma_2^2$, *Pooled $t$*):** hitung $S_p^2 = \dfrac{(n_1 - 1)S_1^2 + (n_2 - 1)S_2^2}{n_1 + n_2 - 2}$, galat baku $\sqrt{S_p^2(1/n_1 + 1/n_2)}$, dan gunakan $\text{db} = n_1 + n_2 - 2$.
 - **Jalur Ragam Berbeda ($\sigma_1^2 \neq \sigma_2^2$, *Welch $t$*):** jangan gabungkan ragam; pakai galat baku $\sqrt{S_1^2/n_1 + S_2^2/n_2}$ dengan derajat bebas efektif $\text{db}_{\text{eff}}$ (bulatkan ke bawah untuk tabel $t$).
 - **Kaitan selang kepercayaan:** Pada uji dua sisi taraf $\alpha$, $H_0: \mu_1 - \mu_2 = 0$ ditolak jika dan hanya jika angka $0$ berada di luar selang kepercayaan $(1 - \alpha)100\%$.
-- **Jebakan ujian:** (1) Menguadratkan angka yang sudah berupa ragam $S^2$. (2) Menghitung $S_p^2$ sebagai rata-rata biasa $(S_1^2 + S_2^2)/2$ padahal $n_1 \neq n_2$. (3) Memakai batas kritis $Z$ padahal $\sigma_1, \sigma_2$ tidak diketahui — pada UAS 2025 No. 1d, kesalahan ini langsung membalik keputusan.
+- **Jebakan ujian:** (1) Menguadratkan angka yang sudah berupa ragam $S^2$. (2) Menghitung $S_p^2$ sebagai rata-rata biasa $(S_1^2 + S_2^2)/2$ padahal $n_1 \neq n_2$. (3) Memakai batas kritis $Z$ padahal $\sigma_1, \sigma_2$ tidak diketahui — pada UAS 2025 No. 1d, kesalahan ini langsung membalik keputusan. (4) Membulatkan $\text{db}_{\text{eff}}$ ke atas (atau memakai db pooled) pada jalur Welch.
 
 </Ringkasan>
 
@@ -560,34 +571,31 @@ Sampel acak saling bebas: $n_1 = 16$ siswa Kelas Reguler memberi rataan $\bar{X}
 Pertanyaan "apakah berbeda" tanpa arah menentukan uji dua sisi, $H_1: \mu_1 \neq \mu_2$. Karena $\sigma_1, \sigma_2$ tidak diketahui tetapi ragam diasumsikan sama, jalurnya pooled: hitung $S_p^2$ terbobot (di sini kedua $S$ sama, sehingga $S_p^2 = 64$), lalu $\text{SE} = \sqrt{S_p^2(1/n_1 + 1/n_2)}$ dan $\text{db} = 16 + 16 - 2 = 30$.
 
 </Langkah>
-<Langkah judul="Jawab · Ragam gabungan, t hitung, dan keputusan lembaga">
+<Langkah judul="Jawab · Tujuh langkah: dari hipotesis sampai keputusan lembaga">
 
-**Langkah 1 — Hipotesis.** $H_0: \mu_1 - \mu_2 = 0$ melawan $H_1: \mu_1 - \mu_2 \neq 0$ (uji dua sisi).
+**Langkah 1 — Hipotesis.** Pertanyaan "apakah berbeda" tanpa arah menentukan uji dua sisi dengan patokan $d_0 = 0$: $H_0: \mu_1 - \mu_2 = 0$ melawan $H_1: \mu_1 - \mu_2 \neq 0$.
 
-**Langkah 2 — Ragam gabungan dan galat baku.**
+**Langkah 2 — Taraf nyata.** Dipakai $\alpha = 0{,}05$, artinya lembaga bersedia menanggung risiko $5\%$ salah mengklaim kedua format kelas berbeda padahal rataan nilainya sama.
 
-$$
-\begin{aligned}
-S_p^2 &= \frac{(16 - 1)(8^2) + (16 - 1)(8^2)}{16 + 16 - 2} = \frac{15 \times 64 + 15 \times 64}{30} = 64, \\
-\text{SE}_{\text{gab}} &= \sqrt{64\left(\frac{1}{16} + \frac{1}{16}\right)} = \sqrt{8} \approx 2{,}8284.
-\end{aligned}
-$$
+**Langkah 3 — Statistik uji dan alasan memilih jalur pooled.** Siswa di kedua kelas adalah orang yang berbeda-beda, sehingga kedua sampel saling bebas dan uji berpasangan tidak berlaku. Simpangan baku populasi tidak diketahui (yang ada hanya $S_1 = S_2 = 8$ dari sampel), jadi statistik ujinya $t$, bukan $Z$. Soal menyatakan ragam kedua populasi diasumsikan sama — dan data mendukungnya, karena rasio ragam sampelnya $F = 8^2/8^2 = 1$ — sehingga jalur yang dipakai adalah $t$ ragam gabungan (pooled), bukan Welch.
 
-**Langkah 3 — Statistik uji.**
+**Langkah 4 — Daerah kritis dan derajat bebas.** Jalur pooled memakai $\text{db} = n_1 + n_2 - 2 = 16 + 16 - 2 = 30$ (dua derajat bebas hilang karena menaksir dua rataan sampel). Untuk uji dua sisi pada $\alpha = 0{,}05$, luas penolakan $0{,}025$ ditaruh di tiap ekor, dan tabel $t$ memberi batas $\pm t_{0{,}025;\,30} = \pm 2{,}0423$: tolak $H_0$ bila $|t_{\text{hit}}| > 2{,}0423$.
+
+**Langkah 5 — Hitung ragam gabungan, galat baku, dan statistik uji dengan substitusi lengkap.**
 
 $$
 \begin{aligned}
-t_{\text{hit}} &= \frac{(\bar{X}_1 - \bar{X}_2) - 0}{\text{SE}_{\text{gab}}} \\
-&= \frac{74 - 70}{2{,}8284} \\
-&= \frac{4}{2{,}8284} \approx \boxed{1{,}4142}.
+S_p^2 &= \frac{(16 - 1)(8^2) + (16 - 1)(8^2)}{16 + 16 - 2} = \frac{15 \times 64 + 15 \times 64}{30} = \frac{1920}{30} = 64, \\
+\text{SE}_{\text{gab}} &= \sqrt{64\left(\frac{1}{16} + \frac{1}{16}\right)} = \sqrt{64 \times \frac{2}{16}} = \sqrt{8} \approx 2{,}8284\text{ poin}, \\
+t_{\text{hit}} &= \frac{(74 - 70) - 0}{2{,}8284} = \frac{4}{2{,}8284} \approx \boxed{1{,}4142}.
 \end{aligned}
 $$
 
-**Langkah 4 — Keputusan.** Karena $|t_{\text{hit}}| = 1{,}4142 \le 2{,}0423$, statistik uji tidak jatuh di daerah penolakan: **gagal menolak $H_0$** (*p-value* dua sisi $\approx 0{,}1676 > 0{,}05$, konsisten).
+**Langkah 6 — Keputusan dan *p-value*.** Karena $|t_{\text{hit}}| = 1{,}4142 \le 2{,}0423$, statistik uji tidak jatuh di daerah penolakan: **gagal menolak $H_0$**. Cek lewat tabel $t$ pada $\text{db} = 30$: nilai $1{,}4142$ terletak di antara $t_{0{,}10} = 1{,}3104$ dan $t_{0{,}05} = 1{,}6973$, sehingga *p-value* satu sisi berada di antara $0{,}05$ dan $0{,}10$ dan *p-value* dua sisi di antara $0{,}10$ dan $0{,}20$ (nilai tepatnya $\approx 0{,}1676 > 0{,}05$) — konsisten dengan keputusan dari batas kritis.
 
-**Kesimpulan.** Pada taraf nyata 5%, data belum memberikan bukti yang cukup bahwa rataan nilai Kelas Reguler dan Kelas Intensif berbeda. Selisih 4 poin memang terlihat, tetapi hanya setara 1,41 galat baku — masih wajar muncul dari goyangan acak dua kelas berisi 16 siswa — sehingga lembaga belum layak mengklaim satu format kelas lebih unggul; menambah ukuran sampel adalah langkah berikutnya sebelum mengubah kebijakan jadwal atau biaya.
+**Langkah 7 — Kesimpulan manajerial.** Pada taraf nyata $5\%$, data belum memberikan bukti yang cukup bahwa rataan nilai Kelas Reguler dan Kelas Intensif berbeda. Selisih $4$ poin memang terlihat, tetapi hanya setara $1{,}41$ galat baku — masih wajar muncul dari goyangan acak dua kelas berisi $16$ siswa. Lembaga belum layak mengklaim satu format kelas lebih unggul; menambah ukuran sampel adalah langkah berikutnya sebelum mengubah kebijakan jadwal atau biaya.
 
-**Cek.** Selang kepercayaan 95% bagi $\mu_1 - \mu_2$ adalah $4 \pm 2{,}0423 \times 2{,}8284$, yakni kira-kira $[-1{,}78;\; 9{,}78]$ poin; angka 0 berada di dalam selang, konsisten dengan keputusan gagal menolak $H_0$.
+**Cek.** Selang kepercayaan $95\%$ bagi $\mu_1 - \mu_2$ adalah $4 \pm 2{,}0423 \times 2{,}8284 = 4 \pm 5{,}7765$, yakni kira-kira $[-1{,}7765;\; 9{,}7765]$ poin. Angka $0$ berada di dalam selang, konsisten dengan keputusan gagal menolak $H_0$.
 
 </Langkah>
 </Contoh>
