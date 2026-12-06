@@ -7,7 +7,7 @@ export const root = fileURLToPath(new URL('../', import.meta.url));
 const previewSubbab = 'statistika/msp/07-penarikan-sampel/teorema-limit-pusat';
 const pilotLessons = [
   previewSubbab,
-  'statistika/aljabar-linier/03-kombinasi-pembangun-dan-basis/kombinasi-linier',
+  'statistika/aljabar-linier/07-kombinasi-span-dan-basis/kombinasi-linier',
   'statistika/kalkulus/07-aplikasi-integral/luas-antara-dua-kurva',
 ];
 
@@ -40,7 +40,7 @@ export function report(file, line, message) {
   process.exitCode = 1;
 }
 
-const banned = /\b(?:sisanya sama|langsung diperoleh|dibiarkan sebagai latihan)\b/giu;
+const banned = /\b(?:sisanya sama|langsung diperoleh|dibiarkan sebagai latihan|tugas melengkapi|tanyakan ke ai)\b/giu;
 const placeholder = /\b(?:TODO|TBD|lorem|isi nanti|xxx)\b/giu;
 
 export function checkText(value, file, line = 1) {

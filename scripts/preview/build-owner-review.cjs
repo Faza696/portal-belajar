@@ -15,7 +15,7 @@ const { marked } = require(dependency('marked'));
 const courses = [
   { slug: 'msp', name: 'Metode Statistika Parametrik', color: 'teal', chapter: '07-penarikan-sampel', lesson: 'teorema-limit-pusat' },
   { slug: 'kalkulus', name: 'Kalkulus I', color: 'blue', chapter: '07-aplikasi-integral', lesson: 'luas-antara-dua-kurva' },
-  { slug: 'aljabar-linier', name: 'Aljabar Linier', color: 'violet', chapter: '03-kombinasi-pembangun-dan-basis', lesson: 'kombinasi-linier' },
+  { slug: 'aljabar-linier', name: 'Aljabar Linier', color: 'violet', chapter: '07-kombinasi-span-dan-basis', lesson: 'kombinasi-linier' },
 ];
 
 const labels = {
