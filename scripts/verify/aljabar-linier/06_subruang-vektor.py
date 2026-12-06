@@ -274,6 +274,7 @@ def main():
     # --- Cek kunci bank soal subbab ini (pola verifier 6.1) ---
     # huruf jawaban PG + nilai numerik opsi yang ditunjuk (soal hitungan)
     expected = {
+        "al-06-02-008": ("B", None),
         "al-06-02-001": ("B", None),
         "al-06-02-002": ("D", None),
         "al-06-02-003": ("C", "16"),
