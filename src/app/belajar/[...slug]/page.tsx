@@ -154,10 +154,16 @@ export default async function Material({ params }: Params) {
                   </Link>
                 )}
                 {course?.slug === normalPracticeCourse?.slug && (ujian === 'uas' || ujian === 'fondasi-uas') && (
-                  <Link href="/uas/tabel-z" className="reader-completion-practice">
-                    <Compass size={15} aria-hidden />
-                    <span>Simulator Tabel Z</span>
-                  </Link>
+                  <>
+                    <Link href="/uas/tabel-z" className="reader-completion-practice">
+                      <Compass size={15} aria-hidden />
+                      <span>Simulator Tabel Z</span>
+                    </Link>
+                    <Link href="/uas/tabel-z?alat=pilih-uji" className="reader-completion-practice">
+                      <Compass size={15} aria-hidden />
+                      <span>Peta Pilih Uji</span>
+                    </Link>
+                  </>
                 )}
               </div>
             </div>

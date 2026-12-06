@@ -139,7 +139,10 @@ export default async function Dashboard() {
             </div>
             <div className={styles.uasBannerActions}>
               {normalPracticeCourse && (
-                <Link className="action" href="/uas/tabel-z">Simulator Tabel Z</Link>
+                <>
+                  <Link className="action" href="/uas/tabel-z">Simulator Tabel Z</Link>
+                  <Link className="action" href="/uas/tabel-z?alat=pilih-uji">Peta Pilih Uji</Link>
+                </>
               )}
               <Link className="action primary" href="/uas">Buka Peta UAS <ArrowRight size={16} aria-hidden /></Link>
             </div>
@@ -188,6 +191,7 @@ export default async function Dashboard() {
                 ) : <p className={styles.examMapEmpty}>Belum ada topik pada kategori ini.</p>}
                 <div className={styles.examMapCardFooter}>
                   <Link className={styles.textLink} href="/uas/tabel-z">Berlatih membaca Tabel Z <ArrowRight size={16} aria-hidden /></Link>
+                  <Link className={styles.textLink} href="/uas/tabel-z?alat=pilih-uji">Buka Peta Pilih Uji <ArrowRight size={16} aria-hidden /></Link>
                 </div>
               </article>
               <article className={`${styles.examMapCard} ${styles.examMapCardPriority}`}>
