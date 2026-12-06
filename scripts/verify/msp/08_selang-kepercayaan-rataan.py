@@ -1,24 +1,20 @@
-"""Verification and editorial chart generation for MSP 8.1-8.3.
+"""Verification and editorial chart generation for MSP 8.2.
 
-Selang kepercayaan rataan satu populasi, following
-Chapter 7 (1)_merged.pdf hlm. 38-58 / Chapter08.ppt slide 1-21:
-- Point estimate vs interval estimate; general formula
-  Point Estimate +- (Critical Value)(Standard Error) (hlm. 41-43).
-- Confidence level (1-alpha) with long-run relative-frequency
-  interpretation; a specific interval either contains mu or not
-  (hlm. 44-45).
+Selang kepercayaan rataan satu populasi dengan sigma diketahui
+(penggaris Z), following Chapter 7 (1)_merged.pdf hlm. 46-51 /
+Chapter08.ppt slide 9-14:
 - CI for mu, sigma known: xbar +- Z_{a/2} * sigma/sqrt(n),
   assumptions sigma known, normal population or large sample
   (hlm. 46-51; circuits n=11, xbar=2.20, sigma=0.35,
   95% CI (1.9932, 2.4068), margin 0.2068).
-- CI for mu, sigma unknown: xbar +- t_{a/2,n-1} * S/sqrt(n),
-  Student t with df = n-1 (hlm. 52-58; n=25, xbar=50, S=8,
-  df=24, t=2.0639, 95% CI (46.698, 53.302)).
 Critical values cross-checked against the lecturer table
 (hlm. 48: 90% 1.645, 95% 1.96, 99% 2.58) and scipy.
 Excel equivalents (book is Excel-based; extracts do not print
-the formulas): NORM.S.INV(1-a/2), T.INV.2T(a,df),
-CONFIDENCE.NORM / CONFIDENCE.T for the margin.
+the formulas): NORM.S.INV(1-a/2), CONFIDENCE.NORM for the margin.
+Split from the former combined 8.1-8.3 script in batch B-11;
+this script also renders the two shared Bab 8 rataan charts
+(selang-rataan-kurva-z-t.png, selang-rataan-lebar-tingkat.png)
+referenced by 8.2 and 8.3.
 """
 
 from __future__ import annotations
@@ -50,6 +46,7 @@ def ci_z(xbar: float, sigma: float, n: int, conf: float = 0.95) -> dict[str, Any
 
 
 def ci_t_summary(xbar: float, s: float, n: int, conf: float = 0.95) -> dict[str, Any]:
+    """Kept only so the shared lebar-tingkat chart can draw the n=25 t interval."""
     alpha = 1.0 - conf
     df = n - 1
     tcrit = float(stats.t.ppf(1.0 - alpha / 2.0, df))
@@ -64,23 +61,7 @@ def ci_t_summary(xbar: float, s: float, n: int, conf: float = 0.95) -> dict[str,
     }
 
 
-def ci_t_raw(data: list[float], conf: float = 0.95) -> dict[str, Any]:
-    x = np.asarray(data, dtype=float)
-    n = len(x)
-    xbar = float(np.mean(x))
-    s = float(np.std(x, ddof=1))
-    out = ci_t_summary(xbar, s, n, conf)
-    out["data"] = [float(v) for v in x]
-    out["sum"] = float(np.sum(x))
-    out["sumsq_dev"] = float(np.sum((x - xbar) ** 2))
-    # cross-check with scipy t interval
-    lo2, hi2 = stats.t.interval(conf, n - 1, loc=xbar, scale=s / np.sqrt(n))
-    assert abs(float(lo2) - out["lo"]) < 1e-9
-    assert abs(float(hi2) - out["hi"]) < 1e-9
-    return out
-
-
-# Lecturer table anchors (hlm. 48 / hlm. 51 / hlm. 58).
+# Lecturer table anchors (hlm. 48 / hlm. 51).
 TABLE_Z95 = 1.96
 CIRCUITS_LO, CIRCUITS_HI, CIRCUITS_MARGIN = 1.9932, 2.4068, 0.2068
 N25_TCRIT = 2.0639
@@ -102,7 +83,7 @@ def verify() -> dict[str, Any]:
     # SE = 1, margin = 1.96, CI [48.04, 51.96]. Hasil: batas bawah.
     ex1 = ci_z(50.0, 6.0, 36, 0.95)
     assert abs(ex1["se"] - 1.0) < 1e-12
-    results["ex-msp-08-01-001"] = f"{ex1['lo']:.2f}"
+    results["ex-msp-08-02-001"] = f"{ex1['lo']:.2f}"
 
     # Contoh 2 (sedang, Sumber circuits hlm. 50-51).
     # Hasil: batas bawah 4 desimal sesuai sumber.
@@ -110,38 +91,39 @@ def verify() -> dict[str, Any]:
     assert abs(ex2["lo"] - CIRCUITS_LO) < 5e-5
     assert abs(ex2["hi"] - CIRCUITS_HI) < 5e-5
     assert abs(ex2["margin"] - CIRCUITS_MARGIN) < 5e-5
-    results["ex-msp-08-01-002"] = f"{ex2['lo']:.4f}"
+    results["ex-msp-08-02-002"] = f"{ex2['lo']:.4f}"
     # Widths at 90/95/99 for the confidence-level discussion (hlm. 49).
     ex2_90 = ci_z(2.20, 0.35, 11, 0.90)
     ex2_99 = ci_z(2.20, 0.35, 11, 0.99)
     assert ex2_90["width"] < ex2["width"] < ex2_99["width"]
 
-    # Contoh 3 (sedang, Sumber n=25 hlm. 58). Hasil: batas bawah 3 desimal.
-    ex3 = ci_t_summary(50.0, 8.0, 25, 0.95)
-    assert abs(ex3["crit"] - N25_TCRIT) < 5e-5
-    assert abs(ex3["lo"] - N25_LO) < 5e-4
-    assert abs(ex3["hi"] - N25_HI) < 5e-4
-    results["ex-msp-08-01-003"] = f"{ex3['lo']:.3f}"
+    # Contoh 3 (ujian, Adaptasi QC): n=49, xbar=100, sigma=14, 99%.
+    # SE = 2, margin = 5.15, CI [94.85, 105.15]. Hasil: batas atas.
+    ex3 = ci_z(100.0, 14.0, 49, 0.99)
+    assert abs(ex3["se"] - 2.0) < 1e-12
+    results["ex-msp-08-02-003"] = f"{ex3['hi']:.2f}"
 
-    # Contoh 4 (ujian, Adaptasi data mentah, sigma tak diketahui -> t 95%).
-    # Data: 12,15,14,13,16,15,14,13,15 (n=9). Hasil: batas atas 4 desimal.
-    ex4 = ci_t_raw([12, 15, 14, 13, 16, 15, 14, 13, 15], 0.95)
-    # Wrong-Z comparison for the trap discussion (same SE, Z crit).
-    ex4_z = ci_z(ex4["xbar"], ex4["s"], 9, 0.95)
-    assert ex4["width"] > ex4_z["width"]  # t wider than (incorrect) Z
-    results["ex-msp-08-01-004"] = f"{ex4['hi']:.4f}"
+    # Bagian II (server cloud): n=100, xbar=120, sigma=30, 95%.
+    # SE = 3, margin = 5.88, CI [114.12, 125.88].
+    b2 = ci_z(120.0, 30.0, 100, 0.95)
+    results["ex-msp-08-02-005"] = f"{b2['margin']:.2f}, {b2['lo']:.2f}, {b2['hi']:.2f}"
 
-    # Soal 003 (isian t2): Z, n=64, xbar=80, sigma=16, 95% -> lo 76.08
+    # Soal 003 (isian t2, lama 08-01-003): Z, n=64, xbar=80, sigma=16, 95% -> lo 76.08
     q3 = ci_z(80.0, 16.0, 64, 0.95)
-    results["msp-08-01-003"] = f"{q3['lo']:.2f}"
+    results["msp-08-02-003"] = f"{q3['lo']:.2f}"
 
-    # Soal 004 (pg t2): t, n=16, xbar=30, S=4, 95% -> hi 32.13
-    q4 = ci_t_summary(30.0, 4.0, 16, 0.95)
-    results["msp-08-01-004"] = f"{q4['hi']:.2f}"
+    # Soal 004 (pg t2): batas atas 90%, n=100, xbar=200, sigma=20 -> 203.29
+    q4 = ci_z(200.0, 20.0, 100, 0.90)
+    results["msp-08-02-004"] = f"{q4['hi']:.2f}"
 
-    # Soal 005 (isian t3): margin t 99%, n=10, S=5 -> 5.14
-    q5 = ci_t_summary(0.0, 5.0, 10, 0.99)
-    results["msp-08-01-005"] = f"{q5['margin']:.2f}"
+    # Soal 005 (isian t3): margin 99%, n=49, sigma=14 -> 5.15
+    results["msp-08-02-005"] = f"{ex3['margin']:.2f}"
+
+    # n=25 t interval, kept for the shared chart (verified in 8.3 script).
+    ex_t = ci_t_summary(50.0, 8.0, 25, 0.95)
+    assert abs(ex_t["crit"] - N25_TCRIT) < 5e-5
+    assert abs(ex_t["lo"] - N25_LO) < 5e-4
+    assert abs(ex_t["hi"] - N25_HI) < 5e-4
 
     return {
         "verify_map": results,
@@ -149,9 +131,10 @@ def verify() -> dict[str, Any]:
             "z_table": {"z90": z90, "z95": z95, "z99": z99},
             "ex1_mudah_z": ex1,
             "ex2_circuits": ex2, "ex2_90": ex2_90, "ex2_99": ex2_99,
-            "ex3_n25_t": ex3,
-            "ex4_ujian_raw_t": ex4, "ex4_wrong_z": ex4_z,
-            "q3": q3, "q4": q4, "q5": q5,
+            "ex3_ujian_qc99": ex3,
+            "b2_server": b2,
+            "ex_t_n25": ex_t,
+            "q3": q3, "q4": q4,
         },
     }
 
@@ -183,7 +166,7 @@ def render_charts(details: dict[str, Any]) -> None:
     })
 
     ex2 = details["ex2_circuits"]
-    ex3 = details["ex3_n25_t"]
+    ex3 = details["ex_t_n25"]
 
     # ------------------------------------------------------------------
     # Chart 1: kurva Z circuits (kiri) + kurva t vs Z (kanan)
@@ -275,7 +258,7 @@ def render_charts(details: dict[str, Any]) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Verify MSP 8.1-8.3 mean confidence intervals and render charts.")
+    parser = argparse.ArgumentParser(description="Verify MSP 8.2 mean CI with sigma known (Z) and render charts.")
     parser.add_argument("--render-charts", action="store_true")
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()

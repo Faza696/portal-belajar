@@ -1,7 +1,9 @@
-"""Verification and editorial chart generation for MSP 8.4-8.5.
+"""Verification and editorial chart generation for MSP 8.4.
 
 Selang kepercayaan proporsi satu populasi dan penentuan ukuran
-sampel, following Chapter 7 (1)_merged.pdf hlm. 59-70 /
+sampel (ukuran sampel dipecah menjadi 8.5 pada batch B-12; kunci
+soalnya sementara tetap di skrip ini), following
+Chapter 7 (1)_merged.pdf hlm. 59-70 /
 Chapter08.ppt slide 22-33 and Pendugaan parameter.ppt slide 11-15:
 - CI for a population proportion pi: p +- Z * sqrt(p(1-p)/n),
   normal approximation for large samples, SE estimated from
@@ -101,14 +103,14 @@ def verify() -> dict[str, Any]:
     # SE=0.0229, margin=0.0449, CI (0.2551, 0.3449). Hasil: batas bawah.
     ex1 = ci_prop(120 / 400, 400, 0.95)
     assert ex1["np"] >= 5 and ex1["nq"] >= 5
-    results["ex-msp-08-02-001"] = f"{ex1['lo']:.4f}"
+    results["ex-msp-08-04-001"] = f"{ex1['lo']:.4f}"
 
     # Contoh 2 (sedang, Sumber IRA hlm. 62-63). Hasil: batas bawah.
     ex2 = ci_prop(25 / 100, 100, 0.95)
     assert abs(ex2["lo"] - IRA_LO) < 5e-5
     assert abs(ex2["hi"] - IRA_HI) < 5e-5
     assert ex2["np"] >= 5 and ex2["nq"] >= 5
-    results["ex-msp-08-02-002"] = f"{ex2['lo']:.4f}"
+    results["ex-msp-08-04-002"] = f"{ex2['lo']:.4f}"
     # Coca Cola check (Pendugaan parameter.ppt slide 14-15), 95%.
     coca55 = ci_prop(0.55, 40000, 0.95)
     coca45 = ci_prop(0.45, 40000, 0.95)
@@ -121,6 +123,17 @@ def verify() -> dict[str, Any]:
     assert abs(coca55["se"] - coca45["se"]) < 1e-12
     assert abs(coca55["lo"] + coca45["hi"] - 1.0) < 1e-12
 
+    # Contoh 3 (ujian, Adaptasi QC e-commerce): n=600, 54 cacat -> p=0.09, 95%.
+    # SE=0.0117, margin=0.0229, CI (0.0671, 0.1129). Hasil: batas atas.
+    ex3_qc = ci_prop(54 / 600, 600, 0.95)
+    assert ex3_qc["np"] >= 5 and ex3_qc["nq"] >= 5
+    results["ex-msp-08-04-003"] = f"{ex3_qc['hi']:.4f}"
+
+    # Bagian II (survei kepuasan): n=800, 520 puas -> p=0.65, 95%.
+    b2 = ci_prop(520 / 800, 800, 0.95)
+    assert b2["np"] >= 5 and b2["nq"] >= 5
+    results["ex-msp-08-04-005"] = f"{b2['margin']:.4f}, {b2['lo']:.4f}, {b2['hi']:.4f}"
+
     # Contoh 3 (sedang, Sumber hlm. 66): sigma=45, e=5, 90% -> 220.
     ex3 = n_mean(45.0, 5.0, 0.90)
     raw_table = (TABLE_Z90 * 45.0 / 5.0) ** 2
@@ -128,7 +141,7 @@ def verify() -> dict[str, Any]:
     assert int(ex3["n"]) == NMEAN_N
     # Ceiling proof: n-1 misses the target margin, n meets it.
     assert ex3["margin_at_n_minus_1"] > 5.0 >= ex3["margin_at_n"]
-    results["ex-msp-08-02-003"] = f"{int(ex3['n'])}"
+    results["ex-msp-08-04-006"] = f"{int(ex3['n'])}"
 
     # Contoh 4 (ujian, Adaptasi dari hlm. 68-70): proporsi cacat,
     # 95%, e=0.02; pilot 0.12 -> 1015, konservatif 0.50 -> 2401.
@@ -146,19 +159,26 @@ def verify() -> dict[str, Any]:
     src_worst = n_prop(0.50, 0.03, 0.95)
     assert int(src_worst["n"]) == 1068
     assert src_worst["margin_at_n_minus_1"] > 0.03 >= src_worst["margin_at_n"]
-    results["ex-msp-08-02-004"] = f"{int(ex4_worst['n'])}"
+    results["ex-msp-08-04-007"] = f"{int(ex4_worst['n'])}"
 
-    # Soal 003 (isian t2): batas atas SK proporsi n=250, p=0.40, 95%.
+    # Soal 003 (isian t2, lama 08-02-003): batas atas SK proporsi n=250, p=0.40, 95%.
     q3 = ci_prop(0.40, 250, 0.95)
-    results["msp-08-02-003"] = f"{q3['hi']:.4f}"
+    results["msp-08-04-003"] = f"{q3['hi']:.4f}"
 
-    # Soal 004 (pg t2): n rataan sigma=12, e=3, 95% -> 62.
-    q4 = n_mean(12.0, 3.0, 0.95)
-    results["msp-08-02-004"] = f"{int(q4['n'])}"
+    # Soal 004 (pg t2): batas bawah SK proporsi QC n=600, p=0.09, 95% -> 0.0671.
+    results["msp-08-04-004"] = f"{ex3_qc['lo']:.4f}"
 
-    # Soal 005 (isian t3): n proporsi konservatif 0.50, e=0.04, 95% -> 601.
-    q5 = n_prop(0.50, 0.04, 0.95)
-    results["msp-08-02-005"] = f"{int(q5['n'])}"
+    # Soal 005 (isian t3): margin Coca Cola n=40000, p=0.55, 95% -> 0.0049.
+    results["msp-08-04-005"] = f"{coca55['margin']:.4f}"
+
+    # Soal ukuran sampel (sementara di 8.4; dipecah ke 8.5 pada B-12).
+    # Soal 008 (pg t2, lama 08-02-004): n rataan sigma=12, e=3, 95% -> 62.
+    q8 = n_mean(12.0, 3.0, 0.95)
+    results["msp-08-04-008"] = f"{int(q8['n'])}"
+
+    # Soal 009 (isian t3, lama 08-02-005): n proporsi konservatif 0.50, e=0.04, 95% -> 601.
+    q9 = n_prop(0.50, 0.04, 0.95)
+    results["msp-08-04-009"] = f"{int(q9['n'])}"
 
     return {
         "verify_map": results,
@@ -166,11 +186,12 @@ def verify() -> dict[str, Any]:
             "z_table": {"z90": z_crit(0.90), "z95": z_crit(0.95)},
             "ex1_mudah_prop": ex1,
             "ex2_ira": ex2, "coca55": coca55, "coca45": coca45,
+            "ex3_qc": ex3_qc, "b2_survei": b2,
             "ex3_n_mean": ex3, "ex3_raw_table_z": raw_table,
             "ex4_pilot_e02": ex4_pilot, "ex4_worst_e02": ex4_worst,
             "src_pilot_e03": src_pilot, "src_pilot_raw_table_z": raw_table_p,
             "src_worst_e03": src_worst,
-            "q3": q3, "q4": q4, "q5": q5,
+            "q3": q3, "q8": q8, "q9": q9,
         },
     }
 
