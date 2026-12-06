@@ -90,7 +90,7 @@ export function TopLoadingBar() {
         left: 0,
         height: 3,
         width: `${progress}%`,
-        background: 'var(--primary, #0d9488)',
+        background: 'linear-gradient(90deg, #0d9488 0%, #10b981 65%, #f59e0b 100%)',
         boxShadow: '0 0 8px var(--primary, #0d9488)',
         zIndex: 9999,
         opacity: progress >= 100 ? 0 : 1,
