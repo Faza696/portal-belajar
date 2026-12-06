@@ -346,8 +346,8 @@ def main():
     # al-10-01-015: A salah (ruang yang dibangun tetap: c1 dan c2 masing-masing
     # kombinasi linier w1, w2); B salah (menormalkan c2 dulu lalu mengurangkan
     # koefisien ASAL <c2,w1> memberi vektor yang tidak tegak lurus w1);
-    # C benar (urutan memengaruhi hasil); D salah (w1 = (1,1)/sqrt(2)
-    # berkoordinat tak bulat).
+    # C benar (urutan memengaruhi hasil); D salah (urutan berpengaruh:
+    # w1 urutan {(1,0),(1,1)} berbeda dari w1 urutan {(1,1),(1,0)}).
     ortho15_a, _ = gram_schmidt([vec(1, 0), vec(1, 1)], dot)
     ortho15_b, _ = gram_schmidt([vec(1, 1), vec(1, 0)], dot)
     assert ortho15_a[0] != ortho15_b[0]  # urutan berbeda -> w1 berbeda
@@ -375,7 +375,7 @@ def main():
         "al-10-01-004": ("B", None, None),
         "al-10-01-005": ("D", "exact", "-1/√2"),
         "al-10-01-006": ("A", None, None),
-        "al-10-01-007": ("B", "exact", "-1"),
+        "al-10-01-007": ("A", "exact", "-1"),
         "al-10-01-008": ("C", "exact", "5"),
         "al-10-01-009": ("D", None, None),
         "al-10-01-010": ("B", "exact", "5"),

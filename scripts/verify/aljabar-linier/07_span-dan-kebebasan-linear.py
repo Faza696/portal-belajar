@@ -261,35 +261,36 @@ def main():
     details["soal"] = {"003": s003, "005": s005, "007": 0}
 
     # --- Nilai kebenaran tiap opsi soal pernyataan ---
-    # al-07-02-002: A benar (vektor satuan membangun R^2); B salah (pasangan
-    # segaris (1, 1), (2, 2) hanya menjangkau garis y = x); C salah (satu vektor
-    # hanya menjangkau satu garis); D salah (vektor nol tidak menambah jangkauan).
+    # al-07-02-002: D benar (vektor satuan membangun R^2); A salah (vektor
+    # nol tidak menambah jangkauan); B salah (pasangan segaris (1, 1), (2, 2)
+    # hanya menjangkau garis y = x); C salah (satu vektor hanya menjangkau
+    # satu garis).
     assert spans(((F(1), F(0)), (F(0), F(1))), 2)
     assert not spans(((F(1), F(1)), (F(2), F(2))), 2)
     assert not spans(((F(1), F(2)),), 2)
     assert not spans(((F(0), F(0)), (F(1), F(0))), 2)
-    # al-07-02-006: A benar (e1, e2, e3, (1, 1, 0) membangun R^3 tetapi
-    # bergantung); B salah (membangun tidak mengimplikasikan bebas — himpunan A
-    # sendiri adalah penyangkalnya); C salah (bebas tidak mengimplikasikan
-    # membangun — {(1, 0, 0), (0, 1, 0)} bebas tetapi tidak membangun R^3);
-    # D salah (himpunan yang memuat vektor nol selalu bergantung).
+    # al-07-02-006: D benar (e1, e2, e3, (1, 1, 0) membangun R^3 tetapi
+    # bergantung); A salah (himpunan yang memuat vektor nol selalu
+    # bergantung); B salah (membangun tidak mengimplikasikan bebas — himpunan
+    # D sendiri adalah penyangkalnya); C salah (bebas tidak mengimplikasikan
+    # membangun — {(1, 0, 0), (0, 1, 0)} bebas tetapi tidak membangun R^3).
     span_trio_plus = ((F(1), F(0), F(0)), (F(0), F(1), F(0)),
                       (F(0), F(0), F(1)), (F(1), F(1), F(0)))
     assert spans(span_trio_plus, 3) and not independent(span_trio_plus)
     assert independent(((F(1), F(0), F(0)), (F(0), F(1), F(0))))
     assert not spans(((F(1), F(0), F(0)), (F(0), F(1), F(0))), 3)
     assert not independent(((F(0), F(0), F(0)), (F(1), F(0), F(0))))
-    details["opsi pernyataan"] = {"002": "A", "006": "A"}
+    details["opsi pernyataan"] = {"002": "D", "006": "D"}
 
     # --- Cek kunci bank soal subbab ini ---
     # huruf jawaban PG + nilai numerik opsi yang ditunjuk (soal hitungan)
     expected = {
-        "al-07-02-001": ("A", None),
-        "al-07-02-002": ("A", None),
+        "al-07-02-001": ("B", None),
+        "al-07-02-002": ("D", None),
         "al-07-02-003": ("C", "5"),
         "al-07-02-004": ("A", None),
-        "al-07-02-005": ("A", "-2"),
-        "al-07-02-006": ("A", None),
+        "al-07-02-005": ("B", "-2"),
+        "al-07-02-006": ("D", None),
         "al-07-02-007": ("C", "0"),
     }
     if BANK.exists():

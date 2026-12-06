@@ -220,20 +220,20 @@ def main():
     # --- Nilai kebenaran tiap opsi soal pernyataan al-07-01-003 ---
     # w = (2, 5, 4) dari u = (1, 1, 0), v = (0, 1, 1): sistem tidak konsisten.
     assert coefficients(((1, 1, 0), (0, 1, 1)), (2, 5, 4)) == "tidak-ada"
-    # A benar (w bukan kombinasi linier); B, C, D salah (kombinasinya
-    # menghasilkan (2, 6, 4), (2, 5, 3), (1, 5, 4) — bukan w).
+    # C benar (w bukan kombinasi linier); A, B, D salah (kombinasinya
+    # menghasilkan (2, 5, 3), (2, 6, 4), (1, 5, 4) — bukan w).
     assert combine(((1, 1, 0), (0, 1, 1)), (2, 4)) == (F(2), F(6), F(4))
     assert combine(((1, 1, 0), (0, 1, 1)), (2, 3)) == (F(2), F(5), F(3))
     assert combine(((1, 1, 0), (0, 1, 1)), (1, 4)) == (F(1), F(5), F(4))
-    details["opsi pernyataan"] = {"003": "A"}
+    details["opsi pernyataan"] = {"003": "C"}
 
     # --- Cek kunci bank soal subbab ini ---
     # huruf jawaban PG + nilai numerik opsi yang ditunjuk (soal hitungan)
     expected = {
         "al-07-01-001": ("A", "-2,3"),
-        "al-07-01-002": ("A", "3,0"),
-        "al-07-01-003": ("A", None),
-        "al-07-01-004": ("A", "2,1,1"),
+        "al-07-01-002": ("B", "3,0"),
+        "al-07-01-003": ("C", None),
+        "al-07-01-004": ("D", "2,1,1"),
         "al-07-01-005": ("A", "-1,3"),
     }
     if BANK.exists():

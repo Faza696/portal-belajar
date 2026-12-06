@@ -265,11 +265,11 @@ def main():
     assert not in_d_pos((F(0), F(0)))
     assert in_singular((F(0), F(0), F(0), F(0))) and not in_singular(s_s)
     # al-06-02-006: A salah (penyangkal det(A+B)=3); B salah (det tidak
-    # aditif: det A=0, det B=0, tetapi det(A+B)=3); C benar (nol anggota,
-    # skalar tertutup via det(kA)=k^2 det A=0, tambah gugur); D salah
+    # aditif: det A=0, det B=0, tetapi det(A+B)=3); D benar (nol anggota,
+    # skalar tertutup via det(kA)=k^2 det A=0, tambah gugur); C salah
     # (tertutup skalar tidak menyiratkan tertutup tambah).
     assert det2(a_s) == F(0) and det2(b_s) == F(0) and det2(s_s) == F(3)
-    details["opsi pernyataan"] = {"002": "D", "006": "C"}
+    details["opsi pernyataan"] = {"002": "D", "006": "D"}
 
     # --- Cek kunci bank soal subbab ini (pola verifier 6.1) ---
     # huruf jawaban PG + nilai numerik opsi yang ditunjuk (soal hitungan)
@@ -278,8 +278,8 @@ def main():
         "al-06-02-002": ("D", None),
         "al-06-02-003": ("C", "16"),
         "al-06-02-004": ("A", "3"),
-        "al-06-02-005": ("B", "2"),
-        "al-06-02-006": ("C", None),
+        "al-06-02-005": ("A", "2"),
+        "al-06-02-006": ("D", None),
         "al-06-02-007": ("A", "5"),
     }
     if BANK.exists():

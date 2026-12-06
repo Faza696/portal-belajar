@@ -103,16 +103,16 @@ def main():
     # --- Cek bank soal bila sudah ada ---
     # Kunci jawaban dihitung ulang dari matematika di atas:
     # 001 B (syarat Cramer: persegi dan det != 0),
-    # 002 A (det(A) Contoh 1 = -3), 003 A (x1 = -40/44 = -10/11),
-    # 004 A (x2 = 72/44 = 18/11), 005 A (det(A2) yang benar = 72),
+    # 002 A (det(A) Contoh 1 = -3), 003 C (x1 = -40/44 = -10/11),
+    # 004 A (x2 = 72/44 = 18/11), 005 D (det(A2) yang benar = 72),
     # 006 A (x1 Latihan 2 = 10/(-1) = -10),
     # 007 B (det = 0: Cramer tak berlaku; OBE memberi 0 = 1).
     expected = {
         "al-03-02-001": "B",
         "al-03-02-002": "A",
-        "al-03-02-003": "A",
+        "al-03-02-003": "C",
         "al-03-02-004": "A",
-        "al-03-02-005": "A",
+        "al-03-02-005": "D",
         "al-03-02-006": "A",
         "al-03-02-007": "B",
     }

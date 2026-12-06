@@ -103,10 +103,10 @@ def main():
 
     # --- Cek bank soal bila sudah ada ---
     expected = {
-        "al-05-01-001": "B",
+        "al-05-01-001": "D",
         "al-05-01-002": "B",
-        "al-05-01-003": "A",
-        "al-05-01-004": "A",
+        "al-05-01-003": "C",
+        "al-05-01-004": "C",
         "al-05-01-005": "D",
     }
     if BANK.exists():

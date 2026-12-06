@@ -336,9 +336,9 @@ def main():
     assert not independent(((F(1), F(1)), (F(2), F(2))))
     assert not independent(((F(1), F(0)), (F(0), F(1)), (F(1), F(1))))
     assert not spans(((F(1), F(2)),), 2)
-    # al-07-03-002: A benar (dua basis R^2 berbeda); B salah (basis tidak
-    # tunggal); C salah ({(1,0),(0,1),(1,1)} membangun tetapi bergantung);
-    # D salah ({(1,0)} bebas tetapi tidak membangun R^2).
+    # al-07-03-002: C benar (dua basis R^2 berbeda); A salah
+    # ({(1,0),(0,1),(1,1)} membangun tetapi bergantung); B salah (basis tidak
+    # tunggal); D salah ({(1,0)} bebas tetapi tidak membangun R^2).
     assert is_basis(((F(1), F(1)), (F(1), F(-1))), 2)
     assert spans(((F(1), F(0)), (F(0), F(1)), (F(1), F(1))), 2)
     assert not independent(((F(1), F(0)), (F(0), F(1)), (F(1), F(1))))
@@ -347,7 +347,7 @@ def main():
     # dim R^3 = 3, dim P3 = 4).
     assert len(standard_basis(3)) == 3  # dim P2 = 3 dan dim R^3 = 3
     assert len(standard_basis(4)) == 4  # dim M2x2 = 4 dan dim P3 = 4
-    # al-07-03-006: A benar (jalan pintas); B salah (2 vektor tidak membangun
+    # al-07-03-006: B benar (jalan pintas); A salah (2 vektor tidak membangun
     # R^3); C salah (4 vektor di R^3 selalu bergantung); D salah (ada basis
     # R^3 tanpa vektor satuan e1, determinannya 2).
     assert not spans(((F(1), F(0), F(0)), (F(0), F(1), F(0))), 3)
@@ -355,8 +355,8 @@ def main():
                             (F(0), F(0), F(1)), (F(1), F(1), F(0))))
     basis_tanpa_e1 = ((F(1), F(1), F(0)), (F(0), F(1), F(1)), (F(1), F(0), F(1)))
     assert det(matrix_of(basis_tanpa_e1)) == F(2) and is_basis(basis_tanpa_e1, 3)
-    # al-07-03-008: A benar (det 2); B salah (1+x = 1 + x); C salah (2x^2
-    # kelipatan x^2); D salah (hanya 2 polinom, kurang dari dim 3).
+    # al-07-03-008: D benar (det 2); A salah (hanya 2 polinom, kurang dari
+    # dim 3); B salah (1+x = 1 + x); C salah (2x^2 kelipatan x^2).
     p008a = ((F(1), F(1), F(0)), (F(0), F(1), F(1)), (F(1), F(0), F(1)))
     assert det(matrix_of(p008a)) == F(2) and is_basis(p008a, 3)
     assert not independent(((F(1), F(0), F(0)), (F(0), F(1), F(0)),
@@ -364,20 +364,20 @@ def main():
     assert not independent(((F(0), F(0), F(1)), (F(0), F(0), F(2)),
                             (F(1), F(1), F(0))))
     assert len(((F(1), F(1), F(0)), (F(2), F(2), F(0)))) < 3
-    details["opsi pernyataan"] = {"001": "A", "002": "A", "004": "B",
-                                  "006": "A", "008": "A"}
+    details["opsi pernyataan"] = {"001": "A", "002": "C", "004": "B",
+                                  "006": "B", "008": "D"}
 
     # --- Cek kunci bank soal subbab ini ---
     # huruf jawaban PG + nilai numerik opsi yang ditunjuk (soal hitungan)
     expected = {
         "al-07-03-001": ("A", None),
-        "al-07-03-002": ("A", None),
-        "al-07-03-003": ("A", "4"),
+        "al-07-03-002": ("C", None),
+        "al-07-03-003": ("D", "4"),
         "al-07-03-004": ("B", None),
         "al-07-03-005": ("A", "5"),
-        "al-07-03-006": ("A", None),
-        "al-07-03-007": ("A", "2,1"),
-        "al-07-03-008": ("A", None),
+        "al-07-03-006": ("B", None),
+        "al-07-03-007": ("C", "2,1"),
+        "al-07-03-008": ("D", None),
     }
     if BANK.exists():
         import yaml

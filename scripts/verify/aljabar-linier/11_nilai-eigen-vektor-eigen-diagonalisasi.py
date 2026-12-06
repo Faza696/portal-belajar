@@ -422,6 +422,13 @@ def main():
     results["al-11-01-004"] = "1"
     details.append("UAS A.5: v=(1,2) -> lam=5, mg(lam=5) = 1")
 
+    # --- Soal 002: dim E_2 untuk A = diag(2,3) adalah 1 ---
+    A2 = mat([[2, 0], [0, 3]])
+    assert len(eigenspace(A2, 2)) == 1
+    assert (A2 - 2 * sp.eye(2)).nullspace()[0] == vec(1, 0) or len((A2 - 2 * sp.eye(2)).nullspace()) == 1
+    results["al-11-01-002"] = "1"
+    details.append("Soal 002: E_2 = span{(1,0)}, dim E_2 = 1")
+
     # --- UAS B.2: diagonalisasi penuh ---
     AB = mat([[0, 0, -2], [1, 2, 1], [1, 0, 3]])
     assert charpoly(AB) == (lam - 1) * (lam - 2) ** 2
@@ -492,40 +499,38 @@ def main():
     results["al-11-01-015"] = "1/2,-3/2;-3/2,1/2"
     details.append("Soal 015: A = [[1/2,-3/2],[-3/2,1/2]]")
 
-    # --- Nilai kebenaran tiap opsi soal pernyataan (002, 006, 007, 008, 012, 013) ---
-    # 002: A benar (definisi); B salah (nol bukan vektor eigen);
-    #      C salah (u=(2,0) bukan vektor eigen); D salah (lam boleh <= 0).
+    # --- Nilai kebenaran tiap opsi soal pernyataan (006, 007, 008, 012, 013) ---
     # 006: A benar (syarat mg=ma); B salah (Contoh 3 dosen);
     #      C salah (C=[[2,1],[0,2]]); D salah (I_2 dapat didiagonalisasi).
     assert len(eigenspace(sp.eye(2), 1)) == 2  # I_2: mg(1) = 2 = ma(1)
-    # 007: A benar (eig {2,4}); B salah (tidak ada -2); C salah (melewatkan 4);
+    # 007: C benar (eig {2,4}); B salah (tidak ada -2); A salah (melewatkan 4);
     #      D salah (6 adalah trace, bukan nilai eigen).
-    # 008: A benar; B/C/D bukan vektor eigen (sudah di-assert di atas).
+    # 008: D benar; A/B/C bukan vektor eigen (sudah di-assert di atas).
     # 012: A benar (mg=ma, Latihan 3); B salah; C salah (det B = 3);
     #      D salah (lam=1 berulang).
     assert B3.det() == 3
     # 013: A benar; B salah (segitiga tidak cukup); C salah (real tidak cukup);
-    #      D salah (det C = 12).
-    details.append("opsi pernyataan: 002=A, 006=A, 007=A, 008=A, 012=A, 013=A")
+    #      D salah (mg(2) = 1, bukan 2; mg tidak disalin dari ma).
+    details.append("opsi pernyataan: 006=A, 007=C, 008=D, 012=A, 013=A")
 
     # --- Cek kunci bank soal subbab ini ---
     # (huruf, jenis, nilai): jenis "int" | "mat" | "text"; None untuk konseptual.
     expected = {
         "al-11-01-001": ("B", None, None),
-        "al-11-01-002": ("A", None, None),
+        "al-11-01-002": ("D", "int", "1"),
         "al-11-01-003": ("C", "int", "2"),
         "al-11-01-004": ("B", "int", "1"),
         "al-11-01-005": ("C", "int", "2"),
         "al-11-01-006": ("A", None, None),
-        "al-11-01-007": ("A", None, None),
-        "al-11-01-008": ("A", None, None),
+        "al-11-01-007": ("C", None, None),
+        "al-11-01-008": ("D", None, None),
         "al-11-01-009": ("D", "int", "2"),
         "al-11-01-010": ("D", "int", "3"),
         "al-11-01-011": ("B", "int", "1"),
         "al-11-01-012": ("A", None, None),
         "al-11-01-013": ("A", None, None),
         "al-11-01-014": ("C", "text", "2^{999}"),
-        "al-11-01-015": ("A", "mat", "1/2,-3/2;-3/2,1/2"),
+        "al-11-01-015": ("D", "mat", "1/2,-3/2;-3/2,1/2"),
     }
     if BANK.exists():
         import yaml

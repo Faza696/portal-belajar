@@ -273,21 +273,21 @@ def main():
 
     # --- Cek bank soal bila sudah ada ---
     expected = {
-        "al-04-01-001": "B",
+        "al-04-01-001": "C",
         "al-04-01-002": "B",
-        "al-04-01-003": "B",
-        "al-04-01-004": "B",
+        "al-04-01-003": "D",
+        "al-04-01-004": "D",
         "al-04-01-005": "A",
         "al-04-01-006": "B",
-        "al-04-01-007": "B",
-        "al-04-01-008": "B",
+        "al-04-01-007": "C",
+        "al-04-01-008": "D",
         "al-04-01-009": "B",
         "al-04-01-010": "A",
         "al-04-01-011": "C",
         "al-04-01-012": "A",
         "al-04-01-013": "A",
         "al-04-01-014": "B",
-        "al-04-01-015": "B",
+        "al-04-01-015": "C",
     }
     # hasil numerik (angka tunggal): nilai hasil harus sama dengan hitungan.
     # Untuk 003, hasil "0" adalah determinannya; opsi benarnya berupa

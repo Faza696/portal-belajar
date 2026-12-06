@@ -169,7 +169,7 @@ def check_bank(results):
     # Jawaban yang diharapkan dari hitung ulang di atas.
     expected = {
         "al-01-03-001": ("pg", "C", [8, 14, -6]),
-        "al-01-03-002": ("pg", "B", [15]),
+        "al-01-03-002": ("pg", "D", [15]),
         "al-01-03-003": ("pg", "B", None),
         "al-01-03-004": ("pg", "C", [9]),
         "al-01-03-005": ("pg", "A", [5]),

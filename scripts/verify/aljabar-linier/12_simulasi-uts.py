@@ -149,12 +149,14 @@ def main():
     numeric["al-12-01-003"] = q3_a.det()
     assert numeric["al-12-01-003"] == 23
 
-    # --- al-12-01-004: satu operasi OBE b2 <- b2 - 2b1 ---
-    q4_aug = Matrix([[1, 2, 3], [2, 5, 7]])
-    q4_row2 = q4_aug[1, :] - 2 * q4_aug[0, :]
+    # --- al-12-01-004: pertukaran baris lalu b2 <- b2 - 2b1 ---
+    q4_aug = Matrix([[2, 1, 5], [1, 3, 4]])
+    q4_swapped = Matrix.vstack(q4_aug[1, :], q4_aug[0, :])
+    assert q4_swapped == Matrix([[1, 3, 4], [2, 1, 5]])
+    q4_row2 = q4_swapped[1, :] - 2 * q4_swapped[0, :]
     numeric["al-12-01-004"] = q4_row2[1]
-    assert q4_row2 == Matrix([[0, 1, 1]])
-    assert numeric["al-12-01-004"] == 1
+    assert q4_row2 == Matrix([[0, -5, -3]])
+    assert numeric["al-12-01-004"] == -5
 
     # --- al-12-01-005: entri invers 2x2 ---
     q5_a = Matrix([[2, 1], [5, 3]])
@@ -179,11 +181,11 @@ def main():
     assert numeric["al-12-01-009"] == 22
 
     # --- al-12-01-010: SPL tiga peubah, nilai y ---
-    q10_a = Matrix([[1, 1, 1], [2, 1, -1], [1, -1, 2]])
-    q10_b = Matrix([6, 1, 5])
+    q10_a = Matrix([[1, 1, 1], [2, -1, 1], [1, 2, -1]])
+    q10_b = Matrix([4, 8, -3])
     q10_sol = q10_a.LUsolve(q10_b)
     numeric["al-12-01-010"] = q10_sol[1]
-    assert q10_sol == Matrix([1, 2, 3])
+    assert q10_sol == Matrix([2, -1, 3])
     assert q10_a * q10_sol == q10_b
 
     # --- al-12-01-011: Cramer untuk x ---
@@ -254,37 +256,47 @@ def main():
     # --- Soal konseptual: nilai kebenaran tiap opsi dari predikat ---
     conceptual = {}
 
-    # 001: sifat operasi matriks.
+    # 001: transpose hasil kali, transpose jumlah, dan trace hasil kali.
     c1_a = Matrix([[1, 2], [3, 4]])
     c1_b = Matrix([[5, 6], [7, 8]])
+    assert (c1_a * c1_b).T == Matrix([[19, 43], [22, 50]])
+    assert c1_b.T * c1_a.T == Matrix([[19, 43], [22, 50]])
+    assert c1_a.T * c1_b.T == Matrix([[23, 31], [34, 46]])
+    assert (c1_a * c1_b).trace() == 69
+    assert c1_a.trace() * c1_b.trace() == 65
     conceptual["al-12-01-001"] = [
-        c1_a + c1_b == c1_b + c1_a,
-        c1_a * c1_b == c1_b * c1_a,
-        c1_a - c1_b == c1_b - c1_a,
-        2 * (c1_a + c1_b) == 2 * c1_a + c1_b,
+        (c1_a * c1_b).T == c1_b.T * c1_a.T,
+        (c1_a * c1_b).T == c1_a.T * c1_b.T,
+        (c1_a + c1_b).T == c1_a.T - c1_b.T,
+        (c1_a * c1_b).trace() == c1_a.trace() * c1_b.trace(),
     ]
 
-    # 007: EB versus EBT.
-    c7_eb = Matrix([[1, 3, 5], [0, 1, 2]])
-    c7_ebt = Matrix.eye(3)
-    c7_zero_mid = Matrix([[1, 0], [0, 0], [0, 1]])
-    c7_left = Matrix([[0, 1], [1, 0]])
+    # 007: mengidentifikasi matriks EBT dari empat matriks kecil.
+    c7_a = Matrix([[1, 2, 0], [0, 1, 3]])
+    c7_b = Matrix([[0, 1, 0], [1, 0, 0]])
+    c7_c = Matrix([[1, 0, 0], [0, 0, 1], [0, 1, 0]])
+    c7_d = Matrix([[1, 0, -1], [0, 1, 2]])
+    assert is_eb(c7_a) and not is_ebt(c7_a)
+    assert not is_eb(c7_b)
+    assert not is_eb(c7_c)
+    assert is_ebt(c7_d)
     conceptual["al-12-01-007"] = [
-        is_ebt(c7_eb),
-        is_ebt(c7_ebt),
-        is_eb(c7_zero_mid),
-        is_eb(c7_left),
+        is_ebt(c7_a),
+        is_ebt(c7_b),
+        is_ebt(c7_c),
+        is_ebt(c7_d),
     ]
 
-    # 015: det(A) = 0 dan jenis pemecahan SPL.
+    # 015: det(A) = 0 dan jenis pemecahan SPL (urutan opsi: A tunggal,
+    # B selalu tak ada, C selalu tak hingga, D Cramer tak berlaku).
     c15_a = Matrix([[1, 1], [2, 2]])
     c15_no = Matrix([[1, 1, 3], [2, 2, 7]])
     c15_inf = Matrix([[1, 1, 3], [2, 2, 6]])
     conceptual["al-12-01-015"] = [
         c15_a.det() != 0,
-        c15_a.det() == 0 and c15_no.rank() != c15_a.rank() and c15_inf.rank() == c15_a.rank(),
         c15_inf.rank() != c15_a.rank(),
         c15_no.rank() == c15_a.rank(),
+        c15_a.det() == 0 and c15_no.rank() != c15_a.rank() and c15_inf.rank() == c15_a.rank(),
     ]
 
     # 020: garis, bidang, dan hasil kali silang.

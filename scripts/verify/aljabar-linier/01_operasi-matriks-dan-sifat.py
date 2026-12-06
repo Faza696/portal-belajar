@@ -137,7 +137,7 @@ def main():
             with open(bank, encoding="utf-8") as fh:
                 bank_soal = yaml.safe_load(fh) or []
             jawaban = {
-                "al-01-02-001": "C",
+                "al-01-02-001": "D",
                 "al-01-02-002": "C",
                 "al-01-02-003": "A",
                 "al-01-02-004": "B",

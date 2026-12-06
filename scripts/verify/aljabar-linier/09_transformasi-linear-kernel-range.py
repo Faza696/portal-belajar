@@ -351,16 +351,17 @@ def main():
                             "014 T(2+3x)": (11, 1), "015 Ker": ker15}
 
     # --- Nilai kebenaran tiap opsi soal pernyataan ---
-    # al-09-01-002: B benar (T(2I)=4, 2T(I)=2); A salah (T(0)=0 hanya saringan);
-    # C salah (det(alpha A) = alpha^2 det A); D salah (det I = 1 tidak relevan).
+    # al-09-01-002: D benar (T(2I)=4, 2T(I)=2); A salah (T(0)=0 hanya saringan);
+    # C salah (det(alpha A) = alpha^2 det A); B salah (det I = 1 tidak relevan).
     assert det2(2, 0, 0, 2) == 4 and 2 * det2(1, 0, 0, 1) == 2
     assert det2(0, 0, 0, 0) == 0
     # al-09-01-006: B benar (dim Ker + dim R = dim V); A salah (Contoh 1 dosen:
-    # 0 + 2 = 2 = dim R^2, sedangkan dim W = 3).
+    # 0 + 2 = 2 = dim R^2, sedangkan dim W = 3); D salah (Ker subset V dan
+    # R subset W, bukan sebaliknya).
     assert len(basis_null(a_std)) + rank_of(a_std) == 2 and len(a_std[0]) == 2
-    # al-09-01-007: A benar (T(0,0)=3); B/C/D hanya nilai tanpa bandingan.
+    # al-09-01-007: C benar (T(0,0)=3); B/A/D hanya nilai tanpa bandingan.
     assert t_uas6(0, 0) == 3 and t_uas6(1, 0) == 4 and t_uas6(0, 1) == 4 and t_uas6(1, 1) == 5
-    # al-09-01-008: A bukan anggota Ker (1+(-2)=-1); B/C/D anggota (jumlah 0).
+    # al-09-01-008: C bukan anggota Ker (1+(-2)=-1); B/A/D anggota (jumlah 0).
     assert t_uas78(1, -2) != (0, 0)
     assert t_uas78(-1, 1) == (0, 0) and t_uas78(2, -2) == (0, 0) and t_uas78(-3, 3) == (0, 0)
     # al-09-01-009: B anggota R (3,3); A/C/D bukan (komponen tak sama).
@@ -368,22 +369,22 @@ def main():
     assert (2, 1)[0] != (2, 1)[1] and (-1, -2)[0] != (-1, -2)[1] and (0, 1)[0] != (0, 1)[1]
     # al-09-01-012: B benar (Ker={0} injektif; R bidang di R^3 tidak surjektif).
     assert basis_null(a_std) == [] and rank_of(a_std) == 2
-    details["opsi pernyataan"] = {"002": "B", "006": "B", "007": "A",
-                                  "008": "A", "009": "B", "012": "B"}
+    details["opsi pernyataan"] = {"002": "D", "006": "B", "007": "C",
+                                  "008": "C", "009": "B", "012": "B"}
 
     # --- Cek kunci bank soal subbab ini ---
     # (huruf, jenis, nilai): jenis "int" | "vec" | "mat"; None untuk konseptual.
     expected = {
-        "al-09-01-001": ("B", None, None),
-        "al-09-01-002": ("B", None, None),
+        "al-09-01-001": ("D", None, None),
+        "al-09-01-002": ("D", None, None),
         "al-09-01-003": ("C", "int", "1"),
         "al-09-01-004": ("B", None, None),
         "al-09-01-005": ("A", "int", "-47"),
         "al-09-01-006": ("B", None, None),
-        "al-09-01-007": ("A", None, None),
-        "al-09-01-008": ("A", None, None),
+        "al-09-01-007": ("C", None, None),
+        "al-09-01-008": ("C", None, None),
         "al-09-01-009": ("B", None, None),
-        "al-09-01-010": ("A", "mat", "2,1;1,-3"),
+        "al-09-01-010": ("D", "mat", "2,1;1,-3"),
         "al-09-01-011": ("C", "int", "2"),
         "al-09-01-012": ("B", None, None),
         "al-09-01-013": ("A", "mat", "2,1;0,1"),

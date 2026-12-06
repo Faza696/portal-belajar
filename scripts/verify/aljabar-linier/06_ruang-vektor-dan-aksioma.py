@@ -261,8 +261,8 @@ def main():
     details["soal"] = {"003": s003, "004": s004, "005": s005, "007": s007}
 
     # --- Nilai kebenaran tiap opsi soal pernyataan ---
-    # al-06-01-002 (Z atas R): A salah (alasan hanya jumlah bulat, lupa
-    # skalar pecahan); B benar ((1/3)*2 = 2/3 bukan bulat); C salah
+    # al-06-01-002 (Z atas R): B salah (alasan hanya jumlah bulat, lupa
+    # skalar pecahan); A benar ((1/3)*2 = 2/3 bukan bulat); C salah
     # (0 dan lawan tidak menjamin ketertutupan skalar); D salah
     # (1+1 = 2 tetap anggota Z; penjumlahan Z tertutup).
     assert F(1, 3) * F(2) == F(2, 3) and F(2, 3).denominator != 1
@@ -282,14 +282,14 @@ def main():
     # real dengan anggota Q bisa keluar dari Q).
     assert sqrt(2).is_rational is False
     assert Rational(2, 3).is_rational is True
-    details["opsi pernyataan"] = {"002": "B", "006": "B", "008": "B"}
+    details["opsi pernyataan"] = {"002": "A", "006": "B", "008": "B"}
 
     # --- Cek kunci bank soal subbab ini ---
     # huruf jawaban PG + nilai numerik opsi yang ditunjuk (soal hitungan)
     expected = {
         "al-06-01-001": ("C", None),
-        "al-06-01-002": ("B", None),
-        "al-06-01-003": ("C", "11"),
+        "al-06-01-002": ("A", None),
+        "al-06-01-003": ("D", "11"),
         "al-06-01-004": ("C", "4"),
         "al-06-01-005": ("B", "8"),
         "al-06-01-006": ("B", None),

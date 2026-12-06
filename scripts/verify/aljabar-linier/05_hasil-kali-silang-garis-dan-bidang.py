@@ -113,7 +113,7 @@ def main():
 
     # --- Cek bank soal bila sudah ada ---
     expected = {
-        "al-05-03-001": "B",
+        "al-05-03-001": "D",
         "al-05-03-002": "B",
         "al-05-03-003": "A",
         "al-05-03-004": "A",

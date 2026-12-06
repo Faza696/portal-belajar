@@ -323,10 +323,10 @@ def main():
         "al-03-01-001": "A",
         "al-03-01-002": "C",
         "al-03-01-003": "B",
-        "al-03-01-004": "B",
+        "al-03-01-004": "C",
         "al-03-01-005": "D",
         "al-03-01-006": "B",
-        "al-03-01-007": "B",
+        "al-03-01-007": "D",
         "al-03-01-008": "C",
     }
     # Opsi numerik yang benar, dihitung ulang (untuk PG numerik, huruf
