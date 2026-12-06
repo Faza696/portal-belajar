@@ -1,13 +1,20 @@
 ﻿import { timingSafeEqual } from 'node:crypto';
 import { NextResponse } from 'next/server';
+import { query, type Order } from '@/lib/server/db';
 import { approveOrder, fulfillmentProduct, rejectOrder, reviewOrder, revokeLicense, sendLicense } from '@/lib/server/fulfillment';
+import { HttpError } from '@/lib/server/http';
+import { orderLicense } from '@/lib/server/orders';
+import { buildApprovedButtons } from '@/lib/server/telegram';
 
 export const runtime = 'nodejs';
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 async function tg(token: string, method: string, payload: Record<string, unknown>) {
   await fetch(`https://api.telegram.org/bot${token}/${method}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
+    signal: AbortSignal.timeout(5000),
     body: JSON.stringify(payload),
   });
 }
@@ -28,6 +35,60 @@ async function updateMessage(
     ...(replyMarkup ? { reply_markup: replyMarkup } : {}),
   };
   await tg(token, method, payload);
+}
+
+async function syncProcessedOrderMessage(
+  token: string,
+  chatId: string,
+  messageId: number,
+  isPhoto: boolean,
+  cbId: string,
+  orderId: string,
+  action: 'approve' | 'reject',
+  siteUrl?: string,
+) {
+  const [order] = await query<Order[]>('orders', { id: 'eq.' + orderId, limit: '1' });
+  if (!order) {
+    await tg(token, 'answerCallbackQuery', { callback_query_id: cbId, text: 'Pesanan tidak ditemukan.', show_alert: true });
+    return;
+  }
+
+  if (order.status === 'approved') {
+    const license = await orderLicense(order);
+    const isAuto = Boolean(order.transaction_reference?.startsWith('AUTO-'));
+    const alertText = action === 'reject'
+      ? (isAuto ? 'Pesanan sudah di-AUTO-ACC. Gunakan tombol Cabut Lisensi.' : 'Pesanan sudah disetujui. Gunakan tombol Cabut Lisensi.')
+      : (isAuto ? 'Pesanan sudah di-AUTO-ACC sebelumnya.' : 'Pesanan sudah disetujui sebelumnya.');
+    await tg(token, 'answerCallbackQuery', {
+      callback_query_id: cbId,
+      text: alertText,
+      ...(action === 'reject' ? { show_alert: true } : {}),
+    });
+
+    const lines = [
+      `${isAuto ? '[AUTO-ACC 1 MENIT]' : 'DISETUJUI'} - ${order.public_id}`,
+      `Nama: ${order.full_name}`,
+      ...(license ? [`Kode Akses: ${license.code}`] : []),
+      ...(license?.status === 'revoked' ? ['', '[STATUS: LISENSI DICABUT]'] : []),
+    ];
+    const replyMarkup = license && license.status === 'active'
+      ? { inline_keyboard: buildApprovedButtons(order, license, siteUrl) }
+      : { inline_keyboard: [] };
+    await updateMessage(token, chatId, messageId, isPhoto, lines.join('\n'), replyMarkup);
+    return;
+  }
+
+  if (order.status === 'rejected') {
+    await tg(token, 'answerCallbackQuery', { callback_query_id: cbId, text: 'Pesanan sudah ditolak sebelumnya.' });
+    await updateMessage(
+      token,
+      chatId,
+      messageId,
+      isPhoto,
+      `DITOLAK - ${order.public_id}\nNama: ${order.full_name}`,
+      { inline_keyboard: [] },
+    );
+  }
 }
 
 export async function POST(request: Request) {
@@ -62,25 +123,38 @@ export async function POST(request: Request) {
   const currentText = cb.message.caption ?? cb.message.text ?? '';
   const [action, targetId] = String(cb.data).split(':');
 
+  if (!targetId || !UUID_RE.test(targetId)) {
+    await tg(token, 'answerCallbackQuery', { callback_query_id: cb.id, text: 'ID pesanan/lisensi tidak valid.', show_alert: true });
+    return NextResponse.json({ ok: true });
+  }
+
   try {
-    if (action === 'approve' && targetId) {
-      const order = await reviewOrder(targetId);
-      const product = await fulfillmentProduct(order.product_id);
-      const license = await approveOrder(order, product, 'TG-' + order.public_id);
-      const emailSent = await sendLicense(license, product.site);
-
-      const loginUrl = siteUrl ? new URL('/masuk', siteUrl).href : '';
-      const isWa = order.whatsapp && /^628[0-9]{7,13}$/.test(order.whatsapp);
-      const buttons: Array<Array<Record<string, string>>> = [];
-
-      if (isWa) {
-        const waText = encodeURIComponent(
-          `Halo ${order.full_name}, pembayaran kamu sudah disetujui.\n\nKode akses: ${license.code}` +
-          (loginUrl ? `\nMasuk di: ${loginUrl}` : '')
-        );
-        buttons.push([{ text: 'Kirim via WhatsApp', url: `https://wa.me/${order.whatsapp}?text=${waText}` }]);
+    if (action === 'approve') {
+      let order: Order;
+      try {
+        order = await reviewOrder(targetId);
+      } catch (err) {
+        if (err instanceof HttpError && err.status === 409) {
+          await syncProcessedOrderMessage(token, chatId, messageId, isPhoto, cb.id, targetId, 'approve', siteUrl);
+          return NextResponse.json({ ok: true });
+        }
+        throw err;
       }
-      buttons.push([{ text: 'Cabut Lisensi', callback_data: 'revoke:' + license.id }]);
+
+      const product = await fulfillmentProduct(order.product_id);
+      let license;
+      try {
+        license = await approveOrder(order, product, 'TG-' + order.public_id);
+      } catch (err) {
+        if (err instanceof HttpError && err.status === 409) {
+          await syncProcessedOrderMessage(token, chatId, messageId, isPhoto, cb.id, targetId, 'approve', siteUrl);
+          return NextResponse.json({ ok: true });
+        }
+        throw err;
+      }
+
+      const emailSent = await sendLicense(license, product.site);
+      const buttons = buildApprovedButtons(order, license, siteUrl);
 
       await tg(token, 'answerCallbackQuery', { callback_query_id: cb.id, text: 'Pesanan disetujui!' });
       await updateMessage(
@@ -96,10 +170,28 @@ export async function POST(request: Request) {
         ].join('\n'),
         { inline_keyboard: buttons },
       );
-    } else if (action === 'reject' && targetId) {
-      const order = await reviewOrder(targetId);
+    } else if (action === 'reject') {
+      let order: Order;
+      try {
+        order = await reviewOrder(targetId);
+      } catch (err) {
+        if (err instanceof HttpError && err.status === 409) {
+          await syncProcessedOrderMessage(token, chatId, messageId, isPhoto, cb.id, targetId, 'reject', siteUrl);
+          return NextResponse.json({ ok: true });
+        }
+        throw err;
+      }
+
       const product = await fulfillmentProduct(order.product_id);
-      await rejectOrder(order, product.site, 'Pembayaran belum dapat diverifikasi.');
+      try {
+        await rejectOrder(order, product.site, 'Pembayaran belum dapat diverifikasi.');
+      } catch (err) {
+        if (err instanceof HttpError && err.status === 409) {
+          await syncProcessedOrderMessage(token, chatId, messageId, isPhoto, cb.id, targetId, 'reject', siteUrl);
+          return NextResponse.json({ ok: true });
+        }
+        throw err;
+      }
 
       await tg(token, 'answerCallbackQuery', { callback_query_id: cb.id, text: 'Pesanan ditolak.' });
       await updateMessage(
@@ -108,17 +200,22 @@ export async function POST(request: Request) {
         messageId,
         isPhoto,
         `DITOLAK - ${order.public_id}\nNama: ${order.full_name}`,
+        { inline_keyboard: [] },
       );
-    } else if (action === 'revoke' && targetId) {
+    } else if (action === 'revoke') {
       await revokeLicense(targetId);
 
       await tg(token, 'answerCallbackQuery', { callback_query_id: cb.id, text: 'Lisensi dicabut!' });
+      const nextText = currentText.includes('[STATUS: LISENSI DICABUT]')
+        ? currentText
+        : `${currentText}\n\n[STATUS: LISENSI DICABUT]`;
       await updateMessage(
         token,
         chatId,
         messageId,
         isPhoto,
-        `${currentText}\n\n[STATUS: LISENSI DICABUT]`,
+        nextText,
+        { inline_keyboard: [] },
       );
     }
   } catch (err) {

@@ -97,6 +97,7 @@ body.portal ::selection {
   background: color-mix(in srgb, var(--panel) 90%, transparent);
   backdrop-filter: blur(12px);
 }
+.masthead :focus-visible { outline-offset: 2px; }
 .head-inner, .masthead nav, .brand, .actions, .action { display: flex; align-items: center; gap: .75rem; }
 .head-inner { min-height: 66px; justify-content: space-between; flex-wrap: wrap; padding-block: .5rem; }
 .masthead a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .92rem; }
@@ -118,27 +119,41 @@ body.portal ::selection {
   box-shadow: 0 2px 8px -2px rgba(13, 148, 136, 0.45);
   flex-shrink: 0;
 }
+.masthead nav { gap: clamp(.35rem, 1.5vw, .75rem); flex-wrap: wrap; }
+.masthead nav a:not(.nav-uas) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .35rem .8rem;
+  border-radius: 999px;
+  color: var(--muted);
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+.masthead nav a:not(.nav-uas):hover {
+  background: var(--panel-subtle);
+  color: var(--ink);
+}
+.masthead nav a[aria-current="page"]:not(.nav-uas) {
+  background: color-mix(in srgb, var(--primary) 13%, var(--panel));
+  color: var(--primary-deep);
+  font-weight: 750;
+}
 .masthead-landing {
   background: color-mix(in srgb, var(--panel) 92%, transparent);
   border-bottom-color: var(--border);
 }
-.masthead-landing .nav-learn-landing {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: .35rem .8rem;
-  border-radius: 999px;
-  color: var(--primary-deep) !important;
+.masthead-landing nav a.nav-learn-landing {
+  color: var(--primary-deep);
   font-weight: 750;
-  transition: background-color 150ms ease, color 150ms ease;
 }
-.masthead-landing .nav-learn-landing:hover {
+.masthead-landing nav a.nav-learn-landing:hover {
   background: color-mix(in srgb, var(--primary) 10%, var(--panel));
+  color: var(--primary-deep);
 }
-.dark .masthead-landing .nav-learn-landing {
-  color: #f8fafc;
+.dark .masthead-landing nav a.nav-learn-landing {
+  color: #e2e8f0;
 }
-.dark .masthead-landing .nav-learn-landing:hover {
+.dark .masthead-landing nav a.nav-learn-landing:hover {
   color: var(--primary-deep);
 }
 @media (max-width: 560px) {
@@ -146,40 +161,39 @@ body.portal ::selection {
     display: none;
   }
 }
-.masthead-landing .nav-login-landing {
+.masthead-landing nav a.nav-login-landing {
   border: 1px solid var(--border-strong);
   background: var(--panel);
-  color: var(--ink) !important;
+  color: var(--ink);
   font-weight: 700;
-  padding: .35rem .95rem !important;
+  padding: .35rem .95rem;
   touch-action: manipulation;
 }
-.masthead-landing .nav-login-landing:hover {
+.masthead-landing nav a.nav-login-landing:hover {
   border-color: var(--primary);
-  color: var(--primary-deep) !important;
+  color: var(--primary-deep);
   background: color-mix(in srgb, var(--primary) 8%, var(--panel));
 }
-.masthead-landing .nav-cta-landing {
+.masthead-landing nav a.nav-cta-landing {
   background: #064e3b;
-  color: #ffffff !important;
+  color: #ffffff;
   font-weight: 750;
-  padding: .35rem 1rem !important;
+  padding: .35rem 1rem;
   border-radius: 999px;
   touch-action: manipulation;
-  transition: background-color 150ms ease, transform 120ms ease;
 }
-.masthead-landing .nav-cta-landing:hover {
-  background: #047857 !important;
-  color: #ffffff !important;
+.masthead-landing nav a.nav-cta-landing:hover {
+  background: #047857;
+  color: #ffffff;
   transform: translateY(-1px);
 }
-.dark .masthead-landing .nav-cta-landing {
+.dark .masthead-landing nav a.nav-cta-landing {
   background: #fbbf24;
-  color: #0f172a !important;
+  color: #0f172a;
 }
-.dark .masthead-landing .nav-cta-landing:hover {
-  background: #fcd34d !important;
-  color: #0f172a !important;
+.dark .masthead-landing nav a.nav-cta-landing:hover {
+  background: #fcd34d;
+  color: #0f172a;
 }
 @media (max-width: 720px) {
   .masthead-landing .nav-anchor-landing {
@@ -191,19 +205,12 @@ body.portal ::selection {
     display: none;
   }
 }
-.masthead nav { gap: clamp(.35rem, 1.5vw, .75rem); flex-wrap: wrap; }
-.masthead nav a:not(.nav-uas) {
-  display: inline-flex;
-  align-items: center;
-  min-height: 40px;
-  padding: .35rem .8rem;
-  border-radius: 999px;
-  color: var(--muted);
-  transition: background-color 150ms ease, color 150ms ease;
-}
-.masthead nav a:not(.nav-uas):hover {
-  background: var(--panel-subtle);
-  color: var(--ink);
+@media (max-width: 480px) {
+  .head-inner { gap: .4rem .65rem; min-height: 60px; padding-block: .4rem; }
+  .brand { font-size: .96rem; gap: .45rem; }
+  .brand-mark { width: 30px; height: 30px; border-radius: 8px; }
+  .masthead nav { gap: .25rem; }
+  .nav-divider { display: none; }
 }
 @media (max-width: 420px) {
   .masthead:not(.masthead-landing) nav a:not(.nav-uas) {
@@ -215,21 +222,24 @@ body.portal ::selection {
   align-items: center;
   gap: .35rem;
   padding: .4rem .85rem !important;
-  min-height: 38px !important;
+  min-height: 44px !important;
   border-radius: 999px;
   background: var(--uas-bg);
   border: 1px solid color-mix(in srgb, var(--uas-border) 50%, transparent);
   color: var(--uas) !important;
   font-weight: 750 !important;
   font-size: .85rem !important;
-  transition: filter 150ms ease, transform 120ms ease;
+  touch-action: manipulation;
+  transition: filter 150ms ease, transform 120ms ease, box-shadow 150ms ease;
 }
 .nav-uas:hover { text-decoration: none !important; filter: brightness(.96); transform: translateY(-1px); }
+.nav-uas:active { transform: translateY(0); }
+.nav-uas[aria-current="page"] { box-shadow: 0 0 0 2px color-mix(in srgb, var(--uas-border) 45%, transparent); }
 .theme-button {
   display: grid;
   place-items: center;
-  min-width: 40px;
-  min-height: 40px;
+  min-width: 44px;
+  min-height: 44px;
   padding: .4rem;
   border-radius: 10px;
   border: 1px solid var(--border);
@@ -237,16 +247,17 @@ body.portal ::selection {
   color: var(--muted);
   cursor: pointer;
   touch-action: manipulation;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
 }
 .theme-button:hover { background: var(--panel-subtle); border-color: var(--border-strong); color: var(--ink); }
+.theme-button:active { transform: translateY(1px); }
 .head-actions { display: flex; align-items: center; gap: .6rem; }
 .nav-divider { width: 1px; height: 24px; background: var(--border-strong); flex-shrink: 0; }
 .profile-avatar-btn {
   display: inline-grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 9999px;
   flex-shrink: 0;
   touch-action: manipulation;
@@ -337,8 +348,13 @@ body.portal ::selection {
   background: #dbf5ee;
   border: 1px solid #76b7a9;
 }
-a.fondasi-uas-pill { min-height: 40px; }
-a.uas-pill { min-height: 40px; }
+.dark .fondasi-uas-pill {
+  background: rgba(13, 148, 136, 0.24);
+  color: #5eead4;
+  border-color: rgba(45, 212, 191, 0.35);
+}
+a.fondasi-uas-pill { min-height: 44px; }
+a.uas-pill { min-height: 44px; }
 .pra-uts-pill {
   background: var(--pra-uts-bg);
   color: var(--muted);
@@ -418,4 +434,8 @@ a.uas-pill { min-height: 40px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+@media print {
+  body.portal { background: #ffffff; color: #0f172a; }
+  .masthead, .reading-progress-track, .skip-link, .site-footer { display: none !important; }
 }

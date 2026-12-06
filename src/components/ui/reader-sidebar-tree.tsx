@@ -37,14 +37,16 @@ function parseChapterTitle(rawName: string): {
   badge?: string;
   title: string;
   isUas: boolean;
+  isFondasi: boolean;
 } {
   const isUas = /\[UAS\]\s*$/i.test(rawName);
-  const cleaned = rawName.replace(/\s*\[UAS\]\s*$/i, '').trim();
+  const isFondasi = /\[Fondasi\s+UAS\]\s*$/i.test(rawName);
+  const cleaned = rawName.replace(/\s*\[(?:Fondasi\s+)?UAS\]\s*$/i, '').trim();
   const match = /^(Bab\s+\d+)\s*·\s*(.+)$/i.exec(cleaned);
   if (match) {
-    return { badge: match[1], title: match[2].trim(), isUas };
+    return { badge: match[1], title: match[2].trim(), isUas, isFondasi };
   }
-  return { title: cleaned, isUas };
+  return { title: cleaned, isUas, isFondasi };
 }
 
 function useCompletedLessons(): ReadonlySet<string> {
@@ -82,11 +84,15 @@ function subscribeCompleted(onChange: () => void): () => void {
   if (completedListeners.size === 0) {
     readCompletedSnapshot();
     window.addEventListener('storage', notifyCompleted);
+    window.addEventListener('bacaan:ubah', notifyCompleted);
   }
   completedListeners.add(onChange);
   return () => {
     completedListeners.delete(onChange);
-    if (completedListeners.size === 0) window.removeEventListener('storage', notifyCompleted);
+    if (completedListeners.size === 0) {
+      window.removeEventListener('storage', notifyCompleted);
+      window.removeEventListener('bacaan:ubah', notifyCompleted);
+    }
   };
 }
 
@@ -184,6 +190,9 @@ export function ReaderSidebarFolder({
               <span className="sb-uas-badge">
                 <Flame size={10} aria-hidden /> UAS
               </span>
+            )}
+            {parsed.isFondasi && (
+              <span className="sb-fondasi-badge">Fondasi</span>
             )}
           </span>
           <span className="sb-chapter-title">{parsed.title || item.name}</span>

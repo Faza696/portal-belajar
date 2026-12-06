@@ -4,10 +4,18 @@ import Link, { useLinkStatus } from 'next/link';
 import { useEffect, useRef, useState, useTransition, type FormEvent } from 'react';
 import { z } from 'zod';
 import { buyerDetails, readBuyerDetails, type BuyerField } from '@/lib/buyer-details';
-import { ApiError, api, message } from './api';
+import { ApiError, api, displayTime, message, type OrderState } from './api';
 import styles from './commerce.module.css';
 
-type Receipt = { publicId: string; email: string };
+type Receipt = { publicId: string; email: string; createdAt?: string };
+type OrderStatusSnapshot = {
+  publicId: string;
+  status: OrderState;
+  rejectReason: string | null;
+  emailSentAt: string | null;
+  remainingSeconds?: number;
+  autoApproved?: boolean;
+};
 const maxBytes = 5 * 1024 * 1024;
 
 function Spinner() {
@@ -58,10 +66,17 @@ export function BuyForm({ price, qris, testMode }: {
   const [processing, setProcessing] = useState(false);
   const [sending, setSending] = useState(false);
   const [receipt, setReceipt] = useState<Receipt>();
+  const [orderStatus, setOrderStatus] = useState<OrderStatusSnapshot>();
+  const [secondsLeft, setSecondsLeft] = useState(60);
+  const [checkingStatus, setCheckingStatus] = useState(false);
+  const [statusError, setStatusError] = useState('');
+  const [resending, setResending] = useState(false);
+  const [resendFeedback, setResendFeedback] = useState('');
   const [error, setError] = useState('');
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<BuyerField, string[]>>>({});
   const key = useRef<string | undefined>(undefined);
   const selection = useRef(0);
+  const autoCheckAttempts = useRef(0);
   const heading = useRef<HTMLHeadingElement>(null);
   const [isAdvancing, startAdvance] = useTransition();
   const [pendingStep, setPendingStep] = useState<number | null>(null);
@@ -73,7 +88,101 @@ export function BuyForm({ price, qris, testMode }: {
     return () => URL.revokeObjectURL(url);
   }, [proof]);
 
-  useEffect(() => { if (step > 0 || receipt) heading.current?.focus(); }, [step, receipt]);
+  useEffect(() => { if (step > 0 || receipt || orderStatus?.status === 'approved') heading.current?.focus(); }, [step, receipt, orderStatus?.status]);
+
+  useEffect(() => {
+    if (!receipt) return;
+    const createdAtMs = receipt.createdAt ? Date.parse(receipt.createdAt) : Date.now();
+    const initial = Number.isFinite(createdAtMs)
+      ? Math.max(0, Math.ceil((createdAtMs + 60_000 - Date.now()) / 1000))
+      : 60;
+    setSecondsLeft(initial);
+    setOrderStatus(undefined);
+    setStatusError('');
+    setResendFeedback('');
+    autoCheckAttempts.current = 0;
+  }, [receipt]);
+
+  useEffect(() => {
+    if (!receipt || (orderStatus && orderStatus.status !== 'pending') || secondsLeft <= 0) return;
+    const timer = window.setInterval(() => {
+      setSecondsLeft((current) => (current <= 1 ? 0 : current - 1));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [receipt, orderStatus, secondsLeft]);
+
+  useEffect(() => {
+    if (!receipt || (orderStatus && orderStatus.status !== 'pending') || secondsLeft > 0) return;
+    if (autoCheckAttempts.current >= 3) return;
+
+    let active = true;
+    const delayMs = autoCheckAttempts.current === 0 ? 1500 : 2500;
+    const timer = window.setTimeout(async () => {
+      autoCheckAttempts.current += 1;
+      setCheckingStatus(true);
+      setStatusError('');
+      try {
+        const snapshot = await api<OrderStatusSnapshot>('/api/orders/status', {
+          email: receipt.email,
+          publicId: receipt.publicId,
+        });
+        if (!active) return;
+        setOrderStatus(snapshot);
+        if (snapshot.status === 'pending' && snapshot.remainingSeconds && snapshot.remainingSeconds > 0) {
+          setSecondsLeft(snapshot.remainingSeconds);
+        }
+      } catch (err) {
+        if (active) setStatusError(message(err));
+      } finally {
+        if (active) setCheckingStatus(false);
+      }
+    }, delayMs);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+    };
+  }, [receipt, orderStatus, secondsLeft]);
+
+  async function refreshReceiptStatus() {
+    if (!receipt || checkingStatus) return;
+    setCheckingStatus(true);
+    setStatusError('');
+    try {
+      const snapshot = await api<OrderStatusSnapshot>('/api/orders/status', {
+        email: receipt.email,
+        publicId: receipt.publicId,
+      });
+      setOrderStatus(snapshot);
+      if (snapshot.status === 'pending' && snapshot.remainingSeconds !== undefined) {
+        setSecondsLeft(snapshot.remainingSeconds);
+      }
+    } catch (err) {
+      setStatusError(message(err));
+    } finally {
+      setCheckingStatus(false);
+    }
+  }
+
+  async function resendReceiptCode() {
+    if (!receipt || resending) return;
+    setResending(true);
+    setStatusError('');
+    setResendFeedback('');
+    try {
+      await api('/api/orders/resend', { email: receipt.email, publicId: receipt.publicId });
+      setResendFeedback('Permintaan kirim ulang diproses. Periksa kotak masuk, Spam, dan Promosi.');
+      const snapshot = await api<OrderStatusSnapshot>('/api/orders/status', {
+        email: receipt.email,
+        publicId: receipt.publicId,
+      });
+      setOrderStatus(snapshot);
+    } catch (err) {
+      setStatusError(message(err));
+    } finally {
+      setResending(false);
+    }
+  }
 
   function advance(next: number) {
     setPendingStep(next);
@@ -181,12 +290,107 @@ export function BuyForm({ price, qris, testMode }: {
     finally { setSending(false); }
   }
 
-  if (receipt) return <section className={styles.panel}>
-    <h2 tabIndex={-1} ref={heading}>Pesanan diterima</h2>
-    <p className={styles.code}>{receipt.publicId}</p>
-    <p>Kode akses dikirim ke <strong>{receipt.email}</strong> maksimal 1×24 jam setelah pengajuan. Periksa folder Spam atau Promosi.</p>
-    <Link className="action primary" href={`/status?order=${encodeURIComponent(receipt.publicId)}`}><PendingLinkLabel pendingLabel="Membuka status…">Cek status pesanan</PendingLinkLabel></Link>
-  </section>;
+  if (receipt) {
+    const status = orderStatus?.status ?? 'pending';
+    const progressPct = Math.min(100, Math.max(0, Math.round(((60 - Math.min(60, secondsLeft)) / 60) * 100)));
+
+    if (status === 'approved') {
+      return (
+        <section className={`${styles.panel} ${styles.approvedNotice}`} aria-live="polite">
+          <h2 tabIndex={-1} ref={heading}>Pesanan disetujui</h2>
+          <p className={styles.code}>{receipt.publicId}</p>
+          {orderStatus?.emailSentAt ? (
+            <p>
+              Kode akses telah dikirim ke <strong>{receipt.email}</strong> pada {displayTime(orderStatus.emailSentAt)}. Periksa kotak masuk, Spam, atau Promosi.
+            </p>
+          ) : (
+            <p>
+              Pesanan sudah disetujui untuk <strong>{receipt.email}</strong>. Jika email kode belum masuk, klik kirim ulang di bawah ini.
+            </p>
+          )}
+          {resendFeedback && <p className={styles.notice} role="status">{resendFeedback}</p>}
+          {statusError && <p className={styles.error} role="alert">{statusError}</p>}
+          <div className={styles.row}>
+            <Link className="action primary" href={`/masuk?email=${encodeURIComponent(receipt.email)}`}>
+              <PendingLinkLabel pendingLabel="Membuka halaman masuk…">Masuk dengan kode</PendingLinkLabel>
+            </Link>
+            {!orderStatus?.emailSentAt && (
+              <button
+                type="button"
+                className="action"
+                disabled={resending}
+                aria-busy={resending || undefined}
+                onClick={() => void resendReceiptCode()}
+              >
+                {resending ? <><Spinner /> Mengirim…</> : 'Kirim ulang kode'}
+              </button>
+            )}
+          </div>
+        </section>
+      );
+    }
+
+    if (status === 'rejected') {
+      return (
+        <section className={styles.panel} aria-live="polite">
+          <h2 tabIndex={-1} ref={heading}>Pesanan ditolak</h2>
+          <p className={styles.code}>{receipt.publicId}</p>
+          <p>{orderStatus?.rejectReason || 'Pembayaran belum dapat diverifikasi.'}</p>
+          <button
+            type="button"
+            className="action primary"
+            onClick={() => {
+              key.current = undefined;
+              setReceipt(undefined);
+              setOrderStatus(undefined);
+              setStep(0);
+            }}
+          >
+            Ajukan pesanan baru
+          </button>
+        </section>
+      );
+    }
+
+    return (
+      <section className={styles.panel} aria-live="polite">
+        <h2 tabIndex={-1} ref={heading}>Pesanan diterima</h2>
+        <p className={styles.code}>{receipt.publicId}</p>
+        <p>Bukti pembayaran sedang diproses. Kode akses akan dikirim otomatis ke <strong>{receipt.email}</strong> setelah disetujui.</p>
+        <div className={styles.countdownBox} role="status">
+          <div className={styles.countdownHead}>
+            <strong>
+              {checkingStatus
+                ? 'Memproses verifikasi otomatis…'
+                : secondsLeft > 0
+                  ? `Verifikasi otomatis dalam ${secondsLeft} detik`
+                  : 'Menyelesaikan verifikasi otomatis…'}
+            </strong>
+            <span>{progressPct}%</span>
+          </div>
+          <div className={styles.countdownTrack} aria-hidden="true">
+            <div className={styles.countdownFill} style={{ width: `${progressPct}%` }} />
+          </div>
+          <small className={styles.muted}>Jangan tutup halaman ini jika ingin langsung masuk tanpa menunggu cek manual.</small>
+        </div>
+        {statusError && <p className={styles.error} role="alert">{statusError}</p>}
+        <div className={styles.row}>
+          <button
+            type="button"
+            className="action primary"
+            disabled={checkingStatus}
+            aria-busy={checkingStatus || undefined}
+            onClick={() => void refreshReceiptStatus()}
+          >
+            {checkingStatus ? <><Spinner /> Memeriksa…</> : 'Cek status sekarang'}
+          </button>
+          <Link className="action" href={`/status?order=${encodeURIComponent(receipt.publicId)}`}>
+            <PendingLinkLabel pendingLabel="Membuka status…">Halaman status</PendingLinkLabel>
+          </Link>
+        </div>
+      </section>
+    );
+  }
 
   return <div className={styles.stack}>
     {testMode && <p className={styles.notice}>Mode uji. Gunakan gambar contoh pada langkah unggah dan lewati pembayaran.</p>}

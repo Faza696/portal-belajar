@@ -33,9 +33,9 @@ export const POST = route(async (request) => {
   const product = await currentProduct();
   const [existing] = await query<Order[]>('orders', {
     product_id: 'eq.' + product.id, email: filterValue(data.email), idempotency_key: 'eq.' + data.idempotencyKey,
-    select: 'public_id,email', limit: '1',
+    select: 'public_id,email,created_at', limit: '1',
   });
-  if (existing) return json({ publicId: existing.public_id, email: existing.email });
+  if (existing) return json({ publicId: existing.public_id, email: existing.email, createdAt: existing.created_at });
   await rate('order', ip, 30, 3600);
   const file = form.get('proof');
   if (!(file instanceof File)) throw new HttpError(400, 'Pilih gambar bukti pembayaran.');
@@ -78,13 +78,13 @@ export const POST = route(async (request) => {
           product_id: 'eq.' + product.id, idempotency_key: 'eq.' + data.idempotencyKey, limit: '1',
         });
         if (record?.proof_path !== path) await discard();
-        if (record?.email === data.email) return json({ publicId: record.public_id, email: record.email });
+        if (record?.email === data.email) return json({ publicId: record.public_id, email: record.email, createdAt: record.created_at });
       }
       throw error;
     }
     if (order.proof_path !== path) await discard();
     else await notifyOrder(order.public_id, order.amount_idr, order.id, order.full_name, proof);
-    return json({ publicId: order.public_id, email: order.email }, order.proof_path === path ? 201 : 200);
+    return json({ publicId: order.public_id, email: order.email, createdAt: order.created_at }, order.proof_path === path ? 201 : 200);
   }
   throw new HttpError(503, 'Nomor pesanan belum bisa dibuat. Coba lagi nanti.');
 });

@@ -1,10 +1,10 @@
 /* Base block — light structure, no drop shadow so stacked blocks don't pile up */
 .box {
-  padding: clamp(.95rem, 2.4vw, 1.25rem);
+  padding: clamp(1.05rem, 2.5vw, 1.4rem);
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--panel);
-  margin-block: 1.15rem;
+  margin-block: 1.45rem;
   min-width: 0;
 }
 .box > :first-child { margin-block-start: 0; }
@@ -34,8 +34,8 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: .4rem .65rem;
-  margin-bottom: .55rem;
+  gap: .45rem .65rem;
+  margin-bottom: .72rem;
 }
 
 .pillHeader {
@@ -64,10 +64,21 @@
   line-height: 1.35;
 }
 
+.boxBody { overflow-wrap: break-word; }
 .boxBody > :first-child { margin-block-start: 0; }
 .boxBody > :last-child { margin-block-end: 0; }
-.boxBody p { margin-block: 0 .85rem; }
+.boxBody p { margin-block: 0 1rem; line-height: 1.82; }
 .boxBody p:last-child { margin-block-end: 0; }
+.boxBody ul,
+.boxBody ol {
+  margin-block: .6rem 1rem;
+  padding-inline-start: 1.35rem;
+  display: grid;
+  gap: .55rem;
+}
+.boxBody :where(p, li):has(:global(.katex .mtable)) {
+  line-height: 2.15;
+}
 
 /* Tujuan belajar */
 .goals {
@@ -169,12 +180,18 @@
 .formulaBody > :last-child { margin-block-end: 0; }
 
 .formulaBody :global(.katex-display) {
-  padding: clamp(.7rem, 2vw, 1.15rem) clamp(.55rem, 2vw, 1.25rem);
+  padding: clamp(.7rem, 2vw, 1.15rem) clamp(.65rem, 2vw, 1.25rem);
   margin-block: .25rem 1rem;
   border-radius: 12px;
   border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--border));
   background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
-  font-size: clamp(1em, 2vw, 1.18em);
+  font-size: clamp(.98em, 2vw, 1.16em);
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
 }
 :global(.dark) .formulaBody :global(.katex-display) {
   background: rgba(15, 23, 42, 0.78);
@@ -231,8 +248,10 @@
 }
 :global(.dark) .flowCard {
   background: linear-gradient(180deg, rgba(30, 41, 59, 0.65) 0%, rgba(17, 24, 39, 0.9) 100%);
+  border-color: var(--border-strong);
   --pill-bg: rgba(2, 132, 199, 0.25);
   --pill-fg: #7dd3fc;
+  --pill-border: rgba(56, 189, 248, 0.35);
 }
 
 .flowGrid {
@@ -349,7 +368,7 @@
   gap: .55rem;
   cursor: pointer;
   list-style: none;
-  min-height: 36px;
+  min-height: 44px;
 }
 .proofBox summary::-webkit-details-marker { display: none; }
 .proofTitle {
@@ -522,6 +541,14 @@
   border: 1px solid var(--border);
   background: var(--panel);
 }
+.symbolDict :global(.reader-table-scroll) {
+  margin-block: .35rem 0;
+}
+.symbolDict .scroll :global(.reader-table-scroll) {
+  border: 0;
+  margin-block: 0;
+  border-radius: 0;
+}
 .symbolDict :global(table) {
   margin: 0 !important;
   border-collapse: separate;
@@ -593,6 +620,7 @@
   border-inline-start-color: #60a5fa;
   --pill-bg: rgba(37, 99, 235, 0.25);
   --pill-fg: #93c5fd;
+  --pill-border: rgba(96, 165, 250, 0.35);
 }
 :global(.dark) .tip, :global(.dark) .correctCard {
   background: rgba(5, 150, 105, 0.13);
@@ -600,6 +628,7 @@
   border-inline-start-color: #34d399;
   --pill-bg: rgba(5, 150, 105, 0.25);
   --pill-fg: #6ee7b7;
+  --pill-border: rgba(52, 211, 153, 0.35);
 }
 :global(.dark) .warning {
   background: rgba(217, 119, 6, 0.13);
@@ -607,6 +636,7 @@
   border-inline-start-color: #fbbf24;
   --pill-bg: rgba(217, 119, 6, 0.26);
   --pill-fg: #fcd34d;
+  --pill-border: rgba(251, 191, 36, 0.35);
 }
 :global(.dark) .incorrect {
   background: rgba(225, 29, 72, 0.13);
@@ -614,12 +644,17 @@
   border-inline-start-color: #fb7185;
   --pill-bg: rgba(225, 29, 72, 0.26);
   --pill-fg: #fda4af;
+  --pill-border: rgba(251, 113, 133, 0.35);
 }
 
 .scroll {
   min-width: 0;
   max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
 }
 
 /* Interactive buttons */
@@ -640,7 +675,7 @@
   align-items: center;
   justify-content: center;
   gap: .42rem;
-  min-height: 42px;
+  min-height: 44px;
   padding: .48rem 1rem;
   border-radius: 999px;
   font-family: var(--font-jakarta, system-ui), sans-serif;
@@ -649,6 +684,14 @@
   cursor: pointer;
   touch-action: manipulation;
   transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease, box-shadow 150ms ease;
+}
+
+.primaryButton:active,
+.secondaryButton:active,
+.ghostButton:active,
+.checkToggleBtn:active,
+.copyButton:active {
+  transform: translateY(1px);
 }
 
 .primaryButton {
@@ -684,9 +727,9 @@
 }
 
 .copyButton {
-  min-height: 34px;
-  padding: .28rem .72rem;
-  font-size: .78rem;
+  min-height: 42px;
+  padding: .35rem .85rem;
+  font-size: .8rem;
   background: var(--panel);
   border: 1px solid color-mix(in srgb, var(--primary) 26%, var(--border));
   color: var(--primary-deep);
@@ -794,17 +837,23 @@
   border: 1px solid var(--border);
   border-radius: 10px;
 }
+.example :global(.reader-table-scroll table) {
+  border: 0;
+  border-radius: 0;
+  margin-block: 0 !important;
+  width: 100%;
+}
 .example :global(th),
 .example :global(td) {
   padding: .42rem .75rem !important;
 }
 
 .solutionSteps {
-  margin-top: .95rem;
-  padding-top: .9rem;
+  margin-top: 1.05rem;
+  padding-top: 1rem;
   border-top: 1px dashed var(--border-strong);
   display: grid;
-  gap: .75rem;
+  gap: .9rem;
 }
 
 .solutionStepItem {
@@ -846,8 +895,12 @@
   border-inline-start: 3px solid var(--primary);
 }
 .solutionStepWrap .step { margin-block: 0; }
+.stepBody { overflow-wrap: break-word; }
 .stepBody > :first-child { margin-block-start: 0; }
 .stepBody > :last-child { margin-block-end: 0; }
+.stepBody p { margin-block: 0 .9rem; line-height: 1.8; }
+.stepBody p:last-child { margin-block-end: 0; }
+.stepBody :where(p, li):has(:global(.katex .mtable)) { line-height: 2.15; }
 .stepLabel {
   margin: 0 0 .5rem !important;
   font-family: var(--font-jakarta, system-ui), sans-serif;
@@ -881,6 +934,7 @@
   border-top-color: #2dd4bf;
   --pill-bg: rgba(13, 148, 136, 0.28);
   --pill-fg: #5eead4;
+  --pill-border: rgba(45, 212, 191, 0.35);
 }
 
 .checkQuestion {
@@ -953,6 +1007,7 @@
   border-top-color: #34d399;
   --pill-bg: rgba(5, 150, 105, 0.25);
   --pill-fg: #6ee7b7;
+  --pill-border: rgba(52, 211, 153, 0.35);
 }
 
 .figure {
@@ -977,4 +1032,41 @@
   .flowArrow { display: none; }
   .solutionStepItem { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
   .stepNumBadge { margin-top: 0; width: 24px; height: 24px; font-size: .72rem; }
+}
+
+@media (max-width: 480px) {
+  .box {
+    padding: .9rem .85rem;
+    margin-block: 1rem;
+    border-radius: 12px;
+  }
+  .boxOpen {
+    padding: .85rem .85rem;
+  }
+  .formulaTopBand {
+    padding: .8rem .85rem;
+  }
+  .formulaBody {
+    padding: .85rem .8rem;
+  }
+  .formulaBody :global(.katex-display) {
+    padding: .65rem .55rem;
+  }
+  .mistakeRow {
+    padding: .75rem;
+  }
+  .mistakeColumns .box {
+    padding: .78rem .82rem;
+  }
+  .step {
+    padding: .72rem .82rem;
+  }
+  .figure {
+    padding: .55rem;
+    border-radius: 12px;
+  }
+  .actions,
+  .solutionControls {
+    gap: .48rem;
+  }
 }

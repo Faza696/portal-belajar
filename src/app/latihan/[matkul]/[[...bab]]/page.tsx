@@ -43,7 +43,7 @@ export default async function Practice({
 
   const activeChapter = selected ? chapters.get(selected) : undefined;
 
-  return <><SiteHeader /><main className={`shell ${styles.page}`} data-color={course.color}>
+  return <><SiteHeader /><main id="konten-utama" className={`shell ${styles.page}`} data-color={course.color}>
     <header className={styles.intro}>
       <nav className={styles.breadcrumb} aria-label="Jejak halaman">
         <Link href="/latihan">Bank soal</Link>

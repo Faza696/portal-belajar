@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, isValidElement, useState, type ReactNode } from "react";
+import { Children, isValidElement, useEffect, useRef, useState, type ReactNode } from "react";
 import {
   BookOpenCheck, Check, ChevronDown, ChevronUp,
   Copy, Eye, EyeOff, HelpCircle, Layers, ListOrdered,
@@ -182,6 +182,13 @@ export function Contoh({ children, judul, tingkat, id }: {
 export function SalinRumus({ latex, compact = false }: { latex: string; compact?: boolean }) {
   const [status, setStatus] = useState("");
   const [copied, setCopied] = useState(false);
+  const timerRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== undefined) window.clearTimeout(timerRef.current);
+    };
+  }, []);
 
   return (
     <div className={compact ? undefined : styles.actions}>
@@ -193,7 +200,8 @@ export function SalinRumus({ latex, compact = false }: { latex: string; compact?
             await navigator.clipboard.writeText(latex);
             setCopied(true);
             setStatus("LaTeX disalin");
-            setTimeout(() => setCopied(false), 1800);
+            if (timerRef.current !== undefined) window.clearTimeout(timerRef.current);
+            timerRef.current = window.setTimeout(() => setCopied(false), 1800);
           } catch {
             setStatus("Gagal menyalin LaTeX.");
           }
@@ -202,7 +210,7 @@ export function SalinRumus({ latex, compact = false }: { latex: string; compact?
         {copied ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}
         <span>{copied ? "Tersalin" : "Salin LaTeX"}</span>
       </button>
-      {!compact && <span className={styles.statusText} role="status" aria-live="polite">{status}</span>}
+      <span className={compact ? "sr-only" : styles.statusText} role="status" aria-live="polite">{status}</span>
     </div>
   );
 }

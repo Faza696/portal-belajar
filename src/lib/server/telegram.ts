@@ -1,6 +1,68 @@
 ﻿import 'server-only';
 import { formatRupiah } from '@/config/sites';
 
+export function buildApprovedButtons(
+  order: { full_name: string; whatsapp: string | null },
+  license: { id: string; code: string },
+  siteUrl?: string,
+) {
+  const loginUrl = siteUrl ? new URL('/masuk', siteUrl).href : '';
+  const isWa = order.whatsapp && /^628[0-9]{7,13}$/.test(order.whatsapp);
+  const buttons: Array<Array<Record<string, string>>> = [];
+
+  if (isWa && order.whatsapp) {
+    const waText = encodeURIComponent(
+      `Halo ${order.full_name}, pembayaran kamu sudah disetujui.\n\nKode akses: ${license.code}` +
+      (loginUrl ? `\nMasuk di: ${loginUrl}` : ''),
+    );
+    buttons.push([{ text: 'Kirim via WhatsApp', url: `https://wa.me/${order.whatsapp}?text=${waText}` }]);
+  }
+  buttons.push([{ text: 'Cabut Lisensi', callback_data: 'revoke:' + license.id }]);
+  return buttons;
+}
+
+export async function notifyAutoApproved(
+  order: {
+    public_id: string;
+    full_name: string;
+    email: string;
+    whatsapp: string | null;
+    amount_idr: number;
+  },
+  license: { id: string; code: string },
+  emailSent: boolean,
+) {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chatId = process.env.TELEGRAM_CHAT_ID;
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  if (!token || !chatId) return;
+
+  const text = [
+    `[AUTO-ACC 1 MENIT] - ${order.public_id}`,
+    `Nama: ${order.full_name}`,
+    `Email: ${order.email}`,
+    `Nominal: ${formatRupiah(order.amount_idr)}`,
+    `Kode Akses: ${license.code}`,
+    `Email: ${emailSent ? 'Terkirim' : 'Gagal (kirim manual/ulang)'}`,
+  ].join('\n');
+
+  try {
+    const response = await fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(5000),
+      body: JSON.stringify({
+        chat_id: chatId,
+        text,
+        reply_markup: { inline_keyboard: buildApprovedButtons(order, license, siteUrl) },
+      }),
+    });
+    if (!response.ok) throw new Error('Telegram gagal');
+  } catch {
+    console.error('Notifikasi Telegram auto-ACC gagal.');
+  }
+}
+
 export async function notifyOrder(
   publicId: string,
   amount: number,

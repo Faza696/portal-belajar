@@ -6,9 +6,9 @@ import { TopLoadingBar } from '@/components/ui/top-loading-bar';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '@fontsource-variable/plus-jakarta-sans';
+import 'katex/dist/katex.min.css';
 import './globals.css';
 import './portal.css';
-import 'katex/dist/katex.min.css';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 const description = 'Materi kuliah dan latihan dengan pembahasan langkah demi langkah.';

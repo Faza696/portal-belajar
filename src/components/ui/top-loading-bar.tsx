@@ -11,13 +11,17 @@ export function TopLoadingBar() {
   const [visible, setVisible] = useState(false);
   const trickle = useRef<number | undefined>(undefined);
   const safety = useRef<number | undefined>(undefined);
-  const firstRender = useRef(true);
+  const doneTimer = useRef<number | undefined>(undefined);
+  const prevPathname = useRef(pathname);
+  const visibleRef = useRef(false);
 
   useEffect(() => {
     function stopTimers() {
       window.clearInterval(trickle.current);
       window.clearTimeout(safety.current);
+      window.clearTimeout(doneTimer.current);
     }
+
     function onClick(event: MouseEvent) {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const anchor = (event.target as HTMLElement | null)?.closest?.('a[href]');
@@ -25,10 +29,17 @@ export function TopLoadingBar() {
       if (anchor.getAttribute('target') === '_blank') return;
       const href = anchor.getAttribute('href');
       if (!href || href.startsWith('#')) return;
-      const url = new URL(href, window.location.href);
+      let url: URL;
+      try {
+        url = new URL(href, window.location.href);
+      } catch {
+        return;
+      }
       if (url.origin !== window.location.origin) return;
       if (url.pathname === window.location.pathname) return;
+
       stopTimers();
+      visibleRef.current = true;
       setVisible(true);
       setProgress(12);
       trickle.current = window.setInterval(() => {
@@ -38,9 +49,14 @@ export function TopLoadingBar() {
       safety.current = window.setTimeout(() => {
         window.clearInterval(trickle.current);
         setProgress(100);
-        window.setTimeout(() => { setVisible(false); setProgress(0); }, 250);
+        doneTimer.current = window.setTimeout(() => {
+          visibleRef.current = false;
+          setVisible(false);
+          setProgress(0);
+        }, 250);
       }, 5000);
     }
+
     document.addEventListener('click', onClick, true);
     return () => {
       document.removeEventListener('click', onClick, true);
@@ -49,20 +65,20 @@ export function TopLoadingBar() {
   }, []);
 
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
-    }
-    if (!visible) return;
+    if (prevPathname.current === pathname) return;
+    prevPathname.current = pathname;
+    if (!visibleRef.current) return;
+
     window.clearInterval(trickle.current);
     window.clearTimeout(safety.current);
+    window.clearTimeout(doneTimer.current);
     setProgress(100);
-    const done = window.setTimeout(() => {
+    doneTimer.current = window.setTimeout(() => {
+      visibleRef.current = false;
       setVisible(false);
       setProgress(0);
     }, 250);
-    return () => window.clearTimeout(done);
-  }, [pathname, visible]);
+  }, [pathname]);
 
   if (!visible) return null;
   return (
@@ -74,7 +90,7 @@ export function TopLoadingBar() {
         left: 0,
         height: 3,
         width: `${progress}%`,
-        background: 'var(--primary, #0d9488)',
+        background: 'linear-gradient(90deg, #0d9488 0%, #10b981 65%, #f59e0b 100%)',
         boxShadow: '0 0 8px var(--primary, #0d9488)',
         zIndex: 9999,
         opacity: progress >= 100 ? 0 : 1,

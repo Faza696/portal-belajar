@@ -196,6 +196,22 @@
   font-weight: 800;
 }
 
+.sb-fondasi-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: .08rem .42rem;
+  border-radius: 999px;
+  background: #dbf5ee;
+  color: #0d534c;
+  font-size: .66rem;
+  font-weight: 800;
+}
+
+.dark .sb-fondasi-badge {
+  background: rgba(13, 148, 136, 0.24);
+  color: #5eead4;
+}
+
 .sb-chapter-title {
   font-size: .81rem;
   font-weight: 750;
@@ -388,7 +404,7 @@
 .reader-crumb a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
+  min-height: 44px;
   color: var(--primary-deep);
   text-decoration: none;
   font-weight: 700;
@@ -509,14 +525,28 @@
   width: 100%;
   min-width: 0;
   max-width: none;
-  line-height: 1.82;
+  line-height: 1.88;
   color: var(--ink);
+  overflow-wrap: break-word;
+}
+
+.reader-body :where(p, li):has(.katex .mtable) {
+  line-height: 2.15;
+}
+
+.reader-body :where(code:not(pre code)) {
+  padding: .12rem .38rem;
+  border-radius: 6px;
+  background: var(--panel-subtle);
+  border: 1px solid var(--border);
+  font-size: .88em;
+  overflow-wrap: anywhere;
 }
 
 .reader-body h2 {
   position: relative;
-  margin-block: 2.3rem .95rem;
-  padding-block-start: 1.2rem;
+  margin-block: 2.75rem 1.15rem;
+  padding-block-start: 1.35rem;
   padding-inline-start: .9rem;
   border-block-start: 1px solid var(--border);
   font-size: clamp(1.3rem, 2.4vw, 1.6rem);
@@ -531,7 +561,7 @@
   content: "";
   position: absolute;
   inset-inline-start: 0;
-  top: 1.42rem;
+  top: 1.56rem;
   bottom: .14rem;
   width: 4px;
   border-radius: 999px;
@@ -549,11 +579,19 @@
 }
 
 .reader-body h3 {
-  margin-block: 1.5rem .55rem;
-  font-size: 1.12rem;
+  margin-block: 1.85rem .75rem;
+  font-size: 1.14rem;
   font-weight: 750;
   line-height: 1.38;
   color: var(--emerald);
+}
+
+.reader-body h4 {
+  margin-block: 1.4rem .55rem;
+  font-size: 1.02rem;
+  font-weight: 750;
+  line-height: 1.4;
+  color: var(--ink);
 }
 
 .reader-body :where(h2, h3, h4) {
@@ -561,22 +599,22 @@
 }
 
 .reader-body > p {
-  margin-block: 0 1.05rem;
+  margin-block: 0 1.3rem;
   color: color-mix(in srgb, var(--ink) 92%, var(--muted));
 }
 
 .reader-body > ul {
-  margin-block: .65rem 1.25rem;
+  margin-block: .85rem 1.45rem;
   padding-inline-start: 1.35rem;
   display: grid;
-  gap: .5rem;
+  gap: .68rem;
 }
 
 /* Clean editorial numbered list — circular index + subtle divider (no heavy nested boxes) */
 .reader-body > ol {
   counter-reset: reader-step;
   list-style: none;
-  margin-block: .75rem 1.35rem;
+  margin-block: .95rem 1.55rem;
   padding-inline-start: 0;
   display: grid;
   gap: 0;
@@ -586,16 +624,16 @@
 .reader-body > ol > li {
   counter-increment: reader-step;
   position: relative;
-  padding: .75rem .25rem .75rem 2.4rem;
+  padding: .85rem .25rem .85rem 2.45rem;
   border-bottom: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
 .reader-body > ol > li::before {
   content: counter(reader-step);
   position: absolute;
   left: 0;
-  top: .8rem;
+  top: .92rem;
   display: inline-grid;
   place-items: center;
   width: 24px;
@@ -641,29 +679,43 @@
   text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
 }
 
+.reader-table-scroll {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin-block: 1.35rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+}
+
+.reader-table-scroll:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
 .reader-body :where(table) {
   width: 100%;
-  min-width: 32rem;
-  margin-block: 1rem;
+  margin-block: 0;
   font-size: .92em;
   font-variant-numeric: tabular-nums;
   border-collapse: collapse;
 }
 
 .reader-body :where(th, td) {
-  padding: .52rem .75rem;
+  padding: .56rem .8rem;
   border-bottom: 1px solid var(--border);
   text-align: left;
   vertical-align: top;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
 }
 
-.reader-body .katex {
-  display: inline-block;
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-  vertical-align: middle;
+.reader-body :where(tbody tr:last-child td) {
+  border-bottom: 0;
 }
 
 .reader-body :where(thead th) {
@@ -672,17 +724,35 @@
   font-weight: 750;
   font-size: .86rem;
   border-bottom: 2px solid var(--border-strong);
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.dark .reader-table-scroll {
+  border-color: var(--border-strong);
+}
+
+.dark .reader-body :where(thead th) {
+  background: var(--panel-elevated);
+  color: var(--ink);
 }
 
 .reader-body :where(tbody tr:nth-child(even)) {
   background: color-mix(in srgb, var(--panel-subtle) 50%, var(--panel));
 }
 
+.reader-body :where(tbody tr):hover {
+  background: color-mix(in srgb, var(--primary) 5%, var(--panel));
+}
+
 .reader-body :where(div[tabindex="0"]:has(> table)) {
   min-inline-size: 0;
   max-inline-size: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
+  scrollbar-width: thin;
 }
 
 .reader-body :where(pre) {
@@ -782,7 +852,7 @@
   display: inline-flex;
   align-items: center;
   gap: .38rem;
-  min-height: 40px;
+  min-height: 44px;
   padding: .4rem .85rem;
   border-radius: 999px;
   background: var(--panel);
@@ -829,7 +899,8 @@
   }
 
   .reader-body :where(th, td) {
-    padding-inline: .5rem;
+    padding: .5rem .62rem;
+    font-size: .88rem;
   }
 
   .reader-body > ol > li {
@@ -843,7 +914,54 @@
     font-size: .72rem;
   }
 
-  .reader-sidebar :is(a, button) {
-    min-block-size: 40px;
+  .reader-sidebar :is(a, button),
+  .sb-lesson {
+    min-block-size: 44px;
+  }
+}
+
+@media (max-width: 430px) {
+  .reader-page {
+    padding-inline: .45rem !important;
+  }
+
+  .reader-card {
+    padding: .95rem .78rem;
+  }
+
+  .reader-intro h1 {
+    font-size: clamp(1.5rem, 6.4vw, 1.85rem);
+  }
+
+  .reader-body {
+    font-size: .98rem;
+    line-height: 1.78;
+  }
+
+  .reader-body :where(.katex-display) {
+    padding-inline: .45rem;
+  }
+}
+
+@media print {
+  .reader-sidebar,
+  .reader-toc,
+  .reader-completion,
+  .reader-pagination,
+  .reader-crumb {
+    display: none !important;
+  }
+
+  .reader-page {
+    max-width: none;
+    padding: 0 !important;
+    animation: none;
+  }
+
+  .reader-card {
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    background: transparent;
   }
 }

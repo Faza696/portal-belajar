@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, BookOpen, CheckCircle2, Flame, Lock, Sparkles } from 'lucide-react';
 import { SiteHeader } from '@/components/ui/site-header';
+import { UasToolsHub } from '@/components/uas/uas-tools-hub';
 import { getUasChapters } from '@/config/curriculum';
 import { formatRupiah, normalPracticeCourse, site } from '@/config/sites';
 import { getQuestions } from '@/lib/questions';
@@ -47,7 +48,7 @@ export default async function UasHubPage() {
   return (
     <>
       <SiteHeader />
-      <main className={`shell ${styles.page}`}>
+      <main id="konten-utama" className={`shell ${styles.page}`}>
         <section className={styles.hero} aria-labelledby="uas-title">
           <div className={styles.heroGlow} aria-hidden />
           <div className={styles.heroContent}>
@@ -103,7 +104,10 @@ export default async function UasHubPage() {
                 </div>
                 <div className={styles.courseActions}>
                   {course.slug === normalPracticeCourse?.slug && (
-                    <Link className="action" href="/uas/tabel-z">Berlatih membaca Tabel Z <ArrowRight size={16} aria-hidden /></Link>
+                    <>
+                      <Link className="action" href="/uas/tabel-z">Simulator Tabel Z <ArrowRight size={16} aria-hidden /></Link>
+                      <Link className="action" href="/uas/tabel-z?alat=pilih-uji">Peta Pilih Uji</Link>
+                    </>
                   )}
                   {course.foundationCount > 0 && (
                     <Link className="action" href={`/latihan/${course.slug}?fokus=fondasi-uas`}>Latihan Fondasi UAS ({course.foundationCount})</Link>
@@ -153,6 +157,11 @@ export default async function UasHubPage() {
               </div>
             </section>
           ))
+        )}
+        {normalPracticeCourse && (
+          <section id="simulator-kurva-normal" className={styles.simulatorSection} aria-label="Alat bantu interaktif UAS MSP">
+            <UasToolsHub embedded />
+          </section>
         )}
       </main>
     </>

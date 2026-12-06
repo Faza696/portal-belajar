@@ -7,8 +7,7 @@ export const examScopeLabels = {
 export type ExamScope = keyof typeof examScopeLabels;
 
 export function resolveExamScope(chapterScope?: ExamScope, explicitScope?: ExamScope): ExamScope | undefined {
-  if (chapterScope === 'fondasi-uas' && explicitScope === 'pra-uts') return chapterScope;
-  return explicitScope ?? chapterScope;
+  return chapterScope ?? explicitScope;
 }
 
 export type ChapterMeta = {
@@ -27,7 +26,13 @@ export const CHAPTERS: Readonly<Record<string, readonly ChapterMeta[]>> = {
     { slug: '04-peluang-dasar', number: 4, title: 'Peluang Dasar & Teorema Bayes', ujian: 'pra-uts' },
     { slug: '05-sebaran-diskret', number: 5, title: 'Sebaran Peluang Diskret', ujian: 'pra-uts' },
     { slug: '06-sebaran-kontinu', number: 6, title: 'Sebaran Peluang Kontinu', ujian: 'fondasi-uas' },
-    { slug: '07-penarikan-sampel', number: 7, title: 'Penarikan Sampel & TLP', ujian: 'fondasi-uas' },
+    {
+      slug: '07-penarikan-sampel',
+      number: 7,
+      title: 'Penarikan Sampel & TLP',
+      ujian: 'uas',
+      uasTopics: 'Metode sampling, sebaran rataan & proporsi sampel, serta Teorema Limit Pusat (CLT).',
+    },
     {
       slug: '08-selang-kepercayaan',
       number: 8,
@@ -70,27 +75,9 @@ export const CHAPTERS: Readonly<Record<string, readonly ChapterMeta[]>> = {
     { slug: '03-spl-obe-dan-cramer', number: 3, title: 'SPL, OBE & Cramer', ujian: 'pra-uts' },
     { slug: '04-invers-matriks', number: 4, title: 'Invers Matriks', ujian: 'pra-uts' },
     { slug: '05-vektor-ruang-2-dan-3', number: 5, title: 'Vektor di Ruang 2 dan Ruang 3', ujian: 'pra-uts' },
-    {
-      slug: '06-ruang-vektor',
-      number: 6,
-      title: 'Ruang Vektor & Subruang',
-      ujian: 'uas',
-      uasTopics: '10 aksioma ruang vektor, penyangkal operasi tak standar, & uji subruang.',
-    },
-    {
-      slug: '07-kombinasi-span-dan-basis',
-      number: 7,
-      title: 'Kombinasi Linear, Span & Basis',
-      ujian: 'uas',
-      uasTopics: 'Kombinasi linear, span, bebas/bergantung linear, basis, & dimensi (termasuk pola Kuis II).',
-    },
-    {
-      slug: '08-ruang-terkait-matriks',
-      number: 8,
-      title: 'Ruang Matriks, Rank & Nullitas',
-      ujian: 'uas',
-      uasTopics: 'Basis ruang baris, ruang kolom, ruang solusi Ax = 0, & teorema rank–nullitas.',
-    },
+    { slug: '06-ruang-vektor', number: 6, title: 'Ruang Vektor & Subruang', ujian: 'pra-uts' },
+    { slug: '07-kombinasi-span-dan-basis', number: 7, title: 'Kombinasi Linear, Span & Basis', ujian: 'pra-uts' },
+    { slug: '08-ruang-terkait-matriks', number: 8, title: 'Ruang Matriks, Rank & Nullitas', ujian: 'pra-uts' },
     {
       slug: '09-transformasi-linear',
       number: 9,
