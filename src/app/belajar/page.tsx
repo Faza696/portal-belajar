@@ -64,6 +64,31 @@ export default async function Dashboard() {
   const totalSubbab = courses.reduce((sum, c) => sum + c.pages.length, 0);
   const totalQuestions = courses.reduce((sum, c) => sum + (c.questionCount ?? 0), 0);
 
+  const utsTopics = [
+    'Variabel acak diskrit vs kontinu',
+    'Kovariansi dan portofolio',
+    'Binomial',
+    'Poisson',
+    'Hipergeometrik (termasuk faktor koreksi populasi terbatas)',
+    'Normal, Z-score, dan invers normal',
+    'QQ-Plot',
+    'Seragam kontinu',
+    'Eksponensial',
+  ];
+  const foundationTopics = [
+    'Transformasi Z-score dan cara membaca Tabel Z',
+    'Kovariansi (fondasi korelasi dan regresi)',
+    'Konsep variabel acak dan sampel',
+  ];
+  const uasPriorityTopics = [
+    'Distribusi sampling dan teorema limit pusat (CLT)',
+    'Estimasi interval kepercayaan',
+    'Uji hipotesis 1 dan 2 populasi',
+    'Uji Chi-Square dan proporsi',
+    'ANOVA',
+    'Regresi dan korelasi',
+  ];
+
   return (
     <>
       <SiteHeader />
@@ -123,39 +148,53 @@ export default async function Dashboard() {
               <Link className={styles.textLink} href={`/uas#uas-${normalPracticeCourse.slug}`}>Lihat bab UAS MSP <ArrowRight size={16} aria-hidden /></Link>
             </div>
             <div className={styles.examMapGrid}>
-              <article className={styles.examMapCard}>
-                <h3><CheckCircle2 size={17} aria-hidden /> Sudah keluar di UTS</h3>
-                <ul>
-                  <li>Variabel acak diskrit vs kontinu</li>
-                  <li>Kovariansi dan portofolio</li>
-                  <li>Binomial</li>
-                  <li>Poisson</li>
-                  <li>Hipergeometrik (termasuk faktor koreksi populasi terbatas)</li>
-                  <li>Normal, Z-score, dan invers normal</li>
-                  <li>QQ-Plot</li>
-                  <li>Seragam kontinu</li>
-                  <li>Eksponensial</li>
-                </ul>
+              <article className={`${styles.examMapCard} ${styles.examMapCardDone}`}>
+                <header className={styles.examMapCardHeader}>
+                  <span className={styles.examMapIconTile}><CheckCircle2 size={17} aria-hidden /></span>
+                  <h3>Sudah keluar di UTS</h3>
+                  <span className={styles.examMapBadge}><span className={styles.examMapDot} aria-hidden /> Selesai</span>
+                  <span className={styles.examMapCount}>{utsTopics.length} topik</span>
+                </header>
+                {utsTopics.length > 0 ? (
+                  <ul className={styles.examMapList}>
+                    {utsTopics.map((topic) => (
+                      <li key={topic}><CheckCircle2 className={styles.examMapListIcon} size={15} aria-hidden /> {topic}</li>
+                    ))}
+                  </ul>
+                ) : <p className={styles.examMapEmpty}>Belum ada topik pada kategori ini.</p>}
               </article>
-              <article className={styles.examMapCard}>
-                <h3><Layers size={17} aria-hidden /> Fondasi UTS yang wajib dikuasai untuk UAS</h3>
-                <ul>
-                  <li>Transformasi Z-score dan cara membaca Tabel Z</li>
-                  <li>Kovariansi (fondasi korelasi dan regresi)</li>
-                  <li>Konsep variabel acak dan sampel</li>
-                </ul>
-                <Link className={styles.textLink} href="/uas/tabel-z">Berlatih membaca Tabel Z <ArrowRight size={16} aria-hidden /></Link>
+              <article className={`${styles.examMapCard} ${styles.examMapCardFoundation}`}>
+                <header className={styles.examMapCardHeader}>
+                  <span className={styles.examMapIconTile}><Layers size={17} aria-hidden /></span>
+                  <h3>Fondasi UTS yang wajib dikuasai untuk UAS</h3>
+                  <span className={styles.examMapBadge}><span className={styles.examMapDot} aria-hidden /> Fondasi</span>
+                  <span className={styles.examMapCount}>{foundationTopics.length} topik</span>
+                </header>
+                {foundationTopics.length > 0 ? (
+                  <ul className={styles.examMapList}>
+                    {foundationTopics.map((topic) => (
+                      <li key={topic}><ArrowRight className={styles.examMapListIcon} size={15} aria-hidden /> {topic}</li>
+                    ))}
+                  </ul>
+                ) : <p className={styles.examMapEmpty}>Belum ada topik pada kategori ini.</p>}
+                <div className={styles.examMapCardFooter}>
+                  <Link className={styles.textLink} href="/uas/tabel-z">Berlatih membaca Tabel Z <ArrowRight size={16} aria-hidden /></Link>
+                </div>
               </article>
-              <article className={styles.examMapCard}>
-                <h3><Flame size={17} aria-hidden /> Prioritas utama UAS</h3>
-                <ul>
-                  <li>Distribusi sampling dan teorema limit pusat (CLT)</li>
-                  <li>Estimasi interval kepercayaan</li>
-                  <li>Uji hipotesis 1 dan 2 populasi</li>
-                  <li>Uji Chi-Square dan proporsi</li>
-                  <li>ANOVA</li>
-                  <li>Regresi dan korelasi</li>
-                </ul>
+              <article className={`${styles.examMapCard} ${styles.examMapCardPriority}`}>
+                <header className={styles.examMapCardHeader}>
+                  <span className={styles.examMapIconTile}><Flame size={17} aria-hidden /></span>
+                  <h3>Prioritas utama UAS</h3>
+                  <span className={styles.examMapBadge}><span className={styles.examMapDot} aria-hidden /> Prioritas</span>
+                  <span className={styles.examMapCount}>{uasPriorityTopics.length} topik</span>
+                </header>
+                {uasPriorityTopics.length > 0 ? (
+                  <ul className={styles.examMapList}>
+                    {uasPriorityTopics.map((topic) => (
+                      <li key={topic}><Flame className={styles.examMapListIcon} size={15} aria-hidden /> {topic}</li>
+                    ))}
+                  </ul>
+                ) : <p className={styles.examMapEmpty}>Belum ada topik pada kategori ini.</p>}
               </article>
             </div>
           </section>

@@ -267,12 +267,33 @@ export function CourseSyllabusExplorer({
         })}
       </div>
 
-      <label className={styles.scopeFilter}>Fokus bab
-        <select value={scope} onChange={(event) => setScope(event.target.value as ExamScope | '')}>
-          <option value="">Semua</option>
-          {Object.entries(examScopeLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-        </select>
-      </label>
+      <div className={styles.scopeFilterGroup} role="group" aria-label="Fokus bab">
+        <span className={styles.scopeFilterLabel} aria-hidden>Fokus bab</span>
+        <div className={styles.scopePills}>
+          <button
+            type="button"
+            aria-pressed={scope === ''}
+            className={`${styles.scopePill} ${scope === '' ? styles.scopePillActive : ''}`}
+            onClick={() => setScope('')}
+          >
+            Semua bab
+          </button>
+          {Object.entries(examScopeLabels).map(([value, label]) => {
+            const isActive = scope === value;
+            return (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={isActive}
+                className={`${styles.scopePill} ${isActive ? styles.scopePillActive : ''}`}
+                onClick={() => setScope(value as ExamScope)}
+              >
+                {label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
       {visibleChapters.length === 0 ? <p role="status">Belum ada bab yang dapat kamu buka untuk fokus ini.</p> : <ChapterModules
         chapters={visibleChapters}
         color={activeCourse.color}
