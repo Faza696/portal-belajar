@@ -14,6 +14,7 @@ import type { Soal } from "../../../scripts/soal-schema";
 import { isCorrectAnswer } from "@/lib/grade-answer";
 import styles from "./latihan.module.css";
 import { awardLearning } from "@/lib/learning-client";
+import { normalizeMathText } from "./math-text";
 
 export type SoalBab = Omit<Soal, "ujian"> & { bab?: string; judulBab?: string; ujian?: ExamScope };
 type Status = "benar" | "salah";
@@ -46,7 +47,7 @@ function Markdown({ children }: { children: string }) {
         remarkPlugins={[remarkGfm, remarkMath]}
         rehypePlugins={[rehypeKatex]}
       >
-        {children}
+        {normalizeMathText(children)}
       </ReactMarkdown>
     </div>
   );
