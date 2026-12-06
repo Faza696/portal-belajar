@@ -70,6 +70,15 @@ def build_results():
     results["ex-kal-07-03-004"] = fmt(c4)
     details.append(f"004: cincin y=x+2 vs y=x^2 [-1,2] koefisien pi={fmt(c4)}")
 
+    # ex-kal-07-03-005 (ujian, sumbu bergeser x = -1; keputusan pemilik Batch 5):
+    # daerah di bawah y = x pada [0, 2] diputar terhadap garis x = -1.
+    # Irisan horizontal pada ketinggian y: x dari y ke 2; R = 2 - (-1) = 3, r = y - (-1) = y + 1.
+    # V = pi * int_0^2 (9 - (y+1)^2) dy = 28*pi/3.
+    c6 = coeff(9 - (y + 1) ** 2, y, 0, 2)
+    assert c6 == sp.Rational(28, 3)
+    results["ex-kal-07-03-005"] = fmt(c6)
+    details.append(f"005: cincin sumbu bergeser x=-1, daerah bawah y=x [0,2] koefisien pi={fmt(c6)}")
+
     # kal-07-03-003 (isian t2): y = x on [0, 3] about x-axis -> V = 9*pi, k = 9.
     c5 = coeff(x**2, x, 0, 3)
     assert c5 == 9

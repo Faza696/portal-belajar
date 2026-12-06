@@ -1,0 +1,214 @@
+---
+title: "Definisi Limit, Limit Satu Sisi, dan Teknik Aljabar"
+description: "Limit sebagai nilai pendekatan: pembacaan tabel dan grafik, definisi epsilon-delta yang dibedah kuantifiernya, limit kiri dan kanan serta syarat keberadaan limit dua sisi, hukum limit, dan teknik aljabar faktorisasi serta perkalian sekawan untuk bentuk tak tentu 0/0."
+matkul: kalkulus
+bab: 3
+urutan: 1
+gratis: false
+ujian: pra-uts
+sumber:
+  - "materi 1.pdf hlm. 19, 22"
+  - "materi 1.pdf hlm. 52–53, 68, 75"
+  - "Soal UTS Kalkulus I Statistika no. 2 (pola limit fungsi sepotong)"
+prasyarat: ["fungsi-trigonometri"]
+estimasi_menit: 55
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Menjelaskan limit $\lim_{x \to a} f(x) = L$ sebagai pernyataan tentang nilai $f$ **di dekat** $a$, bukan di $a$ — termasuk kenapa $f(a)$ boleh tidak terdefinisi atau berbeda dari $L$.
+- Membaca limit dari tabel nilai dan dari grafik, dan menerjemahkan definisi $\varepsilon$–$\delta$ ke bahasa sehari-hari tanpa kehilangan arti kuantifiernya.
+- Menghitung limit kiri $\lim_{x \to a^-}$ dan limit kanan $\lim_{x \to a^+}$, dan memutuskan keberadaan limit dua sisi dari keduanya.
+- Memakai hukum limit (jumlah, kali, bagi, pangkat) beserta syaratnya, dan mengenali kapan substitusi langsung sah.
+- Menangani bentuk tak tentu $\frac{0}{0}$ dengan faktorisasi dan perkalian sekawan, langkah demi langkah tanpa lompatan.
+
+## Prasyarat
+
+Seluruh Bab 2: fungsi, domain, grafik, dan trigonometri. Secara khusus kamu harus lancar memfaktorkan polinomial dan mengenali fungsi sepotong-sepotong, karena hampir semua contoh limit adalah satu dari dua hal itu yang sedang didekati titik masalahnya.
+
+## Gambaran dan intuisi
+
+Bayangkan kamu berjalan mendekati sebuah pintu dari koridor, selangkah demi selangkah, tetapi tidak pernah benar-benar menyentuhnya. Seseorang bertanya: "kamu sedang menuju ke ketinggian lantai berapa?" — jawabannya ditentukan oleh ke mana langkahmu **mengarah**, bukan oleh apa yang terjadi tepat di pintu itu. Mungkin pintunya bahkan tidak ada (lantainya berlubang tepat di titik tujuan), tetapi arah jalanmu tetap jelas. Itulah limit. Pernyataan $\lim_{x \to a} f(x) = L$ berbunyi: semakin $x$ mendekati $a$ (dari kedua sisi, tanpa harus sama dengan $a$), nilai $f(x)$ mendekati $L$ sedekat yang kita mau.
+
+Pembacaan ini menjelaskan tiga hal yang membingungkan pemula. Pertama, limit dan nilai fungsi adalah dua pertanyaan berbeda: $f(a)$ bertanya "apa yang terjadi **di** $a$", limit bertanya "apa yang terjadi **di sekitar** $a$". Keduanya bisa berbeda, dan contoh berlubang di halaman ini memperlihatkannya. Kedua, karena yang ditanya adalah pendekatan, $x$ boleh datang dari kiri saja atau kanan saja — dan bila kedua arah memberi tujuan berbeda, tidak ada satu tujuan yang bisa disebut "limitnya", sama seperti koridor yang bercabang ke dua lantai berbeda. Ketiga, bentuk $\frac{0}{0}$ bukan jawaban: ia tanda bahwa substitusi langsung menemui lubang, dan pekerjaan aljabar (memfaktorkan, mengali sekawan) adalah cara melihat ke arah mana jalan itu sebenarnya menuju dengan menghapus faktor penyebab lubangnya.
+
+Satu catatan jujur tentang sumber: berkas sumber Bab 3 (`materi 1.pdf` hlm. 19–28, 52–53, 68, 75) tersimpan sebagai gambar tanpa lapisan teks yang terbaca mesin dan berkas induknya tidak ada di repo, sehingga isi halaman ini disusun mengikuti peta silabus Kalkulus untuk subbab 3.1 dengan contoh-contoh adaptasi yang diverifikasi skrip. Satu pengecualian terverifikasi penuh: pola limit fungsi sepotong pada Contoh 3 meniru pola soal UTS asli Kalkulus I Statistika no. 2, yang berkasnya terbaca teks secara utuh.
+
+## Definisi formal
+
+<Definisi judul="Limit dan limit satu sisi">
+
+Kita menulis $\lim_{x \to a} f(x) = L$ jika nilai $f(x)$ dapat dibuat sedekat mungkin ke $L$ dengan mengambil $x$ cukup dekat ke $a$, dari kedua sisi, dengan $x \ne a$. Secara formal ($\varepsilon$–$\delta$): untuk setiap $\varepsilon > 0$ ada $\delta > 0$ sehingga
+
+$$
+0 < |x - a| < \delta \ \Longrightarrow\ |f(x) - L| < \varepsilon.
+$$
+
+**Limit kiri** $\lim_{x \to a^-} f(x)$ hanya memakai pendekatan $x < a$; **limit kanan** $\lim_{x \to a^+} f(x)$ hanya memakai $x > a$. Limit dua sisi ada jika dan hanya jika kedua limit satu sisi ada dan sama.
+
+</Definisi>
+
+Bedah definisi $\varepsilon$–$\delta$ ini lambang demi lambang, karena ia adalah definisi paling ditakuti di kalkulus dan sebenarnya hanya permainan tantangan dua langkah. Baca sebagai dialog: **penantang** memberi toleransi keluaran $\varepsilon > 0$ sekecil apa pun ("buat $f(x)$ dalam jarak $\varepsilon$ dari $L$!"), dan **kamu** harus menjawab dengan radius masukan $\delta > 0$ ("ambil $x$ dalam jarak $\delta$ dari $a$, jaminanku berlaku"). Tiga detail penting: syaratnya $0 < |x - a|$, dan angka $0 <$ itu bukan hiasan — ia mengecualikan $x = a$ itu sendiri, mengabadikan gagasan bahwa nilai di titik tidak ikut dinilai. Implikasinya satu arah: kedekatan $x$ yang **menjamin** kedekatan $f(x)$; definisi tidak berkata apa-apa tentang $x$ yang jauh. Dan urutan kuantifiernya tidak boleh ditukar: $\forall \varepsilon \, \exists \delta$ berarti $\delta$ boleh bergantung pada $\varepsilon$ (toleransi lebih kecil biasanya menuntut radius lebih kecil) — menukar urutannya akan menuntut satu $\delta$ yang bekerja untuk semua $\varepsilon$ sekaligus, klaim yang jauh lebih kuat dan umumnya salah.
+
+Kenapa limit satu sisi perlu ada sebagai konsep terpisah? Karena banyak fungsi berperilaku berbeda di dua sisi titik: fungsi sepotong berganti rumus tepat di sana, $\frac{1}{x}$ meledak ke arah berlawanan, dan $\sqrt{x}$ bahkan tidak hidup di sisi kiri 0. Teorema keberadaan di kotak definisi adalah jembatan antara keduanya: limit dua sisi bukan konsep ketiga yang baru, melainkan kesepakatan kedua limit satu sisi.
+
+<KamusSimbol judul="Simbol pada halaman ini">
+
+| Simbol | Arti | Contoh |
+|---|---|---|
+| $\lim_{x \to a} f(x) = L$ | nilai pendekatan $f$ saat $x$ menuju $a$ | $\lim_{x \to 2} \frac{x^2 - 4}{x - 2} = 4$ |
+| $x \to a^-$, $x \to a^+$ | pendekatan dari kiri, dari kanan | $\lim_{x \to 0^+} \frac{1}{x} = +\infty$ |
+| $\varepsilon, \delta$ | toleransi keluaran, radius masukan pada definisi formal | $\delta$ dipilih setelah $\varepsilon$ diberikan |
+| $\frac{0}{0}$ | bentuk tak tentu: substitusi menemui lubang, bukan jawaban | diselesaikan dengan faktorisasi atau sekawan |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Hukum limit dan teknik bentuk tak tentu">
+
+Jika $\lim_{x \to a} f(x)$ dan $\lim_{x \to a} g(x)$ ada, maka limit jumlah, selisih, hasil kali, dan pangkat adalah jumlah, selisih, hasil kali, dan pangkat limitnya; limit hasil bagi adalah hasil bagi limitnya **asalkan limit penyebut tidak nol**. Untuk polinomial dan fungsi rasional yang penyebutnya tidak nol di $a$, limit diperoleh dengan substitusi langsung.
+
+Teknik bentuk $\frac{0}{0}$:
+
+- **Faktorisasi:** faktorkan pembilang dan penyebut, coret faktor bersama $(x - a)$ — sah karena limit tidak menilai titik $x = a$ itu sendiri — lalu substitusikan.
+- **Sekawan:** untuk selisih akar, kalikan pembilang dan penyebut dengan sekawan $\sqrt{u} + v$ dan pakai $(\sqrt{u} - v)(\sqrt{u} + v) = u - v^2$.
+- **Teorema Apit:** jika $g(x) \le f(x) \le h(x)$ di sekitar $a$ dan kedua pengapit berlimit sama $L$, maka $f$ berlimit $L$.
+
+</Rumus>
+
+Bedah kenapa pencoretan faktor pada teknik faktorisasi **sah** di sini padahal membagi dengan $(x - a)$ biasanya berbahaya. Di subbab 1.4 kita melarang membagi pertidaksamaan dengan peubah yang tandanya tak diketahui — konteksnya pertidaksamaan. Di sini konteksnya limit: selama perjalanan pendekatan, $x \ne a$ selalu (itulah arti $0 < |x - a|$), jadi $(x - 2)$ tidak pernah nol selama yang kita pedulikan, dan mencoretnya tidak mengubah nilai fungsi di **setiap titik yang dinilai limit**. Fungsi hasil coretan berbeda dari fungsi asal hanya di satu titik $x = a$ — tepat titik yang tidak dilihat limit. Untuk sekawan, bedah arahnya: kita mengalikan dengan $\frac{\text{sekawan}}{\text{sekawan}} = 1$, jadi nilai ekspresi tidak berubah di titik mana pun; yang berubah hanyalah bentuknya — akar yang menyebabkan $0/0$ lenyap dari pembilang karena selisih kuadrat. Terakhir, syarat "limit penyebut tidak nol" pada hukum hasil bagi adalah penjaga yang sama seperti syarat penyebut di mana-mana: bila limit penyebut nol, hukum itu tidak berlaku dan soalmu berpindah kategori menjadi bentuk tak tentu atau limit tak hingga — jangan paksakan.
+
+<Gambar
+  src="/images/kalkulus/limit-lubang-pendekatan.png"
+  alt="Grafik fungsi (x kuadrat kurang 4) per (x kurang 2) berupa garis dengan lubang lingkaran kosong di titik (2, 4), berlabel f(2) tak terdefinisi tetapi limitnya 4"
+  width={1680}
+  height={735}
+  caption="Fungsi Contoh 1: garis x + 2 dengan satu lubang di x = 2. Limitnya 4 meskipun f(2) tidak ada — limit menilai pendekatan, bukan titik."
+/>
+
+<Gambar
+  src="/images/kalkulus/limit-satu-sisi.png"
+  alt="Grafik fungsi sepotong dengan cabang kiri menuju nilai 2 di x sama dengan 1 (lingkaran kosong) dan cabang kanan mulai dari nilai 5 (titik penuh): limit kiri 2, limit kanan 5"
+  width={1680}
+  height={735}
+  caption="Fungsi Contoh 3: limit kiri 2 dan limit kanan 5 tidak sepakat, jadi limit dua sisi di x = 1 tidak ada."
+/>
+
+## Prosedur langkah demi langkah
+
+**Prosedur mengevaluasi limit.**
+
+1. **Substitusi langsung dulu.** Jika hasilnya bilangan terdefinisi dan bukan bentuk tak tentu, selesai — hukum limit menjaminnya untuk fungsi yang kontinu (Bab 3.3 akan menamai sifat ini).
+2. Jika hasilnya $\frac{0}{0}$, kenali penyebabnya: faktor bersama → faktorkan dan coret; selisih akar → kalikan sekawan; keduanya gagal → cari pengapit untuk Teorema Apit.
+3. Setelah bentuk berubah, substitusikan lagi. Setiap transformasi harus sah untuk $x \ne a$ — itulah satu-satunya wilayah yang dinilai limit.
+4. Untuk fungsi sepotong di titik sambungan: hitung limit kiri dengan rumus cabang kiri dan limit kanan dengan rumus cabang kanan, lalu bandingkan. Nilai fungsi di titik sambungan tidak ikut menentukan limit.
+
+**Prosedur membaca $\varepsilon$–$\delta$ secara praktis.** Di mata kuliah ini kamu jarang diminta membuktikan limit dengan $\varepsilon$–$\delta$ dari nol, tetapi kamu wajib bisa membacanya: diberikan $\varepsilon$, temukan (atau yakini adanya) $\delta$; untuk fungsi linear $f(x) = mx + b$ jawabannya selalu berbentuk $\delta = \varepsilon/|m|$, karena $|f(x) - L| = |m| \cdot |x - a|$ — kemiringan adalah faktor pengali jarak, dan $\delta$ adalah toleransi keluaran dibagi faktor itu.
+
+## Contoh soal
+
+<Contoh id="ex-kal-03-01-001" tingkat="mudah" hasil="4">
+
+**Ide/Strategi.** Substitusi langsung memberi $\frac{0}{0}$ — tanda lubang, bukan jawaban. Karena pembilang adalah selisih kuadrat, faktorkan, coret faktor penyebab lubangnya, lalu substitusikan ke bentuk yang sudah bersih.
+
+**Diketahui.** Limit $\lim_{x \to 2} \dfrac{x^2 - 4}{x - 2}$.
+
+**Ditanya.** Nilai limitnya.
+
+**Langkah 1.** Coba substitusi: $\frac{2^2 - 4}{2 - 2} = \frac{0}{0}$, bentuk tak tentu. Fungsi tidak terdefinisi di 2, tetapi limitnya masih mungkin ada.
+
+**Langkah 2.** Faktorkan pembilang: $x^2 - 4 = (x - 2)(x + 2)$. Untuk semua $x \ne 2$ (satu-satunya wilayah yang dinilai limit), coret $(x - 2)$: ekspresi sama dengan $x + 2$.
+
+**Langkah 3.** Substitusikan ke bentuk bersih: $2 + 2 = 4$.
+
+$$
+\begin{aligned}
+\lim_{x \to 2} \frac{x^2 - 4}{x - 2} &= \boxed{4} &&\text{(faktorisasi menghapus lubang)}.
+\end{aligned}
+$$
+
+**Cek.** Tabel pendekatan: di $x = 1{,}9$ nilainya $3{,}9$; di $x = 2{,}1$ nilainya $4{,}1$ — kedua sisi merayap ke 4, persis seperti grafik berlubang di halaman ini.
+
+</Contoh>
+
+<Contoh id="ex-kal-03-01-002" tingkat="sedang" hasil="0.25">
+
+**Ide/Strategi.** Substitusi memberi $\frac{0}{0}$ lagi, tetapi kali ini penyebabnya selisih akar yang tidak bisa difaktorkan. Senjatanya adalah sekawan: kalikan dengan $\frac{\sqrt{x + 4} + 2}{\sqrt{x + 4} + 2}$ agar akar di pembilang lenyap lewat selisih kuadrat.
+
+**Diketahui.** Limit $\lim_{x \to 0} \dfrac{\sqrt{x + 4} - 2}{x}$.
+
+**Ditanya.** Nilai limitnya.
+
+**Langkah 1.** Substitusi: $\frac{\sqrt{4} - 2}{0} = \frac{0}{0}$. Bentuk tak tentu dengan akar — kandidat sekawan.
+
+**Langkah 2.** Kalikan pembilang dan penyebut dengan sekawan $\sqrt{x + 4} + 2$. Pembilang menjadi $(\sqrt{x + 4})^2 - 2^2 = (x + 4) - 4 = x$.
+
+**Langkah 3.** Ekspresi kini $\dfrac{x}{x(\sqrt{x + 4} + 2)}$; untuk $x \ne 0$ coret $x$, tersisa $\dfrac{1}{\sqrt{x + 4} + 2}$.
+
+**Langkah 4.** Substitusikan $x = 0$: $\dfrac{1}{\sqrt{4} + 2} = \dfrac{1}{4}$.
+
+$$
+\begin{aligned}
+\lim_{x \to 0} \frac{\sqrt{x + 4} - 2}{x} &= \boxed{0.25} &&\text{(sekawan; } \tfrac{1}{4} = 0{,}25\text{)}.
+\end{aligned}
+$$
+
+**Cek.** Numerik: di $x = 0{,}01$, nilainya $\frac{\sqrt{4{,}01} - 2}{0{,}01} \approx \frac{0{,}0025}{0{,}01} = 0{,}2498$ — merayap ke $0{,}25$ seperti diramalkan.
+
+</Contoh>
+
+<Contoh id="ex-kal-03-01-003" tingkat="ujian" hasil="2, 5">
+
+**Ide/Strategi.** Ini pola soal UTS asli no. 2: fungsi sepotong di titik sambungan. Limit dua sisi hanya ada bila kedua arah sepakat, jadi hitung limit kiri dengan cabang kiri dan limit kanan dengan cabang kanan secara terpisah — nilai fungsi di titik sambungan tidak ikut voting.
+
+**Diketahui.** Fungsi
+
+$$
+g(x) = \begin{cases} \dfrac{x^2 - 1}{x - 1}, & x < 1, \\ 3x + 2, & x \ge 1. \end{cases}
+$$
+
+**Ditanya.** Limit kiri, limit kanan, dan apakah $\lim_{x \to 1} g(x)$ ada.
+
+**Langkah 1.** Limit kiri memakai cabang kiri. Untuk $x < 1$: $\frac{x^2 - 1}{x - 1} = \frac{(x - 1)(x + 1)}{x - 1} = x + 1$ (coret sah karena $x \ne 1$ di wilayah pendekatan), jadi limit kirinya $1 + 1 = 2$.
+
+**Langkah 2.** Limit kanan memakai cabang kanan yang polinomial: substitusi langsung memberi $3(1) + 2 = 5$.
+
+**Langkah 3.** $2 \ne 5$: kedua arah tidak sepakat, jadi limit dua sisi **tidak ada**, meskipun $g(1) = 5$ terdefinisi baik-baik saja.
+
+$$
+\begin{aligned}
+\left(\lim_{x \to 1^-} g(x), \lim_{x \to 1^+} g(x)\right) &= \boxed{2, 5} &&\text{(tidak sama: limit dua sisi tidak ada)}.
+\end{aligned}
+$$
+
+**Cek.** Gambar fungsi sepotong di halaman ini menunjukkan lompatan persis di $x = 1$: cabang kiri merayap ke ketinggian 2, cabang kanan mulai di ketinggian 5.
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+- **Menjawab $\frac{0}{0} = 0$, $1$, atau "tidak ada" secara refleks.** $\frac{0}{0}$ adalah bentuk **tak tentu**: ia berarti substitusi langsung gagal memberi informasi, dan nilai sebenarnya bisa berapa saja (Contoh 1 memberi 4, Contoh 2 memberi $\frac{1}{4}$) tergantung fungsi yang melahirkannya. Pekerjaan aljabarlah yang memutuskan.
+- **Menyamakan limit dengan nilai fungsi.** $f(a)$ tidak menentukan $\lim_{x \to a} f(x)$ dan sebaliknya. Fungsi berlubang mempunyai limit tanpa nilai; fungsi sepotong bisa mempunyai nilai tanpa limit (Contoh 3).
+- **Menghitung limit sepotong hanya dari satu cabang.** Di titik sambungan selalu hitung kedua sisi. Satu sisi saja tidak pernah cukup untuk menyimpulkan limit dua sisi.
+- **Mencoret faktor $(x - a)$ lalu mengira fungsi berubah di mana-mana.** Pencoretan sah untuk limit karena wilayah $x \ne a$ yang dinilai; tetapi fungsi aslinya tetap tidak terdefinisi di $a$. Membedakan "sama di wilayah pendekatan" dari "sama di semua titik" adalah inti teknik ini.
+- **Menukar urutan kuantifier $\varepsilon$–$\delta$.** $\delta$ dipilih **setelah** $\varepsilon$ diberikan dan boleh bergantung padanya. Menuntut satu $\delta$ untuk semua $\varepsilon$ adalah klaim berbeda yang umumnya salah.
+
+</KesalahanUmum>
+
+## Ringkasan
+
+- Limit menilai pendekatan, bukan titik: $0 < |x - a|$ dalam definisi formal mengabadikan pengecualian $x = a$ itu sendiri.
+- Limit dua sisi ada iff limit kiri dan kanan ada dan sama; fungsi sepotong selalu diperiksa dari kedua cabang di titik sambungannya.
+- Hukum limit membenarkan substitusi langsung untuk fungsi yang berperilaku baik; bentuk $\frac{0}{0}$ ditangani dengan faktorisasi, sekawan, atau Teorema Apit — tidak pernah dengan menebak.
+- Definisi $\varepsilon$–$\delta$ adalah dialog tantangan: penantang memberi toleransi keluaran $\varepsilon$, kamu menjawab radius masukan $\delta$ yang menjaminnya.
+
+## Latihan
+
+Kerjakan soal-soal berikut dari bank soal subbab ini. Selalu mulai dengan substitusi langsung dan namai bentuk yang kamu temui sebelum memilih teknik.
+
+<Latihan bab="03-limit-dan-kekontinuan" subbab="definisi-limit-dan-teknik-aljabar" />

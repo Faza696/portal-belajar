@@ -74,6 +74,13 @@ def build_results():
     results["kal-06-01-005"] = fmt(F6.subs(x, 2))
     details.append(f"soal005: F={F6}, F(2)={results['kal-06-01-005']}")
 
+    # kal-06-01-007 (PG baru Batch 6, gaya latihan substitusi WA 25 Nov):
+    # integral 0..1 2x*sqrt(x^2+1) dx = (2/3)(2 sqrt(2) - 1).
+    val7 = sp.integrate(2 * x * sp.sqrt(x**2 + 1), (x, 0, 1))
+    assert sp.simplify(val7 - sp.Rational(2, 3) * (2 * sp.sqrt(2) - 1)) == 0
+    results["kal-06-01-007"] = fmt(val7)
+    details.append(f"soal007: integral 0..1 2x sqrt(x^2+1) = {results['kal-06-01-007']}")
+
     # Extra prose checks used in the MDX (rules stated in the lesson).
     assert check_antiderivative(sp.sin(x), sp.cos(x))
     assert check_antiderivative(-sp.cos(x), sp.sin(x))

@@ -1,0 +1,182 @@
+---
+title: "Eksponensial Natural dan Limit Bentuk e"
+description: "Bilangan e didefinisikan sebagai bilangan yang logaritma naturalnya satu, fungsi eksponensial natural sebagai invers ln dengan turunan dirinya sendiri, dan limit bentuk e satu pangkat tak tentu yang nilainya e pangkat suatu konstanta, sesuai janji topik UAS."
+matkul: kalkulus
+bab: 8
+urutan: 3
+gratis: false
+ujian: uas
+sumber:
+  - "materi 2.pdf hlm. 28–32"
+prasyarat: ["logaritma-natural"]
+estimasi_menit: 55
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Mendefinisikan bilangan $e$ sebagai bilangan yang memenuhi $\ln e = 1$ dan fungsi $e^x$ sebagai invers $\ln x$, lengkap dengan domain dan range yang bertukar.
+- Menurunkan dan mengintegralkan $e^{u(x)}$ dengan aturan rantai: turunannya $e^{u} \cdot u'$, dan menjelaskan mengapa $e^x$ adalah satu-satunya fungsi (selain fungsi nol) yang sama dengan turunannya sendiri.
+- Mengenali dan menyelesaikan **limit bentuk $e$**: bentuk tak tentu $1^{\infty}$ seperti $\lim_{x \to \infty} \left(1 + \frac{k}{x}\right)^x = e^k$ dan $\lim_{x \to 0} (1 + x)^{1/x} = e$, dengan mengambil logaritma natural pada limitnya.
+- Menjelaskan mengapa bentuk $1^{\infty}$ tidak bernilai 1: basis dan pangkatnya bertarung, dan $e$ adalah hasil keseimbangannya.
+
+## Prasyarat
+
+Subbab 8.2 (definisi dan sifat $\ln$) dan 8.1 (teorema turunan invers — turunan $\exp$ diperoleh darinya dalam satu langkah).
+
+## Gambaran dan intuisi
+
+Setelah $\ln$ dibangun dari integral, eksponensial natural tidak perlu didefinisikan dari nol: ia adalah **inversnya**. Bilangan $e$ sendiri didefinisikan sebagai jawaban pertanyaan "bilangan apa yang logaritmanya 1?" — keberadaannya dijamin karena $\ln$ kontinu, bernilai 0 di 1, dan tumbuh melewati 1 (misalnya $\ln 4 = 2\ln 2 \approx 1{,}386 > 1$), jadi Teorema Nilai Pertengahan menempatkan $e$ di antara 1 dan 4. Fungsi $e^x$ kemudian mewarisi sifat-sifat $\ln$ yang dibalik: hasil kali menjadi jumlah pada $\ln$ berbalik menjadi jumlah menjadi hasil kali pada $\exp$, dan kemiringan $\frac{1}{x}$ pada $\ln$ berbalik menjadi kemiringan yang sama dengan nilai fungsinya pada $\exp$.
+
+Bagian kedua halaman ini adalah topik yang dijanjikan daftar topik UAS tetapi sebelumnya hilang dari portal: **limit bentuk $e$**. Bentuk seperti $\left(1 + \frac{1}{x}\right)^x$ saat $x \to \infty$ terlihat seperti $1^{\infty}$, dan intuisi yang salah berbisik "satu pangkat apa pun adalah satu". Kenyataannya basisnya tidak pernah benar-benar 1 — ia selalu sedikit di atas 1, dan kelebihan kecil itu, dipangkatkan sangat banyak kali, terakumulasi menjadi faktor hingga $e \approx 2{,}7183$. Teknik menyelesaikannya adalah ciri khas Bab 8: ambil $\ln$ pada limitnya (mengubah pangkat menjadi hasil kali), selesaikan limit yang lebih jinak itu, lalu eksponensiasikan kembali.
+
+Satu catatan jujur tentang sumber: halaman ini adalah hasil pemecahan Bab 8 sesuai Master Plan; limit bentuk $e$ ditambahkan di sini karena daftar topik UAS di `curriculum.ts` menjanjikannya sementara versi lama halaman Bab 8 tidak memuatnya sama sekali. Berkas sumbernya (`materi 2.pdf` hlm. 28–32) tersimpan sebagai gambar tanpa lapisan teks terbaca mesin, sehingga isi halaman mengikuti peta silabus dengan contoh adaptasi terverifikasi skrip, bukan salinan soal dosen.
+
+## Definisi formal
+
+<Definisi judul="Bilangan e dan fungsi eksponensial natural">
+
+Bilangan $e$ adalah bilangan real tunggal dengan $\ln e = 1$ (kira-kira $2{,}71828$). Fungsi eksponensial natural $\exp(x) = e^x$ adalah invers $\ln$: $e^{\ln x} = x$ untuk $x > 0$ dan $\ln(e^x) = x$ untuk semua $x$ real. Domainnya semua bilangan real, rangenya $(0, \infty)$.
+
+</Definisi>
+
+Bedah definisi ini sebagai definisi berantai yang sah, bukan lingkaran: $\ln$ sudah didefinisikan utuh dari integral di 8.2 tanpa menyebut $e$; $e$ kemudian **ditemukan** sebagai nilai khusus fungsi itu; dan $e^x$ untuk $x$ irasional didefinisikan sebagai inversnya — bukan sebagai "perkalian berulang", yang memang tidak bermakna untuk pangkat irasional. Turunan $e^x$ sekarang jatuh dari teorema turunan invers subbab 8.1: invers dari fungsi berturunan $\frac{1}{x}$ mempunyai turunan $\frac{1}{1/y} = y$ di titik cerminnya — dengan kata lain $\frac{d}{dx} e^x = e^x$. Fungsi yang sama dengan turunannya sendiri ini adalah alasan $e$ muncul di seluruh ilmu terapan: laju pertumbuhan yang sebanding dengan ukuran saat ini adalah definisi pertumbuhan eksponensial.
+
+<KamusSimbol judul="Simbol pada halaman ini">
+
+| Simbol | Arti | Contoh |
+|---|---|---|
+| $e$ | bilangan dengan $\ln e = 1$; $\approx 2{,}71828$ | basis logaritma dan eksponensial natural |
+| $e^x$, $\exp(x)$ | invers $\ln x$ | $e^0 = 1$, $e^1 = e$ |
+| bentuk $1^{\infty}$ | bentuk tak tentu: basis menuju 1, pangkat menuju tak hingga | $\left(1 + \frac{1}{x}\right)^x \to e$, bukan 1 |
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Turunan eksponensial dan limit bentuk e">
+
+- $\dfrac{d}{dx} e^{u(x)} = e^{u(x)} \cdot u'(x)$ dan $\int e^x\,dx = e^x + C$.
+- Limit induk: $\displaystyle \lim_{x \to \infty} \left(1 + \frac{1}{x}\right)^x = e$ dan $\displaystyle \lim_{x \to 0} (1 + x)^{1/x} = e$.
+- Bentuk umum: $\displaystyle \lim_{x \to \infty} \left(1 + \frac{k}{x}\right)^x = e^k$ untuk konstanta $k$ berapa pun.
+
+</Rumus>
+
+Bedah teknik menyelesaikan limit bentuk $e$, karena ia adalah prosedur tiga langkah yang akan dipakai berulang. Misalkan $L = \lim \left(1 + \frac{k}{x}\right)^x$. **Langkah 1:** ambil logaritma: $\ln L = \lim x \ln\left(1 + \frac{k}{x}\right)$ — pangkat turun menjadi faktor, dan bentuk tak tentunya berubah dari $1^{\infty}$ menjadi $\infty \cdot 0$. **Langkah 2:** tulis ulang sebagai pecahan $\frac{\ln\left(1 + \frac{k}{x}\right)}{1/x}$ dan terapkan L'Hôpital (atau kenali turunan $\ln$ di 1): limitnya $k$. **Langkah 3:** eksponensiasikan kembali: $L = e^k$. Untuk $k = 2$ hasilnya $e^2 \approx 7{,}3891$ — perhatikan bahwa basis $1 + \frac{2}{x}$ yang "sedikit lebih besar" menghasilkan akumulasi yang jauh lebih besar daripada $k = 1$; tarik-menarik antara basis dan pangkat tidak linear, ia eksponensial, dan itulah seluruh pelajaran bentuk tak tentu ini.
+
+<Gambar
+  src="/materi-berbayar/kalkulus/ln-dan-eksponensial.png"
+  alt="Grafik logaritma natural dan eksponensial natural yang saling mencerminkan terhadap garis y sama dengan x"
+  width={1680}
+  height={735}
+  caption="ln dan exp sebagai pasangan invers: cerminan terhadap y = x, dengan e sebagai titik tempat ln bernilai 1."
+/>
+
+<Gambar
+  src="/images/kalkulus/eksponensial-limit-e.png"
+  alt="Grafik fungsi (1 + x) pangkat 1/x yang menurun merayap menuju garis putus-putus di ketinggian e kira-kira 2,7183 saat x menuju nol"
+  width={1680}
+  height={735}
+  caption="Contoh 2: (1 + x) pangkat 1/x menuju e saat x menuju 0 — bukan menuju 1, karena basisnya tidak pernah tepat 1."
+/>
+
+## Prosedur langkah demi langkah
+
+**Prosedur limit bentuk $e$.** (1) Kenali bentuknya: basis menuju 1, pangkat menuju $\pm\infty$. (2) Samakan dengan pola induk dengan substitusi atau penataan ulang pangkat — misalnya $\left(1 + \frac{2}{x}\right)^x$ adalah pola induk dengan $k = 2$. (3) Bila pola tidak langsung cocok, pakai jalur umum: ambil $\ln$, selesaikan limit hasil kali/pecahannya (sering dengan L'Hôpital dari subbab 5.1), lalu eksponensiasikan. (4) Periksa kewarasan: hasil harus positif dan lebih besar dari 1 bila basis di atas 1.
+
+## Contoh soal
+
+<Contoh id="ex-kal-08-03-001" tingkat="mudah" hasil="3">
+
+**Ide/Strategi.** Turunan eksponensial berkomposisi meniru dirinya sendiri dikali turunan isinya: tulis ulang $e^{3x}$ apa adanya, kalikan dengan turunan pangkatnya, dan evaluasi — di titik nol faktor eksponensialnya menjadi 1 sehingga jawabannya murni turunan isi.
+
+**Diketahui.** $f(x) = e^{3x}$.
+
+**Ditanya.** Nilai $f'(0)$.
+
+**Langkah 1.** Aturan rantai: $f'(x) = e^{3x} \cdot (3x)' = 3 e^{3x}$.
+
+**Langkah 2.** Evaluasi di 0: $f'(0) = 3 e^0 = 3 \cdot 1 = 3$.
+
+$$
+\begin{aligned}
+f'(0) &= \boxed{3} &&\text{(} e^{3x} \text{ meniru diri, dikali turunan isi 3)}.
+\end{aligned}
+$$
+
+**Cek.** Di titik lain, misalnya $x = 1$, rumus yang sama memberi $3e \approx 8{,}15$ — kemiringan tumbuh sebanding dengan nilai fungsinya, tanda tangan fungsi eksponensial.
+
+</Contoh>
+
+<Contoh id="ex-kal-08-03-002" tingkat="sedang" hasil="2.7183">
+
+**Ide/Strategi.** Ini limit induk bentuk $e$ itu sendiri. Jangan mengganti basis dengan 1 — pangkatnya tak hingga dan basisnya tidak pernah tepat 1. Ambil logaritma natural untuk menurunkan pangkatnya, kenali hasilnya sebagai turunan $\ln$ di titik 1, lalu eksponensiasikan kembali.
+
+**Diketahui.** Limit $L = \lim_{x \to 0} (1 + x)^{1/x}$.
+
+**Ditanya.** Nilainya sampai 4 angka desimal.
+
+**Langkah 1.** Ambil $\ln$: $\ln L = \lim_{x \to 0} \frac{\ln(1 + x)}{x}$.
+
+**Langkah 2.** Pecahan ini adalah bentuk turunan $\ln$ di 1 yang menyamar: $\lim_{x \to 0} \frac{\ln(1 + x) - \ln 1}{x} = \frac{d}{dt}\ln t$ di $t = 1$, yaitu $\frac{1}{1} = 1$. (L'Hôpital memberi hasil yang sama.)
+
+**Langkah 3.** Jadi $\ln L = 1$, sehingga $L = e^1 = e \approx 2{,}7183$.
+
+$$
+\begin{aligned}
+\lim_{x \to 0} (1 + x)^{1/x} &\approx \boxed{2.7183} &&\text{(} = e \text{, limit induk bentuk } e \text{)}.
+\end{aligned}
+$$
+
+**Cek.** Numerik kasar: di $x = 0{,}001$, $(1{,}001)^{1000} \approx 2{,}7169$ — sudah merayap ke $e$ dari bawah, persis seperti grafik di halaman ini, dan jauh dari 1.
+
+</Contoh>
+
+<Contoh id="ex-kal-08-03-003" tingkat="ujian" hasil="7.3891">
+
+**Ide/Strategi.** Kenali pola umumnya sebelum menghitung: basis $1 + \frac{k}{x}$ dengan pangkat $x$ adalah limit induk yang diskalakan, dan jawabannya $e^k$. Selesaikan lewat jalur logaritma untuk menunjukkan dari mana pangkat $k$ itu turun, bukan sekadar mengutip pola.
+
+**Diketahui.** Limit $L = \lim_{x \to \infty} \left(1 + \frac{2}{x}\right)^x$.
+
+**Ditanya.** Nilainya sampai 4 angka desimal.
+
+**Langkah 1.** Ambil $\ln$: $\ln L = \lim_{x \to \infty} x \ln\left(1 + \frac{2}{x}\right)$.
+
+**Langkah 2.** Tulis sebagai pecahan dan terapkan L'Hôpital terhadap peubah $x$: $\lim_{x \to \infty} \frac{\ln\left(1 + \frac{2}{x}\right)}{1/x}$. Turunan pembilang: $\frac{1}{1 + 2/x} \cdot \left(-\frac{2}{x^2}\right)$; turunan penyebut: $-\frac{1}{x^2}$. Hasil baginya: $\frac{2}{1 + 2/x} \to \frac{2}{1} = 2$.
+
+**Langkah 3.** Jadi $\ln L = 2$ dan $L = e^2 \approx 7{,}3891$.
+
+$$
+\begin{aligned}
+\lim_{x \to \infty} \left(1 + \frac{2}{x}\right)^x &\approx \boxed{7.3891} &&\text{(} = e^2 \text{, pola } e^k \text{ dengan } k = 2 \text{)}.
+\end{aligned}
+$$
+
+**Cek.** Bandingkan dengan $k = 1$ yang memberi $e \approx 2{,}72$: menggandakan kelebihan basis (dari $\frac{1}{x}$ menjadi $\frac{2}{x}$) menguadratkan hasilnya ($e \to e^2$), bukan menggandakannya — perilaku eksponensial yang menjadi ciri bentuk tak tentu ini. Skrip verifikasi mengonfirmasi limit simboliknya persis $e^2$.
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum>
+
+- **Menjawab 1 untuk bentuk $1^{\infty}$.** Bentuk itu tak tentu: basisnya menuju 1 tetapi tidak pernah 1, dan pangkat tak hingga mengakumulasi kelebihannya. $1^{\infty}$ dapat bernilai $e$, $e^2$, atau bilangan positif lain bergantung pola persisnya.
+- **Menurunkan $e^{u}$ menjadi $e^{u}$ saja.** Aturan rantai menuntut faktor $u'$: turunan $e^{3x}$ adalah $3e^{3x}$, bukan $e^{3x}$.
+- **Mengira $e$ didefinisikan sebagai limit lebih dulu baru $\ln$.** Di portal ini urutannya sebaliknya dan disengaja: $\ln$ dari integral, $e$ sebagai nilai khususnya, $\exp$ sebagai inversnya — sehingga tidak ada definisi yang melingkar.
+- **Lupa mengeksponensiasikan kembali pada limit bentuk $e$.** Jalur logaritma menghasilkan $\ln L$; jawaban soal adalah $L$ itu sendiri. Berhenti di $\ln L = 2$ berarti menjawab $2$ untuk limit yang benar $e^2 \approx 7{,}3891$.
+
+</KesalahanUmum>
+
+## Ringkasan
+
+- $e$ didefinisikan oleh $\ln e = 1$; $e^x$ adalah invers $\ln x$ dengan turunan dirinya sendiri, diperoleh dari teorema turunan invers.
+- Limit bentuk $e$: $1^{\infty}$ diselesaikan dengan mengambil $\ln$, dan pola induknya $\left(1 + \frac{k}{x}\right)^x \to e^k$.
+- Bentuk $1^{\infty}$ adalah pertarungan basis dan pangkat yang dimenangkan secara eksponensial — bukan 1.
+- Subbab berikutnya memperluas pasangan ini ke basis sembarang $a^x$ dan $\log_a x$, plus diferensiasi logaritmik.
+
+## Latihan
+
+Kerjakan soal-soal berikut dari bank soal subbab ini. Untuk setiap limit bentuk $e$, tulis nilai $k$ yang kamu kenali atau tunjukkan jalur logaritmanya secara eksplisit.
+
+<Latihan bab="08-fungsi-invers-dan-transenden" subbab="eksponensial-natural" />
