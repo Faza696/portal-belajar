@@ -1,10 +1,18 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState, type FormEvent } from 'react';
+import { Check } from 'lucide-react';
 import { getLearningTier, LEARNING_TIERS, parseNickname, XP_BY_SOURCE, type LeaderboardSnapshot } from '@/lib/learning-profile';
 import { syncLearning } from '@/lib/learning-client';
+import { AVATAR_CHANGE_EVENT, AVATAR_SRC, AVATAR_STORAGE_KEY, usePortalAvatar, type PortalAvatar } from './profile-avatar-button';
 import styles from './learning-profile.module.css';
+
+const AVATAR_CHOICES: { value: PortalAvatar; label: string }[] = [
+  { value: 'male', label: 'Cowok' },
+  { value: 'female', label: 'Cewek' },
+];
 
 export function LearningProfilePanel({ site, full = false }: { site: string; full?: boolean }) {
   const [board, setBoard] = useState<LeaderboardSnapshot | null>(null);
@@ -12,6 +20,7 @@ export function LearningProfilePanel({ site, full = false }: { site: string; ful
   const [notice, setNotice] = useState('');
   const [saving, setSaving] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const avatar = usePortalAvatar();
   useEffect(() => {
     let active = true;
     function refresh() {
@@ -38,36 +47,89 @@ export function LearningProfilePanel({ site, full = false }: { site: string; ful
     finally { setSaving(false); }
   }
 
+  function chooseAvatar(value: PortalAvatar) {
+    try { window.localStorage.setItem(AVATAR_STORAGE_KEY, value); } catch { /* penyimpanan tidak tersedia */ }
+    window.dispatchEvent(new Event(AVATAR_CHANGE_EVENT));
+  }
+
   const user = board?.profile;
   const xp = user?.xp ?? 0;
   const tier = getLearningTier(xp);
   const nextTier = LEARNING_TIERS.find(row => row.minimum > xp);
+  const progressPct = nextTier ? Math.min(100, Math.max(0, ((xp - tier.minimum) / (nextTier.minimum - tier.minimum)) * 100)) : 100;
+  const noticeKind = notice === 'Nama tersimpan.' ? 'success' : notice ? 'error' : undefined;
   return <section className={styles.panel} aria-label="Profil belajar">
-    <h2>{user?.nickname ?? 'Profil belajar'}</h2>
+    <div className={styles.profileHead}>
+      <Image
+        className={full ? styles.avatarLg : styles.avatarSm}
+        src={AVATAR_SRC[avatar]}
+        alt=""
+        width={full ? 72 : 44}
+        height={full ? 72 : 44}
+      />
+      <div className={styles.profileMeta}>
+        <h2>{user?.nickname ?? 'Profil belajar'}</h2>
+        {board && <div className={styles.summary}>
+          <span className={styles.badge}>{tier.label}</span>
+          <strong className={styles.xpTotal}>{xp} XP</strong>
+          {user?.rank ? <span className={styles.rankBadge}>Peringkat #{user.rank}</span> : null}
+        </div>}
+      </div>
+    </div>
     {board && <>
-      <div className={styles.summary}><span className={styles.badge}>{tier.label}</span><strong>{xp} XP</strong></div>
-      {nextTier ? <div>
-        <progress aria-label={'Progres menuju ' + nextTier.label} value={xp - tier.minimum} max={nextTier.minimum - tier.minimum} />
+      {nextTier ? <div className={styles.progressBlock}>
+        <div
+          className={styles.progressTrack}
+          role="progressbar"
+          aria-label={'Progres menuju ' + nextTier.label}
+          aria-valuemin={0}
+          aria-valuemax={nextTier.minimum - tier.minimum}
+          aria-valuenow={xp - tier.minimum}
+        >
+          <div className={styles.progressFill} style={{ width: progressPct + '%' }} />
+        </div>
         <p>{nextTier.minimum - xp} XP lagi menuju {nextTier.label}</p>
       </div> : <p>Level tertinggi tercapai.</p>}
       {user?.rank ? <strong>Peringkat #{user.rank} dari {board.total} siswa</strong> : <p>Daftarkan nama untuk masuk peringkat.</p>}
     </>}
-    <p role="status">{notice || (!board ? 'Memuat profil…' : '')}</p>
+    <p role="status" data-kind={noticeKind} className={styles.notice}>{notice || (!board ? 'Memuat profil…' : '')}</p>
     {!board && notice && <button onClick={() => setAttempt(value => value + 1)}>Coba lagi</button>}
     {!full ? <Link href="/leaderboard">Buka profil dan peringkat →</Link> : board && <>
+      <div className={styles.picker}>
+        <h3>Pilih Avatar</h3>
+        <div className={styles.pickerRow} role="group" aria-label="Pilih avatar">
+          {AVATAR_CHOICES.map(choice => {
+            const selected = avatar === choice.value;
+            return <button
+              key={choice.value}
+              type="button"
+              className={styles.pickBtn}
+              data-selected={selected}
+              aria-pressed={selected}
+              onClick={() => chooseAvatar(choice.value)}
+            >
+              <Image src={AVATAR_SRC[choice.value]} alt="" width={56} height={56} />
+              <span>{choice.label}</span>
+              {selected && <span className={styles.pickCheck} aria-hidden="true"><Check size={13} strokeWidth={3.5} /></span>}
+            </button>;
+          })}
+        </div>
+      </div>
       <form onSubmit={save}>
         <label htmlFor="student-name">{user?.nickname ? 'Ganti nama' : 'Nama di papan peringkat'}</label>
-        <div><input id="student-name" autoComplete="nickname" required maxLength={24} value={name} onChange={e => setName(e.target.value)} />
+        <div className={styles.nameRow}><input id="student-name" autoComplete="nickname" required maxLength={24} value={name} onChange={e => setName(e.target.value)} />
         <button disabled={saving}>{saving ? 'Menyimpan…' : 'Simpan nama'}</button></div>
       </form>
       <p>Setiap materi yang kamu tandai selesai bernilai {XP_BY_SOURCE.read} XP. Setiap soal yang kamu jawab benar bernilai {XP_BY_SOURCE.correct} XP. Masing-masing dihitung sekali.</p>
       <h2>Peringkat keseluruhan</h2>
       {board.mode === 'demo' && <p>Mode demo. Baris bertanda “Contoh” memakai data simulasi.</p>}
       <div className={styles.scroll} tabIndex={0} role="region" aria-label="Tabel peringkat">
-        <table><thead><tr><th>Peringkat</th><th>Nama</th><th>Level</th><th>XP</th></tr></thead>
-        <tbody>{board.entries.map((row, i) => <tr key={i} data-own={row.isYou}><td>#{row.rank}</td>
-          <th scope="row">{row.nickname}{row.isYou && ' (Kamu)'}{row.isDemo && ' (Contoh)'}</th>
-          <td><span className={styles.badge}>{getLearningTier(row.xp).label}</span></td><td>{row.xp}</td></tr>)}</tbody></table>
+        <table><thead><tr><th>Peringkat</th><th>Nama</th><th>Level</th><th className={styles.xpCell}>XP</th></tr></thead>
+        <tbody>{board.entries.map((row, i) => <tr key={i} data-own={row.isYou}><td>{row.rank <= 3
+          ? <span className={styles.medal} data-rank={row.rank} aria-label={'Peringkat ' + row.rank}>#{row.rank}</span>
+          : '#' + row.rank}</td>
+          <th scope="row">{row.nickname}{row.isYou && <span className={styles.youBadge}>Kamu</span>}{row.isDemo && ' (Contoh)'}</th>
+          <td><span className={styles.badge}>{getLearningTier(row.xp).label}</span></td><td className={styles.xpCell}>{row.xp}</td></tr>)}</tbody></table>
       </div>
       {board.entries.length === 0 && <p>Belum ada siswa terdaftar.</p>}
     </>}
