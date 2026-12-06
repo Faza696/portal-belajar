@@ -109,6 +109,12 @@ export function LearningProfilePanel({ site, full = false }: { site: string; ful
       {user?.rank ? <strong>Peringkat #{user.rank} dari {board.total} siswa</strong> : <p>Daftarkan nama untuk masuk peringkat.</p>}
     </>}
     <p role="status" data-kind={noticeKind} className={styles.notice}>{notice || (!board ? 'Memuat profil…' : '')}</p>
+    {!board && !notice && (
+      <div className={styles.loadingSkeleton} aria-hidden="true">
+        <span className={styles.skeletonBar} />
+        <span className={styles.skeletonBarShort} />
+      </div>
+    )}
     {!board && notice && <div className={styles.errorActions}>
       <button type="button" onClick={() => setAttempt(value => value + 1)}>Coba lagi</button>
       {!full && <Link className={styles.profileLink} href="/leaderboard">Buka profil dan peringkat →</Link>}
@@ -152,7 +158,13 @@ export function LearningProfilePanel({ site, full = false }: { site: string; ful
         <tbody>{board.entries.map((row, i) => <tr key={i} data-own={row.isYou}><td>{row.rank <= 3
           ? <span className={styles.medal} data-rank={row.rank} aria-label={'Peringkat ' + row.rank}>#{row.rank}</span>
           : '#' + row.rank}</td>
-          <th scope="row">{row.nickname}{row.isYou && <span className={styles.youBadge}>Kamu</span>}{row.isDemo && ' (Contoh)'}</th>
+          <th scope="row">
+            <span className={styles.nameCell}>
+              <span className={styles.nameText} title={row.nickname}>{row.nickname}</span>
+              {row.isYou && <span className={styles.youBadge}>Kamu</span>}
+              {row.isDemo && <span className={styles.demoTag}>Contoh</span>}
+            </span>
+          </th>
           <td><span className={styles.badge}>{getLearningTier(row.xp).label}</span></td><td className={styles.xpCell}>{row.xp}</td></tr>)}</tbody></table>
       </div>
       {board.entries.length === 0 && <p>Belum ada siswa terdaftar.</p>}

@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { BookOpen, Flame } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import { getUasChapters } from '@/config/curriculum';
 import { site } from '@/config/sites';
+import { HeaderNav } from './header-nav';
 import { ThemeButton } from './theme-button';
 import { ProfileAvatarButton } from './profile-avatar-button';
 
@@ -35,11 +36,7 @@ export function SiteHeader({ variant = 'app' }: { variant?: 'app' | 'landing' })
         <span className="brand-mark" aria-hidden><BookOpen size={18} /></span>
         <span>{site.name}</span>
       </Link>
-      <nav aria-label="Navigasi utama">
-        {hasUas && <Link className="nav-uas" href="/uas"><Flame size={15} aria-hidden /> Fokus UAS</Link>}
-        <Link href="/belajar">Belajar</Link>
-        <Link href="/latihan">Latihan</Link>
-      </nav>
+      <HeaderNav hasUas={hasUas} />
       <div className="head-actions">
         <ThemeButton />
         <span className="nav-divider" aria-hidden="true" />
