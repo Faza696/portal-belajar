@@ -6,7 +6,11 @@ import { site } from '@/config/sites';
 import { getQuestions } from '@/lib/questions';
 import styles from './practice.module.css';
 
-export const metadata = { title: 'Bank soal' };
+export const metadata = {
+  title: 'Bank soal',
+  description: 'Bank soal pilihan ganda dengan pembahasan langkah demi langkah untuk seluruh mata kuliah.',
+  openGraph: { title: 'Bank soal', description: 'Latihan soal dengan pembahasan langkah demi langkah untuk seluruh mata kuliah.' },
+};
 
 export default async function PracticeIndex() {
   const courses = await Promise.all(site.courses.map(async (course) => {

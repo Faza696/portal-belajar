@@ -551,3 +551,9 @@ Verifikasi lulus setelah suntingan akhir: `02_data-kategorik.py` (7/7 ID), `09_k
 - Optimasi server: `getMaterialSource`/`getAuthorizedMaterialSource` dideduplikasi per-request dengan `React.cache`; bank soal statis di-parse sekali per matkul di production (filter akses tetap per-request); indeks bab kurikulum diprakomputasi. Tidak ada data spesifik user yang di-cache lintas user.
 - Cleanup: variabel mati `logo` di `src/lib/server/email.ts` dan ekspor tak terpakai `isPaidLesson` di `src/lib/source.ts` dihapus; `tsc --noUnusedLocals --noUnusedParameters` bersih.
 - Verifikasi: `npm run lint` exit 0. Build satu-pass OOM di VM 6 GB (webpack dan Turbopack), tetapi build Turbopack dua tahap `compile` + `generate` dengan `NODE_OPTIONS=--max-old-space-size=3072` exit 0 untuk seluruh rute. Server produksi lokal: `/belajar`, `/latihan`, `/uas`, `/beli`, `/leaderboard` semuanya 200 dengan fallback skeleton ter-render. Cek visual browser 360/1280 tidak dilakukan (tidak ada Chrome di VM); skeleton memakai grid responsif dan warna netral transparan untuk light/dark.
+
+## 2026-12-06 — Audit struktur kode, performa, hydration & kesiapan produksi (branch audit/code-perf-prod)
+
+- Performa: store progres sidebar digabung menjadi satu listener/parse bersama (`useSyncExternalStore`); pembacaan prasyarat pelajaran dimemoisasi per pelajaran di production; tiga gambar beranda memakai `next/image` (hero `priority`).
+- SEO/produksi: `metadataBase` + Open Graph/Twitter di layout, deskripsi per halaman publik, `robots.ts` (memblokir `/admin`, `/api/`, `/masuk`, `/status`, `/materi-berbayar/`), `sitemap.ts` (rute publik + pelajaran gratis saja), `error.tsx`/`global-error.tsx`, dan `poweredByHeader: false`.
+- Verifikasi: `npm run lint` exit 0; build Turbopack mode compile untuk rute terdampak exit 0. Tidak ada temuan kritis hydration; pola `localStorage` yang ada sudah aman (state awal netral + `useEffect`).

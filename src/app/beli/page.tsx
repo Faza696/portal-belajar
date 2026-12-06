@@ -5,7 +5,11 @@ import { site, formatRupiah } from '@/config/sites';
 import { PageFrame } from '@/components/commerce/PageFrame';
 import { BuyForm } from '@/components/commerce/BuyForm';
 
-export const metadata: Metadata = { title: 'Beli akses' };
+export const metadata: Metadata = {
+  title: 'Beli akses',
+  description: 'Beli akses materi lengkap dan bank soal seluruh mata kuliah dengan pembayaran QRIS.',
+  openGraph: { title: 'Beli akses', description: 'Akses materi lengkap dan bank soal seluruh mata kuliah dengan pembayaran QRIS.' },
+};
 export const dynamic = 'force-dynamic';
 
 export default async function BuyPage() {

@@ -12,9 +12,18 @@ function extractPrerequisites(data: unknown): string[] | undefined {
   ))];
 }
 
+// Lesson files are static content, so the fallback file read is memoized per
+// lesson in production instead of hitting the disk on every request.
+const prerequisiteCache = new Map<string, string[]>();
+
 export async function getPrerequisiteSlugs(lessonPath: string, data: unknown): Promise<string[]> {
   const declared = extractPrerequisites(data);
   if (declared) return declared;
+
+  if (process.env.NODE_ENV === 'production') {
+    const cached = prerequisiteCache.get(lessonPath);
+    if (cached) return cached;
+  }
 
   // The collection schema currently strips prasyarat. Read the already visible lesson's source.
   const raw = await readFile(join(process.cwd(), 'content', SITE, lessonPath), 'utf8').catch(
@@ -23,7 +32,9 @@ export async function getPrerequisiteSlugs(lessonPath: string, data: unknown): P
       throw error;
     },
   );
-  return extractPrerequisites(frontmatter(raw).data) ?? [];
+  const slugs = extractPrerequisites(frontmatter(raw).data) ?? [];
+  if (process.env.NODE_ENV === 'production') prerequisiteCache.set(lessonPath, slugs);
+  return slugs;
 }
 
 const acronyms = /\b(?:anova|clt|fkt|obe|ols|spl|tdk|uas|uts|z)\b/g;

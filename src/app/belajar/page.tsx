@@ -9,7 +9,11 @@ import { getMaterialSource } from '@/lib/source';
 import { getQuestions } from '@/lib/questions';
 import styles from '../learning-workspace.module.css';
 
-export const metadata = { title: 'Dashboard belajar' };
+export const metadata = {
+  title: 'Dashboard belajar',
+  description: 'Dashboard belajar: progres bacaan, peta bab, dan jalur belajar seluruh mata kuliah.',
+  openGraph: { title: 'Dashboard belajar', description: 'Progres bacaan, peta bab, dan jalur belajar seluruh mata kuliah.' },
+};
 
 export default async function Dashboard() {
   const pages = (await getMaterialSource()).getPages();

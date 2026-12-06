@@ -6,7 +6,11 @@ import { UasNormalTool } from '@/components/uas/uas-normal-tool';
 import { normalPracticeCourse } from '@/config/sites';
 import styles from '../uas.module.css';
 
-export const metadata = { title: 'Latihan kurva normal dan Tabel Z' };
+export const metadata = {
+  title: 'Latihan kurva normal dan Tabel Z',
+  description: 'Latihan membaca kurva normal dan Tabel Z dengan pembahasan langkah demi langkah.',
+  openGraph: { title: 'Latihan kurva normal dan Tabel Z', description: 'Latihan membaca kurva normal dan Tabel Z dengan pembahasan langkah demi langkah.' },
+};
 
 export default function NormalPracticePage() {
   if (!normalPracticeCourse) notFound();

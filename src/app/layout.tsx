@@ -9,9 +9,25 @@ import './globals.css';
 import './portal.css';
 import 'katex/dist/katex.min.css';
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const description = 'Materi kuliah dan latihan dengan pembahasan langkah demi langkah.';
+
 export const metadata: Metadata = {
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: { default: site.name, template: `%s | ${site.name}` },
-  description: 'Materi kuliah dan latihan dengan pembahasan langkah demi langkah.',
+  description,
+  openGraph: {
+    type: 'website',
+    locale: 'id_ID',
+    siteName: site.name,
+    title: site.name,
+    description,
+  },
+  twitter: {
+    card: 'summary',
+    title: site.name,
+    description,
+  },
 };
 
 export default function Layout({ children }: { children: ReactNode }) {

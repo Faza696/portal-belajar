@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type * as PageTree from 'fumadocs-core/page-tree';
 import { BookOpen, CheckCircle2, ChevronDown, Flame, FolderOpen } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { SITE, site } from '@/config/sites';
 
 function normalizePath(url: string): string {
@@ -36,26 +36,59 @@ function parseChapterTitle(rawName: string): {
 }
 
 function useCompletedLessons(): ReadonlySet<string> {
-  const [done, setDone] = useState<ReadonlySet<string>>(() => new Set());
+  return useSyncExternalStore(subscribeCompleted, getCompletedSnapshot, getCompletedServerSnapshot);
+}
 
-  useEffect(() => {
-    const key = `bacaan:${SITE}`;
-    const load = () => {
-      try {
-        const parsed = JSON.parse(localStorage.getItem(key) ?? 'null') as { complete?: unknown } | null;
-        if (parsed && Array.isArray(parsed.complete)) {
-          setDone(new Set(parsed.complete.filter((v): v is string => typeof v === 'string')));
-        }
-      } catch {
-        // Ignore storage read issues.
-      }
-    };
-    load();
-    window.addEventListener('storage', load);
-    return () => window.removeEventListener('storage', load);
-  }, []);
+// One shared store for every sidebar item: a single storage listener and a
+// single JSON parse, instead of one listener + parse per rendered lesson.
+const emptyCompleted: ReadonlySet<string> = new Set();
+let completedSnapshot: ReadonlySet<string> = emptyCompleted;
+let completedRaw: string | null | undefined;
+const completedListeners = new Set<() => void>();
 
-  return done;
+function readCompletedSnapshot(): ReadonlySet<string> {
+  let raw: string | null = null;
+  try {
+    raw = localStorage.getItem(`bacaan:${SITE}`);
+  } catch {
+    return completedSnapshot;
+  }
+  if (raw === completedRaw) return completedSnapshot;
+  completedRaw = raw;
+  try {
+    const parsed = JSON.parse(raw ?? 'null') as { complete?: unknown } | null;
+    completedSnapshot = parsed && Array.isArray(parsed.complete)
+      ? new Set(parsed.complete.filter((v): v is string => typeof v === 'string'))
+      : emptyCompleted;
+  } catch {
+    completedSnapshot = emptyCompleted;
+  }
+  return completedSnapshot;
+}
+
+function subscribeCompleted(onChange: () => void): () => void {
+  if (completedListeners.size === 0) {
+    readCompletedSnapshot();
+    window.addEventListener('storage', notifyCompleted);
+  }
+  completedListeners.add(onChange);
+  return () => {
+    completedListeners.delete(onChange);
+    if (completedListeners.size === 0) window.removeEventListener('storage', notifyCompleted);
+  };
+}
+
+function notifyCompleted(): void {
+  readCompletedSnapshot();
+  for (const listener of completedListeners) listener();
+}
+
+function getCompletedSnapshot(): ReadonlySet<string> {
+  return readCompletedSnapshot();
+}
+
+function getCompletedServerSnapshot(): ReadonlySet<string> {
+  return emptyCompleted;
 }
 
 export function ReaderSidebarFolder({

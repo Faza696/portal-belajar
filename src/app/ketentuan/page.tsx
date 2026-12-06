@@ -3,7 +3,11 @@ import { PageFrame } from '@/components/commerce/PageFrame';
 import { site } from '@/config/sites';
 import styles from '@/components/commerce/commerce.module.css';
 
-export const metadata: Metadata = { title: 'Ketentuan' };
+export const metadata: Metadata = {
+  title: 'Ketentuan',
+  description: 'Ketentuan penggunaan, pembelian akses, dan kebijakan layanan portal belajar.',
+  openGraph: { title: 'Ketentuan', description: 'Ketentuan penggunaan, pembelian akses, dan kebijakan layanan portal belajar.' },
+};
 
 export default function TermsPage() {
   const phone = process.env.OWNER_WHATSAPP;

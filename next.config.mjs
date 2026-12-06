@@ -5,6 +5,7 @@ import { generateFreeRoutes } from './scripts/generate-free-routes.mjs';
 const config = createMDX()({
   ...(process.env.PORTAL_REVIEW_ISOLATED === '1' && { distDir: '.dev-d/review-next' }),
   reactStrictMode: true,
+  poweredByHeader: false,
   experimental: {
     webpackMemoryOptimizations: true,
     cpus: 1,
