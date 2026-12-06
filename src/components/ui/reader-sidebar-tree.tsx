@@ -11,6 +11,18 @@ function normalizePath(url: string): string {
   return url.length > 1 && url.endsWith('/') ? url.slice(0, -1) : url;
 }
 
+function firstPageUrl(node: PageTree.Folder): string | undefined {
+  if (node.index) return node.index.url;
+  for (const child of node.children) {
+    if (child.type === 'page') return child.url;
+    if (child.type === 'folder') {
+      const url = firstPageUrl(child);
+      if (url) return url;
+    }
+  }
+  return undefined;
+}
+
 function folderContainsPath(node: PageTree.Folder, pathname: string): boolean {
   const target = normalizePath(pathname);
   if (node.index && normalizePath(node.index.url) === target) return true;
@@ -103,11 +115,21 @@ export function ReaderSidebarFolder({
   const nameStr = typeof item.name === 'string' ? item.name : '';
   const matchedCourse = site.courses.find((course) => course.title === nameStr);
   const isCourse = Boolean(matchedCourse) || item.children.some((child) => child.type === 'folder');
-  const [open, setOpen] = useState(() => hasActive || isCourse || Boolean(item.defaultOpen));
+  // Mata kuliah folder ini dan mata kuliah pada URL aktif, dari segmen
+  // /belajar/<slug-matkul>/... — bukan dari urutan render pohon.
+  const courseSlug = matchedCourse?.slug ?? firstPageUrl(item)?.split('/')[2];
+  const activeCourseSlug = pathname.startsWith('/belajar/') ? pathname.split('/')[2] : undefined;
+  const [open, setOpen] = useState(() => hasActive || Boolean(item.defaultOpen));
 
   useEffect(() => {
-    if (hasActive) setOpen(true);
-  }, [hasActive]);
+    if (hasActive) {
+      setOpen(true);
+    } else if (isCourse && activeCourseSlug && courseSlug && activeCourseSlug !== courseSlug) {
+      // URL pindah ke mata kuliah lain: tutup mata kuliah ini agar sidebar
+      // tidak nyangkut menampilkan mata kuliah sebelumnya (mis. Kalkulus I).
+      setOpen(false);
+    }
+  }, [hasActive, isCourse, activeCourseSlug, courseSlug]);
 
   if (isCourse) {
     return (

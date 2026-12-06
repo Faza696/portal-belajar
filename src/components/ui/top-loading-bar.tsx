@@ -1,0 +1,86 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+
+// Garis progres tipis di tepi atas viewport: mulai segera saat tautan
+// internal diklik, menetes perlahan ke 90%, lalu tuntas saat rute berganti.
+export function TopLoadingBar() {
+  const pathname = usePathname();
+  const [progress, setProgress] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const trickle = useRef<number | undefined>(undefined);
+  const safety = useRef<number | undefined>(undefined);
+  const firstRender = useRef(true);
+
+  useEffect(() => {
+    function stopTimers() {
+      window.clearInterval(trickle.current);
+      window.clearTimeout(safety.current);
+    }
+    function onClick(event: MouseEvent) {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = (event.target as HTMLElement | null)?.closest?.('a[href]');
+      if (!anchor || anchor.hasAttribute('download')) return;
+      if (anchor.getAttribute('target') === '_blank') return;
+      const href = anchor.getAttribute('href');
+      if (!href || href.startsWith('#')) return;
+      const url = new URL(href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      if (url.pathname === window.location.pathname) return;
+      stopTimers();
+      setVisible(true);
+      setProgress(12);
+      trickle.current = window.setInterval(() => {
+        setProgress((value) => (value >= 90 ? value : value + (90 - value) * 0.12));
+      }, 120);
+      // Pengaman: jangan biarkan garis menggantung bila navigasi batal.
+      safety.current = window.setTimeout(() => {
+        window.clearInterval(trickle.current);
+        setProgress(100);
+        window.setTimeout(() => { setVisible(false); setProgress(0); }, 250);
+      }, 5000);
+    }
+    document.addEventListener('click', onClick, true);
+    return () => {
+      document.removeEventListener('click', onClick, true);
+      stopTimers();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    if (!visible) return;
+    window.clearInterval(trickle.current);
+    window.clearTimeout(safety.current);
+    setProgress(100);
+    const done = window.setTimeout(() => {
+      setVisible(false);
+      setProgress(0);
+    }, 250);
+    return () => window.clearTimeout(done);
+  }, [pathname, visible]);
+
+  if (!visible) return null;
+  return (
+    <div
+      aria-hidden="true"
+      style={{
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        height: 3,
+        width: `${progress}%`,
+        background: 'var(--primary, #0d9488)',
+        boxShadow: '0 0 8px var(--primary, #0d9488)',
+        zIndex: 9999,
+        opacity: progress >= 100 ? 0 : 1,
+        transition: 'width .18s ease, opacity .25s ease',
+        pointerEvents: 'none',
+      }}
+    />
+  );
+}

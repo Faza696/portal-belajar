@@ -78,8 +78,11 @@ export const POST = route(async (request: Request) => {
   const mutation = mutationSchema.parse(await request.json().catch(() => null));
   const session = identity(request as NextRequest);
   // Batasi tebakan jawaban XP dan spam ganti nama: per profil dan per IP.
+  // Batas per IP hanya diterapkan bila IP klien benar-benar teridentifikasi;
+  // tanpa header tepercaya semua klien berbagi ember 'unknown' yang sama.
   await rate('leaderboard', session.id, 120, 900);
-  await rate('leaderboard_ip', clientIp(request), 300, 900);
+  const ip = clientIp(request);
+  if (ip !== 'unknown') await rate('leaderboard_ip', ip, 300, 900);
   if (mutation.action === 'profile') {
     const nickname = parseNickname(mutation.nickname);
     if (!nickname) throw new HttpError(400, 'Nama panggilan harus berisi 2–24 huruf, angka, spasi, atau tanda . _ -.');
