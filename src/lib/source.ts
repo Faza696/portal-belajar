@@ -1,4 +1,5 @@
 import 'server-only';
+import { cache } from 'react';
 import { loader, update } from 'fumadocs-core/source';
 import { docs } from '../../.source/server';
 import { getAccess } from '@/lib/access';
@@ -14,14 +15,13 @@ const publicSource = update({ ...lessonSource })
 export const source = loader({ baseUrl: '/belajar', source: publicSource });
 const fullSource = loader({ baseUrl: '/belajar', source: lessonSource });
 
-export async function getAuthorizedMaterialSource() {
+// React.cache deduplicates these lookups within a single request render
+// (layout, page, and metadata often ask for the same source). The access
+// check itself stays per-request, so no user data is shared across users.
+export const getAuthorizedMaterialSource = cache(async () => {
   return (await getAccess()) ? fullSource : null;
-}
+});
 
-export async function getMaterialSource() {
+export const getMaterialSource = cache(async () => {
   return (await getAuthorizedMaterialSource()) ?? source;
-}
-
-export async function isPaidLesson(slugs: string[]) {
-  return !source.getPage(slugs) && Boolean(fullSource.getPage(slugs));
-}
+});

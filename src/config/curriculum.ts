@@ -146,12 +146,24 @@ export function humanizeChapterSlug(chapterSlug: string): string {
   return Number.isInteger(num) && num > 0 ? `Bab ${num} · ${label}` : label;
 }
 
+const chapterIndex = new Map<string, ChapterMeta>(
+  Object.entries(CHAPTERS).flatMap(([courseSlug, chapters]) =>
+    chapters.map((chapter) => [`${courseSlug}/${chapter.slug}`, chapter] as const)),
+);
+
+const uasChaptersCache = new Map<string, readonly ChapterMeta[]>(
+  Object.entries(CHAPTERS).map(([courseSlug, chapters]) => [
+    courseSlug,
+    chapters.filter((chapter) => chapter.ujian === 'uas'),
+  ]),
+);
+
 export function getChapterMeta(courseSlug: string, chapterSlug: string): ChapterMeta | undefined {
-  return CHAPTERS[courseSlug]?.find((chapter) => chapter.slug === chapterSlug);
+  return chapterIndex.get(`${courseSlug}/${chapterSlug}`);
 }
 
 export function getUasChapters(courseSlug: string): readonly ChapterMeta[] {
-  return (CHAPTERS[courseSlug] ?? []).filter((chapter) => chapter.ujian === 'uas');
+  return uasChaptersCache.get(courseSlug) ?? [];
 }
 
 export function formatChapterSidebarLabel(courseSlug: string, chapterSlug: string): string {
