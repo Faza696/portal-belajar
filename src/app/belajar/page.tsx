@@ -137,7 +137,12 @@ export default async function Dashboard() {
               <h2 id="dash-uas">Langsung ke materi yang keluar di UAS</h2>
               <p>Lihat bab sesudah UTS per mata kuliah dan kerjakan soal latihan bertanda Fokus UAS.</p>
             </div>
-            <Link className="action primary" href="/uas">Buka Peta UAS <ArrowRight size={16} aria-hidden /></Link>
+            <div className={styles.uasBannerActions}>
+              {normalPracticeCourse && (
+                <Link className="action" href="/uas/tabel-z">Simulator Tabel Z</Link>
+              )}
+              <Link className="action primary" href="/uas">Buka Peta UAS <ArrowRight size={16} aria-hidden /></Link>
+            </div>
           </section>
         )}
 

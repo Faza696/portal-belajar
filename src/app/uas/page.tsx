@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight, BookOpen, CheckCircle2, Flame, Lock, Sparkles } from 'lucide-react';
 import { SiteHeader } from '@/components/ui/site-header';
+import { UasNormalTool } from '@/components/uas/uas-normal-tool';
 import { getUasChapters } from '@/config/curriculum';
 import { formatRupiah, normalPracticeCourse, site } from '@/config/sites';
 import { getQuestions } from '@/lib/questions';
@@ -47,7 +48,7 @@ export default async function UasHubPage() {
   return (
     <>
       <SiteHeader />
-      <main className={`shell ${styles.page}`}>
+      <main id="konten-utama" className={`shell ${styles.page}`}>
         <section className={styles.hero} aria-labelledby="uas-title">
           <div className={styles.heroGlow} aria-hidden />
           <div className={styles.heroContent}>
@@ -153,6 +154,11 @@ export default async function UasHubPage() {
               </div>
             </section>
           ))
+        )}
+        {normalPracticeCourse && (
+          <section id="simulator-kurva-normal" className={styles.simulatorSection} aria-label="Alat bantu interaktif Kurva Normal dan Tabel Z">
+            <UasNormalTool embedded />
+          </section>
         )}
       </main>
     </>
