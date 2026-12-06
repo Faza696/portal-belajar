@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowRight, BookOpen, CheckCircle2, ChevronDown,
@@ -159,16 +160,14 @@ export default function Home() {
             <div className={styles.heroStage}>
               <div className={styles.heroArch} aria-hidden="true" />
               <div className={styles.heroAccentDisk} aria-hidden="true" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="/images/home/mascot-hero.png"
                 alt={SITE === 'statistika' ? 'Maskot burung hantu Ruang Statistika membawa buku ajar' : 'Maskot belajar portal kuliah'}
                 width={960}
                 height={916}
+                sizes="(max-width: 960px) 100vw, 960px"
                 className={styles.heroMascot}
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
+                priority
               />
             </div>
           </div>
@@ -220,15 +219,13 @@ export default function Home() {
               <article className={styles.spotlightCourse} data-color={featuredCourse.color}>
                 <div className={styles.spotlightArt}>
                   {featuredCourse.iconAsset && (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img
+                    <Image
                       src={featuredCourse.iconAsset.src}
                       alt={featuredCourse.iconAsset.alt}
                       width={featuredCourse.iconAsset.width}
                       height={featuredCourse.iconAsset.height}
+                      sizes="(max-width: 512px) 100vw, 512px"
                       className={styles.spotlightImg}
-                      loading="lazy"
-                      decoding="async"
                     />
                   )}
                 </div>
@@ -291,15 +288,13 @@ export default function Home() {
 
                     <div className={styles.subjectArt}>
                       {course.iconAsset ? (
-                        /* eslint-disable-next-line @next/next/no-img-element */
-                        <img
+                        <Image
                           src={course.iconAsset.src}
                           alt={course.iconAsset.alt}
                           width={course.iconAsset.width}
                           height={course.iconAsset.height}
+                          sizes="(max-width: 512px) 100vw, 512px"
                           className={styles.subjectImg}
-                          loading="lazy"
-                          decoding="async"
                         />
                       ) : (
                         <span className={styles.subjectFallback} aria-hidden="true">
