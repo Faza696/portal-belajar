@@ -161,7 +161,7 @@ def verify() -> dict[str, Any]:
     assert abs(ex1["f_b"] - 16.0) < 1e-9
     assert abs(ex1["f_ab"] - 0.0) < 1e-9
     assert ex1["f_a"] < ex1["f_crit_a"] and ex1["f_b"] > ex1["f_crit_b"] and ex1["f_ab"] < ex1["f_crit_ab"]
-    results["ex-msp-11-03-001"] = f"{ex1['f_b']:.4f}"
+    results["ex-msp-11-04-001"] = f"{ex1['f_b']:.4f}"
 
     # ------------------------------------------------------------------
     # Contoh 2 (sedang, Adaptasi): 2x3 aditif tanpa interaksi, n'=2.
@@ -185,7 +185,7 @@ def verify() -> dict[str, Any]:
     assert abs(ex2["f_b"] - 18.0) < 1e-9
     assert abs(ex2["f_ab"] - 0.0) < 1e-9
     assert ex2["f_a"] > ex2["f_crit_a"] and ex2["f_b"] > ex2["f_crit_b"] and ex2["f_ab"] < ex2["f_crit_ab"]
-    results["ex-msp-11-03-002"] = f"{ex2['f_a']:.4f}"
+    results["ex-msp-11-04-002"] = f"{ex2['f_a']:.4f}"
 
     # ------------------------------------------------------------------
     # Contoh 3 (sedang, Adaptasi): membaca rataan sel + tabel jadi.
@@ -201,7 +201,7 @@ def verify() -> dict[str, Any]:
     assert abs(ex3["sst"] - 182.5) < 1e-9
     assert abs(ex3["f_ab"] - (0.5 / 3.0)) < 1e-9
     assert ex3["f_a"] > ex3["f_crit_a"] and ex3["f_b"] > ex3["f_crit_b"] and ex3["f_ab"] < ex3["f_crit_ab"]
-    results["ex-msp-11-03-003"] = f"{ex3['f_ab']:.4f}"
+    results["ex-msp-11-04-003"] = f"{ex3['f_ab']:.4f}"
 
     # ------------------------------------------------------------------
     # Contoh 4 (ujian, Adaptasi): interaksi menyilang kuat, 2x3, n'=3.
@@ -223,7 +223,7 @@ def verify() -> dict[str, Any]:
     assert abs(ex4["sst"] - 204.0) < 1e-9
     assert abs(ex4["f_ab"] - 96.0) < 1e-9
     assert ex4["f_ab"] > ex4["f_crit_ab"]
-    results["ex-msp-11-03-004"] = f"{ex4['f_ab']:.4f}"
+    results["ex-msp-11-04-004"] = f"{ex4['f_ab']:.4f}"
 
     # ------------------------------------------------------------------
     # Bank Soal MSP 11.4 (auto-verifiable)
@@ -231,13 +231,13 @@ def verify() -> dict[str, Any]:
     # msp-11-03-003 (isian): tabel SSA=90 df2, SSE=120 df12 -> FA=45/10=4.50
     q3 = twoway_from_table(90.0, 2, 0.0, 1, 0.0, 2, 120.0, 12)
     assert abs(q3["f_a"] - 4.5) < 1e-9
-    results["msp-11-03-003"] = f"{q3['f_a']:.2f}"
+    results["msp-11-04-003"] = f"{q3['f_a']:.2f}"
 
     # msp-11-03-004 (pg): tabel SSAB=60 df2, SSE=90 df18 -> FAB=30/5=6.00 tolak
     q4 = twoway_from_table(0.0, 2, 0.0, 2, 60.0, 2, 90.0, 18)
     assert abs(q4["f_ab"] - 6.0) < 1e-9
     assert q4["f_ab"] > q4["f_crit_ab"]
-    results["msp-11-03-004"] = f"{q4['f_ab']:.2f}"
+    results["msp-11-04-004"] = f"{q4['f_ab']:.2f}"
 
     # msp-11-03-005 (isian): data mentah 2x2 n'=2 -> FA=4.00
     # Sel: A1B1 2,4 (3); A1B2 6,8 (7); A2B1 4,6 (5); A2B2 8,10 (9)
@@ -246,7 +246,7 @@ def verify() -> dict[str, Any]:
     assert abs(q5["ssa"] - 8.0) < 1e-9
     assert abs(q5["sse"] - 8.0) < 1e-9
     assert abs(q5["f_a"] - 4.0) < 1e-9
-    results["msp-11-03-005"] = f"{q5['f_a']:.2f}"
+    results["msp-11-04-005"] = f"{q5['f_a']:.2f}"
 
     return {
         "verify_map": results,

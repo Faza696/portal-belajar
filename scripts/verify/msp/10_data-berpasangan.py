@@ -64,7 +64,7 @@ def verify() -> dict[str, Any]:
     results["ex-msp-10-03-002"] = f"{t2:.3f}"
 
     # ------------------------------------------------------------------
-    # Contoh 3 (sedang): Pendugaan parameter.ppt slide 27-28 & papan tulis hlm. 5
+    # Contoh 3 (sedang): Pendugaan parameter.ppt slide 27-28
     # Program diet 3 bulan (n = 10): D = Sebelum (X1) - Sesudah (X2), SK 95%
     # ------------------------------------------------------------------
     sebelum3 = np.array([90, 89, 92, 90, 91, 92, 91, 93, 92, 91], dtype=float)
@@ -114,6 +114,20 @@ def verify() -> dict[str, Any]:
     assert tcrit4_1s < t4 < tcrit4_2s  # Reject in 1b (one-sided), 0 inside 1c (95% two-sided CI)!
     assert ci4_lo < 0 < ci4_hi
     results["ex-msp-10-03-004"] = f"{t4:.4f}"
+
+    # ------------------------------------------------------------------
+    # Bagian II (latihan blueprint): kalibrasi mesin pengisi
+    # n = 16 pasang, Dbar = 1.2, SD = 2.0, dua sisi alpha = 0.05, db = 15
+    # ------------------------------------------------------------------
+    b2_se = 2.0 / math.sqrt(16)  # 0.5
+    b2_t = 1.2 / b2_se  # 2.40
+    b2_tcrit = float(stats.t.ppf(0.975, 15))  # 2.1314495
+    b2_pval = float(2.0 * stats.t.sf(abs(b2_t), 15))  # 0.02982...
+    b2_lo = 1.2 - b2_tcrit * b2_se  # 0.13427...
+    b2_hi = 1.2 + b2_tcrit * b2_se  # 2.26572...
+    assert abs(b2_t - 2.40) < 1e-12 and b2_t > b2_tcrit
+    assert abs(b2_lo - 0.13427522722033847) < 1e-9
+    results["ex-msp-10-03-006"] = f"{b2_t:.4f}"
 
     # ------------------------------------------------------------------
     # Bank Soal MSP 10.3 (auto-verifiable)

@@ -113,7 +113,7 @@ def verify() -> dict[str, Any]:
     assert abs(t1["q_scipy"] - 4.3391954765202785) < 1e-9
     assert abs(t1["pairs"][0]["cr_scipy"] - 2.505235676435389) < 1e-9
     assert all(p["sig_scipy"] == 1.0 and p["sig_table"] == 1.0 for p in t1["pairs"])
-    results["ex-msp-11-02-001"] = f"{t1['pairs'][0]['cr_scipy']:.4f}"
+    results["ex-msp-11-03-001"] = f"{t1['pairs'][0]['cr_scipy']:.4f}"
 
     # ------------------------------------------------------------------
     # Contoh 2 (sedang, Sumber): Tukey-Kramer tiga club golf
@@ -139,7 +139,7 @@ def verify() -> dict[str, Any]:
     assert abs(t2_01["pairs"][0]["cr_table"] - 21.814597177119726) < 1e-9
     assert t2_01["pairs"][0]["sig_scipy"] == 1.0 and t2_01["pairs"][1]["sig_scipy"] == 1.0
     assert t2_01["pairs"][2]["sig_scipy"] == 0.0 and t2_01["pairs"][2]["sig_table"] == 0.0
-    results["ex-msp-11-02-002"] = f"{t2['pairs'][0]['cr_scipy']:.4f}"
+    results["ex-msp-11-03-002"] = f"{t2['pairs'][0]['cr_scipy']:.4f}"
 
     # ------------------------------------------------------------------
     # Contoh 3 (sedang, Sumber/JUNA): Levene (median) pada data club
@@ -157,7 +157,7 @@ def verify() -> dict[str, Any]:
     l3_mean = levene_manual(club, center="mean")
     assert abs(l3_mean["f_hit"] - 0.12459654695424982) < 1e-9
     assert l3_mean["f_hit"] < l3_mean["f_crit"]
-    results["ex-msp-11-02-003"] = f"{l3['f_hit']:.4f}"
+    results["ex-msp-11-03-003"] = f"{l3['f_hit']:.4f}"
 
     # ------------------------------------------------------------------
     # Contoh 4 (ujian, Adaptasi): alur ANOVA -> Tukey-Kramer -> Levene, n tak sama
@@ -179,7 +179,7 @@ def verify() -> dict[str, Any]:
     l4 = levene_manual(g4, center="median")
     assert abs(l4["f_hit"] - 0.10256410256410252) < 1e-9
     assert l4["f_hit"] < l4["f_crit"]
-    results["ex-msp-11-02-004"] = f"{t4['pairs'][0]['cr_scipy']:.4f}"
+    results["ex-msp-11-03-004"] = f"{t4['pairs'][0]['cr_scipy']:.4f}"
 
     # ------------------------------------------------------------------
     # Bank Soal MSP 11.3 (auto-verifiable)
@@ -188,21 +188,21 @@ def verify() -> dict[str, Any]:
     # MSW=20, n=5 sama, QU=3.77 -> CR = 3.77*sqrt(20/5) = 7.54
     q3_cr = 3.77 * float(np.sqrt(20.0 / 5.0))
     assert abs(q3_cr - 7.54) < 1e-9
-    results["msp-11-02-003"] = f"{q3_cr:.2f}"
+    results["msp-11-03-003"] = f"{q3_cr:.2f}"
 
     # msp-11-02-004 (pg): CR club-style dengan QU tabel diberikan di soal
     # MSW=93.3, n=5, QU=3.77 -> CR=16.2853 -> 16.29; selisih 20.2 -> signifikan
     q4_cr = 3.77 * float(np.sqrt(93.3 / 5.0))
     assert abs(q4_cr - 16.285352744107204) < 1e-9
     assert 20.2 > q4_cr
-    results["msp-11-02-004"] = f"{q4_cr:.2f}"
+    results["msp-11-03-004"] = f"{q4_cr:.2f}"
 
     # msp-11-02-005 (isian): Levene median data kecil
     # A 1,2,3 (median 2); B 1,2,9 (median 2); C 4,5,6 (median 5)
     # z: A 1,0,1; B 1,0,7; C 1,0,1 -> F=0.80, p=0.4921
     q5 = levene_manual([[1, 2, 3], [1, 2, 9], [4, 5, 6]], center="median")
     assert abs(q5["f_hit"] - 0.8) < 1e-9
-    results["msp-11-02-005"] = f"{q5['f_hit']:.2f}"
+    results["msp-11-03-005"] = f"{q5['f_hit']:.2f}"
 
     return {
         "verify_map": results,

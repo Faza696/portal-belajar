@@ -12,7 +12,6 @@ sumber:
   - "Pendugaan parameter.ppt slide 23–28 (Tim Pengajar Departemen Statistika UNPAD)"
   - "Pengujian Hipotesis.pptx slide 22 & 25–26 (Tim Pengajar Departemen Statistika UNPAD)"
   - "UAS MSP 2025.xlsx Sheet Soal 1 (Soal 1b–1c: BMI wanita bukan perokok, Awal vs. Akhir)"
-  - "materi dan pengerjaan soal.pdf hlm. 5"
 prasyarat: ["uji-t-satu-rataan", "dua-rataan-ragam-tidak-diketahui"]
 estimasi_menit: 45
 ---
@@ -33,6 +32,12 @@ Setelah mempelajari halaman ini, kamu dapat menguasai empat keterampilan penting
 ## Prasyarat
 
 Pastikan kamu sudah lancar menjalankan [Uji t satu rataan](../09-uji-hipotesis-satu-sampel/uji-t-satu-rataan), karena uji berpasangan pada dasarnya adalah uji $t$ satu rataan yang diterapkan pada kolom selisih $D$. Kamu juga perlu mengingat bedanya dengan [Uji t dua rataan (ragam tidak diketahui)](./dua-rataan-ragam-tidak-diketahui): di sana dua kelompok orangnya berbeda dan saling bebas, sedangkan di sini dua pengukuran berasal dari **pasangan yang sama** (orang yang sama, lokasi yang sama, atau unit yang dipasangkan).
+
+<Catatan judul="Peta bab">
+
+**Tag posisi bab: Fokus Utama UAS** — data berpasangan adalah salah satu desain dua sampel yang paling sering keluar di UAS (arsip UAS MSP 2025 Soal 1b–1c di halaman ini); subbab ini duduk di antara uji dua rataan independen (10.2) dan dua proporsi (10.4), dan kuncinya adalah mengenali desainnya sebelum memilih rumus.
+
+</Catatan>
 
 ## Gambaran dan intuisi
 
@@ -577,3 +582,63 @@ Jadi selang kepercayaan $95\%$ bagi $\mu_D$ adalah $(-0{,}0838;\; 3{,}1838)$, ya
 ## Latihan
 
 <Latihan bab="10-uji-dua-sampel" subbab="data-berpasangan" />
+
+<Contoh judul="Bagian I · Kenapa data berpasangan tidak boleh dianalisis sebagai dua sampel independen" tingkat="ujian" id="ex-msp-10-03-005" hitungan="false">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Sepuluh pasien yang sama diukur tekanan darahnya sebelum dan sesudah terapi. Seorang mahasiswa mengusulkan jalan pintas: perlakukan sepuluh angka "sebelum" sebagai Sampel 1 dan sepuluh angka "sesudah" sebagai Sampel 2, lalu jalankan uji $t$ dua rataan independen dari Subbab 10.2.
+
+**Ditanya.** Jelaskan (a) kenapa usulan itu salah secara desain, dan (b) apa yang hilang dari analisis bila pasangan-pasangan itu dipecah.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Bagian (a) dijawab dari syarat kebebasan: uji dua sampel independen menuntut setiap observasi di Sampel 1 bebas dari setiap observasi di Sampel 2, padahal di sini tiap angka "sesudah" terikat pada orang yang sama dengan satu angka "sebelum". Bagian (b) dijawab dari fungsi pemasangan itu sendiri: selisih per pasangan membuang keragaman antarorang yang tidak relevan, sehingga galat baku selisih menjadi lebih kecil.
+
+</Langkah>
+<Langkah judul="Jawab · Pasangan adalah unit analisisnya, bukan dua kelompok lepas">
+
+(a) Uji $t$ dua rataan independen dibangun di atas asumsi kedua sampel **saling bebas**: tidak ada kaitan antara observasi mana pun di kelompok pertama dan observasi mana pun di kelompok kedua. Pada pengukuran sebelum–sesudah, asumsi itu runtuh total — angka sesudah milik pasien ke-$i$ jelas berkaitan dengan angka sebelum milik pasien yang sama, karena keduanya mengukur tubuh yang sama. Memaksakan rumus independen berarti menghitung galat baku seolah-olah ada 20 pengamatan bebas, padahal hanya ada 10 unit yang masing-masing diukur dua kali; derajat bebasnya pun ikut salah (18 pada rumus independen melawan $n - 1 = 9$ yang benar).
+
+(b) Yang hilang adalah justru kekuatan desainnya. Pasien yang sejak awal bertekanan darah tinggi cenderung tetap relatif tinggi sesudah terapi, dan pasien yang awalnya rendah cenderung tetap rendah. Keragaman **antarorang** yang besar itu tidak ada hubungannya dengan efek terapi, tetapi pada analisis independen ia ikut masuk ke ragam gabungan dan mengaburkan sinyal. Dengan membentuk satu kolom selisih $D$ per pasangan, setiap pasien menjadi kontrol bagi dirinya sendiri: yang tersisa hanyalah perubahan di dalam diri tiap pasien. Karena itu $S_D$ umumnya jauh lebih kecil daripada simpangan baku gabungan dua kelompok lepas, galat baku $S_D/\sqrt{n}$ menyusut, dan perubahan rata-rata yang sama menjadi jauh lebih mudah terdeteksi. Memecah pasangan sama saja dengan membuang keuntungan utama desain sebelum–sesudah.
+
+</Langkah>
+</Contoh>
+
+<Contoh judul="Bagian II · Studi kasus kalibrasi mesin pengisi: uji t berpasangan dua sisi" tingkat="ujian" id="ex-msp-10-03-006" hasil="2.4000">
+<Langkah judul="Diketahui dan ditanya">
+
+**Diketahui.** Sebuah pabrik minuman mengkalibrasi ulang mesin pengisinya, lalu menimbang 16 botol yang sama sebelum dan sesudah kalibrasi. Arah selisih ditetapkan $D = \text{Sesudah} - \text{Sebelum}$ (gram). Dari 16 pasangan diperoleh rata-rata selisih $\bar{D} = 1{,}2$ gram dan simpangan baku selisih $S_D = 2{,}0$ gram. Taraf nyata $\alpha = 0{,}05$.
+
+**Ditanya.** Uji apakah kalibrasi mengubah rata-rata isi botol, lalu bangun selang kepercayaan 95% bagi $\mu_D$ dan simpulkan dalam konteks produksi.
+
+</Langkah>
+<Langkah judul="Ide/Strategi Pengerjaan">
+
+Botol yang sama diukur dua kali, jadi desainnya berpasangan dan statistik ujinya $t = \bar{D}/(S_D/\sqrt{n})$ dengan $\text{db} = n - 1 = 15$. Pertanyaan "apakah berubah" tanpa arah menentukan uji dua sisi dengan nilai kritis $t_{0{,}025;15} = 2{,}131$. Galat bakunya $2{,}0/\sqrt{16} = 0{,}5$ gram.
+
+</Langkah>
+<Langkah judul="Jawab · Statistik uji, keputusan, dan selang kepercayaan">
+
+**Langkah 1 — Hipotesis.** $H_0: \mu_D = 0$ melawan $H_1: \mu_D \neq 0$ (uji dua sisi).
+
+**Langkah 2 — Statistik uji.**
+
+$$
+t_{\text{hit}} = \frac{\bar{D} - 0}{S_D/\sqrt{n}} = \frac{1{,}2 - 0}{2{,}0/\sqrt{16}} = \frac{1{,}2}{0{,}5} = \boxed{2{,}4000}.
+$$
+
+**Langkah 3 — Keputusan.** Karena $|t_{\text{hit}}| = 2{,}4000 > 2{,}131$, statistik uji jatuh di daerah penolakan: **tolak $H_0$** (*p-value* dua sisi $\approx 0{,}0298 < 0{,}05$, konsisten).
+
+**Langkah 4 — Selang kepercayaan 95%.**
+
+$$
+\bar{D} \pm t_{0{,}025;15} \times \frac{S_D}{\sqrt{n}} = 1{,}2 \pm 2{,}131 \times 0{,}5 = 1{,}2 \pm 1{,}0657,
+$$
+
+yakni kira-kira $[0{,}1343;\; 2{,}2657]$ gram. Angka 0 berada di luar selang, konsisten dengan keputusan menolak $H_0$ dua sisi.
+
+**Kesimpulan.** Pada taraf nyata 5%, data memberikan bukti bahwa kalibrasi memang mengubah rata-rata isi botol, dengan kenaikan rata-rata sekitar 1,2 gram per botol (selang 95% kira-kira 0,13 sampai 2,27 gram). Karena selangnya seluruhnya positif, tim produksi dapat menyimpulkan arah perubahannya adalah kenaikan isi — lalu memutuskan apakah kenaikan itu sesuai target pengisian atau justru menandakan mesin kini mengisi berlebih.
+
+</Langkah>
+</Contoh>
