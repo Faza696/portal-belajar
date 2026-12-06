@@ -427,10 +427,14 @@ export function UasNormalTool({ embedded = false }: { embedded?: boolean }) {
     ? `−${format(Math.abs(z))} dan ${format(upperLimit)}`
     : format(z);
 
-  const sliderMin = isZScale ? -3.5 : (Number.isFinite(mu) && Number.isFinite(sigma) && sigma > 0 ? mu - 3.5 * sigma : -3.5);
-  const sliderMax = isZScale ? 3.5 : (Number.isFinite(mu) && Number.isFinite(sigma) && sigma > 0 ? mu + 3.5 * sigma : 3.5);
-  const sliderStep = isZScale ? 0.05 : (Number.isFinite(sigma) && sigma > 0 ? Math.max(sigma / 40, 0.01) : 0.05);
-  const firstSliderValue = Number.isFinite(a) ? Math.min(sliderMax, Math.max(sliderMin, a)) : (isZScale ? 0 : mu);
+  const safeMu = Number.isFinite(mu) ? mu : 0;
+  const safeSigma = Number.isFinite(sigma) && sigma > 0 ? sigma : 1;
+  const sliderMin = isZScale ? -3.5 : safeMu - 3.5 * safeSigma;
+  const sliderMax = isZScale ? 3.5 : safeMu + 3.5 * safeSigma;
+  const sliderStep = isZScale ? 0.05 : Math.max(safeSigma / 40, 0.01);
+  const firstSliderValue = Number.isFinite(a)
+    ? Math.min(sliderMax, Math.max(sliderMin, a))
+    : (isZScale ? 0 : safeMu);
   const percentSliderValue = Number.isFinite(percentValue) ? Math.min(99.5, Math.max(0.5, percentValue)) : 5;
 
   function applyScale(nextScale: "z" | "x") {
@@ -672,14 +676,14 @@ export function UasNormalTool({ embedded = false }: { embedded?: boolean }) {
                   </label>
                 ) : null}
               </div>
-              {region !== "between" && Number.isFinite(sliderMin) && Number.isFinite(sliderMax) && (
+              {region !== "between" && (
                 <div className={styles.sliderRow}>
                   <input
                     type="range"
-                    min={region === "tails" ? (isZScale ? 0 : mu) : sliderMin}
+                    min={region === "tails" ? (isZScale ? 0 : safeMu) : sliderMin}
                     max={sliderMax}
                     step={sliderStep}
-                    value={region === "tails" ? Math.max(isZScale ? 0 : mu, firstSliderValue) : firstSliderValue}
+                    value={region === "tails" ? Math.max(isZScale ? 0 : safeMu, firstSliderValue) : firstSliderValue}
                     aria-label={`Geser nilai ${isZScale ? "Z" : "X"}`}
                     onChange={(event) => {
                       setActivePresetId("");
