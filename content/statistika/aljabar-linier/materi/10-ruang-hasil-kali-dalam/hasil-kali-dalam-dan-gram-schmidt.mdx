@@ -1,0 +1,450 @@
+---
+title: "Hasil Kali Dalam dan Gram–Schmidt"
+description: "Cara menguji hasil kali dalam dengan empat aksioma, menghitung panjang dan jarak vektor, memeriksa ortogonalitas, memproyeksikan vektor secara ortogonal, serta mengubah basis menjadi basis ortonormal dengan proses Gram–Schmidt."
+matkul: aljabar-linier
+bab: 10
+urutan: 1
+gratis: false
+ujian: uas
+sumber:
+  - "P12. Ruang Hasilkali Dalam.pdf hlm. 1–41"
+  - "UAS ALIN 2025 (BU ANIT).jpg A.1–A.3, B.1"
+prasyarat: ["basis-dan-dimensi", "hasil-kali-titik-dan-proyeksi"]
+estimasi_menit: 75
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Menguji apakah suatu operasi $\langle u, v \rangle$ adalah hasil kali dalam dengan memeriksa empat aksioma: simetris, aditivitas, homogenitas, dan positivitas, termasuk memakai satu penyangkal untuk menunjukkan suatu operasi bukan hasil kali dalam.
+- Menghitung panjang (norma) vektor $\|u\| = \sqrt{\langle u, u \rangle}$ dan jarak $d(u, v) = \|u - v\|$ pada hasil kali dalam baku (dot) maupun berbobot, serta membaca kosinus sudut dari $\cos\theta = \langle u, v \rangle / (\|u\|\,\|v\|)$.
+- Memeriksa himpunan ortogonal dan ortonormal, dan menuliskan koefisien kombinasi terhadap basis ortonormal sebagai $k_i = \langle u, v_i \rangle$ tanpa menyelesaikan SPL.
+- Menghitung proyeksi ortogonal vektor pada subruang dan mengubah basis sembarang menjadi basis ortonormal dengan proses Gram–Schmidt, lalu memeriksa hasilnya dengan hasil kali dalam antar vektor hasil.
+
+## Prasyarat
+
+Buka [daftar materi dan prasyarat](/belajar) untuk subbab basis dan dimensi. Tiga bekal yang dipakai terus di sini: basis adalah himpunan yang membangun dan bebas linier, sehingga setiap vektor mempunyai tepat satu representasi sebagai kombinasi linier basis; dimensi menghitung banyak vektor pada basis itu; dan koordinat suatu vektor terhadap basis dibaca dari representasi tunggalnya. Halaman ini menambahkan satu alat baru pada ruang vektor yang sudah kamu kenal: cara mengukur panjang, jarak, dan ketegaklurusan antar vektor. Dengan alat itu, basis yang tadinya sembarang bisa dirapikan menjadi basis ortonormal, yaitu basis yang vektor-vektornya saling tegak lurus dan berpanjang satu.
+
+## Gambaran dan intuisi
+
+Bayangkan dua anak panah di bidang. Kamu sudah bisa menjumlahkannya dan memperpanjangnya dengan skalar. Pertanyaan berikutnya yang wajar: berapa panjang anak panah itu, seberapa jauh ujung dua anak panah, dan apakah keduanya tegak lurus? Di $\mathbb R^2$ dan $\mathbb R^3$ pertanyaan itu dijawab oleh hasil kali titik (dot product) yang mungkin sudah kamu kenal dari fisika: kalikan koordinat seposisi lalu jumlahkan. Bab ini menggeneralisasi gagasan itu. Hasil kali dalam adalah aturan apa pun yang memasangkan dua vektor menjadi satu bilangan real dan berperilaku seperti hasil kali titik dalam empat hal pokok. Aturan yang berbeda memberi "penggaris" yang berbeda: hasil kali dalam berbobot, misalnya, menganggap satu koordinat lebih berat daripada koordinat lain, sehingga panjang vektor yang sama bisa berbeda. Jembatan dari Bab 9: transformasi linear memberi tahu ke mana vektor dikirim, tetapi belum memberi cara mengukur panjang, sudut, atau kedekatan hasil kiriman itu. Hasil kali dalam menambahkan penggaris itu pada ruang vektor abstrak, sehingga pertanyaan seperti proyeksi terdekat dan basis tegak lurus bisa diajukan di ruang yang bukan hanya $\mathbb R^2$ atau $\mathbb R^3$. Dalam bahasa bab ini, dua vektor disebut **ortogonal** bila hasil kali dalamnya nol; untuk hasil kali titik biasa itu persis berarti tegak lurus.
+
+Ambil contoh dosen pada Contoh 8: bidang $W$ di $\mathbb R^3$ yang dibangun oleh $(1, 0, 1)$ dan $(0, 1, 1)$, serta vektor $u = (1, 1, 1)$ yang tidak terletak pada bidang itu. Panel kiri Gambar pertama memperlihatkan bayangan tegak lurus $u$ pada bidang $W$, yaitu proyeksi ortogonalnya $(2/3, 2/3, 4/3)$. Garis putus-putus dari ujung proyeksi ke ujung $u$ adalah residu $(1/3, 1/3, -1/3)$, dan garis itu tegak lurus terhadap bidang. Panel kanan gambar yang sama memperlihatkan satu langkah kunci Gram–Schmidt di bidang: dari vektor $c_2$ buang komponen yang sejajar dengan $w_1$, dan sisanya $q$ otomatis tegak lurus terhadap $w_1$.
+
+<Gambar
+  src="/materi-berbayar/aljabar-linier/proyeksi-ortogonal.png"
+  alt="Dua panel proyeksi dan Gram-Schmidt: panel kiri bidang di R3 span (1, 0, 1) dan (0, 1, 1) dengan vektor u sama dengan (1, 1, 1), proyeksinya (2/3, 2/3, 4/3) pada bidang, dan residu tegak lurus bidang; panel kanan skema bidang w1 mendatar, c2 diagonal, komponen sejajar w1, dan q tegak lurus w1"
+  width={1680}
+  height={735}
+  caption="Panel kiri: proyeksi ortogonal u = (1, 1, 1) pada bidang span{(1, 0, 1), (0, 1, 1)} adalah (2/3, 2/3, 4/3); residunya (1/3, 1/3, -1/3) tegak lurus terhadap bidang (ilustrasi Contoh 8 dosen, §5). Panel kanan: satu langkah Gram–Schmidt membuang komponen c₂ yang sejajar w₁, sehingga sisanya q tegak lurus terhadap w₁."
+/>
+
+Gambar kedua memperlihatkan tujuan akhir bab ini pada Contoh 7 dosen. Panel kiri: basis $\{(1, 1, 1), (0, 1, 1), (0, 0, 1)\}$ di $\mathbb R^3$, yang vektor-vektornya miring satu sama lain. Panel kanan: hasil Gram–Schmidt, yaitu basis ortonormal $\{(1, 1, 1)/\sqrt{3}, (-2, 1, 1)/\sqrt{6}, (0, -1, 1)/\sqrt{2}\}$, yang vektor-vektornya saling tegak lurus dan masing-masing berpanjang satu. Ruang yang dibangun sama, yaitu seluruh $\mathbb R^3$, tetapi basis kedua jauh lebih mudah dipakai: koefisien kombinasi terhadapnya dibaca langsung dari hasil kali dalam.
+
+<Gambar
+  src="/materi-berbayar/aljabar-linier/gram-schmidt.png"
+  alt="Dua panel Gram-Schmidt di R3: panel kiri basis Contoh 7 u1 sama dengan (1, 1, 1), u2 sama dengan (0, 1, 1), u3 sama dengan (0, 0, 1) yang belum tegak lurus; panel kanan basis ortonormal v1 sama dengan (1, 1, 1) per akar 3, v2 sama dengan (-2, 1, 1) per akar 6, v3 sama dengan (0, -1, 1) per akar 2"
+  width={1680}
+  height={735}
+  caption="Panel kiri: basis Contoh 7, yaitu (1, 1, 1), (0, 1, 1), dan (0, 0, 1), yang belum saling tegak lurus. Panel kanan: hasil Gram–Schmidt, yaitu basis ortonormal (1, 1, 1)/√3, (−2, 1, 1)/√6, dan (0, −1, 1)/√2, yang saling tegak lurus dan berpanjang satu (Contoh 2)."
+/>
+
+## Definisi formal
+
+<Definisi judul="Hasil kali dalam dan ruang hasil kali dalam">
+
+Misalkan $V$ adalah sebuah ruang vektor dan $u, v, w \in V$ serta $k \in \mathbb R$. Operasi dari $u$ dan $v$ yang dinotasikan $\langle u, v \rangle$ disebut **hasil kali dalam** (*inner product*) jika memenuhi empat aksioma berikut:
+
+1. $\langle u, v \rangle = \langle v, u \rangle$ (simetris);
+2. $\langle u + v, w \rangle = \langle u, w \rangle + \langle v, w \rangle$ (aditivitas);
+3. $\langle ku, v \rangle = \langle u, kv \rangle = k\langle u, v \rangle$ (homogenitas);
+4. $\langle u, u \rangle \ge 0$ dan $\langle u, u \rangle = 0$ jika dan hanya jika $u = 0$ (positivitas).
+
+Suatu ruang vektor yang dilengkapi dengan hasil kali dalam disebut **Ruang Hasilkali Dalam** (RHD).
+
+</Definisi>
+
+Bedah makna keempat aksioma itu sebelum dipakai. Aksioma simetris mengatakan urutan kedua vektor tidak mengubah hasil: mengukur pasangan $(u, v)$ sama dengan mengukur $(v, u)$. Aksioma aditivitas dan homogenitas bersama-sama mengatakan hasil kali dalam bersifat linier pada argumen pertama: menjumlahkan atau memperbesar vektor pertama menjumlahkan atau memperbesar hasilnya dengan cara yang sama. Karena simetris, sifat linier itu berlaku juga pada argumen kedua. Aksioma positivitas adalah yang memberi makna "panjang": $\langle u, u \rangle$ tidak pernah negatif, dan hanya vektor nol yang memberi nilai nol. Untuk membuktikan suatu operasi adalah hasil kali dalam, keempat aksioma dibuktikan dengan vektor sembarang; untuk membuktikan suatu operasi **bukan** hasil kali dalam cukup satu penyangkal konkret yang melanggar salah satu aksioma, dan penyangkal yang paling sering dipakai adalah vektor tak nol dengan $\langle u, u \rangle \le 0$.
+
+**Contoh 1 dosen (hasil kali titik).** Buktikan bahwa $\mathbb R^n$ dengan operasi kali titik (dot product) $\langle u, v \rangle = u_1v_1 + u_2v_2 + \cdots + u_nv_n$ merupakan Ruang Hasilkali Dalam. Ambil sembarang $u, v, w \in \mathbb R^n$ dan $k \in \mathbb R$. Simetris berlaku karena setiap suku $u_iv_i = v_iu_i$ (perkalian bilangan real komutatif), jadi jumlahnya sama. Aditivitas berlaku karena suku ke-$i$ dari $\langle u + v, w \rangle$ adalah $(u_i + v_i)w_i = u_iw_i + v_iw_i$ (sifat distributif), dan menjumlahkan semua suku memberi $\langle u, w \rangle + \langle v, w \rangle$. Homogenitas berlaku karena suku ke-$i$ dari $\langle ku, v \rangle$ adalah $(ku_i)v_i = k(u_iv_i)$, dan faktor $k$ yang sama keluar dari setiap suku. Positivitas berlaku karena $\langle u, u \rangle = u_1^2 + u_2^2 + \cdots + u_n^2$ adalah jumlah kuadrat, jadi tidak pernah negatif, dan jumlah itu nol hanya bila setiap $u_i = 0$, yaitu $u = 0$. Keempat aksioma terpenuhi, jadi $\mathbb R^n$ dengan hasil kali titik adalah RHD, yang disebut RHD Euclides. Hasil kali dalam baku inilah yang dipakai pada semua contoh ortogonalitas dan Gram–Schmidt halaman ini, kecuali dinyatakan lain.
+
+**Contoh 3 dosen (bobot negatif).** Tunjukkan bahwa $\langle u, v \rangle = 2u_1v_1 + u_2v_2 - 3u_3v_3$ bukan merupakan hasil kali dalam. Perhatikan $\langle u, u \rangle = 2u_1^2 + u_2^2 - 3u_3^2$. Pada saat $3u_3^2 > 2u_1^2 + u_2^2$ diperoleh $\langle u, u \rangle < 0$, yang melanggar aksioma positivitas. Penyangkal konkretnya: untuk $u = (0, 0, 1)$ diperoleh $\langle u, u \rangle = -3$. Satu vektor ini cukup: operasi tersebut bukan hasil kali dalam. Perhatikan polanya: bobot pada setiap koordinat harus positif, karena bobot negatif membuat $\langle u, u \rangle$ bisa negatif.
+
+**Contoh 4 dosen (koordinat yang hilang).** Diketahui $\langle u, v \rangle = ad + cf$ dengan $u = (a, b, c)$ dan $v = (d, e, f)$. Apakah $\langle u, v \rangle$ merupakan hasil kali dalam? Jelas bahwa $\langle u, u \rangle = a^2 + c^2 \ge 0$. Misalkan $u = (0, 2, 0)$ diperoleh $\langle u, u \rangle = 0$. Sehingga ada $u \ne 0$ yang menyebabkan $\langle u, u \rangle = 0$. Aksioma terakhir tidak terpenuhi. Jadi $\langle u, v \rangle = ad + cf$ bukan merupakan hasil kali dalam. Perhatikan bedanya dengan Contoh 3: di sini $\langle u, u \rangle$ tidak pernah negatif, tetapi koordinat kedua tidak pernah ikut dihitung, sehingga vektor yang hanya hidup pada koordinat kedua terukur berpanjang nol. Inilah pola soal UAS A.1: operasi di $\mathbb R^3$ yang hanya memakai dua koordinat pertama pasti gagal pada vektor $(0, 0, 1)$.
+
+**Contoh 5 dosen (matriks).** Diberikan ruang vektor yang terdiri dari himpunan $M_{2\times 2}$. Misalkan $A = \begin{bmatrix} a_1 & a_2 \\ a_3 & a_4 \end{bmatrix}$ dan $B = \begin{bmatrix} b_1 & b_2 \\ b_3 & b_4 \end{bmatrix}$ dengan $A, B \in M_{2\times 2}$ yang berlaku $\langle A, B \rangle = a_1b_1 + a_2b_2 + a_3b_3 + a_4b_4$. Buktikan bahwa $M_{2\times 2}$ dengan operasi tersebut merupakan RHD. Slide dosen menyerahkan pembuktiannya sebagai latihan ("Silakan dicoba"), dan pembuktiannya adalah Contoh 1 dengan empat koordinat: tulis matriks sebagai vektor koefisien $(a_1, a_2, a_3, a_4)$ dalam urutan entri $(1,1), (1,2), (2,1), (2,2)$, lalu $\langle A, B \rangle$ persis hasil kali titik kedua vektor koefisien itu. Simetris, aditivitas, dan homogenitas mengikuti perkalian bilangan real per suku, dan $\langle A, A \rangle = a_1^2 + a_2^2 + a_3^2 + a_4^2 \ge 0$ dengan kesamaan nol hanya untuk matriks nol. Sebagai angka: untuk $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ diperoleh $\langle A, A \rangle = 1 + 4 + 9 + 16 = 30$, jadi panjangnya $\|A\| = \sqrt{30}$. Pelajaran umumnya: hasil kali dalam tidak hanya hidup di $\mathbb R^n$; ia hidup di ruang vektor apa pun yang vektornya bisa ditulis sebagai daftar koefisien.
+
+<KamusSimbol judul="Simbol pada halaman ini">
+
+| Simbol | Arti | Contoh |
+|---|---|---|
+| $\langle u, v \rangle$ | hasil kali dalam $u$ dan $v$: satu bilangan real | $\langle (1, 2, -1), (2, -1, 3) \rangle = -7$ pada Contoh 1 |
+| RHD | ruang hasil kali dalam: ruang vektor yang dilengkapi hasil kali dalam | $\mathbb R^n$ dengan hasil kali titik (Contoh 1 dosen) |
+| $\|u\|$ | norma (panjang) $u$: $\sqrt{\langle u, u \rangle}$ | $\|(1, 2, -1)\| = 3$ pada Contoh 1 |
+| $d(u, v)$ | jarak $u$ dan $v$: $\|u - v\|$ | $d((1, 0), (0, 1)) = \sqrt{5}$ pada coretan hlm. 17 |
+| $u \perp v$ | $u$ ortogonal terhadap $v$: $\langle u, v \rangle = 0$ | $(1, -2) \perp (2, 1)$ pada UAS A.3 |
+| $\operatorname{Proj}_W u$ | proyeksi ortogonal $u$ pada subruang $W$ | $(2/3, 2/3, 4/3)$ pada ilustrasi Contoh 8 dosen (§5) |
+| $w_1, w_2, \ldots$ | vektor hasil Gram–Schmidt: basis ortonormal | Contoh 2 dan Contoh 3 |
+
+</KamusSimbol>
+
+## Rumus
+
+<Teorema judul="Norma, jarak, dan kosinus sudut">
+
+Jika $V$ merupakan suatu ruang hasilkali dalam, maka norma (panjang) sebuah vektor pada $V$ didefinisikan sebagai
+
+$$
+\|u\| = \langle u, u \rangle^{1/2} = \sqrt{\langle u, u \rangle}.
+$$
+
+Suatu vektor $u$ disebut vektor normal (vektor satuan) jika $\|u\| = 1$. Jarak antara dua vektor $u$ dan $v$ dinotasikan $d(u, v)$ dan didefinisikan sebagai
+
+$$
+d(u, v) = \|u - v\| = \sqrt{\langle u - v, u - v \rangle}.
+$$
+
+Untuk $u, v \ne 0$, kosinus sudut $\theta$ antara $u$ dan $v$ adalah
+
+$$
+\cos\theta = \frac{\langle u, v \rangle}{\|u\|\,\|v\|}.
+$$
+
+</Teorema>
+
+Bedah makna ketiga rumus itu. Norma adalah akar dari $\langle u, u \rangle$: hasil kali dalam vektor dengan dirinya sendiri mengukur kuadrat panjangnya, dan akar mengembalikan panjangnya. Istilah *vektor normal* pada teorema di atas berarti vektor satuan (berpanjang satu), bukan vektor yang tegak lurus terhadap sesuatu. Pada RHD Euclides rumus itu berbunyi $\|u\| = \sqrt{u_1^2 + u_2^2 + \cdots + u_n^2}$, persis teorema Pythagoras yang diperluas ke $n$ koordinat. Jarak adalah panjang selisih kedua vektor, karena selisih $u - v$ adalah anak panah dari ujung $v$ ke ujung $u$; pada RHD Euclides, $d(u, v) = \sqrt{(u_1 - v_1)^2 + (u_2 - v_2)^2 + \cdots + (u_n - v_n)^2}$. Kosinus sudut membandingkan hasil kali dalam dengan hasil kali kedua panjang: nilainya $1$ bila kedua vektor searah, $-1$ bila berlawanan arah, dan $0$ bila keduanya tegak lurus. Rumus kosinus ini adalah akibat langsung dari definisi norma di atas; sebagai angka, untuk $u = (1, 0)$ dan $v = (1, 1)$ pada RHD Euclides diperoleh $\cos\theta = 1/(\sqrt{1}\,\sqrt{2}) = 1/\sqrt{2}$, yaitu sudut $45^\circ$. Perhatikan bahwa ketiga rumus memakai hasil kali dalam yang sedang berlaku: pada hasil kali dalam berbobot, panjang dan jarak dihitung dengan bobot itu, bukan dengan hasil kali titik biasa.
+
+**Coretan hlm. 17 dosen (norma dan jarak berbobot).** Diketahui $\bar{x}, \bar{y} \in \mathbb R^2$ dengan $\langle x, y \rangle = 3x_1y_1 + 2x_2y_2$, $\bar{x} = (1, 0)$, dan $\bar{y} = (0, 1)$. Norma $\bar{x}$ adalah $\|\bar{x}\| = \langle \bar{x}, \bar{x} \rangle^{1/2} = \sqrt{3 \cdot 1 \cdot 1 + 2 \cdot 0 \cdot 0} = \sqrt{3}$. Jaraknya adalah $d(\bar{x}, \bar{y}) = \|(1, 0) - (0, 1)\| = \|(1, -1)\| = \langle (1, -1), (1, -1) \rangle^{1/2} = \sqrt{3 \cdot 1 \cdot 1 + 2(-1)(-1)} = \sqrt{3 + 2} = \sqrt{5}$. Perhatikan bahwa pada hasil kali titik biasa kedua vektor itu berpanjang $1$ dan berjarak $\sqrt{2}$; bobot $3$ dan $2$ mengubah kedua angka itu. Inilah sebabnya soal UAS A.2 menanyakan panjang terhadap hasil kali dalam yang diberikan, bukan panjang Euclides biasa.
+
+<Catatan judul="PERLU_CEK — bagian d(u, v) UAS A.2">
+
+Soal UAS A.2 juga menanyakan jarak $d(u, v)$, tetapi foto soal tidak menuliskan vektor $v$ mana pun — hanya vektor $u = (2, -3)$ dan hasil kali dalamnya yang tertulis. Karena itu bagian jarak $d(u, v)$ **tidak dikerjakan di halaman ini** dan tidak ada nilai jarak yang ditulis: nilainya tidak dapat dihitung tanpa $v$. Bagian ini menunggu konfirmasi dosen atau pemilik.
+
+</Catatan>
+
+<Definisi judul="Himpunan ortogonal dan ortonormal">
+
+Sebuah himpunan vektor pada ruang hasilkali dalam dinamakan **himpunan ortogonal** jika semua pasangan vektor yang berbeda dalam himpunan tersebut adalah ortogonal (saling tegak lurus). **Himpunan ortonormal** adalah himpunan ortogonal yang setiap vektornya memiliki panjang (normanya) satu.
+
+Secara operasional: misalkan $T = \{c_1, c_2, \ldots, c_n\}$ pada suatu RHD. $T$ dikatakan himpunan vektor ortogonal jika $\langle c_i, c_j \rangle = 0$ untuk setiap $i \ne j$. $T$ dikatakan himpunan vektor ortonormal jika selain itu untuk setiap $i$ berlaku $\|c_i\| = 1$, yaitu $\langle c_i, c_i \rangle = 1$.
+
+</Definisi>
+
+**Contoh 5 dosen (tiga himpunan, hlm. 20).** Pada RHD Euclides: himpunan $A = \{(1, 0), (-1, 0)\}$ bukan himpunan ortogonal, karena $\langle (1, 0), (-1, 0) \rangle = -1 \ne 0$; kedua vektornya segaris berlawanan arah, bukan tegak lurus. Himpunan $B = \{(1, 0), (0, -1)\}$ merupakan himpunan ortonormal, karena hasil kali dalamnya $0$ dan kedua normanya $1$. Himpunan $C = \{(1/\sqrt{2}, 1/\sqrt{2}), (-1/\sqrt{2}, 1/\sqrt{2})\}$ merupakan himpunan ortonormal, karena hasil kali dalamnya $-1/2 + 1/2 = 0$ dan norma masing-masing $\sqrt{1/2 + 1/2} = 1$. Perhatikan pola pemeriksaannya: ortogonalitas memeriksa pasangan yang berbeda, ortonormalitas menambahkan pemeriksaan norma setiap vektor. Himpunan bisa ortogonal tanpa ortonormal, seperti $S = \{(1, -2), (2, 1)\}$ pada UAS A.3 yang hasil kali dalamnya $0$ tetapi normanya $\sqrt{5}$.
+
+<Teorema judul="Koefisien terhadap basis ortonormal">
+
+Misalkan $S = \{v_1, v_2, \ldots, v_n\}$ adalah basis ortonormal untuk RHD $V$. Jika $u$ adalah sembarang vektor pada $V$, maka $u = k_1v_1 + k_2v_2 + \cdots + k_nv_n$ dengan
+
+$$
+k_i = \langle u, v_i \rangle \qquad \text{untuk setiap } i,
+$$
+
+sehingga kombinasi linier itu dapat ditulis sebagai
+
+$$
+u = \langle u, v_1 \rangle v_1 + \langle u, v_2 \rangle v_2 + \cdots + \langle u, v_n \rangle v_n.
+$$
+
+</Teorema>
+
+Alasan teorema itu singkat dan layak diikuti. Ambil hasil kali dalam kedua ruas $u = k_1v_1 + \cdots + k_nv_n$ dengan $v_i$: ruas kanan menjadi $k_1\langle v_1, v_i \rangle + \cdots + k_i\langle v_i, v_i \rangle + \cdots + k_n\langle v_n, v_i \rangle$ karena aditivitas dan homogenitas. Karena $S$ ortonormal, $\langle v_j, v_i \rangle = 0$ untuk $j \ne i$ dan $\langle v_i, v_i \rangle = 1$, jadi semua suku gugur kecuali suku ke-$i$, dan tersisa $\langle u, v_i \rangle = k_i$. Inilah keuntungan basis ortonormal: koefisien tidak perlu dicari lewat SPL, melainkan dibaca satu per satu dari hasil kali dalam.
+
+**Contoh 6 dosen.** Tentukan kombinasi linier dari $a = (1, 2)$ pada RHD Euclides berupa bidang yang dibangun oleh $u = (1/\sqrt{2}, 1/\sqrt{2})$ dan $v = (1/\sqrt{2}, -1/\sqrt{2})$. Perhatikan bahwa $\{u, v\}$ merupakan basis ortonormal: hasil kali dalamnya $1/2 - 1/2 = 0$ dan kedua normanya $1$. Maka $a = \langle a, u \rangle u + \langle a, v \rangle v$ dengan $\langle a, u \rangle = 1/\sqrt{2} + 2/\sqrt{2} = 3/\sqrt{2}$ dan $\langle a, v \rangle = 1/\sqrt{2} - 2/\sqrt{2} = -1/\sqrt{2}$. Jadi $a = \frac{3}{\sqrt{2}}u - \frac{1}{\sqrt{2}}v$. Cek: $\frac{3}{\sqrt{2}}(1/\sqrt{2}, 1/\sqrt{2}) - \frac{1}{\sqrt{2}}(1/\sqrt{2}, -1/\sqrt{2}) = (3/2 - 1/2, 3/2 + 1/2) = (1, 2)$, persis vektor $a$.
+
+<Teorema judul="Proyeksi ortogonal dan proses Gram–Schmidt">
+
+Misalkan $W$ subruang RHD dengan basis ortonormal $\{w_1, w_2, \ldots, w_m\}$. **Proyeksi ortogonal** vektor $u$ pada $W$ adalah
+
+$$
+\operatorname{Proj}_W u = \langle u, w_1 \rangle w_1 + \langle u, w_2 \rangle w_2 + \cdots + \langle u, w_m \rangle w_m,
+$$
+
+dan residu $u - \operatorname{Proj}_W u$ ortogonal terhadap setiap vektor di $W$.
+
+**Proses Gram–Schmidt** adalah prosedur untuk menentukan basis ortonormal dari basis sembarang $S = \{c_1, c_2, \ldots, c_n\}$ bagi suatu RHD $V$:
+
+1. $w_1 = \dfrac{c_1}{\|c_1\|}$.
+2. $w_2 = \dfrac{c_2 - \langle c_2, w_1 \rangle w_1}{\|c_2 - \langle c_2, w_1 \rangle w_1\|}$, yaitu vektor satuan searah $q_1 = c_2 - p_1$ dengan $p_1 = \operatorname{Proj}_{w_1} c_2 = \langle c_2, w_1 \rangle w_1$.
+3. $w_3 = \dfrac{c_3 - \langle c_3, w_1 \rangle w_1 - \langle c_3, w_2 \rangle w_2}{\|c_3 - \langle c_3, w_1 \rangle w_1 - \langle c_3, w_2 \rangle w_2\|}$, yaitu vektor satuan yang tegak lurus terhadap bidang $W = \operatorname{Span}\{w_1, w_2\}$, dengan $p_2 = \operatorname{Proj}_W c_3 = \langle c_3, w_1 \rangle w_1 + \langle c_3, w_2 \rangle w_2$.
+
+Langkah berikutnya meneruskan pola yang sama: dari $c_j$ kurangkan proyeksinya pada semua $w_i$ sebelumnya, lalu bagi dengan normanya.
+
+</Teorema>
+
+Bedah makna proses itu. Setiap langkah melakukan dua hal: membuang komponen yang sejajar dengan arah yang sudah dibangun, lalu menormalkan sisanya. Pembuangan itu persis proyeksi ortogonal: $\langle c_2, w_1 \rangle w_1$ adalah komponen $c_2$ yang sejajar $w_1$, dan mengurangkannya menyisakan $q_1$ yang tegak lurus terhadap $w_1$, seperti panel kanan Gambar pertama. Pembagian dengan norma mengubah $q_1$ menjadi vektor satuan $w_2$ tanpa mengubah arahnya. Karena setiap vektor baru tegak lurus terhadap semua vektor sebelumnya dan berpanjang satu, hasil akhirnya basis ortonormal untuk ruang yang sama dengan basis awal. Urutan basis awal menentukan hasil akhir: Gram–Schmidt pada urutan yang berbeda memberi basis ortonormal yang berbeda untuk ruang yang sama.
+
+Jembatan dari Bab 5.2: rumus proyeksi di atas adalah rumus yang sama dengan proyeksi hasil kali titik pada Bab 5.2 — hanya hasil kali titiknya diganti hasil kali dalam yang sedang berlaku. Bila hasil kali dalamnya adalah hasil kali titik biasa, kedua rumus itu persis sama; karena itu keterampilan menghitung proyeksi dari Bab 5.2 langsung terpakai di sini, dan Gram–Schmidt di atas tidak lain adalah proyeksi yang dipakai berulang kali.
+
+### Proyeksi ortogonal pada bidang (Contoh 8 dosen)
+
+Contoh ini adalah Contoh 8 pada slide dosen: tentukan proyeksi ortogonal vektor pada bidang yang dibangun dua vektor.
+
+**Diketahui.** Bidang $W$ dibangun oleh $v_1 = (1, 0, 1)$ dan $v_2 = (0, 1, 1)$, merupakan subruang RHD Euclides di $\mathbb R^3$, dan $u = (1, 1, 1)$.
+
+**Ditanya.** Proyeksi ortogonal $u$ pada bidang $W$.
+
+**Jawab.** Langkah awal: ubah basis $\{v_1, v_2\}$ menjadi basis ortonormal dengan Gram–Schmidt.
+
+**Langkah 1.** $\|v_1\| = \sqrt{1^2 + 0^2 + 1^2} = \sqrt{2}$, jadi
+
+$$
+w_1 = \frac{v_1}{\|v_1\|} = \frac{(1, 0, 1)}{\sqrt{2}} = \left(\frac{1}{\sqrt{2}}, 0, \frac{1}{\sqrt{2}}\right).
+$$
+
+**Langkah 2.** Hitung koefisien $v_2$ terhadap $w_1$: $\langle v_2, w_1 \rangle = \langle (0, 1, 1), (1/\sqrt{2}, 0, 1/\sqrt{2}) \rangle = 0 + 0 + 1/\sqrt{2} = 1/\sqrt{2}$. Maka komponen sejajarnya adalah $\langle v_2, w_1 \rangle w_1 = \frac{1}{\sqrt{2}}(1/\sqrt{2}, 0, 1/\sqrt{2}) = (1/2, 0, 1/2)$, dan sisanya
+
+$$
+q = v_2 - \langle v_2, w_1 \rangle w_1 = (0, 1, 1) - (1/2, 0, 1/2) = (-1/2, 1, 1/2).
+$$
+
+Norma sisa itu adalah $\|q\| = \sqrt{(1/2)^2 + 1^2 + (1/2)^2} = \sqrt{1/4 + 1 + 1/4} = \sqrt{6}/2$, jadi
+
+$$
+w_2 = \frac{q}{\|q\|} = \frac{(-1/2, 1, 1/2)}{\sqrt{6}/2} = \left(-\frac{1}{\sqrt{6}}, \frac{2}{\sqrt{6}}, \frac{1}{\sqrt{6}}\right).
+$$
+
+Basis ortonormal bidang $W$ adalah $\{w_1, w_2\}$.
+
+**Langkah 3.** Hitung koefisien proyeksi $u$: $\langle u, w_1 \rangle = 1/\sqrt{2} + 0 + 1/\sqrt{2} = 2/\sqrt{2} = \sqrt{2}$ dan $\langle u, w_2 \rangle = -1/\sqrt{6} + 2/\sqrt{6} + 1/\sqrt{6} = 2/\sqrt{6}$.
+
+**Langkah 4.** Jumlahkan proyeksinya per koordinat:
+
+$$
+\begin{aligned}
+\operatorname{Proj}_W u &= \langle u, w_1 \rangle w_1 + \langle u, w_2 \rangle w_2 && \text{(rumus proyeksi)}\\
+&= \sqrt{2}\left(\frac{1}{\sqrt{2}}, 0, \frac{1}{\sqrt{2}}\right) + \frac{2}{\sqrt{6}}\left(-\frac{1}{\sqrt{6}}, \frac{2}{\sqrt{6}}, \frac{1}{\sqrt{6}}\right) && \text{(koefisien Langkah 3)}\\
+&= (1, 0, 1) + (-1/3, 2/3, 1/3) && \text{(kalikan skalar per koordinat)}\\
+&= \boxed{(2/3, 2/3, 4/3)} && \text{(jumlah vektor per koordinat)}.
+\end{aligned}
+$$
+
+**Cek.** Residunya adalah $u - \operatorname{Proj}_W u = (1 - 2/3, 1 - 2/3, 1 - 4/3) = (1/3, 1/3, -1/3)$. Hasil kali dalamnya dengan pembangun bidang: $\langle (1/3, 1/3, -1/3), (1, 0, 1) \rangle = 1/3 + 0 - 1/3 = 0$ dan $\langle (1/3, 1/3, -1/3), (0, 1, 1) \rangle = 0 + 1/3 - 1/3 = 0$. Residu tegak lurus terhadap kedua pembangun, jadi tegak lurus terhadap seluruh bidang $W$, sesuai sifat proyeksi ortogonal pada Gambar pertama.
+
+<KapanDipakai judul="Sinyal kata kunci soal">
+
+- Kata **"periksa apakah hasil kali dalam"** berarti periksa empat aksioma dengan vektor sembarang, atau cari satu penyangkal konkret. Periksa positivitas lebih dulu: cari vektor tak nol dengan $\langle u, u \rangle \le 0$, misalnya vektor yang hanya hidup pada koordinat berbobot negatif atau koordinat yang tidak ikut dihitung.
+- Kata **"panjang"** atau **"norma"** terhadap suatu hasil kali dalam berarti hitung $\sqrt{\langle u, u \rangle}$ dengan operasi yang diberikan soal, bukan hasil kali titik biasa. Kata **"jarak"** berarti $\|u - v\|$ dengan operasi yang sama.
+- Kata **"ortogonal"** berarti periksa $\langle c_i, c_j \rangle = 0$ untuk pasangan berbeda. Kata **"ortonormal"** berarti periksa pasangan itu **dan** $\|c_i\| = 1$ untuk setiap vektor.
+- Kata **"proyeksi ortogonal pada $W$"** berarti bangun basis ortonormal $W$ lebih dulu (Gram–Schmidt pada pembangunnya), lalu jumlahkan $\langle u, w_i \rangle w_i$. Cek residunya ortogonal terhadap pembangun $W$.
+- Kata **"tentukan basis ortonormal dari basis tersebut"** berarti jalankan Gram–Schmidt pada urutan yang diberikan soal, langkah demi langkah, dan cek semua pasangan hasil kali dalam vektor hasilnya.
+- Kata **"koordinat terhadap basis ortonormal"** berarti koefisiennya adalah $\langle u, v_i \rangle$; tidak perlu SPL.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+**Menguji hasil kali dalam** (diberikan operasi $\langle u, v \rangle$ pada $V$):
+
+1. **Langkah 1.** Periksa positivitas lebih dulu sebagai saringan cepat. Hitung $\langle u, u \rangle$ secara umum dan cari vektor tak nol yang membuatnya negatif atau nol. Bobot negatif pada satu koordinat dan koordinat yang tidak ikut dihitung adalah dua pola yang paling sering menggugurkan. Bila ditemukan, operasi bukan hasil kali dalam dan selesai.
+2. **Langkah 2.** Ambil $u, v$ sembarang dengan koordinat umum dan periksa $\langle u, v \rangle = \langle v, u \rangle$ suku demi suku.
+3. **Langkah 3.** Ambil $u, v, w$ sembarang, hitung $\langle u + v, w \rangle$ dari definisi operasi, lalu hitung $\langle u, w \rangle + \langle v, w \rangle$ secara terpisah, dan bandingkan per suku. Tulis setiap pengembangan satu baris satu operasi.
+4. **Langkah 4.** Ambil $u, v$ sembarang dan $k \in \mathbb R$ sembarang, hitung $\langle ku, v \rangle$ dan $k\langle u, v \rangle$, dan bandingkan. Perhatikan operasi yang memuat kuadrat koordinat: faktor skalar yang muncul adalah $k^2$, bukan $k$.
+5. **Langkah 5.** Bila keempat aksioma berlaku untuk vektor dan skalar sembarang, simpulkan operasi itu hasil kali dalam. Bila salah satu gagal, tunjukkan satu penyangkal konkret dengan angka dan simpulkan bukan hasil kali dalam.
+
+**Norma dan jarak** (diberikan hasil kali dalam dan vektor $u, v$):
+
+1. **Langkah 1.** Hitung $\langle u, u \rangle$ dengan operasi yang diberikan soal, suku demi suku, lalu $\|u\| = \sqrt{\langle u, u \rangle}$. Simpan bentuk akar eksak selama perhitungan.
+2. **Langkah 2.** Untuk jarak, bentuk selisih $u - v$ lebih dulu, lalu hitung $\|u - v\|$ dengan cara yang sama.
+3. **Langkah 3.** Untuk sudut, hitung $\cos\theta = \langle u, v \rangle / (\|u\|\,\|v\|)$. Nilai $0$ berarti ortogonal; penyebut nol berarti salah satu vektor adalah vektor nol dan sudutnya tidak terdefinisi.
+
+**Proyeksi ortogonal pada subruang $W$** (diberikan pembangun $W$ dan vektor $u$):
+
+1. **Langkah 1.** Ubah pembangun $W$ menjadi basis ortonormal $\{w_1, \ldots, w_m\}$ dengan Gram–Schmidt.
+2. **Langkah 2.** Hitung setiap koefisien $\langle u, w_i \rangle$ satu per satu.
+3. **Langkah 3.** Jumlahkan $\operatorname{Proj}_W u = \sum_i \langle u, w_i \rangle w_i$ per koordinat.
+4. **Langkah 4.** Cek residu $u - \operatorname{Proj}_W u$: hasil kali dalamnya dengan setiap pembangun $W$ harus $0$. Bila $u$ sudah terletak pada $W$, proyeksinya adalah $u$ itu sendiri dan residunya nol.
+
+**Gram–Schmidt** (diberikan basis $\{c_1, c_2, \ldots, c_n\}$):
+
+1. **Langkah 1.** Hitung $\|c_1\|$, lalu $w_1 = c_1 / \|c_1\|$.
+2. **Langkah 2.** Hitung koefisien $\langle c_2, w_1 \rangle$, bentuk $q_1 = c_2 - \langle c_2, w_1 \rangle w_1$ per koordinat, hitung $\|q_1\|$, lalu $w_2 = q_1 / \|q_1\|$.
+3. **Langkah 3.** Hitung koefisien $\langle c_3, w_1 \rangle$ dan $\langle c_3, w_2 \rangle$, bentuk $q_2 = c_3 - \langle c_3, w_1 \rangle w_1 - \langle c_3, w_2 \rangle w_2$ per koordinat, hitung $\|q_2\|$, lalu $w_3 = q_2 / \|q_2\|$. Teruskan pola yang sama untuk vektor berikutnya.
+4. **Langkah 4.** Cek hasil akhir: $\langle w_i, w_i \rangle = 1$ untuk setiap $i$ dan $\langle w_i, w_j \rangle = 0$ untuk setiap $i \ne j$. Cek ini wajib, karena satu kesalahan tanda pada koefisien membuat vektor berikutnya tidak tegak lurus.
+
+**Latihan Bab VI No. 1 dosen (tiga penyangkal).** Periksa apakah operasi berikut merupakan hasil kali dalam atau bukan. (a) $\langle u, v \rangle = u_1^2v_1 + u_2v_2^2$ di $\mathbb R^2$: bukan hasil kali dalam, karena homogenitas gagal. Ambil $u = v = (1, 0)$ dan $k = 2$: $\langle 2u, v \rangle = \langle (2, 0), (1, 0) \rangle = 4 \cdot 1 + 0 = 4$, sedangkan $2\langle u, v \rangle = 2(1 \cdot 1 + 0) = 2$. Karena $4 \ne 2$, aksioma homogenitas tidak terpenuhi; kuadrat pada koordinat membuat faktor skalar muncul sebagai $k^2$. (b) $\langle u, v \rangle = u_1v_1 + 2u_2v_2 - u_3v_3$ di $\mathbb R^3$: bukan hasil kali dalam, karena untuk $u = (0, 0, 1)$ diperoleh $\langle u, u \rangle = -1 < 0$, melanggar positivitas, persis pola Contoh 3. (c) $\langle u, v \rangle = u_1v_3 + u_2v_2 + u_3v_1$ di $\mathbb R^3$: bukan hasil kali dalam, karena untuk $u = (1, 0, -1)$ diperoleh $\langle u, u \rangle = (1)(-1) + 0 + (-1)(1) = -2 < 0$, melanggar positivitas. Perhatikan bahwa operasi (c) simetris dan linier, tetapi tetap gagal: keempat aksioma harus terpenuhi semuanya.
+
+**Latihan Bab VI No. 2 dosen (ortogonalitas menentukan $k$).** Tentukan nilai $k$ sehingga vektor $(k, k, 1)$ dan vektor $(k, 5, 6)$ adalah ortogonal dalam ruang Euclides. Ortogonal berarti hasil kali titiknya nol: $k \cdot k + k \cdot 5 + 1 \cdot 6 = 0$, yaitu $k^2 + 5k + 6 = 0$. Faktorkan: $(k + 2)(k + 3) = 0$, jadi $k = -2$ atau $k = -3$. Cek untuk $k = -2$: $(-2, -2, 1) \cdot (-2, 5, 6) = 4 - 10 + 6 = 0$. Cek untuk $k = -3$: $(-3, -3, 1) \cdot (-3, 5, 6) = 9 - 15 + 6 = 0$. Kedua nilai itu memenuhi syarat ortogonalitas.
+
+**Latihan Bab VI No. 3 dosen (proyeksi pada bidang).** $W$ merupakan subruang RHD Euclides di $\mathbb R^3$ yang dibangun oleh $(1, 1, 0)$ dan $(1, 0, -1)$. Tentukan proyeksi ortogonal vektor $(-1, 1, 2)$ pada $W$. Gram–Schmidt pada pembangunnya memberi $w_1 = (1, 1, 0)/\sqrt{2}$. Koefisien pembangun kedua terhadap $w_1$ adalah $\langle (1, 0, -1), w_1 \rangle = (1 + 0 + 0)/\sqrt{2} = 1/\sqrt{2}$, jadi komponen sejajarnya adalah $\frac{1}{\sqrt{2}}w_1 = (1/2, 1/2, 0)$ dan sisanya $q = (1, 0, -1) - (1/2, 1/2, 0) = (1/2, -1/2, -1)$ dengan $\|q\| = \sqrt{3/2}$; diperoleh $w_2 = (1, -1, -2)/\sqrt{6}$. Koefisien proyeksinya adalah $\langle (-1, 1, 2), w_1 \rangle = 0$ dan $\langle (-1, 1, 2), w_2 \rangle = -6/\sqrt{6} = -\sqrt{6}$, sehingga proyeksinya $0 \cdot w_1 - \sqrt{6} \cdot w_2 = -(1, -1, -2) = (-1, 1, 2)$. Hasilnya vektor itu sendiri, dan alasannya terlihat dari kombinasi $(-1, 1, 2) = (1, 1, 0) - 2(1, 0, -1)$: vektor tersebut sudah terletak pada $W$, jadi residunya nol. Ini cek yang berguna: proyeksi vektor yang sudah berada di subruangnya tidak mengubah vektor itu.
+
+## Contoh soal
+
+<FokusUAS judul="Pola soal hasil kali dalam pada UAS ALIN 2025">
+
+Arsip UAS ALIN 2025 memuat pola A.1–A.3 dan B.1 untuk bab ini. A.1 menanyakan mengapa operasi $\langle u, v \rangle = 2a_1a_2 + 3b_1b_2$ di $\mathbb R^3$ bukan hasil kali dalam: jawabannya satu penyangkal positivitas, yaitu $u = (0, 0, 1)$ dengan $\langle u, u \rangle = 0$ (pola Contoh 4). A.2 menanyakan panjang $u = (2, -3)$ terhadap hasil kali dalam $\langle u, v \rangle = a_1a_2 + 3b_1b_2$ di $\mathbb R^2$: panjangnya $\sqrt{4 + 27} = \sqrt{31}$ (Soal 3); bagian $d(u, v)$ pada foto soal tidak menuliskan vektor $v$, jadi bagian itu ditandai `PERLU_CEK` di §5 dan tidak dikarang di halaman ini. A.3 menanyakan apakah $S = \{(1, -2), (2, 1)\}$ basis ortogonal dan ortonormal: hasil kali dalamnya $0$ sehingga ortogonal, tetapi normanya $\sqrt{5}$ sehingga tidak ortonormal (Soal 4). B.1 meminta basis ortonormal dari basis kolom $(1, 1, 1)$, $(1, 2, 1)$, $(-1, 1, 1)$ dengan hasil kali titik: jawabannya Gram–Schmidt tiga langkah (Contoh 3). Kunci keempat pola itu sama: tulis operasi yang berlaku, periksa aksioma atau koefisien satu per satu, dan cek hasil akhir dengan hasil kali dalam.
+</FokusUAS>
+
+### Hasil kali dalam berbobot dan norma vektor (Contoh 2 dosen)
+
+<Contoh id="ex-al-10-01-001" tingkat="mudah" hasil="3">
+
+Contoh ini adalah Contoh 2 pada slide dosen: buktikan operasi berbobot berikut adalah hasil kali dalam, lalu hitung satu norma.
+
+**Diketahui.** $W \subseteq \mathbb R^3$ dilengkapi operasi $\langle u, v \rangle = 2u_1v_1 + u_2v_2 + 3u_3v_3$ dengan $u, v \in W$.
+
+**Ditanya.** Buktikan $W$ adalah ruang hasilkali dalam. Untuk $u = (1, 2, -1)$ dan $v = (2, -1, 3)$, tentukan $\langle u, v \rangle$ dan $\|u\|$.
+
+**Jawab.** Ambil $u, v, w \in W$ sembarang dan $k \in \mathbb R$ sembarang.
+
+**1. Simetris.** $\langle u, v \rangle = 2u_1v_1 + u_2v_2 + 3u_3v_3 = 2v_1u_1 + v_2u_2 + 3v_3u_3 = \langle v, u \rangle$, karena perkalian bilangan real komutatif pada setiap suku. Terbukti simetris.
+
+**2. Aditivitas.** $\langle u + v, w \rangle = \langle (u_1 + v_1, u_2 + v_2, u_3 + v_3), (w_1, w_2, w_3) \rangle = 2(u_1 + v_1)w_1 + (u_2 + v_2)w_2 + 3(u_3 + v_3)w_3$. Kembangkan setiap suku dengan sifat distributif: $= 2u_1w_1 + 2v_1w_1 + u_2w_2 + v_2w_2 + 3u_3w_3 + 3v_3w_3$. Kelompokkan suku $u$ dan suku $v$: $= (2u_1w_1 + u_2w_2 + 3u_3w_3) + (2v_1w_1 + v_2w_2 + 3v_3w_3) = \langle u, w \rangle + \langle v, w \rangle$. Bersifat aditivitas.
+
+**3. Homogenitas.** $\langle ku, v \rangle = \langle (ku_1, ku_2, ku_3), (v_1, v_2, v_3) \rangle = 2ku_1v_1 + ku_2v_2 + 3ku_3v_3 = k(2u_1v_1 + u_2v_2 + 3u_3v_3) = k\langle u, v \rangle$, karena faktor $k$ yang sama keluar dari setiap suku. Dengan cara yang sama $\langle u, kv \rangle = k\langle u, v \rangle$. Bersifat homogenitas.
+
+**4. Positivitas.** $\langle u, u \rangle = 2u_1^2 + u_2^2 + 3u_3^2 \ge 0$, karena setiap suku adalah kuadrat dikali bobot positif. Jumlah itu nol hanya bila $u_1 = u_2 = u_3 = 0$, yaitu $u = 0$. Jadi $\langle u, v \rangle = 2u_1v_1 + u_2v_2 + 3u_3v_3$ merupakan hasil kali dalam, dan terbukti $W$ adalah ruang hasilkali dalam (RHD).
+
+Terakhir, hitung dengan operasi itu:
+
+$$
+\begin{aligned}
+\langle u, v \rangle &= 2(1)(2) + (2)(-1) + 3(-1)(3) && \text{(substitusi } u = (1, 2, -1), v = (2, -1, 3))\\
+&= 4 - 2 - 9 = -7 && \text{(hitung setiap suku)},
+\end{aligned}
+$$
+
+$$
+\begin{aligned}
+\|u\| &= \sqrt{\langle u, u \rangle} = \sqrt{2(1)^2 + (2)^2 + 3(-1)^2} && \text{(definisi norma)}\\
+&= \sqrt{2 + 4 + 3} = \sqrt{9} = \boxed{3} && \text{(jumlahkan, lalu akar)}.
+\end{aligned}
+$$
+
+**Cek.** $\|u\|^2 = 9$ sama dengan $\langle u, u \rangle = 9$, sesuai definisi norma. Perhatikan bahwa pada hasil kali titik biasa norma vektor yang sama adalah $\sqrt{1 + 4 + 1} = \sqrt{6}$; bobot $2$ dan $3$ mengubah panjangnya menjadi $3$. Karena itu soal yang menyebut hasil kali dalam tertentu selalu harus dihitung dengan operasi itu.
+
+</Contoh>
+
+### Gram–Schmidt pada basis $\mathbb R^3$ (Contoh 7 dosen)
+
+<Contoh id="ex-al-10-01-002" tingkat="sedang" hasil="0,-1/sqrt(2),1/sqrt(2)">
+
+Contoh ini adalah Contoh 7 pada slide dosen: transformasikan basis berikut menjadi basis ortonormal.
+
+**Diketahui.** $B = \{u_1 = (1, 1, 1), u_2 = (0, 1, 1), u_3 = (0, 0, 1)\}$ merupakan basis pada RHD Euclides di $\mathbb R^3$.
+
+**Ditanya.** Basis ortonormal dari $B$ dengan proses Gram–Schmidt.
+
+**Jawab.**
+
+**Langkah 1.** $\|u_1\| = \sqrt{1 + 1 + 1} = \sqrt{3}$, jadi
+
+$$
+v_1 = \frac{u_1}{\|u_1\|} = \frac{(1, 1, 1)}{\sqrt{3}} = \left(\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}\right).
+$$
+
+**Langkah 2.** Koefisien $u_2$ terhadap $v_1$ adalah $\langle u_2, v_1 \rangle = 0 + 1/\sqrt{3} + 1/\sqrt{3} = 2/\sqrt{3}$. Maka
+
+$$
+\begin{aligned}
+u_2 - \operatorname{Proj}_{v_1} u_2 &= u_2 - \langle u_2, v_1 \rangle v_1 && \text{(buang komponen sejajar } v_1)\\
+&= (0, 1, 1) - \frac{2}{\sqrt{3}}\left(\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}\right) && \text{(koefisien Langkah 2)}\\
+&= (0, 1, 1) - (2/3, 2/3, 2/3) = (-2/3, 1/3, 1/3) && \text{(kurangi per koordinat)}.
+\end{aligned}
+$$
+
+Norma sisa itu adalah $\sqrt{4/9 + 1/9 + 1/9} = \sqrt{6}/3$, sehingga
+
+$$
+v_2 = \frac{(-2/3, 1/3, 1/3)}{\sqrt{6}/3} = \left(-\frac{2}{\sqrt{6}}, \frac{1}{\sqrt{6}}, \frac{1}{\sqrt{6}}\right).
+$$
+
+**Langkah 3.** Koefisien $u_3$ terhadap $v_1$ adalah $\langle u_3, v_1 \rangle = 1/\sqrt{3}$ dan terhadap $v_2$ adalah $\langle u_3, v_2 \rangle = 1/\sqrt{6}$. Maka
+
+$$
+\begin{aligned}
+u_3 - \operatorname{Proj}_W u_3 &= u_3 - \langle u_3, v_1 \rangle v_1 - \langle u_3, v_2 \rangle v_2 && \text{(buang komponen sejajar } v_1 \text{ dan } v_2)\\
+&= (0, 0, 1) - \frac{1}{\sqrt{3}}\left(\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}\right) - \frac{1}{\sqrt{6}}\left(-\frac{2}{\sqrt{6}}, \frac{1}{\sqrt{6}}, \frac{1}{\sqrt{6}}\right) && \text{(koefisien dikali vektornya)}\\
+&= (0, 0, 1) - (1/3, 1/3, 1/3) - (-1/3, 1/6, 1/6) && \text{(kedua komponen per koordinat)}\\
+&= (0, -1/2, 1/2) && \text{(kurangi per koordinat)}.
+\end{aligned}
+$$
+
+Norma sisa itu adalah $\sqrt{0 + 1/4 + 1/4} = 1/\sqrt{2}$, sehingga vektor ketiganya adalah
+
+$$
+v_3 = \frac{(0, -1/2, 1/2)}{1/\sqrt{2}} = \boxed{\left(0, -\frac{1}{\sqrt{2}}, \frac{1}{\sqrt{2}}\right)}.
+$$
+
+Jadi $\{v_1, v_2, v_3\} = \{(1, 1, 1)/\sqrt{3}, (-2, 1, 1)/\sqrt{6}, (0, -1, 1)/\sqrt{2}\}$ adalah basis ortonormal untuk ruang vektor $\mathbb R^3$ dengan hasil kali dalam Euclides, persis panel kanan Gambar kedua.
+
+**Cek.** Hasil kali dalam antar vektor hasil: $\langle v_1, v_2 \rangle = (-2 + 1 + 1)/\sqrt{18} = 0$, $\langle v_1, v_3 \rangle = (0 - 1 + 1)/\sqrt{6} = 0$, dan $\langle v_2, v_3 \rangle = (0 - 1 + 1)/\sqrt{12} = 0$. Norma masing-masing: $\|v_1\|^2 = 3 \cdot (1/3) = 1$, $\|v_2\|^2 = (4 + 1 + 1)/6 = 1$, dan $\|v_3\|^2 = (0 + 1 + 1)/2 = 1$. Ketiganya saling tegak lurus dan berpanjang satu, jadi basisnya ortonormal.
+
+</Contoh>
+
+### Basis ortonormal dari basis kolom (UAS B.1)
+
+<Contoh id="ex-al-10-01-003" tingkat="ujian" hasil="-1/sqrt(2),0,1/sqrt(2)">
+
+Contoh ini adalah soal B.1 pada UAS ALIN 2025: tentukan basis ortonormal dari basis berikut.
+
+**Diketahui.** Himpunan $B = \{(1, 1, 1), (1, 2, 1), (-1, 1, 1)\}$ adalah basis bagi suatu ruang hasilkali dalam di $\mathbb R^3$ dengan hasil kali dalam $\langle u, v \rangle = a_1a_2 + b_1b_2 + c_1c_2$ untuk $u = (a_1, b_1, c_1)$ dan $v = (a_2, b_2, c_2)$.
+
+**Ditanya.** Basis ortonormal dari basis tersebut.
+
+**Jawab.** Hasil kali dalamnya adalah hasil kali titik baku, jadi Gram–Schmidt dijalankan pada urutan kolom soal: $c_1 = (1, 1, 1)$, $c_2 = (1, 2, 1)$, $c_3 = (-1, 1, 1)$.
+
+**Langkah 1.** $\|c_1\| = \sqrt{3}$, jadi $w_1 = c_1/\|c_1\| = (1, 1, 1)/\sqrt{3}$.
+
+**Langkah 2.** Koefisien $c_2$ terhadap $w_1$ adalah $\langle c_2, w_1 \rangle = (1 + 2 + 1)/\sqrt{3} = 4/\sqrt{3}$. Maka
+
+$$
+\begin{aligned}
+q_1 &= c_2 - \langle c_2, w_1 \rangle w_1 && \text{(buang komponen sejajar } w_1)\\
+&= (1, 2, 1) - \frac{4}{\sqrt{3}}\left(\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}\right) && \text{(koefisien Langkah 2)}\\
+&= (1, 2, 1) - (4/3, 4/3, 4/3) = (-1/3, 2/3, -1/3) && \text{(kurangi per koordinat)}.
+\end{aligned}
+$$
+
+Norma sisa itu adalah $\sqrt{1/9 + 4/9 + 1/9} = \sqrt{6}/3$, jadi $w_2 = q_1/(\sqrt{6}/3) = (-1, 2, -1)/\sqrt{6}$.
+
+**Langkah 3.** Koefisien $c_3$ terhadap $w_1$ adalah $\langle c_3, w_1 \rangle = (-1 + 1 + 1)/\sqrt{3} = 1/\sqrt{3}$ dan terhadap $w_2$ adalah $\langle c_3, w_2 \rangle = (1 + 2 - 1)/\sqrt{6} = 2/\sqrt{6}$. Maka
+
+$$
+\begin{aligned}
+q_2 &= c_3 - \langle c_3, w_1 \rangle w_1 - \langle c_3, w_2 \rangle w_2 && \text{(buang komponen sejajar } w_1 \text{ dan } w_2)\\
+&= (-1, 1, 1) - \frac{1}{\sqrt{3}}\left(\frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}, \frac{1}{\sqrt{3}}\right) - \frac{2}{\sqrt{6}}\left(-\frac{1}{\sqrt{6}}, \frac{2}{\sqrt{6}}, -\frac{1}{\sqrt{6}}\right) && \text{(koefisien dikali vektornya)}\\
+&= (-1, 1, 1) - (1/3, 1/3, 1/3) - (-1/3, 2/3, -1/3) && \text{(kedua komponen per koordinat)}\\
+&= (-1, 0, 1) && \text{(kurangi per koordinat)}.
+\end{aligned}
+$$
+
+Norma sisa itu adalah $\sqrt{1 + 0 + 1} = \sqrt{2}$, jadi vektor ketiganya adalah
+
+$$
+w_3 = \frac{q_2}{\|q_2\|} = \frac{(-1, 0, 1)}{\sqrt{2}} = \boxed{\left(-\frac{1}{\sqrt{2}}, 0, \frac{1}{\sqrt{2}}\right)}.
+$$
+
+Basis ortonormalnya adalah $\{w_1, w_2, w_3\} = \{(1, 1, 1)/\sqrt{3}, (-1, 2, -1)/\sqrt{6}, (-1, 0, 1)/\sqrt{2}\}$.
+
+**Cek.** Hasil kali dalam antar vektor hasil: $\langle w_1, w_2 \rangle = (-1 + 2 - 1)/\sqrt{18} = 0$, $\langle w_1, w_3 \rangle = (-1 + 0 + 1)/\sqrt{6} = 0$, dan $\langle w_2, w_3 \rangle = (1 + 0 - 1)/\sqrt{12} = 0$. Norma masing-masing: $\|w_1\|^2 = 3 \cdot (1/3) = 1$, $\|w_2\|^2 = (1 + 4 + 1)/6 = 1$, dan $\|w_3\|^2 = (1 + 0 + 1)/2 = 1$. Ketiganya saling tegak lurus dan berpanjang satu. Perhatikan bahwa $q_2 = (-1, 0, 1)$ berkoordinat bulat: sisa Gram–Schmidt sering menyederhanakan menjadi vektor arah bulat sebelum dinormalkan, dan pola itu layak dicurigai sebagai tanda hitunganmu benar.
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum judul="Jebakan hasil kali dalam, proyeksi, dan Gram–Schmidt">
+
+- **Mengira $\langle u, u \rangle \ge 0$ sudah cukup untuk positivitas.** Aksioma keempat juga menuntut $\langle u, u \rangle = 0$ hanya untuk $u = 0$. Operasi $\langle u, v \rangle = ad + cf$ pada Contoh 4 memenuhi $\langle u, u \rangle = a^2 + c^2 \ge 0$ tetapi gagal karena $u = (0, 2, 0)$ tak nol memberi $\langle u, u \rangle = 0$. Koordinat yang tidak ikut dihitung selalu menghasilkan penyangkal seperti ini.
+- **Menghitung panjang dengan hasil kali titik biasa padahal soal memberi hasil kali dalam lain.** Pada Contoh 1, $\|(1, 2, -1)\| = 3$ terhadap operasi berbobot $2u_1v_1 + u_2v_2 + 3u_3v_3$, sedangkan hasil kali titik biasa memberi $\sqrt{6}$. Norma, jarak, dan ortogonalitas semuanya bergantung pada operasi yang berlaku.
+- **Mengira ortogonal berarti ortonormal.** Himpunan $S = \{(1, -2), (2, 1)\}$ pada UAS A.3 ortogonal karena hasil kali dalamnya $0$, tetapi tidak ortonormal karena normanya $\sqrt{5}$, bukan $1$. Ortonormal menuntut kedua pemeriksaan: pasangan berbeda hasil kali dalamnya $0$ dan setiap vektor normanya $1$.
+- **Memakai rumus proyeksi $\langle u, w_i \rangle w_i$ pada basis yang belum ortonormal.** Rumus koefisien $k_i = \langle u, v_i \rangle$ hanya berlaku untuk basis ortonormal. Pada pembangun bidang ilustrasi Contoh 8 dosen (§5), proyeksi harus didahului Gram–Schmidt; memakai pembangun aslinya $(1, 0, 1)$ dan $(0, 1, 1)$ langsung pada rumus itu memberi vektor yang residunya tidak tegak lurus terhadap bidang.
+- **Lupa menormalkan pada Gram–Schmidt, atau menormalkan sebelum membuang komponen.** Urutan yang benar pada setiap langkah adalah: kurangkan proyeksi pada semua vektor sebelumnya lebih dulu, baru bagi sisa dengan normanya. Membagi $c_2$ dengan normanya sebelum mengurangkan $\langle c_2, w_1 \rangle w_1$ mengubah koefisiennya dan hasilnya tidak tegak lurus terhadap $w_1$.
+- **Tidak memeriksa hasil Gram–Schmidt.** Satu kesalahan tanda pada koefisien $\langle c_j, w_i \rangle$ membuat $w_j$ tidak tegak lurus terhadap $w_i$, dan kesalahan itu terbawa ke semua langkah berikutnya. Cek $\langle w_i, w_j \rangle = 0$ dan $\|w_i\| = 1$ pada hasil akhir selalu wajib, seperti pada Contoh 2 dan Contoh 3.
+
+</KesalahanUmum>
+
+## Ringkasan
+
+- Hasil kali dalam $\langle u, v \rangle$ memenuhi empat aksioma: simetris, aditivitas, homogenitas, dan positivitas ($\langle u, u \rangle \ge 0$ dengan kesamaan nol hanya untuk $u = 0$). Ruang vektor yang dilengkapi hasil kali dalam disebut RHD. Hasil kali titik di $\mathbb R^n$ adalah contoh bakunya (Contoh 1 dosen); operasi berbobot dengan bobot positif juga hasil kali dalam (Contoh 2 dosen, Contoh 1 di halaman ini dengan $\|(1, 2, -1)\| = 3$); bobot negatif (Contoh 3) dan koordinat yang hilang (Contoh 4, pola UAS A.1) adalah penyangkal positivitas yang paling sering keluar. Operasi yang sama berlaku untuk matriks lewat vektor koefisiennya (Contoh 5 dosen, matriks).
+- Norma $\|u\| = \sqrt{\langle u, u \rangle}$, jarak $d(u, v) = \|u - v\|$, dan $\cos\theta = \langle u, v \rangle / (\|u\|\,\|v\|)$ semuanya dihitung dengan hasil kali dalam yang berlaku; coretan hlm. 17 memberi $\|(1, 0)\| = \sqrt{3}$ dan $d((1, 0), (0, 1)) = \sqrt{5}$ pada bobot $(3, 2)$, dan UAS A.2 memberi $\|(2, -3)\| = \sqrt{31}$ pada bobot $(1, 3)$.
+- Himpunan ortogonal berarti $\langle c_i, c_j \rangle = 0$ untuk $i \ne j$; ortonormal menambahkan $\|c_i\| = 1$ (Contoh 5 hlm. 20: $A$ tidak ortogonal, $B$ dan $C$ ortonormal; UAS A.3: ortogonal tetapi tidak ortonormal). Terhadap basis ortonormal, koefisien kombinasi dibaca langsung: $k_i = \langle u, v_i \rangle$ (Contoh 6: $a = \frac{3}{\sqrt{2}}u - \frac{1}{\sqrt{2}}v$).
+- Proyeksi ortogonal $\operatorname{Proj}_W u = \sum_i \langle u, w_i \rangle w_i$ memakai basis ortonormal $W$, dan residunya tegak lurus terhadap $W$ (ilustrasi Contoh 8 dosen di §5: $(2/3, 2/3, 4/3)$ dengan residu $(1/3, 1/3, -1/3)$; Latihan No. 3: vektor yang sudah berada di $W$ proyeksinya dirinya sendiri).
+- Gram–Schmidt mengubah basis sembarang menjadi basis ortonormal untuk ruang yang sama: pada setiap langkah buang komponen sejajar semua vektor sebelumnya, lalu normalkan sisanya (Contoh 2: $\{(1, 1, 1)/\sqrt{3}, (-2, 1, 1)/\sqrt{6}, (0, -1, 1)/\sqrt{2}\}$; Contoh 3 UAS B.1: $\{(1, 1, 1)/\sqrt{3}, (-1, 2, -1)/\sqrt{6}, (-1, 0, 1)/\sqrt{2}\}$). Hasil akhir selalu dicek dengan hasil kali dalam antar vektor hasilnya.
+
+## Latihan
+
+Kerjakan lima belas soal berikut untuk menguji empat aksioma hasil kali dalam, norma dan jarak berbobot, ortogonalitas, serta Gram–Schmidt, termasuk pola UAS ALIN 2025 A.1–A.3 dan B.1.
+
+<Latihan bab="10-ruang-hasil-kali-dalam" subbab="hasil-kali-dalam-dan-gram-schmidt" />

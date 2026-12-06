@@ -1,0 +1,357 @@
+---
+title: "Hasil Kali Silang, Garis, dan Bidang"
+description: "Hasil kali silang u×v sebagai vektor tegak lurus kedua faktornya, persamaan garis parametrik dan simetrik, serta persamaan bidang lewat bentuk normal titik dan Teorema 7."
+matkul: aljabar-linier
+bab: 5
+urutan: 3
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Materi pertemuan 6.pdf hlm. 11–12"
+prasyarat: ["hasil-kali-titik-dan-proyeksi", "determinan-dan-matriks-koefisien"]
+estimasi_menit: 45
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Menghitung hasil kali silang $\mathbf{u} \times \mathbf{v}$ dari komponennya dan dari notasi determinan, lalu memeriksa bahwa hasilnya tegak lurus terhadap $\mathbf{u}$ maupun $\mathbf{v}$.
+- Menjelaskan arti geometri $\|\mathbf{u} \times \mathbf{v}\|$ sebagai luas jajar genjang yang dibentuk $\mathbf{u}$ dan $\mathbf{v}$, dan menghitung luas itu.
+- Menulis persamaan garis di R³ dalam bentuk parametrik dan bentuk simetrik dari satu titik dan satu vektor arah, lalu memeriksa apakah sebuah titik terletak pada garis itu.
+- Menulis persamaan bidang dari satu titik dan satu vektor normal dengan bentuk normal titik, lalu menyederhanakannya ke bentuk umum $ax + by + cz + d = 0$.
+- Memakai Teorema 7 untuk membaca vektor normal dari persamaan bidang, dan sebaliknya.
+
+## Prasyarat
+
+Kamu sudah menguasai hasil kali titik dan proyeksi dari subbab 5.2, serta determinan 3×3 dari Bab 2 (metode diagonal dan ekspansi kofaktor). Hasil kali silang didefinisikan dengan tiga determinan 2×2 — kalau cara menghitung determinan 2×2 masih terasa asing, ulangi dulu subbab 2.1 sebelum melanjutkan.
+
+Satu hal yang perlu kamu bawa dari 5.2: dua vektor ortogonal bila hasil kali titiknya nol. Hasil kali silang $\mathbf{u} \times \mathbf{v}$ dibangun persis supaya tegak lurus terhadap kedua faktornya, dan kamu akan memeriksa sifat itu dengan hasil kali titik pada Contoh 1 di bawah.
+
+## Gambaran dan intuisi
+
+Bayangkan sebuah pintu yang berputar pada engselnya. Doronganmu pada gagang pintu punya arah, dan engselnya punya arah — tetapi putaran pintu itu sendiri terjadi pada arah yang tegak lurus terhadap keduanya, yaitu sepanjang sumbu engsel. Hasil kali silang adalah alat matematika untuk putaran seperti itu: dari dua vektor $\mathbf{u}$ dan $\mathbf{v}$, ia menghasilkan vektor ketiga yang **tegak lurus terhadap keduanya sekaligus**. Itulah sebabnya hasil kali silang hanya ada di R³: di R² tidak ada arah yang tegak lurus terhadap dua vektor sekaligus (kecuali keluar dari bidangnya).
+
+Panjang hasil kali silang juga punya arti: $\|\mathbf{u} \times \mathbf{v}\|$ adalah **luas jajar genjang** yang dibentuk oleh $\mathbf{u}$ dan $\mathbf{v}$ sebagai sisinya. Kalau kedua vektor sejajar, jajar genjangnya pipih menjadi garis dan luasnya nol — dan memang $\mathbf{u} \times \mathbf{v} = \mathbf{0}$ bila $\mathbf{u}$ dan $\mathbf{v}$ sejajar.
+
+Sekarang bayangkan rel kereta yang lurus menembus ruang: rel itu ditentukan oleh satu titik yang dilaluinya dan satu arah yang ditujunya. Itulah persamaan garis — satu titik ditambah satu vektor arah, dan parameter $t$ yang menggeser titik itu maju-mundur sepanjang rel. Sedangkan bidang adalah seperti selembar triplek yang melayang di ruang: ia ditentukan oleh satu titik yang dilewatinya dan satu panah yang menembusnya tegak lurus — panah itu adalah **vektor normal**. Setiap titik pada triplek itu memenuhi satu syarat sederhana: selisihnya dengan titik acuan harus tegak lurus terhadap panah normal itu.
+
+<BahasaGampang judul="Silang itu tegak lurus, garis itu titik + arah, bidang itu titik + normal">
+
+Hasil kali silang $\mathbf{u} \times \mathbf{v}$ adalah vektor yang tegak lurus terhadap $\mathbf{u}$ dan terhadap $\mathbf{v}$ sekaligus; panjangnya adalah luas jajar genjang yang dibentuk kedua vektor itu. Garis ditentukan oleh satu titik dan satu arah. Bidang ditentukan oleh satu titik dan satu vektor normal — panah yang menembus bidang itu tegak lurus.
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Vektor $\mathbf{u}$ dan $\mathbf{v}$ sejajar (satu kelipatan yang lain). Berapakah $\mathbf{u} \times \mathbf{v}$ dan mengapa?" jawaban="Vektor nol. Jajar genjang yang dibentuk dua vektor sejajar pipih menjadi garis, luasnya nol, dan $\|\mathbf{u} \times \mathbf{v}\| = 0$ berarti $\mathbf{u} \times \mathbf{v} = \mathbf{0}$. Periksa dari rumus komponen: bila $\mathbf{v} = k\mathbf{u}$, setiap selisih $u_i v_j - u_j v_i$ menjadi $k(u_i u_j - u_j u_i) = 0$." judul="Cek paham: silang vektor sejajar" />
+
+## Definisi formal
+
+<Definisi judul="Hasil kali silang (cross product)">
+
+Jika $\mathbf{u} = (u_1, u_2, u_3)$ dan $\mathbf{v} = (v_1, v_2, v_3)$ adalah vektor di R³, maka **hasil kali silang** (*cross product*) $\mathbf{u} \times \mathbf{v}$ adalah vektor yang didefinisikan oleh:
+
+$$
+\mathbf{u} \times \mathbf{v} = (u_2 v_3 - u_3 v_2,\ u_3 v_1 - u_1 v_3,\ u_1 v_2 - u_2 v_1).
+$$
+
+Dalam notasi determinan (determinan 2×2 dari Bab 2):
+
+$$
+\mathbf{u} \times \mathbf{v} = \left( \begin{vmatrix} u_2 & u_3 \\ v_2 & v_3 \end{vmatrix},\ -\begin{vmatrix} u_1 & u_3 \\ v_1 & v_3 \end{vmatrix},\ \begin{vmatrix} u_1 & u_2 \\ v_1 & v_2 \end{vmatrix} \right).
+$$
+
+Perhatikan tanda minus pada komponen kedua — ia berasal dari ekspansi kofaktor determinan 3×3, dan melupakannya adalah kesalahan paling umum pada topik ini. Hasil kali silang **hanya** terdefinisi di R³, dan hasilnya adalah **vektor**, bukan bilangan — kebalikan dari hasil kali titik pada subbab 5.2.
+
+</Definisi>
+
+<Definisi judul="Sifat-sifat hasil kali silang">
+
+Untuk vektor-vektor $\mathbf{u}$, $\mathbf{v}$, $\mathbf{w}$ di R³ dan skalar $k$:
+
+- **Tegak lurus terhadap kedua faktornya:** $(\mathbf{u} \times \mathbf{v}) \cdot \mathbf{u} = 0$ dan $(\mathbf{u} \times \mathbf{v}) \cdot \mathbf{v} = 0$. Artinya $\mathbf{u} \times \mathbf{v}$ ortogonal terhadap $\mathbf{u}$ maupun $\mathbf{v}$.
+- **Antikomutatif:** $\mathbf{u} \times \mathbf{v} = -(\mathbf{v} \times \mathbf{u})$. Menukar urutan faktor membalik arah hasilnya.
+- **Vektor dengan dirinya sendiri:** $\mathbf{u} \times \mathbf{u} = \mathbf{0}$, dan lebih umum $\mathbf{u} \times \mathbf{v} = \mathbf{0}$ jika dan hanya jika $\mathbf{u}$ dan $\mathbf{v}$ sejajar (atau salah satunya vektor nol).
+- **Luas jajar genjang:** $\|\mathbf{u} \times \mathbf{v}\| = \|\mathbf{u}\|\ \|\mathbf{v}\| \sin \theta$ adalah luas jajar genjang yang dibentuk $\mathbf{u}$ dan $\mathbf{v}$ sebagai sisinya, dengan $\theta$ sudut antara keduanya. Alasannya geometris: luas jajar genjang adalah alas kali tinggi; bila alasnya $\|\mathbf{u}\|$, tingginya adalah komponen $\mathbf{v}$ yang tegak lurus alas, yaitu $\|\mathbf{v}\| \sin \theta$.
+
+</Definisi>
+
+<Definisi judul="Persamaan garis di R³">
+
+Sebuah garis di R³ ditentukan oleh satu titik $P_0(x_0, y_0, z_0)$ yang dilaluinya dan satu vektor arah $\mathbf{d} = (a, b, c)$ yang sejajar garis itu. Dengan parameter $t$ (bilangan real apa pun), setiap titik $P(x, y, z)$ pada garis dapat ditulis sebagai:
+
+$$
+\mathbf{r} = \mathbf{r}_0 + t\mathbf{d}, \qquad \text{yaitu} \qquad x = x_0 + at,\quad y = y_0 + bt,\quad z = z_0 + ct.
+$$
+
+Di sini $\mathbf{r}$ adalah vektor posisi titik $P$ (panah dari titik asal ke $P$, berkomponen $(x, y, z)$) dan $\mathbf{r}_0$ adalah vektor posisi titik $P_0$ (berkomponen $(x_0, y_0, z_0)$); persamaan $\mathbf{r} = \mathbf{r}_0 + t\mathbf{d}$ mengatakan: mulai dari $P_0$, lalu berjalan sejauh $t$ kali vektor arah $\mathbf{d}$.
+
+Bentuk ini disebut **persamaan parametrik** (*parametric equations*) garis. Bila $a$, $b$, dan $c$ semuanya bukan nol, parameter $t$ dapat dieliminasi sehingga diperoleh **bentuk simetrik** (*symmetric equations*):
+
+$$
+\frac{x - x_0}{a} = \frac{y - y_0}{b} = \frac{z - z_0}{c}.
+$$
+
+Bentuk simetrik mengatakan hal yang sama dengan cara berbeda: dari $x = x_0 + at$ diperoleh $t = \frac{x - x_0}{a}$, dan dengan cara yang sama $t = \frac{y - y_0}{b}$ serta $t = \frac{z - z_0}{c}$; ketiga pecahan itu semuanya sama dengan $t$, jadi titik $(x, y, z)$ terletak pada garis bila dan hanya bila ketiga pecahan itu sama nilainya.
+
+</Definisi>
+
+<Definisi judul="Persamaan bidang: bentuk normal titik dan bentuk umum">
+
+Sebuah bidang di R³ ditentukan oleh satu titik $P_0(x_0, y_0, z_0)$ yang dilaluinya dan satu vektor normal $\mathbf{n} = (a, b, c)$ yang tegak lurus terhadap bidang itu. Titik $P(x, y, z)$ terletak pada bidang bila dan hanya bila vektor $P - P_0$ tegak lurus terhadap $\mathbf{n}$, yaitu bila hasil kali titiknya nol:
+
+$$
+\mathbf{n} \cdot (P - P_0) = 0, \qquad \text{yaitu} \qquad a(x - x_0) + b(y - y_0) + c(z - z_0) = 0.
+$$
+
+Bentuk ini disebut **bentuk normal titik** (*point-normal form*). Mengembangkan kurung-kurungnya dan mengumpulkan suku tetap menghasilkan **bentuk umum** (*general form*) persamaan bidang:
+
+$$
+ax + by + cz + d = 0,
+$$
+
+dengan $d = -(ax_0 + by_0 + cz_0)$. Sebaliknya, dari bentuk umum itu vektor normalnya langsung terbaca: $\mathbf{n} = (a, b, c)$.
+
+</Definisi>
+
+<KamusSimbol judul="Simbol pada halaman ini">
+
+- $\mathbf{u} \times \mathbf{v}$ — hasil kali silang $\mathbf{u}$ dan $\mathbf{v}$; hasilnya vektor di R³.
+- $\|\mathbf{u} \times \mathbf{v}\|$ — norma hasil kali silang; sama dengan luas jajar genjang yang dibentuk $\mathbf{u}$ dan $\mathbf{v}$.
+- $\theta$ — sudut antara dua vektor, dari subbab 5.2.
+- $\mathbf{d} = (a, b, c)$ — vektor arah garis; $P_0(x_0, y_0, z_0)$ — titik yang dilalui garis.
+- $t$ — parameter garis; setiap nilai $t$ memberi satu titik pada garis.
+- $\mathbf{n} = (a, b, c)$ — vektor normal bidang, tegak lurus terhadap bidang.
+- $ax + by + cz + d = 0$ — bentuk umum persamaan bidang; $d$ suku tetapnya.
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Hasil kali silang dari komponen dan determinan">
+
+$$
+\mathbf{u} \times \mathbf{v} = (u_2 v_3 - u_3 v_2,\ u_3 v_1 - u_1 v_3,\ u_1 v_2 - u_2 v_1).
+$$
+
+Cara menghafalnya: komponen pertama memakai komponen kedua dan ketiga kedua vektor ($u_2 v_3 - u_3 v_2$), komponen kedua memakai komponen ketiga dan pertama ($u_3 v_1 - u_1 v_3$) — dengan **tanda minus di depan** bila ditulis lewat determinan — dan komponen ketiga memakai komponen pertama dan kedua ($u_1 v_2 - u_2 v_1$). Setiap komponen adalah determinan 2×2 dari dua baris yang "ditinggalkan": komponen pertama meninggalkan kolom pertama, komponen kedua meninggalkan kolom kedua (dan mendapat tanda minus), komponen ketiga meninggalkan kolom ketiga. Itulah pola ekspansi kofaktor dari Bab 2, dan pola itu pula yang menjelaskan mengapa komponen keduanya bertanda minus.
+
+</Rumus>
+
+<Rumus judul="Garis: parametrik dan simetrik">
+
+Untuk garis melalui $P_0(x_0, y_0, z_0)$ dengan arah $\mathbf{d} = (a, b, c)$:
+
+$$
+x = x_0 + at,\quad y = y_0 + bt,\quad z = z_0 + ct \qquad \text{(parametrik)},
+$$
+
+$$
+\frac{x - x_0}{a} = \frac{y - y_0}{b} = \frac{z - z_0}{c} \qquad \text{(simetrik, bila $a, b, c \neq 0$)}.
+$$
+
+Baca bentuk parametrik itu dengan kata-kata: mulai dari titik $P_0$, lalu berjalan sejauh $t$ kali vektor arah $\mathbf{d}$. Nilai $t = 0$ memberi titik $P_0$ itu sendiri; $t = 1$ memberi titik $P_0 + \mathbf{d}$; nilai $t$ negatif berjalan ke arah sebaliknya. Bentuk simetrik berguna untuk memeriksa apakah sebuah titik terletak pada garis: masukkan koordinat titik itu ke ketiga pecahan — bila ketiganya sama, titik itu ada pada garis; bila satu saja berbeda, titik itu tidak ada pada garis.
+
+</Rumus>
+
+<Teorema judul="Teorema 7: persamaan bidang dan vektor normal">
+
+Jika $a$, $b$, $c$, dan $d$ adalah konstanta dan $a$, $b$, $c$ tidak semuanya nol, maka grafik persamaan
+
+$$
+ax + by + cz + d = 0
+$$
+
+adalah sebuah bidang yang memiliki vektor $\mathbf{n} = (a, b, c)$ sebagai normal.
+
+Teorema ini bekerja dua arah. Dari titik dan normal, kamu membangun persamaan bidang lewat bentuk normal titik $a(x - x_0) + b(y - y_0) + c(z - z_0) = 0$. Dari persamaan bidang, kamu membaca normalnya langsung dari koefisien $x$, $y$, dan $z$ — koefisien $x$ adalah komponen pertama normal, koefisien $y$ komponen kedua, dan koefisien $z$ komponen ketiga. Syarat "$a$, $b$, $c$ tidak semuanya nol" menjamin persamaan itu benar-benar menggambarkan bidang, bukan persamaan kosong.
+
+</Teorema>
+
+<Catatan judul="Kejujuran sumber: dua hal tentang §4.5 slide">
+
+**Pertama, salah ketik pada Teorema 7.** Slide pertemuan 6 §4.5 mencetak persamaan bidang sebagai $ax + bx + cz + d = 0$ — suku keduanya tertulis $bx$, bukan $by$. Itu sudah dicek secara visual pada halaman 12 slide dan memang tercetak demikian; suku yang benar adalah $by$, karena persamaan bidang di R³ harus memuat ketiga peubah $x$, $y$, dan $z$. Halaman ini memakai bentuk yang benar, $ax + by + cz + d = 0$.
+
+**Kedua, materi garis.** Judul §4.5 pada slide adalah "Garis dan Bidang di R³", tetapi isi slide yang tercetak hanya memuat Teorema 7 dan satu contoh bidang — tidak ada rumus garis, baik parametrik maupun simetrik. Karena itu, seluruh materi persamaan garis pada halaman ini (definisi, rumus parametrik, dan rumus simetrik) disajikan sebagai **pelengkap standar Anton/Leon**, bukan sebagai materi slide, supaya cakupan subbab ini lengkap sesuai judul bagiannya. Contoh garis pada Contoh 2 di bawah juga buatan untuk keperluan itu.
+
+</Catatan>
+
+<KapanDipakai judul="Sinyal kata kunci soal">
+
+- Kata **"tentukan $\mathbf{u} \times \mathbf{v}$"** berarti hitung tiga determinan 2×2: $(u_2 v_3 - u_3 v_2,\ u_3 v_1 - u_1 v_3,\ u_1 v_2 - u_2 v_1)$; ingat tanda minus pada komponen kedua bila memakai notasi determinan.
+- Kata **"luas jajar genjang"** berarti hitung $\|\mathbf{u} \times \mathbf{v}\|$ — kalikan silang dulu, baru hitung normanya.
+- Kata **"vektor yang tegak lurus terhadap $\mathbf{u}$ dan $\mathbf{v}$"** berarti hitung $\mathbf{u} \times \mathbf{v}$ (atau kelipatannya).
+- Kata **"persamaan garis"** beserta satu titik dan satu arah berarti tulis bentuk parametrik $x = x_0 + at$, $y = y_0 + bt$, $z = z_0 + ct$; bentuk simetrik hanya bila semua komponen arah bukan nol.
+- Kata **"apakah titik terletak pada garis"** berarti masukkan titik itu ke bentuk simetrik dan periksa apakah ketiga pecahannya sama.
+- Kata **"persamaan bidang"** beserta satu titik dan satu normal berarti tulis bentuk normal titik $a(x - x_0) + b(y - y_0) + c(z - z_0) = 0$, lalu kembangkan ke bentuk umum.
+- Kata **"vektor normal"** dari persamaan bidang berarti baca koefisien $x$, $y$, $z$: $\mathbf{n} = (a, b, c)$.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+**Prosedur A — Hasil kali silang.**
+
+**Langkah 1.** Tulis kedua vektor sebagai dua baris: baris pertama $\mathbf{u} = (u_1, u_2, u_3)$, baris kedua $\mathbf{v} = (v_1, v_2, v_3)$.
+
+**Langkah 2.** Hitung komponen pertama: $u_2 v_3 - u_3 v_2$ (kalikan silang komponen kedua dan ketiga, lalu kurangkan).
+
+**Langkah 3.** Hitung komponen kedua: $u_3 v_1 - u_1 v_3$ (kalikan silang komponen ketiga dan pertama, lalu kurangkan). Bila memakai notasi determinan, ingat tanda minus di depan determinan ini.
+
+**Langkah 4.** Hitung komponen ketiga: $u_1 v_2 - u_2 v_1$ (kalikan silang komponen pertama dan kedua, lalu kurangkan).
+
+**Langkah 5.** Cek jawabanmu: hitung hasil kali titik $(\mathbf{u} \times \mathbf{v}) \cdot \mathbf{u}$ dan $(\mathbf{u} \times \mathbf{v}) \cdot \mathbf{v}$ — keduanya harus $0$. Bila bukan $0$, ada komponen yang salah hitung; periksa lagi Langkah 2–4 satu per satu.
+
+**Langkah 6.** Bila yang ditanya luas jajar genjang, hitung norma hasilnya: kuadratkan ketiga komponen, jumlahkan, lalu akarkan.
+
+**Prosedur B — Persamaan garis.**
+
+**Langkah 1.** Catat titik $P_0(x_0, y_0, z_0)$ dan vektor arah $\mathbf{d} = (a, b, c)$.
+
+**Langkah 2.** Tulis bentuk parametrik: $x = x_0 + at$, $y = y_0 + bt$, $z = z_0 + ct$.
+
+**Langkah 3.** Bila $a$, $b$, dan $c$ semuanya bukan nol, tulis bentuk simetrik: $\frac{x - x_0}{a} = \frac{y - y_0}{b} = \frac{z - z_0}{c}$.
+
+**Langkah 4.** Untuk memeriksa apakah sebuah titik $P$ terletak pada garis, masukkan koordinat $P$ ke bentuk simetrik: hitung ketiga pecahan itu; titik itu pada garis bila dan hanya bila ketiganya sama. Bila ada komponen arah yang nol, pakai bentuk parametrik: cari $t$ dari satu komponen yang arahnya bukan nol, lalu periksa apakah $t$ yang sama memenuhi kedua komponen lainnya.
+
+**Prosedur C — Persamaan bidang.**
+
+**Langkah 1.** Catat titik $P_0(x_0, y_0, z_0)$ dan vektor normal $\mathbf{n} = (a, b, c)$.
+
+**Langkah 2.** Tulis bentuk normal titik: $a(x - x_0) + b(y - y_0) + c(z - z_0) = 0$. Perhatikan tandanya: di dalam kurung adalah $x - x_0$, bukan $x + x_0$ — bila $x_0$ negatif, kurungnya menjadi $x + |x_0|$.
+
+**Langkah 3.** Kembangkan setiap kurung, lalu kumpulkan semua suku tetap di satu sisi sehingga diperoleh bentuk umum $ax + by + cz + d = 0$.
+
+**Langkah 4.** Cek jawabanmu: masukkan titik $P_0$ ke persamaan akhirmu — ruas kirinya harus $0$. Bila bukan $0$, ada yang salah pada Langkah 2 atau Langkah 3.
+
+## Contoh soal
+
+<FokusUAS judul="Yang paling sering diujikan dari subbab ini">
+
+Tidak ada arsip soal UAS tahun lalu yang memuat subbab ini di dalam repo — jadi bagian ini tidak mengutip pola soal UAS tertentu, melainkan menandai keterampilan yang harus kamu kuasai sampai tingkat ujian. Pertama, menghitung $\mathbf{u} \times \mathbf{v}$ tanpa salah tanda pada komponen kedua: itulah sumber kesalahan paling sering, dan pemeriksanya adalah $(\mathbf{u} \times \mathbf{v}) \cdot \mathbf{u} = 0$. Kedua, membedakan hasil kali titik (bilangan) dari hasil kali silang (vektor) saat soal hanya menyebut "hasil kali" tanpa kata "titik" atau "silang" — periksa konteksnya: bila jawabannya diminta berupa vektor, itu silang; bila berupa bilangan, itu titik. Ketiga, persamaan bidang dari titik dan normal: tulis bentuk normal titik dulu, baru kembangkan — jangan melompat ke bentuk umum karena tanda pada suku tetap paling sering salah di langkah pengembangan kurung. Keempat, materi ini adalah fondasi geometri untuk Bab 10 (hasil kali dalam dan Gram–Schmidt) dan Bab 11 (nilai eigen): vektor normal dan ortogonalitas yang kamu latih di sini akan muncul lagi di sana.
+
+</FokusUAS>
+
+### Hasil kali silang dari contoh slide
+
+<Contoh id="ex-al-05-03-001" tingkat="mudah" hasil="2,-7,-6;√89">
+
+**Diketahui.** Vektor $\mathbf{u} = (1, 2, -2)$ dan $\mathbf{v} = (3, 0, 1)$ dari pertemuan 6 §4.4.
+
+**Ditanya.** Tentukan $\mathbf{u} \times \mathbf{v}$, periksa bahwa hasilnya tegak lurus terhadap $\mathbf{u}$ dan $\mathbf{v}$, dan tentukan luas jajar genjang yang dibentuk $\mathbf{u}$ dan $\mathbf{v}$.
+
+**Jawab.** Ikuti Prosedur A.
+
+**Langkah 1.** Hitung komponen pertama: $u_2 v_3 - u_3 v_2 = (2)(1) - (-2)(0) = 2 - 0 = 2$. Cara determinan: $\begin{vmatrix} 2 & -2 \\ 0 & 1 \end{vmatrix} = (2)(1) - (-2)(0) = 2$.
+
+**Langkah 2.** Hitung komponen kedua: $u_3 v_1 - u_1 v_3 = (-2)(3) - (1)(1) = -6 - 1 = -7$. Cara determinan: $-\begin{vmatrix} 1 & -2 \\ 3 & 1 \end{vmatrix} = -((1)(1) - (-2)(3)) = -(1 + 6) = -7$ — perhatikan tanda minus di depan determinan yang ikut dihitung.
+
+**Langkah 3.** Hitung komponen ketiga: $u_1 v_2 - u_2 v_1 = (1)(0) - (2)(3) = 0 - 6 = -6$. Cara determinan: $\begin{vmatrix} 1 & 2 \\ 3 & 0 \end{vmatrix} = (1)(0) - (2)(3) = -6$.
+
+**Langkah 4.** Jadi $\mathbf{u} \times \mathbf{v} = (2, -7, -6)$.
+
+**Langkah 5.** Periksa ketegaklurusannya dengan hasil kali titik. Terhadap $\mathbf{u}$: $(2, -7, -6) \cdot (1, 2, -2) = (2)(1) + (-7)(2) + (-6)(-2) = 2 - 14 + 12 = 0$. Terhadap $\mathbf{v}$: $(2, -7, -6) \cdot (3, 0, 1) = (2)(3) + (-7)(0) + (-6)(1) = 6 + 0 - 6 = 0$. Keduanya nol, jadi $\mathbf{u} \times \mathbf{v}$ memang tegak lurus terhadap $\mathbf{u}$ dan $\mathbf{v}$.
+
+**Langkah 6.** Hitung luas jajar genjangnya: $\|\mathbf{u} \times \mathbf{v}\| = \sqrt{2^2 + (-7)^2 + (-6)^2} = \sqrt{4 + 49 + 36} = \sqrt{89}$.
+
+Jadi $\boxed{\mathbf{u} \times \mathbf{v} = (2, -7, -6),\ \text{luas} = \sqrt{89}}$.
+
+**Cek.** Tiga pemeriksaan sekaligus sudah dilakukan: kedua hasil kali titik bernilai $0$ (tegak lurus terhadap kedua faktor) dan luasnya $\sqrt{89} \approx 9{,}43$. Sebagai pemeriksaan tambahan, bandingkan dengan $\|\mathbf{u}\|\ \|\mathbf{v}\| = \sqrt{9} \cdot \sqrt{10} = 3\sqrt{10} \approx 9{,}49$: luas jajar genjang $\sqrt{89}$ sedikit lebih kecil dari $3\sqrt{10}$, sebagaimana mestinya karena $\sin \theta \leq 1$ — kedua vektor tidak tegak lurus penuh, jadi luasnya tidak mencapai nilai maksimum $3\sqrt{10}$.
+
+</Contoh>
+
+### Garis melalui satu titik dengan satu arah
+
+<Contoh id="ex-al-05-03-002" tingkat="sedang" hasil="1+2t,2-t,3+t;3,1,4">
+
+**Diketahui.** Garis di R³ melalui titik $P_0(1, 2, 3)$ dengan vektor arah $\mathbf{d} = (2, -1, 1)$. Contoh ini buatan (pelengkap standar, lihat catatan kejujuran di atas), karena slide §4.5 tidak memuat rumus garis.
+
+**Ditanya.** (a) Tulis persamaan parametrik dan persamaan simetrik garis itu. (b) Periksa apakah titik $Q(3, 1, 4)$ dan titik $R(1, 2, 4)$ terletak pada garis itu.
+
+**Jawab.** Ikuti Prosedur B.
+
+**Bagian (a) — Langkah 1.** Catat titiknya $P_0(1, 2, 3)$ dan arahnya $\mathbf{d} = (2, -1, 1)$, jadi $a = 2$, $b = -1$, $c = 1$.
+
+**Bagian (a) — Langkah 2.** Tulis bentuk parametrik: $x = 1 + 2t$, $y = 2 - t$, $z = 3 + t$.
+
+**Bagian (a) — Langkah 3.** Ketiga komponen arah bukan nol, jadi bentuk simetriknya: $\frac{x - 1}{2} = \frac{y - 2}{-1} = \frac{z - 3}{1}$.
+
+**Bagian (b) — Langkah 1.** Periksa titik $Q(3, 1, 4)$ dengan bentuk simetrik. Pecahan pertama: $\frac{3 - 1}{2} = \frac{2}{2} = 1$. Pecahan kedua: $\frac{1 - 2}{-1} = \frac{-1}{-1} = 1$. Pecahan ketiga: $\frac{4 - 3}{1} = \frac{1}{1} = 1$. Ketiganya sama, $1 = 1 = 1$, jadi $Q$ terletak pada garis (tepatnya pada $t = 1$).
+
+**Bagian (b) — Langkah 2.** Periksa titik $R(1, 2, 4)$ dengan bentuk simetrik. Pecahan pertama: $\frac{1 - 1}{2} = \frac{0}{2} = 0$. Pecahan kedua: $\frac{2 - 2}{-1} = \frac{0}{-1} = 0$. Pecahan ketiga: $\frac{4 - 3}{1} = \frac{1}{1} = 1$. Pecahan ketiga bernilai $1$ sedangkan dua pecahan lainnya $0$ — ketiganya tidak sama, jadi $R$ tidak terletak pada garis.
+
+Jadi $\boxed{x = 1 + 2t,\ y = 2 - t,\ z = 3 + t}$, dan $\boxed{Q(3, 1, 4) \text{ pada garis, } R(1, 2, 4) \text{ tidak pada garis}}$.
+
+**Cek.** Titik $Q$ juga bisa diperiksa lewat bentuk parametrik: $t = 1$ memberi $(1 + 2, 2 - 1, 3 + 1) = (3, 1, 4) = Q$ — cocok dengan hasil bentuk simetrik. Untuk titik $R$, perhatikan bahwa $R$ hanya berbeda dari $P_0$ pada koordinat $z$ ($4$ lawan $3$), tetapi garis ini bergerak ke arah $(2, -1, 1)$ — setiap pergeseran $z$ sebesar $1$ harus disertai pergeseran $x$ sebesar $2$ dan $y$ sebesar $-1$, dan $R$ tidak memenuhi itu.
+
+</Contoh>
+
+### Persamaan bidang dari contoh slide
+
+<Contoh id="ex-al-05-03-003" tingkat="ujian" hasil="4x+2y-5z+25=0;0,0,5">
+
+**Diketahui.** Titik $(3, -1, 7)$ dan vektor normal $\mathbf{n} = (4, 2, -5)$ dari pertemuan 6 §4.5.
+
+**Ditanya.** Tentukan persamaan bidang yang melewati titik $(3, -1, 7)$ dan tegak lurus terhadap vektor $\mathbf{n} = (4, 2, -5)$, lalu tentukan satu titik lain pada bidang itu dan periksa apakah titik $(1, 1, 1)$ terletak pada bidang itu.
+
+**Jawab.** Ikuti Prosedur C.
+
+**Langkah 1.** Catat titiknya $P_0(3, -1, 7)$ dan normalnya $\mathbf{n} = (4, 2, -5)$, jadi $a = 4$, $b = 2$, $c = -5$.
+
+**Langkah 2.** Tulis bentuk normal titik: $4(x - 3) + 2(y - (-1)) - 5(z - 7) = 0$. Perhatikan kurung kedua: $y - (-1)$ menjadi $y + 1$, karena $y_0 = -1$. Jadi bentuknya $4(x - 3) + 2(y + 1) - 5(z - 7) = 0$.
+
+**Langkah 3.** Kembangkan setiap kurung satu per satu: $4(x - 3) = 4x - 12$; $2(y + 1) = 2y + 2$; $-5(z - 7) = -5z + 35$. Persamaannya menjadi $4x - 12 + 2y + 2 - 5z + 35 = 0$.
+
+**Langkah 4.** Kumpulkan suku-sukunya: $4x + 2y - 5z + (-12 + 2 + 35) = 0$, yaitu $4x + 2y - 5z + 25 = 0$.
+
+**Langkah 5.** Tentukan satu titik lain pada bidang itu. Ambil $x = 0$ dan $y = 0$, lalu selesaikan untuk $z$: $-5z + 25 = 0$, jadi $z = 5$. Titik $(0, 0, 5)$ terletak pada bidang itu.
+
+**Langkah 6.** Periksa apakah titik $(1, 1, 1)$ terletak pada bidang itu. Masukkan ke ruas kiri persamaan: $4(1) + 2(1) - 5(1) + 25 = 4 + 2 - 5 + 25 = 26$. Hasilnya $26$, bukan $0$, jadi titik $(1, 1, 1)$ tidak terletak pada bidang itu.
+
+Jadi $\boxed{4x + 2y - 5z + 25 = 0}$, dan $\boxed{(0, 0, 5) \text{ pada bidang, } (1, 1, 1) \text{ tidak pada bidang}}$.
+
+**Cek.** Masukkan titik acuan $(3, -1, 7)$ ke persamaan akhir: $4(3) + 2(-1) - 5(7) + 25 = 12 - 2 - 35 + 25 = 0$ — cocok, titik acuan memang memenuhi persamaannya. Vektor normalnya juga terbaca langsung dari persamaan: $\mathbf{n} = (4, 2, -5)$, sama dengan normal yang diberikan — konsisten dengan Teorema 7.
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum judul="Jebakan hasil kali silang, garis, dan bidang">
+
+<Salah>Menghitung $\mathbf{u} \times \mathbf{v}$ sama dengan $\mathbf{v} \times \mathbf{u}$ (menukar urutan tanpa mengubah tanda).</Salah>
+<Benar>Hasil kali silang antikomutatif: $\mathbf{v} \times \mathbf{u} = -(\mathbf{u} \times \mathbf{v})$. Pada Contoh 1, $\mathbf{v} \times \mathbf{u} = (-2, 7, 6)$, bukan $(2, -7, -6)$. Menukar urutan membalik arah hasilnya — dan arah adalah isi dari hasil kali silang.</Benar>
+
+<Salah>Melupakan tanda minus pada komponen kedua hasil kali silang, sehingga mendapat $(2, 7, -6)$ untuk Contoh 1.</Salah>
+<Benar>Komponen kedua memakai tanda minus dari ekspansi kofaktor: $u_3 v_1 - u_1 v_3 = (-2)(3) - (1)(1) = -7$. Bila kamu menulisnya lewat determinan, minus itu sudah ada di depan $\begin{vmatrix} u_1 & u_3 \\ v_1 & v_3 \end{vmatrix}$ — jangan sampai hilang saat menghitung.</Benar>
+
+<Salah>Mengira luas jajar genjang adalah $\|\mathbf{u}\|\ \|\mathbf{v}\|$ tanpa $\sin \theta$.</Salah>
+<Benar>Luas jajar genjang adalah $\|\mathbf{u} \times \mathbf{v}\| = \|\mathbf{u}\|\ \|\mathbf{v}\| \sin \theta$. Pada Contoh 1, $\|\mathbf{u}\|\ \|\mathbf{v}\| = 3\sqrt{10} \approx 9{,}49$, sedangkan luas sebenarnya $\sqrt{89} \approx 9{,}43$ — selisihnya adalah faktor $\sin \theta$, karena kedua vektor tidak tegak lurus penuh.</Benar>
+
+<Salah>Menulis bentuk simetrik garis walaupun salah satu komponen arahnya nol, misalnya membagi dengan $0$.</Salah>
+<Benar>Bentuk simetrik $\frac{x - x_0}{a} = \frac{y - y_0}{b} = \frac{z - z_0}{c}$ hanya berlaku bila $a$, $b$, dan $c$ semuanya bukan nol. Bila ada komponen arah yang nol, misalnya $b = 0$, maka $y = y_0$ tetap (garis tidak bergerak pada arah $y$) dan bentuk simetriknya tidak dapat ditulis apa adanya — pakai bentuk parametrik.
+
+</Benar>
+
+<Salah>Menulis bentuk normal titik sebagai $a(x + x_0) + b(y + y_0) + c(z + z_0) = 0$ (tanda tambah).</Salah>
+<Benar>Bentuk normal titik memakai kurang: $a(x - x_0) + b(y - y_0) + c(z - z_0) = 0$, karena yang harus tegak lurus normal adalah selisih $P - P_0$. Pada Contoh 3, $x_0 = 3$ memberi $4(x - 3)$; dan karena $y_0 = -1$, kurung keduanya menjadi $2(y + 1)$ — tanda plus di sana muncul dari $y - (-1)$, bukan dari rumusnya.</Benar>
+
+<Salah>Membaca vektor normal bidang dari suku tetap $d$ pada $ax + by + cz + d = 0$.</Salah>
+<Benar>Vektor normal dibaca dari koefisien $x$, $y$, dan $z$: $\mathbf{n} = (a, b, c)$. Suku tetap $d$ bukan komponen normal — ia hanya menggeser bidang itu sejajar dengan dirinya sendiri. Pada Contoh 3, normalnya $(4, 2, -5)$, bukan $(4, 2, 25)$ atau $(4, 2, -5, 25)$.</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- Hasil kali silang adalah vektor: $\mathbf{u} \times \mathbf{v} = (u_2 v_3 - u_3 v_2,\ u_3 v_1 - u_1 v_3,\ u_1 v_2 - u_2 v_1)$; ingat tanda minus pada komponen kedua bila memakai notasi determinan.
+- $\mathbf{u} \times \mathbf{v}$ tegak lurus terhadap $\mathbf{u}$ dan $\mathbf{v}$ (periksa dengan hasil kali titik $= 0$); antikomutatif, $\mathbf{v} \times \mathbf{u} = -(\mathbf{u} \times \mathbf{v})$; dan $\mathbf{u} \times \mathbf{v} = \mathbf{0}$ bila $\mathbf{u}$ dan $\mathbf{v}$ sejajar.
+- $\|\mathbf{u} \times \mathbf{v}\| = \|\mathbf{u}\|\ \|\mathbf{v}\| \sin \theta$ adalah luas jajar genjang yang dibentuk $\mathbf{u}$ dan $\mathbf{v}$.
+- Garis melalui $P_0(x_0, y_0, z_0)$ dengan arah $\mathbf{d} = (a, b, c)$: parametrik $x = x_0 + at$, $y = y_0 + bt$, $z = z_0 + ct$; simetrik $\frac{x - x_0}{a} = \frac{y - y_0}{b} = \frac{z - z_0}{c}$ bila $a, b, c \neq 0$.
+- Bidang melalui $P_0$ dengan normal $\mathbf{n} = (a, b, c)$: bentuk normal titik $a(x - x_0) + b(y - y_0) + c(z - z_0) = 0$, bentuk umum $ax + by + cz + d = 0$ (Teorema 7; slide mencetak $ax + bx$, sudah dikoreksi).
+- Pemeriksaan wajib: $(\mathbf{u} \times \mathbf{v}) \cdot \mathbf{u} = 0$; titik acuan $P_0$ harus memenuhi persamaan bidang akhirmu.
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="05-vektor-ruang-2-dan-3" subbab="hasil-kali-silang-garis-dan-bidang" />

@@ -1,0 +1,351 @@
+---
+title: "Vektor, Norma, dan Jarak"
+description: "Vektor di R² dan R³ sebagai objek yang punya besar dan arah: operasi komponen, vektor ekuivalen, translasi, norma ‖v‖, jarak antar titik, dan delapan sifat Teorema 1 sebagai jembatan ke ruang vektor."
+matkul: aljabar-linier
+bab: 5
+urutan: 1
+gratis: false
+ujian: pra-uts
+sumber:
+  - "Materi pertemuan 6.pdf hlm. 2–6"
+prasyarat: ["perkalian-matriks-transpose-dan-ax"]
+estimasi_menit: 45
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Menjelaskan apa itu vektor dengan bahasamu sendiri, dan membedakan vektor dari titik: vektor punya besar dan arah, titik hanya punya posisi.
+- Menentukan apakah dua vektor ekuivalen atau tidak, dengan memeriksa panjang dan arahnya, atau dengan membandingkan komponen-komponennya.
+- Melakukan penjumlahan, pengurangan, dan perkalian skalar pada vektor di R² dan R³ komponen demi komponen, tanpa ada langkah yang terlewat.
+- Menghitung norma $\|\mathbf{v}\|$ dan jarak antara dua titik, lalu menyederhanakan hasilnya ke bentuk akar yang paling sederhana.
+- Menggeser sistem koordinat dengan persamaan translasi, dan membuktikan satu sifat Teorema 1 dengan memeriksa komponennya satu per satu.
+
+## Prasyarat
+
+Kamu sudah bisa membaca entri matriks dan mengalikan matriks dengan skalar dari Bab 1. Di halaman ini, vektor ditulis sebagai kolom bilangan — sebenarnya vektor adalah matriks berukuran $n \times 1$ yang dibaca dengan cara khusus: setiap entrinya adalah satu komponen, dan operasi pada vektor mengikuti aturan komponen yang akan kamu pelajari di bawah. Penulisan $(v_1, v_2, v_3)$ yang dipakai di halaman ini adalah singkatan kolom itu: entri pertama kolom menjadi komponen pertama $v_1$, entri kedua menjadi $v_2$, dan entri ketiga menjadi $v_3$.
+
+Satu hal yang perlu kamu bawa dari Bab 1.3: perkalian matriks dengan vektor kolom $A\mathbf{x}$. Di Bab 3 dan Bab 4, vektor kolom $\mathbf{x}$ adalah daftar bilangan tak diketahui yang sedang kamu cari. Bab ini memberi daftar bilangan itu makna geometris: daftar yang sama kini dibaca sebagai panah yang punya panjang dan arah. Di sini kamu belum membutuhkan $A\mathbf{x}$ untuk menghitung, tetapi ingatlah bahwa vektor kolom adalah cara matriks "melihat" vektor — kaitan itu akan dipakai lagi di Bab 8 (ruang terkait matriks).
+
+## Gambaran dan intuisi
+
+Bayangkan kamu berdiri di depan kos dan ingin pergi ke kampus. Kamu bisa berkata: "jalan 3 km ke timur, lalu 4 km ke utara." Dua bilangan itu — 3 ke timur, 4 ke utara — sudah cukup untuk menggambarkan perjalananmu. Itulah vektor: **satu objek yang menyimpan besar dan arah sekaligus**. Besarnya adalah jarak lurus dari kos ke kampus, yaitu $\sqrt{3^2 + 4^2} = 5$ km. Arahnya adalah arah dari kos menuju kampus.
+
+Sekarang bayangkan temanmu berdiri di tempat lain, 3 km ke timur dan 4 km ke utara dari kosnya, menuju kampus yang berbeda. Perjalanannya digambarkan oleh panah yang sama persis dengan panahmu — panjangnya sama, arahnya sama — hanya titik awalnya berbeda. Dalam bahasa vektor, kedua panah itu adalah **vektor yang sama**. Inilah gagasan vektor ekuivalen: vektor tidak terikat pada tempatnya digambar; yang penting adalah besar dan arahnya.
+
+Terakhir, bayangkan peta kampusmu digambar ulang dengan titik nol yang dipindah: tadinya nol berada di gerbang utama, sekarang nol berada di perpustakaan. Semua titik di peta mendapat koordinat baru, tetapi bangunannya tidak berpindah. Itulah **translasi**: menggeser titik asal, bukan menggeser titiknya.
+
+<BahasaGampang judul="Vektor itu panah perjalanan">
+
+Sebuah vektor adalah panah perjalanan: panjang panah mengatakan seberapa jauh, arah panah mengatakan ke mana. Dua panah yang panjang dan arahnya sama adalah panah yang sama, walaupun digambar di tempat yang berbeda. Norma adalah panjang panahnya. Jarak antara dua titik adalah panjang panah yang menghubungkan kedua titik itu. Dan translasi hanyalah memindah titik nol peta — bangunannya tetap, koordinatnya yang berubah.
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Dua panah digambarkan di tempat berbeda, tetapi panjang dan arahnya sama persis. Apakah kedua panah itu vektor yang sama atau vektor yang berbeda?" jawaban="Vektor yang sama. Vektor ekuivalen ditentukan oleh panjang dan arah saja; titik awal panah tidak ikut menentukan vektornya." judul="Cek paham: vektor ekuivalen" />
+
+## Definisi formal
+
+<Definisi judul="Vektor di R² dan R³">
+
+Sebuah **vektor** (*vector*) adalah objek geometri yang memiliki **besar** (*magnitude*, panjang) dan **arah** (*direction*). Vektor dilambangkan dengan **huruf kecil tebal**, misalnya $\mathbf{v}$, $\mathbf{u}$, dan $\mathbf{w}$.
+
+Secara komponen, vektor di R² ditulis $\mathbf{v} = (v_1, v_2)$ dan vektor di R³ ditulis $\mathbf{v} = (v_1, v_2, v_3)$. Bilangan $v_1$, $v_2$, $v_3$ disebut **komponen** (*components*) dari $\mathbf{v}$. Sebuah vektor dapat digambarkan sebagai panah dari **titik awal** (*initial point*) ke **titik terminal** (*terminal point*); panjang panah adalah besar vektor, dan arah panah adalah arah vektor.
+
+Jangan tertukar dengan titik: titik $P(x, y)$ menyatakan satu posisi, sedangkan vektor $(v_1, v_2)$ menyatakan satu perpindahan (seberapa jauh bergerak pada tiap sumbu). Panah dari titik $P_1$ ke titik $P_2$ mempunyai komponen selisih koordinatnya, $P_2 - P_1$ — bentuk selisih ini akan kamu pakai pada definisi jarak di bawah.
+
+</Definisi>
+
+<Definisi judul="Vektor ekuivalen">
+
+Dua vektor disebut **ekuivalen** (*equivalent*) jika dan hanya jika keduanya memiliki **panjang yang sama dan arah yang sama**. Dalam bahasa komponen, $\mathbf{v}$ dan $\mathbf{w}$ ekuivalen jika dan hanya jika komponen-komponennya sama satu per satu:
+
+$$
+\mathbf{v} = \mathbf{w} \iff v_1 = w_1,\ v_2 = w_2,\ v_3 = w_3.
+$$
+
+Artinya, titik awal panah tidak ikut menentukan vektor: panah yang sama yang digambar di tempat berbeda tetaplah vektor yang sama.
+
+</Definisi>
+
+<Definisi judul="Operasi vektor berdasarkan komponen">
+
+Jika $\mathbf{v} = (v_1, v_2, v_3)$ dan $\mathbf{w} = (w_1, w_2, w_3)$ adalah vektor-vektor di R³, dan $k$ adalah sebarang skalar (bilangan real), maka:
+
+$$
+\mathbf{v} + \mathbf{w} = (v_1 + w_1,\ v_2 + w_2,\ v_3 + w_3),
+$$
+
+$$
+\mathbf{v} - \mathbf{w} = (v_1 - w_1,\ v_2 - w_2,\ v_3 - w_3),
+$$
+
+$$
+k\mathbf{v} = (kv_1,\ kv_2,\ kv_3).
+$$
+
+Vektor **nol** (*zero vector*), ditulis $\mathbf{0}$, adalah vektor yang semua komponennya $0$: $\mathbf{0} = (0, 0, 0)$ di R³ dan $\mathbf{0} = (0, 0)$ di R². Negatif dari $\mathbf{v}$ adalah $-\mathbf{v} = (-1)\mathbf{v} = (-v_1, -v_2, -v_3)$, dan pengurangan dapat dibaca sebagai penjumlahan dengan negatif: $\mathbf{v} - \mathbf{w} = \mathbf{v} + (-\mathbf{w})$.
+
+Aturan yang sama berlaku di R² dengan dua komponen saja: $\mathbf{v} + \mathbf{w} = (v_1 + w_1,\ v_2 + w_2)$ dan $k\mathbf{v} = (kv_1,\ kv_2)$.
+
+</Definisi>
+
+<Definisi judul="Persamaan translasi">
+
+**Translasi** (*translation*) adalah penggeseran titik asal sistem koordinat. Jika titik asal yang baru mempunyai koordinat $(k, l, m)$, maka titik $P$ yang koordinat lamanya $(x, y, z)$ mempunyai koordinat baru $(x', y', z')$ yang diberikan oleh
+
+$$
+x' = x - k,\qquad y' = y - l,\qquad z' = z - m.
+$$
+
+Di R², persamaannya hanya dua: $x' = x - k$ dan $y' = y - l$. Perhatikan tandanya: koordinat baru didapat dengan **mengurangkan** koordinat titik asal yang baru, bukan menambahkannya.
+
+</Definisi>
+
+<Definisi judul="Norma dan jarak">
+
+**Norma** (*norm*) dari vektor $\mathbf{v}$, ditulis $\|\mathbf{v}\|$, adalah **panjang** vektor $\mathbf{v}$. Norma selalu bernilai tak negatif, dan $\|\mathbf{v}\| = 0$ hanya bila $\mathbf{v} = \mathbf{0}$.
+
+**Jarak** (*distance*) antara dua titik $P_1$ dan $P_2$, ditulis $d$, adalah panjang vektor yang menghubungkan kedua titik itu, yaitu norma dari selisihnya: $d = \|P_2 - P_1\|$. Di sini $P_2 - P_1$ dibaca sebagai vektor perpindahan dari $P_1$ ke $P_2$, yang komponennya adalah selisih koordinat satu per satu: di R³, $P_2 - P_1 = (x_2 - x_1,\ y_2 - y_1,\ z_2 - z_1)$.
+
+</Definisi>
+
+<KamusSimbol judul="Simbol pada halaman ini">
+
+- $\mathbf{v}, \mathbf{u}, \mathbf{w}$ — vektor (huruf kecil tebal).
+- $v_1, v_2, v_3$ — komponen-komponen vektor $\mathbf{v}$; $v_1$ komponen pertama, $v_2$ komponen kedua, $v_3$ komponen ketiga.
+- $k, l$ — skalar (bilangan real) untuk perkalian skalar. Khusus pada translasi, $(k, l, m)$ adalah koordinat titik asal yang baru, bukan skalar pengali.
+- $\mathbf{0}$ — vektor nol, semua komponennya $0$.
+- $\|\mathbf{v}\|$ — norma (panjang) vektor $\mathbf{v}$.
+- $d$ — jarak antara dua titik.
+- $P_1(x_1, y_1, z_1)$, $P_2(x_2, y_2, z_2)$ — dua titik di R³ (di R² tanpa koordinat $z$).
+- $(x', y', z')$ — koordinat baru titik setelah translasi; $(k, l, m)$ — koordinat titik asal yang baru.
+
+</KamusSimbol>
+
+## Rumus
+
+<Rumus judul="Norma vektor di R² dan R³">
+
+Untuk vektor $\mathbf{v} = (v_1, v_2)$ di R²:
+
+$$
+\|\mathbf{v}\| = \sqrt{v_1^2 + v_2^2}.
+$$
+
+Untuk vektor $\mathbf{v} = (v_1, v_2, v_3)$ di R³:
+
+$$
+\|\mathbf{v}\| = \sqrt{v_1^2 + v_2^2 + v_3^2}.
+$$
+
+</Rumus>
+
+Baca rumus itu dengan kata-kata: norma adalah akar dari jumlah kuadrat semua komponen. Rumus ini adalah teorema Pythagoras yang dipakai dua kali: di R², komponen-komponennya adalah kedua sisi siku-siku dan normanya adalah sisi miring; di R³, kamu hitung dulu panjang proyeksi pada bidang $xy$, yaitu $\sqrt{v_1^2 + v_2^2}$, lalu gabungkan dengan komponen ketiganya sebagai sisi siku-siku yang baru. Karena setiap komponen dikuadratkan, tanda negatif pada komponen tidak berpengaruh pada norma — vektor $(-3, 2, 1)$ dan $(3, 2, 1)$ mempunyai norma yang sama.
+
+<Rumus judul="Jarak antara dua titik di R² dan R³">
+
+Untuk dua titik $P_1(x_1, y_1)$ dan $P_2(x_2, y_2)$ di R²:
+
+$$
+d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}.
+$$
+
+Untuk dua titik $P_1(x_1, y_1, z_1)$ dan $P_2(x_2, y_2, z_2)$ di R³:
+
+$$
+d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}.
+$$
+
+Rumus jarak ini tidak lain adalah rumus norma yang dipakai pada vektor selisih: $d = \|P_2 - P_1\|$, dengan $P_2 - P_1 = (x_2 - x_1,\ y_2 - y_1,\ z_2 - z_1)$. Jadi menghitung jarak selalu diawali dengan menghitung selisih komponennya satu per satu.
+
+</Rumus>
+
+<Catatan judul="Kejujuran sumber: rumus jarak pada slide">
+
+Slide pertemuan 6 §4.2 memberi judul "Jarak antara 2 titik di R2" tetapi rumus yang tercetak memuat suku $(z_2 - z_1)^2$ — suku yang hanya masuk akal untuk titik di R³. Karena judul dan rumusnya tidak cocok, halaman ini menyajikan rumus jarak R² dan rumus jarak R³ secara terpisah sesuai definisi baku, dan rumus yang tercetak di slide dicatat sebagai **PERLU_CEK** (perlu dicek secara visual pada slide aslinya) sebelum dipakai apa adanya. Angka pada contoh jarak di bawah — $d = 2\sqrt{11}$ — dihitung dari rumus R³ yang baku dan sudah diverifikasi.
+
+</Catatan>
+
+<Teorema judul="Teorema 1: delapan sifat vektor di R² dan R³">
+
+Jika $\mathbf{u}$, $\mathbf{v}$, $\mathbf{w}$ adalah vektor-vektor di R² atau R³, dan $k$, $l$ adalah skalar, maka berlaku:
+
+1. **(a) Komutatif:** $\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}$.
+2. **(b) Asosiatif:** $(\mathbf{u} + \mathbf{v}) + \mathbf{w} = \mathbf{u} + (\mathbf{v} + \mathbf{w})$.
+3. **(c) Identitas nol:** $\mathbf{u} + \mathbf{0} = \mathbf{0} + \mathbf{u} = \mathbf{u}$.
+4. **(d) Invers aditif:** $\mathbf{u} + (-\mathbf{u}) = \mathbf{0}$.
+5. **(e) Asosiatif skalar:** $k(l\mathbf{u}) = (kl)\mathbf{u}$.
+6. **(f) Distributif skalar terhadap jumlah vektor:** $k(\mathbf{u} + \mathbf{v}) = k\mathbf{u} + k\mathbf{v}$.
+7. **(g) Distributif jumlah skalar:** $(k + l)\mathbf{u} = k\mathbf{u} + l\mathbf{u}$.
+8. **(h) Identitas skalar:** $1\mathbf{u} = \mathbf{u}$.
+
+</Teorema>
+
+Kedelapan sifat ini bukan hafalan kosong — masing-masing bisa kamu buktikan sendiri dengan memeriksa komponennya satu per satu, seperti yang dilakukan pada Contoh 3 di bawah untuk sifat (f). Dan kedelapan sifat ini punya peran yang lebih besar daripada sekadar daftar: **inilah jembatan menuju Bab 6**.
+
+Perhatikan baik-baik: di Bab 6 kamu akan bertemu dengan definisi **ruang vektor**, yang memakai **sepuluh aksioma**. Delapan sifat Teorema 1 di atas adalah delapan dari kesepuluh aksioma itu, dalam bentuk konkretnya di R² dan R³. Dua aksioma yang tidak tercantum di Teorema 1 adalah ketertutupan terhadap penjumlahan dan ketertutupan terhadap perkalian skalar — dan keduanya tidak tercantum bukan karena dilupakan, melainkan karena keduanya berlaku otomatis di R² dan R³: menjumlahkan dua vektor komponen demi komponen selalu menghasilkan vektor lain di ruang yang sama, dan mengalikan vektor dengan skalar juga demikian. Jadi Teorema 1 adalah versi konkret dari aksioma ruang vektor, dan Bab 6 akan mengambil kedelapan sifat ini — ditambah dua sifat ketertutupan — lalu menjadikannya definisi untuk himpunan apa pun, bukan hanya R² dan R³. Kalau kamu menguasai Teorema 1 di sini, kamu sudah memegang delapan dari sepuluh aksioma Bab 6 sebelum Bab 6 dimulai.
+
+Satu batas yang perlu kamu pegang: Teorema 1 hanya berisi sifat penjumlahan vektor dan perkalian skalar. Simbol hasil kali titik $\mathbf{u} \cdot \mathbf{v}$ belum termasuk di dalamnya — operasi itu baru diperkenalkan pada subbab berikutnya, jadi jangan mencarinya di daftar delapan sifat ini.
+
+<KapanDipakai judul="Sinyal kata kunci soal">
+
+- Kata **"tentukan $\mathbf{v} + \mathbf{w}$"** atau **"tentukan $k\mathbf{v}$"** berarti operasikan komponennya satu per satu; jangan pernah menjumlahkan vektor dengan cara lain.
+- Kata **"norma"** atau **"panjang vektor"** berarti kuadratkan tiap komponen, jumlahkan, lalu akarkan; sederhanakan akarnya bila mungkin.
+- Kata **"jarak antara dua titik"** berarti hitung selisih komponennya dulu, baru kuadratkan, jumlahkan, dan akarkan.
+- Kata **"koordinat baru"** atau **"titik asal baru"** berarti translasi: kurangkan koordinat titik asal yang baru ($x' = x - k$).
+- Kata **"buktikan sifat"** berarti periksa komponennya satu per satu pada kedua ruas, sampai keduanya sama persis.
+- Kata **"ekuivalen"** berarti bandingkan komponennya satu per satu; satu komponen yang berbeda sudah cukup untuk menyatakan tidak ekuivalen.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+**Prosedur A — Operasi vektor berdasarkan komponen.**
+
+**Langkah 1.** Tulis kedua vektor dengan komponennya sejajar secara vertikal, supaya komponen pertama bertemu komponen pertama, komponen kedua bertemu komponen kedua, dan seterusnya.
+
+**Langkah 2.** Untuk penjumlahan, jumlahkan komponen yang bersesuaian satu per satu. Untuk pengurangan, kurangkan komponen yang bersesuaian satu per satu, atau ubah menjadi penjumlahan dengan negatif: $\mathbf{v} - \mathbf{w} = \mathbf{v} + (-\mathbf{w})$.
+
+**Langkah 3.** Untuk perkalian skalar, kalikan skalar itu dengan **setiap** komponen, bukan hanya komponen pertama.
+
+**Langkah 4.** Periksa ekuivalensi bila diminta: dua vektor ekuivalen hanya bila **semua** komponennya sama; satu komponen yang berbeda sudah cukup untuk menyatakan tidak ekuivalen.
+
+**Prosedur B — Norma dan jarak.**
+
+**Langkah 1.** Untuk norma, kuadratkan setiap komponen vektor itu, satu per satu.
+
+**Langkah 2.** Jumlahkan semua kuadrat itu.
+
+**Langkah 3.** Akarkan jumlahnya, lalu sederhanakan bentuk akarnya (misalnya $\sqrt{44} = 2\sqrt{11}$).
+
+**Langkah 4.** Untuk jarak antara dua titik, hitung dulu vektor selisihnya: kurangkan komponen titik pertama dari komponen titik kedua, satu per satu. Setelah itu lanjutkan dengan Langkah 1–3 pada vektor selisih itu.
+
+**Langkah 5.** Cek jawabanmu: norma dan jarak tidak pernah negatif; norma vektor nol adalah $0$; dan bila semua komponen bilangan bulat kecil, hasil akhirnya sering berupa bentuk akar yang sederhana.
+
+**Prosedur C — Translasi.**
+
+**Langkah 1.** Catat koordinat titik asal yang baru, $(k, l, m)$.
+
+**Langkah 2.** Untuk setiap koordinat titik, kurangkan koordinat titik asal yang baru: $x' = x - k$, $y' = y - l$, $z' = z - m$.
+
+**Langkah 3.** Cek tandanya: menggeser titik asal ke kanan sebesar $k$ sama dengan menggeser koordinat titik ke kiri sebesar $k$ — karena itu tandanya kurang, bukan tambah.
+
+## Contoh soal
+
+### Operasi komponen dan vektor ekuivalen
+
+<Contoh id="ex-al-05-01-001" tingkat="mudah" hasil="5,-1,3;2,-6,4">
+
+**Diketahui.** Vektor $\mathbf{v} = (1, -3, 2)$ dan $\mathbf{w} = (4, 2, 1)$ dari pertemuan 6, serta vektor $\mathbf{a} = (5, -1, 3)$.
+
+**Ditanya.** Tentukan $\mathbf{v} + \mathbf{w}$ dan $2\mathbf{v}$, lalu periksa apakah $\mathbf{a}$ ekuivalen dengan $\mathbf{v} + \mathbf{w}$.
+
+**Jawab.** Ikuti Prosedur A.
+
+**Langkah 1.** Hitung $\mathbf{v} + \mathbf{w}$ komponen demi komponen. Komponen pertama: $1 + 4 = 5$. Komponen kedua: $-3 + 2 = -1$. Komponen ketiga: $2 + 1 = 3$. Jadi $\mathbf{v} + \mathbf{w} = (5, -1, 3)$.
+
+**Langkah 2.** Hitung $2\mathbf{v}$ dengan mengalikan skalar $2$ dengan setiap komponen. Komponen pertama: $2 \cdot 1 = 2$. Komponen kedua: $2 \cdot (-3) = -6$. Komponen ketiga: $2 \cdot 2 = 4$. Jadi $2\mathbf{v} = (2, -6, 4)$.
+
+**Langkah 3.** Periksa ekuivalensi $\mathbf{a}$ dengan $\mathbf{v} + \mathbf{w}$. Komponen pertama: $5 = 5$. Komponen kedua: $-1 = -1$. Komponen ketiga: $3 = 3$. Ketiga komponen sama, jadi $\mathbf{a}$ ekuivalen dengan $\mathbf{v} + \mathbf{w}$.
+
+Jadi $\boxed{\mathbf{v} + \mathbf{w} = (5, -1, 3),\ 2\mathbf{v} = (2, -6, 4)}$, dan $\mathbf{a}$ ekuivalen dengan $\mathbf{v} + \mathbf{w}$.
+
+**Cek.** Panjang $\mathbf{v} + \mathbf{w}$ adalah $\sqrt{25 + 1 + 9} = \sqrt{35}$, dan panjang $\mathbf{a}$ juga $\sqrt{25 + 1 + 9} = \sqrt{35}$ — konsisten dengan kesimpulan ekuivalen, karena vektor yang komponennya sama pasti panjangnya sama.
+
+</Contoh>
+
+### Norma dan jarak dari contoh slide
+
+<Contoh id="ex-al-05-01-002" tingkat="sedang" hasil="√14,2√11">
+
+**Diketahui.** Vektor $\mathbf{v} = (-3, 2, 1)$, titik $P_1(2, -1, -5)$, dan titik $P_2(4, -3, 1)$ dari pertemuan 6 §4.2.
+
+**Ditanya.** Tentukan norma $\|\mathbf{v}\|$ dan jarak $d$ antara titik $P_1$ dan $P_2$.
+
+**Jawab.** Ikuti Prosedur B.
+
+**Langkah 1.** Hitung norma $\|\mathbf{v}\|$. Kuadratkan setiap komponen: $(-3)^2 = 9$, $2^2 = 4$, $1^2 = 1$.
+
+**Langkah 2.** Jumlahkan kuadrat-kuadrat itu: $9 + 4 + 1 = 14$.
+
+**Langkah 3.** Akarkan jumlahnya: $\|\mathbf{v}\| = \sqrt{14}$. Bilangan $14 = 2 \cdot 7$ tidak memuat faktor kuadrat sempurna selain $1$, jadi $\sqrt{14}$ sudah bentuk paling sederhana.
+
+**Langkah 4.** Hitung jarak $d$ antara $P_1$ dan $P_2$. Hitung dulu vektor selisihnya: $P_2 - P_1 = (4 - 2,\ -3 - (-1),\ 1 - (-5)) = (2, -2, 6)$.
+
+**Langkah 5.** Kuadratkan setiap komponen selisih itu: $2^2 = 4$, $(-2)^2 = 4$, $6^2 = 36$.
+
+**Langkah 6.** Jumlahkan kuadrat-kuadrat itu: $4 + 4 + 36 = 44$.
+
+**Langkah 7.** Akarkan jumlahnya: $d = \sqrt{44} = \sqrt{4 \cdot 11} = 2\sqrt{11}$.
+
+Jadi $\boxed{\|\mathbf{v}\| = \sqrt{14},\ d = 2\sqrt{11}}$.
+
+**Cek.** Norma tidak negatif dan jarak tidak negatif — keduanya memenuhi. Vektor selisih $(2, -2, 6)$ komponennya tidak ada yang nol, jadi jaraknya lebih besar dari komponen terbesarnya, $6$: $2\sqrt{11} \approx 6{,}63$, lebih besar dari $6$, dan itu masuk akal karena jarak adalah sisi miring, bukan salah satu sisinya.
+
+</Contoh>
+
+### Translasi, sifat distributif, dan jarak antar titik
+
+<Contoh id="ex-al-05-01-003" tingkat="ujian" hasil="-2,-1;10,-2,6;5">
+
+**Diketahui.** Titik asal baru $(k, l) = (4, 1)$ dan titik $P(2, 0)$ dari pertemuan 6; vektor $\mathbf{u} = (1, -3, 2)$ dan $\mathbf{v} = (4, 2, 1)$; skalar $k = 2$; titik $A(1, 2, 3)$ dan $B(4, 6, 3)$.
+
+**Ditanya.** (a) Tentukan koordinat baru $(x', y')$ dari $P$ setelah translasi. (b) Buktikan sifat distributif (f) Teorema 1, yaitu $k(\mathbf{u} + \mathbf{v}) = k\mathbf{u} + k\mathbf{v}$, untuk $\mathbf{u}$, $\mathbf{v}$, dan $k$ di atas. (c) Tentukan jarak antara titik $A$ dan $B$.
+
+**Jawab.** Kerjakan ketiga bagian satu per satu.
+
+**Bagian (a) — Translasi.** Ikuti Prosedur C. Koordinat baru $x' = x - k = 2 - 4 = -2$. Koordinat baru $y' = y - l = 0 - 1 = -1$. Jadi $(x', y') = (-2, -1)$.
+
+**Bagian (b) — Sifat distributif.** Hitung ruas kiri dulu: $\mathbf{u} + \mathbf{v} = (1 + 4,\ -3 + 2,\ 2 + 1) = (5, -1, 3)$, lalu kalikan dengan $k = 2$ komponen demi komponen: $2(5, -1, 3) = (10, -2, 6)$. Jadi ruas kiri $k(\mathbf{u} + \mathbf{v}) = (10, -2, 6)$.
+
+Hitung ruas kanan: $k\mathbf{u} = 2(1, -3, 2) = (2, -6, 4)$, dan $k\mathbf{v} = 2(4, 2, 1) = (8, 4, 2)$. Jumlahkan keduanya komponen demi komponen: $(2 + 8,\ -6 + 4,\ 4 + 2) = (10, -2, 6)$. Jadi ruas kanan $k\mathbf{u} + k\mathbf{v} = (10, -2, 6)$.
+
+Kedua ruas sama persis, $(10, -2, 6) = (10, -2, 6)$, jadi sifat distributif (f) terbukti untuk contoh ini. Cara yang sama — memeriksa komponen satu per satu — berlaku untuk ketujuh sifat Teorema 1 yang lain.
+
+**Bagian (c) — Jarak antar titik.** Hitung vektor selisihnya: $B - A = (4 - 1,\ 6 - 2,\ 3 - 3) = (3, 4, 0)$. Kuadratkan tiap komponen: $3^2 = 9$, $4^2 = 16$, $0^2 = 0$. Jumlahkan: $9 + 16 + 0 = 25$. Akarkan: $d = \sqrt{25} = 5$.
+
+Jadi $\boxed{(x', y') = (-2, -1),\ 2(\mathbf{u} + \mathbf{v}) = (10, -2, 6),\ d = 5}$.
+
+**Cek.** Bagian (a): titik asal baru $(4, 1)$ berada di kanan-atas titik $P(2, 0)$, jadi koordinat baru $P$ harus negatif pada kedua sumbu — $(-2, -1)$ memenuhi harapan itu. Bagian (b): kedua ruas dihitung secara terpisah dan bertemu di $(10, -2, 6)$; tidak ada komponen yang berbeda. Bagian (c): $3$-$4$-$5$ adalah tripel Pythagoras, jadi $d = 5$ adalah bilangan bulat yang masuk akal; komponen $z$ yang sama pada kedua titik memang tidak menyumbang apa-apa pada jarak.
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum judul="Jebakan vektor, norma, dan jarak">
+
+<Salah>Mengira dua vektor ekuivalen harus berawal di titik yang sama.</Salah>
+<Benar>Ekuivalen ditentukan oleh panjang dan arah saja. Panah yang sama yang digambar di tempat berbeda tetaplah vektor yang sama; titik awal tidak ikut menentukan vektornya.</Benar>
+
+<Salah>Menghitung norma sebagai jumlah kuadrat tanpa akar, misalnya $\|(-3, 2, 1)\| = 14$.</Salah>
+<Benar>Norma adalah akar dari jumlah kuadrat: $\|(-3, 2, 1)\| = \sqrt{9 + 4 + 1} = \sqrt{14}$. Tanpa akar, satuannya salah: jumlah kuadrat adalah kuadrat panjang, bukan panjang.</Benar>
+
+<Salah>Menghitung jarak dengan menjumlahkan selisih tanpa dikuadratkan, misalnya $d = (4 - 2) + (-3 + 1) + (1 + 5)$.</Salah>
+<Benar>Setiap selisih harus dikuadratkan dulu, baru dijumlahkan dan diakarkan. Tanda negatif pada selisih hilang karena dikuadratkan, dan itulah sebabnya jarak tidak pernah negatif.</Benar>
+
+<Salah>Melakukan translasi dengan menambah: $x' = x + k$.</Salah>
+<Benar>Translasi memakai kurang: $x' = x - k$. Menggeser titik asal ke kanan sebesar $k$ sama dengan menggeser koordinat titik ke kiri sebesar $k$. Pada contoh slide, $x' = 2 - 4 = -2$, bukan $2 + 4 = 6$.</Benar>
+
+<Salah>Mengalikan skalar hanya dengan komponen pertama, misalnya $2(1, -3, 2) = (2, -3, 2)$.</Salah>
+<Benar>Skalar mengalikan semua komponen: $2(1, -3, 2) = (2, -6, 4)$. Satu komponen yang luput dikalikan sudah membuat seluruh vektornya salah.</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan>
+
+- Vektor adalah objek dengan besar dan arah, dilambangkan huruf kecil tebal ($\mathbf{v}$) dan ditulis lewat komponennya: $(v_1, v_2)$ di R², $(v_1, v_2, v_3)$ di R³.
+- Dua vektor ekuivalen bila panjang dan arahnya sama — dalam komponen, bila semua komponennya sama satu per satu.
+- Operasi vektor bekerja komponen demi komponen: $\mathbf{v} + \mathbf{w} = (v_1 + w_1, v_2 + w_2, v_3 + w_3)$ dan $k\mathbf{v} = (kv_1, kv_2, kv_3)$.
+- Norma adalah panjang vektor: $\|\mathbf{v}\| = \sqrt{v_1^2 + v_2^2 + v_3^2}$ di R³ (dua suku di R²).
+- Jarak antara dua titik adalah norma vektor selisihnya: $d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}$ di R³ (dua suku di R²).
+- Translasi menggeser titik asal: $x' = x - k$, $y' = y - l$, $z' = z - m$.
+- Teorema 1 (delapan sifat: komutatif, asosiatif, identitas nol, invers aditif, asosiatif skalar, dua distributif, identitas skalar) adalah versi konkret dari aksioma ruang vektor — delapan dari sepuluh aksioma Bab 6 sudah kamu pegang di sini.
+
+</Ringkasan>
+
+## Latihan
+
+<Latihan bab="05-vektor-ruang-2-dan-3" subbab="vektor-norma-dan-jarak" />

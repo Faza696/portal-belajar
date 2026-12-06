@@ -1,0 +1,556 @@
+---
+title: "Nilai Eigen, Vektor Eigen, dan Diagonalisasi"
+description: "Cara menemukan nilai eigen lewat persamaan karakteristik det(A−λI)=0, menentukan basis ruang eigen, membaca multiplisitas aljabar dan geometri, menguji diagonalisasi, membentuk P dan D=P⁻¹AP, serta menghitung pangkat matriks A^k=PD^kP⁻¹."
+matkul: aljabar-linier
+bab: 11
+urutan: 1
+gratis: false
+ujian: uas
+sumber:
+  - "P15. Nilai dan Vektor Eigen.pdf (13 hlm; slide 2–25)"
+  - "02122026.pdf hlm. 1–28"
+  - "UAS ALIN 2025 (BU ANIT).jpg A.4–A.5, B.2"
+prasyarat: ["basis-dan-dimensi", "transformasi-linear-kernel-range", "perkalian-matriks-transpose-dan-ax", "invers-matriks"]
+estimasi_menit: 75
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Menemukan nilai eigen suatu matriks persegi dari persamaan karakteristik $\det(A - \lambda I) = 0$ dan menjelaskan kenapa persamaan itu muncul dari $Av = \lambda v$ dengan $v \ne 0$.
+- Menentukan basis ruang eigen $E_\lambda = \operatorname{Null}(A - \lambda I)$ untuk setiap nilai eigen dengan menyelesaikan SPL homogen $(A - \lambda I)v = 0$ lewat OBE, lalu membaca multiplisitas aljabar $m_a(\lambda)$ dan multiplisitas geometri $m_g(\lambda)$ dari hasil itu.
+- Menguji apakah suatu matriks dapat didiagonalisasi dengan syarat $m_g(\lambda) = m_a(\lambda)$ untuk semua $\lambda$, lalu membentuk matriks pendiagonal $P$ dari vektor-vektor eigen dan menghitung $D = P^{-1}AP$ beserta cek $AP = PD$.
+- Menghitung pangkat besar matriks lewat $A^k = PD^kP^{-1}$, misalnya $A^{1000}$ pada Contoh 7 dosen, tanpa mengalikan matriks seribu kali.
+
+## Prasyarat
+
+Buka [daftar materi dan prasyarat](/belajar) untuk subbab basis dan dimensi serta transformasi linear, kernel, dan range. Tiga bekal yang dipakai terus di sini: basis adalah himpunan yang membangun dan bebas linier, dan dimensi menghitung banyak vektor pada basis itu; ruang solusi SPL homogen $(A - \lambda I)v = 0$ adalah ruang nol (kernel) dari matriks $A - \lambda I$, yang basisnya kamu cari dengan OBE persis seperti pada ruang baris, kolom, dan solusi; dan suatu himpunan vektor bebas linier jika dan hanya jika matriks yang berkolom vektor-vektor itu mempunyai determinan tak nol (untuk matriks persegi) atau rank penuh. Halaman ini memakai ketiga bekal itu untuk satu pertanyaan baru: vektor mana yang arahnya tidak diubah oleh perkalian matriks? Dua bekal tambahan dipakai di halaman ini: trace — jumlah entri diagonal, yang didefinisikan di Bab 1.3 — untuk memeriksa jumlah nilai eigen, dan invers matriks (Bab 4) untuk membentuk $P^{-1}$ dan menghitung $A = PDP^{-1}$.
+
+## Gambaran dan intuisi
+
+Bayangkan sebuah matriks sebagai mesin yang memutar dan meregangkan anak panah di bidang. Kebanyakan anak panah keluar dari mesin dengan arah yang berubah. Tetapi ada anak panah khusus yang keluar tetap searah dengan arah masuknya: mesin hanya memperpanjang, memperpendek, atau membalik anak panah itu, tanpa memutarnya. Anak panah khusus itu disebut **vektor eigen**, dan faktor peregangannya disebut **nilai eigen**. Panel kiri Gambar pertama memperlihatkan mesin $A = \begin{bmatrix} 1 & 2 \\ 4 & 3 \end{bmatrix}$ dari Contoh 1 dosen. Vektor $v = (1, 2)$ keluar sebagai $Av = (5, 10) = 5v$: arahnya sama persis, panjangnya lima kali lipat, jadi $v$ adalah vektor eigen dengan nilai eigen $5$. Vektor $w = (1, -1)$ keluar sebagai $Aw = (-1, 1) = -w$: arahnya berbalik tepat, jadi $w$ adalah vektor eigen dengan nilai eigen $-1$. Sebaliknya $u = (2, 0)$ keluar sebagai $Au = (2, 8)$, yang arahnya jelas berubah, jadi $u$ bukan vektor eigen. Dalam bahasa Bab 9, matriks persegi adalah operator linear; dalam bahasa Bab 10, vektor eigen adalah arah istimewa yang dipilih oleh aksi matriks, bukan oleh ketegaklurusan — dua vektor eigen untuk nilai eigen berbeda tidak otomatis ortogonal, jadi basis vektor eigen dan basis ortonormal adalah dua gagasan yang berbeda.
+
+<Gambar
+  src="/materi-berbayar/aljabar-linier/vektor-eigen-arah-tetap.png"
+  alt="Dua panel vektor eigen: panel kiri bidang R2 dengan v sama dengan (1, 2) dan Av sama dengan (5, 10) sama dengan 5v searah, w sama dengan (1, -1) dan Aw sama dengan (-1, 1) sama dengan -w berlawanan arah, serta u sama dengan (2, 0) dan Au sama dengan (2, 8) yang berubah arah; panel kanan ruang eigen Contoh 3 di R3 berupa bidang x tambah y tambah z sama dengan 0 untuk lambda sama dengan 1 dan garis span (1, 1, 1) untuk lambda sama dengan 4"
+  width={1680}
+  height={735}
+  caption="Panel kiri: pada A = [[1, 2], [4, 3]], vektor v = (1, 2) dan w = (1, -1) adalah vektor eigen (Av = 5v dan Aw = -w), sedangkan u = (2, 0) berubah arah menjadi (2, 8) sehingga bukan vektor eigen (Contoh 1). Panel kanan: ruang eigen Contoh 3 berupa bidang x + y + z = 0 untuk λ = 1 dan garis span{(1, 1, 1)} untuk λ = 4 (Contoh 2)."
+/>
+
+Panel kanan gambar yang sama memperlihatkan bahwa vektor eigen untuk satu nilai eigen selalu membentuk satu ruang utuh. Untuk matriks Contoh 3 dosen, semua vektor eigen bernilai eigen $1$ mengisi bidang $x + y + z = 0$, dan semua vektor eigen bernilai eigen $4$ mengisi garis span$\{(1, 1, 1)\}$. Bidang dan garis itu disebut **ruang eigen**. Pertanyaan kunci bab ini adalah: berapa dimensi ruang eigen itu dibandingkan dengan berapa kali nilai eigennya muncul sebagai akar persamaan karakteristik? Perbandingan itu yang menentukan apakah matriksnya bisa **didiagonalisasi**, yaitu ditulis ulang dalam basis vektor eigen sehingga aksinya menjadi perkalian diagonal yang sederhana. Gambar kedua memperlihatkan manfaatnya: setelah $A$ diubah menjadi $D = P^{-1}AP$ yang diagonal, pangkat $A^{1000}$ diperoleh dari $D^{1000}$ yang entri diagonalnya tinggal dipangkatkan satu per satu.
+
+<Gambar
+  src="/materi-berbayar/aljabar-linier/diagonalisasi-peta.png"
+  alt="Dua panel diagonalisasi: panel kiri peta A sama dengan [[1, 0, 0], [0, 1, 1], [0, 1, 1]] menjadi D sama dengan diag(0, 1, 2) lewat D sama dengan P invers A P, lalu D pangkat 1000 sama dengan diag(0, 1, 2 pangkat 1000), lalu A pangkat 1000 sama dengan P D pangkat 1000 P invers; panel kanan diagram batang multiplisitas aljabar dan geometri untuk Contoh 2, UAS B.2, dan matriks C sama dengan [[2, 1], [0, 2]] yang mg-nya lebih kecil dari ma-nya"
+  width={1680}
+  height={735}
+  caption="Panel kiri: peta diagonalisasi Contoh 3 — A diubah menjadi D = diag(0, 1, 2), D dipangkatkan entri demi entri menjadi diag(0, 1, 2^1000), lalu A^1000 = PD^1000P⁻¹ (Contoh 7 dosen). Panel kanan: syarat diagonalisasi mg = ma untuk semua λ terpenuhi pada Contoh 2 dan UAS B.2, tetapi gagal pada C = [[2, 1], [0, 2]] yang mg(λ=2) = 1 < ma(λ=2) = 2."
+/>
+
+## Definisi formal
+
+<Definisi judul="Nilai eigen dan vektor eigen">
+
+Misalkan $A_{n \times n}$ adalah matriks persegi, $v$ adalah vektor tak nol di $\mathbb R^n$, dan $\lambda$ adalah skalar real sehingga memenuhi
+
+$$
+Av = \lambda v.
+$$
+
+Maka $\lambda$ disebut **nilai eigen** (*eigenvalue*) dari $A$, sedangkan $v$ disebut **vektor eigen** (*eigenvector*) dari $A$ yang bersesuaian dengan $\lambda$.
+
+</Definisi>
+
+Bedah makna definisi itu sebelum dipakai. Persamaan $Av = \lambda v$ mengatakan hasil perkalian matriks dengan $v$ adalah kelipatan skalar dari $v$ itu sendiri: arahnya tetap (atau berbalik tepat bila $\lambda < 0$), dan $\lambda$ adalah faktor peregangannya. Syarat $v \ne 0$ tidak boleh dilupakan: vektor nol memenuhi $A0 = \lambda 0$ untuk **setiap** $\lambda$, jadi tanpa syarat tak nol setiap bilangan akan menjadi "nilai eigen" dan konsepnya tidak berguna. Sebaliknya $\lambda = 0$ boleh saja: $Av = 0$ dengan $v \ne 0$ berarti $v$ berada di ruang nol $A$, dan $0$ adalah nilai eigen yang sah, seperti pada Contoh 3 nanti.
+
+**Contoh 1 dosen.** Perhatikan $A = \begin{bmatrix} 1 & 2 \\ 4 & 3 \end{bmatrix}$ dan $v = \begin{bmatrix} 1 \\ 2 \end{bmatrix}$. Maka
+
+$$
+Av = \begin{bmatrix} 1 & 2 \\ 4 & 3 \end{bmatrix} \begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 1 + 4 \\ 4 + 6 \end{bmatrix} = \begin{bmatrix} 5 \\ 10 \end{bmatrix} = 5 \begin{bmatrix} 1 \\ 2 \end{bmatrix} = 5v,
+$$
+
+jadi $5$ adalah nilai eigen dari $A$ dan $(1, 2)$ adalah vektor eigen yang bersesuaian, persis panel kiri Gambar pertama. Perhatikan bahwa setiap kelipatan tak nol dari $(1, 2)$, misalnya $(2, 4)$ atau $(-1, -2)$, juga vektor eigen untuk $\lambda = 5$ yang sama, karena $A(cv) = c(Av) = c(5v) = 5(cv)$. Vektor eigen tidak pernah tunggal; yang tunggal adalah garis arahnya.
+
+<Definisi judul="Ruang eigen, multiplisitas aljabar, dan multiplisitas geometri">
+
+Untuk nilai eigen $\lambda$ dari $A$, **ruang eigen** yang bersesuaian adalah
+
+$$
+E_\lambda = \{v \in \mathbb R^n : Av = \lambda v\} = \operatorname{Null}(A - \lambda I),
+$$
+
+yaitu ruang nol dari $A - \lambda I$, yang memuat vektor nol dan semua vektor eigen untuk $\lambda$. **Multiplisitas aljabar** $m_a(\lambda)$ adalah banyaknya $\lambda$ muncul sebagai akar persamaan karakteristik $\det(A - \lambda I) = 0$ (pangkat faktor $(\lambda - \lambda_0)$ pada polinom karakteristik). **Multiplisitas geometri** $m_g(\lambda)$ adalah dimensi ruang eigennya:
+
+$$
+m_g(\lambda) = \dim E_\lambda = \text{banyak vektor pada basis } E_\lambda.
+$$
+
+</Definisi>
+
+Persamaan karakteristik yang disebut pada definisi ini diturunkan dari $Av = \lambda v$ pada bagian Rumus; sampai ke sana, baca $m_a(\lambda)$ cukup sebagai pangkat faktor $(\lambda - \lambda_0)$ pada polinom $\det(A - \lambda I)$. Notasi $m_a$ dan $m_g$ ini adalah notasi yang dipakai dosen di papan (foto 02122026): pada Contoh 3 tertulis $m_a(\lambda = 1) = 2$ dan $m_a(\lambda = 4) = 1$ dari faktor $(\lambda - 1)^2(\lambda - 4)$, lalu $m_g(\lambda = 1) = 2$ karena basis ruang eigennya berisi dua vektor dan $m_g(\lambda = 4) = 1$ karena basisnya berisi satu vektor. Selalu berlaku $1 \le m_g(\lambda) \le m_a(\lambda)$: ruang eigen sekurang-kurangnya berdimensi satu (karena $\lambda$ adalah nilai eigen berarti ada vektor tak nol yang memenuhi $(A - \lambda I)v = 0$), dan dimensinya tidak pernah melebihi multiplisitas aljabarnya. Kesamaan $m_g(\lambda) = m_a(\lambda)$ untuk semua $\lambda$ adalah syarat diagonalisasi pada bagian Rumus.
+
+<Definisi judul="Matriks yang dapat didiagonalisasi">
+
+Suatu matriks persegi $A_{n \times n}$ dikatakan **dapat didiagonalkan** (*diagonalizable*) jika terdapat matriks $P$ yang mempunyai invers sehingga $D = P^{-1}AP$ adalah matriks diagonal. Matriks $P$ disebut **matriks yang mendiagonalkan** (pendiagonal) dari $A$, dan vektor-vektor kolom dari matriks $P$ adalah vektor-vektor eigen dari $A$.
+
+</Definisi>
+
+Bedah makna definisi itu. Kolom-kolom $P$ adalah vektor eigen $p_1, \ldots, p_n$ dengan nilai eigen $\lambda_1, \ldots, \lambda_n$, dan $D$ adalah matriks diagonal yang entri diagonalnya persis nilai-nilai eigen itu dalam urutan yang sama dengan kolomnya: kolom ke-$j$ dari $P$ berpasangan dengan entri diagonal ke-$j$ dari $D$. Mengganti urutan kolom $P$ mengganti urutan entri $D$ dengan cara yang sama, seperti dicatat dosen pada Contoh 5: $P$ lain yang kolomnya ditukar urutannya menghasilkan $D = \operatorname{diag}(1, 0, 2)$ sebagai pengganti $\operatorname{diag}(0, 1, 2)$, dan keduanya benar. Yang tidak boleh adalah memasangkan kolom dengan nilai eigen yang salah: cek $AP = PD$ pada bagian Rumus menangkap kesalahan pasangan itu.
+
+<KamusSimbol judul="Simbol pada halaman ini">
+
+| Simbol | Arti | Contoh |
+|---|---|---|
+| $\lambda$ | nilai eigen: faktor peregangan pada $Av = \lambda v$ | $\lambda = 5$ untuk $v = (1, 2)$ pada Contoh 1 |
+| $v$ | vektor eigen: vektor tak nol dengan $Av = \lambda v$ | $(1, 2)$ untuk $\lambda = 5$ pada Contoh 1 |
+| $I$ | matriks identitas seukuran $A$ | $A - \lambda I$ pada persamaan karakteristik |
+| $E_\lambda$ | ruang eigen: $\operatorname{Null}(A - \lambda I)$ | bidang $x + y + z = 0$ untuk $\lambda = 1$ pada Contoh 2 |
+| $m_a(\lambda)$ | multiplisitas aljabar: pangkat faktor $(\lambda - \lambda_0)$ | $m_a(1) = 2$ pada Contoh 2 |
+| $m_g(\lambda)$ | multiplisitas geometri: $\dim E_\lambda$ | $m_g(1) = 2$ pada Contoh 2 |
+| $P$ | matriks pendiagonal: kolomnya vektor eigen | $P = \begin{bmatrix} 0 & 1 & 0 \\ -1 & 0 & 1 \\ 1 & 0 & 1 \end{bmatrix}$ pada Contoh 5 dosen |
+| $D$ | matriks diagonal $P^{-1}AP$: diagonalnya nilai eigen | $D = \operatorname{diag}(0, 1, 2)$ pada Contoh 5 dosen |
+
+</KamusSimbol>
+
+## Rumus
+
+<Teorema judul="Persamaan karakteristik">
+
+Nilai eigen dari $A$ adalah akar-akar persamaan
+
+$$
+\det(A - \lambda I) = 0,
+$$
+
+yang disebut **persamaan karakteristik** dari $A$. Polinom $\det(A - \lambda I)$ (atau $\det(\lambda I - A)$, yang untuk matriks $3 \times 3$ berbeda tanda) disebut **polinom karakteristik**; untuk matriks $n \times n$ polinom itu berderajat $n$.
+
+</Teorema>
+
+Bedah makna rumus itu dengan menurunkannya, persis seperti pada slide dosen. Mulai dari definisi $Av = \lambda v$ dengan $v \ne 0$. Kurangkan kedua ruas dengan $\lambda v$:
+
+$$
+\begin{aligned}
+Av &= \lambda v && \text{(definisi nilai dan vektor eigen)}\\
+Av - \lambda v &= 0 && \text{(kurangi kedua ruas dengan } \lambda v)\\
+Av - \lambda I v &= 0 && \text{(tulis } \lambda v = \lambda I v)\\
+(A - \lambda I)v &= 0 && \text{(faktorkan } v).
+\end{aligned}
+$$
+
+Jadi vektor eigen adalah pemecahan tak nol dari SPL homogen $(A - \lambda I)v = 0$. SPL homogen mempunyai pemecahan tak nol jika dan hanya jika matriks koefisiennya singular, yaitu determinannya nol. Itulah sebabnya nilai eigen tepat adalah akar-akar $\det(A - \lambda I) = 0$: untuk $\lambda$ yang bukan akar, satu-satunya pemecahan adalah $v = 0$, yang dilarang oleh definisi. Setelah $\lambda$ ditemukan, vektor eigennya dicari dengan menyelesaikan $(A - \lambda I)v = 0$ lewat OBE, dan basis ruang solusinya adalah basis ruang eigen.
+
+**Contoh 2 dosen.** Tentukan nilai eigen dari $A = \begin{bmatrix} 1 & 0 & -2 \\ 0 & 1 & 2 \\ -1 & 0 & 0 \end{bmatrix}$. Persamaan karakteristiknya diperoleh melalui $\det(A - \lambda I) = 0$:
+
+$$
+\begin{vmatrix} 1 - \lambda & 0 & -2 \\ 0 & 1 - \lambda & 2 \\ -1 & 0 & -\lambda \end{vmatrix} = 0.
+$$
+
+Hitung determinannya dengan ekspansi kofaktor sepanjang kolom kedua, yang hanya mempunyai satu entri tak nol:
+
+$$
+\begin{aligned}
+\det(A - \lambda I) &= (1 - \lambda)\begin{vmatrix} 1 - \lambda & -2 \\ -1 & -\lambda \end{vmatrix} && \text{(ekspansi kolom 2)}\\
+&= (1 - \lambda)\big((1 - \lambda)(-\lambda) - 2\big) && \text{(determinan } 2 \times 2)\\
+&= (1 - \lambda)(\lambda^2 - \lambda - 2) && \text{(kembangkan)}\\
+&= (1 - \lambda)(\lambda - 2)(\lambda + 1) && \text{(faktorkan)}.
+\end{aligned}
+$$
+
+Faktorisasi terakhir dicari dari dua bilangan yang hasil kalinya $-2$ dan jumlahnya $-1$, yaitu $-2$ dan $1$, sehingga $\lambda^2 - \lambda - 2 = (\lambda - 2)(\lambda + 1)$. Jadi matriks $A$ memiliki tiga buah nilai eigen, yaitu $\lambda = -1$, $\lambda = 1$, dan $\lambda = 2$, masing-masing dengan $m_a = 1$. Ketiga ruang eigennya dicari satu per satu dengan OBE pada $(A - \lambda I)v = 0$, notasi $b_i$ untuk baris ke-$i$.
+
+Untuk $\lambda = -1$: $A + I = \begin{bmatrix} 2 & 0 & -2 \\ 0 & 2 & 2 \\ -1 & 0 & 1 \end{bmatrix}$. OBE-nya:
+$$
+\begin{aligned}
+&\begin{bmatrix} 2 & 0 & -2 \\ 0 & 2 & 2 \\ -1 & 0 & 1 \end{bmatrix} \\
+&\xrightarrow{b_1 \leftarrow \frac{1}{2} b_1} \begin{bmatrix} 1 & 0 & -1 \\ 0 & 2 & 2 \\ -1 & 0 & 1 \end{bmatrix} \\
+&\xrightarrow{b_3 \leftarrow b_3 + b_1} \begin{bmatrix} 1 & 0 & -1 \\ 0 & 2 & 2 \\ 0 & 0 & 0 \end{bmatrix} \\
+&\xrightarrow{b_2 \leftarrow \frac{1}{2} b_2} \begin{bmatrix} 1 & 0 & -1 \\ 0 & 1 & 1 \\ 0 & 0 & 0 \end{bmatrix},
+\end{aligned}
+$$
+yaitu $x - z = 0$ dan $y + z = 0$; dengan $z = t$ diperoleh $(x, y, z) = t(1, -1, 1)$, jadi $E_{-1} = \operatorname{span}\{(1, -1, 1)\}$.
+
+Untuk $\lambda = 1$: $A - I = \begin{bmatrix} 0 & 0 & -2 \\ 0 & 0 & 2 \\ -1 & 0 & -1 \end{bmatrix}$. OBE-nya:
+$$
+\begin{aligned}
+&\begin{bmatrix} 0 & 0 & -2 \\ 0 & 0 & 2 \\ -1 & 0 & -1 \end{bmatrix} \\
+&\xrightarrow{b_1 \leftrightarrow b_3} \begin{bmatrix} -1 & 0 & -1 \\ 0 & 0 & 2 \\ 0 & 0 & -2 \end{bmatrix} \\
+&\xrightarrow{b_1 \leftarrow -b_1} \begin{bmatrix} 1 & 0 & 1 \\ 0 & 0 & 2 \\ 0 & 0 & -2 \end{bmatrix} \\
+&\xrightarrow{b_2 \leftarrow \frac{1}{2} b_2} \begin{bmatrix} 1 & 0 & 1 \\ 0 & 0 & 1 \\ 0 & 0 & -2 \end{bmatrix} \\
+&\xrightarrow{b_3 \leftarrow b_3 + 2b_2} \begin{bmatrix} 1 & 0 & 1 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix} \\
+&\xrightarrow{b_1 \leftarrow b_1 - b_3} \begin{bmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 0 & 0 \end{bmatrix},
+\end{aligned}
+$$
+yaitu $x = 0$ dan $z = 0$; dengan $y = t$ diperoleh $(x, y, z) = t(0, 1, 0)$, jadi $E_1 = \operatorname{span}\{(0, 1, 0)\}$.
+
+Untuk $\lambda = 2$: $A - 2I = \begin{bmatrix} -1 & 0 & -2 \\ 0 & -1 & 2 \\ -1 & 0 & -2 \end{bmatrix}$. OBE-nya:
+$$
+\begin{aligned}
+&\begin{bmatrix} -1 & 0 & -2 \\ 0 & -1 & 2 \\ -1 & 0 & -2 \end{bmatrix} \\
+&\xrightarrow{b_1 \leftarrow -b_1} \begin{bmatrix} 1 & 0 & 2 \\ 0 & -1 & 2 \\ -1 & 0 & -2 \end{bmatrix} \\
+&\xrightarrow{b_3 \leftarrow b_3 + b_1} \begin{bmatrix} 1 & 0 & 2 \\ 0 & -1 & 2 \\ 0 & 0 & 0 \end{bmatrix} \\
+&\xrightarrow{b_2 \leftarrow -b_2} \begin{bmatrix} 1 & 0 & 2 \\ 0 & 1 & -2 \\ 0 & 0 & 0 \end{bmatrix},
+\end{aligned}
+$$
+yaitu $x + 2z = 0$ dan $y - 2z = 0$; dengan $z = t$ diperoleh $(x, y, z) = t(-2, 2, 1)$, jadi $E_2 = \operatorname{span}\{(-2, 2, 1)\}$.
+
+Cek cepat yang selalu layak dilakukan: jumlah nilai eigen sama dengan trace — trace adalah jumlah entri diagonal, didefinisikan di Bab 1.3 — yaitu $-1 + 1 + 2 = 2 = 1 + 1 + 0$, dan hasil kalinya sama dengan determinan, $(-1)(1)(2) = -2 = \det A$.
+
+<Teorema judul="Syarat diagonalisasi dan rumus P, D, dan pangkat matriks">
+
+Matriks $A_{n \times n}$ dapat didiagonalisasi jika dan hanya jika $A$ mempunyai $n$ vektor eigen yang bebas linier, yang setara dengan
+
+$$
+m_g(\lambda) = m_a(\lambda) \quad \text{untuk setiap nilai eigen } \lambda.
+$$
+
+Jika $P$ adalah matriks yang kolom-kolomnya adalah vektor-vektor eigen itu dan $D = P^{-1}AP$, maka
+
+$$
+AP = PD, \qquad A = PDP^{-1}, \qquad A^k = PD^kP^{-1},
+$$
+
+dengan $D^k$ adalah matriks diagonal yang entri diagonalnya adalah pangkat ke-$k$ dari entri diagonal $D$.
+
+</Teorema>
+
+Bedah makna syarat dan ketiga rumus itu. Syarat $m_g(\lambda) = m_a(\lambda)$ mengatakan setiap nilai eigen menyumbang vektor eigen bebas linier sebanyak multiplisitas aljabarnya; jumlah semua $m_a$ adalah $n$, jadi syarat itu tepat berarti terkumpul $n$ vektor eigen bebas linier untuk menjadi kolom $P$. Dosen menunjukkan perhitungan $m_a$ dan $m_g$ ini pada setiap contoh di papan (Contoh 3: $m_a(1) = m_g(1) = 2$ dan $m_a(4) = m_g(4) = 1$; Contoh 5: ketiga nilai eigennya berbeda sehingga $m_a = m_g = 1$ untuk masing-masing), dan bunyi teorema di atas adalah bentuk baku dari kriteria yang dipakai pada perhitungan-perhitungan itu. Rumus $AP = PD$ adalah isi diagonalisasi per kolom: kolom ke-$j$ dari $AP$ adalah $Ap_j = \lambda_j p_j$, dan kolom ke-$j$ dari $PD$ juga $\lambda_j p_j$. Rumus $A^k = PD^kP^{-1}$ adalah aplikasi yang ditulis dosen pada slide Aplikasi: karena $A = PDP^{-1}$, pangkatnya adalah $A^k = (PDP^{-1})(PDP^{-1}) \cdots (PDP^{-1}) = PD^kP^{-1}$ sebab semua pasangan $P^{-1}P$ di tengah saling meniadakan. Memangkatkan $D$ mudah karena $D$ diagonal: $\operatorname{diag}(0, 1, 2)^{1000} = \operatorname{diag}(0, 1, 2^{1000})$.
+
+**Latihan dosen yang dikerjakan di prosa.** Tiga latihan pada slide P15 dikerjakan lengkap di sini karena ketiganya adalah pola yang berulang di UAS.
+
+*Latihan No. 1.* Persamaan karakteristik, nilai eigen, dan basis ruang eigen untuk empat matriks. (a) $A = \begin{bmatrix} 1 & 4 \\ 2 & 3 \end{bmatrix}$: $\det(A - \lambda I) = (1 - \lambda)(3 - \lambda) - 8 = \lambda^2 - 4\lambda - 5 = (\lambda - 5)(\lambda + 1)$, jadi $\lambda = 5$ dengan $E_5 = \operatorname{span}\{(1, 1)\}$ (dari $-4x + 4y = 0$) dan $\lambda = -1$ dengan $E_{-1} = \operatorname{span}\{(-2, 1)\}$ (dari $2x + 4y = 0$). (b) $A = \begin{bmatrix} -2 & -7 \\ 1 & 2 \end{bmatrix}$: $\det(A - \lambda I) = (-2 - \lambda)(2 - \lambda) + 7 = \lambda^2 + 3$, yang akarnya $\lambda = \pm i\sqrt{3}$; matriks ini **tidak mempunyai nilai eigen real**, jadi tidak ada vektor eigen real dan pembahasan berhenti di persamaan karakteristiknya. (c) $A = \begin{bmatrix} 4 & 0 & 1 \\ -2 & 1 & 0 \\ -2 & 0 & 1 \end{bmatrix}$: ekspansi kolom kedua $A - \lambda I$ memberi $\det(A - \lambda I) = (1 - \lambda)\begin{vmatrix} 4 - \lambda & 1 \\ -2 & 1 - \lambda \end{vmatrix} = (1 - \lambda)\big((4 - \lambda)(1 - \lambda) + 2\big) = (1 - \lambda)(\lambda^2 - 5\lambda + 6) = (1 - \lambda)(\lambda - 2)(\lambda - 3)$, jadi $\lambda = 1$ dengan $E_1 = \operatorname{span}\{(0, 1, 0)\}$, $\lambda = 2$ dengan $E_2 = \operatorname{span}\{(1, -2, -2)\}$, dan $\lambda = 3$ dengan $E_3 = \operatorname{span}\{(1, -1, -1)\}$. (d) $A = \begin{bmatrix} 1 & 0 & -2 \\ 0 & 0 & 0 \\ -2 & 0 & 4 \end{bmatrix}$: baris kedua $A - \lambda I$ adalah $(0, -\lambda, 0)$, jadi ekspansi baris kedua memberi $\det(A - \lambda I) = -\lambda\begin{vmatrix} 1 - \lambda & -2 \\ -2 & 4 - \lambda \end{vmatrix} = -\lambda\big((1 - \lambda)(4 - \lambda) - 4\big) = -\lambda^2(\lambda - 5)$, jadi $\lambda = 0$ dengan $m_a(0) = 2$ dan $E_0 = \operatorname{span}\{(2, 0, 1), (0, 1, 0)\}$ sehingga $m_g(0) = 2$, serta $\lambda = 5$ dengan $E_5 = \operatorname{span}\{(1, 0, -2)\}$.
+
+*Latihan No. 2.* Basis ruang eigen dari $A = \begin{bmatrix} -1 & 0 & 3 \\ 0 & 2 & 0 \\ -1 & 0 & 3 \end{bmatrix}$. Ekspansi baris kedua: $\det(A - \lambda I) = (2 - \lambda)\big((-1 - \lambda)(3 - \lambda) + 3\big) = (2 - \lambda)(\lambda^2 - 2\lambda) = -\lambda(\lambda - 2)^2$, jadi $\lambda = 0$ dan $\lambda = 2$ dengan $m_a(2) = 2$. Untuk $\lambda = 0$: $Av = 0$ memberi $-x + 3z = 0$ dan $2y = 0$, jadi $E_0 = \operatorname{span}\{(3, 0, 1)\}$. Untuk $\lambda = 2$: $(A - 2I)v = 0$ memberi $-3x + 3z = 0$ dengan $y$ bebas, jadi $E_2 = \operatorname{span}\{(1, 0, 1), (0, 1, 0)\}$ dan $m_g(2) = 2 = m_a(2)$.
+
+*Latihan No. 3.* Apakah $B = \begin{bmatrix} 3 & -2 & 0 \\ 0 & 1 & 0 \\ -4 & 4 & 1 \end{bmatrix}$ dapat didiagonalkan? Baris kedua $B - \lambda I$ adalah $(0, 1 - \lambda, 0)$, jadi ekspansi baris kedua memberi $\det(B - \lambda I) = (1 - \lambda)\begin{vmatrix} 3 - \lambda & 0 \\ -4 & 1 - \lambda \end{vmatrix} = (1 - \lambda)^2(3 - \lambda)$, jadi $\lambda = 1$ dengan $m_a(1) = 2$ dan $\lambda = 3$ dengan $m_a(3) = 1$. Untuk $\lambda = 1$: $(B - I)v = 0$ memberi $2x - 2y = 0$ dengan $z$ bebas, jadi $E_1 = \operatorname{span}\{(1, 1, 0), (0, 0, 1)\}$ dan $m_g(1) = 2 = m_a(1)$. Untuk $\lambda = 3$: $(B - 3I)v = 0$ memberi $y = 0$ dan $-4x - 2z = 0$, jadi $E_3 = \operatorname{span}\{(1, 0, -2)\}$ dan $m_g(3) = 1$. Karena $m_g = m_a$ untuk kedua nilai eigen, $B$ **dapat didiagonalkan**, misalnya dengan $P$ berkolom $(1, 1, 0)$, $(0, 0, 1)$, $(1, 0, -2)$ dan $D = \operatorname{diag}(1, 1, 3)$. Nilai eigen yang berulang tidak otomatis menghalangi diagonalisasi; yang menentukan adalah perbandingan $m_g$ dan $m_a$.
+
+*Latihan No. 4.* Suatu matriks $A_{2 \times 2}$ memiliki basis ruang eigen $\lambda = -3 \to \{(1, 3)\}$ dan $\lambda = 1 \to \{(-1, 2)\}$; tentukan $A$. Susun $P = \begin{bmatrix} 1 & -1 \\ 3 & 2 \end{bmatrix}$ dari kedua vektor eigen dan $D = \operatorname{diag}(-3, 1)$ dari kedua nilai eigen, lalu $A = PDP^{-1}$. Inversnya adalah $P^{-1} = \frac{1}{5}\begin{bmatrix} 2 & 1 \\ -3 & 1 \end{bmatrix}$, jadi
+
+$$
+A = \begin{bmatrix} 1 & -1 \\ 3 & 2 \end{bmatrix} \begin{bmatrix} -3 & 0 \\ 0 & 1 \end{bmatrix} \cdot \frac{1}{5}\begin{bmatrix} 2 & 1 \\ -3 & 1 \end{bmatrix} = \frac{1}{5}\begin{bmatrix} -3 & -4 \\ -24 & -7 \end{bmatrix} = \begin{bmatrix} -3/5 & -4/5 \\ -24/5 & -7/5 \end{bmatrix}.
+$$
+
+Cek: $A(1, 3) = (-3/5 - 12/5, -24/5 - 21/5) = (-3, -9) = -3(1, 3)$ dan $A(-1, 2) = (3/5 - 8/5, 24/5 - 14/5) = (-1, 2)$, persis kedua pasangan eigen yang diberikan.
+
+## Prosedur langkah demi langkah
+
+**Prosedur 1: menemukan nilai eigen dan basis ruang eigen.**
+
+1. Bentuk $A - \lambda I$ dengan mengurangkan $\lambda$ dari setiap entri diagonal $A$.
+2. Hitung $\det(A - \lambda I)$ dan faktorkan; pilih baris atau kolom dengan entri nol terbanyak untuk ekspansi kofaktor, seperti kolom kedua pada Contoh 2 dosen.
+3. Akar-akar $\det(A - \lambda I) = 0$ adalah nilai eigen; pangkat setiap faktor adalah $m_a(\lambda)$. Cek jumlah akar sama dengan trace (jumlah entri diagonal; definisi lengkapnya di Bab 1.3) dan hasil kalinya sama dengan $\det A$.
+4. Untuk setiap nilai eigen $\lambda$, selesaikan $(A - \lambda I)v = 0$ dengan OBE sampai bentuk eselon tereduksi; variabel bebasnya menjadi parameter, dan vektor-vektor koefisien parameter adalah basis $E_\lambda$.
+5. Hitung $m_g(\lambda) = \dim E_\lambda$ dari banyak vektor basis pada Langkah 4, lalu cek setiap vektor basis dengan $Av = \lambda v$.
+
+**Prosedur 2: menguji diagonalisasi dan membentuk P dan D.**
+
+1. Jalankan Prosedur 1 untuk semua nilai eigen dan bandingkan $m_g(\lambda)$ dengan $m_a(\lambda)$ satu per satu.
+2. Jika ada satu saja $\lambda$ dengan $m_g(\lambda) < m_a(\lambda)$, berhenti: $A$ tidak dapat didiagonalisasi, dan alasan itu yang ditulis sebagai jawaban.
+3. Jika $m_g(\lambda) = m_a(\lambda)$ untuk semua $\lambda$, susun $P$ dengan kolom-kolom basis semua ruang eigen (urutan bebas, asalkan dicatat), dan susun $D$ diagonal dengan nilai eigen yang bersesuaian pada urutan kolom yang sama.
+4. Hitung $P^{-1}$ (dengan OBE pada $[P \mid I]$), lalu hitung $P^{-1}AP$ dan pastikan hasilnya $D$; cek silang dengan $AP = PD$, yang tidak memerlukan invers.
+
+**Prosedur 3: menghitung pangkat matriks A^k.**
+
+1. Diagonalisasi $A = PDP^{-1}$ dengan Prosedur 2.
+2. Pangkatkan $D$ entri demi entri: $D^k = \operatorname{diag}(\lambda_1^k, \ldots, \lambda_n^k)$.
+3. Kalikan $A^k = PD^kP^{-1}$; untuk $k$ besar seperti $1000$, jawaban akhir ditulis dalam bentuk pangkat, misalnya $2^{999}$, bukan desimal raksasanya.
+4. Cek pola pada pangkat kecil: hitung $A^2$ dengan perkalian langsung dan bandingkan dengan $PD^2P^{-1}$.
+
+<FokusUAS judul="Pola UAS ALIN 2025 A.4, A.5, dan B.2">
+
+Tiga pola eigen yang keluar pada UAS ALIN 2025 dan remedialnya. **A.4** (isian singkat): diberikan vektor $\bar u = (1, -1, 1)$ yang adalah vektor eigen bagi $A = \begin{bmatrix} 2 & -1 & -1 \\ 0 & 3 & 1 \\ 0 & 1 & 3 \end{bmatrix}$, tentukan $\lambda$. Polanya adalah Prosedur 1 Langkah 5 dibalik: hitung $A\bar u = (2, -2, 2) = 2\bar u$, jadi $\lambda = 2$; pada remedial vektornya $(-2, 2, 2)$ dan $A\bar u = (-8, 8, 8) = 4\bar u$, jadi $\lambda = 4$. **A.5** (isian singkat): multiplisitas geometri untuk nilai eigen matriks $A = \begin{bmatrix} 1 & 2 \\ 4 & 3 \end{bmatrix}$ yang bersesuaian dengan vektor eigen $v = (1, 2)$. Dari Contoh 1, $v$ bersesuaian dengan $\lambda = 5$, dan $E_5 = \operatorname{span}\{(1, 2)\}$ berdimensi satu, jadi $m_g(5) = 1$; pada remedial matriksnya adalah matriks A.4 dengan $v = (0, -1, 1)$ yang bersesuaian dengan $\lambda = 2$, dan $E_2$ berdimensi dua, jadi $m_g(2) = 2$. **B.2** (esai): diberikan $A = \begin{bmatrix} 0 & 0 & -2 \\ 1 & 2 & 1 \\ 1 & 0 & 3 \end{bmatrix}$, tentukan (a) semua nilai eigen, basis ruang eigen, serta $m_a$ dan $m_g$; (b) apakah $A$ dapat didiagonalisasi beserta alasannya; (c) jika ya, tentukan $P$ dan $D$. Pola lengkapnya adalah Prosedur 1 dan 2, dan dikerjakan sebagai Contoh 3 di halaman ini.
+
+</FokusUAS>
+
+## Contoh soal
+
+### Nilai eigen dan ruang eigen matriks 2×2 (Contoh 1 dosen)
+
+<Contoh id="ex-al-11-01-001" tingkat="mudah" hasil="5">
+
+Contoh ini adalah Contoh 1 pada slide dosen, dilanjutkan sampai semua nilai eigen dan basis ruang eigennya ditemukan.
+
+**Diketahui.** $A = \begin{bmatrix} 1 & 2 \\ 4 & 3 \end{bmatrix}$ dan $v = \begin{bmatrix} 1 \\ 2 \end{bmatrix}$.
+
+**Ditanya.** Tunjukkan $v$ adalah vektor eigen dan tentukan nilai eigennya; lalu tentukan semua nilai eigen $A$ beserta basis ruang eigen masing-masing.
+
+**Jawab.**
+
+**Langkah 1.** Hitung $Av$ dan bandingkan dengan kelipatan $v$:
+
+$$
+Av = \begin{bmatrix} 1 & 2 \\ 4 & 3 \end{bmatrix} \begin{bmatrix} 1 \\ 2 \end{bmatrix} = \begin{bmatrix} 1 + 4 \\ 4 + 6 \end{bmatrix} = \begin{bmatrix} 5 \\ 10 \end{bmatrix} = 5\begin{bmatrix} 1 \\ 2 \end{bmatrix} = 5v.
+$$
+
+Jadi $v$ adalah vektor eigen dengan nilai eigen $\boxed{5}$.
+
+**Langkah 2.** Bentuk persamaan karakteristiknya:
+
+$$
+\begin{aligned}
+\det(A - \lambda I) &= \begin{vmatrix} 1 - \lambda & 2 \\ 4 & 3 - \lambda \end{vmatrix} && \text{(kurangi } \lambda \text{ dari diagonal)}\\
+&= (1 - \lambda)(3 - \lambda) - 8 && \text{(determinan } 2 \times 2)\\
+&= \lambda^2 - 4\lambda - 5 && \text{(kembangkan)}\\
+&= (\lambda - 5)(\lambda + 1) && \text{(faktorkan)}.
+\end{aligned}
+$$
+
+Nilai eigennya adalah $\lambda = 5$ dan $\lambda = -1$, masing-masing dengan $m_a = 1$. Nilai $5$ dari Langkah 1 muncul kembali sebagai akar, seperti seharusnya.
+
+**Langkah 3.** Untuk $\lambda = 5$: $A - 5I = \begin{bmatrix} -4 & 2 \\ 4 & -2 \end{bmatrix}$, dan $(A - 5I)v = 0$ memberi $-4x + 2y = 0$, yaitu $y = 2x$. Dengan $x = t$ diperoleh $v = (t, 2t) = t(1, 2)$, jadi $E_5 = \operatorname{span}\{(1, 2)\}$ dan $m_g(5) = 1$.
+
+**Langkah 4.** Untuk $\lambda = -1$: $A + I = \begin{bmatrix} 2 & 2 \\ 4 & 4 \end{bmatrix}$, dan $(A + I)v = 0$ memberi $2x + 2y = 0$, yaitu $y = -x$. Dengan $x = t$ diperoleh $v = (t, -t) = t(1, -1)$, jadi $E_{-1} = \operatorname{span}\{(1, -1)\}$ dan $m_g(-1) = 1$.
+
+**Cek.** Jumlah nilai eigen sama dengan trace: $5 + (-1) = 4 = 1 + 3$. Hasil kalinya sama dengan determinan: $5 \cdot (-1) = -5 = 3 - 8$. Kedua vektor basis memenuhi definisinya: $A(1, 2) = (5, 10) = 5(1, 2)$ dan $A(1, -1) = (-1, 1) = -1 \cdot (1, -1)$, persis panel kiri Gambar pertama. Karena $m_g = m_a = 1$ untuk kedua nilai eigen, $A$ dapat didiagonalisasi dengan $P = \begin{bmatrix} 1 & 1 \\ 2 & -1 \end{bmatrix}$ dan $D = \operatorname{diag}(5, -1)$.
+
+</Contoh>
+
+### Nilai eigen berulang dengan ruang eigen berdimensi dua (Contoh 3 dosen)
+
+<Contoh id="ex-al-11-01-002" tingkat="sedang" hasil="2">
+
+Contoh ini adalah Contoh 3 pada slide dosen dan papan 02122026: tentukan basis ruang eigen dari matriks berikut, lengkap dengan $m_a$ dan $m_g$.
+
+**Diketahui.** $A = \begin{bmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{bmatrix}$.
+
+**Ditanya.** Nilai eigen, multiplisitas aljabar, basis ruang eigen, dan multiplisitas geometri untuk setiap nilai eigen.
+
+**Jawab.**
+
+**Langkah 1.** Nilai eigen diperoleh dari $\det(\lambda I - A) = 0$:
+
+$$
+\begin{vmatrix} \lambda - 2 & -1 & -1 \\ -1 & \lambda - 2 & -1 \\ -1 & -1 & \lambda - 2 \end{vmatrix} = 0.
+$$
+
+Ekspansi kofaktor sepanjang baris pertama memberi
+
+$$
+\begin{aligned}
+\det(\lambda I - A) &= (\lambda - 2)\begin{vmatrix} \lambda - 2 & -1 \\ -1 & \lambda - 2 \end{vmatrix} - (-1)\begin{vmatrix} -1 & -1 \\ -1 & \lambda - 2 \end{vmatrix} + (-1)\begin{vmatrix} -1 & \lambda - 2 \\ -1 & -1 \end{vmatrix} && \text{(tiga suku baris 1: tanda } +, -, +)\\
+&= (\lambda - 2)\big((\lambda - 2)^2 - 1\big) + (1 - \lambda) + (1 - \lambda) && \text{(determinan } 2 \times 2)\\
+&= (\lambda - 2)(\lambda^2 - 4\lambda + 3) - 2(\lambda - 1) && \text{(kembangkan)}\\
+&= (\lambda - 2)(\lambda - 3)(\lambda - 1) - 2(\lambda - 1) && \text{(faktorkan kuadrat)}\\
+&= (\lambda - 1)\big((\lambda - 2)(\lambda - 3) - 2\big) && \text{(keluarkan } \lambda - 1)\\
+&= (\lambda - 1)(\lambda^2 - 5\lambda + 4) && \text{(kembangkan)}\\
+&= (\lambda - 1)^2(\lambda - 4) && \text{(faktorkan)}.
+\end{aligned}
+$$
+
+Nilai eigennya adalah $\lambda = 1$ dengan $m_a(1) = 2$ dan $\lambda = 4$ dengan $m_a(4) = 1$.
+
+**Langkah 2.** Untuk $\lambda = 1$: $(A - I)v = 0$ adalah
+
+$$
+\begin{bmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{bmatrix} \begin{bmatrix} x \\ y \\ z \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix},
+$$
+
+OBE-nya (matriks $A - I$ semuanya berisi $1$):
+$$
+\begin{aligned}
+&\begin{bmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1 \end{bmatrix} \\
+&\xrightarrow{b_2 \leftarrow b_2 - b_1} \begin{bmatrix} 1 & 1 & 1 \\ 0 & 0 & 0 \\ 1 & 1 & 1 \end{bmatrix} \\
+&\xrightarrow{b_3 \leftarrow b_3 - b_1} \begin{bmatrix} 1 & 1 & 1 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{bmatrix},
+\end{aligned}
+$$
+yang tinggal satu persamaan $x + y + z = 0$. Misalkan $y = s$ dan $z = t$ adalah parameter, maka $x = -y - z = -s - t$, sehingga
+
+$$
+\begin{bmatrix} x \\ y \\ z \end{bmatrix} = \begin{bmatrix} -s - t \\ s \\ t \end{bmatrix} = \begin{bmatrix} -1 \\ 1 \\ 0 \end{bmatrix} s + \begin{bmatrix} -1 \\ 0 \\ 1 \end{bmatrix} t.
+$$
+
+Jadi basis ruang eigen yang bersesuaian dengan $\lambda = 1$ adalah $\{(-1, 1, 0), (-1, 0, 1)\}$, dan multiplisitas geometrinya adalah $m_g(1) = \boxed{2}$. Vektor eigen merupakan kelipatan dari unsur basis tersebut; ruang eigennya adalah bidang $x + y + z = 0$ pada panel kanan Gambar pertama.
+
+**Langkah 3.** Untuk $\lambda = 4$: $(A - 4I)v = 0$ adalah
+
+$$
+\begin{bmatrix} -2 & 1 & 1 \\ 1 & -2 & 1 \\ 1 & 1 & -2 \end{bmatrix} \begin{bmatrix} x \\ y \\ z \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \\ 0 \end{bmatrix},
+$$
+
+OBE-nya:
+$$
+\begin{aligned}
+&\begin{bmatrix} -2 & 1 & 1 \\ 1 & -2 & 1 \\ 1 & 1 & -2 \end{bmatrix} \\
+&\xrightarrow{b_1 \leftrightarrow b_2} \begin{bmatrix} 1 & -2 & 1 \\ -2 & 1 & 1 \\ 1 & 1 & -2 \end{bmatrix} \\
+&\xrightarrow{b_2 \leftarrow b_2 + 2b_1} \begin{bmatrix} 1 & -2 & 1 \\ 0 & -3 & 3 \\ 1 & 1 & -2 \end{bmatrix} \\
+&\xrightarrow{b_3 \leftarrow b_3 - b_1} \begin{bmatrix} 1 & -2 & 1 \\ 0 & -3 & 3 \\ 0 & 3 & -3 \end{bmatrix} \\
+&\xrightarrow{b_2 \leftarrow -\frac{1}{3}b_2} \begin{bmatrix} 1 & -2 & 1 \\ 0 & 1 & -1 \\ 0 & 3 & -3 \end{bmatrix} \\
+&\xrightarrow{b_3 \leftarrow b_3 - 3b_2} \begin{bmatrix} 1 & -2 & 1 \\ 0 & 1 & -1 \\ 0 & 0 & 0 \end{bmatrix} \\
+&\xrightarrow{b_1 \leftarrow b_1 + 2b_2} \begin{bmatrix} 1 & 0 & -1 \\ 0 & 1 & -1 \\ 0 & 0 & 0 \end{bmatrix},
+\end{aligned}
+$$
+yaitu $x = z$ dan $y = z$. Dengan $z = s$ diperoleh $(x, y, z) = s(1, 1, 1)$, jadi basis ruang eigen yang bersesuaian dengan $\lambda = 4$ adalah $\{(1, 1, 1)\}$ dan $m_g(4) = 1$.
+
+**Cek.** Kedua vektor basis $\lambda = 1$ memenuhi $Av = v$: $A(-1, 1, 0) = (-2 + 1 + 0, -1 + 2 + 0, -1 + 1 + 0) = (-1, 1, 0)$ dan $A(-1, 0, 1) = (-2 + 0 + 1, -1 + 0 + 1, -1 + 0 + 2) = (-1, 0, 1)$. Vektor basis $\lambda = 4$ memenuhi $A(1, 1, 1) = (4, 4, 4) = 4(1, 1, 1)$. Jumlah nilai eigen dengan multiplisitas sama dengan trace: $1 + 1 + 4 = 6 = 2 + 2 + 2$. Karena $m_g(1) = 2 = m_a(1)$ dan $m_g(4) = 1 = m_a(4)$, matriks ini dapat didiagonalisasi walaupun nilai eigen $1$ berulang — persis panel kanan Gambar kedua.
+
+</Contoh>
+
+### Diagonalisasi dan pangkat A^1000 (Contoh 5 dan 7 dosen)
+
+Ilustrasi ini adalah Contoh 5 dan Contoh 7 pada slide dosen: tentukan matriks yang mendiagonalkan $A$, lalu tentukan $A^{1000}$. Ketiga ruang eigennya diturunkan lengkap dengan OBE di bawah, supaya tidak ada langkah yang tersembunyi.
+
+**Diketahui.** $A = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 1 \\ 0 & 1 & 1 \end{bmatrix}$.
+
+**Ditanya.** Matriks pendiagonal $P$ dan matriks diagonal $D = P^{-1}AP$, serta matriks $A^{1000}$.
+
+**Jawab.**
+
+**Langkah 1.** Persamaan karakteristik dari matriks $A$ adalah $\det(\lambda I - A) = 0$:
+
+$$
+\begin{vmatrix} \lambda - 1 & 0 & 0 \\ 0 & \lambda - 1 & -1 \\ 0 & -1 & \lambda - 1 \end{vmatrix} = (\lambda - 1)\big((\lambda - 1)^2 - 1\big) = (\lambda - 1)(\lambda)(\lambda - 2),
+$$
+
+dengan ekspansi kofaktor sepanjang baris pertama. Faktorisasi terakhir adalah selisih dua kuadrat: $(\lambda - 1)^2 - 1 = \big((\lambda - 1) - 1\big)\big((\lambda - 1) + 1\big) = \lambda(\lambda - 2)$. Nilai eigennya adalah $\lambda = 0$, $\lambda = 1$, dan $\lambda = 2$, masing-masing $m_a = 1$.
+
+**Langkah 2.** Tentukan ketiga ruang eigen dengan OBE, satu operasi = satu langkah.
+
+Untuk $\lambda = 0$: $(A - 0I)v = Av = 0$ dengan matriks $\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 1 \\ 0 & 1 & 1 \end{bmatrix}$. Satu operasi cukup:
+$$
+\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 1 \\ 0 & 1 & 1 \end{bmatrix}
+\xrightarrow{b_3 \leftarrow b_3 - b_2}
+\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 1 \\ 0 & 0 & 0 \end{bmatrix},
+$$
+yaitu $x = 0$ dan $y + z = 0$; dengan $z = t$ diperoleh $(x, y, z) = t(0, -1, 1)$, jadi vektor eigennya adalah $p_1 = (0, -1, 1)$.
+
+Untuk $\lambda = 1$: $(A - I)v = 0$ dengan matriks $\begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix}$. Dua pertukaran baris:
+$$
+\begin{aligned}
+&\begin{bmatrix} 0 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{bmatrix} \\
+&\xrightarrow{b_1 \leftrightarrow b_2} \begin{bmatrix} 0 & 0 & 1 \\ 0 & 0 & 0 \\ 0 & 1 & 0 \end{bmatrix} \\
+&\xrightarrow{b_2 \leftrightarrow b_3} \begin{bmatrix} 0 & 0 & 1 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{bmatrix},
+\end{aligned}
+$$
+yaitu $z = 0$ dan $y = 0$; dengan $x = t$ diperoleh $p_2 = (1, 0, 0)$.
+
+Untuk $\lambda = 2$: $(A - 2I)v = 0$ dengan matriks $\begin{bmatrix} -1 & 0 & 0 \\ 0 & -1 & 1 \\ 0 & 1 & -1 \end{bmatrix}$. Tiga langkah:
+$$
+\begin{aligned}
+&\begin{bmatrix} -1 & 0 & 0 \\ 0 & -1 & 1 \\ 0 & 1 & -1 \end{bmatrix} \\
+&\xrightarrow{b_1 \leftarrow -b_1} \begin{bmatrix} 1 & 0 & 0 \\ 0 & -1 & 1 \\ 0 & 1 & -1 \end{bmatrix} \\
+&\xrightarrow{b_3 \leftarrow b_3 + b_2} \begin{bmatrix} 1 & 0 & 0 \\ 0 & -1 & 1 \\ 0 & 0 & 0 \end{bmatrix} \\
+&\xrightarrow{b_2 \leftarrow -b_2} \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & -1 \\ 0 & 0 & 0 \end{bmatrix},
+\end{aligned}
+$$
+yaitu $x = 0$ dan $y - z = 0$; dengan $z = t$ diperoleh $p_3 = (0, 1, 1)$.
+
+**Langkah 3.** Himpunan $\{p_1, p_2, p_3\}$ bebas linier: matriks berkolom ketiganya,
+
+$$
+P = \begin{bmatrix} 0 & 1 & 0 \\ -1 & 0 & 1 \\ 1 & 0 & 1 \end{bmatrix},
+$$
+
+mempunyai determinan $2 \ne 0$ (dosen memeriksanya dengan OBE pada $k_1p_1 + k_2p_2 + k_3p_3 = 0$ yang hanya memberi $k_1 = k_2 = k_3 = 0$). Jadi $P$ adalah matriks yang mendiagonalkan $A$. Inversnya dicari dengan OBE pada $[P \mid I]$:
+
+$$
+\begin{aligned}
+&\left[\begin{array}{ccc|ccc} 0 & 1 & 0 & 1 & 0 & 0 \\ -1 & 0 & 1 & 0 & 1 & 0 \\ 1 & 0 & 1 & 0 & 0 & 1 \end{array}\right] \\
+&\xrightarrow{b_1 \leftrightarrow b_2} \left[\begin{array}{ccc|ccc} -1 & 0 & 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 & 0 & 0 \\ 1 & 0 & 1 & 0 & 0 & 1 \end{array}\right] \\
+&\xrightarrow{b_1 \leftarrow -b_1} \left[\begin{array}{ccc|ccc} 1 & 0 & -1 & 0 & -1 & 0 \\ 0 & 1 & 0 & 1 & 0 & 0 \\ 1 & 0 & 1 & 0 & 0 & 1 \end{array}\right] \\
+&\xrightarrow{b_3 \leftarrow b_3 - b_1} \left[\begin{array}{ccc|ccc} 1 & 0 & -1 & 0 & -1 & 0 \\ 0 & 1 & 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 & 1 & 1 \end{array}\right] \\
+&\xrightarrow{b_3 \leftarrow \frac{1}{2} b_3} \left[\begin{array}{ccc|ccc} 1 & 0 & -1 & 0 & -1 & 0 \\ 0 & 1 & 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 & 1/2 & 1/2 \end{array}\right] \\
+&\xrightarrow{b_1 \leftarrow b_1 + b_3} \left[\begin{array}{ccc|ccc} 1 & 0 & 0 & 0 & -1/2 & 1/2 \\ 0 & 1 & 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 & 1/2 & 1/2 \end{array}\right],
+\end{aligned}
+$$
+
+sehingga
+
+$$
+P^{-1} = \begin{bmatrix} 0 & -1/2 & 1/2 \\ 1 & 0 & 0 \\ 0 & 1/2 & 1/2 \end{bmatrix},
+$$
+
+dan matriks diagonal yang dihasilkan adalah
+
+$$
+D = P^{-1}AP = \begin{bmatrix} 0 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2 \end{bmatrix}.
+$$
+
+Perhatikan bahwa $P = \begin{bmatrix} 1 & 0 & 0 \\ 0 & -1 & 1 \\ 0 & 1 & 1 \end{bmatrix}$ juga mendiagonalkan $A$, tetapi matriks diagonal yang terbentuk adalah $\operatorname{diag}(1, 0, 2)$: urutan entri diagonal mengikuti urutan kolom $P$.
+
+<Catatan judul="Koreksi nilai det(P)">Draf lama halaman ini menulis $\det(P) = 1$ untuk matriks $P$ di atas; hitung ulang dengan ekspansi kofaktor memberi $\det(P) = 2$ (soal 009 pada latihan halaman ini memintamu menghitungnya sendiri). Nilai $2$ inilah yang dipakai pada seluruh rantai di halaman ini; $P^{-1}$, $D$, dan $A^{1000}$ yang ditulis sesudahnya sudah benar dan tidak berubah.</Catatan>
+
+**Langkah 4.** Untuk pangkatnya, pakai $A^{1000} = PD^{1000}P^{-1}$ dengan $D^{1000} = \operatorname{diag}(0, 1, 2^{1000})$:
+
+$$
+\begin{aligned}
+A^{1000} &= \begin{bmatrix} 0 & 1 & 0 \\ -1 & 0 & 1 \\ 1 & 0 & 1 \end{bmatrix} \begin{bmatrix} 0 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 2^{1000} \end{bmatrix} \begin{bmatrix} 0 & -1/2 & 1/2 \\ 1 & 0 & 0 \\ 0 & 1/2 & 1/2 \end{bmatrix} && \text{(substitusi } P, D, P^{-1})\\
+&= \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 2^{1000} \\ 0 & 0 & 2^{1000} \end{bmatrix} \begin{bmatrix} 0 & -1/2 & 1/2 \\ 1 & 0 & 0 \\ 0 & 1/2 & 1/2 \end{bmatrix} && \text{(kalikan } PD^{1000})\\
+&= \begin{bmatrix} 1 & 0 & 0 \\ 0 & 2^{999} & 2^{999} \\ 0 & 2^{999} & 2^{999} \end{bmatrix} && \text{(kalikan dengan } P^{-1}).
+\end{aligned}
+$$
+
+Entri $(2, 2)$ terbaca dari baris kedua $PD^{1000}$, yaitu $(0, 0, 2^{1000})$, dikali kolom kedua $P^{-1}$, yaitu $(-1/2, 0, 1/2)$: hasilnya $2^{1000} \cdot \frac{1}{2} = 2^{999}$.
+
+<Catatan judul="Hitung penulis">Perkalian lengkap $PD^{1000}P^{-1}$ entri demi entri di atas adalah hitung penulis: slide hanya menampilkan hasil akhirnya $A^{1000}$. Polanya dicek pada pangkat kecil di bawah supaya kamu yakin rumusnya benar sebelum percaya pada pangkat seribu.</Catatan>
+
+Entri $(2, 2)$ dari $A^{1000}$ adalah $\boxed{2^{999}}$.
+
+**Cek.** Cek $AP = PD$ per kolom: $Ap_1 = A(0, -1, 1) = (0, 0, 0) = 0 \cdot p_1$, $Ap_2 = A(1, 0, 0) = (1, 0, 0) = 1 \cdot p_2$, dan $Ap_3 = A(0, 1, 1) = (0, 2, 2) = 2p_3$. Cek pola pangkat kecil dengan perkalian langsung: $A^2 = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 2 & 2 \\ 0 & 2 & 2 \end{bmatrix}$, yang cocok dengan pola $A^k = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 2^{k-1} & 2^{k-1} \\ 0 & 2^{k-1} & 2^{k-1} \end{bmatrix}$ untuk $k = 2$, dan pola yang sama memberi $2^{999}$ untuk $k = 1000$.
+
+### Diagonalisasi lengkap pola UAS B.2
+
+<Contoh id="ex-al-11-01-003" tingkat="ujian" hasil="2">
+
+Contoh ini adalah soal B.2 pada UAS ALIN 2025: tentukan semua nilai eigen, basis ruang eigen, dan multiplisitasnya; apakah $A$ dapat didiagonalisasi; jika ya, tentukan $P$ dan $D$.
+
+**Diketahui.** $A = \begin{bmatrix} 0 & 0 & -2 \\ 1 & 2 & 1 \\ 1 & 0 & 3 \end{bmatrix}$.
+
+**Ditanya.** (a) Semua nilai eigen, basis ruang eigen, $m_a$ dan $m_g$; (b) apakah $A$ dapat didiagonalisasi beserta alasannya; (c) matriks $P$ yang mendiagonalkan $A$ dan matriks diagonalnya.
+
+**Jawab.**
+
+**Langkah 1.** Bentuk $\det(A - \lambda I)$ dan ekspansi sepanjang kolom kedua, yang hanya mempunyai satu entri tak nol:
+
+$$
+\begin{aligned}
+\det(A - \lambda I) &= \begin{vmatrix} -\lambda & 0 & -2 \\ 1 & 2 - \lambda & 1 \\ 1 & 0 & 3 - \lambda \end{vmatrix} && \text{(kurangi } \lambda \text{ dari diagonal)}\\
+&= (2 - \lambda)\begin{vmatrix} -\lambda & -2 \\ 1 & 3 - \lambda \end{vmatrix} && \text{(ekspansi kolom 2)}\\
+&= (2 - \lambda)\big((-\lambda)(3 - \lambda) + 2\big) && \text{(determinan } 2 \times 2)\\
+&= (2 - \lambda)(\lambda^2 - 3\lambda + 2) && \text{(kembangkan)}\\
+&= (2 - \lambda)(\lambda - 1)(\lambda - 2) && \text{(faktorkan)}.
+\end{aligned}
+$$
+
+Nilai eigennya adalah $\lambda = 1$ dengan $m_a(1) = 1$ dan $\lambda = 2$ dengan $m_a(2) = 2$.
+
+**Langkah 2.** Untuk $\lambda = 1$: $(A - I)v = 0$ adalah $-x - 2z = 0$, $x + y + z = 0$, dan $x + 2z = 0$. Persamaan pertama dan ketiga sama, memberi $x = -2z$; substitusi ke persamaan kedua memberi $y = z$. Dengan $z = t$ diperoleh $(x, y, z) = t(-2, 1, 1)$, jadi basis $E_1$ adalah $\{(-2, 1, 1)\}$ dan $m_g(1) = 1$.
+
+**Langkah 3.** Untuk $\lambda = 2$: $(A - 2I)v = 0$ adalah $-2x - 2z = 0$, $x + z = 0$, dan $x + z = 0$, yang semuanya setara dengan $x = -z$ dan $y$ bebas. Dengan $z = s$ dan $y = t$ diperoleh $(x, y, z) = s(-1, 0, 1) + t(0, 1, 0)$, jadi basis $E_2$ adalah $\{(-1, 0, 1), (0, 1, 0)\}$ dan multiplisitas geometrinya adalah $m_g(2) = \boxed{2}$.
+
+**Langkah 4.** Karena $m_g(1) = 1 = m_a(1)$ dan $m_g(2) = 2 = m_a(2)$, terkumpul tiga vektor eigen bebas linier, jadi $A$ **dapat didiagonalisasi**. Susun $P$ dari ketiga vektor basis dengan urutan $\lambda = 1$ lalu $\lambda = 2$:
+
+$$
+P = \begin{bmatrix} -2 & -1 & 0 \\ 1 & 0 & 1 \\ 1 & 1 & 0 \end{bmatrix}, \qquad D = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 2 \end{bmatrix}.
+$$
+
+**Cek.** Cek $AP = PD$ per kolom: $A(-2, 1, 1) = (-2, 1, 1) = 1 \cdot (-2, 1, 1)$, $A(-1, 0, 1) = (-2, 0, 2) = 2(-1, 0, 1)$, dan $A(0, 1, 0) = (0, 2, 0) = 2(0, 1, 0)$. Determinan $P$ adalah $1 \ne 0$, jadi kolom-kolomnya bebas linier dan $P^{-1}$ ada. Jumlah nilai eigen sama dengan trace: $1 + 2 + 2 = 5 = 0 + 2 + 3$, dan hasil kalinya sama dengan determinan: $1 \cdot 2 \cdot 2 = 4 = \det A$.
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum judul="Jebakan nilai eigen dan diagonalisasi">
+
+- **Mengira vektor nol adalah vektor eigen.** Vektor nol memenuhi $A0 = \lambda 0$ untuk setiap $\lambda$, jadi definisi mewajibkan $v \ne 0$. Ruang eigen $E_\lambda$ memang memuat vektor nol (karena ia ruang nol), tetapi vektor nol tidak pernah disebut vektor eigen dan tidak pernah menjadi kolom $P$.
+- **Mengira nilai eigen berulang berarti tidak dapat didiagonalisasi.** Contoh 2 mempunyai $\lambda = 1$ dengan $m_a(1) = 2$ tetapi $m_g(1) = 2$, dan Contoh 3 mempunyai $\lambda = 2$ dengan $m_a(2) = 2$ tetapi $m_g(2) = 2$; keduanya dapat didiagonalisasi. Yang menghalangi adalah $m_g(\lambda) < m_a(\lambda)$, seperti pada matriks adaptasi $C = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$ yang berpolinom $(\lambda - 2)^2$ tetapi ruang eigennya hanya $\operatorname{span}\{(1, 0)\}$ berdimensi satu. Selalu bandingkan kedua multiplisitasnya, jangan berhenti pada $m_a$.
+- **Menukar pasangan kolom P dengan entri diagonal D.** Entri diagonal ke-$j$ dari $D$ haruslah nilai eigen dari kolom ke-$j$ dari $P$. Pada ilustrasi Contoh 5 dosen, menukar urutan kolom menghasilkan $D = \operatorname{diag}(1, 0, 2)$ sebagai pengganti $\operatorname{diag}(0, 1, 2)$, dan keduanya benar karena urutannya diganti bersama-sama; yang salah adalah menukar kolom tanpa menukar diagonalnya. Cek $AP = PD$ per kolom menangkap kesalahan ini tanpa menghitung invers.
+- **Berhenti setelah menemukan nilai eigen.** Nilai eigen saja tidak memberi vektor eigen: untuk setiap $\lambda$ masih harus diselesaikan $(A - \lambda I)v = 0$. Kesalahan sebaliknya juga sering: menyelesaikan $(A - \lambda I)v = 0$ untuk $\lambda$ yang bukan akar persamaan karakteristik, yang hanya memberi $v = 0$ dan lalu disimpulkan "tidak ada vektor eigen" padahal $\lambda$-nya yang salah.
+- **Menghitung det(A − λI) dengan mengurangkan λ dari semua entri.** Yang dikurangkan adalah $\lambda I$, jadi hanya entri diagonal yang berkurang $\lambda$; entri di luar diagonal tetap. Pada Contoh 3, kolom kedua $A - \lambda I$ adalah $(0, 2 - \lambda, 0)$, bukan $(-\lambda, 2 - \lambda, -\lambda)$.
+- **Memangkatkan A entri demi entri.** $A^{1000}$ bukan matriks yang entrinya adalah pangkat 1000 dari entri $A$. Pangkat entri demi entri hanya berlaku untuk matriks diagonal $D$; untuk $A$ jalurnya adalah $A^{1000} = PD^{1000}P^{-1}$ seperti pada ilustrasi Contoh 7 dosen, dengan cek pola pada $A^2$ lebih dulu.
+
+</KesalahanUmum>
+
+## Ringkasan
+
+- Nilai eigen $\lambda$ dan vektor eigen $v \ne 0$ memenuhi $Av = \lambda v$: $v$ adalah arah yang tidak diubah oleh $A$ selain diperegangan sebesar $\lambda$ (Contoh 1: $A(1, 2) = 5(1, 2)$ dan $A(1, -1) = -1 \cdot (1, -1)$). Nilai eigen adalah akar persamaan karakteristik $\det(A - \lambda I) = 0$, yang muncul karena $(A - \lambda I)v = 0$ memerlukan pemecahan tak nol (Contoh 2 dosen: $\lambda = -1, 1, 2$; Latihan 1b: $\lambda^2 + 3$ tanpa nilai eigen real).
+- Ruang eigen $E_\lambda = \operatorname{Null}(A - \lambda I)$ dicari dengan OBE pada $(A - \lambda I)v = 0$; $m_a(\lambda)$ dibaca dari pangkat faktor pada polinom karakteristik dan $m_g(\lambda) = \dim E_\lambda$ dari banyak vektor basisnya (Contoh 2: $m_a(1) = m_g(1) = 2$ dengan basis $\{(-1, 1, 0), (-1, 0, 1)\}$ dan $m_a(4) = m_g(4) = 1$ dengan basis $\{(1, 1, 1)\}$; Latihan No. 2: $E_0 = \operatorname{span}\{(3, 0, 1)\}$ dan $E_2 = \operatorname{span}\{(1, 0, 1), (0, 1, 0)\}$).
+- $A$ dapat didiagonalisasi jika dan hanya jika $m_g(\lambda) = m_a(\lambda)$ untuk semua $\lambda$, setara dengan $n$ vektor eigen bebas linier; $P$ berkolom vektor eigen itu dan $D = P^{-1}AP$ berdiagonal nilai eigen dengan urutan yang bersesuaian, dicek dengan $AP = PD$ (ilustrasi Contoh 5 dosen: $P = \begin{bmatrix} 0 & 1 & 0 \\ -1 & 0 & 1 \\ 1 & 0 & 1 \end{bmatrix}$, $D = \operatorname{diag}(0, 1, 2)$; Latihan No. 3: $B$ dapat didiagonalisasi; penyangkal $C = \begin{bmatrix} 2 & 1 \\ 0 & 2 \end{bmatrix}$ tidak dapat karena $m_g(2) = 1 < m_a(2) = 2$).
+- Pangkat matriks dihitung lewat $A^k = PD^kP^{-1}$ dengan $D^k$ dipangkatkan entri demi entri (ilustrasi Contoh 7 dosen: $A^{1000} = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 2^{999} & 2^{999} \\ 0 & 2^{999} & 2^{999} \end{bmatrix}$), dan arah sebaliknya juga bekerja: dari basis ruang eigen dibangun $A = PDP^{-1}$ (Latihan No. 4: $A = \begin{bmatrix} -3/5 & -4/5 \\ -24/5 & -7/5 \end{bmatrix}$).
+- Pola UAS: A.4 membaca $\lambda$ dari $A\bar u$ ($\lambda = 2$; remedial $\lambda = 4$), A.5 membaca $m_g$ dari dimensi ruang eigen ($m_g(5) = 1$; remedial $m_g(2) = 2$), dan B.2 adalah diagonalisasi lengkap (Contoh 3: $\lambda = 1$ dengan $m_a = m_g = 1$, $\lambda = 2$ dengan $m_a = m_g = 2$, $D = \operatorname{diag}(1, 2, 2)$). Cek trace dan determinan ($1 + 2 + 2 = 5$, $1 \cdot 2 \cdot 2 = 4$) selalu layak dilakukan pada akhir hitungan.
+
+## Latihan
+
+Kerjakan lima belas soal berikut untuk menguji definisi nilai dan vektor eigen, persamaan karakteristik, basis ruang eigen, multiplisitas aljabar dan geometri, serta diagonalisasi, termasuk pola UAS ALIN 2025 A.4, A.5, dan B.2.
+
+<Latihan bab="11-nilai-eigen-dan-diagonalisasi" subbab="nilai-eigen-vektor-eigen-diagonalisasi" />

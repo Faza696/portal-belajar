@@ -1,0 +1,534 @@
+---
+title: "Basis dan Dimensi"
+description: "Cara memeriksa basis dengan dua syarat sekaligus (membangun dan bebas linier), membaca dimensi ruang, memakai jalan pintas dan kriteria determinan, serta menulis koordinat terhadap basis."
+matkul: aljabar-linier
+bab: 7
+urutan: 3
+gratis: false
+ujian: uas
+sumber:
+  - "04112026.pdf hlm. 1–3"
+  - "materi tambahan.pdf hlm. 1"
+  - "ilovepdf_merged (10).pdf hlm. 70–74"
+  - "11112026.pdf hlm. 14–16"
+prasyarat: ["span-dan-kebebasan-linear"]
+estimasi_menit: 60
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Menjelaskan basis sebagai himpunan yang memenuhi dua syarat sekaligus: membangun ruangnya dan bebas linier.
+- Menentukan dimensi ruang baku dari basis standarnya: $\dim \mathbb R^n = n$, $\dim M_{mn} = mn$, dan $\dim P_n = n + 1$.
+- Menguji basis dengan dua uji dari subbab sebelumnya (ruas umum untuk membangun, SPL homogen untuk bebas), dan memakai jalan pintas untuk $n$ vektor di ruang dimensi $n$.
+- Memakai kriteria determinan: untuk $n$ vektor di ruang berkoordinat $n$, determinan matriks kolomnya tidak nol jika dan hanya jika himpunan itu basis.
+- Menuliskan koordinat suatu vektor terhadap basis dan menjelaskan mengapa representasinya tunggal, tetapi bergantung pada basis yang dipilih.
+
+## Prasyarat
+
+Buka [daftar materi dan prasyarat](/belajar) untuk subbab span dan kebebasan linear. Dua bekal dari halaman itu yang dipakai terus di sini: $S$ membangun $\mathbb R^m$ jika dan hanya jika SPL beruas kanan umum $A\boldsymbol{k} = u$ konsisten untuk setiap $u$, yang terbaca sebagai pivot di setiap baris; dan $S$ bebas linier jika dan hanya jika SPL homogen $A\boldsymbol{k} = 0$ hanya mempunyai pemecahan trivial (solusi trivial), yang terbaca sebagai pivot di setiap kolom. Halaman ini tidak menambah uji baru: basis adalah nama untuk himpunan yang lulus kedua uji itu sekaligus.
+
+## Gambaran dan intuisi
+
+Di subbab sebelumnya kamu punya dua pertanyaan yang berbeda. Bisakah semua target di ruangnya dibentuk? Dan apakah ada vektor yang mubazir karena sudah bisa dibentuk dari yang lain? Sekarang bayangkan kamu ingin memilih himpunan vektor yang "pas": cukup untuk menjangkau seluruh ruang, tetapi tidak ada yang mubazir. Himpunan yang pas seperti itu disebut basis, dan banyak vektornya disebut dimensi ruangnya.
+
+Ambil bidang $\mathbb R^2$. Dua anak panah $(1, 0)$ dan $(0, 1)$ menjangkau seluruh bidang dan tidak saling meniru: keduanya basis, dan dimensinya $2$. Tambahkan anak panah ketiga $(1, 1)$: jangkauannya tetap seluruh bidang, tetapi anak panah ketiga adalah jumlah dua yang pertama, jadi himpunannya mubazir dan bukan basis. Buang satu anak panah, misalnya hanya $(1, 0)$: tidak mubazir, tetapi jangkauannya hanya garis mendatar, jadi juga bukan basis. Basis adalah titik tengah yang persis: tidak kurang, tidak lebih.
+
+Ada satu akibat yang sangat berguna. Karena basis tidak punya vektor mubazir, setiap vektor di ruangnya hanya punya *satu* cara ditulis sebagai kombinasi basis. Koefisien cara tunggal itu disebut koordinat vektor terhadap basis tersebut. Tetapi koordinat bergantung pada basisnya: vektor $(3, 1)$ berkoordinat $(3, 1)$ terhadap basis standar $\{(1, 0), (0, 1)\}$, tetapi berkoordinat $(2, 1)$ terhadap basis $\{(1, 1), (1, -1)\}$, karena $(3, 1) = 2(1, 1) + 1(1, -1)$. Gambar pertama memperlihatkan kedua basis itu berdampingan.
+
+<Gambar
+  src="/materi-berbayar/aljabar-linier/basis-standar-alternatif.png"
+  alt="Dua panel basis di bidang: basis standar e1 dan e2 dengan vektor (3, 1) berkoordinat (3, 1), dan basis alternatif u sama dengan (1, 1) dan v sama dengan (1, -1) dengan vektor yang sama berkoordinat (2, 1)"
+  width={1680}
+  height={735}
+  caption="Panel kiri: terhadap basis standar {e₁, e₂}, koordinat (3, 1) adalah (3, 1) karena (3, 1) = 3e₁ + 1e₂. Panel kanan: terhadap basis alternatif {u, v} dengan u = (1, 1) dan v = (1, -1), vektor yang sama berkoordinat (2, 1) karena (3, 1) = 2u + 1v (Contoh 1). Basis tidak tunggal, dan koordinat berubah mengikuti basisnya."
+/>
+
+Untuk polinom di $P_2$ keadaannya sama, hanya saja "vektor"nya adalah tripel koefisien (konstanta, $x$, $x^2$). Tiga polinom yang koefisiennya terletak pada satu bidang melalui titik asal pasti bergantung, karena polinom pertama sudah merupakan kombinasi dua polinom lainnya; tiga polinom yang koefisiennya tidak sebidang membentuk basis $P_2$. Gambar kedua memperlihatkan kedua keadaan itu pada Latihan 4 dosen, yang dibahas tuntas pada Contoh 3.
+
+<Gambar
+  src="/materi-berbayar/aljabar-linier/basis-p2-latihan4.png"
+  alt="Dua panel vektor koefisien polinom P2: Latihan 4a dengan p1 sama dengan p2 tambah p3 terletak pada satu bidang sehingga bergantung, dan Latihan 4b dengan tiga vektor koefisien yang tidak sebidang sehingga membentuk basis"
+  width={1680}
+  height={735}
+  caption="Panel kiri: koefisien Latihan 4a, p₁ = (4, 6, 1) = p₂ + p₃ dengan p₂ = (-1, 4, 2) dan p₃ = (5, 2, -1), terletak pada satu bidang, sehingga bergantung (det = 0) dan bukan basis P₂. Panel kanan: koefisien Latihan 4b tidak sebidang, determinannya -26 ≠ 0, sehingga bebas dan membangun: basis P₂ (Contoh 3)."
+/>
+
+## Definisi formal
+
+<Definisi judul="Basis">
+
+Misalkan $V$ sebarang ruang vektor dan $S = \{u_1, u_2, \ldots, u_n\}$ himpunan berhingga dari vektor-vektor di $V$. Himpunan $S$ disebut **basis** bagi $V$ jika syarat berikut dipenuhi:
+
+1. $S$ membangun $V$, yaitu $V = \operatorname{Span} S$;
+2. $S$ bebas linier.
+
+</Definisi>
+
+Kedua syarat itu persis dua uji pada subbab sebelumnya, jadi tidak ada uji ketiga yang baru. Yang baru adalah gabungannya: syarat pertama melarang kekurangan (ada target yang tidak tercapai), syarat kedua melarang kelebihan (ada vektor yang mubazir). Himpunan yang hanya memenuhi satu syarat bukan basis, dan contohnya sudah kamu temui: $\{e_1, e_2, e_1 + e_2\}$ membangun $\mathbb R^2$ tetapi bergantung, sedangkan $\{6 - x^2, 6 + x + 4x^2\}$ bebas linier tetapi tidak membangun $P_2$.
+
+<Definisi judul="Dimensi">
+
+**Dimensi** dari sebuah ruang vektor berhingga $V$, dinotasikan $\dim(V)$, didefinisikan sebagai banyaknya vektor pada sebuah basis untuk $V$.
+
+</Definisi>
+
+Definisi itu hanya masuk akal karena ada teorema yang menjamin semua basis bagi ruang yang sama mempunyai banyak vektor yang sama. Tanpa teorema itu, "banyaknya vektor pada sebuah basis" bisa bergantung pada basis yang dipilih, dan dimensi tidak terdefinisi dengan baik. Teorema tersebut dibuktikan di kelas lanjut; di halaman ini kita memakainya sebagai fakta: setiap basis bagi $V$ beranggotakan tepat $\dim(V)$ vektor. Akibat langsungnya adalah saringan cepat berdasarkan hitungan. Himpunan dengan lebih banyak vektor daripada dimensi ruangnya tidak mungkin bebas linier, dan himpunan dengan lebih sedikit vektor tidak mungkin membangun. Kedua saringan itu sebenarnya sudah kamu kenal dari kriteria pivot: pivot paling banyak sebanyak baris dan sebanyak kolom.
+
+Basis yang paling sering dipakai adalah basis standar (baku) berikut ini.
+
+| Ruang | Basis standar | Dimensi |
+|---|---|---|
+| $\mathbb R^2$ | $e_1 = (1, 0)$, $e_2 = (0, 1)$ | $2$ |
+| $\mathbb R^3$ | $e_1 = (1, 0, 0)$, $e_2 = (0, 1, 0)$, $e_3 = (0, 0, 1)$ | $3$ |
+| $\mathbb R^n$ | $e_1, \ldots, e_n$ dengan $e_i$ berentri $1$ pada posisi $i$ dan $0$ di posisi lain | $n$ |
+| $M_{2\times 2}$ | $E_{11}, E_{12}, E_{21}, E_{22}$ (matriks elementer) | $4$ |
+| $M_{mn}$ | $mn$ matriks elementer $E_{ij}$ | $mn$ |
+| $P_2$ | $1, x, x^2$ | $3$ |
+| $P_n$ | $1, x, \ldots, x^n$ | $n + 1$ |
+
+Pada slide dosen, bingkai berjudul "Contoh basis baku" tampil kosong, jadi daftar di atas ditulis dari catatan papan tentang basis standar $\mathbb R^2$, $\mathbb R^3$, $M_{2\times 2}$, dan $P_2$, serta dari papan vektor satuan dan matriks elementer pada subbab sebelumnya. Perhatikan pola dimensinya: dimensi menghitung banyaknya "koordinat bebas" ruangnya. Matriks $2\times 2$ mempunyai empat entri bebas, polinom derajat paling tinggi dua mempunyai tiga koefisien bebas, dan $P_3$ mempunyai empat koefisien bebas sehingga $\dim P_3 = 4$.
+
+<KamusSimbol judul="Simbol pada halaman ini">
+
+| Simbol | Arti | Contoh |
+|---|---|---|
+| $S = \{u_1, \ldots, u_n\}$ | himpunan yang diperiksa sebagai basis | $S = \{(1, 1), (1, -1)\}$ |
+| $\dim(V)$ | dimensi $V$: banyak vektor pada basisnya | $\dim P_2 = 3$ |
+| $e_i$ | vektor satuan ke-$i$ di $\mathbb R^n$ | $e_2 = (0, 1, 0)$ di $\mathbb R^3$ |
+| $E_{ij}$ | matriks elementer: entri $(i, j)$ bernilai $1$, entri lain $0$ | $E_{12} = \begin{bmatrix} 0 & 1 \\ 0 & 0 \end{bmatrix}$ |
+| $A$ | matriks yang kolomnya vektor-vektor $S$ | kolom pertama $(3, 1, -4)^t$ pada Contoh 2 |
+| $[v]_S$ | koordinat $v$ terhadap basis $S$ | $[(3, 1)]_{\{u, v\}} = (2, 1)$ |
+| MK | matriks koefisien SPL pada Contoh 3.1 dosen | $\det(\text{MK}) = 48$ pada Contoh 3.1 dosen |
+
+</KamusSimbol>
+
+## Rumus
+
+<Teorema judul="Kriteria basis, jalan pintas, dan kriteria determinan">
+
+Susun $A$ dengan kolom $u_1, \ldots, u_n \in \mathbb R^m$. Maka:
+
+1. **Kriteria basis.** $S$ basis bagi $\mathbb R^m$ jika dan hanya jika bentuk eselon $A$ mempunyai pivot di setiap baris *dan* di setiap kolom, yaitu banyak pivotnya sama dengan $m$ dan sama dengan $n$. Banyak pivot itu disebut **rank** $A$; istilah rank dipakai penuh mulai Bab 8, di halaman ini cukup baca sebagai "banyak pivot".
+2. **Jalan pintas.** Jika $n = m$, satu syarat saja cukup: $S$ bebas linier jika dan hanya jika $S$ membangun $\mathbb R^m$, dan keduanya setara dengan $S$ basis. Sebab $\operatorname{rank} A = n$ (bebas) dan $\operatorname{rank} A = m$ (membangun) adalah pernyataan yang sama ketika $n = m$.
+3. **Kriteria determinan.** Jika $n = m$, maka $S$ basis bagi $\mathbb R^m$ jika dan hanya jika $\det A \ne 0$. Determinan tidak nol berarti SPL $A\boldsymbol{k} = u$ mempunyai pemecahan tunggal untuk setiap ruas kanan $u$ (membangun), dan untuk ruas kanan nol pemecahannya hanya $\boldsymbol{k} = 0$ (bebas).
+4. **Koordinat tunggal.** Jika $S$ basis bagi $V$, setiap $v \in V$ mempunyai tepat satu representasi $v = k_1u_1 + \cdots + k_nu_n$. Koefisien $(k_1, \ldots, k_n)$ disebut koordinat $v$ terhadap $S$.
+
+</Teorema>
+
+Bedah makna teorema itu sebelum dipakai. Kriteria basis pada butir pertama hanyalah penggabungan dua kriteria pivot dari subbab sebelumnya: pivot di setiap baris berarti membangun, pivot di setiap kolom berarti bebas, dan basis menuntut keduanya. Karena banyak pivot tidak melebihi banyak baris maupun banyak kolom, kedua syarat itu hanya bisa terpenuhi bersama bila banyak vektor sama dengan banyak koordinat, yaitu $n = m$. Itulah asal jalan pintas pada butir kedua: untuk $n$ vektor di $\mathbb R^n$, menguji satu syarat otomatis menguji syarat lainnya, karena rank yang sama dihitung terhadap dua bilangan yang sama. Inilah sebabnya soal basis di $\mathbb R^3$ dengan tiga vektor cukup diselesaikan dengan satu kali OBE.
+
+Kriteria determinan pada butir ketiga adalah cara dosen memeriksa Contoh 3.1 pada slide: susun matriks koefisien (MK) dari SPL $k_1u_1 + \cdots + k_nu_n = u$ dengan ruas kanan umum, lalu hitung determinannya. Jika $\det(\text{MK}) \ne 0$, SPL mempunyai pemecahan untuk setiap ruas kanan, jadi himpunannya membangun; dan khusus untuk ruas kanan nol, satu-satunya pemecahan adalah pemecahan trivial, jadi himpunannya bebas. Satu bilangan determinan menjawab kedua syarat sekaligus. Kriteria ini berlaku untuk setiap ruang yang vektornya ditulis sebagai vektor koefisien: $\mathbb R^n$ langsung, $M_{2\times 2}$ lewat urutan entri $(a, b, c, d)$, dan $P_2$ lewat urutan koefisien (konstanta, $x$, $x^2$). Perhatikan bahwa determinan hanya terdefinisi untuk matriks persegi, jadi kriteria ini hanya berlaku bila banyak vektor sama dengan banyak koordinat; untuk himpunan yang banyaknya tidak sama, saringan hitungan sudah menggugurkan basis tanpa perlu menghitung apa pun.
+
+Butir keempat adalah alasan basis berguna. Membangun menjamin representasi itu *ada*, bebas linier menjamin representasi itu *tunggal*: jika $v = \sum k_iu_i = \sum \ell_iu_i$, maka $\sum (k_i - \ell_i)u_i = 0$, dan kebebasan memaksa $k_i = \ell_i$ untuk semua $i$. Jadi koordinat terhadap basis adalah "alamat" yang tidak ambigu, tetapi alamat itu ditulis dalam sistem koordinat basisnya: ganti basisnya, berubah pula koordinatnya, seperti pada Gambar pertama.
+
+Terakhir, dosen memberi catatan (remark) yang penting: basis untuk setiap ruang vektor tidak tunggal. Untuk $M_{2\times 2}$ misalnya, empat matriks elementer $E_{11}, E_{12}, E_{21}, E_{22}$ juga merupakan basis, di samping empat matriks pada Contoh 3.1. Yang tunggal bukanlah basisnya, melainkan banyak anggotanya, yaitu dimensinya.
+
+<KapanDipakai judul="Sinyal kata kunci soal">
+
+- Kata **"basis"** berarti dua uji sekaligus: membangun (ruas kanan umum) dan bebas linier (SPL homogen). Jika banyak vektor sama dengan dimensi ruangnya, satu uji saja cukup.
+- Kata **"dimensi"** berarti hitung banyak vektor pada satu basis yang sah. Untuk ruang baku, pakai $\dim \mathbb R^n = n$, $\dim M_{mn} = mn$, $\dim P_n = n + 1$.
+- Kata **"koordinat terhadap basis"** berarti selesaikan $A\boldsymbol{k} = v$ dengan $A$ bermatriks kolom basisnya; pemecahannya tunggal dan itulah koordinatnya.
+- Soal dengan **determinan matriks koefisien** memakai kriteria butir ketiga: $\det \ne 0$ berarti basis, $\det = 0$ berarti bukan basis, asalkan matriksnya persegi.
+- Soal yang menanyakan **"apakah himpunan berikut basis"** untuk $P_2$ atau $M_{2\times 2}$ selalu dimulai dengan menulis vektor koefisiennya dalam urutan yang tetap.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+**Uji basis** ($S$ basis bagi $V$?):
+
+1. **Langkah 1.** Tentukan dimensi $V$ dan hitung banyak vektor di $S$. Jika banyaknya tidak sama dengan $\dim V$, $S$ bukan basis: lebih banyak berarti bergantung, lebih sedikit berarti tidak membangun. Berhenti di sini.
+2. **Langkah 2.** Tulis setiap vektor sebagai vektor koefisien dengan urutan yang tetap: untuk $M_{2\times 2}$ urutkan entri $(1,1), (1,2), (2,1), (2,2)$; untuk $P_2$ urutkan koefisien konstanta, $x$, $x^2$. Susun matriks $A$ dengan vektor-vektor itu sebagai kolom.
+3. **Langkah 3.** Pilih satu uji yang paling murah. Pilihan pertama: hitung $\det A$. Jika $\det A \ne 0$, $S$ basis; jika $\det A = 0$, $S$ bukan basis. Pilihan kedua: lakukan OBE pada $A$ dan hitung pivotnya; pivot sebanyak dimensi berarti basis.
+4. **Langkah 4.** Jika soal meminta bukti dua syarat secara terpisah, jalankan uji membangun dengan ruas kanan umum $u$ dan uji bebas dengan ruas kanan nol, persis seperti prosedur subbab sebelumnya. Satu kali OBE pada $A$ menjawab keduanya lewat baris dan kolom.
+5. **Langkah 5.** Simpulkan dengan menyebut kedua syaratnya: "$S$ membangun dan bebas linier, jadi $S$ basis bagi $V$ dan $\dim V = n$." Jika gagal, sebutkan syarat yang gugur beserta buktinya: target yang tidak tercapai untuk membangun, atau relasi tak trivial untuk bebas.
+
+**Koordinat terhadap basis** (koordinat $v$ terhadap $S$):
+
+1. **Langkah 1.** Susun matriks $A$ dengan vektor-vektor basis sebagai kolom, dalam urutan basisnya.
+2. **Langkah 2.** Bentuk matriks diperbesar $[A \mid v]$ dan lakukan OBE sampai bentuk eselon tereduksi.
+3. **Langkah 3.** Baca pemecahannya $(k_1, \ldots, k_n)$; itulah koordinat $v$ terhadap $S$. Periksa dengan menghitung $k_1u_1 + \cdots + k_nu_n$ dan mencocokkannya dengan $v$.
+
+## Contoh soal
+
+<FokusUAS judul="Pola soal basis dan dimensi di Kuis II dan UAS">
+
+Arsip Kuis II memuat pola B.2: periksa span, kebebasan, dan basis dari $(3, 1, -4), (2, 5, 6), (1, 4, 8)$ di $\mathbb R^3$. Karena ada tiga vektor di ruang berdimensi tiga, jalan pintas berlaku: satu kali OBE pada matriks kolomnya memberi tiga pivot, sehingga bebas linier, membangun, dan basis sekaligus; determinannya $26 \ne 0$ menegaskan kesimpulan yang sama (Contoh 2). Pola kedua adalah soal A.7 tentang basis dan dimensi $P_3$: basis standarnya $\{1, x, x^2, x^3\}$ beranggotakan empat polinom, jadi $\dim P_3 = 4$, dan setiap himpunan basis bagi $P_3$ harus beranggotakan tepat empat polinom. Kunci kedua pola itu sama: samakan dulu banyak vektor dengan dimensinya, lalu uji satu syarat saja.
+</FokusUAS>
+
+
+### Koordinat terhadap dua basis di bidang
+
+<Contoh id="ex-al-07-03-001" tingkat="mudah" hasil="2,1">
+
+Contoh ini adalah adaptasi untuk memperlihatkan koordinat terhadap basis standar dan basis alternatif.
+
+**Diketahui.** Basis standar $\mathcal{E} = \{e_1, e_2\}$ dengan $e_1 = (1, 0)$ dan $e_2 = (0, 1)$, basis alternatif $\mathcal{B} = \{u, v\}$ dengan $u = (1, 1)$ dan $v = (1, -1)$, serta vektor $w = (3, 1)$ di $\mathbb R^2$.
+
+**Ditanya.** Apakah $\mathcal{B}$ basis bagi $\mathbb R^2$? Tentukan koordinat $w$ terhadap $\mathcal{E}$ dan terhadap $\mathcal{B}$.
+
+**Jawab.** Banyak vektor pada $\mathcal{B}$ adalah $2$, sama dengan $\dim \mathbb R^2 = 2$, jadi jalan pintas berlaku: cukup uji satu syarat. Susun matriks kolom $A = \begin{bmatrix} 1 & 1 \\ 1 & -1 \end{bmatrix}$ dan selesaikan SPL homogen $A\boldsymbol{k} = 0$:
+
+$$
+\left[\begin{array}{cc|c}1&1&0\\1&-1&0\end{array}\right]
+$$
+
+**Langkah 1.** Siapkan kelipatan baris sumber $(-1)b_1 = (-1, -1, 0)$. Tambahkan pada baris target melalui $b_2 \leftarrow b_2 + (-1)b_1$. Hasil barisnya $(1, -1, 0) + (-1, -1, 0) = (0, -2, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\left[\begin{array}{cc|c}1&1&0\\0&-2&0\end{array}\right]
+$$
+
+**Langkah 2.** Kalikan baris target dengan $-\tfrac12$ agar entri pivot menjadi $1$, yaitu $b_2 \leftarrow (-\tfrac12)b_2$.
+
+$$
+\left[\begin{array}{cc|c}1&1&0\\0&1&0\end{array}\right]
+$$
+
+**Baca eselon.** Kedua kolom mempunyai pivot, jadi SPL homogen hanya mempunyai pemecahan trivial: $\mathcal{B}$ bebas linier. Karena banyak vektornya sama dengan dimensi $\mathbb R^2$, jalan pintas memberi syarat kedua secara gratis: $\mathcal{B}$ juga membangun $\mathbb R^2$. Jadi $\mathcal{B}$ basis bagi $\mathbb R^2$.
+
+Koordinat terhadap basis standar dibaca langsung, karena $w = (3, 1) = 3(1, 0) + 1(0, 1) = 3e_1 + 1e_2$:
+
+$$
+[w]_{\mathcal{E}} = (3, 1).
+$$
+
+Koordinat terhadap $\mathcal{B}$ diperoleh dari SPL $k_1u + k_2v = w$:
+
+$$
+\left[\begin{array}{cc|c}1&1&3\\1&-1&1\end{array}\right]
+$$
+
+**Langkah 3.** Siapkan kelipatan baris sumber $(-1)b_1 = (-1, -1, -3)$. Tambahkan pada baris target melalui $b_2 \leftarrow b_2 + (-1)b_1$. Hasil barisnya $(1, -1, 1) + (-1, -1, -3) = (0, -2, -2)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\left[\begin{array}{cc|c}1&1&3\\0&-2&-2\end{array}\right]
+$$
+
+**Langkah 4.** Kalikan baris target dengan $-\tfrac12$ agar entri pivot menjadi $1$, yaitu $b_2 \leftarrow (-\tfrac12)b_2$.
+
+$$
+\left[\begin{array}{cc|c}1&1&3\\0&1&1\end{array}\right]
+$$
+
+**Baca eselon.** Baris kedua memberi $k_2 = 1$, dan baris pertama memberi
+
+$$
+\begin{aligned}
+k_1 + k_2 &= 3 && \text{(baris pertama)}\\
+k_1 + 1 &= 3 && \text{(substitusi } k_2 = 1)\\
+k_1 &= 2 && \text{(kurangi kedua ruas dengan 1)}.
+\end{aligned}
+$$
+
+Jadi koordinat $w$ terhadap $\mathcal{B}$ adalah $\boxed{[w]_{\mathcal{B}} = (2, 1)}$.
+
+**Cek.** Hitung $2u + 1v = 2(1, 1) + (1, -1) = (2 + 1, 2 - 1) = (3, 1)$, persis vektor $w$. Perhatikan bahwa vektornya sama tetapi koordinatnya berbeda: $(3, 1)$ terhadap basis standar dan $(2, 1)$ terhadap basis alternatif. Inilah isi Gambar pertama: basis tidak tunggal, dan koordinat selalu harus disebut bersama basisnya. Pola yang sama berlaku di ruang lain: terhadap basis standar $M_{2\times 2}$, matriks $\begin{bmatrix} 3 & 17 \\ 20 & 10 \end{bmatrix} = 3E_{11} + 17E_{12} + 20E_{21} + 10E_{22}$ berkoordinat $(3, 17, 20, 10)$, yaitu entri-entrinya sendiri.
+
+</Contoh>
+
+### Tiga vektor basis di $\mathbb R^3$ (Kuis B.2)
+
+<Contoh id="ex-al-07-03-002" tingkat="sedang" hasil="26">
+
+Contoh ini adalah soal B.2 pada arsip Kuis II: periksa span, kebebasan, dan basis dari tiga vektor berikut.
+
+**Diketahui.** $v_1 = (3, 1, -4)$, $v_2 = (2, 5, 6)$, dan $v_3 = (1, 4, 8)$ di $\mathbb R^3$.
+
+**Ditanya.** Apakah $\{v_1, v_2, v_3\}$ basis bagi $\mathbb R^3$?
+
+**Jawab.** Banyak vektornya $3$, sama dengan $\dim \mathbb R^3 = 3$, jadi cukup uji satu syarat; kita uji keduanya dari satu kali OBE. Susun matriks kolom
+
+$$
+A = \begin{bmatrix} 3 & 2 & 1 \\ 1 & 5 & 4 \\ -4 & 6 & 8 \end{bmatrix}
+$$
+
+dan reduksi $A$ ke bentuk eselon tereduksi. Operasi yang sama berlaku untuk ruas kanan umum $u$ maupun ruas kanan nol, jadi kita kerjakan pada $A$ saja lalu membaca kedua uji dari pivotnya.
+
+**Langkah 1.** Tukar baris pertama dan kedua agar entri pivot menjadi $1$, yaitu $b_1 \leftrightarrow b_2$.
+
+$$
+\begin{bmatrix} 1 & 5 & 4 \\ 3 & 2 & 1 \\ -4 & 6 & 8 \end{bmatrix}
+$$
+
+**Langkah 2.** Siapkan kelipatan baris sumber $(-3)b_1 = (-3, -15, -12)$. Tambahkan pada baris target melalui $b_2 \leftarrow b_2 + (-3)b_1$. Hasil barisnya $(3, 2, 1) + (-3, -15, -12) = (0, -13, -11)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & 5 & 4 \\ 0 & -13 & -11 \\ -4 & 6 & 8 \end{bmatrix}
+$$
+
+**Langkah 3.** Siapkan kelipatan baris sumber $(4)b_1 = (4, 20, 16)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (4)b_1$. Hasil barisnya $(-4, 6, 8) + (4, 20, 16) = (0, 26, 24)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & 5 & 4 \\ 0 & -13 & -11 \\ 0 & 26 & 24 \end{bmatrix}
+$$
+
+**Langkah 4.** Kalikan baris target dengan $-\tfrac{1}{13}$ agar entri pivot menjadi $1$, yaitu $b_2 \leftarrow (-\tfrac{1}{13})b_2$.
+
+$$
+\begin{bmatrix} 1 & 5 & 4 \\ 0 & 1 & \tfrac{11}{13} \\ 0 & 26 & 24 \end{bmatrix}
+$$
+
+**Langkah 5.** Siapkan kelipatan baris sumber $(-26)b_2 = (0, -26, -22)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (-26)b_2$. Hasil barisnya $(0, 26, 24) + (0, -26, -22) = (0, 0, 2)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & 5 & 4 \\ 0 & 1 & \tfrac{11}{13} \\ 0 & 0 & 2 \end{bmatrix}
+$$
+
+**Langkah 6.** Kalikan baris target dengan $\tfrac12$ agar entri pivot menjadi $1$, yaitu $b_3 \leftarrow (\tfrac12)b_3$.
+
+$$
+\begin{bmatrix} 1 & 5 & 4 \\ 0 & 1 & \tfrac{11}{13} \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+**Langkah 7.** Siapkan kelipatan baris sumber $(-\tfrac{11}{13})b_3 = (0, 0, -\tfrac{11}{13})$. Tambahkan pada baris target melalui $b_2 \leftarrow b_2 + (-\tfrac{11}{13})b_3$. Hasil barisnya $(0, 1, \tfrac{11}{13}) + (0, 0, -\tfrac{11}{13}) = (0, 1, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & 5 & 4 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+**Langkah 8.** Siapkan kelipatan baris sumber $(-5)b_2 = (0, -5, 0)$. Tambahkan pada baris target melalui $b_1 \leftarrow b_1 + (-5)b_2$. Hasil barisnya $(1, 5, 4) + (0, -5, 0) = (1, 0, 4)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & 0 & 4 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+**Langkah 9.** Siapkan kelipatan baris sumber $(-4)b_3 = (0, 0, -4)$. Tambahkan pada baris target melalui $b_1 \leftarrow b_1 + (-4)b_3$. Hasil barisnya $(1, 0, 4) + (0, 0, -4) = (1, 0, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}
+$$
+
+**Baca eselon.** Bentuk eselon tereduksi adalah matriks identitas: tiga pivot, satu di setiap baris dan satu di setiap kolom. Pivot di setiap baris berarti SPL beruas kanan umum konsisten untuk setiap target, jadi $\{v_1, v_2, v_3\}$ membangun $\mathbb R^3$. Pivot di setiap kolom berarti SPL homogen hanya mempunyai pemecahan trivial, jadi himpunannya bebas linier. Kedua syarat terpenuhi, sehingga $\{v_1, v_2, v_3\}$ basis bagi $\mathbb R^3$.
+
+Kesimpulan yang sama diperoleh dari kriteria determinan. Ekspansi kofaktor sepanjang baris pertama memberi
+
+$$
+\begin{aligned}
+\det A &= 3\begin{vmatrix} 5 & 4 \\ 6 & 8 \end{vmatrix} - 2\begin{vmatrix} 1 & 4 \\ -4 & 8 \end{vmatrix} + 1\begin{vmatrix} 1 & 5 \\ -4 & 6 \end{vmatrix} && \text{(ekspansi baris pertama)}\\
+&= 3(40 - 24) - 2(8 + 16) + (6 + 20) && \text{(determinan } 2\times 2)\\
+&= 3(16) - 2(24) + 26 && \text{(hitung tiap kurung)}\\
+&= 48 - 48 + 26 = \boxed{26} && \text{(jumlahkan)}.
+\end{aligned}
+$$
+
+Karena $\det A = 26 \ne 0$, himpunannya basis, sesuai dengan bacaan pivot di atas.
+
+**Cek.** Sebagai uji koordinat, nyatakan $e_1 = (1, 0, 0)$ terhadap basis ini. Ruas kanan $(1, 0, 0)$ ikut terolah oleh OBE yang sama: setelah Langkah 6, bentuk segitiganya beruas kanan $(0, -\tfrac{1}{13}, 1)$. Substitusi balik dari baris terbawah memberi
+
+$$
+\begin{aligned}
+k_3 &= 1 && \text{(baris ketiga)}\\
+k_2 &= -\tfrac{1}{13} - \tfrac{11}{13}k_3 = -\tfrac{12}{13} && \text{(baris kedua)}\\
+k_1 &= 0 - 5k_2 - 4k_3 = \tfrac{60}{13} - \tfrac{52}{13} = \tfrac{8}{13} && \text{(baris pertama)}.
+\end{aligned}
+$$
+
+Jadi pemecahan $A\boldsymbol{k} = (1, 0, 0)$ adalah $\boldsymbol{k} = (\tfrac{8}{13}, -\tfrac{12}{13}, 1)$, dan periksanya:
+
+$$
+\tfrac{8}{13}(3, 1, -4) - \tfrac{12}{13}(2, 5, 6) + 1(1, 4, 8) = \left(\tfrac{24 - 24}{13} + 1, \tfrac{8 - 60}{13} + 4, \tfrac{-32 - 72}{13} + 8\right) = (1, 0, 0).
+$$
+
+Representasi itu ada dan tunggal, sebagaimana dijanjikan sifat basis.
+
+</Contoh>
+
+
+### Empat matriks basis bagi $M_{2\times 2}$ (Contoh 3.1 dosen)
+
+
+Ilustrasi ini adalah Contoh 3.1 pada slide dosen.
+
+**Diketahui.** Himpunan matriks
+
+$$
+M = \left\{ \begin{bmatrix} 3 & 6 \\ 3 & -6 \end{bmatrix}, \begin{bmatrix} 0 & -1 \\ -1 & 0 \end{bmatrix}, \begin{bmatrix} 0 & -8 \\ -12 & -4 \end{bmatrix}, \begin{bmatrix} 1 & 0 \\ -1 & 2 \end{bmatrix} \right\}
+$$
+
+di ruang matriks $M_{2\times 2}$.
+
+**Ditanya.** Tunjukkan bahwa $M$ merupakan basis bagi $M_{2\times 2}$.
+
+**Jawab.** Banyak matriksnya $4$, sama dengan $\dim M_{2\times 2} = 4$, jadi jalan pintas dan kriteria determinan berlaku. Ikuti cara dosen: tulis kombinasi linier dengan target umum $\begin{bmatrix} a & b \\ c & d \end{bmatrix}$:
+
+$$
+k_1\begin{bmatrix} 3 & 6 \\ 3 & -6 \end{bmatrix} + k_2\begin{bmatrix} 0 & -1 \\ -1 & 0 \end{bmatrix} + k_3\begin{bmatrix} 0 & -8 \\ -12 & -4 \end{bmatrix} + k_4\begin{bmatrix} 1 & 0 \\ -1 & 2 \end{bmatrix} = \begin{bmatrix} a & b \\ c & d \end{bmatrix}.
+$$
+
+Jumlahkan entri per entri. Entri $(1,1)$: $3k_1 + 0k_2 + 0k_3 + 1k_4 = 3k_1 + k_4$. Entri $(1,2)$: $6k_1 - k_2 - 8k_3 + 0k_4 = 6k_1 - k_2 - 8k_3$. Entri $(2,1)$: $3k_1 - k_2 - 12k_3 - k_4$. Entri $(2,2)$: $-6k_1 + 0k_2 - 4k_3 + 2k_4 = -6k_1 - 4k_3 + 2k_4$. Dengan menyamakan setiap unsur pada kedua matriks, diperoleh SPL
+
+$$
+\begin{bmatrix} 3 & 0 & 0 & 1 \\ 6 & -1 & -8 & 0 \\ 3 & -1 & -12 & -1 \\ -6 & 0 & -4 & 2 \end{bmatrix} \begin{bmatrix} k_1 \\ k_2 \\ k_3 \\ k_4 \end{bmatrix} = \begin{bmatrix} a \\ b \\ c \\ d \end{bmatrix},
+$$
+
+dengan matriks koefisien (MK) di ruas kiri. Determinan MK dihitung dengan mereduksinya ke bentuk segitiga atas. Operasi penambahan kelipatan baris tidak mengubah determinan.
+
+**Langkah 1.** Siapkan kelipatan baris sumber $(-2)b_1 = (-6, 0, 0, -2)$. Tambahkan pada baris target melalui $b_2 \leftarrow b_2 + (-2)b_1$. Hasil barisnya $(6, -1, -8, 0) + (-6, 0, 0, -2) = (0, -1, -8, -2)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 3 & 0 & 0 & 1 \\ 0 & -1 & -8 & -2 \\ 3 & -1 & -12 & -1 \\ -6 & 0 & -4 & 2 \end{bmatrix}
+$$
+
+**Langkah 2.** Siapkan kelipatan baris sumber $(-1)b_1 = (-3, 0, 0, -1)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (-1)b_1$. Hasil barisnya $(3, -1, -12, -1) + (-3, 0, 0, -1) = (0, -1, -12, -2)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 3 & 0 & 0 & 1 \\ 0 & -1 & -8 & -2 \\ 0 & -1 & -12 & -2 \\ -6 & 0 & -4 & 2 \end{bmatrix}
+$$
+
+**Langkah 3.** Siapkan kelipatan baris sumber $(2)b_1 = (6, 0, 0, 2)$. Tambahkan pada baris target melalui $b_4 \leftarrow b_4 + (2)b_1$. Hasil barisnya $(-6, 0, -4, 2) + (6, 0, 0, 2) = (0, 0, -4, 4)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 3 & 0 & 0 & 1 \\ 0 & -1 & -8 & -2 \\ 0 & -1 & -12 & -2 \\ 0 & 0 & -4 & 4 \end{bmatrix}
+$$
+
+**Langkah 4.** Siapkan kelipatan baris sumber $(-1)b_2 = (0, 1, 8, 2)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (-1)b_2$. Hasil barisnya $(0, -1, -12, -2) + (0, 1, 8, 2) = (0, 0, -4, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 3 & 0 & 0 & 1 \\ 0 & -1 & -8 & -2 \\ 0 & 0 & -4 & 0 \\ 0 & 0 & -4 & 4 \end{bmatrix}
+$$
+
+**Langkah 5.** Siapkan kelipatan baris sumber $(-1)b_3 = (0, 0, 4, 0)$. Tambahkan pada baris target melalui $b_4 \leftarrow b_4 + (-1)b_3$. Hasil barisnya $(0, 0, -4, 4) + (0, 0, 4, 0) = (0, 0, 0, 4)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 3 & 0 & 0 & 1 \\ 0 & -1 & -8 & -2 \\ 0 & 0 & -4 & 0 \\ 0 & 0 & 0 & 4 \end{bmatrix}
+$$
+
+**Baca segitiga.** Determinan matriks segitiga adalah hasil kali entri diagonalnya:
+
+$$
+\det(\text{MK}) = 3 \cdot (-1) \cdot (-4) \cdot 4 = \boxed{48} \ne 0.
+$$
+
+Karena $\det(\text{MK}) \ne 0$, SPL mempunyai pemecahan untuk setiap $a, b, c$, dan $d$. Jadi $M$ membangun $M_{2\times 2}$. Khususnya, jika $a = 0, b = 0, c = 0, d = 0$, SPL homogen hanya mempunyai pemecahan trivial. Jadi $M$ bebas linier. Karena $M$ bebas linier dan membangun $M_{2\times 2}$, maka $M$ merupakan basis bagi $M_{2\times 2}$.
+
+**Cek.** Sebagai uji koordinat, nyatakan $E_{11} = \begin{bmatrix} 1 & 0 \\ 0 & 0 \end{bmatrix}$ terhadap basis $M$. Ruas kanan $(1, 0, 0, 0)$ ikut terolah oleh OBE yang sama menjadi $(1, -2, 1, 1)$ pada bentuk segitiga terakhir. Substitusi balik dari baris terbawah memberi $4k_4 = 1$ sehingga $k_4 = \tfrac14$; lalu $-4k_3 = 1$ sehingga $k_3 = -\tfrac14$; lalu $-k_2 - 8k_3 - 2k_4 = -2$ sehingga $k_2 = \tfrac72$; dan terakhir $3k_1 + k_4 = 1$ sehingga $k_1 = \tfrac14$. Jadi pemecahannya $(k_1, k_2, k_3, k_4) = (\tfrac14, \tfrac72, -\tfrac14, \tfrac14)$, dan periksanya per entri: entri $(1,1)$ sebesar $3(\tfrac14) + \tfrac14 = 1$; entri $(1,2)$ sebesar $6(\tfrac14) - \tfrac72 - 8(-\tfrac14) = \tfrac32 - \tfrac72 + 2 = 0$; entri $(2,1)$ sebesar $3(\tfrac14) - \tfrac72 - 12(-\tfrac14) - \tfrac14 = \tfrac34 - \tfrac72 + 3 - \tfrac14 = 0$; entri $(2,2)$ sebesar $-6(\tfrac14) - 4(-\tfrac14) + 2(\tfrac14) = -\tfrac32 + 1 + \tfrac12 = 0$. Jadi koordinatnya benar. Catatan dosen (remark) menambahkan bahwa basis tidak tunggal: himpunan matriks elementer $\{E_{11}, E_{12}, E_{21}, E_{22}\}$ juga merupakan basis bagi $M_{2\times 2}$, dengan banyak anggota yang sama, yaitu $4 = \dim M_{2\times 2}$.
+
+
+
+### Uji basis $P_2$: satu gagal, satu lolos (Latihan 4 dosen)
+
+<Contoh id="ex-al-07-03-003" tingkat="ujian" hasil="-26">
+
+Contoh ini adalah Latihan 4 pada slide dosen.
+
+**Diketahui.** Dua himpunan polinom di $P_2$, ruang polinom real berderajat paling tinggi dua:
+
+$$
+\text{(a)} \quad \{4 + 6x + x^2,\ -1 + 4x + 2x^2,\ 5 + 2x - x^2\}, \qquad \text{(b)} \quad \{-4 + x + 3x^2,\ 6 + 5x + 2x^2,\ 8 + 4x + x^2\}.
+$$
+
+**Ditanya.** Apakah masing-masing himpunan merupakan basis bagi $P_2$?
+
+**Jawab.** Kedua himpunan beranggotakan tiga polinom, sama dengan $\dim P_2 = 3$, jadi kriteria determinan berlaku. Tulis koefisien dalam urutan konstanta, $x$, $x^2$.
+
+**Bagian (a).** Vektor koefisiennya $p_1 = (4, 6, 1)$, $p_2 = (-1, 4, 2)$, dan $p_3 = (5, 2, -1)$, dengan matriks kolom
+
+$$
+A = \begin{bmatrix} 4 & -1 & 5 \\ 6 & 4 & 2 \\ 1 & 2 & -1 \end{bmatrix}.
+$$
+
+Determinannya dengan ekspansi kofaktor sepanjang baris pertama:
+
+$$
+\begin{aligned}
+\det A &= 4\begin{vmatrix} 4 & 2 \\ 2 & -1 \end{vmatrix} - (-1)\begin{vmatrix} 6 & 2 \\ 1 & -1 \end{vmatrix} + 5\begin{vmatrix} 6 & 4 \\ 1 & 2 \end{vmatrix} && \text{(ekspansi baris pertama)}\\
+&= 4(-4 - 4) + 1(-6 - 2) + 5(12 - 4) && \text{(determinan } 2\times 2)\\
+&= 4(-8) + (-8) + 5(8) = -32 - 8 + 40 = 0 && \text{(jumlahkan)}.
+\end{aligned}
+$$
+
+Karena $\det A = 0$, himpunan (a) bukan basis bagi $P_2$. Alasan konkretnya terlihat dari OBE pada matriks kolom $A$. Kerjakan satu operasi per langkah dan tampilkan matriks lengkap setelah setiap operasi.
+
+**Langkah 1.** Tukar baris pertama dan ketiga agar entri pivot menjadi $1$, yaitu $b_1 \leftrightarrow b_3$.
+
+$$
+\begin{bmatrix} 1 & 2 & -1 \\ 6 & 4 & 2 \\ 4 & -1 & 5 \end{bmatrix}
+$$
+
+**Langkah 2.** Siapkan kelipatan baris sumber $(-6)b_1 = (-6, -12, 6)$. Tambahkan pada baris target melalui $b_2 \leftarrow b_2 + (-6)b_1$. Hasil barisnya $(6, 4, 2) + (-6, -12, 6) = (0, -8, 8)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & 2 & -1 \\ 0 & -8 & 8 \\ 4 & -1 & 5 \end{bmatrix}
+$$
+
+**Langkah 3.** Siapkan kelipatan baris sumber $(-4)b_1 = (-4, -8, 4)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (-4)b_1$. Hasil barisnya $(4, -1, 5) + (-4, -8, 4) = (0, -9, 9)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & 2 & -1 \\ 0 & -8 & 8 \\ 0 & -9 & 9 \end{bmatrix}
+$$
+
+**Langkah 4.** Kalikan baris target dengan $-\tfrac18$ agar entri pivot menjadi $1$, yaitu $b_2 \leftarrow (-\tfrac18)b_2$.
+
+$$
+\begin{bmatrix} 1 & 2 & -1 \\ 0 & 1 & -1 \\ 0 & -9 & 9 \end{bmatrix}
+$$
+
+**Langkah 5.** Siapkan kelipatan baris sumber $(9)b_2 = (0, 9, -9)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (9)b_2$. Hasil barisnya $(0, -9, 9) + (0, 9, -9) = (0, 0, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & 2 & -1 \\ 0 & 1 & -1 \\ 0 & 0 & 0 \end{bmatrix}
+$$
+
+**Langkah 6.** Siapkan kelipatan baris sumber $(-2)b_2 = (0, -2, 2)$. Tambahkan pada baris target melalui $b_1 \leftarrow b_1 + (-2)b_2$. Hasil barisnya $(1, 2, -1) + (0, -2, 2) = (1, 0, 1)$. Baris sumber tetap memakai entri sebelum operasi.
+
+Bentuk eselon tereduksinya
+
+$$
+\begin{bmatrix} 1 & 0 & 1 \\ 0 & 1 & -1 \\ 0 & 0 & 0 \end{bmatrix}
+$$
+
+hanya mempunyai dua pivot: kolom ketiga tanpa pivot memberi relasi tak trivial $p_1 - p_2 - p_3 = 0$, dan baris ketiga tanpa pivot berarti ada polinom yang tidak tercapai. Jadi himpunan (a) bergantung linier sekaligus tidak membangun $P_2$.
+
+**Bagian (b).** Vektor koefisiennya $q_1 = (-4, 1, 3)$, $q_2 = (6, 5, 2)$, dan $q_3 = (8, 4, 1)$, dengan matriks kolom
+
+$$
+B = \begin{bmatrix} -4 & 6 & 8 \\ 1 & 5 & 4 \\ 3 & 2 & 1 \end{bmatrix}.
+$$
+
+Determinannya dengan ekspansi kofaktor sepanjang baris pertama:
+
+$$
+\begin{aligned}
+\det B &= -4\begin{vmatrix} 5 & 4 \\ 2 & 1 \end{vmatrix} - 6\begin{vmatrix} 1 & 4 \\ 3 & 1 \end{vmatrix} + 8\begin{vmatrix} 1 & 5 \\ 3 & 2 \end{vmatrix} && \text{(ekspansi baris pertama)}\\
+&= -4(5 - 8) - 6(1 - 12) + 8(2 - 15) && \text{(determinan } 2\times 2)\\
+&= -4(-3) - 6(-11) + 8(-13) && \text{(hitung tiap kurung)}\\
+&= 12 + 66 - 104 = \boxed{-26} && \text{(jumlahkan)}.
+\end{aligned}
+$$
+
+Karena $\det B = -26 \ne 0$, himpunan (b) bebas linier dan membangun $P_2$, jadi himpunan (b) merupakan basis bagi $P_2$.
+
+**Cek.** Untuk bagian (a), periksa relasinya: $p_2 + p_3 = (-1 + 4x + 2x^2) + (5 + 2x - x^2) = 4 + 6x + x^2 = p_1$. Jadi polinom pertama sudah merupakan jumlah dua polinom lainnya, persis seperti Gambar kedua panel kiri: ketiga vektor koefisiennya sebidang. Untuk bagian (b), nyatakan polinom konstanta $1$ terhadap basisnya. Koefisien targetnya $(1, 0, 0)$, jadi SPL-nya $-4k_1 + 6k_2 + 8k_3 = 1$, $k_1 + 5k_2 + 4k_3 = 0$, dan $3k_1 + 2k_2 + k_3 = 0$. Empat kali persamaan kedua ditambah persamaan pertama memberi $26k_2 + 24k_3 = 1$; persamaan ketiga dikurangi tiga kali persamaan kedua memberi $-13k_2 - 11k_3 = 0$, yaitu $k_2 = -\tfrac{11}{13}k_3$. Substitusikan: $26(-\tfrac{11}{13}k_3) + 24k_3 = 1$ memberi $2k_3 = 1$, jadi $k_3 = \tfrac12$ dan $k_2 = -\tfrac{11}{26}$. Persamaan kedua lalu memberi $k_1 = -5k_2 - 4k_3 = \tfrac{55}{26} - 2 = \tfrac{3}{26}$. Jadi pemecahannya $(\tfrac{3}{26}, -\tfrac{11}{26}, \tfrac12)$, dan koefisien konstantanya $-4(\tfrac{3}{26}) + 6(-\tfrac{11}{26}) + 8(\tfrac12) = -\tfrac{78}{26} + 4 = 1$, koefisien $x$ sebesar $\tfrac{3}{26} + 5(-\tfrac{11}{26}) + 4(\tfrac12) = -\tfrac{52}{26} + 2 = 0$, dan koefisien $x^2$ sebesar $3(\tfrac{3}{26}) + 2(-\tfrac{11}{26}) + \tfrac12 = -\tfrac{13}{26} + \tfrac12 = 0$. Jadi representasinya benar dan tunggal.
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum judul="Jebakan basis dan dimensi">
+
+- **Mengira banyak vektor sama dengan dimensi otomatis basis.** Tiga polinom Latihan 4a beranggotakan tiga, sama dengan $\dim P_2 = 3$, tetapi $p_1 = p_2 + p_3$ membuatnya bergantung. Hitungan yang sama hanya membuka jalan pintas; satu syarat tetap harus diuji.
+- **Mengira basis itu tunggal.** Basis standar $\{(1, 0), (0, 1)\}$ dan basis $\{(1, 1), (1, -1)\}$ sama-sama basis bagi $\mathbb R^2$, dan matriks elementer maupun empat matriks Contoh 3.1 sama-sama basis bagi $M_{2\times 2}$. Yang tunggal adalah banyak anggotanya, yaitu dimensinya.
+- **Menyebut koordinat tanpa menyebut basisnya.** Vektor $(3, 1)$ berkoordinat $(3, 1)$ terhadap basis standar tetapi $(2, 1)$ terhadap basis $\{(1, 1), (1, -1)\}$. Koordinat tanpa nama basis tidak berarti apa-apa.
+- **Memakai determinan pada matriks yang tidak persegi.** Kriteria $\det \ne 0$ hanya berlaku bila banyak vektor sama dengan banyak koordinat. Untuk empat polinom di $P_2$ atau dua vektor di $\mathbb R^3$, saringan hitungan sudah menggugurkan basis sebelum determinan dibicarakan.
+- **Mengira $\det = 0$ hanya menggugurkan satu syarat.** Untuk $n$ vektor di ruang dimensi $n$, $\det = 0$ menggugurkan keduanya sekaligus: himpunannya bergantung dan tidak membangun, seperti Latihan 4a yang kehilangan satu pivot baris dan satu pivot kolom.
+- **Tertukar urutan koefisien antar vektor.** Urutan entri $(a, b, c, d)$ untuk $M_{2\times 2}$ dan (konstanta, $x$, $x^2$) untuk $P_2$ harus sama untuk semua kolom dan targetnya. Satu kolom yang urutannya tertukar mengubah determinan dan kesimpulan.
+
+</KesalahanUmum>
+
+## Ringkasan
+
+- Basis adalah himpunan yang memenuhi dua syarat sekaligus: membangun ruangnya dan bebas linier. Kedua syarat itu adalah dua uji subbab sebelumnya, dibaca dari pivot di setiap baris dan pivot di setiap kolom.
+- Dimensi $\dim(V)$ adalah banyak vektor pada sebuah basis bagi $V$; semua basis bagi ruang yang sama mempunyai banyak anggota yang sama. Untuk ruang baku: $\dim \mathbb R^n = n$, $\dim M_{mn} = mn$, dan $\dim P_n = n + 1$.
+- Jalan pintas: untuk $n$ vektor di ruang dimensi $n$, bebas linier jika dan hanya jika membangun, jadi satu uji cukup. Lebih dari $n$ vektor selalu bergantung; kurang dari $n$ vektor tidak pernah membangun.
+- Kriteria determinan: untuk $n$ vektor di ruang berkoordinat $n$, $\det A \ne 0$ jika dan hanya jika himpunannya basis. Contohnya $\det(\text{MK}) = 48$ pada Contoh 3.1 dosen dan $\det = -26$ pada Latihan 4b, sedangkan Latihan 4a berdeterminan $0$ dan bukan basis.
+- Setiap vektor mempunyai tepat satu representasi terhadap basis; koefisiennya disebut koordinat terhadap basis itu, dan koordinat berubah bila basisnya diganti.
+- Basis tidak tunggal, tetapi dimensinya tunggal. Bab 7 tuntas: kombinasi linier menanyakan satu target, span dan kebebasan menanyakan semua target dan target nol, dan basis menggabungkan kedua pertanyaan terakhir.
+
+## Latihan
+
+Kerjakan delapan soal berikut untuk menguji basis, dimensi, kriteria determinan, dan koordinat terhadap basis, termasuk pola Kuis B.2 dan A.7 dari arsip Kuis II.
+
+<Latihan bab="07-kombinasi-span-dan-basis" subbab="basis-dan-dimensi" />
