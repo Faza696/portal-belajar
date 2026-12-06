@@ -88,7 +88,7 @@ export default async function Material({ params }: Params) {
                   <Flame size={13} aria-hidden /> Fokus UAS
                 </Link>
               )}
-              {ujian === 'pra-uts' && <span className="pra-uts-pill">Materi Pra-UTS</span>}
+              {ujian === 'pra-uts' && <span className="pra-uts-pill">Pra-UTS</span>}
               {ujian === 'fondasi-uas' && (
                 <span className="reader-foundation-pill"><Layers size={13} aria-hidden /> Fondasi UAS</span>
               )}

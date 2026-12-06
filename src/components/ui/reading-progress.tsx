@@ -285,7 +285,7 @@ export function CourseSyllabusExplorer({
             className={`${styles.scopePill} ${scope === '' ? styles.scopePillActive : ''}`}
             onClick={() => setScope('')}
           >
-            Semua bab
+            Semua
           </button>
           {Object.entries(examScopeLabels).map(([value, label]) => {
             const isActive = scope === value;
@@ -305,7 +305,7 @@ export function CourseSyllabusExplorer({
           })}
         </div>
       </div>
-      {visibleChapters.length === 0 ? <p role="status">Belum ada bab yang dapat kamu buka untuk fokus ini.</p> : <ChapterModules
+      {visibleChapters.length === 0 ? <p role="status">Belum ada bab {scope && examScopeLabels[scope]} untuk {activeCourse.title}.</p> : <ChapterModules
         chapters={visibleChapters}
         color={activeCourse.color}
         completed={completed}
