@@ -1,0 +1,275 @@
+---
+title: "Paket Simulasi UAS Aljabar Linier"
+description: "Latihan terpadu menyerupai UAS untuk Bab 6 sampai 11: ruang vektor, basis, rank–nullitas, transformasi linear, hasil kali dalam, dan diagonalisasi."
+matkul: aljabar-linier
+bab: 13
+urutan: 1
+gratis: false
+ujian: uas
+sumber:
+  - "Master plan Aljabar Bab 6–11 (docs/MASTER_PLAN_ALJABAR.md)"
+  - "P7 9-Ruang Vektor.pdf"
+  - "P9. Basis dan Dimensi.pdf"
+  - "P11. Ruang kolom, baris, dan ruang solusi..pdf"
+  - "P12. Ruang Hasilkali Dalam.pdf"
+  - "P15. Nilai dan Vektor Eigen.pdf"
+  - "UAS ALIN 2025 (BU ANIT).jpg"
+  - "KUIS 2 ALIN 2025 (BU ANIT).jpg"
+prasyarat: ["ruang-vektor-dan-aksioma", "subruang-vektor", "basis-dan-dimensi", "ruang-baris-kolom-dan-solusi", "transformasi-linear-kernel-range", "hasil-kali-dalam-dan-gram-schmidt", "nilai-eigen-vektor-eigen-diagonalisasi"]
+estimasi_menit: 90
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Mengenali pola soal UAS Bab 6 sampai 11 dari kata kuncinya, lalu memilih resep yang tepat sebelum mulai menghitung.
+- Memakai uji subruang tiga syarat, termasuk cek vektor nol, tanpa melewatkan satu syarat pun.
+- Membaca rank, nullitas, dan ketiga basis ruang dari satu bentuk eselon, lalu mengeceknya dengan teorema rank–nullitas.
+- Menghitung kernel dan range transformasi linear serta menyimpulkan injektif atau surjektif dari dimensinya.
+- Menjalankan Gram–Schmidt dan proyeksi ortogonal dalam bentuk eksak, tanpa membulatkan ke desimal.
+- Menentukan nilai eigen, multiplisitas aljabar dan geometri, lalu memutuskan dapat atau tidaknya suatu matriks didiagonalisasi.
+
+## Prasyarat
+
+Halaman ini adalah simulasi, bukan materi baru: semua konsepnya sudah dibahas tuntas pada Bab 6 sampai 11. Bekal yang dipakai terus di sini: sepuluh aksioma ruang vektor dan uji subruang tiga syarat; kombinasi linier, span, bebas linier, basis, dimensi, dan koordinat; ruang baris, ruang kolom, ruang solusi, rank, dan nullitas; kernel dan range transformasi linear; hasil kali dalam, norma, ortogonalitas, dan Gram–Schmidt; serta nilai eigen, vektor eigen, dan diagonalisasi. Bila satu resep terasa asing, kembali dulu ke babnya, kerjakan contoh di sana, baru lanjutkan simulasi ini.
+
+## Gambaran dan intuisi
+
+UAS paruh kedua menguji satu gagasan besar yang muncul dalam enam wajah: **dimensi adalah hitungan yang tidak pernah berbohong**. Ruang vektor bertanya apakah suatu himpunan cukup tertutup untuk disebut ruang. Basis bertanya berapa vektor bebas yang benar-benar dibutuhkan untuk membangunnya. Rank dan nullitas membagi kolom matriks menjadi dua kubu yang jumlahnya selalu tetap. Kernel dan range membagi domain transformasi menjadi bagian yang hilang dan bagian yang muncul. Gram–Schmidt menata ulang basis menjadi basis yang saling tegak lurus. Nilai eigen mencari arah yang tidak diputar oleh matriks, hanya diskalakan.
+
+<BahasaGampang judul="Cara membaca soal UAS">
+
+Hampir semua soal UAS bisa dibaca sebagai pertanyaan dimensi yang menyamar. "Apakah himpunan ini subruang?" berarti cek tiga syarat, mulai dari vektor nol. "Berapa ranknya?" berarti hitung pivot. "Apakah transformasinya injektif?" berarti periksa apakah kernelnya hanya berisi vektor nol. "Dapatkah matriks ini didiagonalisasi?" berarti bandingkan multiplisitas geometri dan aljabar setiap nilai eigen. Kenali dulu pertanyaannya, baru hitung.
+
+</BahasaGampang>
+
+<CekPaham judul="Cek cepat sebelum mulai">
+
+Sebuah matriks $3\times 4$ mempunyai rank $2$. Tanpa menghitung apa pun lagi, berapa nullitasnya, dan berapa dimensi ruang kolomnya? Jawabannya: nullitas $= 4 - 2 = 2$ (banyak kolom dikurangi rank), dan dimensi ruang kolom sama dengan rank, yaitu $2$. Kalau dua jawaban itu terasa wajar bagimu, kamu siap masuk ke simulasi ini.
+
+</CekPaham>
+
+## Definisi formal
+
+<Definisi judul="Ruang lingkup simulasi UAS">
+
+Simulasi ini mencakup materi Bab 6 sampai 11, yaitu paruh kedua mata kuliah:
+
+1. **Ruang vektor dan subruang:** sepuluh aksioma, uji subruang tiga syarat (vektor nol anggota, tertutup terhadap penjumlahan, tertutup terhadap perkalian skalar), dan ruang solusi SPL homogen sebagai contoh subruang.
+2. **Kombinasi linier, span, dan basis:** membangun, bebas linier, basis, dimensi, dan koordinat vektor terhadap suatu basis.
+3. **Ruang terkait matriks:** ruang baris $\operatorname{Row}(A)$, ruang kolom $\operatorname{Col}(A)$, ruang solusi $\operatorname{Null}(A)$, rank, dan nullitas.
+4. **Transformasi linear:** kernel $\operatorname{Ker}(T)$, range $R(T)$, injektif, dan surjektif.
+5. **Ruang hasil kali dalam:** hasil kali dalam, norma, jarak, ortogonalitas, proyeksi ortogonal, dan proses Gram–Schmidt.
+6. **Nilai eigen dan diagonalisasi:** persamaan karakteristik $\det(A - \lambda I) = 0$, multiplisitas aljabar $m_a$, multiplisitas geometri $m_g$, ruang eigen, dan syarat diagonalisasi.
+
+Soal simulasi ditulis menyerupai pola UAS dan Kuis II: sebagian konseptual (memilih pernyataan yang benar), sebagian hitungan dengan jawaban bentuk eksak. Setiap soal hitungan pada halaman ini dapat dicek ulang dengan resep pada bagian berikutnya.
+
+</Definisi>
+
+Perhatikan pola penamaan yang dipakai dosen pada paruh kedua: kernel ditulis $\operatorname{Ker}(T)$ dan range ditulis $R(T)$. Keduanya adalah wajah transformasi linear dari ruang solusi dan ruang kolom: $\operatorname{Ker}(T) = \operatorname{Null}(A)$ dan $R(T) = \operatorname{Col}(A)$ untuk matriks standar $A$ dari $T$. Notasi OBE tetap $b_i$ target-first, transpos tetap $A^t$, dan bentuk eselon tetap EB/EBT dengan $1$ utama, sama seperti paruh pertama.
+
+## Rumus
+
+<Teorema judul="Rumus kunci UAS Bab 6 sampai 11">
+
+1. **Uji subruang.** Himpunan tak kosong $W$ adalah subruang jika dan hanya jika: (i) vektor nol anggota $W$; (ii) untuk setiap $\mathbf{u}, \mathbf{v} \in W$, $\mathbf{u} + \mathbf{v} \in W$; (iii) untuk setiap $\mathbf{u} \in W$ dan skalar $k$, $k\mathbf{u} \in W$. Gagal satu syarat saja berarti bukan subruang, dan syarat (i) adalah cek tercepat.
+2. **Basis dan dimensi.** Himpunan $\{\mathbf{v}_1, \ldots, \mathbf{v}_k\}$ adalah basis bila membangun ruangnya dan bebas linier. Dimensi adalah banyak vektor pada basis mana pun. Koordinat $\mathbf{v}$ terhadap basis $B$ adalah koefisien $c_i$ pada $\mathbf{v} = c_1\mathbf{b}_1 + \cdots + c_k\mathbf{b}_k$.
+3. **Rank–nullitas.** Untuk $A_{m\times n}$: $\operatorname{rank}(A) + \operatorname{nullitas}(A) = n$. Rank adalah banyak pivot, sama dengan $\dim \operatorname{Row}(A)$ dan $\dim \operatorname{Col}(A)$; nullitas adalah banyak peubah bebas, sama dengan $\dim \operatorname{Null}(A)$. Basis $\operatorname{Col}(A)$ diambil dari kolom **awal** pada posisi pivot.
+4. **Kernel dan range.** $\dim \operatorname{Ker}(T) + \dim R(T) = \dim V$ untuk $T : V \to W$. $T$ injektif jika dan hanya jika $\operatorname{Ker}(T) = \{\mathbf{0}\}$; $T$ surjektif jika dan hanya jika $R(T) = W$.
+5. **Proyeksi dan Gram–Schmidt.** Proyeksi $\mathbf{u}$ pada $\mathbf{v}$ adalah $\operatorname{Proj}_{\mathbf{v}} \mathbf{u} = \dfrac{\langle \mathbf{u}, \mathbf{v} \rangle}{\langle \mathbf{v}, \mathbf{v} \rangle} \mathbf{v}$. Gram–Schmidt membangun basis ortonormal dengan membuang komponen sejajar satu per satu: $\mathbf{w}_k = \mathbf{u}_k - \sum_{j<k} \langle \mathbf{u}_k, \mathbf{v}_j \rangle \mathbf{v}_j$, lalu $\mathbf{v}_k = \mathbf{w}_k / \|\mathbf{w}_k\|$.
+6. **Eigen dan diagonalisasi.** Nilai eigen adalah akar $\det(A - \lambda I) = 0$; ruang eigen $E_\lambda = \operatorname{Null}(A - \lambda I)$; $m_g(\lambda) = \dim E_\lambda \le m_a(\lambda)$. Matriks $A_{n\times n}$ dapat didiagonalisasi jika dan hanya jika $m_g(\lambda) = m_a(\lambda)$ untuk setiap nilai eigen, dan saat itu $A = PDP^{-1}$ sehingga $A^k = PD^kP^{-1}$.
+
+</Teorema>
+
+Bedah makna keenam rumus itu sebelum dipakai. Uji subruang sengaja dimulai dari vektor nol karena itulah syarat yang paling sering menggugurkan himpunan yang "terlihat linier", misalnya himpunan dengan ruas kanan tak nol. Rank–nullitas adalah hitungan pembagian: setiap kolom entah kolom pivot atau kolom bebas, jadi jumlahnya tidak bisa lain dari $n$. Rumus kernel–range adalah rank–nullitas yang sama, dibaca lewat transformasi: dimensi yang hilang ke kernel ditambah dimensi yang muncul di range selalu menghabiskan dimensi domain. Gram–Schmidt pada dasarnya adalah pengurangan proyeksi berulang: setiap vektor baru dibersihkan dari komponen yang sejajar vektor sebelumnya, lalu dinormalkan. Dan syarat diagonalisasi $m_g = m_a$ mengatakan hal yang sederhana: untuk setiap nilai eigen, kita membutuhkan vektor eigen bebas sebanyak kemunculannya pada polinomial karakteristik; kurang satu saja, basis vektor eigen tidak lengkap dan diagonalisasi gagal.
+
+<KapanDipakai judul="Sinyal kata kunci soal UAS">
+
+- Kata **"subruang"** berarti jalankan uji tiga syarat, mulai dari vektor nol.
+- Kata **"basis"** atau **"dimensi"** berarti periksa membangun dan bebas linier; untuk himpunan vektor di $\mathbb R^n$, determinan atau rank matriks kolomnya yang menentukan.
+- Kata **"rank"** berarti hitung pivot; kata **"nullitas"** berarti hitung peubah bebas; jumlahnya wajib $n$.
+- Kata **"kernel"** atau **"Ker"** berarti selesaikan $T(\mathbf{v}) = \mathbf{0}$; kata **"range"** atau **"R(T)"** berarti ambil span kolom matriks standarnya.
+- Kata **"injektif"** berarti periksa $\operatorname{Ker}(T) = \{\mathbf{0}\}$; kata **"surjektif"** berarti periksa $R(T) = W$.
+- Kata **"ortonormal"** atau **"Gram–Schmidt"** berarti buang komponen sejajar satu per satu dan normalkan; jawaban ditulis dalam bentuk eksak.
+- Kata **"dapat didiagonalisasi"** berarti bandingkan $m_g$ dan $m_a$ setiap nilai eigen; kata **"$A^k$"** berarti pakai $A^k = PD^kP^{-1}$.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+**Menyerang soal UAS Bab 6 sampai 11** (berlaku untuk semua tipe soal pada simulasi ini):
+
+1. **Langkah 1.** Kenali tipe soalnya dari kata kunci: subruang, basis/dimensi, rank/nullitas, kernel/range, injektif/surjektif, ortonormal/Gram–Schmidt, atau eigen/diagonalisasi.
+2. **Langkah 2.** Tulis resepnya sebelum menghitung. Soal subruang: tiga syarat. Soal basis: membangun dan bebas linier. Soal rank/nullitas: satu OBE sampai EBT. Soal kernel/range: matriks standar $A$, lalu $\operatorname{Ker}(T) = \operatorname{Null}(A)$ dan $R(T) = \operatorname{Col}(A)$. Soal Gram–Schmidt: buang komponen sejajar satu per satu. Soal diagonalisasi: polinomial karakteristik, lalu $m_g$ melawan $m_a$.
+3. **Langkah 3.** Hitung dengan satu operasi per baris. Untuk OBE, tulis operasinya dalam notasi $b_i$ target-first beserta matriks lengkap hasilnya; baris sumber tidak ikut berubah.
+4. **Langkah 4.** Cek dengan identitas dimensi yang sesuai: rank ditambah nullitas sama dengan banyak kolom; $\dim \operatorname{Ker}(T) + \dim R(T) = \dim V$; vektor hasil Gram–Schmidt saling tegak lurus dan berpanjang satu; jumlah nilai eigen sama dengan trace dan hasil kalinya sama dengan determinan.
+5. **Langkah 5.** Untuk soal pilihan ganda, uji setiap opsi pengecoh dengan satu kalimat alasan mengapa opsi itu salah. Opsi yang benar harus lolos semua cek pada Langkah 4.
+
+## Contoh soal
+
+<FokusUAS judul="Pola soal UAS Bab 6 sampai 11">
+
+Pola UAS paruh kedua berputar pada tiga gerakan yang sama: satu OBE yang dibaca beberapa kali (rank, nullitas, basis ruang, kernel, ruang eigen), satu uji syarat yang tidak boleh dilompati (subruang, bebas linier, injektif), dan satu perbandingan dimensi (rank–nullitas, kernel–range, $m_g$ melawan $m_a$). Tiga contoh berikut melatih ketiga gerakan itu: Contoh 1 membaca rank dan nullitas dari satu eselon, Contoh 2 menjalankan Gram–Schmidt sampai bentuk eksak, dan Contoh 3 memutuskan diagonalisasi dari perbandingan multiplisitas.
+</FokusUAS>
+
+### Rank dan nullitas dari satu bentuk eselon
+
+<Contoh id="ex-al-13-01-001" tingkat="mudah" hasil="2">
+
+Contoh ini melatih gerakan pertama: satu OBE, lalu rank dan nullitas dibaca dari pivot dan peubah bebas.
+
+**Diketahui.**
+
+$$
+A = \begin{bmatrix} 1 & 2 & 0 & 1 \\ 2 & 4 & 1 & 3 \\ 0 & 0 & 1 & 1 \end{bmatrix}.
+$$
+
+**Ditanya.** $\operatorname{rank}(A)$, $\operatorname{nullitas}(A)$, dan basis $\operatorname{Null}(A)$.
+
+**Jawab.** Matriksnya berukuran $3\times 4$, jadi rank ditambah nullitas harus sama dengan $4$. Reduksi $A$ ke bentuk eselon tereduksi.
+
+**Langkah 1.** Siapkan kelipatan baris sumber $(-2)b_1 = (-2, -4, 0, -2)$. Tambahkan pada baris target melalui $b_2 \leftarrow b_2 + (-2)b_1$. Hasil barisnya $(2, 4, 1, 3) + (-2, -4, 0, -2) = (0, 0, 1, 1)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & 2 & 0 & 1 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 1 & 1 \end{bmatrix}
+$$
+
+**Langkah 2.** Siapkan kelipatan baris sumber $(-1)b_2 = (0, 0, -1, -1)$. Tambahkan pada baris target melalui $b_3 \leftarrow b_3 + (-1)b_2$. Hasil barisnya $(0, 0, 1, 1) + (0, 0, -1, -1) = (0, 0, 0, 0)$. Baris sumber tetap memakai entri sebelum operasi.
+
+$$
+\begin{bmatrix} 1 & 2 & 0 & 1 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 0 \end{bmatrix}
+$$
+
+**Baca eselon.** Pivot berada pada kolom pertama dan ketiga; peubah bebasnya $x_2$ dan $x_4$. Banyak pivot adalah $2$, jadi $\operatorname{rank}(A) = 2$. Banyak peubah bebas adalah $2$, jadi nullitasnya $\boxed{2}$.
+
+**Basis ruang solusi.** Persamaan dari bentuk eselon untuk $Ax = 0$ adalah $x_1 + 2x_2 + x_4 = 0$ dan $x_3 + x_4 = 0$, jadi peubah terikatnya $x_1 = -2x_2 - x_4$ dan $x_3 = -x_4$. Beri $x_2 = 1, x_4 = 0$: diperoleh vektor arah $(-2, 1, 0, 0)$. Beri $x_2 = 0, x_4 = 1$: diperoleh vektor arah $(-1, 0, -1, 1)$. Jadi $\operatorname{Null}(A) = \operatorname{Span}\{(-2, 1, 0, 0), (-1, 0, -1, 1)\}$.
+
+**Cek.** Teorema rank–nullitas: $2 + 2 = 4 = n$, banyak kolom $A$. Periksa kedua vektor arah: $A(-2, 1, 0, 0) = (-2 + 2, -4 + 4, 0) = (0, 0, 0)$ dan $A(-1, 0, -1, 1) = (-1 + 1, -2 - 1 + 3, -1 + 1) = (0, 0, 0)$. Keduanya memang anggota ruang solusi.
+
+</Contoh>
+
+### Gram–Schmidt pada basis $\mathbb R^3$
+
+<Contoh id="ex-al-13-01-002" tingkat="sedang" hasil="-sqrt(3)/3,sqrt(3)/3,sqrt(3)/3">
+
+Contoh ini melatih gerakan ketiga pada ruang hasil kali dalam: setiap vektor baru dibersihkan dari komponen sejajar vektor sebelumnya, lalu dinormalkan, semuanya dalam bentuk eksak.
+
+**Diketahui.** Basis $\{\mathbf{u}_1 = (1, 1, 0), \mathbf{u}_2 = (1, 0, 1), \mathbf{u}_3 = (0, 1, 1)\}$ pada RHD Euclides di $\mathbb R^3$.
+
+**Ditanya.** Basis ortonormal dari basis itu dengan proses Gram–Schmidt.
+
+**Jawab.**
+
+**Langkah 1.** $\|\mathbf{u}_1\| = \sqrt{1 + 1 + 0} = \sqrt{2}$, jadi
+
+$$
+\mathbf{v}_1 = \frac{\mathbf{u}_1}{\|\mathbf{u}_1\|} = \left(\frac{\sqrt{2}}{2}, \frac{\sqrt{2}}{2}, 0\right).
+$$
+
+**Langkah 2.** Koefisien $\mathbf{u}_2$ terhadap $\mathbf{v}_1$ adalah $\langle \mathbf{u}_2, \mathbf{v}_1 \rangle = \frac{\sqrt{2}}{2} + 0 + 0 = \frac{1}{\sqrt{2}}$. Komponen sejajarnya adalah $\frac{1}{\sqrt{2}}\mathbf{v}_1 = \left(\frac12, \frac12, 0\right)$, sehingga sisanya
+
+$$
+\mathbf{w}_2 = \mathbf{u}_2 - \left(\frac12, \frac12, 0\right) = \left(\frac12, -\frac12, 1\right).
+$$
+
+Norma sisa itu adalah $\sqrt{\frac14 + \frac14 + 1} = \frac{\sqrt{6}}{2}$, sehingga
+
+$$
+\mathbf{v}_2 = \frac{\mathbf{w}_2}{\|\mathbf{w}_2\|} = \left(\frac{\sqrt{6}}{6}, -\frac{\sqrt{6}}{6}, \frac{\sqrt{6}}{3}\right).
+$$
+
+**Langkah 3.** Koefisien $\mathbf{u}_3$ terhadap $\mathbf{v}_1$ adalah $\langle \mathbf{u}_3, \mathbf{v}_1 \rangle = \frac{1}{\sqrt{2}}$ dengan komponen sejajar $\left(\frac12, \frac12, 0\right)$, dan terhadap $\mathbf{v}_2$ adalah $\langle \mathbf{u}_3, \mathbf{v}_2 \rangle = -\frac{\sqrt{6}}{6} + \frac{\sqrt{6}}{3} = \frac{\sqrt{6}}{6}$ dengan komponen sejajar $\frac{\sqrt{6}}{6}\mathbf{v}_2 = \left(\frac16, -\frac16, \frac13\right)$. Maka
+
+$$
+\mathbf{w}_3 = (0, 1, 1) - \left(\frac12, \frac12, 0\right) - \left(\frac16, -\frac16, \frac13\right) = \left(-\frac23, \frac23, \frac23\right).
+$$
+
+Norma sisa itu adalah $\sqrt{\frac49 + \frac49 + \frac49} = \frac{2}{\sqrt{3}}$, sehingga vektor ketiganya adalah
+
+$$
+\mathbf{v}_3 = \frac{\mathbf{w}_3}{\|\mathbf{w}_3\|} = \boxed{\left(-\frac{\sqrt{3}}{3}, \frac{\sqrt{3}}{3}, \frac{\sqrt{3}}{3}\right)}.
+$$
+
+**Cek.** Hasil kali dalam antar vektor hasil: $\langle \mathbf{v}_1, \mathbf{v}_2 \rangle = \frac{\sqrt{12}}{12} - \frac{\sqrt{12}}{12} + 0 = 0$, $\langle \mathbf{v}_1, \mathbf{v}_3 \rangle = -\frac{\sqrt{6}}{6} + \frac{\sqrt{6}}{6} + 0 = 0$, dan $\langle \mathbf{v}_2, \mathbf{v}_3 \rangle = -\frac{\sqrt{18}}{18} - \frac{\sqrt{18}}{18} + \frac{\sqrt{18}}{9} = 0$. Norma masing-masing: $\|\mathbf{v}_1\|^2 = \frac12 + \frac12 = 1$, $\|\mathbf{v}_2\|^2 = \frac{6}{36} + \frac{6}{36} + \frac{6}{9} = 1$, dan $\|\mathbf{v}_3\|^2 = \frac13 + \frac13 + \frac13 = 1$. Ketiganya saling tegak lurus dan berpanjang satu, jadi basisnya ortonormal.
+
+</Contoh>
+
+### Diagonalisasi: membandingkan $m_g$ dan $m_a$
+
+<Contoh id="ex-al-13-01-003" tingkat="ujian" hasil="1">
+
+Contoh ini melatih keputusan diagonalisasi: nilai eigen berulang tidak otomatis menggagalkan diagonalisasi; yang menentukan adalah perbandingan multiplisitas geometri dan aljabar.
+
+**Diketahui.**
+
+$$
+A = \begin{bmatrix} 2 & 1 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 3 \end{bmatrix}.
+$$
+
+**Ditanya.** Nilai eigen beserta $m_a$ dan $m_g$ masing-masing, dan apakah $A$ dapat didiagonalisasi.
+
+**Jawab.**
+
+**Langkah 1.** Bentuk polinomial karakteristiknya. Matriks $A - \lambda I$ adalah segitiga atas, jadi determinannya adalah hasil kali entri diagonalnya:
+
+$$
+\det(A - \lambda I) = (2 - \lambda)(2 - \lambda)(3 - \lambda) = (2 - \lambda)^2 (3 - \lambda).
+$$
+
+Nilai eigennya $\lambda = 2$ dengan $m_a = 2$ dan $\lambda = 3$ dengan $m_a = 1$. Cek cepat: jumlahnya $2 + 2 + 3 = 7$ sama dengan trace $2 + 2 + 3 = 7$, dan hasil kalinya $2 \cdot 2 \cdot 3 = 12$ sama dengan determinan $2 \cdot 2 \cdot 3 = 12$.
+
+**Langkah 2.** Ruang eigen untuk $\lambda = 2$ adalah $\operatorname{Null}(A - 2I)$ dengan
+
+$$
+A - 2I = \begin{bmatrix} 0 & 1 & 0 \\ 0 & 0 & 0 \\ 0 & 0 & 1 \end{bmatrix},
+$$
+
+yang sudah berbentuk eselon tereduksi dengan pivot pada kolom kedua dan ketiga. Persamaannya $x_2 = 0$ dan $x_3 = 0$, dengan $x_1$ bebas. Jadi $E_2 = \operatorname{Span}\{(1, 0, 0)\}$ dan $m_g(2) = \boxed{1}$.
+
+**Langkah 3.** Ruang eigen untuk $\lambda = 3$: $A - 3I = \begin{bmatrix} -1 & 1 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 0 \end{bmatrix}$ memberi persamaan $-x_1 + x_2 = 0$ dan $-x_2 = 0$, jadi $x_1 = x_2 = 0$ dengan $x_3$ bebas. Jadi $E_3 = \operatorname{Span}\{(0, 0, 1)\}$ dan $m_g(3) = 1$.
+
+**Kesimpulan.** Untuk $\lambda = 2$: $m_g = 1 < m_a = 2$. Karena multiplisitas geometri lebih kecil dari multiplisitas aljabar, vektor eigen bebas yang tersedia hanya $1 + 1 = 2$, kurang dari $3$ yang dibutuhkan untuk basis $\mathbb R^3$. Jadi $A$ **tidak** dapat didiagonalisasi.
+
+**Cek.** Periksa vektor eigennya: $A(1, 0, 0) = (2, 0, 0) = 2(1, 0, 0)$ dan $A(0, 0, 1) = (0, 0, 3) = 3(0, 0, 1)$. Keduanya benar, dan tidak ada vektor eigen bebas ketiga untuk $\lambda = 2$ karena persamaannya memaksa $x_2 = x_3 = 0$.
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum judul="Jebakan klasik UAS Bab 6 sampai 11">
+
+<Salah>Menyatakan suatu himpunan adalah subruang karena rumusnya terlihat linier, tanpa memeriksa vektor nol.</Salah>
+<Benar>Jalankan uji tiga syarat mulai dari vektor nol: himpunan $\{(x, y) : x + y = 1\}$ gagal seketika karena $(0, 0)$ tidak memenuhinya, sedangkan $\{(x, y) : x + y = 0\}$ lolos ketiga syarat.</Benar>
+
+<Salah>Mengambil basis ruang kolom dari kolom bentuk eselon.</Salah>
+<Benar>Basis $\operatorname{Col}(A)$ adalah kolom **awal** $A$ pada posisi pivot; bentuk eselon hanya menunjukkan posisinya, karena OBE mengubah ruang kolom.</Benar>
+
+<Salah>Mengira rank ditambah nullitas sama dengan banyak baris.</Salah>
+<Benar>Jumlah itu selalu $n$, banyak **kolom**, karena kolom terbagi menjadi kolom pivot dan kolom bebas; pada Contoh 1 jumlahnya $2 + 2 = 4$, bukan $3$.</Benar>
+
+<Salah>Menyimpulkan transformasi injektif karena range-nya berdimensi penuh di kodomain, atau sebaliknya.</Salah>
+<Benar>Injektif diperiksa lewat $\operatorname{Ker}(T) = \{\mathbf{0}\}$ dan surjektif lewat $R(T) = W$; keduanya hanya berimpit bila $\dim V = \dim W$, lewat $\dim \operatorname{Ker}(T) + \dim R(T) = \dim V$.</Benar>
+
+<Salah>Menormalkan vektor Gram–Schmidt sebelum mengurangkan komponen sejajarnya, atau membulatkan jawaban eksak menjadi desimal.</Salah>
+<Benar>Kurangkan dulu semua komponen sejajar terhadap vektor ortonormal sebelumnya, baru normalkan sisanya; jawaban seperti $\frac{\sqrt{6}}{6}$ ditulis dalam bentuk eksak, bukan $0{,}408$.</Benar>
+
+<Salah>Mengira nilai eigen berulang otomatis membuat matriks tidak dapat didiagonalisasi, atau membentuk $A - \lambda I$ dengan mengurangkan $\lambda$ dari semua entri.</Salah>
+<Benar>Yang menentukan adalah perbandingan $m_g$ dan $m_a$: nilai eigen berulang tetap boleh bila $m_g = m_a$. Dan $\lambda$ hanya dikurangkan dari entri diagonal, karena yang dikurangkan adalah $\lambda I$.</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+- Uji subruang punya tiga syarat: vektor nol anggota, tertutup terhadap penjumlahan, tertutup terhadap perkalian skalar. Cek vektor nol lebih dulu karena paling cepat menggugurkan.
+- Basis adalah himpunan yang membangun dan bebas linier; dimensi adalah banyak vektor pada basis mana pun; koordinat adalah koefisien kombinasi terhadap basis itu.
+- Satu OBE membaca tiga ruang: basis Row dari baris tak nol eselon, basis Col dari kolom **awal** pivot, basis Null dari peubah bebas. Rank ditambah nullitas selalu sama dengan banyak kolom.
+- Kernel adalah Null matriks standar dan range adalah Col-nya; $\dim \operatorname{Ker}(T) + \dim R(T) = \dim V$. Injektif berarti kernel hanya vektor nol; surjektif berarti range menghabiskan kodomain.
+- Gram–Schmidt membuang komponen sejajar satu per satu lalu menormalkan; jawaban ditulis dalam bentuk eksak dan dicek dengan hasil kali dalam antar vektor hasil.
+- Diagonalisasi diputuskan oleh $m_g = m_a$ untuk setiap nilai eigen; bila lolos, $A^k = PD^kP^{-1}$ menghitung pangkat besar tanpa perkalian berulang.
+
+## Latihan
+
+Kerjakan dua puluh soal simulasi berikut seperti ujian sungguhan: enam soal tingkat dasar, delapan soal tingkat menengah, dan enam soal setara ujian, mencakup ruang vektor dan subruang, basis dan dimensi, rank–nullitas, transformasi linear, hasil kali dalam dan Gram–Schmidt, serta nilai eigen dan diagonalisasi. Targetkan selesai dalam sembilan puluh menit, dan cek setiap jawaban hitunganmu dengan identitas dimensi sebelum melihat pembahasan.
+
+<Latihan bab="13-simulasi-uas" subbab="simulasi-uas" />

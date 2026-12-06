@@ -1,0 +1,267 @@
+---
+title: "Paket Simulasi UTS Aljabar Linier"
+description: "Latihan terpadu Bab 1–5 untuk menguji operasi matriks, determinan, SPL/OBE, Cramer, invers, dan vektor sebelum UTS."
+matkul: aljabar-linier
+bab: 12
+urutan: 1
+gratis: false
+ujian: pra-uts
+sumber:
+  - "docs/MASTER_PLAN_ALJABAR.md Bab 1–5"
+  - "Materi pertemuan 1 (1).pdf"
+  - "Materi pertemuan 2 & 3 (1).pdf"
+  - "Materi pertemuan 4 (1).pdf"
+  - "Materi pertemuan 6.pdf"
+prasyarat: ["perkalian-matriks-transpose-dan-ax", "ekspansi-kofaktor-dan-adjoin", "aturan-cramer", "invers-matriks", "hasil-kali-silang-garis-dan-bidang"]
+estimasi_menit: 90
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Mengenali bab asal sebuah soal UTS dari kata kunci dan bentuk matriks atau vektornya.
+- Memilih metode yang sah sebelum menghitung: operasi entri, determinan, OBE, Cramer, invers, atau rumus vektor.
+- Menjaga notasi dosen selama pengerjaan: OBE memakai $b_i$, transpose ditulis $A^t$, bentuk eselon disebut EB/EBT, dan vektor ditulis tebal seperti $\mathbf{v}$.
+- Memeriksa jawaban dengan cara kedua yang singkat, misalnya substitusi balik pada SPL atau $AA^{-1}=I$ pada invers.
+
+## Prasyarat
+
+Simulasi ini menggabungkan Bab 1–5. Kamu perlu sudah nyaman membaca entri $a_{ij}$, mengalikan matriks, memakai transpose $A^t$ dan trace, menghitung determinan dengan reduksi baris dan kofaktor, membawa SPL ke EB/EBT dengan OBE $b_i$, memakai Aturan Cramer, mencari invers $2 \times 2$, adjoin, dan $[A \mid I]$, serta menghitung norma, hasil kali titik, proyeksi, hasil kali silang, garis, dan bidang. Kalau satu topik masih terasa asing, kembali dulu ke subbabnya; simulasi ini dirancang untuk menguji gabungan, bukan untuk menggantikan penjelasan pertama.
+
+## Gambaran dan intuisi
+
+Bayangkan kertas UTS sebagai peta lima kota yang saling terhubung. Bab 1 adalah bahasa dasarnya: matriks, entri, operasi, transpose, trace, dan perkalian. Bab 2 memberi alat ukur bernama determinan. Bab 3 memakai OBE untuk menyelesaikan SPL dan membaca bentuk EB/EBT. Bab 4 memakai determinan dan OBE untuk membalik matriks. Bab 5 memindahkan gagasan yang sama ke vektor di $\mathbb{R}^2$ dan $\mathbb{R}^3$: panjang, sudut, proyeksi, hasil kali silang, garis, dan bidang.
+
+Kunci simulasi ini bukan menghafal semua rumus sebagai daftar lepas. Kuncinya adalah bertanya tiga hal sebelum menulis angka pertama. Pertama, objek apa yang diberikan: matriks, SPL, atau vektor? Kedua, syarat metode apa yang harus dipenuhi: ukuran cocok, determinan tidak nol, atau vektor penyebut tidak nol? Ketiga, pemeriksaan apa yang bisa membuktikan jawabanmu: substitusi, perkalian balik, atau hasil kali titik nol untuk ketegaklurusan?
+
+<BahasaGampang judul="Cara membaca soal UTS">
+
+Kalau soal memberi matriks dan meminta satu entri, jangan buru-buru menghitung seluruh matriks; tandai baris dan kolom yang diminta. Kalau soal memberi SPL, ubah dulu menjadi matriks diperbesar dan baca 1 utamanya. Kalau soal memberi vektor, tentukan apakah yang dicari panjang, sudut, bayangan proyeksi, arah tegak lurus, atau persamaan bidang. Nama metode biasanya muncul dari bentuk soal, bukan dari tebakan.
+
+</BahasaGampang>
+
+<CekPaham pertanyaan="Sebuah SPL persegi mempunyai det(A) = 0. Metode apa yang masih aman dipakai untuk menentukan jenis pemecahannya?" jawaban="OBE menuju EB/EBT. Cramer tidak dapat dipakai karena rumusnya membagi dengan det(A). OBE tetap dapat membedakan SPL yang tidak punya pemecahan dari SPL yang pemecahannya tak hingga banyak." judul="Cek paham: memilih metode" />
+
+## Definisi formal
+
+<Definisi judul="Ruang lingkup simulasi UTS">
+
+Paket Simulasi UTS adalah latihan terpadu untuk materi Bab 1–5: Pengantar Matriks, Determinan, SPL/OBE/Cramer, Invers Matriks, dan Vektor di Ruang 2 dan Ruang 3. Sebuah soal berada dalam ruang lingkup simulasi ini bila penyelesaiannya hanya memakai definisi, rumus, dan prosedur dari kelima bab itu, dengan notasi $b_i$ untuk OBE, $A^t$ untuk transpose, EB/EBT untuk bentuk eselon, dan vektor tebal untuk vektor di $\mathbb{R}^2$ dan $\mathbb{R}^3$.
+
+</Definisi>
+
+<KamusSimbol judul="Simbol yang sering muncul">
+
+- $a_{ij}$: entri matriks pada baris $i$ dan kolom $j$.
+- $A^t$: transpose matriks $A$, diperoleh dengan menukar baris dan kolom.
+- $\operatorname{tr}(A)$: trace matriks persegi $A$, yaitu jumlah entri diagonal utamanya.
+- $b_i$: baris ke-$i$ pada OBE; operasi ditulis target-first, misalnya $b_2 \leftarrow b_2 - 2b_1$.
+- EB dan EBT: Eselon Baris dan Eselon Baris Tereduksi; entri pertama tak nol pada baris tak nol disebut 1 utama.
+- $\mathbf{u} \cdot \mathbf{v}$: hasil kali titik dua vektor.
+- $\mathbf{u} \times \mathbf{v}$: hasil kali silang dua vektor di $\mathbb{R}^3$.
+
+</KamusSimbol>
+
+Definisi ruang lingkup ini penting karena soal simulasi sering mencampur dua bab dalam satu kalimat. Misalnya, soal invers memakai determinan dari Bab 2 dan OBE dari Bab 3. Soal bidang memakai hasil kali silang dari Bab 5.3 dan gagasan determinan untuk membaca komponen hasil kali silang. Kamu tidak perlu mencari rumus baru; kamu perlu merangkai rumus lama dalam urutan yang benar.
+
+## Rumus
+
+<Teorema judul="Peta rumus kunci UTS">
+
+Rumus-rumus berikut adalah alat yang paling sering dipakai pada Bab 1–5. Setiap rumus membawa syaratnya sendiri, jadi bacalah syaratnya sebelum memakai rumusnya.
+
+- Operasi matriks bekerja entri demi entri untuk penjumlahan, pengurangan, dan perkalian skalar. Perkalian $AB$ terdefinisi bila banyak kolom $A$ sama dengan banyak baris $B$, dan umumnya $AB \ne BA$.
+- Transpose membalik urutan perkalian: $(AB)^t = B^t A^t$. Trace hanya untuk matriks persegi: $\operatorname{tr}(A) = a_{11} + a_{22} + \cdots + a_{nn}$.
+- Determinan $2 \times 2$ adalah $\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc$. Menukar dua baris mengubah tanda determinan; mengalikan satu baris dengan $k$ mengalikan determinan dengan $k$; menambahkan kelipatan satu baris ke baris lain tidak mengubah determinan.
+- Ekspansi kofaktor memakai tanda $(-1)^{i+j}$: $C_{ij} = (-1)^{i+j}M_{ij}$, dan $\det(A)$ adalah jumlah $a_{ij}C_{ij}$ sepanjang satu baris atau satu kolom.
+- Aturan Cramer hanya untuk SPL persegi dengan $\det(A) \ne 0$: $x_j = \dfrac{\det(A_j)}{\det(A)}$, dengan $A_j$ diperoleh dari $A$ dengan mengganti kolom ke-$j$ oleh ruas kanan.
+- Invers $2 \times 2$ adalah $A^{-1} = \dfrac{1}{ad-bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$ bila $ad-bc \ne 0$. Untuk matriks persegi umum, $A^{-1} = \dfrac{1}{\det(A)}\mathrm{adj}(A)$ bila $\det(A) \ne 0$, dan metode $[A \mid I]$ mengubah $[A \mid I]$ menjadi $[I \mid A^{-1}]$ dengan OBE.
+- Untuk vektor, $\|\mathbf{v}\| = \sqrt{v_1^2 + v_2^2 + v_3^2}$, $\mathbf{u} \cdot \mathbf{v} = u_1v_1 + u_2v_2 + u_3v_3$, dan $\cos\theta = \dfrac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{u}\|\,\|\mathbf{v}\|}$ untuk vektor tak nol.
+- Proyeksi $\mathbf{u}$ pada $\mathbf{v}$ adalah $\operatorname{proj}_{\mathbf{v}}\mathbf{u} = \dfrac{\mathbf{u} \cdot \mathbf{v}}{\mathbf{v} \cdot \mathbf{v}}\mathbf{v}$ untuk $\mathbf{v} \ne \mathbf{0}$. Hasil kali silang $\mathbf{u} \times \mathbf{v}$ tegak lurus terhadap $\mathbf{u}$ dan $\mathbf{v}$.
+
+</Teorema>
+
+<Rumus judul="Rumus yang harus siap ditulis tanpa melihat catatan">
+
+$$
+(AB)^t = B^tA^t, \qquad x_j = \frac{\det(A_j)}{\det(A)}, \qquad A^{-1} = \frac{1}{\det(A)}\mathrm{adj}(A), \qquad \operatorname{proj}_{\mathbf{v}}\mathbf{u} = \frac{\mathbf{u} \cdot \mathbf{v}}{\mathbf{v} \cdot \mathbf{v}}\mathbf{v}.
+$$
+
+Dibaca dengan kata-kata: transpose perkalian membalik urutan; Cramer membagi determinan kolom yang diganti dengan determinan asal; invers adalah adjoin dibagi determinan; proyeksi mengambil komponen $\mathbf{u}$ searah $\mathbf{v}$ dengan membagi hasil kali titik oleh kuadrat panjang $\mathbf{v}$.
+
+</Rumus>
+
+<KapanDipakai judul="Sinyal metode dari bunyi soal">
+
+Bila soal menyebut entri $a_{ij}$, trace, atau transpose, mulai dari indeks dan diagonal. Bila soal menyebut determinan, periksa apakah reduksi baris atau kofaktor lebih hemat. Bila soal memberi SPL, susun matriks diperbesar dan gunakan OBE $b_i$; gunakan Cramer hanya bila sistem persegi dan determinannya tidak nol. Bila soal meminta invers, periksa $\det(A)$ lebih dulu. Bila soal memberi vektor, tentukan apakah hasil yang diminta berupa bilangan, sudut, vektor proyeksi, vektor tegak lurus, garis, atau bidang.
+
+</KapanDipakai>
+
+## Prosedur langkah demi langkah
+
+**Langkah 1.** Tandai objek dan targetnya. Lingkari apakah soal meminta entri, determinan, pemecahan SPL, invers, panjang, sudut, proyeksi, hasil kali silang, garis, atau bidang.
+
+**Langkah 2.** Periksa syarat metode. Untuk perkalian matriks, cocokkan ukuran. Untuk Cramer dan invers, hitung atau periksa $\det(A)$. Untuk proyeksi dan sudut, pastikan vektor penyebut tidak nol.
+
+**Langkah 3.** Tulis operasi dalam notasi dosen. OBE ditulis seperti $b_3 \leftarrow b_3 - 2b_1$, transpose ditulis $A^t$, dan bentuk eselon dibaca sebagai EB atau EBT dengan 1 utama.
+
+**Langkah 4.** Hitung satu operasi pada satu baris. Pada determinan, catat setiap tukar baris dan faktor baris. Pada SPL, tampilkan matriks setelah setiap OBE. Pada vektor, hitung komponen satu per satu.
+
+**Langkah 5.** Baca jawaban dari bentuk akhir. Pada EBT, baris $[0\ 0\ 1 \mid 3]$ dibaca sebagai peubah ketiga bernilai $3$. Pada invers, blok kanan $[I \mid A^{-1}]$ adalah inversnya. Pada bidang, koefisien $x$, $y$, dan $z$ adalah komponen vektor normal.
+
+**Langkah 6.** Periksa jawaban. Substitusikan pemecahan SPL ke persamaan asal, kalikan $AA^{-1}$ untuk invers, atau hitung hasil kali titik untuk memeriksa ketegaklurusan vektor.
+
+## Contoh soal
+
+### Operasi matriks satu entri
+
+<Contoh id="ex-al-12-01-001" tingkat="mudah" hasil="-6">
+
+**Diketahui.** Matriks $A=\begin{pmatrix} 2 & -1 \\ 0 & 3 \end{pmatrix}$ dan $B=\begin{pmatrix} 1 & 4 \\ -2 & 5 \end{pmatrix}$.
+
+**Ditanya.** Tentukan entri baris pertama kolom kedua dari $2A-B$.
+
+**Jawab.** Kerjakan perkalian skalar lebih dulu, karena $2A$ harus selesai sebelum pengurangan dilakukan.
+
+**Langkah 1.** Kalikan setiap entri $A$ dengan $2$:
+
+$$
+2A = \begin{pmatrix} 2 \cdot 2 & 2 \cdot (-1) \\ 2 \cdot 0 & 2 \cdot 3 \end{pmatrix} = \begin{pmatrix} 4 & -2 \\ 0 & 6 \end{pmatrix}.
+$$
+
+**Langkah 2.** Kurangkan $B$ dari $2A$ entri demi entri:
+
+$$
+2A-B = \begin{pmatrix} 4-1 & -2-4 \\ 0-(-2) & 6-5 \end{pmatrix} = \begin{pmatrix} 3 & -6 \\ 2 & 1 \end{pmatrix}.
+$$
+
+**Langkah 3.** Baca entri baris pertama kolom kedua dari matriks hasil: nilainya $-6$.
+
+Jadi jawabannya adalah $\boxed{-6}$.
+
+**Cek.** Hitung entri yang sama tanpa matriks antara: $2a_{12}-b_{12} = 2 \cdot (-1) - 4 = -6$. Hasilnya sama.
+
+</Contoh>
+
+### Determinan dengan ekspansi kofaktor
+
+<Contoh id="ex-al-12-01-002" tingkat="sedang" hasil="22">
+
+**Diketahui.** Matriks $A=\begin{pmatrix} 1 & 2 & 3 \\ 0 & 4 & 5 \\ 1 & 0 & 6 \end{pmatrix}$.
+
+**Ditanya.** Tentukan $\det(A)$ dengan ekspansi kofaktor sepanjang baris pertama.
+
+**Jawab.** Baris pertama dipilih karena ekspansi sepanjang baris itu hanya membutuhkan tiga minor $2 \times 2$ yang mudah dibaca.
+
+**Langkah 1.** Tulis tanda kofaktor baris pertama: $+$, $-$, $+$. Jadi
+
+$$
+\det(A) = 1 \cdot M_{11} - 2 \cdot M_{12} + 3 \cdot M_{13}.
+$$
+
+**Langkah 2.** Hitung minor $M_{11}$ dengan menghapus baris pertama dan kolom pertama:
+
+$$
+M_{11} = \det\begin{pmatrix} 4 & 5 \\ 0 & 6 \end{pmatrix} = 4 \cdot 6 - 5 \cdot 0 = 24.
+$$
+
+**Langkah 3.** Hitung minor $M_{12}$ dengan menghapus baris pertama dan kolom kedua:
+
+$$
+M_{12} = \det\begin{pmatrix} 0 & 5 \\ 1 & 6 \end{pmatrix} = 0 \cdot 6 - 5 \cdot 1 = -5.
+$$
+
+**Langkah 4.** Hitung minor $M_{13}$ dengan menghapus baris pertama dan kolom ketiga:
+
+$$
+M_{13} = \det\begin{pmatrix} 0 & 4 \\ 1 & 0 \end{pmatrix} = 0 \cdot 0 - 4 \cdot 1 = -4.
+$$
+
+**Langkah 5.** Gabungkan ketiga suku dengan tanda kofaktornya:
+
+$$
+\det(A) = 1 \cdot 24 - 2 \cdot (-5) + 3 \cdot (-4) = 24 + 10 - 12 = 22.
+$$
+
+Jadi jawabannya adalah $\boxed{22}$.
+
+**Cek.** Tanda suku kedua adalah $-2 \cdot (-5) = 10$, bukan $-10$. Kesalahan tanda pada $C_{12}$ adalah jebakan utama ekspansi kofaktor.
+
+</Contoh>
+
+### Hasil kali silang setara ujian
+
+<Contoh id="ex-al-12-01-003" tingkat="ujian" hasil="5,-5,-5">
+
+**Diketahui.** Vektor $\mathbf{u}=(1,2,-1)$ dan $\mathbf{v}=(2,-1,3)$ di $\mathbb{R}^3$.
+
+**Ditanya.** Tentukan $\mathbf{u} \times \mathbf{v}$.
+
+**Jawab.** Hasil kali silang dihitung komponen demi komponen. Komponen kedua memakai tanda negatif di depan determinan $2 \times 2$ yang bersesuaian.
+
+**Langkah 1.** Hitung komponen pertama dari pasangan komponen kedua dan ketiga:
+
+$$
+(\mathbf{u} \times \mathbf{v})_1 = u_2v_3 - u_3v_2 = 2 \cdot 3 - (-1) \cdot (-1) = 6 - 1 = 5.
+$$
+
+**Langkah 2.** Hitung komponen kedua dengan tanda negatif di depan:
+
+$$
+(\mathbf{u} \times \mathbf{v})_2 = -(u_1v_3 - u_3v_1) = -(1 \cdot 3 - (-1) \cdot 2) = -(3 + 2) = -5.
+$$
+
+**Langkah 3.** Hitung komponen ketiga dari pasangan komponen pertama dan kedua:
+
+$$
+(\mathbf{u} \times \mathbf{v})_3 = u_1v_2 - u_2v_1 = 1 \cdot (-1) - 2 \cdot 2 = -1 - 4 = -5.
+$$
+
+Jadi jawabannya adalah $\boxed{(5,-5,-5)}$.
+
+**Cek.** Hasil kali silang harus tegak lurus terhadap kedua vektor asal. Periksa terhadap $\mathbf{u}$: $(5,-5,-5) \cdot (1,2,-1) = 5 - 10 + 5 = 0$. Periksa terhadap $\mathbf{v}$: $(5,-5,-5) \cdot (2,-1,3) = 10 + 5 - 15 = 0$. Kedua pemeriksaan memberi nol, jadi arahnya benar.
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum judul="Jebakan klasik simulasi UTS">
+
+<Salah>Mengira $AB = BA$ untuk matriks persegi.</Salah>
+<Benar>Perkalian matriks umumnya tidak komutatif. Urutan faktor harus dipertahankan, dan transpose perkalian juga membalik urutan: $(AB)^t = B^tA^t$.</Benar>
+
+<Salah>Menukar dua baris saat menghitung determinan tanpa mengubah tanda hasil akhir.</Salah>
+<Benar>Satu pertukaran baris mengalikan determinan dengan $-1$. Catat setiap pertukaran, dan catat juga faktor bila satu baris dikalikan bilangan.</Benar>
+
+<Salah>Menulis operasi OBE dengan baris sumber sebagai target, misalnya mengubah $b_1$ padahal yang ingin dinolkan adalah entri pada $b_2$.</Salah>
+<Benar>Notasi dosen bersifat target-first: $b_2 \leftarrow b_2 - 2b_1$ berarti baris kedua diganti, sedangkan baris pertama tetap menjadi sumber.</Benar>
+
+<Salah>Memakai Cramer atau rumus invers sebelum memeriksa determinan.</Salah>
+<Benar>Cramer dan invers membutuhkan $\det(A) \ne 0$. Bila determinannya nol, kembali ke OBE untuk membaca jenis pemecahan SPL, dan nyatakan matriks tidak punya invers.</Benar>
+
+<Salah>Pada adjoin, memakai matriks kofaktor apa adanya tanpa mentranspos.</Salah>
+<Benar>Adjoin adalah transpose matriks kofaktor. Entri $(i,j)$ dari $\mathrm{adj}(A)$ adalah $C_{ji}$, bukan $C_{ij}$.</Benar>
+
+<Salah>Pada hasil kali silang, melupakan tanda negatif pada komponen kedua.</Salah>
+<Benar>Komponen kedua adalah $-(u_1v_3-u_3v_1)$. Periksa hasil akhirnya dengan hasil kali titik terhadap $\mathbf{u}$ dan $\mathbf{v}$; keduanya harus nol.</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+<Ringkasan judul="Ringkas sebelum masuk ruang ujian">
+
+- Bab 1: baca indeks $a_{ij}$ dengan urutan baris lalu kolom; perkalian matriks tidak komutatif; $(AB)^t=B^tA^t$; trace adalah jumlah diagonal utama.
+- Bab 2: tukar baris mengubah tanda determinan; faktor baris ikut mengalikan determinan; kofaktor memakai tanda $(-1)^{i+j}$.
+- Bab 3: OBE memakai $b_i$ target-first; EB membaca 1 utama turun ke kanan; EBT membuat kolom 1 utama bersih; Cramer hanya untuk SPL persegi dengan $\det(A) \ne 0$.
+- Bab 4: invers ada tepat bila determinan tidak nol; rumus $2 \times 2$ menukar diagonal dan mengubah tanda luar diagonal; adjoin adalah transpose kofaktor; $[A \mid I]$ menjadi $[I \mid A^{-1}]$.
+- Bab 5: norma adalah akar jumlah kuadrat komponen; hasil kali titik nol berarti tegak lurus; proyeksi membagi oleh $\mathbf{v} \cdot \mathbf{v}$; hasil kali silang tegak lurus terhadap kedua vektor asal; koefisien bidang adalah vektor normal.
+
+</Ringkasan>
+
+## Latihan
+
+Kerjakan 20 soal berikut sebagai satu paket simulasi. Kerjakan tanpa membuka pembahasan lebih dulu, lalu periksa setiap jawaban dengan substitusi, perkalian balik, atau hasil kali titik sesuai jenis soalnya.
+
+<Latihan bab="12-simulasi-uts" subbab="simulasi-uts" />

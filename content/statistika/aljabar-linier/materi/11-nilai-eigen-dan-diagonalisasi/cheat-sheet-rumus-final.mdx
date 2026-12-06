@@ -1,0 +1,474 @@
+---
+title: "Cheat Sheet Rumus Final Aljabar Linier"
+description: "Peta cepat rumus, prosedur, dan jebakan ujian Aljabar Linier untuk Bab 1–11 dalam satu halaman baca cepat sebelum UTS dan UAS."
+matkul: aljabar-linier
+bab: 11
+urutan: 2
+gratis: false
+ujian: uas
+sumber:
+  - "docs/MASTER_PLAN_ALJABAR.md (kurikulum final 11 bab)"
+  - "Slide P1, P2&3, P4, dan P6 (Dianne Amor Kusuma)"
+  - "Slide P7, P9, P11, P12, dan P15 (Anita Triska)"
+  - "UAS ALIN 2025 (BU ANIT).jpg dan Kuis II ALIN 2025"
+prasyarat: ["operasi-matriks-dan-sifat", "perkalian-matriks-transpose-dan-ax", "determinan-dan-matriks-koefisien", "persamaan-linear-spl-dan-obe", "aturan-cramer", "invers-matriks", "hasil-kali-titik-dan-proyeksi", "hasil-kali-silang-garis-dan-bidang", "ruang-vektor-dan-aksioma", "subruang-vektor", "basis-dan-dimensi", "ruang-baris-kolom-dan-solusi", "transformasi-linear-kernel-range", "hasil-kali-dalam-dan-gram-schmidt", "nilai-eigen-vektor-eigen-diagonalisasi"]
+estimasi_menit: 20
+---
+
+## Tujuan belajar
+
+Setelah halaman ini kamu bisa:
+
+- Memilih jalur hitung yang benar dalam waktu singkat: operasi matriks, determinan, OBE, Cramer, invers, vektor, subruang, basis, transformasi linear, Gram–Schmidt, atau diagonalisasi.
+- Menulis rumus kunci Bab 1–11 tanpa membuka halaman babnya satu per satu, lengkap dengan syarat berlakunya.
+- Menghindari jebakan yang paling sering menggugurkan jawaban: urutan perkalian matriks, tanda determinan saat tukar baris, posisi target $b_i$, vektor nol pada uji subruang, dan pembentukan $A - \lambda I$.
+- Memeriksa jawaban dengan cek cepat yang sesuai: substitusi balik, $AA^{-1} = I$, $AP = PD$, trace, determinan, rank, dan ortogonalitas.
+
+## Prasyarat
+
+Halaman ini adalah peta pengulangan, bukan pengganti bab asalnya. Bekal minimumnya: entri matriks $a_{ij}$ dibaca baris dulu lalu kolom; perkalian matriks $AB$ hanya terdefinisi bila banyak kolom $A$ sama dengan banyak baris $B$; OBE memakai notasi $b_i$ target-first; transpose ditulis $A^t$; vektor ditulis tebal, misalnya $\mathbf{u}$ dan $\mathbf{v}$; bentuk eselon disebut EB dan bentuk eselon tereduksi disebut EBT, dengan “1 utama” sebagai entri pemimpin baris tak nol. Bila satu bekal itu masih goyah, buka subbab asalnya dulu, lalu kembali ke peta ini untuk mengikat semuanya.
+
+## Gambaran dan intuisi
+
+Bayangkan pagi ujian: soal tidak datang berurutan menurut bab. Satu soal meminta determinan, soal berikutnya meminta basis ruang eigen, lalu soal lain menanyakan apakah suatu himpunan adalah subruang. Yang kamu butuhkan bukan hafalan lepas, melainkan peta keputusan. Paruh 1 (Bab 1–5) adalah dunia hitung konkret: matriks, determinan, SPL, invers, dan vektor di $\mathbb R^2$ serta $\mathbb R^3$. Paruh 2 (Bab 6–11) adalah dunia struktur: ruang vektor, basis, ruang terkait matriks, transformasi linear, hasil kali dalam, dan eigen. Jembatan keduanya selalu sama: OBE mengubah soal menjadi bentuk eselon, determinan memberi tahu apakah sistem persegi punya pemecahan tunggal, rank menghitung banyak arah bebas, dan vektor eigen menunjukkan arah yang tidak diputar oleh matriks.
+
+<BahasaGampang judul="Cara membaca cheat sheet ini">
+
+Baca halaman ini seperti membaca rambu jalan. Pertama kenali jenis soalnya dari kata kuncinya. Kedua periksa syaratnya: ukuran matriks, $\det(A) \ne 0$, vektor tak nol, atau ruangnya tertutup. Ketiga pilih rumus yang syaratnya terpenuhi. Keempat hitung dengan langkah yang terlihat. Kelima cek jawabanmu dengan satu pengujian pendek. Urutan itu lebih penting daripada menghafal semua rumus sekaligus, karena sebagian besar kesalahan ujian lahir dari memakai rumus yang benar pada soal yang syaratnya tidak terpenuhi.
+
+</BahasaGampang>
+
+## Definisi formal
+
+<Definisi judul="Istilah inti yang dipakai di seluruh cheat sheet">
+
+- **Matriks dan ukuran.** Matriks $A_{m \times n}$ mempunyai $m$ baris dan $n$ kolom; entri baris ke-$i$ kolom ke-$j$ ditulis $a_{ij}$. Dua matriks sama bila ukurannya sama dan semua entri yang bersesuaian sama.
+- **Trace.** Untuk matriks persegi $A_{n \times n}$, $\operatorname{tr}(A) = a_{11} + a_{22} + \cdots + a_{nn}$, yaitu jumlah entri diagonal utama.
+- **SPL dan OBE.** Sistem persamaan linear ditulis $A\mathbf{x} = \mathbf{b}$. OBE memakai $b_i$ untuk baris ke-$i$; pada $b_i \leftarrow b_i + c b_j$, baris target adalah $b_i$ dan baris sumber $b_j$ tidak berubah.
+- **EB dan EBT.** EB adalah bentuk eselon baris: baris nol di bawah, 1 utama bergerak ke kanan, dan entri di bawah 1 utama nol. EBT menambahkan syarat bahwa setiap 1 utama adalah satu-satunya entri tak nol pada kolomnya.
+- **Ruang vektor dan subruang.** Ruang vektor adalah himpunan dengan penjumlahan dan perkalian skalar yang memenuhi 10 aksioma pada bagian Rumus. Subruang adalah himpunan tak kosong di dalam ruang vektor yang tertutup terhadap penjumlahan dan perkalian skalar.
+- **Basis dan dimensi.** Basis adalah himpunan yang bebas linier dan membangun ruangnya; dimensi adalah banyak vektor pada basis.
+- **Transformasi linear.** Pemetaan $T$ linear bila $T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})$ dan $T(c\mathbf{u}) = cT(\mathbf{u})$ untuk semua vektor dan skalar yang sesuai.
+- **Hasil kali dalam.** Hasil kali dalam $\langle \mathbf{u}, \mathbf{v} \rangle$ adalah operasi yang simetris, linier, dan positif definit; normanya $\|\mathbf{u}\| = \sqrt{\langle \mathbf{u}, \mathbf{u} \rangle}$.
+- **Nilai eigen.** Skalar $\lambda$ adalah nilai eigen dari $A$ bila ada vektor tak nol $\mathbf{v}$ dengan $A\mathbf{v} = \lambda \mathbf{v}$; $\mathbf{v}$ disebut vektor eigen yang bersesuaian.
+
+</Definisi>
+
+## Rumus
+
+### Paruh 1 — Pra-UTS Bab 1–5
+
+<Rumus judul="17 aturan hitung matriks a–q">
+
+Untuk matriks berukuran sama pada penjumlahan/pengurangan, matriks yang hasil kalinya terdefinisi pada perkalian, skalar $a,b$, dan matriks nol $0$ seukuran konteksnya:
+
+a) $A + B = B + A$.
+
+b) $A + (B + C) = (A + B) + C$.
+
+c) $A(BC) = (AB)C$.
+
+d) $A(B + C) = AB + AC$.
+
+e) $(B + C)A = BA + CA$.
+
+f) $A(B - C) = AB - AC$.
+
+g) $(B - C)A = BA - CA$.
+
+h) $a(B + C) = aB + aC$.
+
+i) $a(B - C) = aB - aC$.
+
+j) $(a + b)C = aC + bC$.
+
+k) $(a - b)C = aC - bC$.
+
+l) $(ab)C = a(bC)$.
+
+m) $a(BC) = (aB)C = B(aC)$.
+
+n) $A + 0 = 0 + A = A$.
+
+o) $A - A = 0$.
+
+p) $0 - A = -A$.
+
+q) $A0 = 0$ dan $0A = 0$.
+
+Baca aturan itu sebagai pagar pengaman: penjumlahan komutatif, perkalian matriks asosiatif dan distributif, tetapi perkalian matriks tidak komutatif. Jadi $AB$ dan $BA$ adalah dua hitungan berbeda; keduanya bahkan bisa berbeda ukuran hasil atau salah satunya tidak terdefinisi.
+
+</Rumus>
+
+<Rumus judul="Trace, transpose, dan perkalian matriks">
+
+$$
+\operatorname{tr}(A) = \sum_{i=1}^{n} a_{ii}, \qquad \operatorname{tr}(A + B) = \operatorname{tr}(A) + \operatorname{tr}(B), \qquad \operatorname{tr}(cA) = c\operatorname{tr}(A).
+$$
+
+$$
+(A^t)_{ij} = a_{ji}, \qquad (A^t)^t = A, \qquad (A + B)^t = A^t + B^t, \qquad (AB)^t = B^t A^t.
+$$
+
+Bila $A$ berukuran $m \times n$ dan $B$ berukuran $n \times p$, maka $AB$ berukuran $m \times p$ dengan
+
+$$
+(AB)_{ij} = \sum_{k=1}^{n} a_{ik} b_{kj}.
+$$
+
+Untuk vektor kolom $\mathbf{x}$, entri ke-$i$ dari $A\mathbf{x}$ adalah hasil kali titik baris ke-$i$ dari $A$ dengan $\mathbf{x}$. Cek cepat eigen memakai $\operatorname{tr}(A)$ sebagai jumlah nilai eigen dan $\det(A)$ sebagai hasil kali nilai eigen, keduanya dihitung dengan multiplisitas.
+
+</Rumus>
+
+<Rumus judul="Determinan dan reduksi baris">
+
+$$
+\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = ad - bc.
+$$
+
+Determinan matriks segitiga adalah hasil kali entri diagonalnya. Sifat yang paling sering dipakai:
+
+$$
+\det(A^t) = \det(A), \qquad \det(AB) = \det(A)\det(B), \qquad \det(cA) = c^n \det(A) \text{ untuk } A_{n \times n}.
+$$
+
+$$
+A^{-1} \text{ ada } \Longleftrightarrow \det(A) \ne 0, \qquad \det(A^{-1}) = \frac{1}{\det(A)}.
+$$
+
+Efek OBE pada determinan: menukar dua baris membalik tanda determinan; mengalikan satu baris dengan $k$ mengalikan determinan dengan $k$; menambahkan kelipatan satu baris ke baris lain tidak mengubah determinan. Baris nol, dua baris sama, atau dua baris sebanding membuat determinan nol. Kofaktor adalah $C_{ij} = (-1)^{i+j} M_{ij}$, dengan $M_{ij}$ determinan minor setelah baris $i$ dan kolom $j$ dicoret; ekspansi sepanjang baris $i$ adalah $\det(A) = \sum_j a_{ij} C_{ij}$.
+
+</Rumus>
+
+<Rumus judul="OBE, EB/EBT, SPL, dan Aturan Cramer">
+
+Tiga OBE yang sah, dengan $b_i$ sebagai baris target:
+
+$$
+b_i \leftrightarrow b_j, \qquad b_i \leftarrow c b_i \ (c \ne 0), \qquad b_i \leftarrow b_i + c b_j.
+$$
+
+Pada operasi ketiga, $b_j$ adalah baris sumber dan tetap seperti semula; hanya $b_i$ yang diganti. Baca hasil OBE pada matriks diperbesar $[A \mid \mathbf{b}]$: baris $[0\ \cdots\ 0 \mid c]$ dengan $c \ne 0$ berarti tidak ada pemecahan; baris $[0\ \cdots\ 0 \mid 0]$ berarti persamaan bergantung; peubah bebas berarti pemecahan tak hingga banyak; pivot pada setiap peubah berarti pemecahan tunggal.
+
+Untuk SPL persegi $A\mathbf{x} = \mathbf{b}$ dengan $\det(A) \ne 0$, Aturan Cramer memberi
+
+$$
+x_j = \frac{\det(A_j)}{\det(A)},
+$$
+
+dengan $A_j$ diperoleh dari $A$ dengan mengganti **kolom** ke-$j$ oleh $\mathbf{b}$. Bila $\det(A) = 0$, Cramer berhenti; jenis pemecahannya diputuskan oleh OBE.
+
+</Rumus>
+
+<Rumus judul="Invers matriks">
+
+Untuk matriks $2 \times 2$ dengan $ad - bc \ne 0$:
+
+$$
+\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}.
+$$
+
+Untuk matriks persegi umum, adjoin adalah transpose matriks kofaktor, $\operatorname{adj}(A) = [C_{ij}]^t$, dan berlaku
+
+$$
+A \operatorname{adj}(A) = \det(A) I, \qquad A^{-1} = \frac{1}{\det(A)} \operatorname{adj}(A) \quad (\det(A) \ne 0).
+$$
+
+Metode OBE memakai matriks diperbesar $[A \mid I]$ lalu OBE sampai $[I \mid A^{-1}]$. Cek wajibnya adalah $AA^{-1} = I$ dan $A^{-1}A = I$.
+
+</Rumus>
+
+<Rumus judul="Vektor di R2 dan R3: norma, titik, proyeksi, silang, garis, bidang">
+
+Untuk $\mathbf{u} = (u_1, u_2, u_3)$ dan $\mathbf{v} = (v_1, v_2, v_3)$ di $\mathbb R^3$ (buang komponen ketiga untuk $\mathbb R^2$):
+
+$$
+\|\mathbf{u}\| = \sqrt{u_1^2 + u_2^2 + u_3^2}, \qquad d(\mathbf{u}, \mathbf{v}) = \|\mathbf{u} - \mathbf{v}\|.
+$$
+
+$$
+\mathbf{u} \cdot \mathbf{v} = u_1v_1 + u_2v_2 + u_3v_3 = \|\mathbf{u}\|\,\|\mathbf{v}\| \cos\theta.
+$$
+
+Dua vektor tegak lurus bila $\mathbf{u} \cdot \mathbf{v} = 0$. Proyeksi $\mathbf{u}$ pada $\mathbf{v}$ dan komponen skalarnya adalah
+
+$$
+\operatorname{proj}_{\mathbf{v}} \mathbf{u} = \frac{\mathbf{u} \cdot \mathbf{v}}{\mathbf{v} \cdot \mathbf{v}} \mathbf{v}, \qquad \text{komponen skalar} = \frac{\mathbf{u} \cdot \mathbf{v}}{\|\mathbf{v}\|}.
+$$
+
+Hasil kali silang di $\mathbb R^3$ adalah
+
+$$
+\mathbf{u} \times \mathbf{v} = \begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ u_1 & u_2 & u_3 \\ v_1 & v_2 & v_3 \end{vmatrix}, \qquad \|\mathbf{u} \times \mathbf{v}\| = \|\mathbf{u}\|\,\|\mathbf{v}\| \sin\theta.
+$$
+
+Vektor $\mathbf{u} \times \mathbf{v}$ tegak lurus pada $\mathbf{u}$ dan $\mathbf{v}$, dan normanya adalah luas jajar genjang yang dibangun keduanya. Garis melalui titik $\mathbf{r}_0$ berarah $\mathbf{d}$ ditulis $\mathbf{r} = \mathbf{r}_0 + t\mathbf{d}$. Bidang bernormal $\mathbf{n} = (a, b, c)$ melalui $\mathbf{r}_0$ ditulis $\mathbf{n} \cdot (\mathbf{r} - \mathbf{r}_0) = 0$, atau $ax + by + cz + d = 0$. Jarak titik $(x_0, y_0, z_0)$ ke bidang itu adalah $\frac{|ax_0 + by_0 + cz_0 + d|}{\sqrt{a^2 + b^2 + c^2}}$.
+
+</Rumus>
+
+### Paruh 2 — Fokus UAS Bab 6–11
+
+<Rumus judul="Sepuluh aksioma ruang vektor dan uji subruang">
+
+Untuk semua $\mathbf{u}, \mathbf{v}, \mathbf{w}$ di ruang vektor $V$ dan skalar $c, d$: (1) $\mathbf{u} + \mathbf{v} \in V$; (2) $\mathbf{u} + \mathbf{v} = \mathbf{v} + \mathbf{u}$; (3) $\mathbf{u} + (\mathbf{v} + \mathbf{w}) = (\mathbf{u} + \mathbf{v}) + \mathbf{w}$; (4) ada $\mathbf{0}$ dengan $\mathbf{u} + \mathbf{0} = \mathbf{u}$; (5) ada $-\mathbf{u}$ dengan $\mathbf{u} + (-\mathbf{u}) = \mathbf{0}$; (6) $c\mathbf{u} \in V$; (7) $c(\mathbf{u} + \mathbf{v}) = c\mathbf{u} + c\mathbf{v}$; (8) $(c + d)\mathbf{u} = c\mathbf{u} + d\mathbf{u}$; (9) $c(d\mathbf{u}) = (cd)\mathbf{u}$; (10) $1\mathbf{u} = \mathbf{u}$.
+
+Uji subruang cukup tiga syarat: $\mathbf{0} \in W$; bila $\mathbf{u}, \mathbf{v} \in W$ maka $\mathbf{u} + \mathbf{v} \in W$; bila $\mathbf{u} \in W$ dan $c$ skalar maka $c\mathbf{u} \in W$. Bentuk ringkasnya: $\mathbf{0} \in W$ dan $\alpha \mathbf{u} + \beta \mathbf{v} \in W$ untuk semua $\mathbf{u}, \mathbf{v} \in W$ dan skalar $\alpha, \beta$. Himpunan pemecahan SPL homogen $A\mathbf{x} = \mathbf{0}$ selalu subruang karena memuat $\mathbf{0}$ dan tertutup terhadap kombinasi linier.
+
+</Rumus>
+
+<Rumus judul="Kombinasi linier, span, bebas linier, basis, dan dimensi">
+
+Kombinasi linier dari $\mathbf{v}_1, \ldots, \mathbf{v}_k$ adalah $c_1\mathbf{v}_1 + \cdots + c_k\mathbf{v}_k$. Span adalah himpunan semua kombinasi liniernya:
+
+$$
+\operatorname{span}\{\mathbf{v}_1, \ldots, \mathbf{v}_k\} = \{c_1\mathbf{v}_1 + \cdots + c_k\mathbf{v}_k : c_i \in \mathbb R\}.
+$$
+
+Himpunan bebas linier bila $c_1\mathbf{v}_1 + \cdots + c_k\mathbf{v}_k = \mathbf{0}$ memaksa $c_1 = \cdots = c_k = 0$. Basis adalah himpunan bebas linier yang membangun ruangnya; dimensi adalah banyak vektor pada basis. Di $\mathbb R^n$, $n$ vektor bebas linier otomatis basis, dan $n$ vektor yang membangun $\mathbb R^n$ juga otomatis basis. Untuk menguji, susun vektor sebagai kolom matriks lalu baca pivotnya: pivot pada setiap kolom berarti bebas linier.
+
+</Rumus>
+
+<Rumus judul="Ruang baris, ruang kolom, ruang nol, rank, dan nullitas">
+
+Untuk $A_{m \times n}$:
+
+$$
+\operatorname{Row}(A) = \operatorname{span}\{\text{baris-baris } A\} \subseteq \mathbb R^n, \qquad \operatorname{Col}(A) = \operatorname{span}\{\text{kolom-kolom } A\} \subseteq \mathbb R^m.
+$$
+
+$$
+\operatorname{Null}(A) = \{\mathbf{x} \in \mathbb R^n : A\mathbf{x} = \mathbf{0}\}.
+$$
+
+Rank adalah banyak pivot, sama dengan $\dim \operatorname{Row}(A) = \dim \operatorname{Col}(A)$. Nullitas adalah $\dim \operatorname{Null}(A)$. Teorema Rank–Nullitas:
+
+$$
+\operatorname{rank}(A) + \operatorname{nullitas}(A) = n.
+$$
+
+Basis $\operatorname{Row}(A)$ dibaca dari baris tak nol bentuk eselon atau baris awal yang menjadi pivot; basis $\operatorname{Col}(A)$ adalah kolom awal $A$ pada posisi pivot; basis $\operatorname{Null}(A)$ diperoleh dengan memberi nilai parameter pada peubah bebas. SPL $A\mathbf{x} = \mathbf{b}$ konsisten bila dan hanya bila $\mathbf{b} \in \operatorname{Col}(A)$, setara dengan $\operatorname{rank}(A) = \operatorname{rank}([A \mid \mathbf{b}])$.
+
+</Rumus>
+
+<Rumus judul="Transformasi linear, kernel, dan range">
+
+$T$ linear bila
+
+$$
+T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v}), \qquad T(c\mathbf{u}) = cT(\mathbf{u}).
+$$
+
+Akibat cepatnya: $T(\mathbf{0}) = \mathbf{0}$; bila $T(\mathbf{0}) \ne \mathbf{0}$, $T$ pasti tidak linear. Matriks standar $A$ dari $T : \mathbb R^n \to \mathbb R^m$ berkolom $T(\mathbf{e}_1), \ldots, T(\mathbf{e}_n)$, sehingga $T(\mathbf{x}) = A\mathbf{x}$. Kernel dan range-nya adalah
+
+$$
+\operatorname{Ker}(T) = \{\mathbf{v} : T(\mathbf{v}) = \mathbf{0}\} = \operatorname{Null}(A), \qquad R(T) = \operatorname{Col}(A).
+$$
+
+Teorema dimensi untuk transformasi linear:
+
+$$
+\dim \operatorname{Ker}(T) + \dim R(T) = \dim(\text{domain}).
+$$
+
+$T$ injektif bila dan hanya bila $\operatorname{Ker}(T) = \{\mathbf{0}\}$; $T$ surjektif bila dan hanya bila $R(T)$ sama dengan kodomain, setara dengan $\operatorname{rank}(A) = m$.
+
+</Rumus>
+
+<Rumus judul="Ruang hasil kali dalam, ortogonalitas, dan Gram–Schmidt">
+
+Hasil kali dalam real memenuhi $\langle \mathbf{u}, \mathbf{v} \rangle = \langle \mathbf{v}, \mathbf{u} \rangle$, linier pada argumen pertama, dan $\langle \mathbf{u}, \mathbf{u} \rangle \ge 0$ dengan kesamaan hanya untuk $\mathbf{u} = \mathbf{0}$. Norma, jarak, dan sudutnya:
+
+$$
+\|\mathbf{u}\| = \sqrt{\langle \mathbf{u}, \mathbf{u} \rangle}, \qquad d(\mathbf{u}, \mathbf{v}) = \|\mathbf{u} - \mathbf{v}\|, \qquad \cos\theta = \frac{\langle \mathbf{u}, \mathbf{v} \rangle}{\|\mathbf{u}\|\,\|\mathbf{v}\|}.
+$$
+
+Dua vektor ortogonal bila $\langle \mathbf{u}, \mathbf{v} \rangle = 0$. Himpunan ortonormal adalah himpunan yang saling ortogonal dan setiap vektornya bernorma $1$. Proyeksi pada basis ortonormal $\{\mathbf{e}_1, \ldots, \mathbf{e}_k\}$ adalah $\sum_{i=1}^{k} \langle \mathbf{u}, \mathbf{e}_i \rangle \mathbf{e}_i$. Gram–Schmidt mengubah basis $\{\mathbf{u}_1, \ldots, \mathbf{u}_k\}$ menjadi basis ortonormal dengan
+
+$$
+\mathbf{v}_1 = \mathbf{u}_1, \qquad \mathbf{v}_r = \mathbf{u}_r - \sum_{j=1}^{r-1} \frac{\langle \mathbf{u}_r, \mathbf{v}_j \rangle}{\langle \mathbf{v}_j, \mathbf{v}_j \rangle} \mathbf{v}_j, \qquad \mathbf{e}_r = \frac{\mathbf{v}_r}{\|\mathbf{v}_r\|}.
+$$
+
+Cek akhirnya selalu dua: $\langle \mathbf{e}_i, \mathbf{e}_j \rangle = 0$ untuk $i \ne j$, dan $\|\mathbf{e}_i\| = 1$.
+
+</Rumus>
+
+<Rumus judul="Nilai eigen dan diagonalisasi">
+
+Nilai eigen diperoleh dari persamaan karakteristik
+
+$$
+\det(A - \lambda I) = 0.
+$$
+
+Untuk setiap $\lambda$, ruang eigennya adalah $E_\lambda = \operatorname{Null}(A - \lambda I)$. Multiplisitas aljabar $m_a(\lambda)$ adalah pangkat faktor $(\lambda - \lambda_0)$ pada polinom karakteristik; multiplisitas geometri adalah $m_g(\lambda) = \dim E_\lambda$. Matriks $A_{n \times n}$ dapat didiagonalisasi bila dan hanya bila
+
+$$
+m_g(\lambda) = m_a(\lambda) \quad \text{untuk setiap nilai eigen } \lambda,
+$$
+
+setara dengan adanya $n$ vektor eigen bebas linier. Bila $P$ berkolom vektor eigen dan $D$ berdiagonal nilai eigen dengan urutan yang bersesuaian, maka
+
+$$
+AP = PD, \qquad D = P^{-1}AP, \qquad A = PDP^{-1}, \qquad A^k = PD^kP^{-1}.
+$$
+
+$D^k$ diperoleh dengan memangkatkan setiap entri diagonal $D$. Cek cepatnya: jumlah nilai eigen dengan multiplisitas sama dengan $\operatorname{tr}(A)$, dan hasil kalinya sama dengan $\det(A)$.
+
+</Rumus>
+
+## Prosedur langkah demi langkah
+
+**Prosedur 0 — memilih jalur dalam 20 detik.**
+
+1. **Langkah 1.** Lingkari kata kunci soal: determinan, SPL, invers, vektor, subruang, basis, rank, kernel, ortogonal, Gram–Schmidt, atau eigen.
+2. **Langkah 2.** Periksa syarat paling dasar: ukuran matriks untuk operasi dan perkalian; $\det(A) \ne 0$ untuk Cramer dan invers; $\mathbf{v} \ne \mathbf{0}$ untuk vektor eigen; $\mathbf{0} \in W$ untuk subruang.
+3. **Langkah 3.** Pilih metode yang syaratnya terpenuhi. Bila syarat gagal, berhenti dan tulis alasan kegagalannya sebagai jawaban, bukan memaksakan rumus.
+4. **Langkah 4.** Hitung dengan satu operasi per baris. Untuk OBE, tulis operasi $b_i$ dan matriks lengkap sesudahnya.
+5. **Langkah 5.** Tutup dengan cek yang sesuai: substitusi balik untuk SPL, $AA^{-1} = I$ untuk invers, $AP = PD$ untuk diagonalisasi, ortogonalitas dan norma $1$ untuk Gram–Schmidt.
+
+**Prosedur 1 — determinan, SPL, Cramer, dan invers.**
+
+1. **Langkah 1.** Untuk determinan, pilih jalur tercepat yang sah: $2 \times 2$ dengan $ad - bc$; segitiga dengan hasil kali diagonal; baris/kolom banyak nol dengan ekspansi kofaktor; matriks besar dengan reduksi baris sambil mencatat tanda dan faktor.
+2. **Langkah 2.** Untuk SPL, bentuk $[A \mid \mathbf{b}]$, lakukan OBE menuju EB/EBT, lalu baca baris $0 = c$, pivot, dan peubah bebas sebelum menulis pemecahan.
+3. **Langkah 3.** Untuk Cramer, hitung $\det(A)$ lebih dulu. Bila nol, berhenti. Bila tak nol, bentuk $A_j$ dengan mengganti kolom ke-$j$ oleh $\mathbf{b}$, hitung $\det(A_j)$, lalu bagi dengan $\det(A)$.
+4. **Langkah 4.** Untuk invers, pilih rumus $2 \times 2$, adjoin untuk matriks kecil yang kofaktornya mudah, atau $[A \mid I]$ untuk matriks yang reduksinya rapi. Akhiri dengan $AA^{-1} = I$.
+
+**Prosedur 2 — vektor, subruang, basis, dan ruang terkait matriks.**
+
+1. **Langkah 1.** Untuk vektor, tulis komponennya, hitung norma atau hasil kali titik yang diminta, lalu pakai rumus sudut/proyeksi/silang sesuai kata kunci soal.
+2. **Langkah 2.** Untuk subruang, uji $\mathbf{0}$ lebih dulu. Bila $\mathbf{0}$ gagal masuk, selesai: bukan subruang. Bila lolos, uji ketertutupan penjumlahan dan perkalian skalar dengan anggota umum.
+3. **Langkah 3.** Untuk basis, uji dua hal: bebas linier dan membangun. Di $\mathbb R^n$, hitung pivot matriks berkolom vektor-vektor itu; $n$ pivot berarti basis.
+4. **Langkah 4.** Untuk Row/Col/Null, reduksi $A$ sekali, tandai kolom pivot, lalu baca rank, basis kolom dari kolom awal pivot, dan basis null dari peubah bebas. Akhiri dengan $\operatorname{rank} + \operatorname{nullitas} = n$.
+
+**Prosedur 3 — transformasi linear, Gram–Schmidt, dan eigen.**
+
+1. **Langkah 1.** Untuk transformasi linear, uji $T(\mathbf{0})$ lebih dulu, lalu uji aditivitas dan homogenitas dengan vektor umum. Bila linear, susun matriks standar dari $T(\mathbf{e}_i)$.
+2. **Langkah 2.** Baca $\operatorname{Ker}(T)$ sebagai $\operatorname{Null}(A)$ dan $R(T)$ sebagai $\operatorname{Col}(A)$; pakai rank untuk memutuskan injektif dan surjektif.
+3. **Langkah 3.** Untuk Gram–Schmidt, kerjakan satu vektor pada satu waktu: kurangkan proyeksi pada semua $\mathbf{v}_j$ sebelumnya, baru normalkan. Jangan menormalkan vektor asal sebelum mengurangkan proyeksinya.
+4. **Langkah 4.** Untuk eigen, bentuk $A - \lambda I$ dengan mengurangkan $\lambda$ hanya dari diagonal, selesaikan $\det(A - \lambda I) = 0$, lalu untuk setiap $\lambda$ selesaikan $(A - \lambda I)\mathbf{v} = \mathbf{0}$.
+5. **Langkah 5.** Bandingkan $m_g$ dan $m_a$ untuk setiap $\lambda$. Bila semua sama, susun $P$ dan $D$ dengan urutan yang bersesuaian dan cek $AP = PD$; bila satu saja $m_g < m_a$, matriks tidak dapat didiagonalisasi.
+
+## Contoh soal
+
+<FokusUAS judul="Pola cepat yang berulang di UTS dan UAS">
+
+Pola UTS yang paling sering berulang adalah membaca entri dan trace, menghitung determinan dengan reduksi atau kofaktor, menyelesaikan SPL dengan OBE notasi $b_i$, memakai Cramer hanya setelah $\det(A) \ne 0$ terbukti, mencari invers, dan menghitung norma, sudut, proyeksi, atau hasil kali silang. Pola UAS yang paling sering berulang adalah menguji subruang, membaca basis dan dimensi dari pivot, memakai rank–nullitas, menentukan kernel dan range, menjalankan Gram–Schmidt, lalu menutup dengan perbandingan $m_g$ dan $m_a$ untuk diagonalisasi. Tiga contoh di bawah melatih tiga gerakan itu: cek trace–determinan, Cramer, dan eigen dengan cek multiplisitas.
+
+</FokusUAS>
+
+### Cek cepat trace dan determinan
+
+<Contoh id="ex-al-11-02-001" tingkat="mudah" hasil="11">
+
+**Diketahui.** $A = \begin{bmatrix} 2 & -1 \\ 0 & 3 \end{bmatrix}$.
+
+**Ditanya.** Nilai $\operatorname{tr}(A) + \det(A)$.
+
+**Jawab.**
+
+**Langkah 1.** Trace adalah jumlah entri diagonal utama: $\operatorname{tr}(A) = 2 + 3 = 5$.
+
+**Langkah 2.** Determinan $2 \times 2$ adalah $ad - bc$: $\det(A) = 2 \cdot 3 - (-1) \cdot 0 = 6 - 0 = 6$.
+
+**Langkah 3.** Jumlahkan keduanya: $5 + 6 = 11$.
+
+**Jawaban akhir.** $\boxed{11}$
+
+**Cek.** Matriks ini segitiga atas, jadi nilai eigennya adalah entri diagonal $2$ dan $3$; jumlahnya $5$ sama dengan trace dan hasil kalinya $6$ sama dengan determinan.
+
+</Contoh>
+
+### Cramer dua peubah
+
+<Contoh id="ex-al-11-02-002" tingkat="sedang" hasil="2,1">
+
+**Diketahui.** Sistem $2x + y = 5$ dan $x - y = 1$, sehingga $A = \begin{bmatrix} 2 & 1 \\ 1 & -1 \end{bmatrix}$ dan $\mathbf{b} = \begin{bmatrix} 5 \\ 1 \end{bmatrix}$.
+
+**Ditanya.** Pemecahan $(x, y)$ dengan Aturan Cramer.
+
+**Jawab.**
+
+**Langkah 1.** Hitung determinan koefisien lebih dulu: $\det(A) = 2(-1) - 1 \cdot 1 = -3$. Karena $\det(A) \ne 0$, Cramer boleh dipakai.
+
+**Langkah 2.** Ganti kolom pertama oleh $\mathbf{b}$: $A_1 = \begin{bmatrix} 5 & 1 \\ 1 & -1 \end{bmatrix}$, sehingga $\det(A_1) = 5(-1) - 1 \cdot 1 = -6$ dan $x = \frac{-6}{-3} = 2$.
+
+**Langkah 3.** Ganti kolom kedua oleh $\mathbf{b}$: $A_2 = \begin{bmatrix} 2 & 5 \\ 1 & 1 \end{bmatrix}$, sehingga $\det(A_2) = 2 \cdot 1 - 5 \cdot 1 = -3$ dan $y = \frac{-3}{-3} = 1$.
+
+**Jawaban akhir.** $\boxed{x = 2,\ y = 1}$
+
+**Cek.** Substitusi balik: $2(2) + 1 = 5$ dan $2 - 1 = 1$, persis kedua persamaan awal.
+
+</Contoh>
+
+### Eigen dengan cek multiplisitas
+
+<Contoh id="ex-al-11-02-003" tingkat="ujian" hasil="5,-1">
+
+**Diketahui.** $A = \begin{bmatrix} 1 & 2 \\ 4 & 3 \end{bmatrix}$.
+
+**Ditanya.** Semua nilai eigen $A$, beserta cek $m_g = m_a$ untuk diagonalisasi.
+
+**Jawab.**
+
+**Langkah 1.** Kurangkan $\lambda$ hanya dari diagonal: $A - \lambda I = \begin{bmatrix} 1 - \lambda & 2 \\ 4 & 3 - \lambda \end{bmatrix}$.
+
+**Langkah 2.** Hitung determinannya: $\det(A - \lambda I) = (1 - \lambda)(3 - \lambda) - 8 = \lambda^2 - 4\lambda - 5 = (\lambda - 5)(\lambda + 1)$. Jadi nilai eigennya adalah $\lambda = 5$ dan $\lambda = -1$, masing-masing dengan $m_a = 1$.
+
+**Langkah 3.** Untuk $\lambda = 5$: $(A - 5I)\mathbf{v} = \mathbf{0}$ memberi $-4x + 2y = 0$, yaitu $y = 2x$, jadi $E_5 = \operatorname{span}\{(1, 2)\}$ dan $m_g(5) = 1 = m_a(5)$.
+
+**Langkah 4.** Untuk $\lambda = -1$: $(A + I)\mathbf{v} = \mathbf{0}$ memberi $2x + 2y = 0$, yaitu $y = -x$, jadi $E_{-1} = \operatorname{span}\{(1, -1)\}$ dan $m_g(-1) = 1 = m_a(-1)$. Karena $m_g = m_a$ untuk kedua nilai eigen, $A$ dapat didiagonalisasi.
+
+**Jawaban akhir.** $\boxed{\lambda_1 = 5,\ \lambda_2 = -1}$
+
+**Cek.** Jumlah nilai eigen $5 + (-1) = 4$ sama dengan $\operatorname{tr}(A) = 1 + 3$, dan hasil kalinya $5 \cdot (-1) = -5$ sama dengan $\det(A) = 3 - 8$. Vektor basisnya juga memenuhi definisi: $A(1, 2) = (5, 10) = 5(1, 2)$ dan $A(1, -1) = (-1, 1) = -1 \cdot (1, -1)$.
+
+</Contoh>
+
+## Kesalahan umum
+
+<KesalahanUmum judul="Jebakan klasik ujian">
+
+<Salah>Mengira $AB = BA$ karena perkalian bilangan biasa komutatif.</Salah>
+<Benar>Perkalian matriks umumnya tidak komutatif, dan urutannya menentukan ukuran hasil. Periksa ukuran lebih dulu, lalu hitung $(AB)_{ij}$ sebagai baris $A$ kali kolom $B$. Bila soal memberi $BA$, jangan menukar urutannya demi kenyamanan.</Benar>
+
+<Salah>Menukar dua baris saat reduksi determinan tanpa membalik tanda, atau mengeluarkan faktor dari satu baris tanpa mengalikannya ke determinan.</Salah>
+<Benar>Tukar baris membalik tanda determinan; mengalikan satu baris dengan $k$ mengalikan determinan dengan $k$; menambahkan kelipatan baris lain tidak mengubah determinan. Catat ketiga efek itu di samping matriksnya sebelum lanjut.</Benar>
+
+<Salah>Menulis $b_2 \leftarrow b_2 - 2b_1$ tetapi ikut mengubah $b_1$ menjadi $2b_1$.</Salah>
+<Benar>Pada $b_i \leftarrow b_i + c b_j$, baris target adalah $b_i$ dan baris sumber $b_j$ tetap. Hanya baris target yang diganti dengan hasil operasinya.</Benar>
+
+<Salah>Menyatakan himpunan adalah subruang tanpa memeriksa vektor nol, misalnya karena rumusnya terlihat linier.</Salah>
+<Benar>Uji $\mathbf{0}$ lebih dulu. Himpunan seperti $\{(x, y) : x + y = 1\}$ bukan subruang karena $(0, 0)$ tidak memenuhi persamaannya, walaupun persamaannya linier. Sesudah $\mathbf{0}$ lolos, baru uji ketertutupan penjumlahan dan perkalian skalar.</Benar>
+
+<Salah>Membentuk $A - \lambda I$ dengan mengurangkan $\lambda$ dari semua entri $A$.</Salah>
+<Benar>Yang dikurangkan adalah $\lambda I$, jadi hanya entri diagonal yang berkurang $\lambda$. Entri di luar diagonal tetap seperti semula; kesalahan ini mengubah seluruh polinom karakteristik.</Benar>
+
+<Salah>Memakai Cramer dengan mengganti baris ke-$j$ oleh ruas kanan, atau tetap memakai Cramer saat $\det(A) = 0$.</Salah>
+<Benar>$A_j$ dibentuk dengan mengganti kolom ke-$j$ oleh $\mathbf{b}$. Bila $\det(A) = 0$, Cramer berhenti dan jenis pemecahan diputuskan dengan OBE pada $[A \mid \mathbf{b}]$.</Benar>
+
+</KesalahanUmum>
+
+## Ringkasan
+
+- **Paruh 1.** Operasi matriks mengikuti 17 aturan a–q; trace menjumlahkan diagonal; determinan berubah tanda saat tukar baris; OBE memakai $b_i$ target-first menuju EB/EBT; Cramer hanya untuk $\det(A) \ne 0$; invers dicek dengan $AA^{-1} = I$; vektor dibaca lewat norma, hasil kali titik, proyeksi, dan hasil kali silang.
+- **Paruh 2.** Ruang vektor diuji dengan 10 aksioma; subruang cukup diuji dengan $\mathbf{0}$ dan ketertutupan; basis adalah bebas linier sekaligus membangun; rank + nullitas = banyak kolom; kernel adalah Null dan range adalah Col; Gram–Schmidt mengurangkan proyeksi sebelum menormalkan; diagonalisasi diputuskan oleh $m_g = m_a$ untuk semua $\lambda$.
+- **Cek penutup yang selalu layak.** SPL dicek dengan substitusi balik; invers dicek dengan $AA^{-1} = I$; eigen dicek dengan trace, determinan, dan $A\mathbf{v} = \lambda\mathbf{v}$; diagonalisasi dicek dengan $AP = PD$; Gram–Schmidt dicek dengan hasil kali dalam nol dan norma satu.
+
+| Kata kunci soal | Jalur cepat | Cek penutup |
+|---|---|---|
+| determinan, segitiga, tukar baris | hasil kali diagonal atau reduksi baris | tanda dan faktor tercatat |
+| SPL, pemecahan, peubah bebas | OBE $[A \mid \mathbf{b}]$ menuju EB/EBT | substitusi balik |
+| Cramer | $\det(A)$ dulu, lalu $\det(A_j)$ | substitusi balik |
+| invers, adjoin | rumus $2 \times 2$, adjoin, atau $[A \mid I]$ | $AA^{-1} = I$ |
+| sudut, tegak lurus, proyeksi | hasil kali titik dan norma | $\mathbf{u} \cdot \mathbf{v} = 0$ untuk tegak lurus |
+| subruang | uji $\mathbf{0}$, lalu ketertutupan | anggota umum tetap di himpunan |
+| basis, dimensi, rank | pivot matriks berkolom vektor | rank + nullitas = $n$ |
+| kernel, range, injektif | matriks standar $A$ | $\dim \operatorname{Ker} + \dim R = \dim$ domain |
+| Gram–Schmidt | kurangkan proyeksi, lalu normalkan | ortogonal dan norma $1$ |
+| eigen, diagonalisasi | $\det(A - \lambda I) = 0$, lalu $E_\lambda$ | $m_g = m_a$ dan $AP = PD$ |
+
+## Latihan
+
+Kerjakan lima soal berikut sebagai pemanasan cepat: trace–determinan, Cramer, rank–nullitas, Gram–Schmidt, dan keputusan diagonalisasi.
+
+<Latihan bab="11-nilai-eigen-dan-diagonalisasi" subbab="cheat-sheet-rumus-final" />
