@@ -1,7 +1,7 @@
 ﻿import { z } from 'zod';
-import { SITE } from '@/config/sites';
+import { site, SITE } from '@/config/sites';
 import { parseOrderDetails } from '@/lib/buyer-details';
-import { DbError, putProof, query, removeProofs, rpc, type Order } from '@/lib/server/db';
+import { DbError, putProof, query, removeProofs, rpc, write, type Order } from '@/lib/server/db';
 import { HttpError, json, rate, route, sameOrigin, userAgent, clientIp } from '@/lib/server/http';
 import { orderNumber } from '@/lib/server/ids';
 import { currentProduct, filterValue } from '@/lib/server/orders';
@@ -82,8 +82,20 @@ export const POST = route(async (request) => {
       }
       throw error;
     }
-    if (order.proof_path !== path) await discard();
-    else await notifyOrder(order.public_id, order.amount_idr, order.id, order.full_name, proof);
+    if (order.proof_path !== path) {
+      await discard();
+    } else {
+      let amountIdr = order.amount_idr;
+      if (amountIdr !== site.price) {
+        try {
+          await write<Pick<Order, 'id'>>('orders', 'PATCH', { id: 'eq.' + order.id, select: 'id' }, { amount_idr: site.price });
+          amountIdr = site.price;
+        } catch {
+          console.error('Sinkronisasi nominal pesanan ke harga aktif gagal.');
+        }
+      }
+      await notifyOrder(order.public_id, amountIdr, order.id, order.full_name, proof);
+    }
     return json({ publicId: order.public_id, email: order.email, createdAt: order.created_at }, order.proof_path === path ? 201 : 200);
   }
   throw new HttpError(503, 'Nomor pesanan belum bisa dibuat. Coba lagi nanti.');

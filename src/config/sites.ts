@@ -1,6 +1,6 @@
 export const SITES = {
   statistika: {
-    name: 'Ruang Statistika', productSlug: 'paket-statistika', codePrefix: 'ST', price: 2000,
+    name: 'Ruang Statistika', productSlug: 'paket-statistika', codePrefix: 'ST', price: 5000,
     qrisImage: '/qris/qris-statistika.png',
     qrisRecipient: 'Vandy Creative Creator',
     courses: [
@@ -25,7 +25,7 @@ export const SITES = {
     ],
   },
   umum: {
-    name: 'Ruang Umum', productSlug: 'paket-umum', codePrefix: 'UM', price: 2000,
+    name: 'Ruang Umum', productSlug: 'paket-umum', codePrefix: 'UM', price: 5000,
     qrisImage: '/qris/qris-umum.png',
     qrisRecipient: '',
     courses: [
@@ -60,4 +60,4 @@ export const SITES = {
 export const SITE = process.env.SITE === 'umum' ? 'umum' : 'statistika';
 export const site = SITES[SITE];
 export const normalPracticeCourse = site.courses.find((course) => course.slug === 'msp');
-export const formatRupiah = (amount: number) => `Rp${amount.toLocaleString('id-ID')}`;
+export const formatRupiah = (amount: number) => `Rp ${amount.toLocaleString('id-ID')}`;

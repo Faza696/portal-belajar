@@ -59,7 +59,7 @@ declare
 begin
   v_order := pg_catalog.jsonb_populate_record(null::public.orders, public.create_order('TEST-' || v_attempt, 'statistika', upper(v_email),
     'SQL test', null, 'statistika/test/' || v_attempt || '.webp', null, null, v_attempt));
-  if v_order.amount_idr <> 2000 or v_order.email <> v_email then
+  if v_order.amount_idr <> 5000 or v_order.email <> v_email then
     raise exception 'Order did not use database price or normalized email';
   end if;
 
