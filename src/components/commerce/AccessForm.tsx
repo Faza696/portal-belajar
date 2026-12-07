@@ -58,6 +58,10 @@ export function AccessForm({ initialEmail, next, prefix, support }: {
     const form = new FormData(event.currentTarget);
     const email = String(form.get('email')).trim();
     const code = String(form.get('code')).trim();
+    if (!email || !code) {
+      setError('Isi email pembelian dan kode akses.');
+      return;
+    }
     const rememberMe = form.has('rememberMe');
     setBusy(true);
     setError('');

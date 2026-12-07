@@ -27,12 +27,17 @@ export function OrderStatus({ initialOrder }: { initialOrder: string }) {
 
   async function lookup(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (busy) return;
+    const key = { email: query.email.trim(), publicId: query.publicId.trim().toUpperCase() };
+    if (!key.email || !key.publicId) {
+      setError('Isi email pembelian dan nomor pesanan.');
+      return;
+    }
     setError('');
     setFeedback('');
     setMatch(undefined);
     setBusy(true);
     autoAttempts.current = 0;
-    const key = { email: query.email.trim(), publicId: query.publicId.trim().toUpperCase() };
     try {
       const result = await api<Result>('/api/orders/status', key);
       setMatch({ query: key, result });
