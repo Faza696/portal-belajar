@@ -10,7 +10,12 @@ import styles from './uas.module.css';
 
 export const metadata = {
   title: 'Jalur Cepat UAS',
-  description: 'Peta materi sesudah UTS dan latihan soal UAS untuk seluruh mata kuliah.',
+  description: 'Peta materi sesudah UTS, simulator kurva normal, dan latihan soal UAS untuk seluruh mata kuliah.',
+  openGraph: {
+    type: 'website',
+    title: 'Jalur Cepat UAS',
+    description: 'Peta materi sesudah UTS, simulator kurva normal, dan latihan soal UAS untuk seluruh mata kuliah.',
+  },
 };
 
 export default async function UasHubPage() {

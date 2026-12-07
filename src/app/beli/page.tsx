@@ -5,10 +5,13 @@ import { site, formatRupiah } from '@/config/sites';
 import { PageFrame } from '@/components/commerce/PageFrame';
 import { BuyForm } from '@/components/commerce/BuyForm';
 
+const price = formatRupiah(site.price);
+const description = `Aktifkan akses penuh ${site.name} (${price}) sekali bayar lewat QRIS untuk membuka seluruh materi kuliah dan bank soal.`;
+
 export const metadata: Metadata = {
-  title: 'Beli akses',
-  description: 'Beli akses materi lengkap dan bank soal seluruh mata kuliah dengan pembayaran QRIS.',
-  openGraph: { title: 'Beli akses', description: 'Akses materi lengkap dan bank soal seluruh mata kuliah dengan pembayaran QRIS.' },
+  title: `Beli akses (${price})`,
+  description,
+  openGraph: { title: `Beli akses (${price})`, description },
 };
 export const dynamic = 'force-dynamic';
 
