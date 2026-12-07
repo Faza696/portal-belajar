@@ -25,7 +25,9 @@ Setelah halaman ini kamu bisa:
 
 ## Prasyarat
 
-Kamu memakai dua bekal dari subbab 1.2, [Operasi Matriks dan Sifatnya](operasi-matriks-dan-sifat): penjumlahan matriks dan perkalian matriks dengan skalar. Ingat intinya: penjumlahan matriks dilakukan entri demi entri yang bersesuaian, dan mengalikan matriks dengan skalar $c$ berarti mengalikan setiap entri dengan $c$. Perkalian dua matriks di halaman ini adalah operasi yang baru dan berbeda: operasi ini bukan perkalian entri demi entri, melainkan hasil kali titik antara satu baris dan satu kolom. Kalau kamu masih ragu membedakan "kalikan setiap entri dengan bilangan" dan "kalikan baris dengan kolom", buka lagi subbab 1.2 sebelum melanjutkan, karena seluruh halaman ini bertumpu pada perbedaan itu.
+Kamu memakai dua bekal dari subbab 1.2, [Operasi Matriks dan Sifatnya](operasi-matriks-dan-sifat): penjumlahan matriks dan perkalian matriks dengan skalar. Ingat intinya: penjumlahan matriks dilakukan entri demi entri yang bersesuaian, dan mengalikan matriks dengan skalar $c$ berarti mengalikan setiap entri dengan $c$.
+
+Perkalian dua matriks di halaman ini adalah operasi yang baru dan berbeda, karena tidak dilakukan entri demi entri melainkan memakai hasil kali titik antara satu baris dan satu kolom. Jika kamu masih ragu membedakan keduanya, buka lagi subbab 1.2 sebelum melanjutkan.
 
 ## Gambaran dan intuisi
 
@@ -90,7 +92,9 @@ Di sini $(AB)_{ij}$ adalah entri pada baris ke-$i$ dan kolom ke-$j$ dari hasil k
 
 </Definisi>
 
-Baca rumus itu dengan kata-kata: untuk mengisi satu entri hasil kali, ambil **satu baris** dari matriks pertama dan **satu kolom** dari matriks kedua, kalikan entri-entrinya berpasangan, lalu jumlahkan semua hasil kali itu. Itulah yang disebut **hasil kali titik** (*dot product*) antara baris dan kolom. Simbol $\sum_{k=1}^{r}$ pada rumus itu hanyalah singkatan untuk penjumlahan tersebut: $k$ adalah nomor pasangan yang sedang dikalikan ($k = 1$ untuk pasangan pertama, $k = 2$ untuk pasangan kedua, dan seterusnya sampai $k = r$), dan $\sum$ berarti jumlahkan semua suku $a_{ik}b_{kj}$ untuk $k = 1, 2, \dots, r$. Perhatikan bahwa rumus ini tidak pernah mengalikan entri yang seletak: $a_{ij}$ tidak dikalikan dengan $b_{ij}$, melainkan baris ke-$i$ yang utuh dikalikan dengan kolom ke-$j$ yang utuh.
+Baca rumus itu dengan kata-kata: untuk mengisi satu entri hasil kali, ambil **satu baris** dari matriks pertama dan **satu kolom** dari matriks kedua, kalikan entri-entrinya berpasangan, lalu jumlahkan semua hasil kali itu. Itulah yang disebut **hasil kali titik** (*dot product*) antara baris dan kolom.
+
+Simbol $\sum_{k=1}^{r}$ hanyalah singkatan penjumlahan dari pasangan $k = 1$ sampai $k = r$. Rumus ini tidak pernah mengalikan entri seletak $a_{ij} b_{ij}$, melainkan selalu memasangkan baris ke-$i$ yang utuh dengan kolom ke-$j$ yang utuh.
 
 <KamusSimbol judul="Simbol pada halaman ini">
 
@@ -100,10 +104,10 @@ Baca rumus itu dengan kata-kata: untuk mengisi satu entri hasil kali, ambil **sa
 | $B$ berukuran $r \times n$ | matriks kedua, $r$ baris dan $n$ kolom | $B$ pada Contoh 1 berukuran $2 \times 1$ |
 | $(AB)_{ij}$ | entri baris ke-$i$ kolom ke-$j$ dari hasil kali $AB$ | $(AB)_{21} = 14$ pada Contoh 1 |
 | $a_{ik}$, $b_{kj}$ | entri baris ke-$i$ kolom ke-$k$ dari $A$; entri baris ke-$k$ kolom ke-$j$ dari $B$ | $a_{32} = 1$, $b_{21} = 4$ pada Contoh 1 |
-| $A^t$ | transpose dari $A$: baris menjadi kolom | Jika $A = \begin{pmatrix} 9 & 3 \\ 4 & 2 \\ 1 & 0 \end{pmatrix}$, maka $A^t = \begin{pmatrix} 9 & 4 & 1 \\ 3 & 2 & 0 \end{pmatrix}$ |
-| $x$ | vektor kolom, yaitu matriks berukuran $n \times 1$ | $x = \begin{pmatrix} 3 \\ 2 \end{pmatrix}$ pada gambaran di atas |
-| $Ax$ | hasil kali matriks $A$ dengan vektor kolom $x$ | $Ax = \begin{pmatrix} 60 \\ 64 \\ 59 \end{pmatrix}$ pada gambaran di atas |
-| $\operatorname{tr}(A)$ | trace dari $A$: jumlah entri diagonal utama $A$ | $\operatorname{tr}\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} = 1 + 4 = 5$ |
+| $A^t$ | transpose dari $A$: baris menjadi kolom | $A^t$ pada Contoh 2 ($2 \times 3$ menjadi $3 \times 2$) |
+| $x$ | vektor kolom, yaitu matriks berukuran $n \times 1$ | vektor kolom $(3, 2)$ pada gambaran di atas |
+| $Ax$ | hasil kali matriks $A$ dengan vektor kolom $x$ | kolom $(60, 64, 59)$ pada gambaran di atas |
+| $\operatorname{tr}(A)$ | trace dari $A$: jumlah entri diagonal utama $A$ | $\operatorname{tr}(B) = 1 + 4 = 5$ pada Contoh 3 |
 
 </KamusSimbol>
 
@@ -121,13 +125,22 @@ Artinya, entri baris ke-$i$ kolom ke-$j$ dari $A^t$ sama dengan entri baris ke-$
 
 </Definisi>
 
-Perhatikan dua hal. Pertama, transpose mengubah ukuran: matriks $3 \times 2$ menjadi $2 \times 3$. Kedua, indeksnya bertukar tempat: $(A^t)_{ij} = a_{ji}$, bukan $a_{ij}$. Kesalahan paling umum di bagian ini adalah lupa menukar indeks itu, sehingga transpose yang ditulis sama saja dengan matriks asalnya.
+Perhatikan dua hal penting pada transpose:
+
+1. Transpose mengubah ukuran: matriks $3 \times 2$ menjadi $2 \times 3$.
+2. Indeksnya bertukar tempat: $(A^t)_{ij} = a_{ji}$, bukan $a_{ij}$, sehingga kamu tidak boleh menyalin entri tanpa menukar posisinya.
 
 Definisi ketiga adalah perkalian matriks dengan vektor kolom. Ini bukan operasi baru, melainkan perkalian matriks biasa yang matriks keduanya hanya punya satu kolom.
 
 <Definisi judul="Perkalian matriks dengan vektor kolom Ax">
 
-Misalkan $A$ matriks berukuran $m \times n$ dan $x$ vektor kolom berukuran $n \times 1$, yaitu $x = \begin{pmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{pmatrix}$. Hasil kali $Ax$ adalah vektor kolom berukuran $m \times 1$ yang entri ke-$i$ adalah hasil kali titik baris ke-$i$ dari $A$ dengan kolom $x$:
+Misalkan $A$ matriks berukuran $m \times n$ dan $x$ vektor kolom berukuran $n \times 1$:
+
+$$
+x = \begin{pmatrix} x_1 \\ x_2 \\ \vdots \\ x_n \end{pmatrix}.
+$$
+
+Hasil kali $Ax$ adalah vektor kolom berukuran $m \times 1$ yang entri ke-$i$ adalah hasil kali titik baris ke-$i$ dari $A$ dengan kolom $x$:
 
 $$
 (Ax)_i = a_{i1}x_1 + a_{i2}x_2 + \cdots + a_{in}x_n.
@@ -137,7 +150,9 @@ Karena $Ax$ adalah kasus khusus $AB$ dengan $B = x$ berukuran $n \times 1$, semu
 
 </Definisi>
 
-Mengapa $Ax$ pantas mendapat nama sendiri? Karena di Bab 3, sistem persamaan linear akan ditulis dalam bentuk ringkas $Ax = b$: satu matriks koefisien $A$, satu vektor peubah $x$, dan satu vektor ruas kanan $b$. Setiap baris $Ax = b$ adalah satu persamaan linear, dan seluruh sistem itu adalah satu persamaan matriks. Jadi halaman ini sedang membangun jembatan menuju Bab 3.
+Mengapa $Ax$ pantas mendapat nama sendiri? Di Bab 3, sistem persamaan linear akan ditulis dalam bentuk ringkas $Ax = b$ dengan matriks koefisien $A$, vektor peubah $x$, dan ruas kanan $b$.
+
+Setiap baris $Ax = b$ mewakili satu persamaan linear, sehingga seluruh sistem cukup ditulis sebagai satu persamaan matriks. Jadi halaman ini sedang membangun jembatan menuju Bab 3.
 
 Terakhir, definisi trace. Trace hanya berlaku untuk matriks kuadrat, yaitu matriks yang banyak barisnya sama dengan banyak kolomnya.
 
@@ -163,7 +178,13 @@ $$
 
 </Rumus>
 
-Baca rumus itu sebagai tiga pemeriksaan sebelum kamu menghitung apa pun. Pertama, periksa ukuran: kolom $A$ harus sama dengan baris $B$; kalau tidak sama, berhenti, karena $AB$ tidak terdefinisi dan tidak ada jawaban yang bisa dihitung. Kedua, tentukan ukuran hasil: barisnya ikut $A$, kolomnya ikut $B$. Ketiga, isi setiap entri dengan hasil kali titik satu baris dan satu kolom. Tiga pemeriksaan ini mencegah dua kesalahan sekaligus: mengalikan matriks yang ukurannya tidak cocok, dan menulis hasil dengan ukuran yang salah.
+Baca rumus itu sebagai tiga pemeriksaan sebelum kamu menghitung apa pun:
+
+1. **Periksa ukuran:** banyak kolom $A$ harus sama dengan banyak baris $B$; kalau tidak sama, berhenti karena $AB$ tidak terdefinisi.
+2. **Tentukan ukuran hasil:** banyak barisnya ikut $A$, dan banyak kolomnya ikut $B$.
+3. **Isi setiap entri:** hitung hasil kali titik satu baris dari $A$ dan satu kolom dari $B$.
+
+Tiga pemeriksaan ini mencegah dua kesalahan sekaligus: mengalikan matriks yang ukurannya tidak cocok, dan menulis hasil dengan ukuran yang salah.
 
 Sifat-sifat perkalian matriks (aturan hitung butir c, d, e, dan m dari subbab sebelumnya) adalah sebagai berikut, dengan syarat ukuran setiap hasil kali terdefinisi:
 
@@ -185,7 +206,9 @@ Misalkan $A$ dan $B$ matriks-matriks yang ukurannya membuat setiap operasi di ba
 
 </Teorema>
 
-Bedah teorema keempat itu pelan-pelan, karena sifat inilah yang paling sering salah tulis. Rumus $(AB)^t = B^t A^t$ mengatakan bahwa transpose dari hasil kali adalah hasil kali transpose-transposenya **dengan urutan dibalik**: $B^t$ dulu, baru $A^t$. Alasannya bisa dibaca dari definisi entri: $((AB)^t)_{ij} = (AB)_{ji}$, yaitu hasil kali titik baris ke-$j$ dari $A$ dengan kolom ke-$i$ dari $B$; sedangkan $(B^t A^t)_{ij}$ adalah hasil kali titik baris ke-$i$ dari $B^t$ dengan kolom ke-$j$ dari $A^t$, dan baris ke-$i$ dari $B^t$ tidak lain adalah kolom ke-$i$ dari $B$, sementara kolom ke-$j$ dari $A^t$ tidak lain adalah baris ke-$j$ dari $A$. Kedua hasil kali titik itu menjumlahkan pasangan bilangan yang sama, hanya urutan penjumlahannya saja yang berbeda. Contoh 2 di bawah memeriksa teorema ini dengan angka konkret sampai tuntas.
+Bedah teorema keempat itu pelan-pelan, karena sifat inilah yang paling sering salah tulis. Rumus $(AB)^t = B^t A^t$ mengatakan bahwa transpose dari hasil kali adalah hasil kali transpose-transposenya **dengan urutan dibalik**: $B^t$ dulu, baru $A^t$.
+
+Alasannya terlihat dari definisi entri: $((AB)^t)_{ij} = (AB)_{ji}$ adalah hasil kali titik baris ke-$j$ dari $A$ dengan kolom ke-$i$ dari $B$. Di sisi lain, $(B^t A^t)_{ij}$ memasangkan baris ke-$i$ dari $B^t$ (yaitu kolom ke-$i$ dari $B$) dengan kolom ke-$j$ dari $A^t$ (yaitu baris ke-$j$ dari $A$), sehingga keduanya menjumlahkan pasangan bilangan yang persis sama. Contoh 2 di bawah memeriksa teorema ini dengan angka konkret sampai tuntas.
 
 <Teorema judul="Sifat-sifat trace">
 
@@ -197,7 +220,13 @@ Misalkan $A$ dan $B$ matriks kuadrat berukuran sama, dan $c$ sebarang skalar. Be
 
 </Teorema>
 
-Ketiga sifat ini mengikuti dari definisi trace sebagai jumlah entri diagonal. Sifat pertama benar karena entri diagonal dari $A + B$ adalah jumlah entri diagonal $A$ dan $B$ yang seletak, lalu penjumlahan boleh dikelompokkan ulang. Sifat kedua benar karena setiap entri diagonal $cA$ adalah $c$ kali entri diagonal $A$. Sifat ketiga benar karena transpose tidak mengubah diagonal utama: entri $(i, i)$ tetap berada di tempatnya saat baris dan kolom dipertukarkan. Sifat-sifat ini dipakai di Bab 11, ketika trace muncul bersama nilai eigen.
+Ketiga sifat ini mengikuti langsung dari definisi trace sebagai jumlah entri diagonal:
+
+- Sifat pertama benar karena entri diagonal $A + B$ adalah jumlah entri diagonal $A$ dan $B$ yang seletak.
+- Sifat kedua benar karena setiap entri diagonal $cA$ adalah $c$ kali entri diagonal $A$.
+- Sifat ketiga benar karena transpose tidak mengubah posisi diagonal utama $(i, i)$.
+
+Sifat-sifat ini dipakai di Bab 11, ketika trace muncul bersama nilai eigen.
 
 <KapanDipakai judul="Sinyal kata kunci soal">
 
@@ -256,15 +285,19 @@ $$
 
 **Ditanya.** Hitung $AB$.
 
-**Jawab.** Periksa ukuran dulu. $A$ berukuran $3 \times 2$ dan $B$ berukuran $2 \times 1$. Banyak kolom $A$ adalah $2$ dan banyak baris $B$ adalah $2$, jadi keduanya sama dan $AB$ terdefinisi. Ukuran hasilnya adalah $3 \times 1$, yaitu vektor kolom dengan tiga entri.
+**Jawab.** Periksa ukuran dulu: $A$ berukuran $3 \times 2$ dan $B$ berukuran $2 \times 1$. Banyak kolom $A$ sama dengan banyak baris $B$ (sama-sama $2$), sehingga $AB$ terdefinisi dengan ukuran $3 \times 1$ (vektor kolom tiga entri).
 
-**Langkah 1.** Hitung entri pertama, $(AB)_{11}$. Ambil baris pertama $A$, yaitu $[0\ 2]$, dan kolom $B$, yaitu $\begin{pmatrix} -2 \\ 4 \end{pmatrix}$. Kalikan berpasangan: $0 \cdot (-2) = 0$ dan $2 \cdot 4 = 8$. Jumlahkan: $0 + 8 = 8$.
+**Langkah 1.** Hitung entri pertama $(AB)_{11}$ dengan memasangkan baris pertama $A$, $[0\ 2]$, dan kolom $B$: kalikan $0 \cdot (-2) = 0$ dan $2 \cdot 4 = 8$, lalu jumlahkan $0 + 8 = 8$.
 
-**Langkah 2.** Hitung entri kedua, $(AB)_{21}$. Ambil baris kedua $A$, yaitu $[-1\ 3]$, dan kolom $B$. Kalikan berpasangan: $(-1) \cdot (-2) = 2$ dan $3 \cdot 4 = 12$. Jumlahkan: $2 + 12 = 14$.
+**Langkah 2.** Hitung entri kedua $(AB)_{21}$ dengan memasangkan baris kedua $A$, $[-1\ 3]$, dan kolom $B$: kalikan $(-1) \cdot (-2) = 2$ dan $3 \cdot 4 = 12$, lalu jumlahkan $2 + 12 = 14$.
 
-**Langkah 3.** Hitung entri ketiga, $(AB)_{31}$. Ambil baris ketiga $A$, yaitu $[5\ 1]$, dan kolom $B$. Kalikan berpasangan: $5 \cdot (-2) = -10$ dan $1 \cdot 4 = 4$. Jumlahkan: $-10 + 4 = -6$.
+**Langkah 3.** Hitung entri ketiga $(AB)_{31}$ dengan memasangkan baris ketiga $A$, $[5\ 1]$, dan kolom $B$: kalikan $5 \cdot (-2) = -10$ dan $1 \cdot 4 = 4$, lalu jumlahkan $-10 + 4 = -6$.
 
-Ketiga entri sudah terisi, dan tidak ada entri lain karena hasilnya berukuran $3 \times 1$. Jadi $\boxed{AB = \begin{pmatrix} 8 \\ 14 \\ -6 \end{pmatrix}}$.
+Ketiga entri sudah terisi, dan tidak ada entri lain karena hasilnya berukuran $3 \times 1$. Jadi
+
+$$
+\boxed{AB = \begin{pmatrix} 8 \\ 14 \\ -6 \end{pmatrix}}.
+$$
 
 **Cek.** Periksa entri kedua dengan menghitung ulang dari arah yang berbeda: $(-1) \cdot (-2) + 3 \cdot 4 = 2 + 12 = 14$, sama dengan hasil di atas. Ukuran hasil $3 \times 1$ juga sesuai dengan aturan baris ikut $A$ dan kolom ikut $B$.
 
@@ -290,9 +323,18 @@ $$
 
 **Ditanya.** Hitung $(AB)^t$ dan $B^t A^t$ secara terpisah, lalu periksa apakah keduanya sama.
 
-**Jawab.** Periksa ukuran dulu. $A$ berukuran $2 \times 3$ dan $B$ berukuran $3 \times 2$, jadi $AB$ terdefinisi dan berukuran $2 \times 2$. Transposenya, $(AB)^t$, berukuran $2 \times 2$ juga. Di ruas lain, $B^t$ berukuran $2 \times 3$ dan $A^t$ berukuran $3 \times 2$, jadi $B^t A^t$ terdefinisi dan berukuran $2 \times 2$. Kedua ruas punya ukuran yang sama, sehingga perbandingan keduanya bermakna.
+**Jawab.** Periksa ukuran dulu: $A$ berukuran $2 \times 3$ dan $B$ berukuran $3 \times 2$, sehingga $AB$ terdefinisi berukuran $2 \times 2$ dan transposenya $(AB)^t$ juga berukuran $2 \times 2$.
 
-**Langkah 1.** Hitung $AB$. Entri $(1, 1)$: baris pertama $A$ dikali kolom pertama $B$, yaitu $1 \cdot 7 + 2 \cdot 9 + 3 \cdot 11 = 7 + 18 + 33 = 58$. Entri $(1, 2)$: baris pertama $A$ dikali kolom kedua $B$, yaitu $1 \cdot 8 + 2 \cdot 10 + 3 \cdot 12 = 8 + 20 + 36 = 64$. Entri $(2, 1)$: baris kedua $A$ dikali kolom pertama $B$, yaitu $4 \cdot 7 + 5 \cdot 9 + 6 \cdot 11 = 28 + 45 + 66 = 139$. Entri $(2, 2)$: baris kedua $A$ dikali kolom kedua $B$, yaitu $4 \cdot 8 + 5 \cdot 10 + 6 \cdot 12 = 32 + 50 + 72 = 154$. Jadi
+Di ruas lain, $B^t$ berukuran $2 \times 3$ dan $A^t$ berukuran $3 \times 2$, sehingga $B^t A^t$ terdefinisi berukuran $2 \times 2$. Kedua ruas berukuran sama, sehingga perbandingan keduanya bermakna.
+
+**Langkah 1.** Hitung $AB$ entri demi entri:
+
+- Entri $(1, 1)$: $1 \cdot 7 + 2 \cdot 9 + 3 \cdot 11 = 7 + 18 + 33 = 58$.
+- Entri $(1, 2)$: $1 \cdot 8 + 2 \cdot 10 + 3 \cdot 12 = 8 + 20 + 36 = 64$.
+- Entri $(2, 1)$: $4 \cdot 7 + 5 \cdot 9 + 6 \cdot 11 = 28 + 45 + 66 = 139$.
+- Entri $(2, 2)$: $4 \cdot 8 + 5 \cdot 10 + 6 \cdot 12 = 32 + 50 + 72 = 154$.
+
+Jadi
 
 $$
 AB = \begin{pmatrix}
@@ -301,7 +343,7 @@ AB = \begin{pmatrix}
 \end{pmatrix}.
 $$
 
-**Langkah 2.** Hitung $(AB)^t$ dengan menukar baris dan kolom $AB$. Baris pertama $AB$, yaitu $[58\ 64]$, menjadi kolom pertama $(AB)^t$. Baris kedua $AB$, yaitu $[139\ 154]$, menjadi kolom kedua $(AB)^t$. Jadi
+**Langkah 2.** Hitung $(AB)^t$ dengan menukar baris dan kolom $AB$: baris pertama $[58\ 64]$ menjadi kolom pertama, dan baris kedua $[139\ 154]$ menjadi kolom kedua. Jadi
 
 $$
 (AB)^t = \begin{pmatrix}
@@ -329,7 +371,14 @@ A^t = \begin{pmatrix}
 \end{pmatrix}.
 $$
 
-**Langkah 4.** Hitung $B^t A^t$. Entri $(1, 1)$: baris pertama $B^t$ dikali kolom pertama $A^t$, yaitu $7 \cdot 1 + 9 \cdot 2 + 11 \cdot 3 = 7 + 18 + 33 = 58$. Entri $(1, 2)$: baris pertama $B^t$ dikali kolom kedua $A^t$, yaitu $7 \cdot 4 + 9 \cdot 5 + 11 \cdot 6 = 28 + 45 + 66 = 139$. Entri $(2, 1)$: baris kedua $B^t$ dikali kolom pertama $A^t$, yaitu $8 \cdot 1 + 10 \cdot 2 + 12 \cdot 3 = 8 + 20 + 36 = 64$. Entri $(2, 2)$: baris kedua $B^t$ dikali kolom kedua $A^t$, yaitu $8 \cdot 4 + 10 \cdot 5 + 12 \cdot 6 = 32 + 50 + 72 = 154$. Jadi
+**Langkah 4.** Hitung $B^t A^t$ entri demi entri:
+
+- Entri $(1, 1)$: $7 \cdot 1 + 9 \cdot 2 + 11 \cdot 3 = 7 + 18 + 33 = 58$.
+- Entri $(1, 2)$: $7 \cdot 4 + 9 \cdot 5 + 11 \cdot 6 = 28 + 45 + 66 = 139$.
+- Entri $(2, 1)$: $8 \cdot 1 + 10 \cdot 2 + 12 \cdot 3 = 8 + 20 + 36 = 64$.
+- Entri $(2, 2)$: $8 \cdot 4 + 10 \cdot 5 + 12 \cdot 6 = 32 + 50 + 72 = 154$.
+
+Jadi
 
 $$
 B^t A^t = \begin{pmatrix}
@@ -338,7 +387,11 @@ B^t A^t = \begin{pmatrix}
 \end{pmatrix}.
 $$
 
-**Langkah 5.** Bandingkan entri demi entri. Entri $(1, 1)$: $58 = 58$. Entri $(1, 2)$: $139 = 139$. Entri $(2, 1)$: $64 = 64$. Entri $(2, 2)$: $154 = 154$. Keempat entri sama, jadi teorema terbukti pada contoh ini: $\boxed{(AB)^t = B^t A^t = \begin{pmatrix} 58 & 139 \\ 64 & 154 \end{pmatrix}}$.
+**Langkah 5.** Bandingkan entri demi entri: $(1, 1)$ sama ($58 = 58$), $(1, 2)$ sama ($139 = 139$), $(2, 1)$ sama ($64 = 64$), dan $(2, 2)$ sama ($154 = 154$). Keempat entri sama, jadi teorema terbukti pada contoh ini:
+
+$$
+\boxed{(AB)^t = B^t A^t = \begin{pmatrix} 58 & 139 \\ 64 & 154 \end{pmatrix}}.
+$$
 
 **Cek.** Perhatikan bahwa urutan yang dibalik itu penting: kalau kamu menghitung $A^t B^t$, ukurannya $3 \times 3$ dan $2 \times 3$ sehingga hasil kalinya bahkan tidak terdefinisi, karena banyak kolom $A^t$ adalah $2$ sedangkan banyak baris $B^t$ adalah $3$. Teorema menuntut $B^t$ di depan.
 
@@ -369,7 +422,14 @@ $$
 
 **Jawab.** Semua matriks di sini berukuran $2 \times 2$, jadi semua hasil kali yang ditanyakan terdefinisi dan berukuran $2 \times 2$, kecuali $Bx$ yang berukuran $2 \times 1$.
 
-**Langkah 1.** Hitung $BC$. Entri $(1, 1)$: $1 \cdot 0 + 2 \cdot 2 = 0 + 4 = 4$. Entri $(1, 2)$: $1 \cdot 1 + 2 \cdot 3 = 1 + 6 = 7$. Entri $(2, 1)$: $3 \cdot 0 + 4 \cdot 2 = 0 + 8 = 8$. Entri $(2, 2)$: $3 \cdot 1 + 4 \cdot 3 = 3 + 12 = 15$. Jadi
+**Langkah 1.** Hitung $BC$ entri demi entri:
+
+- Entri $(1, 1)$: $1 \cdot 0 + 2 \cdot 2 = 0 + 4 = 4$.
+- Entri $(1, 2)$: $1 \cdot 1 + 2 \cdot 3 = 1 + 6 = 7$.
+- Entri $(2, 1)$: $3 \cdot 0 + 4 \cdot 2 = 0 + 8 = 8$.
+- Entri $(2, 2)$: $3 \cdot 1 + 4 \cdot 3 = 3 + 12 = 15$.
+
+Jadi
 
 $$
 BC = \begin{pmatrix}
@@ -378,7 +438,14 @@ BC = \begin{pmatrix}
 \end{pmatrix}.
 $$
 
-**Langkah 2.** Hitung $CB$ dengan urutan dibalik. Entri $(1, 1)$: $0 \cdot 1 + 1 \cdot 3 = 0 + 3 = 3$. Entri $(1, 2)$: $0 \cdot 2 + 1 \cdot 4 = 0 + 4 = 4$. Entri $(2, 1)$: $2 \cdot 1 + 3 \cdot 3 = 2 + 9 = 11$. Entri $(2, 2)$: $2 \cdot 2 + 3 \cdot 4 = 4 + 12 = 16$. Jadi
+**Langkah 2.** Hitung $CB$ dengan urutan dibalik:
+
+- Entri $(1, 1)$: $0 \cdot 1 + 1 \cdot 3 = 0 + 3 = 3$.
+- Entri $(1, 2)$: $0 \cdot 2 + 1 \cdot 4 = 0 + 4 = 4$.
+- Entri $(2, 1)$: $2 \cdot 1 + 3 \cdot 3 = 2 + 9 = 11$.
+- Entri $(2, 2)$: $2 \cdot 2 + 3 \cdot 4 = 4 + 12 = 16$.
+
+Jadi
 
 $$
 CB = \begin{pmatrix}
@@ -387,13 +454,28 @@ CB = \begin{pmatrix}
 \end{pmatrix}.
 $$
 
-**Langkah 3.** Bandingkan $BC$ dan $CB$ entri demi entri. Entri $(1, 1)$ sudah berbeda: $4 \ne 3$. Karena satu entri saja sudah berbeda, kedua matriks itu tidak sama. Jadi $BC \ne CB$. Ini adalah bukti penyangkal konkret dengan angka bahwa perkalian matriks pada umumnya tidak komutatif.
+**Langkah 3.** Bandingkan $BC$ dan $CB$ entri demi entri: entri $(1, 1)$ sudah berbeda ($4 \ne 3$). Karena satu entri saja berbeda, $BC \ne CB$, yang menjadi bukti penyangkal konkret bahwa perkalian matriks tidak komutatif.
 
-**Langkah 4.** Hitung $Bx$. Entri pertama: baris pertama $B$ dikali kolom $x$, yaitu $1 \cdot 2 + 2 \cdot (-1) = 2 - 2 = 0$. Entri kedua: baris kedua $B$ dikali kolom $x$, yaitu $3 \cdot 2 + 4 \cdot (-1) = 6 - 4 = 2$. Jadi $\boxed{Bx = \begin{pmatrix} 0 \\ 2 \end{pmatrix}}$.
+**Langkah 4.** Hitung $Bx$: entri pertama adalah $1 \cdot 2 + 2 \cdot (-1) = 2 - 2 = 0$, dan entri kedua adalah $3 \cdot 2 + 4 \cdot (-1) = 6 - 4 = 2$. Jadi
 
-**Langkah 5.** Hitung trace-nya. Trace $B$ adalah jumlah diagonal utamanya: $\operatorname{tr}(B) = 1 + 4 = 5$. Trace $C$ adalah $\operatorname{tr}(C) = 0 + 3 = 3$. Trace $BC$ adalah jumlah diagonal utama $BC$: $\operatorname{tr}(BC) = 4 + 15 = 19$. Trace $CB$ adalah jumlah diagonal utama $CB$: $\operatorname{tr}(CB) = 3 + 16 = 19$. Jadi $\operatorname{tr}(BC) = \operatorname{tr}(CB) = 19$, walaupun $BC$ dan $CB$ sendiri berbeda. Kesamaan itu bukan kebetulan: kedua trace menjumlahkan empat hasil kali yang sama, hanya pengelompokannya berbeda. Diagonal $BC$ berasal dari $(1 \cdot 0 + 2 \cdot 2)$ dan $(3 \cdot 1 + 4 \cdot 3)$, sedangkan diagonal $CB$ berasal dari $(0 \cdot 1 + 1 \cdot 3)$ dan $(2 \cdot 2 + 3 \cdot 4)$; kedua penjumlahan itu sama-sama memuat hasil kali $0$, $4$, $3$, dan $12$.
+$$
+\boxed{Bx = \begin{pmatrix} 0 \\ 2 \end{pmatrix}}.
+$$
 
-**Cek.** Periksa $Bx$ dengan substitusi: $B \begin{pmatrix} 2 \\ -1 \end{pmatrix} = 2 \cdot \begin{pmatrix} 1 \\ 3 \end{pmatrix} + (-1) \cdot \begin{pmatrix} 2 \\ 4 \end{pmatrix} = \begin{pmatrix} 2 \\ 6 \end{pmatrix} + \begin{pmatrix} -2 \\ -4 \end{pmatrix} = \begin{pmatrix} 0 \\ 2 \end{pmatrix}$, sama dengan hasil di atas. Cara ini membaca $Bx$ sebagai jumlah kelipatan kolom-kolom $B$ — $2$ kali kolom pertama ditambah $-1$ kali kolom kedua — dan gagasan menjumlahkan kelipatan kolom seperti ini akan dipakai lagi di Bab 7.
+**Langkah 5.** Hitung trace masing-masing matriks:
+
+- $\operatorname{tr}(B) = 1 + 4 = 5$, dan $\operatorname{tr}(C) = 0 + 3 = 3$.
+- $\operatorname{tr}(BC) = 4 + 15 = 19$, dan $\operatorname{tr}(CB) = 3 + 16 = 19$.
+
+Jadi $\operatorname{tr}(BC) = \operatorname{tr}(CB) = 19$, walaupun $BC$ dan $CB$ sendiri berbeda. Kesamaan itu terjadi karena diagonal $BC$ berasal dari $(1 \cdot 0 + 2 \cdot 2)$ dan $(3 \cdot 1 + 4 \cdot 3)$, sedangkan diagonal $CB$ berasal dari $(0 \cdot 1 + 1 \cdot 3)$ dan $(2 \cdot 2 + 3 \cdot 4)$, sehingga keduanya menjumlahkan hasil kali $0$, $4$, $3$, dan $12$.
+
+**Cek.** Periksa $Bx$ dengan menulisnya sebagai kombinasi kelipatan kolom-kolom $B$:
+
+$$
+B \begin{pmatrix} 2 \\ -1 \end{pmatrix} = 2 \cdot \begin{pmatrix} 1 \\ 3 \end{pmatrix} + (-1) \cdot \begin{pmatrix} 2 \\ 4 \end{pmatrix} = \begin{pmatrix} 2 \\ 6 \end{pmatrix} + \begin{pmatrix} -2 \\ -4 \end{pmatrix} = \begin{pmatrix} 0 \\ 2 \end{pmatrix}.
+$$
+
+Hasilnya sama dengan Langkah 4, dan gagasan menjumlahkan kelipatan kolom seperti ini akan dipakai lagi di Bab 7.
 
 </Contoh>
 
@@ -405,7 +487,15 @@ $$
 <Benar>Periksa dulu: banyak kolom matriks pertama harus sama dengan banyak baris matriks kedua. Kalau tidak sama, $AB$ tidak terdefinisi. Ukuran hasil selalu $m \times n$, dengan $m$ dari matriks pertama dan $n$ dari matriks kedua.</Benar>
 
 <Salah>Mengira $AB = BA$ karena perkalian bilangan biasa komutatif.</Salah>
-<Benar>Perkalian matriks pada umumnya tidak komutatif. Contoh 3 menunjukkan $BC = \begin{pmatrix} 4 & 7 \\ 8 & 15 \end{pmatrix}$ sedangkan $CB = \begin{pmatrix} 3 & 4 \\ 11 & 16 \end{pmatrix}$, jadi $BC \ne CB$.</Benar>
+<Benar>
+
+Perkalian matriks pada umumnya tidak komutatif. Contoh 3 menunjukkan $BC \ne CB$:
+
+$$
+BC = \begin{pmatrix} 4 & 7 \\ 8 & 15 \end{pmatrix}, \qquad CB = \begin{pmatrix} 3 & 4 \\ 11 & 16 \end{pmatrix}.
+$$
+
+</Benar>
 
 <Salah>Menulis $(AB)^t = A^t B^t$ tanpa membalik urutan.</Salah>
 <Benar>Transpose dari hasil kali membalik urutan: $(AB)^t = B^t A^t$. Contoh 2 memeriksa kesamaan ini entri demi entri dan menunjukkan $A^t B^t$ bahkan tidak terdefinisi pada contoh itu.</Benar>
