@@ -22,10 +22,14 @@ export default async function UasHubPage() {
   const courses = await Promise.all(
     site.courses.map(async (course) => {
       const uasChapters = getUasChapters(course.slug);
+      const uasChapterSlugs = new Set(uasChapters.map((chapter) => chapter.slug));
       const coursePages = allPages.filter((page) => page.slugs[0] === course.slug);
       const questions = await getQuestions(course.slug);
       const uasQuestions = questions.filter((q) => q.ujian === 'uas');
       const pastExamCount = uasQuestions.filter((q) => /\buas\b/i.test(q.sumber)).length;
+      const extraUasPages = coursePages
+        .filter((page) => !uasChapterSlugs.has(page.slugs[2] ?? '') && page.data.ujian === 'uas')
+        .sort((a, b) => (Number.parseInt(a.slugs[2] ?? '', 10) || 999) - (Number.parseInt(b.slugs[2] ?? '', 10) || 999) || (a.data.urutan ?? 999) - (b.data.urutan ?? 999));
 
       return {
         ...course,
@@ -36,6 +40,7 @@ export default async function UasHubPage() {
             .sort((a, b) => (a.data.urutan ?? 999) - (b.data.urutan ?? 999)),
           questionCount: uasQuestions.filter((q) => q.bab === chapter.slug).length,
         })),
+        extraUasPages,
         uasQuestionCount: uasQuestions.length,
         foundationCount: questions.filter((question) => question.ujian === 'fondasi-uas').length,
         pastExamCount,
@@ -109,6 +114,11 @@ export default async function UasHubPage() {
                       <Link className="action" href="/uas/tabel-z?alat=pilih-uji">Peta Pilih Uji</Link>
                     </>
                   )}
+                  {course.extraUasPages.map((lesson) => (
+                    <Link key={lesson.url} className="action" href={lesson.url}>
+                      {lesson.data.title} <ArrowRight size={15} aria-hidden />
+                    </Link>
+                  ))}
                   {course.foundationCount > 0 && (
                     <Link className="action" href={`/latihan/${course.slug}?fokus=fondasi-uas`}>Latihan Fondasi UAS ({course.foundationCount})</Link>
                   )}
