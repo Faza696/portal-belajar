@@ -19,6 +19,7 @@ const tables = {
   rate_events: [],
 };
 const proofs = new Map();
+const storageBuckets = new Map(); // bucket -> Map(path -> body string)
 const signedProofs = new Map();
 
 class FixtureError extends Error {
@@ -38,7 +39,7 @@ function duplicate(constraint) {
 }
 
 function validateDeviceLimit(values) {
-  if (Object.hasOwn(values, "max_devices") && values.max_devices !== 1) {
+  if (Object.hasOwn(values, "max_devices") && values.max_devices !== 2) {
     throw new FixtureError(400, "23514", 'new row violates check constraint "licenses_max_devices_check"');
   }
 }
@@ -53,7 +54,7 @@ function insertLicense(values) {
     duplicate("licenses_order_id_key");
   }
   const row = {
-    id: randomUUID(), order_id: null, full_name: null, status: "active", max_devices: 1,
+    id: randomUUID(), order_id: null, full_name: null, status: "active", max_devices: 2,
     device_binding_id: randomUUID(),
     expires_at: null, note: null, email_sent_at: null, resend_count: 0, created_at: now(), ...values,
   };
@@ -75,7 +76,7 @@ const procedures = {
     };
   },
   take_rate_event({ p_kind: kind, p_key: key, p_limit: quota, p_window_seconds: seconds }) {
-    if (!["order", "redeem", "admin_login", "resend", "status"].includes(kind) ||
+    if (!["order", "redeem", "admin_login", "resend", "status", "leaderboard", "leaderboard_ip"].includes(kind) ||
       !key || !Number.isInteger(quota) || quota < 1 || !Number.isInteger(seconds) || seconds < 1) {
       fail("invalid_rate_limit");
     }
@@ -139,11 +140,13 @@ const procedures = {
     if (!license || license.status !== "active" || (license.expires_at && Date.parse(license.expires_at) <= Date.now())) {
       fail("invalid_license");
     }
-    const existing = tables.license_devices.find((row) => row.license_id === license.id);
+    const existing = tables.license_devices.find((row) =>
+      row.license_id === license.id && row.device_id === args.p_device_id);
     const values = { last_seen: now(), user_agent: args.p_user_agent };
     if (existing) {
-      if (existing.device_id !== args.p_device_id) fail("device_limit");
       Object.assign(existing, values);
+    } else if (tables.license_devices.filter((row) => row.license_id === license.id).length >= license.max_devices) {
+      fail("device_limit");
     } else {
       tables.license_devices.push({
         id: randomUUID(), license_id: license.id, device_id: args.p_device_id, first_seen: now(), ...values,
@@ -312,6 +315,50 @@ async function fixtureResponse(request) {
       return Response.json({ signedURL: pathname.slice("/storage/v1".length) + "?token=" + token });
     }
     if (pathname === bucket || pathname.startsWith(bucket + "/")) return await storage(request, pathname);
+    const bucketMatch = /^\/storage\/v1\/bucket(?:\/([a-z0-9-]+))?$/.exec(pathname);
+    if (bucketMatch) {
+      if (request.method === "POST") {
+        const body = await request.json();
+        const name = body.id ?? body.name;
+        if (!storageBuckets.has(name)) storageBuckets.set(name, new Map());
+        return Response.json({ name });
+      }
+      const name = bucketMatch[1];
+      if (!storageBuckets.has(name)) {
+        return Response.json({ statusCode: "404", error: "Bucket not found", message: "Bucket not found", code: "NoSuchBucket" }, { status: 404 });
+      }
+      return Response.json({ id: name, name, public: false });
+    }
+    const listMatch = /^\/storage\/v1\/object\/list\/([a-z0-9-]+)$/.exec(pathname);
+    if (listMatch && request.method === "POST") {
+      const body = await request.json();
+      const objects = storageBuckets.get(listMatch[1]) ?? new Map();
+      const prefix = body.prefix ? body.prefix + "/" : "";
+      const names = [...objects.keys()]
+        .filter((key) => key.startsWith(prefix) && !key.slice(prefix.length).includes("/"))
+        .map((key) => key.slice(prefix.length)).sort();
+      const offset = body.offset ?? 0;
+      return Response.json(names.slice(offset, offset + (body.limit ?? 100)).map((name) => ({ name })));
+    }
+    const objectMatch = /^\/storage\/v1\/object\/(?:authenticated\/)?([a-z0-9-]+)\/(.+)$/.exec(pathname);
+    if (objectMatch) {
+      const [, name, key] = objectMatch;
+      if (!storageBuckets.has(name)) storageBuckets.set(name, new Map());
+      const objects = storageBuckets.get(name);
+      if (request.method === "GET") {
+        if (!objects.has(key)) {
+          return Response.json({ statusCode: "404", error: "Object not found", message: "Object not found", code: "NoSuchKey" }, { status: 404 });
+        }
+        return new Response(objects.get(key), { headers: { "content-type": "application/json" } });
+      }
+      if (request.method === "POST" || request.method === "PUT") {
+        if (objects.has(key) && request.headers.get("x-upsert") !== "true") {
+          return Response.json({ statusCode: "409", error: "Duplicate", message: "The resource already exists", code: "Duplicate" }, { status: 409 });
+        }
+        objects.set(key, await request.text());
+        return Response.json({ Key: name + "/" + key });
+      }
+    }
     if (pathname.startsWith("/rest/v1/rpc/") && request.method === "POST") {
       const name = pathname.slice("/rest/v1/rpc/".length);
       if (!Object.hasOwn(procedures, name)) throw new FixtureError(404, "PGRST202", "Unsupported fixture RPC " + name);

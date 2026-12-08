@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Check } from 'lucide-react';
 import { getLearningTier, LEARNING_TIERS, parseNickname, XP_BY_SOURCE, type LeaderboardSnapshot } from '@/lib/learning-profile';
-import { syncLearning } from '@/lib/learning-client';
+import { LearningRequestError, syncLearning } from '@/lib/learning-client';
 import { AVATAR_CHANGE_EVENT, AVATAR_SRC, AVATAR_STORAGE_KEY, usePortalAvatar, type PortalAvatar } from './profile-avatar-button';
 import styles from './learning-profile.module.css';
 
@@ -30,7 +30,15 @@ export function LearningProfilePanel({ site, full = false }: { site: string; ful
     function refresh() {
       syncLearning(site).then(value => {
         if (active) { setBoard(value); setNotice(''); }
-      }).catch(() => { if (active) setNotice('Peringkat belum bisa dimuat.'); });
+      }).catch((error: unknown) => {
+        if (!active) return;
+        const status = error instanceof LearningRequestError ? error.status : 0;
+        setNotice(status === 429
+          ? 'Terlalu banyak permintaan. Tunggu sebentar, lalu coba lagi.'
+          : status >= 500
+            ? 'Layanan peringkat sedang tidak tersedia. Coba lagi nanti.'
+            : 'Peringkat belum bisa dimuat.');
+      });
     }
     refresh();
     window.addEventListener('focus', refresh);
@@ -47,7 +55,12 @@ export function LearningProfilePanel({ site, full = false }: { site: string; ful
       setBoard(await syncLearning(site, valid));
       setNotice('Nama tersimpan.');
       setName('');
-    } catch { setNotice('Nama belum tersimpan. Silakan coba lagi.'); }
+    } catch (error: unknown) {
+      const status = error instanceof LearningRequestError ? error.status : 0;
+      setNotice(status === 429
+        ? 'Terlalu banyak percobaan. Tunggu sebentar, lalu coba lagi.'
+        : 'Nama belum tersimpan. Silakan coba lagi.');
+    }
     finally { setSaving(false); }
   }
 
@@ -153,8 +166,23 @@ export function LearningProfilePanel({ site, full = false }: { site: string; ful
       <p>Setiap materi yang kamu tandai selesai bernilai {XP_BY_SOURCE.read} XP. Setiap soal yang kamu jawab benar bernilai {XP_BY_SOURCE.correct} XP. Masing-masing dihitung sekali.</p>
       <h2>Peringkat keseluruhan</h2>
       {board.mode === 'demo' && <p>Mode demo. Baris bertanda “Contoh” memakai data simulasi.</p>}
+      {board.entries.length > 0 && (
+        <ol className={styles.podium} aria-label="Podium tiga peringkat teratas">
+          {board.entries.slice(0, 3).map(row => (
+            <li key={row.rank} className={styles.podiumCard} data-rank={row.rank} data-own={row.isYou}>
+              <span className={styles.podiumMedal} aria-hidden="true">{row.rank === 1 ? '🥇' : row.rank === 2 ? '🥈' : '🥉'}</span>
+              <span className={styles.podiumRank}>#{row.rank}</span>
+              <strong className={styles.podiumName} title={row.nickname}>{row.nickname}</strong>
+              {row.isYou && <span className={styles.youBadge}>Kamu</span>}
+              {row.isDemo && <span className={styles.demoTag}>Contoh</span>}
+              <span className={styles.podiumXp}>{row.xp} XP</span>
+              <span className={styles.podiumMeta}>{row.readCount} materi · {row.correctCount} soal</span>
+            </li>
+          ))}
+        </ol>
+      )}
       <div className={styles.scroll} tabIndex={0} role="region" aria-label="Tabel peringkat">
-        <table><thead><tr><th>Peringkat</th><th>Nama</th><th>Level</th><th className={styles.xpCell}>XP</th></tr></thead>
+        <table><thead><tr><th>Peringkat</th><th>Nama</th><th className={styles.levelCell}>Level</th><th className={styles.numCell}>Materi Selesai</th><th className={styles.numCell}>Soal Benar</th><th className={styles.xpCell}>XP</th></tr></thead>
         <tbody>{board.entries.map((row, i) => <tr key={i} data-own={row.isYou}><td>{row.rank <= 3
           ? <span className={styles.medal} data-rank={row.rank} aria-label={'Peringkat ' + row.rank}>#{row.rank}</span>
           : '#' + row.rank}</td>
@@ -165,9 +193,9 @@ export function LearningProfilePanel({ site, full = false }: { site: string; ful
               {row.isDemo && <span className={styles.demoTag}>Contoh</span>}
             </span>
           </th>
-          <td><span className={styles.badge}>{getLearningTier(row.xp).label}</span></td><td className={styles.xpCell}>{row.xp}</td></tr>)}</tbody></table>
+          <td className={styles.levelCell}><span className={styles.badge}>{getLearningTier(row.xp).label}</span></td><td className={styles.numCell}>{row.readCount}</td><td className={styles.numCell}>{row.correctCount}</td><td className={styles.xpCell}>{row.xp}</td></tr>)}</tbody></table>
       </div>
-      {board.entries.length === 0 && <p>Belum ada siswa terdaftar.</p>}
+      {board.entries.length === 0 && <p role="status">Belum ada siswa di papan peringkat. Isi nama panggilan di atas untuk menjadi yang pertama.</p>}
     </>}
   </section>;
 }

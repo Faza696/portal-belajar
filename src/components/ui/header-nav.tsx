@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Flame } from 'lucide-react';
+import { Flame, Trophy } from 'lucide-react';
 
 function isRouteActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -33,6 +33,12 @@ export function HeaderNav({ hasUas }: { hasUas: boolean }) {
         aria-current={isRouteActive(pathname, '/latihan') ? 'page' : undefined}
       >
         Latihan
+      </Link>
+      <Link
+        href="/leaderboard"
+        aria-current={isRouteActive(pathname, '/leaderboard') ? 'page' : undefined}
+      >
+        <Trophy size={15} aria-hidden /> Leaderboard
       </Link>
     </nav>
   );

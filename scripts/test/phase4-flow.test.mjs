@@ -188,8 +188,8 @@ test("manual purchase, approval, redemption, and revocation", async (t) => {
   assert.equal(issued.emailSent, true);
   assert.match(issued.license.code, /^UM-/);
   const [manualRow] = await fixtureRows("licenses?code=eq." + issued.license.code);
-  assert.equal(manualRow.max_devices, 1);
-  assert.equal(license.max_devices, 1);
+  assert.equal(manualRow.max_devices, 2);
+  assert.equal(license.max_devices, 2);
   assert.ok(manualRow.email_sent_at);
   assert.equal(manualRow.order_id, null);
 
@@ -218,17 +218,19 @@ test("manual purchase, approval, redemption, and revocation", async (t) => {
   const enter = (deviceId = randomUUID()) => post(redeem, "/api/redeem", { email, code: license.code, deviceId, next: premium });
   const candidates = [randomUUID(), randomUUID()];
   const responses = await Promise.all(candidates.map(enter));
-  assert.deepEqual(responses.map((response) => response.status).sort(), [200, 409]);
-  const winner = responses.findIndex((response) => response.status === 200);
-  const firstDevice = candidates[winner];
-  const replacement = candidates[1 - winner];
-  const redeemed = responses[winner];
+  assert.deepEqual(responses.map((response) => response.status).sort(), [200, 200]);
+  const [firstDevice, replacement] = candidates;
+  const redeemed = responses[0];
+  const secondAccess = cookieHeader(responses[1], ["akses", "did"]);
+  assert.equal((await visit(premium, secondAccess)).headers.get("x-middleware-next"), "1");
   const access = cookieHeader(redeemed, ["akses", "did"]);
   assert.equal((await result(redeemed, 200)).next, premium);
   assert.equal((await visit(premium, access)).headers.get("x-middleware-next"), "1");
   assert.equal((await visit("/api/search?query=integral", access)).headers.get("x-middleware-next"), "1");
   await result(await enter(firstDevice), 200);
-  await result(await enter(replacement), 409);
+  await result(await enter(replacement), 200);
+  const third = await enter();
+  assert.equal((await result(third, 409)).error.includes("dua perangkat"), true);
 
   const oldAccess = oldAccessCookie(access);
   const refreshed = await visit(premium, oldAccess);
@@ -247,10 +249,12 @@ test("manual purchase, approval, redemption, and revocation", async (t) => {
   const licenseUrl = "/api/admin/licenses/" + license.id;
   const licenseParams = { id: license.id };
   const expiresAt = new Date(Date.now() + 86400_000).toISOString();
-  const settings = { maxDevices: 1, expiresAt };
+  const settings = { maxDevices: 2, expiresAt };
   await result(await post(updateLicense, licenseUrl + "/update", settings, undefined, licenseParams), 401);
   await result(await post(updateLicense, licenseUrl + "/update", { ...settings, maxDevices: 0 }, admin, licenseParams), 400);
-  await result(await post(updateLicense, licenseUrl + "/update", { ...settings, maxDevices: 2 }, admin, licenseParams), 400);
+  await result(await post(updateLicense, licenseUrl + "/update", { ...settings, maxDevices: 1 }, admin, licenseParams), 400);
+  await result(await post(updateLicense, licenseUrl + "/update", { ...settings, maxDevices: 3 }, admin, licenseParams), 400);
+  await result(await post(updateLicense, licenseUrl + "/update", settings, admin, licenseParams), 200);
   await result(await post(updateLicense, licenseUrl + "/update", { expiresAt }, admin, licenseParams), 200);
   await result(await post(resetDevices, licenseUrl + "/reset-devices", {}, admin, licenseParams), 200);
   await result(await post(changeStatus, licenseUrl + "/status", { status: "active" }, admin, licenseParams), 200);
@@ -259,7 +263,7 @@ test("manual purchase, approval, redemption, and revocation", async (t) => {
   assert.equal(licenseSearch.licenses.length, 1);
   const [updatedLicense] = licenseSearch.licenses;
   assert.equal(updatedLicense.id, license.id);
-  assert.equal(updatedLicense.max_devices, 1);
+  assert.equal(updatedLicense.max_devices, 2);
   assert.equal(updatedLicense.expires_at, expiresAt);
   assert.equal(updatedLicense.status, "active");
   assert.deepEqual(updatedLicense.devices, []);
@@ -269,7 +273,12 @@ test("manual purchase, approval, redemption, and revocation", async (t) => {
   await result(switched, 200);
   assert.equal((await visit(premium, replacementAccess)).headers.get("x-middleware-next"), "1");
   assert.equal((await visit(premium, access)).status, 307);
-  await result(await enter(firstDevice), 409);
+  const rejoined = await enter(firstDevice);
+  const rejoinedAccess = cookieHeader(rejoined, ["akses", "did"]);
+  await result(rejoined, 200);
+  assert.equal((await visit(premium, rejoinedAccess)).headers.get("x-middleware-next"), "1");
+  assert.equal((await visit(premium, replacementAccess)).headers.get("x-middleware-next"), "1");
+  await result(await enter(), 409);
 
   await result(await post(resetDevices, licenseUrl + "/reset-devices", {}, admin, licenseParams), 200);
   const rebound = await enter(firstDevice);
@@ -278,4 +287,5 @@ test("manual purchase, approval, redemption, and revocation", async (t) => {
   assert.equal((await visit(premium, reboundAccess)).headers.get("x-middleware-next"), "1");
   assert.equal((await visit(premium, access)).status, 307);
   assert.equal((await visit(premium, replacementAccess)).status, 307);
+  assert.equal((await visit(premium, rejoinedAccess)).status, 307);
 });

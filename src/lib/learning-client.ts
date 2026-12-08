@@ -6,7 +6,7 @@ const prefix = (site: string) => 'learning:' + site + ':';
 const eventKey = (site: string, item: LearningActivity) => prefix(site) + item.source + ':' + item.target;
 let queue: Promise<unknown> = Promise.resolve();
 
-class LearningRequestError extends Error {
+export class LearningRequestError extends Error {
   constructor(readonly status: number) {
     super('Profil belum tersinkron. Coba lagi saat koneksi tersedia.');
   }

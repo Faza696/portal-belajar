@@ -160,33 +160,41 @@ export async function getProgressStore(write = false) {
 }
 
 const demoExamples = [
-  { id: 'demo-awan', nickname: 'Awan', xp: 380, isDemo: true },
-  { id: 'demo-kenanga', nickname: 'Kenanga', xp: 220, isDemo: true },
-  { id: 'demo-nara', nickname: 'Nara', xp: 90, isDemo: true },
+  { id: 'demo-awan', nickname: 'Awan', xp: 380, readCount: 18, correctCount: 10, isDemo: true },
+  { id: 'demo-kenanga', nickname: 'Kenanga', xp: 220, readCount: 12, correctCount: 5, isDemo: true },
+  { id: 'demo-nara', nickname: 'Nara', xp: 90, readCount: 5, correctCount: 2, isDemo: true },
 ];
 
 export async function leaderboard(
   id: string, { store, mode, available }: Awaited<ReturnType<typeof getProgressStore>>,
 ): Promise<LeaderboardSnapshot> {
   const [members, eventNames] = available ? await Promise.all([store.members(), store.events()]) : [[], []];
-  const totals = new Map<string, number>();
+  const totals = new Map<string, { xp: number; readCount: number; correctCount: number }>();
   for (const event of eventNames) {
     const match = /^([a-f0-9]{64})-(read|correct)-[a-f0-9]{64}$/.exec(event);
     if (!match) continue;
     const [, member, source] = match;
-    const xp = source === 'read' ? XP_BY_SOURCE.read : XP_BY_SOURCE.correct;
-    totals.set(member, (totals.get(member) ?? 0) + xp);
+    const row = totals.get(member) ?? { xp: 0, readCount: 0, correctCount: 0 };
+    if (source === 'read') { row.xp += XP_BY_SOURCE.read; row.readCount += 1; }
+    else { row.xp += XP_BY_SOURCE.correct; row.correctCount += 1; }
+    totals.set(member, row);
   }
 
-  const rankedMembers = members.map((member) => ({ ...member, xp: totals.get(member.id) ?? 0, isDemo: false }));
+  const rankedMembers = members.map((member) => ({
+    ...member,
+    xp: totals.get(member.id)?.xp ?? 0,
+    readCount: totals.get(member.id)?.readCount ?? 0,
+    correctCount: totals.get(member.id)?.correctCount ?? 0,
+    isDemo: false,
+  }));
   if (mode === 'demo') rankedMembers.push(...demoExamples);
   const ordered = rankedMembers.sort((left, right) => right.xp - left.xp ||
       left.nickname.localeCompare(right.nickname, 'id') || left.id.localeCompare(right.id));
-  const entries: LeaderboardEntry[] = ordered.map(({ id: member, nickname, xp, isDemo }, index) => ({
-    nickname, xp, rank: index + 1, isYou: member === id, isDemo,
+  const entries: LeaderboardEntry[] = ordered.map(({ id: member, nickname, xp, readCount, correctCount, isDemo }, index) => ({
+    nickname, xp, readCount, correctCount, rank: index + 1, isYou: member === id, isDemo,
   }));
   const own = entries.find(({ isYou }) => isYou);
-  const xp = totals.get(id) ?? 0;
+  const xp = totals.get(id)?.xp ?? 0;
   return {
     mode, entries,
     total: entries.length,

@@ -16,7 +16,10 @@ export type LearningActivity =
   | { source: "read"; target: string }
   | { source: "correct"; target: string; answer: string };
 export type LearningProfile = { nickname: string | null; xp: number; rank: number | null };
-export type LeaderboardEntry = { nickname: string; xp: number; rank: number; isYou: boolean; isDemo?: boolean };
+export type LeaderboardEntry = {
+  nickname: string; xp: number; rank: number; isYou: boolean; isDemo?: boolean;
+  readCount: number; correctCount: number;
+};
 export type LeaderboardSnapshot = {
   mode: "live" | "demo";
   entries: LeaderboardEntry[];
