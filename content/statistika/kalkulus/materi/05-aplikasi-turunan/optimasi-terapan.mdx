@@ -1,6 +1,6 @@
 ---
 title: "Optimasi Terapan"
-description: "Mengubah soal cerita menjadi soal ekstrem satu peubah: memodelkan besaran yang dioptimalkan sebagai fungsi dari satu peubah beserta domain fisiknya, menemukan titik kritisnya, dan memverifikasi optimum dengan uji turunan atau penilaian ujung domain, dari hasil kali dua bilangan sampai kotak terbuka dan kandang bersandar dinding."
+description: "Mengubah soal cerita menjadi soal ekstrem satu peubah: memilih peubah, memakai hubungan pengikat, menulis domain fisik, menurunkan, memverifikasi optimum dengan uji turunan dan perilaku ujung, lalu menjawab lengkap dengan dimensi, nilai optimum, dan satuan."
 matkul: kalkulus
 bab: 5
 urutan: 3
@@ -9,89 +9,189 @@ ujian: pra-uts
 sumber:
   - "materi 1.pdf (Bab 5 menurut peta silabus; berkas induk tidak ada di repo)"
 prasyarat: ["monoton-kecekungan-dan-sketsa-grafik"]
-estimasi_menit: 55
+estimasi_menit: 75
 ---
 
 ## Tujuan belajar
 
 Setelah halaman ini kamu bisa:
 
-- Mengubah soal cerita optimasi menjadi model matematika: memilih peubah, menulis besaran sasaran sebagai fungsi **satu** peubah dengan memakai hubungan pengikat untuk menyingkirkan peubah lain.
-- Menentukan domain fisik model (panjang tak negatif, potongan lebih kecil dari setengah lembaran, dan sejenisnya) sebelum menurunkan apa pun.
-- Menemukan optimum dengan menurunkan, menyelesaikan titik kritis, dan **memverifikasinya**: uji turunan pertama/kedua atau penilaian nilai di ujung domain tertutup.
-- Menjawab soal dalam satuan dan kalimat soal aslinya — dimensi optimum **dan** nilai optimumnya — bukan berhenti pada nilai peubah kritis.
+- Mengubah soal cerita optimasi (optimization) menjadi model matematika dengan satu peubah bebas.
+- Memakai hubungan pengikat untuk menyingkirkan peubah lain sebelum fungsi sasaran diturunkan.
+- Menulis domain fisik model dari makna soal, misalnya panjang tak negatif dan potongan karton lebih kecil dari setengah lembaran.
+- Menemukan titik kritis fungsi sasaran dan memverifikasinya sebagai maksimum atau minimum, bukan sekadar mengumumkannya.
+- Memeriksa perilaku fungsi sasaran di ujung domain, baik berupa nilai ujung maupun limit menuju ujung terbuka.
+- Menjawab soal cerita secara lengkap: dimensi optimum, nilai optimum, dan satuan yang diminta soal.
 
 ## Prasyarat
 
-Subbab 5.1 (metode interval tertutup dan uji turunan) dan 5.2 (bagan tanda). Optimasi terapan tidak mempunyai teorema baru; seluruh kesulitannya berada di pemodelan yang mendahului kalkulusnya.
+Subbab 5.1 memberi metode interval tertutup dan uji turunan pertama. Subbab 5.2 memberi tabel tanda dan uji turunan kedua.
+
+Optimasi terapan tidak membawa teorema baru. Kesulitan utamanya berada sebelum kalkulus dimulai, yaitu pada pemodelan soal cerita menjadi fungsi satu peubah.
+
+### Modal dasar 30 detik
+
+- Luas persegi panjang: panjang dikali lebar, misalnya $A = x(100 - 2x)$ untuk kandang bersandar dinding.
+- Volume kotak terbuka: tinggi dikali luas alas, misalnya $V = x(12 - 2x)^2$ untuk potongan sudut $x$.
+- Volume silinder: $V = \pi r^2 h$, dan luas permukaan silinder tertutup: $S = 2\pi r^2 + 2\pi r h$.
+- Keliling persegi panjang empat sisi: $2x + 2y$, sedangkan pagar tiga sisi bersandar dinding memakai $2x + y$.
+- Turunan polinomial dan pemfaktoran: $(20x - x^2)' = 20 - 2x$ dan $(x(12 - 2x)^2)' = (12 - 2x)(12 - 6x)$.
+- Tabel tanda pertidaksamaan untuk membaca tanda turunan di kiri dan kanan titik kritis.
+- Satuan mengikuti besaran: panjang dalam meter, luas dalam meter persegi, dan volume dalam meter kubik atau sentimeter kubik.
+
+Modal rumus bangun itu wajib ditulis dari gambar soal, bukan dari ingatan pola soal lain. Kandang bersandar dinding dan kandang berpagar empat sisi mempunyai hubungan pengikat yang berbeda.
 
 ## Gambaran dan intuisi
 
-Hampir semua soal optimasi punya satu alur cerita yang sama: **dua tarikan yang saling melawan**. Semakin besar potongan sudut kertas untuk membuat kotak, tingginya memang bertambah, tetapi luas alasnya malah menyusut.
+Bayangkan pagar terbatas untuk membuat lahan seluas mungkin. Pagar yang sama bisa dibentuk menjadi lahan sempit memanjang atau lahan lebar pendek.
 
-Di antara dua tarikan itu, ada satu titik keseimbangan paling pas yang menghasilkan volume terbesar. Tugas utama kita sebenarnya bukan menurunkan rumusnya, melainkan **memodelkan soal cerita menjadi fungsi satu peubah** lewat hubungan pengikat (seperti keliling tetap atau jumlah tetap).
+Lahan yang terlalu sempit membuang kesempatan memperlebar sisi lain. Lahan yang terlalu lebar menghabiskan pagar untuk lebar sampai kedalamannya menyusut.
 
-<BahasaGampang judul="Optimasi itu mencari titik manis antara dua batas yang saling tarik">
+Di antara dua kegagalan itu ada satu bentuk paling pas. Bentuk paling pas itulah optimum yang dicari halaman ini.
 
-Bayangkan kamu punya pagar sepanjang 100 meter untuk memagari kandang persegi panjang yang menempel ke dinding tembok. Kalau dibuat terlalu lebar ke samping, ruang ke depannya sempit; kalau dibuat terlalu menjorok ke depan, lebarnya menyusut sehingga luasnya sama-sama mengecil!
+Contoh kedua adalah kotak dari karton persegi. Empat pojok karton dipotong, lalu sisi-sisinya dilipat ke atas menjadi kotak terbuka.
 
-Optimasi mencari **titik manis** tepat di antara kedua ekstrem tersebut. Caranya sederhana: pakai bahan yang tersedia untuk menulis luas sebagai satu rumus $A(x)$, tetapkan batas panjang $x$ yang masuk akal (domain fisik), lalu cari puncaknya lewat $A'(x) = 0$.
+Potongan kecil menghasilkan kotak dangkal beralas luas. Potongan besar menghasilkan kotak tinggi beralas sempit.
+
+Volume kotak adalah hasil kali tinggi dan luas alas. Menaikkan potongan menaikkan tinggi, tetapi sekaligus mengecilkan alas, jadi kedua tarikan itu saling melawan.
+
+Titik keseimbangan kedua tarikan adalah potongan optimum. Turunan menemukan titik keseimbangan itu secara tepat, tanpa mencoba semua ukuran potongan satu per satu.
+
+<BahasaGampang judul="Optimasi itu mencari titik manis antara dua tarikan">
+
+Bayangkan pagar sepanjang $100$ meter untuk kandang yang menempel pada dinding tembok. Kandang yang menjorok terlalu jauh ke depan menjadi sempit ke samping, sedangkan kandang yang terlalu lebar ke samping menjadi dangkal ke depan.
+
+Kedua bentuk ekstrem itu sama-sama mengecilkan luas. Bentuk terbaik berada di titik manis di antara keduanya.
+
+Caranya: tulis luas sebagai satu rumus $A(x)$ memakai jumlah pagar yang tersedia. Tetapkan batas $x$ yang masuk akal, lalu cari puncak rumus itu lewat $A'(x) = 0$ dan periksa tandanya.
+
+Jawaban akhirnya bukan hanya nilai $x$. Jawaban lengkap menyebut lebar, sisi sejajar dinding, luas terbesar, dan satuannya.
 
 </BahasaGampang>
 
-Agar modelmu tidak menghasilkan jawaban aneh, pegang dua aturan wajib. Pertama, tuliskan **domain fisik** (misalnya potongan $x$ tidak boleh negatif atau melebihi separuh karton).
+Pola dua tarikan yang saling melawan muncul di hampir semua soal optimasi. Hasil kali dua bilangan berjumlah tetap membesar saat kedua bilangan seimbang, dan mengecil saat satu bilangan mengambil hampir seluruh jumlah.
 
-Kedua, selalu **verifikasi** titik kritis yang kamu temukan dengan uji tanda $Q'$ atau uji turunan kedua, lalu cek batas domainnya. Terakhir, jangan berhenti di nilai "$x = 2$", melainkan jawab lengkap dengan dimensi, nilai optimum, dan satuannya.
+Kaleng silinder bervolume tetap juga memuat dua tarikan. Jari-jari besar membuat alas luas tetapi tinggi pendek, sedangkan jari-jari kecil membuat alas sempit tetapi tinggi menjulang.
+
+Luas bahan kaleng adalah besaran yang diminimalkan. Titik optimumnya adalah keseimbangan antara bahan alas-tutup dan bahan dinding samping.
+
+Peringatan analogi: seimbang tidak berarti semua dimensi sama besar. Seimbang berarti anggaran kendala terbagi menurut koefisien pengikatnya, bukan menurut kesamaan ukuran benda.
+
+Buktinya muncul pada contoh halaman ini: kandang optimum berukuran $25 \times 50$ meter, bukan persegi, karena sisi sejajar dinding hanya memakai pagar satu kali. Kaleng optimum memenuhi $h = 2r$, bukan $h = r$, dan bahan dindingnya tepat dua kali bahan alas-tutup.
+
+Tiga kata kunci menjaga model tetap jujur. Kata pertama adalah pengikat, yaitu persamaan kendala dari bahan, jumlah, keliling, atau volume yang tetap.
+
+Kata kedua adalah domain fisik, yaitu rentang peubah yang benar-benar masuk akal bagi benda pada soal. Potongan karton negatif tidak bermakna, dan potongan melebihi setengah lembaran menghancurkan alas kotak.
+
+Kata ketiga adalah verifikasi, yaitu bukti bahwa titik kritis memang optimum yang diminta. Titik kritis bisa berupa minimum saat soal menanyakan maksimum, jadi statusnya wajib diperiksa.
+
+Urutan tiga kata kunci itu tidak boleh dibalik. Pengikat dan domain ditulis sebelum turunan, sedangkan verifikasi dilakukan sesudah titik kritis ditemukan.
 
 ## Definisi formal
 
 <Definisi judul="Skema optimasi satu peubah">
 
-Optimasi terapan adalah masalah ekstrem absolut subbab 5.1 yang dibungkus pemodelan:
+Optimasi terapan adalah masalah ekstrem absolut yang dibungkus pemodelan soal cerita. Skema pengerjaannya empat tahap berikut.
 
-1. Pilih peubah bebas $x$ dan nyatakan besaran sasaran sebagai fungsi $Q(x)$.
-2. Pakai hubungan pengikat untuk menyingkirkan peubah lain, dan tentukan domain fisik $Q$.
-3. Selesaikan ekstrem $Q$ pada domainnya (titik kritis + ujung bila domain tertutup; uji turunan bila terbuka).
-4. Terjemahkan kembali: laporkan dimensi optimum dan nilai optimum $Q$ dalam satuan soal.
+1. Pilih peubah bebas $x$ dan gambar besaran soal dengan nama pada setiap sisi atau bagian.
+2. Tulis hubungan pengikat dari kendala soal, lalu nyatakan besaran sasaran sebagai fungsi satu peubah $Q(x)$.
+3. Tulis domain fisik $Q$ dari makna soal, misalnya panjang positif dan potongan lebih kecil dari setengah lembaran.
+4. Turunkan $Q$, temukan titik kritis di dalam domain, verifikasi status optimumnya, periksa ujung domain, lalu terjemahkan jawaban ke dimensi, nilai optimum, dan satuan soal.
 
 </Definisi>
 
-Bedah dua langkah yang paling sering dilompati:
+### Bedah skema: peubah dan hubungan pengikat
 
-1. **Langkah 2 (domain)** bukan birokrasi: fungsi volume kotak $V(x) = x(12 - 2x)^2$ sebagai polinomial murni hidup di semua bilangan real dan mempunyai titik kritis lain di $x = 6$ — yang secara fisik berarti memotong habis lembaran hingga tidak ada kotak sama sekali ($V = 0$). Domain fisik $0 < x < 6$ adalah yang membedakan kedua titik kritis itu dari segi makna, dan pada soal berdinding seperti kandang, domain tertutup oleh kendala bahan membuat metode interval tertutup dapat dipakai penuh.
-2. **Langkah 4 (terjemahan)** menuntut dua jawaban sekaligus karena soal cerita menanyakan keduanya ("lebar dan kedalaman berapa" **dan** "luas jadinya berapa"), sehingga menjawab hanya peubah kritisnya seperti menjawab "kuncinya di saku kiri" saat ditanya isi sakunya.
+Bedah tahap pertama: peubah bebas dipilih agar besaran lain mudah dinyatakan. Pada soal kotak, potongan sudut $x$ menentukan tinggi dan kedua sisi alas sekaligus.
 
-Satu perangkap pemodelan yang layak dibedah tersendiri: **hubungan pengikat harus dipakai sebelum menurunkan, bukan sesudahnya.** Jika volume ditulis sebagai fungsi dua peubah $V(x, y)$ lalu diturunkan sebagian-sebagian tanpa pengikat, kita menjawab soal tanpa kendala — optimumnya kabur ke tak hingga. Pengikat adalah yang membuat soal mempunyai jawaban hingga, jadi hubungan pengikat masuk ke model pada langkah 2, bukan menjadi renungan di langkah terakhir.
+Pada soal kandang bersandar dinding, lebar tegak lurus dinding $x$ menentukan sisi sejajar lewat sisa pagar. Pilihan peubah yang baik membuat pengikat menjadi pengurangan sederhana.
+
+Bedah tahap kedua: hubungan pengikat wajib dipakai sebelum menurunkan. Fungsi sasaran dua peubah yang diturunkan tanpa kendala menjawab soal tanpa batas bahan.
+
+Soal tanpa batas bahan biasanya tidak mempunyai optimum hingga. Pagar tak terbatas bisa membuat lahan seluas apa pun, jadi kendala adalah yang membuat jawaban optimum ada.
+
+### Bedah skema: domain fisik dan verifikasi
+
+Bedah tahap ketiga: domain fisik membedakan titik kritis yang bermakna dari titik kritis aljabar semata. Volume kotak $V(x) = x(12 - 2x)^2$ sebagai polinomial hidup di semua bilangan real.
+
+Titik kritis polinomial itu adalah $x = 2$ dan $x = 6$. Nilai $x = 6$ berarti potongan mencapai setengah lembaran $12$, alas menyusut menjadi nol, dan volume kotak menjadi nol.
+
+Domain fisik $0 < x < 6$ menyingkirkan $x = 6$ sebagai titik interior. Titik itu tetap berguna sebagai perilaku ujung, tetapi bukan calon potongan optimum.
+
+Bedah tahap keempat: verifikasi mempunyai tiga alat yang saling melengkapi. Alat pertama adalah perubahan tanda $Q'$ di kiri dan kanan titik kritis.
+
+Alat kedua adalah uji turunan kedua: $Q''(c) < 0$ mengukuhkan maksimum lokal dan $Q''(c) > 0$ mengukuhkan minimum lokal. Alat ketiga adalah pemeriksaan ujung domain, berupa nilai ujung pada domain tertutup atau limit menuju ujung pada domain terbuka.
+
+Klaim optimum absolut membutuhkan gabungan yang cukup dari alat-alat itu. Maksimum lokal saja belum menjamin nilai di ujung domain tidak lebih besar.
+
+Bedah terjemahan akhir: soal cerita menanyakan benda nyata, bukan peubah aljabar. Jawaban $x = 25$ belum menjawab lebar berapa, sisi sejajar berapa, dan luas terbesar berapa.
+
+Jawaban lengkap kandang bersandar dinding adalah lebar $25$ meter, sisi sejajar $50$ meter, dan luas terbesar $1250$ meter persegi. Tiga angka itu masing-masing menjawab bagian pertanyaan yang berbeda.
+
+Satu peringatan satuan: peubah panjang menghasilkan luas berdimensi kuadrat dan volume berdimensi kubik. Menulis luas dalam meter atau volume dalam sentimeter persegi adalah kesalahan yang mudah dicegah dengan membaca satuan tiap faktor.
 
 <KamusSimbol judul="Simbol pada halaman ini">
 
 | Simbol | Arti | Contoh |
 |---|---|---|
+| $x$ | peubah bebas yang dipilih dari gambar soal | potongan sudut karton atau lebar kandang |
 | $Q(x)$ | besaran sasaran sebagai fungsi satu peubah | $V(x) = x(12 - 2x)^2$ |
-| hubungan pengikat | persamaan kendala soal yang menyingkirkan peubah lain | jumlah kedua bilangan $= 20$ |
-| domain fisik | nilai $x$ yang masuk akal bagi soal cerita | $0 < x < 6$ untuk potongan lembaran 12 |
-| optimum terverifikasi | titik kritis yang lolos uji turunan atau penilaian ujung | bukan sekadar $Q'(x) = 0$ |
+| hubungan pengikat | persamaan kendala yang menyingkirkan peubah lain | $2x + y = 100$ untuk kandang bersandar dinding |
+| domain fisik | rentang $x$ yang masuk akal bagi benda soal | $0 < x < 6$ untuk lembaran $12 \times 12$ |
+| titik kritis | titik interior dengan $Q'(c) = 0$ atau $Q'(c)$ tidak ada | $x = 2$ pada soal kotak |
+| optimum terverifikasi | titik kritis yang lolos uji tanda atau uji turunan kedua dan pemeriksaan ujung | bukan sekadar penyelesaian $Q'(x) = 0$ |
+| $Q_{\text{maks}}$ | nilai maksimum besaran sasaran | $V_{\text{maks}} = 128$ sentimeter kubik |
 
 </KamusSimbol>
 
 ## Rumus
 
-<Rumus judul="Verifikasi optimum pada domain terbuka dan tertutup">
+<Rumus judul="Verifikasi optimum pada domain tertutup dan domain terbuka">
 
-- Domain tertutup $[a, b]$: pakai metode interval tertutup subbab 5.1 — nilai titik kritis dan kedua ujung dibandingkan.
-- Domain terbuka $(a, b)$ dengan satu titik kritis $c$: periksa perilaku di kedua ujung (limit menuju ujung) dan tanda $Q'$ di kedua sisi $c$; $c$ adalah optimum absolut jika $Q'$ berubah $+ \to -$ (maksimum) atau $- \to +$ (minimum) dan nilai ujung-ujungnya tidak melampauinya.
-- Uji turunan kedua: $Q''(c) < 0$ mengukuhkan maksimum lokal; $Q''(c) > 0$ minimum lokal — tetap gabungkan dengan pemeriksaan ujung untuk klaim absolut.
+- Domain tertutup $[a, b]$: nilai $Q$ di semua titik kritis interior dan kedua ujung dibandingkan, persis metode interval tertutup subbab 5.1.
+- Domain terbuka $(a, b)$ dengan satu titik kritis $c$: periksa tanda $Q'$ di kedua sisi $c$ dan perilaku limit $Q$ menuju kedua ujung, dengan syarat $Q$ kontinu pada seluruh domain dan $Q'$ ada di seluruh domain kecuali mungkin di $c$ sendiri.
+- Perubahan tanda $Q'$ positif ke negatif di $c$ memberi maksimum, sedangkan negatif ke positif memberi minimum, asalkan $Q$ kontinu di $c$.
+- Uji turunan kedua: $Q''(c) < 0$ mengukuhkan maksimum lokal dan $Q''(c) > 0$ mengukuhkan minimum lokal.
+- Klaim absolut pada domain terbuka terpenuhi bila $Q$ kontinu pada seluruh domain, $Q'$ ada di seluruh domain kecuali mungkin di titik kritis tunggal $c$, tanda $Q'$ tetap pada tiap sisi $c$ dan berubah searah soal di $c$, dan nilai limit di kedua ujung tidak melampaui nilai $Q(c)$.
 
 </Rumus>
 
-Bedah kenapa pada domain terbuka pemeriksaan ujung berbentuk limit, bukan nilai: ujungnya tidak termasuk domain, jadi tidak ada nilai untuk dibandingkan — yang dibandingkan adalah **kecenderungan** menuju ujung. Pada kotak terbuka, $V \to 0$ di kedua ujung domain $(0, 6)$ dan $V > 0$ di tengah, jadi satu-satunya titik kritis interior yang menghasilkan nilai positif besar haruslah maksimum absolutnya; bagan tanda $V'$ mengukuhkannya. Perhatikan pola umumnya pada soal cerita klasik: besaran sasaran hampir selalu lenyap atau minimal di kedua ujung fisik (tidak memotong sama sekali, atau memotong habis), sehingga titik kritis tunggal di tengah otomatis absolut — tetapi "hampir selalu" itu tetap diperiksa, tidak diasumsikan.
+### Arti tiap bagian rumus
+
+Domain tertutup berarti kedua ujung adalah bentuk benda yang sah. Dua bilangan tak negatif berjumlah $20$ boleh berbentuk $0$ dan $20$, jadi ujung domain hasil kalinya ikut dinilai.
+
+Domain terbuka berarti ujung adalah bentuk benda yang merosot. Potongan kotak $x = 0$ berarti tidak ada dinding kotak, dan $x = 6$ berarti alas kotak habis terpotong.
+
+Pada domain terbuka, ujung tidak mempunyai nilai untuk dibandingkan. Yang dibandingkan adalah kecenderungan nilai fungsi saat peubah mendekati ujung, yaitu limitnya.
+
+Volume kotak menuju $0$ di kedua ujung domain $(0, 6)$ dan bernilai positif di tengah. Satu titik kritis interior dengan perubahan tanda positif ke negatif karena itu pasti memberi volume maksimum absolut.
+
+Kesimpulan semacam itu memakai dua syarat yang wajib disebut: $Q$ kontinu pada seluruh domain dan $Q'$ ada di seluruh domain kecuali mungkin di titik kritisnya. Tanpa kekontinuan, nilai $Q$ bisa melompat di titik kritis; tanpa $Q'$ yang ada di tempat lain, titik patah lain bisa menyembunyikan ekstrem yang tidak terdaftar.
+
+Pola besaran sasaran lenyap di kedua ujung fisik sering muncul pada soal cerita klasik. Pola itu tetap diperiksa pada setiap soal, bukan diasumsikan dari kemiripan cerita.
+
+Tanda $Q'$ positif berarti besaran sasaran masih bertambah saat $x$ diperbesar. Tanda $Q'$ negatif berarti besaran sasaran sudah berkurang saat $x$ diperbesar.
+
+Perubahan positif ke negatif berarti besaran bertambah, mencapai puncak, lalu berkurang. Perubahan negatif ke positif berarti besaran berkurang, mencapai dasar, lalu bertambah.
+
+Uji turunan kedua membaca lengkungan fungsi sasaran di titik kritis. Lengkungan payung $Q''(c) < 0$ cocok dengan puncak, sedangkan lengkungan mangkuk $Q''(c) > 0$ cocok dengan dasar.
+
+Kelemahan uji turunan kedua sama seperti pada subbab 5.2. Bila $Q''(c) = 0$, uji itu tidak menyimpulkan dan pemeriksaan kembali ke tanda $Q'$.
+
+Syarat $Q'(c) = 0$ juga tidak boleh dilompati. Nilai $Q''(c)$ pada titik yang bukan titik kritis hanya membaca lengkungan, bukan status optimum.
+
+Hubungan pengikat adalah bagian rumus yang paling menentukan bentuk $Q(x)$. Pengikat kandang empat sisi $2x + 2y = 100$ menghasilkan fungsi sasaran berbeda dari pengikat kandang bersandar dinding $2x + y = 100$.
+
+Karena itu gambar soal dibaca sebelum rumus ditulis. Sisi yang menempel dinding tidak mengonsumsi pagar, dan fakta gambar itu mengubah seluruh perhitungan.
+
+Domain fisik juga menentukan titik kritis mana yang diterima. Titik kritis di luar domain adalah jawaban soal aljabar lain, bukan jawaban soal cerita yang sedang dikerjakan.
 
 <Gambar
   src="/images/kalkulus/aplikasi-optimasi-kotak.png"
   alt="Grafik volume kotak terbuka V(x) sama dengan x kali (12 kurang 2x) kuadrat pada domain 0 sampai 6, nol di kedua ujung dan berpuncak 128 di x sama dengan 2"
   width={1680}
   height={735}
-  caption="Contoh 2: volume kotak nol di kedua ujung domain fisik (tidak memotong, atau memotong habis) dan berpuncak tunggal di x = 2. Satu titik kritis interior + perilaku ujung = maksimum absolut terverifikasi."
+  caption="Contoh 2: nilai volume kotak nol di kedua ujung domain fisik (tidak memotong, atau memotong habis) dan nilai maksimum absolutnya dicapai di titik pencapai x = 2. Satu titik kritis interior + perilaku ujung + kekontinuan = maksimum absolut terverifikasi."
 />
 
 <Gambar
@@ -99,121 +199,285 @@ Bedah kenapa pada domain terbuka pemeriksaan ujung berbentuk limit, bukan nilai:
   alt="Grafik luas kandang A(x) sama dengan x kali (100 kurang 2x) berbentuk parabola terbalik pada domain 0 sampai 50, berpuncak 1250 di x sama dengan 25"
   width={1680}
   height={735}
-  caption="Contoh 3: luas kandang bersandar dinding sebagai parabola terbalik. Puncaknya di tengah domain — lebar optimum tepat setengah dari batas yang diizinkan kendala bahan."
+  caption="Contoh 3: nilai luas kandang bersandar dinding sebagai parabola terbalik. Nilai maksimumnya dicapai di titik pencapai x = 25, tepat di tengah domain yang diizinkan kendala bahan."
 />
 
 ## Prosedur langkah demi langkah
 
-**Prosedur optimasi (daftar periksa penuh).**
+**Prosedur optimasi lengkap:**
 
-1. Gambar sketsa soal dan beri nama pada semua besaran; tandai mana yang ditanya optimumnya.
-2. Tulis hubungan pengikat dari kendala soal (jumlah, keliling, luas bahan, volume wadah asal).
-3. Nyatakan besaran sasaran dalam satu peubah dengan mensubstitusikan pengikat; tulis domain fisiknya di sebelah rumusnya.
-4. Turunkan, faktorkan, selesaikan titik kritis di dalam domain.
-5. Verifikasi: uji tanda atau uji turunan kedua, plus perilaku/nilai ujung domain.
-6. Jawab dalam kalimat soal: dimensi optimum, nilai optimum, satuannya.
+1. Gambar sketsa soal dan beri nama pada semua besaran, lalu tandai besaran yang ditanya optimumnya.
+2. Pilih peubah bebas $x$ yang membuat besaran lain mudah dinyatakan.
+3. Tulis hubungan pengikat dari kendala soal: jumlah tetap, pagar tersedia, volume tetap, atau bahan tersedia.
+4. Selesaikan pengikat untuk peubah lain, lalu substitusikan ke besaran sasaran sampai menjadi $Q(x)$ satu peubah.
+5. Tulis domain fisik $x$ di sebelah rumus $Q(x)$ sebelum menurunkan apa pun.
+6. Turunkan $Q$, faktorkan $Q'$, dan selesaikan $Q'(x) = 0$ untuk titik kritis di dalam domain.
+7. Verifikasi titik kritis dengan perubahan tanda $Q'$ atau tanda $Q''(c)$.
+8. Periksa ujung domain: nilai ujung pada domain tertutup, atau limit menuju ujung pada domain terbuka.
+9. Hitung semua dimensi optimum dari peubah kritis memakai hubungan pengikat.
+10. Jawab dalam kalimat soal lengkap dengan dimensi, nilai optimum, dan satuan.
+
+Langkah keempat adalah tempat kesalahan pemodelan paling sering bersembunyi. Periksa substitusi pengikat dengan satu nilai uji sederhana sebelum menurunkan.
+
+Misalnya kandang bersandar dinding dengan lebar $x = 10$ memakai pagar tegak $20$ meter. Sisa pagar untuk sisi sejajar adalah $80$ meter, dan rumus $100 - 2x$ memberi $100 - 20 = 80$, jadi pengikatnya cocok.
+
+Langkah kelima juga bisa diperiksa dengan nilai uji. Potongan kotak $x = 2$ memberi alas $12 - 4 = 8$, yang positif dan masuk akal.
+
+Potongan $x = 7$ memberi alas $12 - 14 = -2$, yang tidak bermakna sebagai panjang. Domain fisik $0 < x < 6$ menyingkirkan nilai semacam itu sejak awal.
+
+### Peta keputusan: lihat ciri soal, pilih jurus
+
+| Ciri soal | Jurus | Alasan |
+|---|---|---|
+| Fungsi kontinu pada interval tertutup, ditanya ekstrem absolut | Kandidat titik kritis plus kedua ujung interval | Ujung interval adalah kandidat sah yang bisa mengalahkan titik kritis |
+| Ditanya naik, turun, atau ekstrem lokal | Tabel tanda $f'$ | Arah grafik dan perubahan tanda kemiringan menentukan jawabannya |
+| Ditanya cekung atau titik belok | Tabel tanda $f''$ | Kecekungan dibaca dari turunan kedua, bukan turunan pertama |
+| Soal cerita pagar, kotak, kaleng, atau hasil kali berkendala | Model satu peubah dulu, baru turunkan | Hubungan pengikat dan domain fisik menentukan fungsi sasaran yang benar |
+| Domain fisik terbuka dengan satu titik kritis | Uji tanda $Q'$ ditambah limit menuju kedua ujung | Ujung terbuka tidak dinilai, tetapi kecenderungan nilainya wajib diperiksa |
+| Titik kritis memenuhi $Q''(c) = 0$ | Kembali ke perubahan tanda $Q'$ | Uji turunan kedua diam pada kasus itu |
+
+Peta itu menempatkan optimasi sebagai gabungan dua keterampilan. Keterampilan pertama adalah pemodelan, dan keterampilan kedua adalah mesin ekstrem dari subbab 5.1 dan 5.2.
 
 ## Contoh soal
 
 <Contoh id="ex-kal-05-03-001" tingkat="mudah" hasil="100">
 
-**Ide/Strategi.** Dua bilangan berjumlah tetap: nyatakan yang satu sebagai sisa dari yang lain, tulis hasil kalinya sebagai parabola terbalik satu peubah, dan baca titik kritisnya — keseimbangan kedua bilangan adalah tersangka alaminya.
+**Ide/Strategi.** Jumlah kedua bilangan tetap, jadi bilangan kedua adalah sisa dari bilangan pertama. Hasil kalinya menjadi parabola terbalik satu peubah, dan keseimbangan kedua bilangan adalah tersangka puncaknya.
 
-**Diketahui.** Dua bilangan tak negatif berjumlah 20.
+**Diketahui.** Dua bilangan tak negatif berjumlah $20$.
 
-**Ditanya.** Hasil kali terbesar yang mungkin, dan kedua bilangannya.
+**Ditanya.** Hasil kali terbesar yang mungkin dan kedua bilangan pencapainya.
 
-**Langkah 1.** Peubah: bilangan pertama $x$; pengikat memberi bilangan kedua $20 - x$. Domain fisik: $0 \le x \le 20$.
+**Langkah 1.** Misalkan bilangan pertama adalah $x$. Hubungan pengikat jumlah tetap memberi bilangan kedua $20 - x$.
 
-**Langkah 2.** Sasaran: $P(x) = x(20 - x) = 20x - x^2$. Turunkan: $P'(x) = 20 - 2x$; titik kritis $x = 10$.
+**Langkah 2.** Kedua bilangan tak negatif berarti $x \ge 0$ dan $20 - x \ge 0$. Domain fisiknya adalah $0 \le x \le 20$, sebuah interval tertutup.
 
-**Langkah 3.** Verifikasi: $P'' = -2 < 0$ (maksimum), dan ujung-ujung memberi $P(0) = P(20) = 0 < P(10)$.
+**Langkah 3.** Besaran sasaran hasil kali adalah $P(x) = x(20 - x)$. Kembangkan menjadi $P(x) = 20x - x^2$.
 
-**Langkah 4.** $P(10) = 10 \cdot 10 = 100$, dicapai pada kedua bilangan sama dengan 10.
+**Langkah 4.** Turunkan fungsi sasaran: $P'(x) = 20 - 2x$. Selesaikan $20 - 2x = 0$ dengan memindahkan suku menjadi $2x = 20$, lalu $x = 10$.
+
+**Langkah 5.** Titik kritis $x = 10$ berada di dalam domain. Bilangan kedua pada titik itu adalah $20 - 10 = 10$, jadi kedua bilangan seimbang.
+
+**Langkah 6.** Verifikasi dengan turunan kedua: menurunkan $P'(x) = 20 - 2x$ memberi $P''(x) = -2$, yang bertanda negatif. Lengkungan payung mengukuhkan maksimum lokal di $x = 10$.
+
+**Langkah 7.** Periksa kedua ujung domain tertutup: $P(0) = 0 \cdot 20 = 0$ dan $P(20) = 20 \cdot 0 = 0$. Nilai ujung jauh di bawah nilai titik kritis.
+
+**Langkah 8.** Nilai hasil kali optimum adalah $P(10) = 10 \cdot 10 = 100$. Maksimum lokal itu sekaligus maksimum absolut pada domainnya.
 
 $$
 \begin{aligned}
-P_{\text{maks}} &= \boxed{100} &&\text{(pada } x = 10 \text{ dan } 20 - x = 10\text{)}.
+P_{\text{maks}} &= \boxed{100} &&\text{(pada kedua bilangan } 10 \text{ dan } 10\text{)}.
 \end{aligned}
 $$
 
-**Cek.** Pasangan tetangga $9 \times 11 = 99 < 100$ dan $8 \times 12 = 96 < 100$ — keseimbangan memang puncaknya, seperti diramalkan simetri soal.
+**Cek.** Pasangan tetangga memberi $9 \cdot 11 = 99$ dan $8 \cdot 12 = 96$, keduanya di bawah $100$. Keseimbangan kedua bilangan memang puncaknya, sesuai simetri soal.
 
 </Contoh>
 
 <Contoh id="ex-kal-05-03-002" tingkat="sedang" hasil="128">
 
-**Ide/Strategi.** Kotak terbuka dari lembaran persegi: potongan $x$ menentukan ketiga dimensi kotak sekaligus, jadi volume langsung menjadi fungsi satu peubah tanpa pengikat terpisah — tetapi domain fisiknya wajib ditulis sebelum menurunkan.
+**Ide/Strategi.** Potongan sudut $x$ menentukan tinggi dan kedua sisi alas kotak sekaligus, jadi volume langsung menjadi fungsi satu peubah. Domain fisik wajib ditulis sebelum turunan dihitung agar titik kritis aljabar di ujung domain tidak tercampur jawaban.
 
-**Diketahui.** Lembaran persegi $12 \times 12$ cm; empat pojok dipotong persegi $x \times x$ lalu sisi dilipat menjadi kotak terbuka.
+**Diketahui.** Lembaran persegi $12 \times 12$ sentimeter, empat pojoknya dipotong persegi $x \times x$, lalu sisi-sisinya dilipat menjadi kotak terbuka.
 
-**Ditanya.** Volume terbesar kotak dan ukuran potongannya.
+**Ditanya.** Volume terbesar kotak, ukuran potongan, dan dimensi kotak optimum.
 
-**Langkah 1.** Dimensi kotak: tinggi $x$, alas $(12 - 2x) \times (12 - 2x)$. Domain fisik: $0 < x < 6$.
+**Langkah 1.** Tinggi kotak sama dengan ukuran potongan, yaitu $x$ sentimeter. Setiap sisi alas berkurang oleh potongan di kedua ujungnya, jadi sisi alas adalah $12 - 2x$ sentimeter.
 
-**Langkah 2.** Sasaran: $V(x) = x(12 - 2x)^2$. Kembangkan turunannya dengan aturan hasil kali/rantai: $V'(x) = (12 - 2x)^2 + x \cdot 2(12 - 2x)(-2) = (12 - 2x)\big[(12 - 2x) - 4x\big] = (12 - 2x)(12 - 6x)$.
+**Langkah 2.** Domain fisik menuntut tinggi positif dan sisi alas positif: $x > 0$ dan $12 - 2x > 0$. Pertidaksamaan kedua memberi $2x < 12$, jadi domainnya $0 < x < 6$.
 
-**Langkah 3.** Titik kritis di domain: $x = 2$ (akar $x = 6$ adalah ujung domain, bukan interior). Bagan tanda $V'$: positif sebelum 2, negatif sesudahnya — maksimum terverifikasi, diperkuat $V \to 0$ di kedua ujung.
+**Langkah 3.** Volume kotak adalah tinggi dikali luas alas persegi: $V(x) = x(12 - 2x)^2$. Satuan volume adalah sentimeter kubik karena tiga faktor panjang dikalikan.
 
-**Langkah 4.** $V(2) = 2 \cdot (8)^2 = 128$ cm³, pada potongan $2 \times 2$ cm dengan alas $8 \times 8$ cm.
+**Langkah 4.** Turunkan dengan aturan hasil kali dan aturan rantai. Turunan faktor pertama $x$ adalah $1$, dan turunan faktor $(12 - 2x)^2$ adalah $2(12 - 2x)(-2)$.
+
+**Langkah 5.** Gabungkan kedua bagian: $V'(x) = (12 - 2x)^2 + x \cdot 2(12 - 2x)(-2)$. Sederhanakan suku kedua menjadi $-4x(12 - 2x)$.
+
+**Langkah 6.** Faktorkan faktor bersama $(12 - 2x)$ dari kedua suku. Hasilnya $V'(x) = (12 - 2x)\big[(12 - 2x) - 4x\big] = (12 - 2x)(12 - 6x)$.
+
+**Langkah 7.** Selesaikan $V'(x) = 0$ faktor demi faktor. Faktor pertama memberi $12 - 2x = 0$, yaitu $x = 6$, sedangkan faktor kedua memberi $12 - 6x = 0$, yaitu $x = 2$.
+
+**Langkah 8.** Nilai $x = 6$ adalah ujung domain fisik, bukan titik interior. Satu-satunya titik kritis interior adalah $x = 2$ sentimeter.
+
+**Langkah 9.** Verifikasi tanda turunan di kiri titik kritis dengan $x = 1$: $V'(1) = (10)(6) = 60$, bertanda positif. Volume masih bertambah saat potongan diperbesar menuju $2$.
+
+**Langkah 10.** Verifikasi tanda turunan di kanan titik kritis dengan $x = 3$: $V'(3) = (6)(-6) = -36$, bertanda negatif. Volume berkurang sesudah potongan melewati $2$.
+
+**Langkah 11.** Perubahan tanda positif ke negatif mengukuhkan maksimum, dan $V$ kontinu dengan $V'$ ada di seluruh domain $(0, 6)$. Perilaku ujung juga mendukung: faktor $x$ membuat $V(x)$ menuju $0$ saat $x$ menuju $0$, sedangkan faktor $(12 - 2x)^2$ membuat $V(x)$ menuju $0$ saat $x$ menuju $6$.
+
+**Langkah 12.** Dimensi kotak optimum: tinggi $2$ sentimeter dan sisi alas $12 - 2(2) = 8$ sentimeter. Volume terbesarnya $V(2) = 2 \cdot 8^2 = 2 \cdot 64 = 128$ sentimeter kubik.
 
 $$
 \begin{aligned}
-V_{\text{maks}} &= \boxed{128} &&\text{(cm}^3\text{, pada potongan } x = 2 \text{ cm)}.
+V_{\text{maks}} &= \boxed{128} &&\text{(sentimeter kubik, pada potongan } x = 2 \text{ sentimeter)}.
 \end{aligned}
 $$
 
-**Cek.** Tetangga: $V(1) = 100$ dan $V(3) = 3 \cdot 36 = 108$, keduanya di bawah 128 — dan grafik volume di halaman ini menunjukkan puncak tunggal persis di sana.
+**Cek.** Volume tetangga adalah $V(1) = 1 \cdot 10^2 = 100$ dan $V(3) = 3 \cdot 6^2 = 108$, keduanya di bawah $128$. Grafik volume pada halaman ini menunjukkan puncak tunggal persis di $x = 2$.
 
 </Contoh>
 
 <Contoh id="ex-kal-05-03-003" tingkat="ujian" hasil="1250">
 
-**Ide/Strategi.** Kandang bersandar dinding hanya memakai pagar untuk tiga sisi — pengikatnya mencerminkan itu (satu lebar tidak berpagar), dan kesalahan memodelkan empat sisi adalah jebakan utama soal ini. Tulis pengikatnya dari gambar, bukan dari ingatan soal kandang biasa.
+**Ide/Strategi.** Kandang bersandar dinding hanya memakai pagar untuk tiga sisi, jadi hubungan pengikatnya harus ditulis dari gambar. Memodelkan empat sisi berpagar adalah jebakan utama soal ini.
 
-**Diketahui.** Pagar sepanjang 100 m untuk kandang persegi panjang yang satu sisi panjangnya menempel pada dinding lurus (tidak perlu pagar).
+**Diketahui.** Pagar sepanjang $100$ meter untuk kandang persegi panjang yang satu sisi panjangnya menempel pada dinding lurus, sehingga sisi itu tidak memerlukan pagar. Diasumsikan dinding cukup panjang untuk menampung sisi sejajar optimum yang akan ditemukan, jadi panjang dinding bukan kendala tambahan.
 
-**Ditanya.** Luas terbesar kandang dan dimensinya.
+**Ditanya.** Luas terbesar kandang beserta dimensinya.
 
-**Langkah 1.** Misalkan $x$ adalah lebar (kedua sisi tegak lurus dinding) dalam meter, sehingga pengikat $2x + (\text{sisi sejajar dinding}) = 100$ memberi sisi sejajar $100 - 2x$. Domain fisiknya adalah $0 < x < 50$.
+**Langkah 1.** Misalkan $x$ adalah lebar kandang dalam meter, yaitu panjang kedua sisi yang tegak lurus dinding. Misalkan sisi sejajar dinding adalah $y$ meter.
 
-**Langkah 2.** Sasaran: $A(x) = x(100 - 2x) = 100x - 2x^2$. Turunkan: $A'(x) = 100 - 4x$; titik kritis $x = 25$.
+**Langkah 2.** Pagar dipakai untuk dua sisi lebar dan satu sisi sejajar, jadi hubungan pengikatnya $2x + y = 100$. Sisi yang menempel dinding tidak masuk pengikat karena tidak mengonsumsi pagar.
 
-**Langkah 3.** Verifikasi: $A'' = -4 < 0$ (maksimum), dan $A \to 0$ di kedua ujung domain.
+**Langkah 3.** Selesaikan pengikat untuk $y$ dengan mengurangkan $2x$ dari kedua ruas: $y = 100 - 2x$. Pemeriksaan cepat: lebar $10$ meter memakai $20$ meter pagar tegak dan menyisakan $80$ meter untuk sisi sejajar.
 
-**Langkah 4.** Sisi sejajar dinding: $100 - 2(25) = 50$ m. Luasnya: $A(25) = 25 \cdot 50 = 1250$ m².
+**Langkah 4.** Domain fisik menuntut $x > 0$ dan $y = 100 - 2x > 0$. Pertidaksamaan kedua memberi $2x < 100$, jadi domainnya $0 < x < 50$.
+
+**Langkah 5.** Luas kandang adalah lebar dikali sisi sejajar: $A(x) = x(100 - 2x)$. Kembangkan menjadi $A(x) = 100x - 2x^2$ meter persegi.
+
+**Langkah 6.** Turunkan fungsi luas: $A'(x) = 100 - 4x$. Selesaikan $100 - 4x = 0$ menjadi $4x = 100$, lalu $x = 25$ meter.
+
+**Langkah 7.** Titik kritis $x = 25$ berada di dalam domain $(0, 50)$. Sisi sejajar dinding pada titik itu adalah $y = 100 - 2(25) = 50$ meter.
+
+**Langkah 8.** Verifikasi dengan turunan kedua: menurunkan $A'(x) = 100 - 4x$ memberi $A''(x) = -4$, bertanda negatif. Lengkungan payung mengukuhkan maksimum lokal di $x = 25$.
+
+**Langkah 9.** Periksa perilaku ujung domain: faktor $x$ membuat $A(x) = x(100 - 2x)$ menuju $0$ saat $x$ menuju $0$, sedangkan faktor $(100 - 2x)$ membuat $A(x)$ menuju $0$ saat $x$ menuju $50$. Fungsi $A$ kontinu dan $A'$ ada di seluruh domain $(0, 50)$, jadi kedua bentuk merosot itu kalah dari titik kritis interior.
+
+**Langkah 10.** Luas terbesarnya $A(25) = 25 \cdot 50 = 1250$ meter persegi. Dimensi optimumnya lebar $25$ meter dan sisi sejajar dinding $50$ meter.
 
 $$
 \begin{aligned}
-A_{\text{maks}} &= \boxed{1250} &&\text{(m}^2\text{, pada lebar 25 m dan sisi sejajar 50 m)}.
+A_{\text{maks}} &= \boxed{1250} &&\text{(meter persegi, pada lebar } 25 \text{ meter dan sisi sejajar } 50 \text{ meter)}.
 \end{aligned}
 $$
 
-**Cek.** Perhatikan pola jawabannya: lebar optimum 25 m dan sisi sejajar 50 m — anggaran pagar terbagi rata antara "kedua lebar digabung" ($2 \times 25 = 50$) dan sisi sejajar (50). Keseimbangan anggaran seperti ini adalah pola yang layak dikenali pada soal pagar bersandar.
+**Cek.** Luas tetangga $A(20) = 20 \cdot 60 = 1200$ dan $A(30) = 30 \cdot 40 = 1200$ sama-sama di bawah $1250$. Anggaran pagar terbagi rata menurut koefisien pengikat: kedua lebar memakai $2 \cdot 25 = 50$ meter dan sisi sejajar memakai $50$ meter, walaupun dimensinya $25 \times 50$ meter dan bukan persegi.
+
+Asumsi dinding cukup panjang juga terpenuhi pada jawaban ini selama dinding tersedia minimal $50$ meter. Dinding yang lebih pendek dari $50$ meter akan menjadi kendala baru dan mengubah optimumnya.
 
 </Contoh>
+
+### Contoh tambahan — kaleng silinder tertutup bervolume tetap dengan bahan minimum
+
+**Ide/Strategi.** Volume kaleng adalah hubungan pengikat yang menyatakan tinggi dalam jari-jari. Luas bahan kemudian menjadi fungsi satu peubah, dan titik kritisnya diverifikasi sebagai minimum.
+
+**Diketahui.** Kaleng silinder tertutup harus bervolume $16\pi$ sentimeter kubik. Jari-jari alasnya $r$ sentimeter dan tingginya $h$ sentimeter.
+
+**Ditanya.** Dimensi kaleng yang memakai bahan permukaan paling sedikit, beserta luas bahan minimumnya.
+
+**Langkah 1.** Hubungan pengikat volume adalah $\pi r^2 h = 16\pi$. Bagi kedua ruas dengan $\pi r^2$ sehingga $h = \dfrac{16}{r^2}$.
+
+**Langkah 2.** Domain fisik jari-jari adalah $r > 0$. Tinggi yang dihasilkan rumus pengikat otomatis positif untuk setiap $r$ positif.
+
+**Langkah 3.** Luas bahan silinder tertutup adalah dua lingkaran alas-tutup ditambah dinding samping: $S = 2\pi r^2 + 2\pi r h$. Substitusikan tinggi dari pengikat ke rumus bahan.
+
+**Langkah 4.** Substitusi memberi $S(r) = 2\pi r^2 + 2\pi r \cdot \dfrac{16}{r^2}$. Suku kedua disederhanakan menjadi $\dfrac{32\pi}{r}$, jadi $S(r) = 2\pi r^2 + \dfrac{32\pi}{r}$.
+
+**Langkah 5.** Turunkan fungsi bahan: turunan $2\pi r^2$ adalah $4\pi r$, dan turunan $32\pi r^{-1}$ adalah $-32\pi r^{-2}$. Jadi $S'(r) = 4\pi r - \dfrac{32\pi}{r^2}$.
+
+**Langkah 6.** Selesaikan $S'(r) = 0$ dengan memindahkan suku: $4\pi r = \dfrac{32\pi}{r^2}$. Kalikan kedua ruas dengan $r^2$ menjadi $4\pi r^3 = 32\pi$.
+
+**Langkah 7.** Bagi kedua ruas dengan $4\pi$ sehingga $r^3 = 8$. Akar kubiknya adalah $r = 2$ sentimeter, satu-satunya titik kritis pada domain $r > 0$.
+
+**Langkah 8.** Tinggi optimum dari pengikat adalah $h = \dfrac{16}{2^2} = \dfrac{16}{4} = 4$ sentimeter. Tinggi kaleng optimum sama dengan diameter alasnya, yaitu $2r = 4$ sentimeter.
+
+**Langkah 9.** Verifikasi tanda turunan pertama memakai bentuk terfaktor $S'(r) = \dfrac{4\pi(r - 2)(r^2 + 2r + 4)}{r^2}$. Faktor $4\pi$, $r^2 + 2r + 4$, dan $r^2$ semuanya positif untuk $r > 0$, jadi tanda $S'(r)$ persis mengikuti tanda $r - 2$: negatif untuk $0 < r < 2$ dan positif untuk $r > 2$.
+
+Fungsi $S$ kontinu dan $S'$ ada di seluruh domain $r > 0$. Perubahan tanda negatif ke positif di titik kritis tunggal $r = 2$ karena itu memberi nilai minimum absolut, bukan hanya minimum lokal.
+
+**Langkah 10.** Verifikasi turunan kedua sebagai pembanding: menurunkan $S'(r) = 4\pi r - 32\pi r^{-2}$ memberi $S''(r) = 4\pi + 64\pi r^{-3} = 4\pi + \dfrac{64\pi}{r^3}$. Pada $r = 2$, nilainya $4\pi + \dfrac{64\pi}{8} = 4\pi + 8\pi = 12\pi$, bertanda positif.
+
+Perilaku ujung dibaca dari suku dominannya: saat $r$ menuju $0$, suku $\dfrac{32\pi}{r}$ membesar tanpa batas sehingga $S(r)$ menuju $\infty$. Saat $r$ membesar tanpa batas, suku $2\pi r^2$ membesar tanpa batas sehingga $S(r)$ juga menuju $\infty$.
+
+**Langkah 11.** Luas bahan minimumnya $S(2) = 2\pi (4) + \dfrac{32\pi}{2} = 8\pi + 16\pi = 24\pi$ sentimeter persegi.
+
+$$
+\boxed{S_{\text{min}} = 24\pi \text{ sentimeter persegi pada } r = 2 \text{ sentimeter dan } h = 4 \text{ sentimeter}}
+$$
+
+**Cek.** Volume dimensi optimum adalah $\pi (2)^2 (4) = 16\pi$ sentimeter kubik, sesuai pengikat. Bahan alas-tutup memakai $8\pi$ dan dinding samping memakai $16\pi$, jadi dinding memakai tepat dua kali bahan kedua lingkaran.
+
+### Contoh tambahan — kotak alas persegi tanpa tutup bervolume tetap dengan bahan minimum
+
+**Ide/Strategi.** Volume kotak adalah pengikat yang menyatakan tinggi dalam sisi alas. Luas bahan tanpa tutup lalu diminimalkan sebagai fungsi satu peubah.
+
+**Diketahui.** Kotak tanpa tutup beralas persegi harus bervolume $32$ sentimeter kubik. Sisi alasnya $s$ sentimeter dan tingginya $h$ sentimeter.
+
+**Ditanya.** Dimensi kotak yang memakai bahan paling sedikit, beserta luas bahan minimumnya.
+
+**Langkah 1.** Hubungan pengikat volume adalah $s^2 h = 32$. Selesaikan untuk tinggi: $h = \dfrac{32}{s^2}$.
+
+**Langkah 2.** Domain fisik sisi alas adalah $s > 0$. Tinggi dari rumus pengikat otomatis positif pada domain itu.
+
+**Langkah 3.** Luas bahan kotak tanpa tutup adalah alas persegi ditambah empat dinding: $L = s^2 + 4sh$. Tidak ada suku tutup karena kotak terbuka di atas.
+
+**Langkah 4.** Substitusikan tinggi pengikat: $L(s) = s^2 + 4s \cdot \dfrac{32}{s^2}$. Suku kedua disederhanakan menjadi $\dfrac{128}{s}$, jadi $L(s) = s^2 + \dfrac{128}{s}$.
+
+**Langkah 5.** Turunkan fungsi bahan: $L'(s) = 2s - \dfrac{128}{s^2}$. Selesaikan $L'(s) = 0$ menjadi $2s = \dfrac{128}{s^2}$.
+
+**Langkah 6.** Kalikan kedua ruas dengan $s^2$ menjadi $2s^3 = 128$, lalu bagi $2$ menjadi $s^3 = 64$. Akar kubiknya adalah $s = 4$ sentimeter.
+
+**Langkah 7.** Tinggi optimum dari pengikat adalah $h = \dfrac{32}{4^2} = \dfrac{32}{16} = 2$ sentimeter. Tinggi kotak optimum tepat setengah sisi alasnya.
+
+**Langkah 8.** Verifikasi tanda turunan pertama memakai bentuk terfaktor $L'(s) = \dfrac{2(s - 4)(s^2 + 4s + 16)}{s^2}$. Faktor $2$, $s^2 + 4s + 16$, dan $s^2$ semuanya positif untuk $s > 0$, jadi tanda $L'(s)$ persis mengikuti tanda $s - 4$: negatif untuk $0 < s < 4$ dan positif untuk $s > 4$.
+
+Fungsi $L$ kontinu dan $L'$ ada di seluruh domain $s > 0$. Perubahan tanda negatif ke positif di titik kritis tunggal $s = 4$ karena itu memberi nilai minimum absolut, bukan hanya minimum lokal.
+
+**Langkah 9.** Verifikasi turunan kedua sebagai pembanding: menurunkan $L'(s) = 2s - 128s^{-2}$ memberi $L''(s) = 2 + 256s^{-3} = 2 + \dfrac{256}{s^3}$. Pada $s = 4$, nilainya $2 + \dfrac{256}{64} = 2 + 4 = 6$, bertanda positif.
+
+Perilaku ujung dibaca dari suku dominannya: saat $s$ menuju $0$, suku $\dfrac{128}{s}$ membesar tanpa batas sehingga $L(s)$ menuju $\infty$. Saat $s$ membesar tanpa batas, suku $s^2$ membesar tanpa batas sehingga $L(s)$ juga menuju $\infty$.
+
+**Langkah 10.** Luas bahan minimumnya $L(4) = 16 + \dfrac{128}{4} = 16 + 32 = 48$ sentimeter persegi.
+
+$$
+\boxed{L_{\text{min}} = 48 \text{ sentimeter persegi pada alas } 4 \times 4 \text{ sentimeter dan tinggi } 2 \text{ sentimeter}}
+$$
+
+**Cek.** Volume dimensi optimum adalah $4^2 \cdot 2 = 32$ sentimeter kubik, sesuai pengikat. Bahan alas memakai $16$ sentimeter persegi dan keempat dinding memakai $32$ sentimeter persegi.
 
 ## Kesalahan umum
 
 <KesalahanUmum>
 
-- **Menurunkan sebelum memakai hubungan pengikat.** Fungsi dua peubah yang diturunkan tanpa kendala menjawab soal tanpa batas — optimumnya tidak hingga dan tidak bermakna. Pengikat masuk ke model sebelum turunan apa pun.
-- **Tidak menulis domain fisik.** Titik kritis di luar domain (seperti $x = 6$ pada soal kotak) adalah jawaban soal lain; tanpa domain tertulis, titik itu mudah tercampur sebagai jawaban.
-- **Berhenti pada nilai peubah kritis.** Soal menanyakan dimensi **dan** nilai optimum beserta satuannya. $x = 2$ saja bukan jawaban; $V = 128$ cm³ pada potongan 2 cm adalah jawaban.
-- **Memodelkan kandang bersandar sebagai empat sisi berpagar.** Gambar soal menentukan pengikatnya: sisi yang menempel dinding tidak mengonsumsi bahan.
-- **Mengumumkan optimum tanpa verifikasi.** Titik kritis adalah tersangka; uji tanda, uji turunan kedua, atau penilaian ujung adalah yang mengukuhkannya — terutama karena titik kritis juga bisa berupa minimum saat soal menanyakan maksimum.
+- **Menurunkan sebelum memakai hubungan pengikat.** Fungsi dua peubah tanpa kendala menjawab soal tanpa batas bahan, dan optimumnya bisa kabur ke tak hingga.
+- **Tidak menulis domain fisik.** Titik kritis di luar domain, seperti potongan kotak $x = 6$ sebagai titik interior, adalah jawaban soal lain.
+- **Berhenti pada nilai peubah kritis tanpa justifikasi.** Titik kritis adalah tersangka; uji tanda, uji turunan kedua, dan pemeriksaan ujung adalah pembuktiannya.
+- **Mengumumkan maksimum padahal titik kritisnya minimum.** Arah soal dan arah lengkungan fungsi sasaran wajib cocok sebelum kesimpulan ditulis.
+- **Memodelkan kandang bersandar dinding sebagai empat sisi berpagar.** Gambar soal menentukan pengikatnya: sisi menempel dinding tidak mengonsumsi bahan.
+- **Lupa memeriksa ujung domain tertutup.** Nilai di ujung bisa mengalahkan nilai titik kritis interior, persis pelajaran metode interval tertutup.
+- **Mengabaikan limit ujung pada domain terbuka.** Ujung terbuka memang tidak dinilai, tetapi kecenderungan nilainya menentukan klaim absolut.
+- **Menjawab hanya nilai $x$ tanpa dimensi dan satuan.** Soal cerita menanyakan ukuran benda dan nilai optimumnya, bukan peubah aljabar semata.
+- **Salah satuan hasil akhir.** Luas memakai satuan persegi dan volume memakai satuan kubik, mengikuti banyaknya faktor panjang yang dikalikan.
 
 </KesalahanUmum>
 
+### Bedah jebakan: salah vs benar
+
+**SALAH:** Volume kotak $V(x) = x(12 - 2x)^2$ mempunyai titik kritis $x = 2$ dan $x = 6$, jadi kedua potongan itu sama-sama calon volume maksimum.
+
+**BENAR:** Domain fisiknya $0 < x < 6$, jadi $x = 6$ adalah ujung domain dengan alas nol dan volume nol. Satu-satunya titik kritis interior adalah $x = 2$, dan perubahan tanda turunan mengukuhkannya sebagai maksimum.
+
+**SALAH:** Pagar $100$ meter untuk kandang bersandar dinding dimodelkan dengan pengikat $2x + 2y = 100$ karena persegi panjang mempunyai empat sisi.
+
+**BENAR:** Satu sisi menempel dinding dan tidak memakai pagar, jadi pengikatnya $2x + y = 100$. Pengikat yang benar memberi lebar optimum $25$ meter, sisi sejajar $50$ meter, dan luas $1250$ meter persegi.
+
+**SALAH:** Turunan fungsi sasaran nol di $x = 25$, jadi jawaban soal kandang selesai dan cukup ditulis $x = 25$.
+
+**BENAR:** Nilai $x = 25$ baru peubah kritis yang belum terverifikasi dan belum diterjemahkan. Verifikasi turunan kedua serta perilaku ujung mengukuhkan maksimum, lalu jawaban lengkapnya lebar $25$ meter, sisi sejajar $50$ meter, dan luas terbesar $1250$ meter persegi.
+
 ## Ringkasan
 
-- Skema optimasi terapan selalu empat langkah: nyatakan sasaran dalam satu peubah memakai hubungan pengikat, tuliskan domain fisiknya, cari dan verifikasi titik ekstremnya, lalu terjemahkan ke jawaban soal.
-- Hubungan pengikat wajib disubstitusikan **sebelum** fungsi diturunkan agar tidak berubah menjadi soal tanpa kendala.
-- Pada domain terbuka, titik kritis harus diverifikasi lewat perubahan tanda $Q'$ atau uji turunan kedua ditambah perilaku limit di kedua ujung. Pada domain tertutup, evaluasi juga kedua ujung intervalnya.
-- Jawaban akhir wajib menyertakan dimensi optimum, nilai optimumnya, dan satuan lengkap sesuai pertanyaan soal.
+- Optimasi terapan selalu berurutan: gambar soal, pilih peubah, tulis pengikat, bentuk fungsi satu peubah, tulis domain fisik, turunkan, verifikasi, lalu terjemahkan jawaban.
+- Hubungan pengikat wajib disubstitusikan sebelum fungsi sasaran diturunkan. Kendala bahan adalah yang membuat optimum hingga benar-benar ada.
+- Domain fisik menyingkirkan titik kritis aljabar yang tidak bermakna bagi benda soal. Potongan karton, lebar kandang, dan jari-jari kaleng semuanya dibatasi makna fisiknya.
+- Titik kritis wajib diverifikasi dengan perubahan tanda turunan pertama atau tanda turunan kedua. Berhenti pada penyelesaian $Q'(x) = 0$ belum membuktikan optimum apa pun.
+- Ujung domain tertutup dinilai sebagai kandidat, sedangkan ujung domain terbuka diperiksa lewat limit. Klaim absolut pada domain terbuka membutuhkan $Q$ kontinu pada seluruh domain, $Q'$ ada di seluruh domain kecuali mungkin di titik kritis tunggalnya, perubahan tanda $Q'$ searah soal, dan limit ujung yang tidak melampaui nilai di titik kritis.
+- Seimbang berarti anggaran kendala terbagi menurut koefisien pengikat, bukan dimensi yang sama besar. Kandang optimum $25 \times 50$ meter dan kaleng optimum $h = 2r$ adalah buktinya.
+- Jawaban akhir menyebut dimensi optimum, nilai optimum, dan satuan lengkap sesuai pertanyaan soal cerita.
 
 ## Latihan
 
-Kerjakan soal-soal berikut dari bank soal subbab ini. Tulis selalu gambar, pengikat, dan domain fisikmu sebelum menulis turunan pertama.
+Kerjakan soal-soal berikut dari bank soal subbab ini. Tulis selalu gambar, hubungan pengikat, dan domain fisikmu sebelum menulis turunan pertama.
+
+Sesudah titik kritis ditemukan, tulis bukti verifikasinya dan pemeriksaan ujung domainnya. Akhiri setiap jawaban dengan dimensi, nilai optimum, dan satuan soal.
 
 <Latihan bab="05-aplikasi-turunan" subbab="optimasi-terapan" />

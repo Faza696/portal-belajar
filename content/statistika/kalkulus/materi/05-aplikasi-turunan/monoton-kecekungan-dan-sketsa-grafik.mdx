@@ -1,6 +1,6 @@
 ---
 title: "Kemonotonan, Kecekungan, Titik Belok, dan Sketsa Grafik"
-description: "Membaca bentuk grafik dari tanda turunan pertama dan kedua: uji turunan pertama untuk interval naik dan turun, uji turunan kedua untuk kecekungan dan titik belok, uji turunan kedua untuk ekstrem lokal, dan perakitan sketsa grafik lengkap dengan kubik soal UTS asli sebagai contoh utama."
+description: "Membaca bentuk grafik dari tanda turunan pertama dan kedua: interval naik dan turun, kecekungan mangkuk dan payung, titik belok, uji turunan kedua beserta kasus gagalnya, pembuktian jumlah dua fungsi cekung searah, dan sketsa grafik lengkap langkah demi langkah."
 matkul: kalkulus
 bab: 5
 urutan: 2
@@ -10,85 +10,268 @@ sumber:
   - "Soal UTS Kalkulus I Statistika no. 4 (fungsi kubik x^3 - 6x^2 + 9x + 5 pada [-4, 5]: ekstrem, monoton, cekung, titik belok, paritas, grafik)"
   - "materi 1.pdf (Bab 5 menurut peta silabus; berkas induk tidak ada di repo)"
 prasyarat: ["ekstrem-dan-titik-kritis"]
-estimasi_menit: 60
+estimasi_menit: 90
 ---
 
 ## Tujuan belajar
 
 Setelah halaman ini kamu bisa:
 
-- Menentukan interval naik dan turun suatu fungsi dari bagan tanda $f'$, dan menjelaskan kenapa tanda kemiringan adalah satu-satunya saksi yang diperlukan.
-- Menentukan interval cekung ke atas dan cekung ke bawah dari bagan tanda $f''$, dan membaca maknanya: kemiringan yang bertambah atau berkurang.
-- Menemukan titik belok sebagai titik tempat kecekungan **berganti** (bukan sekadar tempat $f'' = 0$), dan memeriksa syaratnya.
-- Mengklasifikasikan titik kritis stasioner dengan uji turunan kedua beserta kasus gagalnya.
-- Merakit sketsa grafik lengkap dari hasil analisis: perpotongan sumbu, titik kritis, ekstrem lokal, titik belok, dan perilaku ujung — persis daftar periksa soal analisis grafik pada UTS asli.
+- Menentukan interval monoton (monotonic interval) naik dan turun dari tabel tanda $f'$, beserta alasan kenapa tanda kemiringan cukup menjadi saksi.
+- Menentukan interval cekung (concave) ke atas dan cekung ke bawah dari tabel tanda $f''$, beserta makna kemiringan yang bertambah atau berkurang.
+- Menemukan titik belok (inflection point) sebagai titik pada grafik tempat kecekungan benar-benar berganti, bukan sekadar titik dengan $f''(c) = 0$.
+- Mengklasifikasikan titik stasioner dengan uji turunan kedua, termasuk mengenali kasus gagal $f''(c) = 0$ yang tidak menyimpulkan apa pun.
+- Membuktikan bahwa jumlah dua fungsi cekung searah tetap cekung searah, untuk kasus cekung ke atas dan kasus cekung ke bawah.
+- Memberi contoh penyangkal bila arah cekung kedua fungsi berlawanan, lengkap dengan perhitungan tanda turunan keduanya.
+- Merakit sketsa grafik lengkap dari domain, titik potong sumbu, asimtot, tabel tanda $f'$, tabel tanda $f''$, titik khusus, dan perilaku ujung.
 
 ## Prasyarat
 
-Subbab 5.1 (titik kritis dan uji turunan pertama) dan seluruh Bab 4. Halaman ini tidak memperkenalkan mesin baru, melainkan memetakan mesin lama ke seluruh garis bilangan sekaligus.
+Subbab 5.1 memberi titik kritis dan uji turunan pertama untuk ekstrem lokal. Halaman ini memperluas alat yang sama ke seluruh garis bilangan sekaligus.
+
+Turunan pertama menjawab pertanyaan arah: grafik sedang naik atau turun? Turunan kedua menjawab pertanyaan lengkungan: grafik sedang melengkung seperti mangkuk atau seperti payung?
+
+### Modal dasar 30 detik
+
+- Turunan polinomial dua kali: $(x^3 - 6x^2 + 9x + 5)' = 3x^2 - 12x + 9$, lalu turunan berikutnya $6x - 12$.
+- Turunan trigonometri: $(\sin x)' = \cos x$, $(\cos x)' = -\sin x$, sehingga $(\sin x)'' = -\sin x$. Modal cadangan ini dipakai pada contoh tambahan asimtot dan kecekungan sinus di akhir bagian contoh.
+- Memfaktorkan $f'$: $3x^2 - 12x + 9 = 3(x - 1)(x - 3)$ karena $1 + 3 = 4$ dan $1 \cdot 3 = 3$.
+- Memfaktorkan $f''$: $12x^2 - 12 = 12(x - 1)(x + 1)$ dan $6x - 12 = 6(x - 2)$.
+- Tabel tanda pertidaksamaan: nol turunan menjadi pemisah interval, lalu satu titik uji dipilih pada tiap interval.
+- Aturan jumlah turunan: $(f + g)' = f' + g'$ dan $(f + g)'' = f'' + g''$, berlaku bila turunan kedua kedua fungsi ada.
+- Jumlah dua bilangan tak negatif adalah tak negatif, dan jumlah dua bilangan tak positif adalah tak positif.
+
+Modal terakhir terlihat sepele, tetapi modal itulah jantung pembuktian pilar 4 kisi-kisi UAS. Seluruh pembuktian jumlah fungsi cekung pada dasarnya adalah aturan jumlah turunan ditambah aturan tanda bilangan.
 
 ## Gambaran dan intuisi
 
 > **Fokus Kisi-Kisi UAS 2026.** Bab ini memuat pilar 4 kisi-kisi, yaitu Kecekungan Kurva dan Uji Turunan Kedua, dengan pola soal pembuktian Bagian 1 Nomor 5: dua fungsi cekung searah menghasilkan jumlah yang cekung searah pula. Latih membaca arah cekung dari tanda $f''(x)$ dan menuliskan argumen tandanya secara runtut untuk kedua kasus.
 
-Jika turunan pertama $f'$ menceritakan arah jalan—apakah grafik sedang **naik** atau **turun**—maka turunan kedua $f''$ menceritakan bagaimana jalan itu **melengkung**.
+Bayangkan kamu mengendarai sepeda menyusuri jalan berbukit. Dua hal berbeda bisa ditanyakan tentang jalan itu pada setiap saat.
 
-Kurva yang **cekung ke atas** ($f'' > 0$) melengkung terbuka seperti mangkuk, sedangkan kurva yang **cekung ke bawah** ($f'' < 0$) melengkung tertutup seperti payung atau topi. Titik tempat kelengkungan berubah dari mangkuk ke topi (atau sebaliknya) disebut **titik belok**.
+Pertanyaan pertama adalah arah jalan. Jalan sedang menanjak atau menurun?
 
-<BahasaGampang judul="f' itu kompas naik-turun, f'' itu mangkuk atau payung">
+Pertanyaan kedua adalah lengkungan jalan. Jalan sedang melengkung seperti dasar lembah atau seperti punggung bukit?
 
-Bayangkan $f'$ seperti rambu tanjakan: tanda $+$ artinya jalan menanjak, tanda $-$ artinya jalan menurun. Lalu bayangkan $f''$ seperti bentuk lengkungan jalannya: tanda $+$ artinya melengkung seperti **mangkuk** (tersenyum ke atas), sedangkan tanda $-$ artinya melengkung seperti **payung** (cemberut ke bawah)!
+Turunan pertama $f'$ menjawab pertanyaan arah. Tanda positif berarti jalan menanjak, dan tanda negatif berarti jalan menurun.
 
-Di tempat lengkungan berubah dari payung menjadi mangkuk—persis di bagian tengah huruf S—itulah letak **titik belok**. Menggambar sketsa grafik lengkap tinggal menggabungkan rambu naik-turun dari $f'$ dan bentuk mangkuk-payung dari $f''$!
+Turunan kedua $f''$ menjawab pertanyaan lengkungan. Tanda positif berarti kemiringan jalan bertambah, dan tanda negatif berarti kemiringan jalan berkurang.
+
+Kurva cekung ke atas berbentuk seperti mangkuk yang menadah air. Air yang dituang ke mangkuk akan tertampung di dasarnya.
+
+Contoh mangkuk paling sederhana adalah parabola $y = x^2$. Turunan keduanya $f''(x) = 2$, positif di semua titik.
+
+Kurva cekung ke bawah berbentuk seperti payung atau topi yang menumpahkan air. Air yang jatuh di atas payung mengalir turun ke tepinya.
+
+Contoh payung paling sederhana adalah parabola terbalik $y = -x^2$. Turunan keduanya $f''(x) = -2$, negatif di semua titik.
+
+Titik belok adalah titik tempat grafik berganti arah cekung. Bentuknya seperti bagian tengah huruf S, tempat lengkungan beralih dari payung menjadi mangkuk atau sebaliknya.
+
+Pada huruf S, bagian atas melengkung satu arah dan bagian bawah melengkung arah berlawanan. Titik peralihan di tengah itulah titik beloknya.
+
+Analogi huruf S punya pagar. Titik belok tidak wajib bersinggung mendatar seperti tengah huruf S yang rapi; garis singgungnya boleh miring, bahkan vertikal, asalkan garis singgung itu ada.
+
+Fungsi yang menurun memberi huruf S terbalik, yaitu cekung ke atas lebih dulu lalu cekung ke bawah. Arah naik turun dan arah cekung tetap dua pertanyaan berbeda.
+
+<BahasaGampang judul="f' itu rambu tanjakan, f'' itu mangkuk atau payung">
+
+Bayangkan $f'$ sebagai rambu tanjakan di pinggir jalan. Tanda positif berarti jalan menanjak, dan tanda negatif berarti jalan menurun.
+
+Bayangkan $f''$ sebagai bentuk lengkungan jalannya. Tanda positif berarti lengkungan mangkuk yang menadah air, dan tanda negatif berarti lengkungan payung yang menumpahkan air.
+
+Di tempat lengkungan berganti dari payung menjadi mangkuk, grafik melewati titik belok. Tempat itu persis seperti bagian tengah huruf S.
+
+Sketsa grafik lengkap tinggal menggabungkan kedua bacaan itu. Rambu $f'$ memberi arah naik turun, sedangkan mangkuk-payung $f''$ memberi bentuk lengkungannya.
 
 </BahasaGampang>
 
-Dengan memetakan bagan tanda $f'$ dan $f''$ sekaligus, kita bisa menggambar sketsa kurva secara akurat tanpa menebak-nebak titik. Inilah persis soal analisis grafik lengkap yang sering keluar di UTS, seperti fungsi kubik $f(x) = x^3 - 6x^2 + 9x + 5$ di Contoh 2.
+Perhatikan bahwa naik dan cekung ke atas adalah dua sifat berbeda. Grafik bisa naik sambil cekung ke atas, naik sambil cekung ke bawah, turun sambil cekung ke atas, atau turun sambil cekung ke bawah.
 
-Selain itu, sifat mangkuk dan payung dari $f''$ juga memberi jalan pintas **uji turunan kedua** untuk ekstrem lokal: di titik stasioner ($f' = 0$), mangkuk ($f'' > 0$) pasti minimum lokal dan payung ($f'' < 0$) pasti maksimum lokal.
+Empat kombinasi itu semuanya nyata. Jalan menanjak bisa melengkung seperti dasar lembah yang makin curam, atau seperti punggung bukit yang makin landai.
+
+Karena itu tanda $f'$ tidak pernah boleh dipakai menyimpulkan kecekungan. Kecekungan adalah wilayah $f''$, dan mencampur keduanya adalah jebakan klasik ujian.
+
+Sifat mangkuk dan payung juga memberi jalan pintas untuk ekstrem lokal. Di titik stasioner $c$ pada dasar mangkuk, nilai $f(c)$ pasti minimum lokal dan $c$ titik pencapainya.
+
+Di titik stasioner $c$ pada puncak payung, nilai $f(c)$ pasti maksimum lokal dan $c$ titik pencapainya. Jalan pintas itu bernama uji turunan kedua.
+
+Namun jalan pintas itu punya lubang. Bila $f''(c) = 0$ di titik stasioner, bentuk lengkungan tepat di titik itu tidak memberi kesimpulan.
+
+Terakhir, bayangkan dua mangkuk dijumlahkan menjadi satu grafik jumlah. Penjumlahan fungsi berarti ketinggian kedua grafik dijumlahkan pada nilai $x$ yang sama, bukan benda fisik yang ditumpuk, dan hasilnya tetap mangkuk.
+
+Bayangkan pula satu mangkuk dan satu payung dijumlahkan ketinggiannya pada $x$ yang sama. Hasilnya bisa mangkuk, bisa payung, bisa datar, bergantung mana yang lengkungannya lebih kuat.
+
+Perbedaan searah dan berlawanan arah itulah inti soal pembuktian UAS pada halaman ini. Syarat searah bukan hiasan, melainkan penentu kesimpulan.
 
 ## Definisi formal
 
-<Definisi judul="Monoton, cekung, dan titik belok">
+<Definisi judul="Monoton, cekung, titik belok, dan uji turunan kedua">
 
-Fungsi $f$ **naik** pada suatu interval jika $x_1 < x_2$ mengakibatkan $f(x_1) < f(x_2)$ di sana; **turun** jika ketaksamaannya terbalik. $f$ **cekung ke atas** pada interval jika grafiknya terletak di atas semua garis singgungnya di sana; **cekung ke bawah** jika di bawahnya. **Titik belok** adalah titik pada grafik tempat kecekungan berganti tanda dan garis singgung ada.
+Fungsi $f$ disebut **naik** pada suatu interval jika $x_1 < x_2$ mengakibatkan $f(x_1) < f(x_2)$ untuk semua $x_1$ dan $x_2$ pada interval itu. Fungsi $f$ disebut **turun** pada suatu interval jika $x_1 < x_2$ mengakibatkan $f(x_1) > f(x_2)$.
 
-Uji-ujinya: $f' > 0$ pada interval ⇒ naik; $f' < 0$ ⇒ turun. $f'' > 0$ ⇒ cekung ke atas; $f'' < 0$ ⇒ cekung ke bawah.
+Fungsi $f$ disebut **cekung ke atas** pada suatu interval jika grafik $f$ terletak di atas atau berimpit dengan setiap garis singgungnya pada interval itu. Fungsi $f$ disebut **cekung ke bawah** jika grafik $f$ terletak di bawah atau berimpit dengan setiap garis singgungnya pada interval itu.
+
+Frasa "atau berimpit" menampung kasus datar. Garis lurus berimpit dengan garis singgungnya sendiri, jadi garis lurus sekaligus cekung ke atas dan cekung ke bawah dalam pengertian longgar ini.
+
+**Titik belok** adalah titik $(c, f(c))$ pada grafik tempat kecekungan berganti arah dan garis singgung di titik itu ada. Pergantian arah berarti cekung ke atas berubah menjadi cekung ke bawah, atau sebaliknya.
+
+Uji tanda turunan pertama: jika $f'(x) > 0$ pada suatu interval, maka $f$ naik pada interval itu. Jika $f'(x) < 0$ pada suatu interval, maka $f$ turun pada interval itu.
+
+Uji tanda turunan kedua: jika $f''(x) > 0$ pada suatu interval, maka $f$ cekung ke atas pada interval itu. Jika $f''(x) < 0$ pada suatu interval, maka $f$ cekung ke bawah pada interval itu.
+
+**Uji turunan kedua untuk ekstrem lokal.** Misalkan $f'(c) = 0$: jika $f''(c) > 0$ maka $f(c)$ minimum lokal, jika $f''(c) < 0$ maka $f(c)$ maksimum lokal, dan jika $f''(c) = 0$ uji ini tidak menyimpulkan apa pun.
 
 </Definisi>
 
-Bedah tiga hal:
+Jembatan definisi dan uji tanda perlu dinyatakan terang-terangan. Pada halaman ini, untuk fungsi yang mempunyai turunan kedua pada suatu interval, cekung ke atas dibaca dari $f''(x) \ge 0$ dan cekung ke bawah dibaca dari $f''(x) \le 0$.
 
-1. **Kenapa tanda $f'$ menentukan kemonotonan** bukan sekadar kemiringan sesaat: Teorema Nilai Rata-rata (yang akan diformalkan di subbab lanjutan dan dipakai diam-diam di sini) menjamin bahwa kemiringan sekan antara dua titik mana pun sama dengan $f'$ di suatu titik di antaranya — jadi jika $f'$ positif di mana-mana pada interval, setiap sekan berkemiringan positif dan fungsi sungguh naik di seluruh interval.
-2. **Syarat titik belok ada dua dan keduanya wajib**: kecekungan berganti **dan** titiknya terletak pada grafik dengan garis singgung ada (menggugurkan pergantian tanda melintasi asimtot vertikal). Akibatnya $f''(c) = 0$ saja tidak cukup: $x^4$ di 0 memenuhi $f''(0) = 0$ tetapi kecekungannya tetap cekung ke atas di kedua sisi, jadi bukan titik belok.
-3. **Uji turunan kedua untuk ekstrem** adalah jalan pintas dari bagan tanda $f''$: di titik stasioner, $f''(c) > 0$ berarti mangkuk (minimum lokal) dan $f''(c) < 0$ berarti topi (maksimum lokal), tetapi bila $f''(c) = 0$ uji ini **diam** ($x^3$, $x^4$, dan $-x^4$ di 0 semuanya memberi $f''(0) = 0$ dengan tiga nasib berbeda), sehingga kasus itu dikembalikan ke uji turunan pertama.
+Tanda ketat $f''(x) > 0$ adalah kasus mangkuk sungguhan, sedangkan $f''(x) = 0$ menampung bagian datar yang berimpit dengan garis singgungnya. Karena itu contoh jumlah datar $x^2 + (-x^2) = 0$ dengan turunan kedua $0$ cocok dengan kedua bacaan sekaligus, bukan pengecualian.
+
+Konvensi ujung interval pada halaman ini: interval naik, turun, dan cekung ditulis sebagai interval terbuka. Bila dosen menuntut ujung kritis ikut ditulis karena fungsi kontinu di sana, ujung itu boleh digabungkan tanpa mengubah kesimpulan tandanya.
+
+Bedah definisi itu satu per satu, karena setiap syaratnya akan dipakai pada contoh.
+
+### Bedah definisi: monoton, cekung, dan titik belok
+
+Pertama, naik dan turun adalah sifat interval, bukan sifat satu titik. Menulis fungsi naik di $x = 2$ adalah bahasa longgar; bahasa tepatnya adalah fungsi naik pada interval yang memuat $2$.
+
+Kedua, definisi cekung memakai garis singgung, bukan sumbu mendatar. Mangkuk tetap mangkuk walaupun mangkuk itu miring karena grafiknya sedang menanjak curam.
+
+Ketiga, titik belok harus titik pada grafik. Pergantian tanda $f''$ melintasi asimtot vertikal tidak menghasilkan titik belok, karena tidak ada titik grafik di tempat pergantian itu.
+
+Keempat, garis singgung di titik belok harus ada. Syarat ini menyingkirkan titik patah tajam tempat kecekungan berganti tanpa garis singgung tunggal.
+
+### Bedah uji tanda: kenapa tanda turunan menjadi saksi
+
+Kelima, uji tanda $f'$ masuk akal lewat kemiringan sekan. Sekan adalah garis lurus yang menghubungkan dua titik pada grafik, dan kemiringannya adalah $\dfrac{f(x_2) - f(x_1)}{x_2 - x_1}$.
+
+Teorema Nilai Rata-rata, sebagai prasyarat dari bab turunan, berbunyi: untuk fungsi kontinu pada $[x_1, x_2]$ dan terturunkan pada $(x_1, x_2)$, ada titik di antara keduanya dengan $f'$ sama persis dengan kemiringan sekan itu. Teorema itulah jembatan resmi antara tanda $f'$ dan perbandingan nilai fungsi.
+
+Bila $f'$ positif di seluruh interval, setiap kemiringan sekan ikut positif. Akibatnya titik yang lebih kanan selalu lebih tinggi, dan fungsi sungguh naik pada seluruh interval.
+
+Keenam, uji tanda $f''$ masuk akal karena $f''$ adalah turunan dari $f'$. Tanda positif pada $f''$ berarti kemiringan $f'$ bertambah saat $x$ bergerak ke kanan.
+
+Kemiringan yang bertambah membuat grafik melengkung ke atas seperti mangkuk. Kemiringan yang berkurang membuat grafik melengkung ke bawah seperti payung.
+
+### Bedah uji turunan kedua dan kasus diamnya
+
+Ketujuh, uji turunan kedua hanya berlaku di titik stasioner. Syarat $f'(c) = 0$ wajib diperiksa lebih dulu sebelum membaca tanda $f''(c)$.
+
+Titik dengan $f''(c) > 0$ tetapi $f'(c) \ne 0$ bukan minimum lokal. Titik semacam itu hanya titik pada lengkungan mangkuk yang sedang dilalui grafik menanjak atau menurun.
+
+Kedelapan, kasus $f''(c) = 0$ adalah kasus diam. Tiga fungsi $x^3$, $x^4$, dan $-x^4$ semuanya memenuhi $f'(0) = 0$ dan $f''(0) = 0$.
+
+Nasib ketiganya berbeda: $x^3$ bukan ekstrem di nol, $x^4$ minimum lokal di nol, dan $-x^4$ maksimum lokal di nol. Satu nilai $f''(0) = 0$ tidak mungkin membedakan tiga nasib itu.
+
+Kesembilan, $f''(c) = 0$ juga tidak otomatis berarti titik belok. Fungsi $x^4$ memenuhi $f''(x) = 12x^2$, sehingga $f''(0) = 0$.
+
+Namun $f''(x) = 12x^2$ positif di kiri nol dan positif pula di kanan nol. Kecekungan tidak berganti, jadi titik asal bukan titik belok $x^4$.
+
+Pelajaran dari dua bedah terakhir sama bunyinya. Nilai turunan tepat di satu titik tidak menggantikan pemeriksaan tanda di kedua sisi titik itu.
 
 <KamusSimbol judul="Simbol pada halaman ini">
 
 | Simbol | Arti | Contoh |
 |---|---|---|
-| $f' > 0$ / $f' < 0$ | fungsi naik / turun pada interval itu | kubik UTS naik di $(3, \infty)$ |
-| $f'' > 0$ / $f'' < 0$ | cekung ke atas (mangkuk) / ke bawah (topi) | kubik UTS cekung ke bawah di $(-\infty, 2)$ |
+| $f'(x) > 0$ | grafik naik pada interval itu | kubik UTS naik pada $(3, \infty)$ |
+| $f'(x) < 0$ | grafik turun pada interval itu | kubik UTS turun pada $(1, 3)$ |
+| $f''(x) > 0$ | cekung ke atas, bentuk mangkuk menadah air | $y = x^2$ dengan $f''(x) = 2$ |
+| $f''(x) < 0$ | cekung ke bawah, bentuk payung menumpahkan air | $y = -x^2$ dengan $f''(x) = -2$ |
+| titik kritis | titik interior dengan $f'(c) = 0$ atau $f'(c)$ tidak ada | $x = 1$ dan $x = 3$ pada kubik UTS |
+| calon belok | titik pemisah tabel tanda $f''$, biasanya $f''(c) = 0$ | $x = 2$ pada kubik UTS |
 | titik belok | titik pada grafik tempat kecekungan berganti | $(2, 7)$ pada kubik UTS |
-| bagan tanda | peta tanda turunan di interval-interval antar titik pemisah | dibaca dengan satu titik uji per interval |
+| tabel tanda | peta tanda turunan pada interval antar pemisah | satu titik uji untuk setiap interval |
+| asimtot vertikal | garis $x = a$ yang didekati grafik tanpa pernah dicapai | $x = 1$ pada contoh tambahan rasional |
+| asimtot miring | garis miring yang didekati grafik di ujung jauh | $y = x + 1$ pada contoh tambahan rasional |
 
 </KamusSimbol>
 
 ## Rumus
 
-<Rumus judul="Resep analisis grafik lengkap">
+<Rumus judul="Resep analisis grafik lengkap dan jumlah fungsi cekung searah">
 
-1. Domain dan perpotongan sumbu (titik potong $y$: $f(0)$; titik potong $x$: selesaikan $f(x) = 0$ bila mudah).
-2. Turunkan: faktorkan $f'$; titik kritis membagi garis menjadi interval-interval; bagan tanda $f'$ memberi interval naik/turun dan ekstrem lokal (uji pertama).
-3. Turunkan lagi: faktorkan $f''$; calon belok membagi garis; bagan tanda $f''$ memberi interval cekung dan titik belok yang sah (kecekungan benar-benar berganti).
-4. Nilai fungsi di semua titik khusus (kritis, belok, ujung interval bila diberikan).
-5. Gambar: letakkan titik-titik khusus, lalu hubungkan mengikuti kedua bagan tanda dan perilaku ujung.
+**Resep analisis grafik lengkap:**
+
+1. Tentukan domain, titik potong sumbu $y$ dari $f(0)$, dan titik potong sumbu $x$ dari penyelesaian $f(x) = 0$ bila mudah.
+2. Tentukan asimtot vertikal, asimtot mendatar, atau asimtot miring bila fungsi memuat penyebut.
+3. Turunkan sekali, faktorkan $f'$, buat tabel tanda $f'$, lalu baca interval naik, interval turun, dan ekstrem lokal.
+4. Turunkan lagi, faktorkan $f''$, buat tabel tanda $f''$, lalu baca interval cekung dan titik belok yang sah.
+5. Hitung nilai fungsi di semua titik khusus: titik kritis, titik belok, titik potong, dan ujung interval bila diberikan.
+6. Gambar sketsa dengan meletakkan titik khusus lebih dulu, lalu hubungkan mengikuti kedua tabel tanda dan perilaku ujung.
+
+**Jumlah fungsi cekung searah.** Jika $f$ dan $g$ cekung ke atas pada suatu interval, maka $f + g$ cekung ke atas pada interval itu. Jika $f$ dan $g$ cekung ke bawah pada suatu interval, maka $f + g$ cekung ke bawah pada interval itu.
 
 </Rumus>
 
-Bedah kenapa satu titik uji per interval cukup pada bagan tanda: $f'$ dan $f''$ adalah fungsi kontinu (untuk fungsi-fungsi kita) yang hanya bisa berganti tanda dengan melewati nol — dan semua nolnya sudah menjadi titik pemisah bagan. Jadi di dalam satu interval antar pemisah tandanya konstan sehingga satu titik uji mana pun sah menjadi saksi seluruh interval, bukan pengambilan sampel yang ceroboh.
+### Arti tiap bagian rumus
 
-Bedah kedua: langkah 2 dan 3 memakai **dua pembagian garis yang berbeda** — titik kritis dari $f'$ dan calon belok dari $f''$ umumnya tidak berimpit (pada kubik UTS: kritis di 1 dan 3, belok di 2, tepat di tengahnya) — dan sketsa akhir harus menghormati kedua pembagian itu sekaligus.
+Langkah domain adalah pagar pertama sketsa. Titik di luar domain tidak boleh digambar, walaupun rumus fungsi terlihat bisa dihitung di titik itu.
+
+Titik potong sumbu adalah jangkar gambar. Titik potong sumbu $y$ selalu diperoleh dari $f(0)$ bila $0$ berada di domain, sedangkan titik potong sumbu $x$ menuntut penyelesaian $f(x) = 0$.
+
+Asimtot adalah garis pemandu yang didekati grafik tanpa dicapai pada arah yang dibicarakan. Asimtot vertikal biasanya lahir dari penyebut yang menjadi nol, sedangkan asimtot miring lahir dari pembagian polinomial.
+
+Tabel tanda $f'$ membagi garis bilangan memakai titik kritis. Setiap interval antar pemisah dibaca sebagai naik atau turun berdasarkan tanda satu titik uji.
+
+Tabel tanda $f''$ membagi garis bilangan memakai calon belok. Pembagian ini umumnya berbeda dari pembagian tabel tanda $f'$, dan sketsa akhir wajib menghormati kedua pembagian sekaligus.
+
+Pada kubik UTS, titik kritisnya $1$ dan $3$, sedangkan calon beloknya $2$. Ketiga titik khusus itu berselang-seling rapi, dan titik belok tepat berada di tengah kedua ekstrem lokal.
+
+Nilai fungsi di titik khusus mengubah daftar nilai $x$ menjadi titik gambar. Mengetahui nilai maksimum lokal $f(1)$ dicapai di $x = 1$ belum cukup untuk menggambar sebelum nilai $f(1)$ itu sendiri dihitung.
+
+Kenapa satu titik uji per interval cukup? Turunan $f'$ dan $f''$ pada fungsi-fungsi halaman ini kontinu pada tiap interval antar pemisah.
+
+Fungsi kontinu hanya bisa berganti tanda dengan melewati nol. Semua nol turunan sudah dijadikan pemisah, jadi tanda di dalam satu interval antar pemisah tidak berubah.
+
+Satu titik uji karena itu menjadi saksi sah bagi seluruh intervalnya. Syaratnya satu: pemfaktoran turunan harus lengkap, karena nol yang terlewat berarti pemisah yang hilang.
+
+Uji turunan pertama dan uji turunan kedua untuk ekstrem lokal saling melengkapi. Uji pertama membaca perubahan tanda $f'$ dan, untuk fungsi-fungsi halaman ini yang kontinu di titik kritisnya dengan tanda $f'$ tetap pada tiap sisi dekat titik itu, bisa memutuskan klasifikasi titik kritis.
+
+Pagar itu penting di luar halaman ini. Fungsi eksotis bisa membuat tanda $f'$ berosilasi bolak-balik di dekat titik kritis, sehingga tidak ada satu tanda kiri dan satu tanda kanan yang bisa dibaca.
+
+Uji kedua membaca tanda $f''(c)$ di titik stasioner dan memutuskan dengan cepat bila tandanya bukan nol. Bila $f''(c) = 0$, uji kedua gagal dan keputusan kembali ke uji pertama.
+
+Jadi urutan kerja yang aman adalah sebagai berikut. Pakai uji kedua untuk kecepatan bila $f''(c) \ne 0$, tetapi jangan pernah memaksakan kesimpulan dari $f''(c) = 0$.
+
+### Pembuktian gaya dosen: jumlah dua fungsi cekung searah
+
+Bagian ini adalah pola pembuktian Bagian 1 Nomor 5 pada pilar 4 kisi-kisi UAS 2026. Tulis argumennya persis runtut seperti berikut, untuk kedua kasus sekaligus.
+
+**Diketahui.** Fungsi $f$ dan $g$ mempunyai turunan kedua pada suatu interval $I$. Keduanya cekung searah pada $I$.
+
+**Ditanya.** Buktikan $f + g$ cekung searah yang sama pada $I$.
+
+**Kasus 1: keduanya cekung ke atas.** Kecekungan ke atas berarti $f''(x) \ge 0$ dan $g''(x) \ge 0$ untuk setiap $x$ pada $I$.
+
+Aturan jumlah turunan memberi $(f + g)'(x) = f'(x) + g'(x)$. Menurunkan sekali lagi memberi $(f + g)''(x) = f''(x) + g''(x)$.
+
+Jumlah dua bilangan tak negatif adalah tak negatif. Karena itu $(f + g)''(x) = f''(x) + g''(x) \ge 0$ untuk setiap $x$ pada $I$.
+
+Tanda tak negatif pada turunan kedua berarti $f + g$ cekung ke atas pada $I$. Kasus pertama terbukti.
+
+**Kasus 2: keduanya cekung ke bawah.** Kecekungan ke bawah berarti $f''(x) \le 0$ dan $g''(x) \le 0$ untuk setiap $x$ pada $I$.
+
+Aturan jumlah turunan tetap memberi $(f + g)''(x) = f''(x) + g''(x)$. Jumlah dua bilangan tak positif adalah tak positif.
+
+Karena itu $(f + g)''(x) = f''(x) + g''(x) \le 0$ untuk setiap $x$ pada $I$. Tanda tak positif pada turunan kedua berarti $f + g$ cekung ke bawah pada $I$.
+
+Kasus kedua terbukti dengan argumen yang sejajar persis. Perhatikan bahwa pembuktian tidak memakai bentuk khusus $f$ dan $g$ sama sekali, hanya tanda turunan keduanya.
+
+**Kenapa syarat searah wajib ada?** Andaikan arah cekung kedua fungsi berlawanan, misalnya $f''(x) > 0$ tetapi $g''(x) < 0$.
+
+Tanda jumlah $f''(x) + g''(x)$ bergantung pada besar masing-masing suku. Jumlah bilangan positif dan bilangan negatif bisa positif, negatif, atau nol.
+
+Contoh penyangkal konkret: ambil $f(x) = x^2$ yang cekung ke atas dan $g(x) = -2x^2$ yang cekung ke bawah. Turunan keduanya adalah $f''(x) = 2$ dan $g''(x) = -4$.
+
+Jumlah fungsinya $(f + g)(x) = x^2 - 2x^2 = -x^2$. Turunan kedua jumlahnya $(f + g)''(x) = 2 + (-4) = -2$, yang bertanda negatif.
+
+Jadi jumlahnya cekung ke bawah, mengikuti fungsi yang lengkungannya lebih kuat. Kesimpulan searah gugur begitu syarat searah dicabut.
+
+Contoh pembanding kedua: ambil $f(x) = 2x^2$ dan $g(x) = -x^2$. Turunan keduanya $4$ dan $-2$, sehingga turunan kedua jumlahnya $4 + (-2) = 2$, bertanda positif.
+
+Jumlah kedua contoh pembanding itu cekung ke atas. Contoh ketiga $f(x) = x^2$ dan $g(x) = -x^2$ memberi jumlah nol dengan turunan kedua $2 + (-2) = 0$.
+
+Tiga contoh berlawanan arah menghasilkan tiga nasib berbeda: cekung ke bawah, cekung ke atas, dan datar. Itulah bukti bahwa tanpa syarat searah, tanda jumlah memang tidak tentu.
 
 <Gambar
   src="/images/kalkulus/aplikasi-sketsa-kubik-uts.png"
@@ -108,115 +291,326 @@ Bedah kedua: langkah 2 dan 3 memakai **dua pembagian garis yang berbeda** — ti
 
 ## Prosedur langkah demi langkah
 
-**Prosedur bagan tanda (berlaku untuk $f'$ maupun $f''$):**
+**Prosedur tabel tanda, berlaku untuk $f'$ maupun $f''$:**
 
-1. Faktorkan turunannya sampai bentuk perkalian faktor linear.
-2. Tandai semua nolnya pada garis bilangan sebagai pemisah.
-3. Pilih satu titik uji di setiap interval dan catat tandanya.
-4. Baca kesimpulannya dalam bahasa soal: untuk $f'$, interval naik/turun; untuk $f''$, interval cekung atas/bawah.
-5. Untuk titik belok, periksa pergantian tanda $f''$ secara eksplisit — bukan hanya keberadaan nolnya.
+1. Turunkan fungsi sampai turunan yang diminta, lalu faktorkan turunan itu sejauh mungkin.
+2. Selesaikan persamaan turunan sama dengan nol untuk memperoleh semua titik pemisah.
+3. Tambahkan titik pemisah dari tempat turunan tidak ada, misalnya penyebut nol pada fungsi rasional.
+4. Urutkan semua titik pemisah pada garis bilangan dari yang terkecil sampai terbesar.
+5. Pilih satu titik uji mudah pada setiap interval antar pemisah.
+6. Substitusikan titik uji ke turunan dan catat tandanya, bukan hanya nilai akhirnya.
+7. Terjemahkan tanda ke bahasa soal: $f'$ untuk naik turun, $f''$ untuk cekung atas bawah.
+8. Periksa titik khusus satu per satu: perubahan tanda $f'$ untuk ekstrem lokal, perubahan tanda $f''$ untuk titik belok.
 
-**Menghubungkan ke ekstrem lokal.** Titik kritis stasioner yang pada bagan $f'$ mengalami perubahan $+ \to -$ adalah maksimum lokal; $- \to +$ minimum lokal; dan nilai fungsinya dihitung terakhir, setelah klasifikasinya pasti.
+**Prosedur sketsa grafik lengkap:**
+
+1. Tulis domain dan tandai titik yang terlarang pada sumbu $x$.
+2. Hitung titik potong sumbu $y$ dan selesaikan titik potong sumbu $x$ bila persamaannya mudah.
+3. Tentukan asimtot vertikal dari penyebut nol dan periksa tanda fungsi di kedua sisinya.
+4. Lakukan pembagian polinomial untuk asimtot miring bila derajat pembilang satu lebih tinggi dari penyebut.
+5. Buat tabel tanda $f'$ dan simpulkan interval naik, interval turun, dan ekstrem lokal.
+6. Buat tabel tanda $f''$ dan simpulkan interval cekung serta titik belok yang sah.
+7. Hitung nilai fungsi di semua titik khusus dan ujung interval bila interval diberikan.
+8. Letakkan titik khusus pada bidang gambar, gambar asimtot sebagai garis putus-putus, lalu hubungkan kurva mengikuti kedua tabel tanda.
+9. Periksa gambar akhir terhadap perilaku ujung: arah kurva di ujung kiri dan ujung kanan harus cocok dengan tanda turunan dan asimtotnya.
+
+### Peta keputusan: lihat ciri soal, pilih jurus
+
+| Ciri soal | Jurus | Alasan |
+|---|---|---|
+| Ditanya interval naik dan turun | Tabel tanda $f'$ | Tanda kemiringan menentukan arah gerak grafik |
+| Ditanya interval cekung atau titik belok | Tabel tanda $f''$, lalu periksa pergantian tanda | Kecekungan dibaca dari turunan kedua, dan titik belok menuntut pergantian arah |
+| Ditanya ekstrem lokal di titik stasioner dan $f''(c) \ne 0$ | Uji turunan kedua | Mangkuk memberi minimum lokal dan payung memberi maksimum lokal dengan cepat |
+| Ditanya ekstrem lokal tetapi $f''(c) = 0$ | Kembali ke uji turunan pertama | Uji turunan kedua diam pada kasus itu, sedangkan perubahan tanda $f'$ tetap memutuskan |
+| Fungsi kontinu pada interval tertutup, ditanya ekstrem absolut | Kandidat titik kritis plus kedua ujung interval | Ujung interval bisa mengalahkan semua titik kritis interior |
+| Soal pembuktian dua fungsi cekung searah | Tulis $(f + g)'' = f'' + g''$, lalu argumen tanda jumlah | Tanda jumlah bilangan searah tanda sudah tertentu tanpa mengetahui bentuk fungsinya |
+| Soal cerita maksimum atau minimum berkendala | Modelkan satu peubah dulu, baru turunkan | Kendala bahan harus masuk model sebelum turunan dihitung |
+
+Peta itu menjaga dua tabel tanda tidak tertukar. Pertanyaan arah memakai $f'$, pertanyaan lengkungan memakai $f''$, dan pertanyaan pembuktian jumlah memakai tanda $f''$ kedua fungsi.
 
 ## Contoh soal
 
 <Contoh id="ex-kal-05-02-001" tingkat="mudah" hasil="2">
 
-**Ide/Strategi.** Satu turunan, satu titik kritis, dua interval: contoh kalibrasi bagan tanda sebelum kubik penuh. Parabola membuka ke atas, jadi kita mengharapkan turun lalu naik dengan titik balik di titik kritisnya.
+**Ide/Strategi.** Satu turunan dan satu titik pemisah adalah kalibrasi tabel tanda sebelum kubik penuh. Parabola membuka ke atas, jadi pola yang diharapkan adalah turun lalu naik.
 
-**Diketahui.** Fungsi $f(x) = x^2 - 4x$.
+**Diketahui.** Fungsi $f(x) = x^2 - 4x$ untuk semua bilangan real $x$.
 
-**Ditanya.** Titik pemisah bagan tanda $f'$, beserta interval naik dan turunnya.
+**Ditanya.** Titik pemisah tabel tanda $f'$, interval naik, dan interval turun.
 
-**Langkah 1.** $f'(x) = 2x - 4$; nolnya di $x = 2$, satu-satunya pemisah.
+**Langkah 1.** Turunkan suku demi suku: turunan $x^2$ adalah $2x$, dan turunan $-4x$ adalah $-4$. Jadi $f'(x) = 2x - 4$.
 
-**Langkah 2.** Titik uji: di $x = 0$, $f'(0) = -4 < 0$ (turun); di $x = 3$, $f'(3) = 2 > 0$ (naik).
+**Langkah 2.** Selesaikan $2x - 4 = 0$. Tambahkan $4$ ke kedua ruas menjadi $2x = 4$, lalu bagi $2$ menjadi $x = 2$.
 
-**Langkah 3.** Kesimpulan: $f$ turun pada $(-\infty, 2)$ dan naik pada $(2, \infty)$, dengan minimum lokal di titik pemisahnya.
+**Langkah 3.** Titik pemisah tunggal $x = 2$ membagi garis bilangan menjadi dua interval: $(-\infty, 2)$ dan $(2, \infty)$. Setiap interval membutuhkan satu titik uji.
+
+**Langkah 4.** Uji interval kiri dengan $x = 0$: hasilnya $f'(0) = 2(0) - 4 = -4$, bertanda negatif. Fungsi turun pada $(-\infty, 2)$.
+
+**Langkah 5.** Uji interval kanan dengan $x = 3$: hasilnya $f'(3) = 2(3) - 4 = 2$, bertanda positif. Fungsi naik pada $(2, \infty)$.
+
+**Langkah 6.** Perubahan tanda negatif ke positif di $x = 2$ adalah pola dasar lembah. Titik pemisahnya sekaligus titik minimum lokal.
 
 $$
 \begin{aligned}
-x_{\text{balik}} &= \boxed{2} &&\text{(turun sebelum 2, naik sesudahnya)}.
+\text{nilai } x \text{ titik balik arah} &= \boxed{2} &&\text{(turun sebelum } 2\text{, naik sesudah } 2\text{)}.
 \end{aligned}
 $$
 
-**Cek.** Puncak parabola $y = (x - 2)^2 - 4$ berada di $x = 2$ — bagan tanda dan bentuk kuadrat sepakat.
+**Cek.** Melengkapkan kuadrat memberi $x^2 - 4x = (x - 2)^2 - 4$. Titik puncak parabola berada di $x = 2$, persis seperti kesimpulan tabel tanda.
 
 </Contoh>
 
 <Contoh id="ex-kal-05-02-002" tingkat="ujian" hasil="9, 5">
 
-**Ide/Strategi.** Ini soal UTS asli nomor 4 dikerjakan penuh dengan resep analisis grafik — dua bagan tanda (satu untuk $f'$, satu untuk $f''$), semua nilai titik khusus dihitung, lalu sketsanya dirakit dari simpulan itu. Kerjakan persis seperti di ruang ujian: turunan pertama dulu sampai tuntas, baru turunan kedua.
+**Ide/Strategi.** Soal UTS asli nomor 4 dikerjakan penuh dengan resep analisis grafik: tabel tanda $f'$ sampai tuntas, lalu tabel tanda $f''$, lalu nilai semua titik khusus. Urutan itu meniru cara kerja aman di ruang ujian agar dua pembagian garis tidak tercampur.
 
-**Diketahui.** Fungsi $f(x) = x^3 - 6x^2 + 9x + 5$ pada $[-4, 5]$ (soal UTS Kalkulus I Statistika no. 4).
+**Diketahui.** Fungsi $f(x) = x^3 - 6x^2 + 9x + 5$ pada interval $[-4, 5]$, dari soal UTS Kalkulus I Statistika nomor 4.
 
-**Ditanya.** Nilai maksimum dan minimum lokalnya (beserta analisis monoton dan cekungnya).
+**Ditanya.** Interval naik dan turun, interval cekung, titik belok, serta nilai maksimum dan minimum lokal.
 
-**Langkah 1.** Turunan pertama: $f'(x) = 3x^2 - 12x + 9$, lalu faktorkan dengan mengeluarkan 3 menjadi $3(x^2 - 4x + 3) = 3(x - 1)(x - 3)$ karena dua bilangan yang berjumlah $4$ dan berkalian $3$ adalah $1$ dan $3$. Titik kritisnya adalah $x = 1$ dan $x = 3$.
+**Langkah 1.** Domain polinomial adalah semua bilangan real, dan interval penilaian dibatasi pada $[-4, 5]$. Titik potong sumbu $y$ adalah $f(0) = 5$, sedangkan titik potong sumbu $x$ tunggalnya berada di sekitar $x \approx -0{,}43$ dari penyelesaian numerik $f(x) = 0$.
 
-**Langkah 2.** Bagan tanda $f'$: positif di $(-\infty, 1)$ (uji $x = 0$: $9 > 0$), negatif di $(1, 3)$ (uji $x = 2$: $12 - 24 + 9 = -3 < 0$), positif di $(3, \infty)$. Jadi $f$ naik, lalu turun, lalu naik; $x = 1$ maksimum lokal dan $x = 3$ minimum lokal.
+**Langkah 2.** Turunkan suku demi suku: turunan $x^3$ adalah $3x^2$, turunan $-6x^2$ adalah $-12x$, turunan $9x$ adalah $9$, dan turunan $5$ adalah $0$. Jadi $f'(x) = 3x^2 - 12x + 9$.
 
-**Langkah 3.** Nilainya: $f(1) = 1 - 6 + 9 + 5 = 9$ dan $f(3) = 27 - 54 + 27 + 5 = 5$.
+**Langkah 3.** Faktorkan turunan pertama dengan mengeluarkan $3$, sehingga $f'(x) = 3(x^2 - 4x + 3)$. Dua bilangan berjumlah $4$ dan berkalian $3$ adalah $1$ dan $3$, jadi $f'(x) = 3(x - 1)(x - 3)$.
 
-**Langkah 4.** Turunan kedua: $f''(x) = 6x - 12$, nol di $x = 2$. Tanda: negatif sebelum 2 (cekung ke bawah), positif sesudahnya (cekung ke atas) — kecekungan berganti, dan $f(2) = 8 - 24 + 18 + 5 = 7$, jadi titik beloknya $(2, 7)$, tepat di antara kedua ekstrem.
+**Langkah 4.** Titik kritis diperoleh dari $x - 1 = 0$ dan $x - 3 = 0$, yaitu $x = 1$ dan $x = 3$. Kedua titik itu membagi garis menjadi tiga interval.
 
-**Langkah 5.** Pelengkap sketsa pada $[-4, 5]$: $f(-4) = -191$, $f(5) = 25$, dan titik potong $y$ adalah $f(0) = 5$. Sketsa menghubungkan titik-titik itu mengikuti kedua bagan: naik dari $-191$ ke puncak $(1, 9)$ sambil cekung ke bawah lalu ke atas, turun melalui belok $(2, 7)$ ke lembah $(3, 5)$, lalu naik ke $25$.
+**Langkah 5.** Uji interval $(-\infty, 1)$ dengan $x = 0$: hasilnya $f'(0) = 9$, bertanda positif. Fungsi naik pada interval itu.
+
+**Langkah 6.** Uji interval $(1, 3)$ dengan $x = 2$: hasilnya $f'(2) = 3(4) - 12(2) + 9 = 12 - 24 + 9 = -3$, bertanda negatif. Fungsi turun pada interval itu.
+
+**Langkah 7.** Uji interval $(3, \infty)$ dengan $x = 4$: hasilnya $f'(4) = 3(16) - 12(4) + 9 = 48 - 48 + 9 = 9$, bertanda positif. Fungsi naik lagi pada interval itu.
+
+**Langkah 8.** Pola naik lalu turun di $x = 1$ memberi maksimum lokal. Pola turun lalu naik di $x = 3$ memberi minimum lokal.
+
+**Langkah 9.** Nilai maksimum lokalnya $f(1) = 1 - 6 + 9 + 5 = 9$. Titik maksimum lokalnya adalah $(1, 9)$.
+
+**Langkah 10.** Nilai minimum lokalnya $f(3) = 27 - 54 + 27 + 5 = 5$. Titik minimum lokalnya adalah $(3, 5)$.
+
+**Langkah 11.** Turunkan sekali lagi untuk kecekungan: turunan $3x^2$ adalah $6x$, turunan $-12x$ adalah $-12$, dan turunan $9$ adalah $0$. Jadi $f''(x) = 6x - 12 = 6(x - 2)$.
+
+**Langkah 12.** Calon belok diperoleh dari $6(x - 2) = 0$, yaitu $x = 2$. Calon ini membagi garis menjadi interval $(-\infty, 2)$ dan $(2, \infty)$.
+
+**Langkah 13.** Uji interval kiri dengan $x = 0$: hasilnya $f''(0) = -12$, bertanda negatif. Grafik cekung ke bawah seperti payung sebelum $x = 2$.
+
+**Langkah 14.** Uji interval kanan dengan $x = 3$: hasilnya $f''(3) = 18 - 12 = 6$, bertanda positif. Grafik cekung ke atas seperti mangkuk sesudah $x = 2$.
+
+**Langkah 15.** Kecekungan berganti dari bawah ke atas di $x = 2$, dan titiknya berada pada grafik. Nilai fungsinya $f(2) = 8 - 24 + 18 + 5 = 7$, jadi titik beloknya $(2, 7)$.
+
+**Langkah 16.** Nilai ujung kiri interval adalah $f(-4) = -64 - 96 - 36 + 5 = -191$. Nilai ujung kanan interval adalah $f(5) = 125 - 150 + 45 + 5 = 25$.
+
+Membandingkan nilai kandidat $-191$, $9$, $5$, dan $25$ memberi kesimpulan absolut pada $[-4, 5]$ secara eksplisit. Nilai minimum absolutnya $-191$ di titik pencapai ujung kiri $x = -4$, dan nilai maksimum absolutnya $25$ di titik pencapai ujung kanan $x = 5$.
+
+**Langkah 17.** Sketsanya berjalan sebagai berikut: kurva naik dari $(-4, -191)$ sambil cekung ke bawah menuju puncak lokal $(1, 9)$. Sesudah puncak, kurva turun dan melewati titik belok $(2, 7)$ tempat lengkungan berganti menjadi mangkuk.
+
+**Langkah 18.** Penurunan berlanjut sampai lembah lokal $(3, 5)$ sambil cekung ke atas. Sesudah lembah, kurva naik lagi menuju ujung kanan $(5, 25)$.
 
 $$
 \begin{aligned}
-(f(1), f(3)) &= \boxed{9, 5} &&\text{(maksimum lokal 9 di } x = 1\text{; minimum lokal 5 di } x = 3\text{)}.
+(f(1), f(3)) &= \boxed{9, 5} \\
+&\text{maksimum lokal } 9 \text{ di } x = 1; \text{ minimum lokal } 5 \text{ di } x = 3; \text{ titik belok } (2, 7).
 \end{aligned}
 $$
 
-**Cek.** Grafik hasil analisis di halaman ini menunjukkan ketiga titik khusus pada ketinggian yang dihitung — dan pola naik–turun–naik serta belok di tengah penurunan cocok dengan kedua bagan tanda.
+**Cek.** Gambar kubik UTS pada halaman ini menunjukkan ketiga titik khusus pada ketinggian hasil hitungan. Pola naik, turun, naik cocok dengan tabel tanda $f'$, dan belok di tengah penurunan cocok dengan tabel tanda $f''$.
+
+Catatan skala sketsa: rentang nilai $-191$ sampai $25$ jauh lebih besar daripada rentang titik khusus $5$ sampai $9$. Sketsa ujian boleh memakai sumbu $y$ yang dipadatkan atau jendela zoom di sekitar titik khusus, asalkan nilai ujung $-191$ dan $25$ tetap ditulis sebagai label.
 
 </Contoh>
 
 <Contoh id="ex-kal-05-02-003" tingkat="sedang" hasil="-1, 1">
 
-**Ide/Strategi.** Untuk kecekungan, yang difaktorkan adalah turunan kedua. Fungsi ini simetris (genap), jadi kita mengharapkan titik belok yang berpasangan simetris — harapan itu menjadi pemeriksaan kewarasan hasil faktorisasi.
+**Ide/Strategi.** Pertanyaan kecekungan berarti turunan yang difaktorkan adalah turunan kedua. Fungsi ini genap, artinya $f(-x) = f(x)$ sehingga grafiknya simetris terhadap sumbu $y$, jadi titik beloknya diharapkan berpasangan simetris.
 
-**Diketahui.** Fungsi $f(x) = x^4 - 6x^2$.
+**Diketahui.** Fungsi $f(x) = x^4 - 6x^2$ untuk semua bilangan real $x$.
 
-**Ditanya.** Absis titik-titik beloknya.
+**Ditanya.** Nilai $x$ titik-titik belok dan interval kecekungannya.
 
-**Langkah 1.** $f'(x) = 4x^3 - 12x$ dan $f''(x) = 12x^2 - 12 = 12(x - 1)(x + 1)$. Calon belok: $x = -1$ dan $x = 1$.
+**Langkah 1.** Turunan pertama adalah $f'(x) = 4x^3 - 12x$. Turunan pertama ini belum menjawab kecekungan, jadi turunkan sekali lagi.
 
-**Langkah 2.** Bagan tanda $f''$: positif di $(-\infty, -1)$ (uji $x = -2$: $36 > 0$), negatif di $(-1, 1)$ (uji $x = 0$: $-12 < 0$), positif di $(1, \infty)$. Kecekungan berganti di kedua calon: atas → bawah di $-1$, bawah → atas di $1$.
+**Langkah 2.** Turunan kedua adalah $f''(x) = 12x^2 - 12$. Faktorkan dengan mengeluarkan $12$, sehingga $f''(x) = 12(x^2 - 1) = 12(x - 1)(x + 1)$.
 
-**Langkah 3.** Keduanya titik belok yang sah (titiknya pada grafik: $f(-1) = f(1) = 1 - 6 = -5$).
+**Langkah 3.** Calon belok diperoleh dari $x - 1 = 0$ dan $x + 1 = 0$, yaitu $x = 1$ dan $x = -1$. Kedua calon membagi garis menjadi tiga interval.
+
+**Langkah 4.** Uji interval $(-\infty, -1)$ dengan $x = -2$: hasilnya $f''(-2) = 12(4) - 12 = 36$, bertanda positif. Grafik cekung ke atas pada interval itu.
+
+**Langkah 5.** Uji interval $(-1, 1)$ dengan $x = 0$: hasilnya $f''(0) = -12$, bertanda negatif. Grafik cekung ke bawah pada interval tengah.
+
+**Langkah 6.** Uji interval $(1, \infty)$ dengan $x = 2$: hasilnya $f''(2) = 12(4) - 12 = 36$, bertanda positif. Grafik cekung ke atas lagi pada interval kanan.
+
+**Langkah 7.** Kecekungan berganti atas ke bawah di $x = -1$, lalu bawah ke atas di $x = 1$. Kedua calon lolos pemeriksaan pergantian tanda.
+
+**Langkah 8.** Nilai fungsi di kedua titik adalah $f(-1) = 1 - 6 = -5$ dan $f(1) = 1 - 6 = -5$. Titik beloknya adalah $(-1, -5)$ dan $(1, -5)$.
 
 $$
 \begin{aligned}
-x_{\text{belok}} &= \boxed{-1, 1} &&\text{(berpasangan simetris, seperti dituntut paritas genap)}.
+\text{nilai } x \text{ titik belok} &= \boxed{-1, 1} &&\text{(berpasangan simetris karena fungsi genap: } f(-x) = f(x)\text{)}.
 \end{aligned}
 $$
 
-**Cek.** Kesimetrisan terpenuhi: dua titik belok cermin di $(\pm 1, -5)$, dan pola cekung atas–bawah–atas sesuai bentuk huruf W berkaki lebar dari fungsi ini.
+**Cek.** Pola cekung atas, bawah, atas cocok dengan bentuk lebar fungsi pangkat empat ini. Kesimetrisan kedua titik belok terhadap sumbu $y$ juga terpenuhi.
 
 </Contoh>
+
+### Contoh tambahan — sketsa grafik lengkap fungsi rasional dengan asimtot
+
+**Ide/Strategi.** Contoh ini menjalankan resep sketsa secara utuh pada fungsi berpenyebut. Domain, titik potong, asimtot, tabel tanda $f'$, tabel tanda $f''$, dan titik khusus dikerjakan berurutan tanpa melompat.
+
+**Diketahui.** Fungsi $f(x) = \dfrac{x^2}{x - 1}$.
+
+**Ditanya.** Sketsa grafik lengkap beserta kesimpulan naik turun, cekung, ekstrem lokal, dan titik beloknya.
+
+**Langkah 1.** Domain menuntut penyebut tidak nol, jadi $x - 1 \ne 0$ dan $x \ne 1$. Domainnya adalah $(-\infty, 1) \cup (1, \infty)$.
+
+**Langkah 2.** Titik potong sumbu $y$ diperoleh dari $f(0) = \dfrac{0}{-1} = 0$. Titik potongnya adalah titik asal $(0, 0)$.
+
+**Langkah 3.** Titik potong sumbu $x$ menuntut pembilang nol, yaitu $x^2 = 0$, sehingga $x = 0$. Titik potong sumbu $x$ juga titik asal, dan nilai fungsi di dekat titik asal pada cabang kiri bertanda negatif di kedua sisi titik itu.
+
+Konsekuensi gambarnya: cabang kiri menyentuh titik asal dari bawah, mencapai nilai maksimum lokal $0$ di sana, lalu turun lagi ke bawah. Kurva tidak menyeberang ke nilai positif di sekitar titik asal pada cabang kiri.
+
+**Langkah 4.** Penyebut nol di $x = 1$ memberi asimtot vertikal $x = 1$. Saat $x$ mendekati $1$ dari kiri, penyebut negatif kecil dan pembilang mendekati $1$, jadi $f(x)$ menuju $-\infty$.
+
+**Langkah 5.** Saat $x$ mendekati $1$ dari kanan, penyebut positif kecil dan pembilang mendekati $1$, jadi $f(x)$ menuju $+\infty$. Cabang kiri jatuh ke bawah di dekat asimtot, sedangkan cabang kanan datang dari atas.
+
+**Langkah 6.** Pembagian polinomialnya berjalan begini: $x^2$ dibagi $x - 1$ memberi suku pertama $x$, lalu $x(x - 1) = x^2 - x$ dikurangkan dari $x^2$ menyisakan $x$. Sisa $x$ dibagi $x - 1$ memberi suku kedua $+1$, lalu $1 \cdot (x - 1) = x - 1$ dikurangkan dari $x$ menyisakan $1$.
+
+Jadi $\dfrac{x^2}{x - 1} = x + 1 + \dfrac{1}{x - 1}$, dan verifikasi perkaliannya adalah $(x + 1)(x - 1) + 1 = x^2 - 1 + 1 = x^2$. Suku sisa $\dfrac{1}{x - 1}$ menuju $0$ di ujung jauh, jadi asimtot miringnya adalah garis $y = x + 1$.
+
+Tanda suku sisa menentukan sisi pendekatan terhadap asimtot miring itu. Untuk $x < 1$ suku $\dfrac{1}{x - 1}$ negatif sehingga cabang kiri berada di bawah garis $y = x + 1$, sedangkan untuk $x > 1$ suku itu positif sehingga cabang kanan berada di atas garis tersebut.
+
+Tidak ada asimtot mendatar pada fungsi ini. Nilai $f(x)$ membesar tanpa batas searah garis miring $y = x + 1$ di kedua ujung jauh, bukan mendekati satu ketinggian tetap.
+
+**Langkah 7.** Turunan pertama dengan aturan hasil bagi adalah $f'(x) = \dfrac{2x(x - 1) - x^2}{(x - 1)^2}$. Pembilangnya disederhanakan menjadi $2x^2 - 2x - x^2 = x^2 - 2x = x(x - 2)$.
+
+**Langkah 8.** Jadi $f'(x) = \dfrac{x(x - 2)}{(x - 1)^2}$. Titik kritisnya $x = 0$ dan $x = 2$, sedangkan $x = 1$ adalah pemisah domain dari asimtot.
+
+**Langkah 9.** Penyebut $(x - 1)^2$ selalu positif pada domain, jadi tanda $f'$ mengikuti tanda $x(x - 2)$. Uji $x = -1$ memberi $f'(-1) = \dfrac{3}{4}$, bertanda positif.
+
+**Langkah 10.** Uji interval $(0, 1)$ dengan $x = \dfrac{1}{2}$ memberi $f'\left(\dfrac{1}{2}\right) = \dfrac{(1/2)(-3/2)}{( -1/2)^2} = -3$, bertanda negatif. Uji interval $(1, 2)$ dengan $x = \dfrac{3}{2}$ memberi $f'\left(\dfrac{3}{2}\right) = \dfrac{(3/2)(-1/2)}{(1/2)^2} = -3$, juga bertanda negatif.
+
+**Langkah 11.** Uji interval $(2, \infty)$ dengan $x = 3$ memberi $f'(3) = \dfrac{3}{4}$, bertanda positif. Kesimpulannya: naik pada $(-\infty, 0)$, turun pada $(0, 1)$, turun pada $(1, 2)$, dan naik pada $(2, \infty)$.
+
+**Langkah 12.** Perubahan tanda positif ke negatif di $x = 0$ memberi maksimum lokal $f(0) = 0$. Perubahan tanda negatif ke positif di $x = 2$ memberi minimum lokal $f(2) = \dfrac{4}{1} = 4$.
+
+**Langkah 13.** Perhatikan keanehan yang sah: nilai maksimum lokal $0$ lebih kecil daripada nilai minimum lokal $4$. Kedua titik berada pada cabang berbeda yang dipisahkan asimtot vertikal, jadi perbandingan lokal tidak melintasi jurang asimtot.
+
+**Langkah 14.** Turunan kedua diturunkan dari bentuk terurai Langkah 6, yaitu $f(x) = x + 1 + (x - 1)^{-1}$. Menurunkan suku demi suku memberi $f'(x) = 1 - (x - 1)^{-2}$, lalu menurunkan sekali lagi memberi $f''(x) = 2(x - 1)^{-3} = \dfrac{2}{(x - 1)^3}$.
+
+Pembilang $2$ selalu positif, jadi tanda $f''$ mengikuti tanda $(x - 1)^3$.
+
+**Langkah 15.** Untuk $x < 1$, nilai $(x - 1)^3$ negatif, jadi $f''(x) < 0$ dan grafik cekung ke bawah. Untuk $x > 1$, nilai $(x - 1)^3$ positif, jadi $f''(x) > 0$ dan grafik cekung ke atas.
+
+**Langkah 16.** Kecekungan berganti melintasi $x = 1$, tetapi $x = 1$ tidak berada di domain dan tidak ada titik grafik di sana. Karena itu fungsi ini tidak mempunyai titik belok.
+
+**Langkah 17.** Deskripsi sketsanya: cabang kiri datang dari kiri bawah mengikuti asimtot miring $y = x + 1$ dari sisi bawah garis itu, naik sambil cekung ke bawah, menyentuh titik asal $(0, 0)$ dari bawah sebagai nilai maksimum lokal $0$, lalu turun lagi dan jatuh menuju $-\infty$ saat mendekati $x = 1$ dari kiri.
+
+**Langkah 18.** Cabang kanan datang dari $+\infty$ di kanan asimtot $x = 1$, turun sambil cekung ke atas menuju nilai minimum lokal $4$ di titik $(2, 4)$, lalu naik ke kanan atas mengikuti asimtot miring $y = x + 1$ dari sisi atas garis itu. Kedua cabang tidak pernah menyentuh garis $x = 1$ dan tidak menyeberang ke cabang sebelahnya.
+
+$$
+\boxed{\text{nilai maksimum lokal } 0 \text{ di } (0, 0); \text{ nilai minimum lokal } 4 \text{ di } (2, 4); \text{ tanpa titik belok}}
+$$
+
+**Cek.** Nilai pembanding $f(-1) = -\dfrac{1}{2}$ dan $f(3) = \dfrac{9}{2}$ cocok dengan deskripsi cabang. Cabang kiri berada di bawah titik asal sebelum maksimum lokalnya, dan cabang kanan sudah di atas minimum lokalnya pada $x = 3$.
+
+### Contoh tambahan — uji turunan kedua yang diam di tiga fungsi berbeda
+
+**Ide/Strategi.** Contoh ini membuktikan batas uji turunan kedua secara konkret. Tiga fungsi berbagi nilai turunan pertama dan kedua yang sama di titik asal, tetapi nasib ekstremnya berbeda semua.
+
+**Diketahui.** Tiga fungsi $f(x) = x^3$, $g(x) = x^4$, dan $h(x) = -x^4$.
+
+**Ditanya.** Klasifikasi titik $x = 0$ untuk ketiga fungsi itu.
+
+**Langkah 1.** Turunan pertama ketiganya adalah $f'(x) = 3x^2$, $g'(x) = 4x^3$, dan $h'(x) = -4x^3$. Ketiganya bernilai $0$ di $x = 0$, jadi titik asal titik stasioner untuk semua.
+
+**Langkah 2.** Turunan kedua ketiganya adalah $f''(x) = 6x$, $g''(x) = 12x^2$, dan $h''(x) = -12x^2$. Ketiganya juga bernilai $0$ di $x = 0$.
+
+**Langkah 3.** Uji turunan kedua karena itu diam untuk ketiga fungsi. Keputusan harus diambil dari perubahan tanda turunan pertama.
+
+**Langkah 4.** Untuk $f(x) = x^3$, tanda $f'(x) = 3x^2$ positif di kedua sisi nol. Fungsi terus naik, jadi titik asal bukan ekstrem lokal.
+
+**Langkah 5.** Untuk $g(x) = x^4$, tanda $g'(x) = 4x^3$ negatif di kiri nol dan positif di kanan nol. Pola turun lalu naik memberi minimum lokal $g(0) = 0$.
+
+**Langkah 6.** Untuk $h(x) = -x^4$, tanda $h'(x) = -4x^3$ positif di kiri nol dan negatif di kanan nol. Pola naik lalu turun memberi maksimum lokal $h(0) = 0$.
+
+**Langkah 7.** Kecekungan $g$ juga layak diperiksa: $g''(x) = 12x^2$ positif di kedua sisi nol. Titik asal bukan titik belok $g$, walaupun $g''(0) = 0$.
+
+$$
+\boxed{f''(0) = 0 \text{ tidak menyimpulkan ekstrem dan tidak menyimpulkan titik belok}}
+$$
+
+**Cek.** Tiga grafik itu memang berbeda bentuk di titik asal: menanjak mendatar, dasar mangkuk datar, dan puncak payung datar. Pemeriksaan tanda di kedua sisi adalah satu-satunya pembeda yang bekerja untuk ketiganya.
+
+### Contoh tambahan — asimtot mendatar dan kecekungan sinus
+
+**Ide/Strategi.** Contoh pendek ini melengkapi jenis asimtot yang belum muncul pada contoh rasional sebelumnya. Bentuk terurai membuat perilaku ujung jauh terbaca tanpa menebak.
+
+**Diketahui.** Fungsi $f(x) = \dfrac{2x + 1}{x - 3}$ dan fungsi $g(x) = \sin x$.
+
+**Ditanya.** Asimtot mendatar $f$ dan interval kecekungan $g$ di sekitar titik asal.
+
+**Langkah 1.** Pembagian polinomial memberi $\dfrac{2x + 1}{x - 3} = 2 + \dfrac{7}{x - 3}$, dengan verifikasi $2(x - 3) + 7 = 2x + 1$. Suku $\dfrac{7}{x - 3}$ menuju $0$ saat $x$ menuju $\infty$ maupun $-\infty$.
+
+**Langkah 2.** Karena itu $f(x)$ menuju $2$ di kedua ujung jauh, jadi asimtot mendatarnya adalah garis $y = 2$. Asimtot vertikalnya tetap $x = 3$ dari penyebut yang nol.
+
+**Langkah 3.** Turunan sinus dua kali memberi $g'(x) = \cos x$ dan $g''(x) = -\sin x$. Pada $(0, \pi)$ nilai $\sin x$ positif, jadi $g''(x)$ negatif dan grafik sinus cekung ke bawah seperti payung.
+
+**Langkah 4.** Pada $(-\pi, 0)$ nilai $\sin x$ negatif, jadi $g''(x)$ positif dan grafik sinus cekung ke atas seperti mangkuk. Kecekungan berganti di titik asal $(0, 0)$ yang berada pada grafik, jadi titik asal adalah titik belok $g$.
+
+$$
+\boxed{\text{asimtot mendatar } y = 2; \ g \text{ cekung ke atas sebelum } 0 \text{ dan ke bawah sesudah } 0}
+$$
+
+**Cek.** Nilai jauh $f(103) = \dfrac{207}{100} = 2{,}07$ sudah dekat dengan $2$ dari atas. Kedekatan itu cocok dengan suku sisa positif $\dfrac{7}{100}$ pada $x = 103$.
 
 ## Kesalahan umum
 
 <KesalahanUmum>
 
-- **Menyatakan titik belok hanya dari $f''(c) = 0$.** Syaratnya adalah **pergantian** kecekungan: $x^4$ di 0 mempunyai $f''(0) = 0$ tanpa pergantian, jadi bukan titik belok.
-- **Menganggap uji turunan kedua selalu memutuskan.** Bila $f''(c) = 0$ di titik stasioner, uji itu diam — $x^3$, $x^4$, dan $-x^4$ di 0 berbagi nilai itu dengan tiga nasib berbeda. Kembalilah ke uji turunan pertama.
-- **Mencampur pembagian garis $f'$ dan $f''$.** Titik kritis dan calon belok adalah dua daftar berbeda; pada kubik UTS keduanya berselang-seling (1, 2, 3) dan sketsa harus menghormati keduanya.
-- **Menguji tanda dengan titik yang jauh secara serampangan lalu menggeneralisasi.** Satu titik uji per interval cukup **karena** semua nol turunan sudah menjadi pemisah — lewatkan satu nol saat memfaktorkan dan seluruh bagan bisa salah tanda.
-- **Menggambar grafik sebelum analisis selesai.** Pada soal tipe UTS, grafik adalah **kesimpulan** dari bagan tanda dan nilai titik khusus, bukan tebakan awal yang kemudian dicocokkan.
+- **Menentukan kecekungan dari tanda $f'$.** Tanda $f'$ menentukan naik dan turun, sedangkan kecekungan ditentukan tanda $f''$.
+- **Menyatakan titik belok hanya dari $f''(c) = 0$.** Titik belok menuntut pergantian kecekungan pada titik grafik; $x^4$ di nol adalah penyangkalnya.
+- **Menganggap pergantian tanda $f''$ melintasi asimtot sebagai titik belok.** Contoh rasional $\dfrac{x^2}{x - 1}$ berganti cekung melintasi $x = 1$, tetapi tidak ada titik grafik di sana.
+- **Memaksakan uji turunan kedua saat $f''(c) = 0$.** Pada kasus itu uji diam, dan klasifikasi kembali ke perubahan tanda $f'$.
+- **Memakai uji turunan kedua tanpa memeriksa $f'(c) = 0$.** Tanda $f''(c)$ saja hanya membaca lengkungan, bukan status ekstrem lokal.
+- **Mencampur pemisah tabel tanda $f'$ dan $f''$.** Titik kritis dan calon belok adalah dua daftar berbeda yang membagi garis dengan cara berbeda.
+- **Melewatkan satu nol turunan saat memfaktorkan.** Pemisah yang hilang membuat satu interval berisi dua tanda berbeda, sehingga titik uji tunggal menjadi saksi palsu.
+- **Mengumumkan jumlah dua fungsi selalu cekung searah tanpa syarat searah.** Contoh $x^2$ dan $-2x^2$ berjumlah $-x^2$ yang cekung ke bawah, berlawanan dengan arah fungsi pertama.
+- **Menggambar grafik sebelum analisis selesai.** Sketsa adalah kesimpulan dari domain, asimtot, kedua tabel tanda, dan nilai titik khusus.
 
 </KesalahanUmum>
 
+### Bedah jebakan: salah vs benar
+
+**SALAH:** Fungsi $f(x) = x^4$ memenuhi $f''(0) = 0$, jadi titik asal pasti titik belok.
+
+**BENAR:** Turunan keduanya $f''(x) = 12x^2$ positif di kiri dan kanan nol. Kecekungan tetap ke atas di kedua sisi, jadi titik asal bukan titik belok.
+
+**SALAH:** Pada kubik UTS, $f'(2) = -3$ bertanda negatif, jadi grafik cekung ke bawah di sekitar $x = 2$ karena tanda turunan negatif.
+
+**BENAR:** Tanda negatif pada $f'(2)$ hanya berarti grafik sedang turun di $x = 2$. Kecekungan dibaca dari $f''(x) = 6x - 12$, yang berganti tanda di $x = 2$ dan menjadikan $(2, 7)$ titik belok.
+
+**SALAH:** Fungsi $f(x) = x^2$ cekung ke atas dan $g(x) = -2x^2$ cekung ke bawah, jadi jumlahnya pasti cekung ke atas mengikuti fungsi pertama yang ditulis.
+
+**BENAR:** Turunan kedua jumlahnya $(f + g)''(x) = 2 + (-4) = -2$, bertanda negatif. Jumlahnya $-x^2$ cekung ke bawah karena lengkungan payungnya lebih kuat, dan syarat searah memang tidak terpenuhi.
+
+**SALAH:** Titik stasioner dengan $f''(c) = 0$ pasti bukan ekstrem lokal.
+
+**BENAR:** Fungsi $x^4$ mempunyai minimum lokal di nol dan $-x^4$ mempunyai maksimum lokal di nol, padahal turunan kedua keduanya nol di titik itu. Uji turunan kedua diam, lalu uji turunan pertama yang memutuskan.
+
 ## Ringkasan
 
-- Tanda $f'$ menentukan kemonotonan fungsi: $f' > 0$ berarti grafik naik, dan $f' < 0$ berarti grafik turun. Tanda $f''$ menentukan kecekungan: $f'' > 0$ cekung ke atas (mangkuk), dan $f'' < 0$ cekung ke bawah (payung).
-- **Titik belok** hanya terjadi di titik pada grafik yang garis singgungnya ada **dan** kecekungannya benar-benar berganti tanda. Nilai $f''(c) = 0$ saja belum menjamin adanya titik belok.
-- Uji turunan kedua pada titik stasioner ($f'(c) = 0$): $f''(c) > 0$ memberi minimum lokal, $f''(c) < 0$ memberi maksimum lokal, dan bila $f''(c) = 0$ kembalilah ke uji turunan pertama.
-- Untuk sketsa grafik lengkap ala soal UTS, gabungkan perpotongan sumbu, bagan tanda $f'$, bagan tanda $f''$, titik ekstrem, titik belok, serta nilai ujung interval sebelum menarik garis kurva.
+- Tanda $f'$ menentukan kemonotonan: positif berarti naik dan negatif berarti turun pada interval itu.
+- Tanda $f''$ menentukan kecekungan: positif berarti cekung ke atas seperti mangkuk penadah air, dan negatif berarti cekung ke bawah seperti payung penumpah air.
+- Titik belok adalah titik pada grafik tempat kecekungan berganti arah dan garis singgung ada. Nilai $f''(c) = 0$ saja tidak cukup, dan pergantian melintasi asimtot bukan titik belok.
+- Uji turunan kedua di titik stasioner $c$: $f''(c) > 0$ memberi nilai minimum lokal $f(c)$, $f''(c) < 0$ memberi nilai maksimum lokal $f(c)$, dan $f''(c) = 0$ tidak menyimpulkan apa pun. Titik $c$ adalah titik pencapai nilai itu.
+- Jumlah dua fungsi cekung ke atas tetap cekung ke atas karena $(f + g)'' = f'' + g'' \ge 0$. Jumlah dua fungsi cekung ke bawah tetap cekung ke bawah karena $(f + g)'' = f'' + g'' \le 0$.
+- Syarat searah pada pembuktian jumlah tidak bisa dicabut. Arah berlawanan membuat tanda jumlah bergantung pada kekuatan lengkungan masing-masing fungsi.
+- Sketsa grafik lengkap menggabungkan domain, titik potong sumbu, asimtot, tabel tanda $f'$, tabel tanda $f''$, nilai titik khusus, dan perilaku ujung.
 
 ## Latihan
 
-Kerjakan soal-soal berikut dari bank soal subbab ini. Gambar bagan tandamu secara eksplisit untuk kedua turunan sebelum menulis satu pun kesimpulan.
+Kerjakan soal-soal berikut dari bank soal subbab ini. Gambar tabel tandamu secara eksplisit untuk kedua turunan sebelum menulis satu pun kesimpulan.
+
+Untuk soal pembuktian, tulis kedua kasus arah cekung secara terpisah dan sebutkan tanda $f''$ serta $g''$ sebelum menjumlahkannya. Untuk soal sketsa, letakkan titik khusus dan asimtot lebih dulu sebelum menarik kurva.
 
 <Latihan bab="05-aplikasi-turunan" subbab="monoton-kecekungan-dan-sketsa-grafik" />

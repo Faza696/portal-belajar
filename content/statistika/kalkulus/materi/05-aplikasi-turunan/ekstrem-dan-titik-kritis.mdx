@@ -1,6 +1,6 @@
 ---
 title: "Nilai Ekstrem dan Titik Kritis"
-description: "Perburuan nilai terbesar dan terkecil: ekstrem absolut dan lokal, Teorema Nilai Ekstrem dan syarat interval tertutupnya, titik kritis sebagai satu-satunya tempat persembunyian ekstrem interior, metode interval tertutup tiga langkah, dan uji turunan pertama untuk ekstrem lokal."
+description: "Mencari nilai terbesar dan terkecil tanpa menebak: ekstrem lokal dan global, Teorema Nilai Ekstrem, Teorema Fermat, titik kritis, metode interval tertutup, dan uji turunan pertama, dibedah dari intuisi puncak gunung sampai tabel kandidat lengkap."
 matkul: kalkulus
 bab: 5
 urutan: 1
@@ -10,69 +10,127 @@ sumber:
   - "materi 1.pdf (Bab 5 menurut peta silabus; berkas induk tidak ada di repo)"
   - "Soal UTS Kalkulus I Statistika no. 4a (pola nilai ekstrem fungsi kubik)"
 prasyarat: ["gerak-laju-terkait-dan-hampiran"]
-estimasi_menit: 55
+estimasi_menit: 75
 ---
 
 ## Tujuan belajar
 
 Setelah halaman ini kamu bisa:
 
-- Membedakan ekstrem **absolut** (terbesar/terkecil di seluruh domain atau interval) dari ekstrem **lokal** (terbesar/terkecil di lingkungan dekatnya), dan memberi contoh fungsi yang mempunyai satu tanpa yang lain.
-- Menyebutkan syarat Teorema Nilai Ekstrem — kontinu pada interval **tertutup** — dan menunjukkan bagaimana teorema runtuh bila satu syarat dicabut.
-- Menemukan semua titik kritis fungsi ($f'(c) = 0$ atau $f'$ tidak ada) dan menjelaskan kenapa ekstrem lokal hanya bisa terjadi di sana (Teorema Fermat).
-- Menjalankan metode interval tertutup: evaluasi fungsi di semua titik kritis dan kedua ujung, lalu pilih yang terbesar dan terkecil.
-- Mengklasifikasikan titik kritis stasioner sebagai maksimum lokal, minimum lokal, atau bukan keduanya dengan uji turunan pertama (perubahan tanda $f'$).
+- Membedakan ekstrem lokal (local extremum, terbesar atau terkecil dibanding lingkungan dekatnya) dari ekstrem global atau absolut (global atau absolute extremum, terbesar atau terkecil di seluruh himpunan yang dinilai).
+- Menyebutkan syarat Teorema Nilai Ekstrem (Extreme Value Theorem) dan menunjukkan contoh runtuhnya teorema bila satu syarat dicabut.
+- Menemukan semua titik kritis (critical point) suatu fungsi, yaitu titik interior dengan $f'(c) = 0$ atau $f'(c)$ tidak ada.
+- Menjelaskan Teorema Fermat dengan bahasa sendiri: ekstrem lokal di titik interior yang turunannya ada memaksa $f'(c) = 0$.
+- Menjalankan metode interval tertutup sampai tuntas, termasuk menilai kedua ujung interval tanpa kecuali.
+- Mengklasifikasikan titik kritis sebagai maksimum lokal, minimum lokal, atau bukan keduanya memakai uji turunan pertama.
 
 ## Prasyarat
 
-Bab 4 lengkap, terutama makna $f'$ sebagai kemiringan: titik dengan $f' = 0$ adalah titik dengan garis singgung mendatar, dan di sanalah grafik "berhenti naik lalu berbalik". Kekontinuan dari Bab 3 juga dipakai sebagai syarat teorema.
+Halaman ini memakai turunan sebagai kemiringan garis singgung dari Bab 4. Tanda positif berarti grafik menanjak, tanda negatif berarti grafik menurun, dan nol berarti garis singgung mendatar.
+
+Kekontinuan dari Bab 3 juga dipakai. Fungsi kontinu tidak melompat, tidak berlubang, dan tidak meledak di titik yang sedang dibicarakan.
+
+### Modal dasar 30 detik
+
+- Turunan polinomial: $(x^n)' = n x^{n-1}$, misalnya $(x^3 - 3x)' = 3x^2 - 3$.
+- Turunan trigonometri dasar: $(\sin x)' = \cos x$ dan $(\cos x)' = -\sin x$. Modal ini dipakai pada contoh tambahan $\sin x$ di akhir bagian contoh.
+- Memfaktorkan turunan: $3x^2 - 3 = 3(x - 1)(x + 1)$ dan $3x^2 - 6x = 3x(x - 2)$.
+- Menyelesaikan $f'(x) = 0$ sesudah pemfaktoran: setiap faktor disamakan dengan nol satu per satu.
+- Tabel tanda pertidaksamaan: pilih satu titik uji pada tiap interval, lalu catat tanda hasil substitusinya.
+- Nilai fungsi di satu titik diperoleh dengan substitusi penuh, bukan dengan menurunkan lagi.
 
 ## Gambaran dan intuisi
 
-Bayangkan kamu mendaki jalur pegunungan dari titik awal $A$ sampai titik akhir $B$. Jika ditanya di mana posisi paling tinggi sepanjang perjalanan, jawabannya cuma bisa muncul di dua jenis lokasi: puncak bukit di tengah perjalanan, atau salah satu ujung jalur $A$ dan $B$.
+Bayangkan kamu berjalan menyusuri punggungan gunung dari gerbang awal sampai gerbang akhir. Di sepanjang jalan ada puncak bukit, dasar lembah, tanjakan, dan turunan.
 
-Kenapa tidak mungkin titik tertinggi berada di tengah tanjakan yang masih menanjak? Karena kalau masih menanjak, cukup melangkah sedikit ke depan saja posisimu sudah lebih tinggi! Ide inilah yang dirumuskan oleh **Teorema Fermat**: di puncak atau lembah bagian dalam, kemiringannya pasti mendatar ($f' = 0$) atau patah tajam ($f'$ tidak ada).
+Puncak gunung adalah gambaran maksimum, sedangkan dasar lembah adalah gambaran minimum. Keduanya bersama-sama disebut nilai ekstrem.
 
-<BahasaGampang judul="Titik kritis itu daftar tersangka puncak dan lembah">
+Sekarang pikirkan titik tertinggi di tengah perjalanan. Tepat di puncak, jalan berhenti menanjak dan mulai menurun.
 
-Bayangkan mencari puncak gunung tertinggi di sepanjang jalur pendakian yang punya gerbang awal dan gerbang akhir. Semua puncak atau lembah tajam di tengah jalur ($f'(c) = 0$ atau $f'(c)$ tidak ada) disebut **titik kritis**, ibarat daftar tersangka utama.
+Kemiringan di puncak yang mulus karena itu harus nol. Garis singgungnya mendatar, persis seperti lantai datar sesaat di atap bukit.
 
-Tapi hati-hati: tidak semua titik kritis pasti jadi puncak tertinggi, dan jangan lupa memeriksa ketinggian di kedua gerbang ujung interval $[a, b]$! Bisa jadi puncak bukitnya kalah tinggi dibanding tebing di gerbang akhir perjalananmu.
+Ada kemungkinan kedua yang sering terlupakan. Puncak bisa berbentuk patah tajam, seperti ujung atap rumah.
+
+Di titik patah tajam, kemiringan kiri dan kemiringan kanan berbeda. Turunan di titik semacam itu tidak ada, tetapi titiknya tetap bisa menjadi puncak atau lembah.
+
+Kemungkinan ketiga berada di gerbang awal dan gerbang akhir. Ujung jalur bisa saja lebih tinggi daripada semua bukit di tengah.
+
+<BahasaGampang judul="Titik kritis itu daftar tersangka, bukan daftar terdakwa">
+
+Bayangkan petugas mencari titik tertinggi di jalur pendakian. Petugas tidak memeriksa setiap langkah kaki, melainkan membuat daftar tersangka.
+
+Tersangkanya adalah tempat jalan mendatar, yaitu $f'(c) = 0$. Tersangka lainnya adalah tempat jalan patah tajam, yaitu $f'(c)$ tidak ada.
+
+Dua gerbang ujung jalur juga masuk daftar pemeriksaan. Sesudah daftar lengkap, petugas mengukur ketinggian semua tersangka dan membandingkannya.
+
+Ingat baik-baik: masuk daftar tersangka belum berarti terbukti tertinggi. Titik kritis hanya wajib diperiksa, bukan otomatis menjadi jawaban.
 
 </BahasaGampang>
 
-Penting juga membedakan ekstrem **absolut** (paling tinggi atau paling rendah di seluruh wilayah perjalanan) dengan ekstrem **lokal** (paling tinggi atau paling rendah dibanding lingkungan dekatnya saja). Sebuah rute bisa punya beberapa bukit lokal, tetapi hanya punya satu rekor ketinggian absolut.
+Bukit kecil itu maksimum lokal. Gunung besar itu maksimum global pada wilayah yang sedang dinilai.
 
-Untuk menjamin titik tertinggi dan terendah benar-benar ada, **Teorema Nilai Ekstrem** mewajibkan dua syarat: jalannya tidak boleh terputus (**kontinu**) dan kedua gerbang ujungnya ikut dihitung (**interval tertutup** $[a, b]$). Jika satu saja syarat itu dicabut, nilai ekstremnya bisa gagal tercapai.
+Pada jalur yang terputus, ketinggian bisa melonjak melewati nilai yang seharusnya menjadi rekor. Pada jalur tanpa gerbang akhir, ketinggian bisa terus merayap mendekati suatu batas tanpa pernah menyentuhnya.
+
+Teorema Nilai Ekstrem menutup kedua celah itu sekaligus. Syaratnya hanya dua: fungsi kontinu dan intervalnya tertutup.
 
 ## Definisi formal
 
-<Definisi judul="Ekstrem, titik kritis, dan Teorema Nilai Ekstrem">
+<Definisi judul="Ekstrem lokal, ekstrem global, titik kritis, dan dua teorema penjaga">
 
-$f(c)$ adalah **maksimum absolut** pada suatu himpunan jika $f(c) \ge f(x)$ untuk semua $x$ di himpunan itu; **minimum absolut** jika tandanya terbalik. $f(c)$ adalah **maksimum lokal** jika $f(c) \ge f(x)$ untuk semua $x$ di suatu lingkungan sekitar $c$; minimum lokal serupa.
+Misalkan $f$ terdefinisi pada himpunan $D$ dan $c$ berada di $D$. Nilai $f(c)$ disebut **maksimum absolut** atau maksimum global pada $D$ jika $f(c) \ge f(x)$ untuk semua $x$ di $D$.
 
-**Titik kritis** adalah titik interior $c$ pada domain dengan $f'(c) = 0$ atau $f'(c)$ tidak ada.
+Nilai $f(c)$ disebut **minimum absolut** atau minimum global pada $D$ jika $f(c) \le f(x)$ untuk semua $x$ di $D$. Maksimum dan minimum absolut bersama-sama disebut ekstrem absolut.
 
-**Teorema Nilai Ekstrem.** Jika $f$ kontinu pada interval tertutup $[a, b]$, maka $f$ mencapai maksimum absolut dan minimum absolut di $[a, b]$.
+Nilai $f(c)$ disebut **maksimum lokal** jika ada interval terbuka kecil di sekitar $c$ sehingga $f(c) \ge f(x)$ untuk semua $x$ pada interval kecil itu yang juga berada di domain. Minimum lokal memakai pertidaksamaan terbalik, yaitu $f(c) \le f(x)$ di lingkungan dekatnya.
+
+**Titik kritis** adalah titik interior $c$ pada domain $f$ yang memenuhi $f'(c) = 0$ atau $f'(c)$ tidak ada. Titik interior berarti ada lingkungan kecil di kiri dan kanan $c$ yang masih berada di domain.
+
+**Teorema Nilai Ekstrem.** Jika $f$ kontinu pada interval tertutup $[a, b]$, maka $f$ mencapai maksimum absolut dan minimum absolut pada $[a, b]$.
 
 **Teorema Fermat.** Jika $f$ mempunyai ekstrem lokal di titik interior $c$ dan $f'(c)$ ada, maka $f'(c) = 0$.
 
 </Definisi>
 
-Bedah tiga hal:
+Pertama, bahasa nilai dan titik tidak boleh tertukar. Nilai $f(c)$ yang disebut maksimum atau minimum, sedangkan $c$ adalah titik pencapai nilai itu.
 
-1. **Kenapa titik kritis memuat kasus "$f'$ tidak ada"**: puncak tajam seperti $|x|$ di 0 adalah minimum lokal yang sah, dan kemiringan di sana tidak terdefinisi — mengecualikan kasus itu dari daftar kandidat akan membuang ekstrem yang nyata. Titik kritis adalah daftar **tersangka**, bukan daftar terdakwa: Fermat berkata ekstrem lokal (dengan turunan ada) pasti stasioner, tetapi titik stasioner belum tentu ekstrem — subbab 5.2 akan menunjukkan $x^3$ di 0 yang mendatar tanpa berbalik.
-2. **Kenapa Teorema Nilai Ekstrem menuntut interval tertutup**: pada $(0, 1)$ fungsi $f(x) = x$ merayap ke 1 tanpa pernah mencapainya — supremumnya ada, maksimumnya tidak. Tertutup berarti kedua ujung ikut dinilai, dan ujung adalah kandidat ekstrem yang sah.
-3. **Kenapa kontinu**: fungsi yang melompat di tengah interval bisa melompati tepat di atas nilai yang seharusnya menjadi maksimumnya; kekontinuan menutup celah lompatan itu, dengan alasan yang sama seperti pada TNP subbab 3.3.
+Kedua, titik kritis harus interior. Ujung interval tertutup bukan titik kritis menurut definisi halaman ini, walaupun ujung tetap wajib menjadi kandidat ekstrem absolut.
+
+Ketiga, syarat $f'(c)$ tidak ada bukan hiasan. Fungsi $f(x) = |x|$ mempunyai minimum global $0$ di $x = 0$, padahal turunan di titik patah itu tidak ada.
+
+Keempat, Teorema Fermat adalah pernyataan satu arah. Bunyinya: ekstrem lokal interior plus turunan ada mengakibatkan turunan nol.
+
+Kebalikannya tidak dijanjikan teorema. Turunan nol tidak mengakibatkan ekstrem lokal, dan contoh $f(x) = x^3$ di $x = 0$ akan membuktikan hal itu secara konkret.
+
+Kenapa Fermat masuk akal? Andaikan $c$ maksimum lokal dan $f'(c) > 0$.
+
+Kemiringan positif berarti grafik masih menanjak saat melewati $c$. Sedikit di kanan $c$, nilai fungsi menjadi lebih besar daripada $f(c)$, bertentangan dengan status maksimum lokal.
+
+Andaikan sebaliknya $f'(c) < 0$. Grafik sedang menurun saat melewati $c$, sehingga sedikit di kiri $c$ nilainya lebih besar daripada $f(c)$.
+
+Kedua kemungkinan bertentangan dengan maksimum lokal. Satu-satunya kemiringan yang tersisa adalah $f'(c) = 0$.
+
+Sekarang bedah dua syarat Teorema Nilai Ekstrem. Cabut syarat tertutup dan ambil $f(x) = x$ pada interval terbuka $(0, 1)$.
+
+Nilai fungsi merayap mendekati $1$ saat $x$ mendekati $1$ dari kiri. Nilai $1$ sendiri tidak pernah dicapai karena $x = 1$ tidak termasuk interval.
+
+Jadi supremumnya $1$ — supremum berarti batas atas terkecil yang didekati nilai fungsi, walaupun batas itu sendiri tidak dicapai — tetapi maksimum absolutnya tidak ada. Kata tertutup pada $[a, b]$ persis mencegah kegagalan semacam itu dengan memasukkan kedua ujung ke penilaian.
+
+Cabut syarat kontinu dan bayangkan fungsi pada $[0, 1]$ yang bernilai $f(x) = x$ untuk $x < 1$, tetapi $f(1) = 0$. Nilai fungsi merayap mendekati $1$, lalu jatuh ke $0$ tepat di ujung.
+
+Maksimum absolut fungsi itu juga tidak ada, walaupun intervalnya tertutup. Lompatan di ujung membuang nilai yang seharusnya menjadi rekor.
 
 <KamusSimbol judul="Simbol pada halaman ini">
 
 | Simbol | Arti | Contoh |
 |---|---|---|
-| maks/min absolut | nilai ekstrem di seluruh himpunan yang dinilai | pada $[a, b]$ lewat metode interval tertutup |
-| maks/min lokal | nilai ekstrem dibanding lingkungan dekatnya | puncak bukit kecil di tengah punggungan |
-| titik kritis | $f'(c) = 0$ atau $f'(c)$ tidak ada, di interior domain | $x = \pm 1$ untuk $x^3 - 3x$ |
-| kandidat | titik kritis ditambah kedua ujung interval | dinilai satu per satu, tanpa kecuali |
+| $f(c)$ | nilai fungsi di titik $c$, inilah yang disebut ekstrem | $f(-1) = 2$ pada Contoh 1 |
+| $c$ | titik pencapai nilai ekstrem | $x = -1$ dan $x = 2$ pada Contoh 1 |
+| $[a, b]$ | interval tertutup, kedua ujung ikut dinilai | $[-2, 2]$ dan $[0, 3]$ |
+| $(a, b)$ | interval terbuka, kedua ujung tidak ikut dinilai | $(0, 1)$ pada contoh penyangkal |
+| $f'(c) = 0$ | titik stasioner, garis singgung mendatar | $x = \pm 1$ untuk $x^3 - 3x$ |
+| $f'(c)$ tidak ada | titik patah, titik tajam, atau singgung vertikal di interior domain | $x = 0$ untuk $\lvert x \rvert$, $x^{2/3}$, dan $x^{1/3}$ |
+| titik kritis | titik interior dengan $f'(c) = 0$ atau $f'(c)$ tidak ada | daftar tersangka ekstrem lokal |
+| kandidat | titik kritis di dalam interval ditambah kedua ujung | semua baris pada tabel nilai |
 
 </KamusSimbol>
 
@@ -80,19 +138,56 @@ Bedah tiga hal:
 
 <Rumus judul="Metode interval tertutup dan uji turunan pertama">
 
-**Metode interval tertutup** untuk ekstrem absolut $f$ yang kontinu pada $[a, b]$:
+**Metode interval tertutup** untuk ekstrem absolut fungsi kontinu $f$ pada $[a, b]$:
 
-1. Temukan semua titik kritis $f$ di $(a, b)$.
-2. Evaluasi $f$ di setiap titik kritis itu dan di kedua ujung $a$ dan $b$.
-3. Nilai terbesar dari daftar itu adalah maksimum absolut; nilai terkecilnya adalah minimum absolut.
+1. Turunkan $f$, lalu temukan semua titik kritis $f$ yang terletak di $(a, b)$.
+2. Evaluasi $f$ di setiap titik kritis tersebut dan di kedua ujung $a$ serta $b$.
+3. Nilai terbesar pada daftar itu adalah maksimum absolut, sedangkan nilai terkecilnya adalah minimum absolut.
+4. Laporkan juga semua titik yang mencapai nilai terbesar dan terkecil tersebut.
 
-**Uji turunan pertama.** Di titik kritis stasioner $c$: jika $f'$ berubah tanda $+ \to -$ di $c$, maksimum lokal; $- \to +$, minimum lokal; tidak berubah tanda, bukan ekstrem lokal.
+**Uji turunan pertama** untuk titik kritis $c$, dengan syarat $f$ kontinu di $c$ dan $f'$ bertanda tetap pada tiap sisi dekat $c$:
+
+- Jika $f$ kontinu di $c$ dan $f'$ berubah tanda dari positif ke negatif saat melewati $c$, maka $f(c)$ maksimum lokal.
+- Jika $f$ kontinu di $c$ dan $f'$ berubah tanda dari negatif ke positif saat melewati $c$, maka $f(c)$ minimum lokal.
+- Jika $f$ kontinu di $c$ dan $f'$ tidak berubah tanda saat melewati $c$, maka $f(c)$ bukan ekstrem lokal.
 
 </Rumus>
 
-Bedah kenapa metode interval tertutup **lengkap** — kenapa tidak ada tempat persembunyian keempat. Ekstrem absolut pada $[a, b]$ terletak di suatu titik, baik di ujung (ditangkap langkah 2) maupun di interior (menjadi ekstrem lokal yang menurut Fermat harus stasioner atau tak punya turunan, sehingga tertangkap sebagai titik kritis). Jadi setiap kemungkinan tertangkap oleh daftar kandidat — metode ini bukan heuristik, melainkan penyisiran yang terbukti tuntas.
+### Arti tiap bagian rumus
 
-Bedah uji turunan pertama: uji ini tidak membaca nilai $f'$ **di** titiknya (yang selalu 0 di titik stasioner), melainkan perilaku $f'$ **di sekitarnya** — fungsi yang naik lalu turun telah mencapai puncak, dan tanda kemiringan di kedua sisi adalah satu-satunya saksi yang diperlukan. Inilah jembatan ke subbab 5.2, tempat tanda $f'$ dipetakan di seluruh garis bilangan.
+Bagian pertama metode adalah pencarian tersangka interior. Syarat $f'(c) = 0$ menangkap puncak dan lembah mulus tempat garis singgung mendatar.
+
+Syarat $f'(c)$ tidak ada menangkap puncak dan lembah patah tajam. Menghapus syarat kedua sama saja membuang minimum $|x|$ di $x = 0$ dari daftar pemeriksaan.
+
+Bagian kedua metode adalah pengukuran semua tersangka. Titik kritis dan ujung diperlakukan setara pada tahap pengukuran, tanpa memberi keistimewaan kepada titik yang ditemukan lebih dulu.
+
+Bagian ketiga metode adalah perbandingan nilai, bukan perbandingan titik. Nilai $f$ yang terbesar menang, walaupun titik pencapainya berada di ujung dan bukan titik kritis.
+
+Kenapa daftar kandidat itu lengkap? Teorema Nilai Ekstrem menjamin ekstrem absolut pada $[a, b]$ benar-benar dicapai di suatu titik.
+
+Titik pencapai itu hanya punya dua kemungkinan tempat. Kemungkinan pertama adalah ujung $a$ atau $b$, dan keduanya masuk tabel.
+
+Kemungkinan kedua adalah titik interior. Ekstrem absolut interior sekaligus merupakan ekstrem lokal, sehingga Teorema Fermat memaksa $f'(c) = 0$ bila turunan ada.
+
+Bila turunan di titik interior itu tidak ada, titiknya tetap titik kritis menurut definisi. Jadi semua kemungkinan tertangkap, dan tidak ada tempat persembunyian keempat.
+
+Uji turunan pertama membaca cerita di sekitar titik, bukan tepat di titiknya. Di titik stasioner nilai $f'(c)$ selalu nol, jadi nilai tepat di titik tidak membedakan puncak dari lembah.
+
+Tanda positif di kiri berarti fungsi naik menuju $c$. Tanda negatif di kanan berarti fungsi turun sesudah $c$.
+
+Naik lalu turun membentuk puncak, jadi kesimpulannya maksimum lokal. Turun lalu naik membentuk lembah, jadi kesimpulannya minimum lokal.
+
+Tanda yang sama di kedua sisi berarti fungsi terus bergerak searah melewati $c$. Titik semacam itu hanya tempat berhenti sesaat atau patah searah, bukan puncak dan bukan lembah.
+
+Syarat $f$ kontinu di $c$ tidak boleh dibuang dari uji itu. Contoh penyangkalnya: $f(x) = -|x|$ untuk $x \ne 0$, tetapi $f(0) = -10$.
+
+Tanda $f'$ positif di kiri nol dan negatif di kanan nol, pola yang biasanya memberi maksimum lokal. Namun nilai di titiknya jatuh ke $-10$, jauh di bawah nilai dekat nol yang mendekati $0$, jadi $f(0)$ bukan maksimum lokal.
+
+Sebagai pratinjau subbab 5.2, uji turunan kedua berbunyi begini di titik stasioner $c$: $f''(c) > 0$ memberi minimum lokal, $f''(c) < 0$ memberi maksimum lokal, dan $f''(c) = 0$ tidak menyimpulkan apa pun. Pembahasan lengkapnya dibedah di subbab 5.2.
+
+Kelemahan uji turunan kedua muncul saat $f''(c) = 0$. Pada keadaan itu uji turunan kedua tidak menyimpulkan apa pun, sehingga pemeriksaan harus kembali ke uji turunan pertama.
+
+Contohnya $x^3$, $x^4$, dan $-x^4$ semuanya memenuhi $f'(0) = 0$ dan $f''(0) = 0$. Nasib ketiganya di $x = 0$ berbeda: bukan ekstrem, minimum lokal, dan maksimum lokal.
 
 <Gambar
   src="/images/kalkulus/aplikasi-ekstrem-interval.png"
@@ -107,116 +202,341 @@ Bedah uji turunan pertama: uji ini tidak membaca nilai $f'$ **di** titiknya (yan
   alt="Grafik x pangkat tiga kurang 3x kuadrat pada selang 0 sampai 3 dengan kandidat 0, 2, dan 3 ditandai: nilai maksimum 0 dan minimum minus 4 di titik kritis x sama dengan 2"
   width={1680}
   height={735}
-  caption="Contoh 3: kandidat di [0, 3]. Minimum absolut -4 bersembunyi di titik kritis interior; maksimum absolut 0 dicapai di kedua ujung dan titik kritis 0 sekaligus."
+  caption="Contoh 3: kandidat di [0, 3]. Nilai minimum absolut -4 dicapai di titik kritis interior x = 2; nilai maksimum absolut 0 dicapai di kedua ujung x = 0 dan x = 3 (x = 0 adalah ujung, bukan titik kritis)."
 />
 
 ## Prosedur langkah demi langkah
 
-**Prosedur metode interval tertutup (daftar periksa):**
+**Prosedur metode interval tertutup:**
 
-1. Tulis domain intervalnya dan pastikan fungsi kontinu di sana — polinomial selalu lolos.
-2. Turunkan, faktorkan $f'$, selesaikan $f'(x) = 0$, dan catat juga titik interior tempat $f'$ tidak ada.
-3. Buang titik kritis di luar interval.
-4. Buat tabel nilai: satu baris per kandidat, tanpa kecuali.
-5. Baca nilai terbesar dan terkecil dari tabel — dan laporkan **titik pencapainya juga**, karena soal ekstrem menanyakan keduanya.
+1. Tulis fungsi dan intervalnya, lalu periksa kekontinuan fungsi pada interval tersebut.
+2. Turunkan fungsi dan faktorkan turunannya sejauh mungkin.
+3. Selesaikan $f'(x) = 0$ faktor demi faktor untuk memperoleh titik stasioner.
+4. Catat titik interior domain tempat $f'$ tidak ada, misalnya titik patah nilai mutlak.
+5. Buang titik kritis yang berada di luar interval yang dinilai.
+6. Buat tabel kandidat berisi titik kritis tersisa dan kedua ujung interval.
+7. Substitusikan setiap kandidat ke fungsi asal $f$, bukan ke turunan $f'$.
+8. Pilih nilai terbesar dan terkecil, lalu laporkan semua titik pencapainya.
 
-**Kesalahan prosedur yang paling mahal** adalah berhenti di langkah 2: menemukan titik kritis lalu menyatakan nilai di sana sebagai ekstrem absolut tanpa pernah menilai ujungnya. Contoh 1 dan 3 sama-sama mempunyai ekstrem absolut yang dicapai di ujung.
+**Prosedur klasifikasi ekstrem lokal:**
+
+1. Temukan titik kritis $c$ yang akan diklasifikasikan.
+2. Pilih satu titik uji sedikit di kiri $c$ dan hitung tanda $f'$ di sana.
+3. Pilih satu titik uji sedikit di kanan $c$ dan hitung tanda $f'$ di sana.
+4. Baca perubahan tandanya: positif ke negatif berarti maksimum lokal, negatif ke positif berarti minimum lokal.
+5. Bila tanda tidak berubah, simpulkan bukan ekstrem lokal walaupun $f'(c) = 0$.
+
+Pilih titik uji yang dekat dan mudah dihitung. Titik uji tidak boleh melompati titik kritis lain, karena tanda $f'$ bisa berubah lagi sesudah titik kritis berikutnya.
+
+### Peta keputusan: lihat ciri soal, pilih jurus
+
+| Ciri soal | Jurus | Alasan |
+|---|---|---|
+| Fungsi kontinu pada interval tertutup $[a, b]$, ditanya terbesar dan terkecil | Metode interval tertutup: titik kritis interior plus kedua ujung | Teorema Nilai Ekstrem menjamin jawaban ada, dan daftar kandidat terbukti lengkap |
+| Ditanya maksimum atau minimum lokal tanpa interval tertutup | Temukan titik kritis, lalu uji turunan pertama | Status lokal ditentukan tanda kemiringan di kiri dan kanan titik |
+| Ditanya interval naik dan turun | Buat tabel tanda $f'$ | Tanda kemiringan adalah arah gerak grafik pada tiap interval |
+| Ditanya cekung ke atas, cekung ke bawah, atau titik belok | Buat tabel tanda $f''$ | Kecekungan dibaca dari turunan kedua, bukan turunan pertama |
+| Soal cerita maksimum atau minimum dengan kendala bahan | Modelkan menjadi fungsi satu peubah dulu, baru turunkan | Kendala harus masuk sebelum turunan agar soal tidak kehilangan batasnya |
+| Interval terbuka atau fungsi tidak kontinu | Periksa perilaku mendekati ujung dan titik lompatan secara terpisah | Teorema Nilai Ekstrem tidak berlaku, jadi ekstrem bisa gagal dicapai |
 
 ## Contoh soal
 
 <Contoh id="ex-kal-05-01-001" tingkat="mudah" hasil="2, -2">
 
-**Ide/Strategi.** Metode interval tertutup yang dijalankan secara harfiah: turunkan, faktorkan, kumpulkan kandidat (titik kritis plus ujung), nilai semuanya dalam satu tabel, lalu baca yang terbesar dan terkecil.
+**Ide/Strategi.** Intervalnya tertutup dan fungsinya polinomial, jadi metode interval tertutup berlaku penuh. Kumpulkan titik kritis interior dan kedua ujung, nilai semuanya, lalu bandingkan tanpa memberi keistimewaan kepada kandidat mana pun.
 
-**Diketahui.** Fungsi $f(x) = x^3 - 3x$ pada $[-2, 2]$.
+**Diketahui.** Fungsi $f(x) = x^3 - 3x$ pada interval tertutup $[-2, 2]$.
 
-**Ditanya.** Maksimum dan minimum absolutnya.
+**Ditanya.** Maksimum absolut, minimum absolut, dan titik-titik pencapainya.
 
-**Langkah 1.** $f'(x) = 3x^2 - 3 = 3(x - 1)(x + 1)$; titik kritis $x = -1$ dan $x = 1$, keduanya di dalam interval.
+**Langkah 1.** Turunkan suku demi suku: turunan $x^3$ adalah $3x^2$, dan turunan $-3x$ adalah $-3$. Jadi $f'(x) = 3x^2 - 3$.
 
-**Langkah 2.** Tabel kandidat: $f(-2) = -8 + 6 = -2$; $f(-1) = -1 + 3 = 2$; $f(1) = 1 - 3 = -2$; $f(2) = 8 - 6 = 2$.
+**Langkah 2.** Faktorkan turunan dengan mengeluarkan faktor persekutuan $3$, sehingga $f'(x) = 3(x^2 - 1)$. Bentuk $x^2 - 1$ adalah selisih dua kuadrat, jadi $f'(x) = 3(x - 1)(x + 1)$.
 
-**Langkah 3.** Nilai terbesar di tabel adalah 2 (dicapai di $x = -1$ dan $x = 2$); nilai terkecil $-2$ (di $x = 1$ dan $x = -2$).
+**Langkah 3.** Selesaikan $f'(x) = 0$. Faktor $3$ tidak pernah nol, jadi haruslah $x - 1 = 0$ atau $x + 1 = 0$.
+
+**Langkah 4.** Titik kritisnya adalah $x = 1$ dan $x = -1$. Keduanya berada di interior $(-2, 2)$, jadi keduanya masuk tabel kandidat.
+
+**Langkah 5.** Tambahkan kedua ujung interval, yaitu $x = -2$ dan $x = 2$. Tabel kandidat lengkap berisi empat titik: $-2$, $-1$, $1$, dan $2$.
+
+**Langkah 6.** Nilai kandidat pertama: $f(-2) = (-2)^3 - 3(-2) = -8 + 6 = -2$. Perhatikan tanda minus pada $-3(-2)$ berubah menjadi tambah $6$.
+
+**Langkah 7.** Nilai kandidat kedua: $f(-1) = (-1)^3 - 3(-1) = -1 + 3 = 2$. Titik kritis ini mencapai ketinggian $2$.
+
+**Langkah 8.** Nilai kandidat ketiga: $f(1) = 1^3 - 3(1) = 1 - 3 = -2$. Titik kritis ini mencapai kedalaman $-2$.
+
+**Langkah 9.** Nilai kandidat keempat: $f(2) = 2^3 - 3(2) = 8 - 6 = 2$. Ujung kanan ternyata setinggi titik kritis $x = -1$.
+
+**Langkah 10.** Bandingkan keempat nilai $-2$, $2$, $-2$, dan $2$. Nilai terbesar adalah $2$, dicapai di $x = -1$ dan $x = 2$.
+
+**Langkah 11.** Nilai terkecil adalah $-2$, dicapai di $x = 1$ dan $x = -2$. Nilai ekstremnya tunggal, tetapi titik pencapainya masing-masing ada dua.
 
 $$
 \begin{aligned}
-(\text{maks}, \text{min}) &= \boxed{2, -2} &&\text{(masing-masing dicapai di dua titik)}.
+(\text{maksimum absolut}, \text{minimum absolut}) &= \boxed{2, -2} \\
+&\text{maksimum di } x = -1 \text{ dan } x = 2; \text{ minimum di } x = 1 \text{ dan } x = -2.
 \end{aligned}
 $$
 
-**Cek.** Gambar di halaman ini menunjukkan keempat kandidat persis pada ketinggian itu — dan memperlihatkan pelajaran pentingnya: ekstrem absolut boleh dicapai di lebih dari satu titik.
+**Cek.** Gambar kandidat pada halaman ini menunjukkan empat titik pada ketinggian yang sama dengan hasil substitusi. Pelajaran terpentingnya: melupakan ujung $x = 2$ akan membuat laporan titik pencapai maksimum menjadi tidak lengkap.
 
 </Contoh>
 
 <Contoh id="ex-kal-05-01-002" tingkat="sedang" hasil="-1">
 
-**Ide/Strategi.** Tanpa interval yang diberikan, yang dicari adalah ekstrem lokal: satu titik kritis dari parabola, diklasifikasikan dengan uji turunan pertama dari tanda kemiringan di kedua sisinya.
+**Ide/Strategi.** Tidak ada interval tertutup pada soal ini, jadi yang dicari adalah ekstrem lokal. Temukan titik kritisnya, lalu baca tanda kemiringan di kiri dan kanan titik tersebut.
 
-**Diketahui.** Fungsi $f(x) = x^2 - 4x + 3$.
+**Diketahui.** Fungsi $f(x) = x^2 - 4x + 3$ untuk semua bilangan real $x$.
 
-**Ditanya.** Titik kritisnya, jenis ekstrem lokalnya, dan nilai ekstremnya.
+**Ditanya.** Titik kritis, jenis ekstrem lokal, dan nilai ekstrem lokalnya.
 
-**Langkah 1.** $f'(x) = 2x - 4$; titik kritis satu-satunya $x = 2$.
+**Langkah 1.** Turunkan suku demi suku: turunan $x^2$ adalah $2x$, turunan $-4x$ adalah $-4$, dan turunan konstanta $3$ adalah $0$. Jadi $f'(x) = 2x - 4$.
 
-**Langkah 2.** Uji tanda: di $x = 1$, $f'(1) = -2 < 0$ (fungsi turun); di $x = 3$, $f'(3) = 2 > 0$ (fungsi naik). Tanda berubah $- \to +$: minimum lokal.
+**Langkah 2.** Selesaikan $2x - 4 = 0$. Tambahkan $4$ ke kedua ruas sehingga $2x = 4$, lalu bagi kedua ruas dengan $2$ sehingga $x = 2$.
 
-**Langkah 3.** Nilainya: $f(2) = 4 - 8 + 3 = -1$.
+**Langkah 3.** Turunan polinomial ada di semua titik, jadi tidak ada titik kritis jenis patah. Satu-satunya titik kritis adalah $x = 2$.
+
+**Langkah 4.** Uji tanda di kiri titik kritis dengan titik uji $x = 1$. Hasilnya $f'(1) = 2(1) - 4 = -2$, yang bertanda negatif.
+
+**Langkah 5.** Tanda negatif berarti fungsi menurun saat mendekati $x = 2$ dari kiri. Grafik sedang berjalan turun menuju dasar lembah.
+
+**Langkah 6.** Uji tanda di kanan titik kritis dengan titik uji $x = 3$. Hasilnya $f'(3) = 2(3) - 4 = 2$, yang bertanda positif.
+
+**Langkah 7.** Tanda positif berarti fungsi menaik sesudah melewati $x = 2$. Perubahan tanda dari negatif ke positif adalah pola dasar lembah.
+
+**Langkah 8.** Kesimpulan klasifikasinya adalah minimum lokal di $x = 2$. Nilai minimumnya diperoleh dari substitusi ke fungsi asal, bukan ke turunan.
+
+**Langkah 9.** Hitung $f(2) = 2^2 - 4(2) + 3 = 4 - 8 + 3 = -1$. Jadi titik lembahnya adalah $(2, -1)$.
 
 $$
 \begin{aligned}
-f(2) &= \boxed{-1} &&\text{(minimum lokal; tanda } f' \text{ berubah } - \to +\text{)}.
+f(2) &= \boxed{-1} &&\text{(minimum lokal; tanda } f' \text{ berubah negatif ke positif)}.
 \end{aligned}
 $$
 
-**Cek.** Bentuk titik puncak parabola $y = (x - 2)^2 - 1$ mengatakan hal yang sama tanpa turunan: puncak di $(2, -1)$ dan membuka ke atas.
+**Cek.** Lengkapi kuadratnya: $x^2 - 4x + 3 = (x - 2)^2 - 1$. Bentuk itu menunjukkan parabola membuka ke atas dengan titik puncak $(2, -1)$, persis seperti kesimpulan uji turunan pertama.
 
 </Contoh>
 
 <Contoh id="ex-kal-05-01-003" tingkat="ujian" hasil="0, -4">
 
-**Ide/Strategi.** Pola soal ekstrem tertutup seperti yang diuji pada kubik di UTS asli: bahayanya adalah mengira titik kritis pertama yang ditemukan adalah jawabannya. Tabel kandidat lengkap adalah satu-satunya perlindungan — terutama karena di sini maksimum absolutnya dicapai di tiga tempat sekaligus.
+**Ide/Strategi.** Pola soal ini meniru soal ekstrem kubik pada UTS: interval tertutup, dua titik kritis, dan godaan untuk berhenti pada titik kritis pertama. Perlindungan satu-satunya adalah tabel kandidat lengkap yang juga memuat kedua ujung.
 
-**Diketahui.** Fungsi $f(x) = x^3 - 3x^2$ pada $[0, 3]$.
+**Diketahui.** Fungsi $f(x) = x^3 - 3x^2$ pada interval tertutup $[0, 3]$.
 
-**Ditanya.** Maksimum dan minimum absolutnya.
+**Ditanya.** Maksimum absolut, minimum absolut, dan titik-titik pencapainya.
 
-**Langkah 1.** $f'(x) = 3x^2 - 6x = 3x(x - 2)$; titik kritis $x = 0$ dan $x = 2$. Keduanya kandidat (0 sekaligus ujung kiri).
+**Langkah 1.** Turunkan suku demi suku: turunan $x^3$ adalah $3x^2$, dan turunan $-3x^2$ adalah $-6x$. Jadi $f'(x) = 3x^2 - 6x$.
 
-**Langkah 2.** Tabel kandidat: $f(0) = 0$; $f(2) = 8 - 12 = -4$; $f(3) = 27 - 27 = 0$.
+**Langkah 2.** Faktorkan turunan dengan mengeluarkan $3x$, sehingga $f'(x) = 3x(x - 2)$. Pemfaktoran ini membuat akar turunan terlihat tanpa rumus kuadrat.
 
-**Langkah 3.** Terbesar 0 (di $x = 0$ dan $x = 3$); terkecil $-4$ (di titik kritis interior $x = 2$).
+**Langkah 3.** Selesaikan $3x(x - 2) = 0$. Faktor pertama memberi $x = 0$, dan faktor kedua memberi $x = 2$.
+
+**Langkah 4.** Titik $x = 2$ berada di interior $(0, 3)$, jadi titik itu titik kritis yang masuk tabel. Titik $x = 0$ adalah ujung kiri interval, jadi titik itu masuk tabel sebagai ujung.
+
+**Langkah 5.** Tambahkan ujung kanan $x = 3$. Tabel kandidat lengkap berisi tiga titik berbeda: $0$, $2$, dan $3$.
+
+**Langkah 6.** Nilai ujung kiri: $f(0) = 0^3 - 3(0)^2 = 0 - 0 = 0$. Ketinggian awal perjalanan adalah $0$.
+
+**Langkah 7.** Nilai titik kritis interior: $f(2) = 2^3 - 3(2)^2 = 8 - 12 = -4$. Lembah interior ini jauh di bawah titik awal.
+
+**Langkah 8.** Nilai ujung kanan: $f(3) = 3^3 - 3(3)^2 = 27 - 27 = 0$. Ujung kanan kembali persis ke ketinggian awal.
+
+**Langkah 9.** Bandingkan ketiga nilai $0$, $-4$, dan $0$. Nilai terbesar adalah $0$, dicapai di kedua ujung $x = 0$ dan $x = 3$.
+
+**Langkah 10.** Nilai terkecil adalah $-4$, dicapai di titik kritis interior $x = 2$. Minimum bersembunyi di tengah, sedangkan maksimum tinggal di gerbang.
 
 $$
 \begin{aligned}
-(\text{maks}, \text{min}) &= \boxed{0, -4} &&\text{(maks di kedua ujung; min di titik kritis)}.
+(\text{maksimum absolut}, \text{minimum absolut}) &= \boxed{0, -4} \\
+&\text{maksimum di } x = 0 \text{ dan } x = 3; \text{ minimum di } x = 2.
 \end{aligned}
 $$
 
-**Cek.** Gambar kandidat di halaman ini memperlihatkan lembah di $(2, -4)$ jauh di bawah kedua ujung yang sama-sama setinggi 0 — pemeriksaan ujung tetap wajib meskipun di sini minimumnya interior.
+**Cek.** Gambar kandidat pada halaman ini memperlihatkan lembah $(2, -4)$ di bawah kedua ujung yang sama-sama setinggi $0$. Pemeriksaan ujung tetap wajib, walaupun pada soal ini minimumnya interior.
 
 </Contoh>
+
+### Contoh tambahan — titik stasioner yang bukan ekstrem
+
+**Ide/Strategi.** Contoh ini adalah contoh penyangkal terpenting pada halaman ini. Tujuannya membuktikan bahwa $f'(c) = 0$ tidak otomatis berarti ekstrem lokal.
+
+**Diketahui.** Fungsi $f(x) = x^3$ untuk semua bilangan real $x$.
+
+**Ditanya.** Apakah $x = 0$ maksimum lokal, minimum lokal, atau bukan keduanya?
+
+**Langkah 1.** Turunannya adalah $f'(x) = 3x^2$. Persamaan $3x^2 = 0$ memberi titik kritis tunggal $x = 0$.
+
+**Langkah 2.** Uji tanda di kiri dengan $x = -1$: hasilnya $f'(-1) = 3(-1)^2 = 3$, bertanda positif. Fungsi menaik saat mendekati nol dari kiri.
+
+**Langkah 3.** Uji tanda di kanan dengan $x = 1$: hasilnya $f'(1) = 3(1)^2 = 3$, juga bertanda positif. Fungsi tetap menaik sesudah melewati nol.
+
+**Langkah 4.** Tanda tidak berubah, jadi pola naik-lalu-turun dan turun-lalu-naik sama-sama tidak terjadi. Titik $x = 0$ hanya tempat grafik berhenti sesaat sambil terus menanjak.
+
+**Langkah 5.** Nilai fungsinya $f(0) = 0$, tetapi nilai di kiri lebih kecil dan nilai di kanan lebih besar. Karena itu $f(0)$ bukan yang terbesar dan bukan yang terkecil di lingkungan dekatnya.
+
+$$
+\boxed{f'(0) = 0 \text{ tetapi nilai } f(0) = 0 \text{ bukan ekstrem lokal (titik pencapai } x = 0\text{)}}
+$$
+
+**Cek.** Bentuk grafik $x^3$ memang terus menanjak dari kiri bawah ke kanan atas. Bagian mendatar di titik asal adalah jeda sesaat, bukan puncak dan bukan lembah.
+
+### Contoh tambahan — ekstrem absolut di ujung mengalahkan titik kritis
+
+**Ide/Strategi.** Contoh ini melatih kebiasaan menilai ujung interval. Titik-titik kritisnya menarik, tetapi pemenang absolutnya justru tinggal di kedua gerbang.
+
+**Diketahui.** Fungsi $f(x) = x^4 - 2x^2$ pada interval tertutup $[-2, 2]$.
+
+**Ditanya.** Maksimum absolut, minimum absolut, dan titik-titik pencapainya.
+
+**Langkah 1.** Turunkan suku demi suku: $f'(x) = 4x^3 - 4x$. Faktorkan menjadi $f'(x) = 4x(x^2 - 1) = 4x(x - 1)(x + 1)$.
+
+**Langkah 2.** Persamaan $f'(x) = 0$ memberi tiga titik kritis: $x = 0$, $x = 1$, dan $x = -1$. Ketiganya berada di interior $(-2, 2)$.
+
+**Langkah 3.** Tabel kandidat lengkap berisi lima titik: $-2$, $-1$, $0$, $1$, dan $2$. Titik pertama dan terakhir adalah ujung, sedangkan tiga titik tengah adalah titik kritis.
+
+**Langkah 4.** Nilai ujung kiri: $f(-2) = (-2)^4 - 2(-2)^2 = 16 - 8 = 8$. Nilai ujung kanan sama karena fungsi genap, artinya $f(-x) = f(x)$ sehingga grafik simetris terhadap sumbu $y$: $f(2) = 16 - 8 = 8$.
+
+**Langkah 5.** Nilai titik kritis samping: $f(-1) = 1 - 2 = -1$ dan $f(1) = 1 - 2 = -1$. Kedua lembah lokal sama dalamnya.
+
+**Langkah 6.** Nilai titik kritis tengah: $f(0) = 0 - 0 = 0$. Titik tengah ini bukit lokal kecil di antara dua lembah.
+
+**Langkah 7.** Bandingkan nilai $8$, $-1$, $0$, $-1$, dan $8$. Nilai terbesar adalah $8$ di kedua ujung, dan nilai terkecil adalah $-1$ di kedua titik kritis samping.
+
+$$
+\boxed{(\text{maksimum absolut}, \text{minimum absolut}) = (8, -1)}
+$$
+
+**Cek.** Bukit lokal di $x = 0$ hanya setinggi $0$, jauh di bawah ujung setinggi $8$. Contoh ini membuktikan maksimum lokal belum tentu maksimum global.
+
+### Contoh tambahan — titik kritis patah dari nilai mutlak
+
+**Ide/Strategi.** Contoh ini melatih syarat kedua titik kritis, yaitu turunan tidak ada. Tanpa syarat itu, minimum fungsi nilai mutlak akan hilang dari daftar kandidat.
+
+**Diketahui.** Fungsi $f(x) = |x|$ pada interval tertutup $[-1, 2]$.
+
+**Ditanya.** Maksimum absolut, minimum absolut, dan titik-titik pencapainya.
+
+**Langkah 1.** Untuk $x < 0$, fungsi berbentuk $f(x) = -x$ dengan kemiringan $-1$. Untuk $x > 0$, fungsi berbentuk $f(x) = x$ dengan kemiringan $1$.
+
+**Langkah 2.** Kemiringan kiri dan kanan di $x = 0$ berbeda, jadi $f'(0)$ tidak ada. Titik $x = 0$ adalah titik kritis jenis patah.
+
+**Langkah 3.** Tidak ada titik stasioner karena kemiringan di luar titik patah hanya $-1$ atau $1$. Tabel kandidat berisi ujung $-1$, titik kritis $0$, dan ujung $2$.
+
+**Langkah 4.** Nilai ketiga kandidat adalah $f(-1) = |-1| = 1$, $f(0) = |0| = 0$, dan $f(2) = |2| = 2$. Bandingkan nilai $1$, $0$, dan $2$.
+
+**Langkah 5.** Nilai terbesar adalah $2$ di ujung kanan $x = 2$. Nilai terkecil adalah $0$ di titik kritis patah $x = 0$.
+
+$$
+\boxed{(\text{maksimum absolut}, \text{minimum absolut}) = (2, 0)}
+$$
+
+**Cek.** Grafik nilai mutlak berbentuk huruf V dengan dasar tajam di titik asal. Dasar lembah itu nyata walaupun garis singgung tunggal di sana tidak ada.
+
+### Contoh tambahan — optimum di batas domain saat fungsi monoton
+
+**Ide/Strategi.** Fungsi yang selalu naik tidak punya puncak interior. Ekstrem absolutnya karena itu tinggal di kedua batas domain.
+
+**Diketahui.** Fungsi $f(x) = 3x + 2$ pada interval tertutup $[0, 4]$, misalnya biaya total yang naik bersama banyaknya satuan $x$ yang dibeli.
+
+**Ditanya.** Maksimum absolut, minimum absolut, dan titik pencapainya.
+
+**Langkah 1.** Turunannya $f'(x) = 3$, selalu positif dan tidak pernah nol. Tidak ada titik kritis interior.
+
+**Langkah 2.** Kandidat metode interval tertutup hanya kedua ujung. Nilai ujungnya $f(0) = 2$ dan $f(4) = 3 \cdot 4 + 2 = 14$.
+
+**Langkah 3.** Nilai terbesar adalah $14$ di ujung kanan $x = 4$. Nilai terkecil adalah $2$ di ujung kiri $x = 0$.
+
+$$
+\boxed{(\text{nilai maksimum absolut}, \text{nilai minimum absolut}) = (14, 2) \text{ di } x = 4 \text{ dan } x = 0}
+$$
+
+**Cek.** Tanda $f'$ positif di seluruh interval berarti grafik terus naik dari $(0, 2)$ ke $(4, 14)$. Batas domain fisik yang menghentikan kenaikan itulah yang menciptakan optimumnya.
+
+### Contoh tambahan — titik kritis singgung vertikal
+
+**Ide/Strategi.** Turunan tidak ada bukan hanya soal titik patah. Garis singgung bisa berdiri vertikal, dan nasib titiknya tetap dibaca dari tanda turunan di kedua sisi.
+
+**Diketahui.** Fungsi $f(x) = x^{2/3}$ dan $g(x) = x^{1/3}$, keduanya memakai akar kubik real sehingga terdefinisi juga untuk $x$ negatif.
+
+**Ditanya.** Klasifikasi titik $x = 0$ untuk kedua fungsi itu.
+
+**Langkah 1.** Turunannya adalah $f'(x) = \dfrac{2}{3x^{1/3}}$ dan $g'(x) = \dfrac{1}{3x^{2/3}}$. Keduanya tidak ada di $x = 0$ karena penyebutnya nol, jadi nol titik kritis untuk kedua fungsi.
+
+**Langkah 2.** Untuk $f$, tanda $f'$ negatif di kiri nol dan positif di kanan nol, karena tanda penyebut mengikuti tanda $x$. Nilai pembandingnya $f(-1) = 1$, $f(0) = 0$, dan $f(1) = 1$.
+
+**Langkah 3.** Pola turun lalu naik memberi nilai minimum lokal $f(0) = 0$ di titik pencapai $x = 0$. Grafiknya membentuk ujung runcing bersinggung vertikal di dasar lembah.
+
+**Langkah 4.** Untuk $g$, tanda $g'$ positif di kedua sisi nol karena $x^{2/3}$ selalu positif untuk $x \ne 0$. Nilai pembandingnya $g(-1) = -1$, $g(0) = 0$, dan $g(1) = 1$.
+
+**Langkah 5.** Fungsi $g$ terus naik melewati singgung vertikalnya di titik asal. Nilai $g(0) = 0$ bukan ekstrem lokal, persis seperti pola $x^3$ tetapi dengan singgung vertikal menggantikan singgung mendatar.
+
+$$
+\boxed{f(0) = 0 \text{ minimum lokal; } g(0) = 0 \text{ bukan ekstrem lokal}}
+$$
+
+**Cek.** Kedua fungsi sama-sama kritis di nol, tetapi kesimpulan ekstremnya berlawanan. Sekali lagi perubahan tanda turunan, bukan sekadar ketiadaan turunan, yang memutuskan.
+
+### Contoh tambahan — modal trigonometri pada interval tertutup
+
+**Ide/Strategi.** Contoh ini memakai modal turunan sinus dari awal halaman. Metodenya tetap metode interval tertutup: titik kritis interior ditambah kedua ujung.
+
+**Diketahui.** Fungsi $f(x) = \sin x$ pada interval tertutup $[0, \pi]$.
+
+**Ditanya.** Maksimum absolut, minimum absolut, dan titik pencapainya.
+
+**Langkah 1.** Turunannya adalah $f'(x) = \cos x$. Persamaan $\cos x = 0$ pada $(0, \pi)$ memberi titik kritis tunggal $x = \dfrac{\pi}{2}$.
+
+**Langkah 2.** Kandidatnya adalah ujung $0$, titik kritis $\dfrac{\pi}{2}$, dan ujung $\pi$. Nilainya berturut-turut $f(0) = 0$, $f\left(\dfrac{\pi}{2}\right) = 1$, dan $f(\pi) = 0$.
+
+**Langkah 3.** Nilai terbesar adalah $1$ di titik pencapai $x = \dfrac{\pi}{2}$. Nilai terkecil adalah $0$ di kedua ujung $x = 0$ dan $x = \pi$.
+
+$$
+\boxed{(\text{nilai maksimum absolut}, \text{nilai minimum absolut}) = (1, 0)}
+$$
+
+**Cek.** Tanda $f'(x) = \cos x$ positif sebelum $\dfrac{\pi}{2}$ dan negatif sesudahnya. Pola naik lalu turun cocok dengan puncak sinus di tengah interval.
 
 ## Kesalahan umum
 
 <KesalahanUmum>
 
-- **Berhenti di titik kritis dan melupakan ujung interval.** Pada soal interval tertutup, ujung adalah kandidat yang setara; Contoh 1 dan 3 keduanya mempunyai ekstrem absolut di ujung.
-- **Mengira setiap titik kritis adalah ekstrem.** Titik kritis adalah tersangka, bukan terdakwa: $x^3$ di 0 stasioner tanpa menjadi ekstrem. Klasifikasi menuntut uji tanda.
-- **Mengira ekstrem absolut selalu tunggal tempatnya.** Nilai ekstremnya tunggal, tetapi titik pencapainya boleh banyak — laporkan semuanya.
-- **Menerapkan Teorema Nilai Ekstrem pada interval terbuka atau fungsi tak kontinu.** Kedua syarat adalah penjaga keberadaan; cabut satu dan maksimum bisa "ada di supremum" tanpa pernah dicapai.
-- **Mengacaukan nilai ekstrem dengan titik ekstrem.** Jawaban lengkap selalu berpasangan: nilai berapa, dicapai di $x$ berapa.
+- **Mengira $f'(c) = 0$ pasti berarti ekstrem lokal.** Fungsi $x^3$ di $x = 0$ adalah penyangkalnya: garis singgung mendatar, tetapi tanda turunan tidak berubah.
+- **Berhenti di titik kritis dan melupakan ujung interval tertutup.** Contoh 1 dan Contoh 3 sama-sama mempunyai ekstrem absolut yang dicapai di ujung.
+- **Mengira titik kritis hanya berarti $f'(c) = 0$.** Titik patah dengan turunan tidak ada juga titik kritis, seperti dasar lembah $|x|$ di $x = 0$.
+- **Mengira ekstrem absolut hanya dicapai di satu titik.** Nilai ekstremnya satu, tetapi titik pencapainya bisa dua atau lebih dan semuanya wajib dilaporkan.
+- **Menerapkan Teorema Nilai Ekstrem pada interval terbuka.** Fungsi $f(x) = x$ pada $(0, 1)$ tidak mempunyai maksimum absolut walaupun nilainya mendekati $1$.
+- **Menerapkan Teorema Nilai Ekstrem pada fungsi tidak kontinu.** Lompatan fungsi bisa membuang nilai rekor walaupun intervalnya tertutup.
+- **Memakai titik uji yang melompati titik kritis lain.** Tanda turunan bisa berubah lagi sesudah titik kritis berikutnya, jadi titik uji harus berada pada interval yang benar.
 
 </KesalahanUmum>
 
+### Bedah jebakan: salah vs benar
+
+**SALAH:** Turunan $f(x) = x^3$ adalah $f'(x) = 3x^2$, dan $f'(0) = 0$, jadi $x = 0$ pasti ekstrem lokal.
+
+**BENAR:** Syarat $f'(0) = 0$ hanya memasukkan $x = 0$ ke daftar tersangka. Tanda $f'$ positif di kiri dan kanan, jadi fungsi terus menaik dan $x = 0$ bukan ekstrem lokal.
+
+**SALAH:** Pada $f(x) = x^3 - 3x^2$ di $[0, 3]$, titik kritis interior $x = 2$ memberi $f(2) = -4$, jadi maksimum dan minimum absolut selesai dicari dari titik kritis saja.
+
+**BENAR:** Tabel kandidat wajib memuat ujung $x = 0$ dan $x = 3$ juga. Kedua ujung bernilai $0$, sehingga maksimum absolut $0$ justru dicapai di ujung, bukan di titik kritis interior.
+
+**SALAH:** Fungsi $|x|$ tidak mempunyai turunan di $x = 0$, jadi titik itu tidak perlu diperiksa saat mencari minimum.
+
+**BENAR:** Turunan tidak ada adalah salah satu dari dua syarat titik kritis. Dasar lembah $|x|$ berada tepat di titik patah $x = 0$ dengan nilai minimum $0$.
+
 ## Ringkasan
 
-- Ekstrem **absolut** adalah nilai paling besar atau paling kecil di seluruh himpunan yang ditinjau, sedangkan ekstrem **lokal** hanya dibandingkan dengan lingkungan di dekatnya.
-- **Titik kritis** ($f'(c) = 0$ atau $f'(c)$ tidak ada di interior domain) adalah daftar lengkap calon ekstrem lokal menurut Teorema Fermat. Ingat bahwa titik kritis baru merupakan kandidat, bukan jaminan ekstrem.
-- Untuk mencari ekstrem absolut pada fungsi kontinu di interval tertutup $[a, b]$, evaluasi fungsi di seluruh titik kritis dalam $(a, b)$ **dan** di kedua ujung $a$ serta $b$. Bandingkan semua nilainya untuk memilih yang terbesar dan terkecil.
-- Uji turunan pertama menentukan jenis ekstrem lokal lewat pergantian tanda $f'$ di sekitar titik kritis: $+ \to -$ berarti maksimum lokal, $- \to +$ berarti minimum lokal, dan tidak berganti tanda berarti bukan ekstrem.
+- Ekstrem lokal berarti terbesar atau terkecil dibanding lingkungan dekatnya. Ekstrem global atau absolut berarti terbesar atau terkecil di seluruh himpunan yang dinilai.
+- Titik kritis adalah titik interior dengan $f'(c) = 0$ atau $f'(c)$ tidak ada. Titik kritis adalah daftar tersangka ekstrem lokal, bukan jaminan ekstrem.
+- Teorema Fermat berkata ekstrem lokal interior dengan turunan ada memaksa $f'(c) = 0$. Kebalikannya salah, seperti ditunjukkan $x^3$ di $x = 0$.
+- Teorema Nilai Ekstrem menjamin ekstrem absolut ada bila fungsi kontinu pada interval tertutup. Cabut satu syarat dan ekstrem bisa gagal dicapai.
+- Metode interval tertutup menilai semua titik kritis interior dan kedua ujung interval. Nilai terbesar dan terkecil pada tabel adalah jawabannya, beserta semua titik pencapainya.
+- Uji turunan pertama membaca perubahan tanda $f'$ di titik kritis $c$ dengan syarat $f$ kontinu di $c$: positif ke negatif berarti nilai $f(c)$ maksimum lokal, negatif ke positif berarti nilai $f(c)$ minimum lokal, dan tanpa perubahan tanda berarti nilai $f(c)$ bukan ekstrem lokal.
+- Uji turunan kedua di titik stasioner $c$ (dibedah di subbab 5.2): $f''(c) > 0$ memberi minimum lokal, $f''(c) < 0$ memberi maksimum lokal, dan $f''(c) = 0$ tidak menyimpulkan apa pun sehingga pemeriksaan kembali ke uji turunan pertama.
 
 ## Latihan
 
-Kerjakan soal-soal berikut dari bank soal subbab ini. Tulis tabel kandidatmu secara eksplisit — satu baris per titik, tanpa kecuali — sebelum memilih ekstremnya.
+Kerjakan soal-soal berikut dari bank soal subbab ini. Tulis tabel kandidatmu secara eksplisit, satu baris untuk setiap titik kritis dan ujung, sebelum memilih ekstremnya.
 
 <Latihan bab="05-aplikasi-turunan" subbab="ekstrem-dan-titik-kritis" />
