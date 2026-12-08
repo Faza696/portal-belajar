@@ -100,9 +100,10 @@ export const CHAPTERS: Readonly<Record<string, readonly ChapterMeta[]>> = {
       uasTopics: 'Polinom karakteristik, ma & mg, basis ruang eigen, & P⁻¹AP = D (keluar di UAS 2025 A.4–A.5 & B.2).',
     },
   ],
-  // Kisi-kisi UAS Kalkulus 2026 (8 pilar): Bab 3-6 adalah Fokus UAS;
-  // Bab 7-8 di luar kisi-kisi ditandai Fondasi UAS. Label subbab tetap
-  // dibaca dinamis dari frontmatter konten bila bab tidak terdaftar di sini.
+  // Kontrak Label Final UAS Kalkulus 2026 (15 Soal Resmi Dosen Halaman 1+2+3
+  // = 12 pilar topik): Bab 3-8 dan Bab 10 adalah Fokus UAS. Label subbab
+  // tetap dibaca dinamis dari frontmatter konten bila bab tidak terdaftar
+  // di sini.
   kalkulus: [
     { slug: '01-himpunan-dan-bilangan-real', number: 1, title: 'Himpunan & Bilangan Real', ujian: 'pra-uts' },
     { slug: '02-fungsi-dan-grafik', number: 2, title: 'Fungsi, Grafik & Trigonometri', ujian: 'pra-uts' },
@@ -111,31 +112,50 @@ export const CHAPTERS: Readonly<Record<string, readonly ChapterMeta[]>> = {
       number: 3,
       title: 'Limit & Kekontinuan',
       ujian: 'uas',
-      uasTopics: 'Pilar 1 — Limit Fungsi Trigonometri: limit dasar sin x/x & (1 − cos x)/x, manipulasi identitas, dan substitusi sudut.',
+      uasTopics: 'Limit Fungsi Trigonometri: limit dasar sin x/x & (1 − cos x)/x, manipulasi identitas, dan substitusi sudut.',
     },
     {
       slug: '04-turunan-dan-diferensial',
       number: 4,
       title: 'Turunan & Diferensial',
       ujian: 'uas',
-      uasTopics: 'Pilar 2–3 — Aturan Rantai (Chain Rule) untuk fungsi komposit, serta Aplikasi Turunan pada Gerak Partikel s(t), v(t), a(t).',
+      uasTopics: 'Aturan Rantai (termasuk komposisi 3 lapis), Gerak Partikel s(t), v(t), a(t), dan Turunan Tingkat Tinggi.',
     },
     {
       slug: '05-aplikasi-turunan',
       number: 5,
       title: 'Aplikasi Turunan & Grafik',
       ujian: 'uas',
-      uasTopics: 'Pilar 4 — Kecekungan Kurva & Uji Turunan Kedua: tanda f″, titik belok, dan klasifikasi ekstrem lokal.',
+      uasTopics: 'Monoton & Kecekungan (Uji Turunan Kedua): tanda f′ dan f″, titik belok, dan klasifikasi ekstrem lokal.',
     },
     {
       slug: '06-antiturunan-dan-integral-tentu',
       number: 6,
       title: 'Antiturunan & Integral Tentu',
       ujian: 'uas',
-      uasTopics: 'Pilar 5–8 — Antiturunan Umum (General Antiderivative), Teorema Dasar Kalkulus I & II (TDK I & TDK II), Teknik Substitusi Integral Tentu & Tak Tentu, dan Teorema Nilai Rata-rata untuk Integral (TNR Integral).',
+      uasTopics: 'Antiturunan Umum, Integral Tentu, TDK I & II, Substitusi & Sifat Simetri ∫₀¹ f(x) dx = ∫₀¹ f(1−x) dx, TNR Integral, dan Teknik Pecahan Parsial.',
     },
-    { slug: '07-aplikasi-integral', number: 7, title: 'Aplikasi Integral (Luas & Volume)', ujian: 'fondasi-uas' },
-    { slug: '08-fungsi-invers-dan-transenden', number: 8, title: 'Fungsi Invers & Transenden', ujian: 'fondasi-uas' },
+    {
+      slug: '07-aplikasi-integral',
+      number: 7,
+      title: 'Aplikasi Integral (Luas & Volume)',
+      ujian: 'uas',
+      uasTopics: 'Luas Antara Dua Kurva & Volume Benda Putar (Metode Cincin/Kulit Tabung).',
+    },
+    {
+      slug: '08-fungsi-invers-dan-transenden',
+      number: 8,
+      title: 'Fungsi Invers & Transenden',
+      ujian: 'uas',
+      uasTopics: 'Logaritma Natural, Eksponensial Natural (e^u), Eksponensial & Logaritma Umum (a^x), Invers Fungsi Trigonometri (arctan), dan Cheat Sheet Rumus Final.',
+    },
+    {
+      slug: '10-simulasi-uas',
+      number: 10,
+      title: 'Simulasi UAS',
+      ujian: 'uas',
+      uasTopics: 'Simulasi UAS (15 Soal Resmi Dosen Halaman 1+2+3): limit trigonometri, aturan rantai, gerak partikel, kecekungan, antiturunan, TDK I & II, substitusi, sifat simetri, TNR integral, pecahan parsial, turunan transenden, dan volume benda putar.',
+    },
   ],
 };
 
