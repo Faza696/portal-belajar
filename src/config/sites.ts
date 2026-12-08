@@ -8,7 +8,7 @@ export const SITES = {
         slug: 'kalkulus',
         title: 'Kalkulus I',
         color: 'blue',
-        summary: 'Penguasaan integral tentu, teknik substitusi, aplikasi luas dan volume benda putar, hingga fungsi invers serta transenden.',
+        summary: 'Fokus UAS 2026: limit trigonometri, aturan rantai, gerak partikel, kecekungan kurva, antiturunan umum, TDK I & II, substitusi integral, dan TNR integral.',
       },
       {
         slug: 'aljabar-linier',

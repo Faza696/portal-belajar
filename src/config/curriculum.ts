@@ -100,33 +100,42 @@ export const CHAPTERS: Readonly<Record<string, readonly ChapterMeta[]>> = {
       uasTopics: 'Polinom karakteristik, ma & mg, basis ruang eigen, & P⁻¹AP = D (keluar di UAS 2025 A.4–A.5 & B.2).',
     },
   ],
+  // Kisi-kisi UAS Kalkulus 2026 (8 pilar): Bab 3-6 adalah Fokus UAS;
+  // Bab 7-8 di luar kisi-kisi ditandai Fondasi UAS. Label subbab tetap
+  // dibaca dinamis dari frontmatter konten bila bab tidak terdaftar di sini.
   kalkulus: [
     { slug: '01-himpunan-dan-bilangan-real', number: 1, title: 'Himpunan & Bilangan Real', ujian: 'pra-uts' },
     { slug: '02-fungsi-dan-grafik', number: 2, title: 'Fungsi, Grafik & Trigonometri', ujian: 'pra-uts' },
-    { slug: '03-limit-dan-kekontinuan', number: 3, title: 'Limit & Kekontinuan', ujian: 'pra-uts' },
-    { slug: '04-turunan-dan-diferensial', number: 4, title: 'Turunan & Diferensial', ujian: 'pra-uts' },
-    { slug: '05-aplikasi-turunan', number: 5, title: 'Aplikasi Turunan & Grafik', ujian: 'pra-uts' },
+    {
+      slug: '03-limit-dan-kekontinuan',
+      number: 3,
+      title: 'Limit & Kekontinuan',
+      ujian: 'uas',
+      uasTopics: 'Pilar 1 — Limit Fungsi Trigonometri: limit dasar sin x/x & (1 − cos x)/x, manipulasi identitas, dan substitusi sudut.',
+    },
+    {
+      slug: '04-turunan-dan-diferensial',
+      number: 4,
+      title: 'Turunan & Diferensial',
+      ujian: 'uas',
+      uasTopics: 'Pilar 2–3 — Aturan Rantai (Chain Rule) untuk fungsi komposit, serta Aplikasi Turunan pada Gerak Partikel s(t), v(t), a(t).',
+    },
+    {
+      slug: '05-aplikasi-turunan',
+      number: 5,
+      title: 'Aplikasi Turunan & Grafik',
+      ujian: 'uas',
+      uasTopics: 'Pilar 4 — Kecekungan Kurva & Uji Turunan Kedua: tanda f″, titik belok, dan klasifikasi ekstrem lokal.',
+    },
     {
       slug: '06-antiturunan-dan-integral-tentu',
       number: 6,
       title: 'Antiturunan & Integral Tentu',
       ujian: 'uas',
-      uasTopics: 'Integral tak tentu, teknik substitusi, jumlah Riemann, & TDK (keluar di UAS 2024 No. 2 & UAS 2025 No. 2).',
+      uasTopics: 'Pilar 5–8 — Antiturunan Umum (General Antiderivative), Teorema Dasar Kalkulus I & II (TDK I & TDK II), Teknik Substitusi Integral Tentu & Tak Tentu, dan Teorema Nilai Rata-rata untuk Integral (TNR Integral).',
     },
-    {
-      slug: '07-aplikasi-integral',
-      number: 7,
-      title: 'Aplikasi Integral (Luas & Volume)',
-      ujian: 'uas',
-      uasTopics: 'Luas di antara dua kurva & volume benda putar sumbu-x, sumbu-y, dan garis x = c (keluar di UAS 2024 No. 4 & UAS 2025 No. 3).',
-    },
-    {
-      slug: '08-fungsi-invers-dan-transenden',
-      number: 8,
-      title: 'Fungsi Invers & Transenden',
-      ujian: 'uas',
-      uasTopics: 'Turunan invers, ln, eˣ, aˣ, invers trigonometri, & limit bentuk e (keluar di UAS 2024 No. 1, 3 & UAS 2025 No. 1).',
-    },
+    { slug: '07-aplikasi-integral', number: 7, title: 'Aplikasi Integral (Luas & Volume)', ujian: 'fondasi-uas' },
+    { slug: '08-fungsi-invers-dan-transenden', number: 8, title: 'Fungsi Invers & Transenden', ujian: 'fondasi-uas' },
   ],
 };
 
