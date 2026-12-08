@@ -1,6 +1,6 @@
 ---
 title: "Gerak Lurus, Laju Terkait, dan Hampiran Linear"
-description: "Tiga wajah terapan turunan: gerak lurus dengan rantai posisi-kecepatan-percepatan dan pembacaan tandanya, laju terkait untuk besaran-besaran yang terikat satu hubungan dan berubah bersama waktu, serta hampiran linear dan diferensial untuk menaksir nilai fungsi di dekat titik yang diketahui."
+description: "Tiga wajah terapan turunan: gerak partikel dan senar bergetar dengan rantai posisi kecepatan percepatan lengkap satuan, laju terkait untuk besaran terikat satu rumus yang diturunkan terhadap waktu, dan hampiran linear sebagai zoom grafik sampai terlihat lurus."
 matkul: kalkulus
 bab: 4
 urutan: 4
@@ -9,212 +9,417 @@ ujian: uas
 sumber:
   - "materi 1.pdf (Bab 4 menurut peta silabus; berkas induk tidak ada di repo)"
 prasyarat: ["turunan-tingkat-tinggi-dan-implisit"]
-estimasi_menit: 55
+estimasi_menit: 85
 ---
 
 ## Tujuan belajar
 
 Setelah halaman ini kamu bisa:
 
-- Membaca gerak lurus dari fungsi posisi: kecepatan $v = s'$, percepatan $a = v' = s''$, dan menafsirkan **tanda** ketiganya (arah gerak, melaju atau melambat) — bukan hanya nilainya.
-- Menyelesaikan soal laju terkait: menulis hubungan antarbesaran, menurunkannya terhadap waktu dengan aturan rantai, dan mensubstitusikan nilai sesaat **setelah** penurunan.
-- Menaksir nilai fungsi di dekat titik yang diketahui dengan hampiran linear $f(x) \approx f(a) + f'(a)(x - a)$ dan diferensial $dy = f'(a)\,dx$, serta menyebutkan arah galatnya dari kecekungan.
+- Membaca gerak lurus dari fungsi posisi: kecepatan $v = s'$, percepatan $a = v' = s''$, lengkap dengan tanda dan satuannya.
+- Menyelesaikan soal senar atau pegas bergetar berbentuk sinus berfrekuensi (bergetar berulang dengan cepat), tanpa kehilangan faktor rantai dari sudut dalamnya.
+- Menafsirkan tanda $v$ dan $a$ untuk memutuskan arah gerak serta melaju atau melambat, bukan hanya membaca besarnya.
+- Menyelesaikan soal laju terkait: menulis hubungan pengikat, menurunkannya terhadap waktu, dan mensubstitusikan nilai sesaat setelah penurunan.
+- Menaksir nilai fungsi di dekat titik jangkar dengan hampiran linear dan diferensial, serta menyebutkan arah galatnya dari kecekungan.
 
 ## Prasyarat
 
-Subbab 4.2 (aturan rantai — mesin di balik laju terkait) dan 4.3 (turunan kedua sebagai percepatan). Hampiran linear memakai persamaan garis singgung subbab 4.1 secara langsung.
+Subbab 4.2 memberi aturan rantai sebagai mesin di balik laju terkait dan gerak bergetar. Subbab 4.3 memberi turunan kedua sebagai percepatan dan keberanian menurunkan hubungan tanpa memisahkan peubahnya.
+
+Subbab 4.1 memberi persamaan garis singgung, dan hampiran linear adalah pemakaian langsung garis singgung itu. Tiga subbab sebelumnya bertemu di halaman terapan ini.
+
+### Modal dasar 30 detik
+
+- **Turunan pangkat:** $(x^n)' = nx^{n-1}$, alat utama menurunkan fungsi posisi polinomial.
+- **Turunan sinus dan kosinus:** $(\sin x)' = \cos x$ dan $(\cos x)' = -\sin x$, alat utama gerak bergetar.
+- **Akar sebagai pangkat:** $\sqrt{x} = x^{1/2}$ dengan turunan $\frac{1}{2\sqrt{x}}$, alat utama hampiran akar kuadrat.
+- **Kebalikan sebagai pangkat negatif:** $\frac{1}{x} = x^{-1}$ dengan turunan $-\frac{1}{x^2}$.
+- **Komposisi fungsi dari Bab 2:** pada $\sin(20\pi t)$, fungsi luarnya sinus dan intinya sudut $20\pi t$, sehingga faktor rantai $20\pi$ wajib muncul.
+- **Limit dasar dari Bab 3:** $\lim_{t \to 0} \frac{\sin t}{t} = 1$ adalah fondasi turunan sinus yang kini dipakai pada soal getaran.
 
 ## Gambaran dan intuisi
 
 > **Fokus Kisi-Kisi UAS 2026.** Bab ini memuat pilar 3 kisi-kisi, yaitu Aplikasi Turunan pada Gerak Partikel, dengan pola soal Bagian 1 Nomor 2: dari simpangan $s(t)$ senar bergetar dicari kecepatan $v(t) = s'(t)$ dan percepatan $a(t) = s''(t)$ lengkap dengan satuan cm/detik dan cm/detik$^2$. Jebakan utamanya adalah faktor rantai dari sudut berfrekuensi tinggi di dalam sinus.
 
-Tiga topik di halaman ini sebenarnya adalah satu gagasan dalam tiga kostum: **turunan sebagai laju perubahan**. Pada gerak lurus, posisimu berubah seiring waktu menghasilkan kecepatan ($v = s'$), lalu kecepatan yang berubah menghasilkan percepatan ($a = v' = s''$).
+Tiga topik di halaman ini adalah satu gagasan dalam tiga kostum, yaitu **turunan sebagai laju perubahan**. Pada gerak lurus, posisi $s(t)$ yang berubah menghasilkan kecepatan $v = s'$, lalu kecepatan yang berubah menghasilkan percepatan $a = v' = s''$.
 
-Saat membaca soal gerak, perhatikan kesepakatan tanda $v$ dan $a$: jika tandanya sama, benda sedang **melaju** makin kencang; jika tandanya berlawanan, benda sedang **melambat**.
+Huruf $s$ menyatakan posisi atau simpangan dari titik asal, dan tandanya menunjukkan sisi tempat benda berada. Huruf $v$ menyatakan kecepatan bertanda, dan tandanya menunjukkan arah gerak benda.
 
-<BahasaGampang judul="Laju terkait itu balon yang ditiup, hampiran linear itu menebak pakai penggaris lurus">
+Huruf $a$ menyatakan percepatan, yaitu laju perubahan kecepatan bertanda. Satuan ketiganya berbeda dan tidak boleh tertukar: posisi dalam cm atau meter, kecepatan dalam cm/detik, dan percepatan dalam cm/detik$^2$.
 
-Bayangkan kamu meniup balon: jari-jari $r$ membesar dan volume $V$ ikut membesar secara bersamaan karena keduanya terikat rumus volume bola. Untuk mencari laju perubahan volume terhadap waktu, kamu tinggal menurunkan hubungan pengikatnya terhadap $t$ sehingga setiap besaran memunculkan faktor lajunya masing-masing.
+Kesepakatan tanda $v$ dan $a$ menentukan perilaku benda. Jika tandanya sama, benda melaju makin kencang ke arah geraknya, sedangkan jika tandanya berlawanan, benda melambat.
 
-Sementara itu, **hampiran linear** bekerja seperti memperbesar foto kurva sampai terlihat lurus: di sekitar titik jangkar $a$ yang angkanya sudah pasti (misal $\sqrt{9} = 3$), kita memakai garis singgung sebagai jalan pintas untuk menaksir titik tetangga seperti $\sqrt{9{,}06}$!
+<BahasaGampang judul="Laju terkait itu dua besaran terikat satu rumus, hampiran itu zoom grafik sampai lurus">
+
+Bayangkan balon yang sedang ditiup: jari-jari $r$ membesar dan volume $V$ ikut membesar karena keduanya terikat satu rumus volume bola. Turunkan rumus pengikat itu terhadap waktu, dan setiap besaran akan memunculkan faktor lajunya masing-masing.
+
+Sementara itu, **hampiran linear** bekerja seperti memperbesar foto kurva sampai potongan kecilnya terlihat lurus. Di dekat titik jangkar yang nilainya pasti, garis singgung dipakai sebagai jalan pintas untuk menaksir titik tetangganya.
+
+Keduanya memakai turunan dengan cara yang berbeda tetapi alasan yang sama. Laju terkait membaca turunan sebagai hubungan antar laju, sedangkan hampiran membaca turunan sebagai kemiringan garis lurus pengganti kurva.
 
 </BahasaGampang>
 
-Pada soal **laju terkait**, kuncinya ada di urutan kerja: turunkan persamaannya terhadap waktu $t$ terlebih dahulu, baru masukkan angka sesaatnya di langkah terakhir.
+Pada soal **laju terkait**, urutan kerja adalah segalanya. Turunkan hubungan pengikatnya terhadap waktu $t$ terlebih dahulu, baru masukkan angka sesaatnya pada langkah terakhir.
 
-Pada **hampiran linear**, diferensial $dy$ adalah perubahan yang diramalkan oleh garis singgung, sedangkan $\Delta y$ adalah perubahan sesungguhnya pada kurva. Arah kecekungan grafiklah yang memberi tahu apakah taksiran garis singgung sedikit kebesaran atau kekecilan.
+Pada **hampiran linear**, diferensial $dy$ adalah perubahan yang diramalkan garis singgung. Perubahan sesungguhnya pada kurva adalah $\Delta y$, dan kecekungan grafik menentukan apakah ramalan itu sedikit kebesaran atau kekecilan.
 
 ## Definisi formal
 
 <Definisi judul="Gerak lurus, laju terkait, dan diferensial">
 
-Untuk gerak lurus berposisi $s(t)$: kecepatan $v(t) = s'(t)$ dan percepatan $a(t) = v'(t) = s''(t)$. Benda melaju saat $v$ dan $a$ bertanda sama, melambat saat bertanda berlawanan.
+Untuk gerak lurus berposisi $s(t)$, kecepatan adalah $v(t) = s'(t)$ dan percepatan adalah $a(t) = v'(t) = s''(t)$. Benda melaju saat $v$ dan $a$ bertanda sama, dan melambat saat bertanda berlawanan.
 
-**Laju terkait.** Jika besaran-besaran terikat oleh satu hubungan dan semuanya fungsi dari waktu $t$, menurunkan hubungan itu terhadap $t$ (aturan rantai pada setiap besaran) menghasilkan hubungan antarlajunya.
+**Laju terkait.** Jika besaran-besaran terikat oleh satu hubungan dan semuanya fungsi dari waktu $t$, menurunkan hubungan itu terhadap $t$ menghasilkan hubungan antarlajunya.
 
-**Hampiran linear dan diferensial.** Di dekat titik $a$:
+**Hampiran linear dan diferensial.** Di dekat titik jangkar $a$ berlaku
 
 $$
-f(x) \approx f(a) + f'(a)(x - a), \qquad dy = f'(a)\,dx,
+f(x) \approx f(a) + f'(a)(x - a), \qquad dy = f'(a) \, dx,
 $$
 
 dengan $dx$ langkah dari $a$ dan $dy$ perubahan yang diramalkan garis singgung.
 
 </Definisi>
 
-Bedah tiga hal:
+Jembatan notasinya begini: di subbab 4.1 lambang $\frac{dy}{dx}$ adalah satu simbol utuh untuk turunan, sedangkan di sini $dx$ didefinisikan baru sebagai langkah pilihan dari titik jangkar dan $dy = f'(a) \, dx$ adalah perubahan yang diramalkan garis singgung untuk langkah itu. Definisi baru ini bukan pencoretan dan bukan pembatalan peringatan lama, karena $\frac{dy}{dx} = f'(a)$ untuk $dx \ne 0$ kini berlaku berkat definisi $dy$ tersebut. Jadi $dy$ dan $dx$ boleh dibaca terpisah hanya dalam arti diferensial yang baru didefinisikan ini.
 
-1. **Kenapa substitusi nilai sesaat pada laju terkait harus setelah penurunan**: hubungan antarlaju diperoleh dari menurunkan hubungan antarbesaran yang berlaku **selama gerak berlangsung**. Mensubstitusikan $r = 5$ sebelum menurunkan akan membekukan $r$ menjadi konstanta yang lajunya nol, dan soal runtuh menjadi $0 = 0$ — versi temporal dari kesalahan "substitusi sebelum menurunkan" di subbab 4.3.
-2. **Kenapa $dy$ bukan $\Delta y$**: $dy$ hidup di garis singgung, $\Delta y$ hidup di kurva; keduanya sepakat hanya di titik sentuh, dan selisihnya menyusut lebih cepat daripada langkahnya sendiri saat langkah mengecil — itulah arti "pendekatan terbaik".
-3. **Kenapa tanda $a$ saja tidak menentukan melaju/melambat**: percepatan adalah laju kecepatan bertanda; mobil yang bergerak mundur ($v < 0$) dengan percepatan negatif justru melaju mundur, sehingga yang menentukan adalah kesepakatan tanda $v$ dan $a$, bukan tanda salah satunya.
+Bedah kenapa substitusi nilai sesaat pada laju terkait harus menunggu setelah penurunan. Hubungan antarlaju lahir dari menurunkan hubungan antarbesaran yang berlaku **selama gerak berlangsung**, bukan hanya pada satu momen.
+
+Mensubstitusikan $r = 5$ sebelum menurunkan akan membekukan $r$ menjadi konstanta yang lajunya nol. Soal pun runtuh menjadi $0 = 0$, versi lain dari kesalahan substitusi sebelum menurunkan di subbab 4.3.
+
+Bedah kenapa $dy$ bukan $\Delta y$: nilai $dy$ hidup di garis singgung, sedangkan $\Delta y$ hidup di kurva. Keduanya sama persis bila $f$ linear, karena garis singgung berimpit dengan grafiknya, sedangkan untuk kurva melengkung keduanya hanya sepakat di titik tempat garis menyentuh kurva. Contoh angkanya pada $\sqrt{x}$ di jangkar $9$: langkah $dx = 0{,}06$ memberi $dy = 0{,}01$ dan $\Delta y \approx 0{,}009983$ sehingga selisihnya $\approx 0{,}000017$, sedangkan langkah $dx = 0{,}01$ memberi $dy \approx 0{,}001667$ dan $\Delta y \approx 0{,}001666$ sehingga selisihnya hanya $\approx 0{,}00000046$ dan menyusut jauh lebih cepat daripada langkahnya.
+
+Bedah kenapa tanda $a$ saja tidak menentukan melaju atau melambat. Mobil yang bergerak mundur dengan $v < 0$ dan percepatan $a < 0$ justru melaju mundur makin kencang.
+
+Yang menentukan adalah kesepakatan tanda $v$ dan $a$, bukan tanda salah satunya sendirian. Membaca tanda secara berpasangan adalah keterampilan inti soal gerak.
+
+Bedah juga peran faktor rantai pada gerak bergetar seperti $s(t) = 3\sin(20\pi t)$. Sudut dalamnya $20\pi t$ berubah $20\pi$ kali lebih cepat daripada $t$, jadi kecepatan dan percepatannya ikut terkalikan faktor itu.
+
+Faktor frekuensi yang hilang adalah jebakan utama pola soal senar bergetar pada kisi-kisi. Setiap penurunan terhadap $t$ membayar satu faktor turunan sudut dalam, persis seperti kupasan inti pada aturan rantai.
 
 <KamusSimbol judul="Simbol pada halaman ini">
 
 | Simbol | Arti | Contoh |
 |---|---|---|
-| $s(t), v(t), a(t)$ | posisi, kecepatan ($s'$), percepatan ($s''$) | $s = t^3 - 6t^2$: $v = 3t^2 - 12t$ |
-| $\frac{dA}{dt}$, $\frac{dr}{dt}$ | laju terkait: laju satu besaran terhadap waktu | lingkaran membesar: $\frac{dA}{dt} = 2\pi r \frac{dr}{dt}$ |
-| $dx$, $dy$ | langkah input, perubahan ramalan garis singgung | $\sqrt{9{,}06} \approx 3 + \frac{0{,}06}{6}$ |
+| $s(t)$ | posisi atau simpangan terhadap titik asal | $s = t^3 - 6t^2$ meter |
+| $v(t) = s'(t)$ | kecepatan bertanda, satuannya jarak per waktu | $v = 3t^2 - 12t$ meter/detik |
+| $a(t) = s''(t)$ | percepatan, satuannya jarak per waktu kuadrat | $a = 6t - 12$ meter/detik$^2$ |
+| $\frac{dA}{dt}$, $\frac{dr}{dt}$ | laju terkait: laju besaran terhadap waktu | $\frac{dA}{dt} = 2\pi r \frac{dr}{dt}$ |
+| $dx$ | langkah kecil dari titik jangkar | $dx = 0{,}06$ dari jangkar $9$ |
+| $dy = f'(a) \, dx$ | perubahan ramalan garis singgung | $dy = \frac{1}{6} \cdot 0{,}06 = 0{,}01$ |
 | $\Delta y$ | perubahan sesungguhnya pada kurva | $dy$ menaksir $\Delta y$ dari garis singgung |
 
 </KamusSimbol>
 
 ## Rumus
 
-<Rumus judul="Resep laju terkait dan hampiran">
+<Rumus judul="Rantai gerak, resep laju terkait, dan hampiran">
 
-**Laju terkait:**
+$$
+v(t) = s'(t), \qquad a(t) = v'(t) = s''(t)
+$$
 
-1. Gambar dan namai semua besaran yang berubah; tulis yang diketahui dan yang ditanya sebagai laju.
-2. Tulis hubungan geometris/aljabar antarbesarannya.
-3. Turunkan kedua ruas terhadap $t$ — setiap besaran membayar faktor lajunya.
-4. **Baru** substitusikan nilai sesaatnya, lalu selesaikan laju yang ditanya.
+Laju terkait: gambar dan namai besaran yang berubah, tulis hubungan pengikatnya, turunkan kedua ruas terhadap $t$, baru substitusikan nilai sesaatnya.
 
-**Hampiran linear.** Pilih titik jangkar $a$ yang dekat dengan titik sasaran dan yang nilai $f(a)$ serta $f'(a)$-nya diketahui persis; taksir $f(a + dx) \approx f(a) + f'(a) \cdot dx$.
+$$
+f(a + dx) \approx f(a) + f'(a) \cdot dx, \qquad dy = f'(a) \, dx
+$$
 
 </Rumus>
 
-Bedah pemilihan titik jangkar pada hampiran: jangkar harus memenuhi dua syarat sekaligus — **dekat** (galat membesar dengan jarak langkah) dan **diketahui persis** (akar kuadrat dari bilangan kuadrat sempurna, pangkat dari bilangan bulat kecil). Untuk $\sqrt{9{,}06}$ jangkarnya 9, bukan 10, meskipun 10 lebih bulat di mata: $\sqrt{10}$ tidak diketahui persis, jadi jangkar 10 tidak memberi apa-apa.
+### Arti tiap bagian rumus
 
-Bedah kedua, arah galat: $\sqrt{x}$ cekung ke **bawah**, jadi garis singgungnya terletak di atas kurva dan taksirannya **melebihi** nilai sebenarnya (Contoh 3 akan memeriksanya secara numerik). Membaca arah galat dari bentuk grafik adalah kebiasaan yang membuat hampiran menjadi taksiran yang bertanggung jawab, bukan tebakan.
+Simbol $s'(t)$ adalah turunan posisi terhadap waktu, dibaca sebagai kecepatan sesaat pada waktu $t$. Simbol $s''(t)$ adalah turunan kedua posisi, dibaca sebagai percepatan sesaat pada waktu yang sama.
 
-<Gambar
-  src="/images/kalkulus/turunan-gerak-posisi-kecepatan.png"
-  alt="Grafik posisi t pangkat tiga kurang 6t kuadrat dan kecepatannya 3t kuadrat kurang 12t, dengan titik t sama dengan 2 ditandai: posisi minus 32, kecepatan minus 12, percepatan 0"
-  width={1680}
-  height={735}
-  caption="Contoh 1: posisi dan kecepatan benda yang sama. Di t = 2 benda masih bergerak negatif (v = -12) tepat di saat percepatannya berganti tanda."
-/>
+Notasi $\frac{ds}{dt}$ adalah satu simbol utuh untuk kecepatan, bukan pecahan biasa. Notasi $\frac{d^2s}{dt^2}$ adalah satu simbol utuh untuk percepatan, dengan pangkat dua penanda dua kali penurunan.
+
+Simbol $\frac{d}{dt}$ adalah operator perintah "turunkan terhadap waktu". Setiap besaran yang bergantung pada waktu dan diturunkan dengan operator ini memunculkan faktor lajunya sendiri.
+
+Istilah **terdiferensialkan** (punya turunan) pada $s(t)$ berarti kecepatan sesaatnya ada di setiap waktu yang dibahas. Istilah **komposisi** (fungsi di dalam fungsi) muncul pada simpangan sinus bersudut $20\pi t$.
+
+Istilah **implisit** (hubungan yang belum dipisahkan) menggambarkan hubungan pengikat laju terkait sebelum diturunkan. Istilah **eksplisit** (sudah berbentuk satu peubah sama dengan rumus) menggambarkan rumus akhir laju yang ditanya.
+
+Pada resep laju terkait, langkah menurunkan terhadap $t$ adalah tempat aturan rantai bekerja berulang kali. Suku $r^2$ menjadi $2r \cdot \frac{dr}{dt}$ karena $r$ adalah fungsi waktu yang intinya ikut diturunkan.
+
+Pada rumus hampiran, suku $f(a)$ adalah nilai pasti di titik jangkar. Suku $f'(a) \cdot dx$ adalah koreksi garis lurusnya: kemiringan di jangkar dikali langkah menuju titik sasaran.
+
+Bedah pemilihan titik jangkar: jangkar harus memenuhi dua syarat sekaligus, yaitu dekat dan diketahui persis. Untuk $\sqrt{9{,}06}$ jangkarnya adalah $9$ karena $\sqrt{9} = 3$ diketahui persis dan jaraknya hanya $0{,}06$.
+
+Jangkar $10$ terlihat lebih bulat di mata, tetapi $\sqrt{10}$ tidak diketahui persis. Jangkar yang nilainya tidak pasti tidak memberi pijakan apa pun untuk taksiran.
+
+Bedah arah galat hampiran: kurva $\sqrt{x}$ cekung ke bawah, jadi garis singgungnya terletak di atas kurva. Akibatnya taksiran garis singgung melebihi nilai sebenarnya, dan Contoh 3 memeriksanya secara numerik.
+
+Bayangkan grafik posisi Contoh 1, yaitu kurva $s(t) = t^3 - 6t^2$ untuk $t \ge 0$: kurva itu turun melewati titik $(2, -16)$ dengan kecepatan $v(2) = -12$ meter/detik dan percepatan $a(2) = 0$ meter/detik$^2$. Kurva posisi terus turun sampai minimum lokal $-32$ meter di $t = 4$, tempat kecepatannya nol, lalu naik sesudahnya. Jadi di $t = 2$ benda masih bergerak ke arah negatif tepat saat percepatannya berganti tanda.
 
 <Gambar
   src="/images/kalkulus/turunan-hampiran-linear.png"
   alt="Kurva akar kuadrat dan garis singgungnya di x sama dengan 9, dengan titik sasaran x sama dengan 9,06 yang nilai hampiran garis singgungnya 3,01 ditandai"
   width={1680}
   height={735}
-  caption="Contoh 3: garis singgung di (9, 3) menaksir nilai kurva di 9,06. Karena akar kuadrat cekung ke bawah, garisnya berada sedikit di atas kurva — taksiran 3,01 sedikit melebihi nilai sebenarnya."
+  caption="Contoh 3: garis singgung di titik jangkar (9, 3) menaksir nilai kurva di 9,06. Karena akar kuadrat cekung ke bawah, garisnya berada sedikit di atas kurva — taksiran 3,01 sedikit melebihi nilai sebenarnya."
 />
+
+Gambar itu menunjukkan zoom hampiran linear di sekitar titik jangkar $(9, 3)$. Garis singgung berada sedikit di atas kurva akar, jadi taksiran $3{,}01$ sedikit melebihi nilai sebenarnya.
 
 ## Prosedur langkah demi langkah
 
-**Prosedur membaca gerak.** Hitung $v$ dan $a$ sebagai fungsi, lalu di saat yang ditanya baca tiga tanda: tanda $s$ (posisi relatif terhadap asal), tanda $v$ (arah gerak), dan kesepakatan tanda $v$–$a$ (melaju atau melambat). Saat benda diam sesaat ($v = 0$) periksa tanda $v$ di kedua sisi saat itu untuk memutuskan apakah benda berbalik arah.
+**Prosedur membaca gerak.**
 
-**Prosedur laju terkait** mengikuti resep kotak Rumus; langkah yang paling sering dilanggar adalah urutan turunkan-dulu-baru-substitusi, jadi tuliskan hubungan antarlaju dalam bentuk simbolik lengkap sebelum menyentuh satu pun angka soal.
+1. Hitung $v(t) = s'(t)$ dan $a(t) = s''(t)$ sebagai fungsi, lengkap dengan faktor rantai sudut dalamnya bila ada.
+2. Substitusikan waktu yang ditanya pada $s$, $v$, dan $a$ setelah kedua turunan selesai.
+3. Baca tiga tanda: tanda $s$ untuk sisi posisi, tanda $v$ untuk arah gerak, dan kesepakatan tanda $v$ dan $a$ untuk melaju atau melambat.
+4. Tulis satuan setiap besaran mengikuti satuan jarak soal: posisi dalam satuan jarak itu, kecepatan dalam satuan jarak per detik, dan percepatan dalam satuan jarak per detik$^2$, dengan cm khusus untuk contoh senar dan meter pada Contoh 1.
+
+Saat benda diam sesaat karena $v = 0$, periksa tanda $v$ di kedua sisi saat itu. Perubahan tanda $v$ berarti benda berbalik arah, sedangkan tanda yang tetap berarti benda hanya berhenti sekejap lalu lanjut.
+
+**Prosedur laju terkait.**
+
+1. Gambar situasinya dan namai semua besaran yang berubah terhadap waktu.
+2. Tulis yang diketahui dan yang ditanya sebagai laju, misalnya $\frac{dr}{dt}$ dan $\frac{dA}{dt}$.
+3. Tulis hubungan geometris atau aljabar yang mengikat besaran-besarannya.
+4. Turunkan kedua ruas terhadap $t$, dan pastikan setiap besaran membayar faktor lajunya.
+5. Baru substitusikan nilai sesaatnya, lalu selesaikan laju yang ditanya beserta satuannya.
+
+**Prosedur hampiran linear.**
+
+1. Kenali fungsi dan titik sasarannya, misalnya $f(x) = \sqrt{x}$ di $x = 9{,}06$.
+2. Pilih titik jangkar $a$ yang dekat dan yang nilai $f(a)$ serta $f'(a)$-nya diketahui persis.
+3. Hitung langkah $dx$ dari jangkar ke sasaran, lalu diferensial $dy = f'(a) \cdot dx$.
+4. Jumlahkan $f(a) + dy$ sebagai taksiran, dan sebutkan arah galatnya dari kecekungan.
+
+### Peta keputusan: lihat ciri soal, pilih jurus
+
+| Ciri soal | Jurus | Alasan |
+|---|---|---|
+| Posisi $s(t)$ ditanya kecepatan pada saat tertentu | Turunkan satu kali menjadi $v = s'$, substitusi waktu, tulis satuan jarak per detik dari soal | Kecepatan adalah laju perubahan posisi |
+| Posisi $s(t)$ ditanya percepatan | Turunkan dua kali menjadi $a = s''$, substitusi waktu, tulis satuan jarak per detik$^2$ dari soal | Percepatan adalah laju perubahan kecepatan |
+| Simpangan sinus bersudut berfrekuensi, misalnya $\sin(20\pi t)$ | Aturan rantai pada setiap penurunan, faktor sudut dalam ikut terkalikan | Sudut dalam berubah lebih cepat daripada waktu |
+| Ditanya melaju atau melambat | Bandingkan tanda $v$ dan tanda $a$ pada saat itu | Kesepakatan tanda menentukan perilaku, bukan tanda tunggal |
+| Dua besaran terikat satu rumus dan sama-sama berubah | Laju terkait: turunkan hubungan pengikat terhadap $t$ | Setiap besaran memunculkan faktor lajunya |
+| Nilai sesaat diberikan pada soal laju terkait | Substitusikan setelah penurunan selesai, tidak pernah sebelumnya | Substitusi awal membekukan besaran menjadi konstanta |
+| Nilai fungsi di dekat titik yang diketahui persis | Hampiran linear dari titik jangkar terdekat yang eksak | Zoom grafik sampai terlihat lurus di sekitar jangkar |
+| Titik sasaran jauh dari semua jangkar eksak | Tolak hampiran linear dan cari cara lain | Galat membesar bersama jarak langkah dari jangkar |
+| $y$ tidak terisolasi dalam hubungan antarbesaran | Turunkan hubungan apa adanya seperti diferensiasi implisit | Tali hubungan tidak perlu dipotong lebih dulu |
 
 ## Contoh soal
 
 <Contoh id="ex-kal-04-04-001" tingkat="mudah" hasil="-12, 0">
 
-**Ide/Strategi.** Soal gerak adalah soal membaca tiga bilangan dan tandanya. Hitung $v$ dan $a$ dari $s$, evaluasi di saat yang diminta, lalu tafsirkan: benda bergerak ke mana dan sedang melaju atau melambat.
+**Ide/Strategi.** Soal gerak adalah soal membaca tiga bilangan beserta tandanya. Hitung $v$ dan $a$ dari $s$, evaluasi di saat yang diminta, lalu tafsirkan arah gerak dan perilakunya.
 
-**Diketahui.** Posisi benda $s(t) = t^3 - 6t^2$ (meter, detik).
+**Diketahui.** Posisi benda $s(t) = t^3 - 6t^2$ dengan $s$ dalam meter dan $t$ dalam detik.
 
-**Ditanya.** $v(2)$ dan $a(2)$ beserta tafsir geraknya.
+**Ditanya.** Nilai $v(2)$ dan $a(2)$ beserta tafsir geraknya.
 
-**Langkah 1.** $v(t) = s'(t) = 3t^2 - 12t$ dan $a(t) = v'(t) = 6t - 12$.
+**Langkah 1.** Turunkan posisi satu kali: $v(t) = s'(t) = 3t^2 - 12t$ meter/detik.
 
-**Langkah 2.** Di $t = 2$: $v(2) = 12 - 24 = -12$ dan $a(2) = 12 - 12 = 0$.
+**Langkah 2.** Turunkan kecepatan satu kali lagi: $a(t) = v'(t) = 6t - 12$ meter/detik$^2$.
 
-**Langkah 3.** Tafsir: $v(2) = -12$ berarti benda bergerak ke arah negatif dengan laju 12; $a(2) = 0$ berarti tepat di saat ini percepatan berganti tanda (sebelumnya negatif, sesudahnya positif) — benda sedang di titik balik perlakuannya terhadap kecepatan, dan karena $v$ masih negatif, benda masih melaju ke arah negatif sesaat sesudahnya dengan percepatan yang mulai positif.
+**Langkah 3.** Substitusikan $t = 2$ pada kecepatan: $v(2) = 3 \cdot 4 - 12 \cdot 2 = 12 - 24 = -12$ meter/detik.
+
+**Langkah 4.** Substitusikan $t = 2$ pada percepatan: $a(2) = 6 \cdot 2 - 12 = 0$ meter/detik$^2$.
+
+**Langkah 5.** Tafsirkan tandanya: $v(2)$ negatif berarti benda bergerak ke arah negatif dengan laju $12$ meter/detik. Nilai $a(2) = 0$ berarti percepatan tepat berganti tanda di saat ini, dari negatif sebelumnya menjadi positif sesudahnya.
 
 $$
-\begin{aligned}
-(v(2), a(2)) &= \boxed{-12, 0} &&\text{(bergerak negatif; percepatan sesaat nol)}.
-\end{aligned}
+(v(2), a(2)) = \boxed{-12, 0} \qquad \text{(bergerak negatif; percepatan sesaat nol)}
 $$
 
-**Cek.** Gambar posisi–kecepatan di halaman ini menunjukkan kurva $v$ memotong nol di $t = 0$ dan $t = 4$, dan di $t = 2$ berada di lembahnya — konsisten dengan $a(2) = 0$ sebagai titik ekstrem $v$.
+**Cek.** Posisi di saat itu adalah $s(2) = 2^3 - 6 \cdot 2^2 = 8 - 24 = -16$ meter, dan kecepatan $v(t) = 3t^2 - 12t = 3t(t - 4)$ bernilai nol di $t = 0$ dan $t = 4$. Di $t = 2$ kecepatan berada di lembahnya, konsisten dengan $a(2) = 0$ sebagai titik ekstrem kecepatan, sedangkan posisi mencapai minimum lokal $s(4) = -32$ meter di $t = 4$.
+
+Sesaat sesudah $t = 2$, kecepatan masih negatif tetapi percepatan sudah positif. Tanda yang berlawanan itu berarti benda mulai melambat dalam gerak negatifnya, menuju berhenti di $t = 4$.
 
 </Contoh>
 
 <Contoh id="ex-kal-04-04-002" tingkat="sedang" hasil="62.8319">
 
-**Ide/Strategi.** Riak lingkaran di kolam: jari-jari dan luas terikat oleh $A = \pi r^2$ dan keduanya berubah terhadap waktu. Turunkan hubungan itu terhadap $t$ — $r$ membayar faktor $\frac{dr}{dt}$ — lalu substitusikan nilai sesaatnya terakhir.
+**Ide/Strategi.** Riak lingkaran di kolam: jari-jari dan luas terikat oleh $A = \pi r^2$ dan keduanya berubah terhadap waktu. Turunkan hubungan itu terhadap $t$ sehingga $r$ membayar faktor $\frac{dr}{dt}$, lalu substitusikan nilai sesaatnya terakhir.
 
-**Diketahui.** Riak lingkaran membesar dengan $\frac{dr}{dt} = 2$ cm/detik; saat yang ditanya $r = 5$ cm.
+**Diketahui.** Riak lingkaran membesar dengan $\frac{dr}{dt} = 2$ cm/detik, dan saat yang ditanya jari-jarinya $r = 5$ cm.
 
-**Ditanya.** $\frac{dA}{dt}$ pada saat itu, sampai 4 angka desimal.
+**Ditanya.** Laju perubahan luas $\frac{dA}{dt}$ pada saat itu, sampai empat angka desimal.
 
-**Langkah 1.** Hubungan: $A = \pi r^2$.
+**Langkah 1.** Tulis hubungan pengikatnya: $A = \pi r^2$, dengan $A$ dan $r$ sama-sama fungsi waktu.
 
-**Langkah 2.** Turunkan terhadap $t$: $\frac{dA}{dt} = 2\pi r \cdot \frac{dr}{dt}$. Faktor $\frac{dr}{dt}$ adalah pembayaran rantai dari $r(t)$ — langkah yang tidak boleh hilang.
+**Langkah 2.** Turunkan kedua ruas terhadap $t$: ruas kiri menjadi $\frac{dA}{dt}$, dan ruas kanan menjadi $\pi \cdot 2r \cdot \frac{dr}{dt}$ lewat aturan rantai pada $r^2$.
 
-**Langkah 3.** Substitusikan $r = 5$ dan $\frac{dr}{dt} = 2$: $\frac{dA}{dt} = 2\pi \cdot 5 \cdot 2 = 20\pi \approx 62{,}8319$ cm²/detik.
+**Langkah 3.** Tulis hubungan antarlajunya secara lengkap: $\frac{dA}{dt} = 2\pi r \cdot \frac{dr}{dt}$. Faktor $\frac{dr}{dt}$ adalah pembayaran rantai dari $r(t)$ dan tidak boleh hilang.
+
+**Langkah 4.** Baru substitusikan nilai sesaat $r = 5$ dan $\frac{dr}{dt} = 2$: $\frac{dA}{dt} = 2\pi \cdot 5 \cdot 2 = 20\pi$.
+
+**Langkah 5.** Nilai desimalnya adalah $20\pi \approx 62{,}8319$ cm$^2$/detik.
 
 $$
-\begin{aligned}
-\frac{dA}{dt} &= \boxed{62.8319} &&\text{(} 20\pi \approx 62{,}8319 \text{ cm}^2/\text{detik)}.
-\end{aligned}
+\frac{dA}{dt} = \boxed{62{,}8319} \qquad \text{(} 20\pi \approx 62{,}8319 \text{ cm}^2/\text{detik)}
 $$
 
-**Cek.** Satuan dan tanda benar: luas bertambah (positif) dan laju luas membesar seiring $r$ karena pita pertambahan per detik semakin panjang kelilingnya — persis faktor $2\pi r$ pada rumusnya.
+**Cek.** Satuan dan tanda sama-sama benar: luas bertambah sehingga lajunya positif, dan satuannya luas per waktu. Laju luas juga membesar seiring $r$ karena pita pertambahan per detik semakin panjang kelilingnya, persis faktor $2\pi r$ pada rumusnya.
 
 </Contoh>
 
 <Contoh id="ex-kal-04-04-003" tingkat="ujian" hasil="3.01">
 
-**Ide/Strategi.** Nilai $\sqrt{9{,}06}$ tidak diketahui, tetapi $\sqrt{9} = 3$ diketahui persis dan dekat. Jangkar di $a = 9$, baca kemiringan garis singgungnya, dan berjalanlah sejauh $dx = 0{,}06$ di sepanjang garis itu.
+**Ide/Strategi.** Nilai $\sqrt{9{,}06}$ tidak diketahui, tetapi $\sqrt{9} = 3$ diketahui persis dan dekat. Jangkar di $a = 9$, baca kemiringan garis singgungnya, lalu berjalanlah sejauh $dx = 0{,}06$ di sepanjang garis itu.
 
-**Diketahui.** Fungsi $f(x) = \sqrt{x}$, titik sasaran $x = 9{,}06$.
+**Diketahui.** Fungsi $f(x) = \sqrt{x}$ dan titik sasaran $x = 9{,}06$.
 
-**Ditanya.** Taksiran $\sqrt{9{,}06}$ dengan hampiran linear, sampai 2 angka desimal yang ditampilkan penuh sebagai 3,01.
+**Ditanya.** Taksiran $\sqrt{9{,}06}$ dengan hampiran linear.
 
-**Langkah 1.** Jangkar $a = 9$: $f(9) = 3$ dan $f'(x) = \frac{1}{2\sqrt{x}}$ memberi $f'(9) = \frac{1}{6}$.
+**Langkah 1.** Pilih jangkar $a = 9$ karena dekat dengan sasaran dan nilainya eksak: $f(9) = \sqrt{9} = 3$.
 
-**Langkah 2.** Langkahnya $dx = 9{,}06 - 9 = 0{,}06$. Diferensialnya: $dy = f'(9) \cdot dx = \frac{1}{6} \cdot 0{,}06 = 0{,}01$.
+**Langkah 2.** Hitung kemiringan di jangkar: $f'(x) = \frac{1}{2\sqrt{x}}$ sehingga $f'(9) = \frac{1}{2 \cdot 3} = \frac{1}{6}$.
 
-**Langkah 3.** Taksiran: $\sqrt{9{,}06} \approx 3 + 0{,}01 = 3{,}01$.
+**Langkah 3.** Hitung langkahnya: $dx = 9{,}06 - 9 = 0{,}06$.
+
+**Langkah 4.** Hitung diferensialnya: $dy = f'(9) \cdot dx = \frac{1}{6} \cdot 0{,}06 = 0{,}01$.
+
+**Langkah 5.** Jumlahkan nilai jangkar dan diferensial: $\sqrt{9{,}06} \approx 3 + 0{,}01 = 3{,}01$.
 
 $$
-\begin{aligned}
-\sqrt{9{,}06} &\approx \boxed{3.01} &&\text{(hampiran linear dari jangkar 9)}.
-\end{aligned}
+\sqrt{9{,}06} \approx \boxed{3{,}01} \qquad \text{(hampiran linear dari jangkar } 9\text{)}
 $$
 
-**Cek.** Nilai sebenarnya $\sqrt{9{,}06} \approx 3{,}00998$, sehingga taksiran kita $3{,}01$ melebihinya sedikit — persis seperti diramalkan kecekungan ($\sqrt{x}$ cekung ke bawah, garis singgung di atas kurva). Galatnya sekitar $0{,}00002$, jauh di bawah langkahnya.
+**Cek.** Nilai sebenarnya adalah $\sqrt{9{,}06} \approx 3{,}00998$, sehingga taksiran $3{,}01$ melebihinya sedikit. Kelebihan itu persis seperti diramalkan kecekungan: $\sqrt{x}$ cekung ke bawah dan garis singgungnya di atas kurva.
+
+Galatnya sekitar $0{,}00002$, jauh lebih kecil daripada langkah $0{,}06$ yang ditempuh. Zoom grafik di sekitar jangkar memang membuat garis lurus menjadi pengganti kurva yang sangat baik.
 
 </Contoh>
+
+### Contoh tambahan — senar bergetar $s(t) = 3\sin(20\pi t)$ lengkap dengan satuan
+
+**Diketahui.** Simpangan titik pada senar bergetar adalah $s(t) = 3\sin(20\pi t)$ dengan $s$ dalam cm dan $t$ dalam detik. Sudut dalamnya berubah $20\pi$ radian per detik, dan karena satu putaran penuh adalah $2\pi$ radian, laju sudut itu sama dengan $10$ putaran per detik.
+
+**Ditanya.** Kecepatan $v(t)$ dan percepatan $a(t)$, beserta nilainya di $t = 0$ dan $t = \frac{1}{40}$ detik.
+
+**Langkah 1.** Sebutkan lapisnya: lapis luar sinus dan intinya sudut $20\pi t$ yang turunannya $20\pi$. Faktor $20\pi$ ini adalah faktor rantai yang ditekankan pada pola soal UAS.
+
+**Langkah 2.** Turunkan satu kali: $v(t) = s'(t) = 3\cos(20\pi t) \cdot 20\pi = 60\pi \cos(20\pi t)$ cm/detik.
+
+**Langkah 3.** Turunkan sekali lagi: turunan $\cos(20\pi t)$ adalah $-\sin(20\pi t) \cdot 20\pi$, lengkap dengan tanda negatif kosinus dan faktor rantai kedua.
+
+**Langkah 4.** Kalikan konstantanya: $a(t) = 60\pi \cdot (-\sin(20\pi t)) \cdot 20\pi = -1200\pi^2 \sin(20\pi t)$ cm/detik$^2$.
+
+**Langkah 5.** Di $t = 0$: $s(0) = 0$ cm, $v(0) = 60\pi \approx 188{,}50$ cm/detik, dan $a(0) = 0$ cm/detik$^2$. Titik senar melewati posisi setimbang (posisi tengah tempat simpangan nol) dengan kecepatan terbesar.
+
+**Langkah 6.** Di $t = \frac{1}{40}$: sudutnya $20\pi \cdot \frac{1}{40} = \frac{\pi}{2}$, sehingga $s = 3$ cm pada simpangan maksimum. Kecepatannya $v = 60\pi \cos\frac{\pi}{2} = 0$ cm/detik dan percepatannya $a = -1200\pi^2 \sin\frac{\pi}{2} = -1200\pi^2 \approx -11843{,}53$ cm/detik$^2$.
+
+$$
+v(t) = \boxed{60\pi \cos(20\pi t)} \qquad \text{cm/detik, dan } a(t) = -1200\pi^2 \sin(20\pi t) \text{ cm/detik}^2
+$$
+
+**Cek.** Percepatan selalu berlawanan tanda dengan simpangan karena $a(t) = -(20\pi)^2 s(t)$, ciri khas gerak harmonik (getaran bolak-balik teratur mengelilingi posisi setimbang) yang menarik titik kembali ke posisi tengah itu. Di simpangan maksimum kecepatan nol dan percepatan terbesar menuju setimbang, persis seperti pegas yang teregang penuh.
+
+Perhatikan betapa besar faktor frekuensinya bekerja: amplitudo (nilai terbesar dari posisi setimbang) simpangan hanya $3$ cm, tetapi amplitudo percepatannya $1200\pi^2$ cm/detik$^2$. Faktor $20\pi$ yang dikuadratkan pada penurunan kedua adalah penyebabnya.
+
+### Contoh tambahan — balon ditiup, volume dan jari-jari terikat satu rumus
+
+**Diketahui.** Balon berbentuk bola ditiup sehingga jari-jarinya membesar dengan $\frac{dr}{dt} = \frac{1}{2}$ cm/detik saat $r = 3$ cm.
+
+**Ditanya.** Laju perubahan volume $\frac{dV}{dt}$ pada saat itu.
+
+**Langkah 1.** Tulis hubungan pengikatnya: $V = \frac{4}{3}\pi r^3$, dengan $V$ dan $r$ sama-sama fungsi waktu.
+
+**Langkah 2.** Turunkan kedua ruas terhadap $t$: $\frac{dV}{dt} = \frac{4}{3}\pi \cdot 3r^2 \cdot \frac{dr}{dt}$ lewat aturan rantai pada $r^3$.
+
+**Langkah 3.** Sederhanakan konstantanya: $\frac{4}{3} \cdot 3 = 4$, sehingga $\frac{dV}{dt} = 4\pi r^2 \cdot \frac{dr}{dt}$.
+
+**Langkah 4.** Baru substitusikan $r = 3$ dan $\frac{dr}{dt} = \frac{1}{2}$: $\frac{dV}{dt} = 4\pi \cdot 9 \cdot \frac{1}{2} = 18\pi$.
+
+**Langkah 5.** Nilai desimalnya adalah $18\pi \approx 56{,}5487$ cm$^3$/detik.
+
+$$
+\frac{dV}{dt} = \boxed{18\pi} \qquad \text{(} \approx 56{,}5487 \text{ cm}^3/\text{detik)}
+$$
+
+**Cek.** Faktor $4\pi r^2$ adalah luas permukaan bola, dan maknanya indah: volume bertambah seolah kulit bola setebal $\frac{dr}{dt}$ per detik ditambahkan ke seluruh permukaan. Satuan cm$^3$/detik juga cocok untuk laju volume.
+
+### Contoh tambahan — tangga meluncur, dua laju terikat segitiga
+
+**Diketahui.** Tangga sepanjang $5$ meter bersandar pada dinding, kaki tangga berjarak $x$ dari dinding dan ujung atasnya setinggi $y$. Kaki tangga ditarik menjauhi dinding dengan $\frac{dx}{dt} = 1$ meter/detik saat $x = 3$ meter.
+
+**Ditanya.** Laju turun ujung atas tangga $\frac{dy}{dt}$ pada saat itu.
+
+**Langkah 1.** Tulis hubungan pengikatnya dari teorema Pythagoras: $x^2 + y^2 = 25$, dengan $x$ dan $y$ sama-sama fungsi waktu.
+
+**Langkah 2.** Turunkan kedua ruas terhadap $t$: $2x \cdot \frac{dx}{dt} + 2y \cdot \frac{dy}{dt} = 0$. Setiap suku membayar faktor laju peubahnya, seperti diferensiasi implisit terhadap waktu.
+
+**Langkah 3.** Hitung tinggi sesaatnya dari hubungan pengikat: $y = \sqrt{25 - 3^2} = \sqrt{16} = 4$ meter.
+
+**Langkah 4.** Substitusikan $x = 3$, $y = 4$, dan $\frac{dx}{dt} = 1$: $2 \cdot 3 \cdot 1 + 2 \cdot 4 \cdot \frac{dy}{dt} = 0$, yaitu $6 + 8\frac{dy}{dt} = 0$.
+
+**Langkah 5.** Selesaikan: $\frac{dy}{dt} = -\frac{6}{8} = -\frac{3}{4}$ meter/detik.
+
+$$
+\frac{dy}{dt} = \boxed{-\frac{3}{4}} \qquad \text{meter/detik, tanda negatif berarti ujung atas turun}
+$$
+
+**Cek.** Ujung atas turun lebih lambat daripada kaki tangga menjauh pada saat ini, karena perbandingan lajunya $\frac{x}{y} = \frac{3}{4}$. Saat tangga makin rebah, perbandingan itu membesar dan ujung atas akan turun makin cepat.
+
+### Contoh tambahan — hampiran $(1{,}02)^5$ dan batas kejauhan jangkar
+
+**Diketahui.** Fungsi $f(x) = x^5$ dan titik sasaran $x = 1{,}02$.
+
+**Ditanya.** Taksiran $(1{,}02)^5$ dengan hampiran linear, beserta arah galatnya.
+
+**Langkah 1.** Pilih jangkar $a = 1$ karena dekat dan eksak: $f(1) = 1$.
+
+**Langkah 2.** Hitung kemiringan di jangkar: $f'(x) = 5x^4$ sehingga $f'(1) = 5$.
+
+**Langkah 3.** Hitung langkahnya: $dx = 1{,}02 - 1 = 0{,}02$.
+
+**Langkah 4.** Hitung diferensialnya: $dy = 5 \cdot 0{,}02 = 0{,}10$.
+
+**Langkah 5.** Jumlahkan: $(1{,}02)^5 \approx 1 + 0{,}10 = 1{,}10$.
+
+$$
+(1{,}02)^5 \approx \boxed{1{,}10} \qquad \text{(hampiran linear dari jangkar } 1\text{)}
+$$
+
+**Cek.** Nilai sebenarnya adalah $(1{,}02)^5 \approx 1{,}10408$, sehingga taksiran $1{,}10$ sedikit kekecilan. Kurva $x^5$ cekung ke atas untuk $x > 0$, jadi garis singgungnya di bawah kurva dan taksirannya memang harus kekecilan.
+
+Bandingkan bila sasaran dipaksa jauh, misalnya menaksir $(1{,}5)^5$ dari jangkar yang sama: taksirannya $1 + 5 \cdot 0{,}5 = 3{,}5$, padahal nilai sebenarnya sekitar $7{,}59$. Hampiran linear hanya jujur di dekat jangkarnya, dan memakainya jauh dari titik singgung adalah penyalahgunaan.
 
 ## Kesalahan umum
 
 <KesalahanUmum>
 
-- **Mensubstitusikan nilai sesaat sebelum menurunkan pada laju terkait.** Nilai sesaat adalah foto satu momen; hubungan antarlaju lahir dari menurunkan hubungan yang berlaku selama gerak. Substitusi selalu terakhir.
-- **Melupakan faktor laju besaran dalam.** Menulis $\frac{dA}{dt} = 2\pi r$ untuk lingkaran yang membesar menghilangkan $\frac{dr}{dt}$ — kesalahan yang sama dengan melupakan faktor rantai di subbab 4.2 dan faktor $y'$ di 4.3; ketiganya adalah penyakit yang sama.
-- **Menafsirkan $a > 0$ sebagai "melaju".** Melaju ditentukan oleh kesepakatan tanda $v$ dan $a$. Benda bergerak negatif dengan $a < 0$ sedang melaju ke arah negatif.
-- **Memilih jangkar hampiran yang jauh atau tidak diketahui persis.** Jangkar harus dekat **dan** eksak; satu syarat gugur, taksiran tidak bertanggung jawab.
-- **Menyebut $dy$ sebagai perubahan sebenarnya.** $dy$ adalah ramalan garis singgung; perubahan sebenarnya $\Delta y$ berbeda darinya sebesar galat yang arahnya dibaca dari kecekungan.
+- **Mensubstitusikan nilai sesaat sebelum menurunkan pada laju terkait.** Nilai sesaat adalah foto satu momen, sedangkan hubungan antarlaju lahir dari menurunkan hubungan yang berlaku selama gerak.
+- **Melupakan faktor laju besaran dalam.** Menulis $\frac{dA}{dt} = 2\pi r$ untuk lingkaran yang membesar menghilangkan faktor $\frac{dr}{dt}$.
+- **Kehilangan faktor rantai sudut dalam pada getaran.** Turunan $\sin(20\pi t)$ adalah $20\pi \cos(20\pi t)$, bukan $\cos(20\pi t)$ saja.
+- **Menafsirkan $a > 0$ sebagai melaju.** Melaju ditentukan oleh kesepakatan tanda $v$ dan $a$, dan benda bergerak negatif dengan $a < 0$ sedang melaju ke arah negatif.
+- **Menukar satuan kecepatan dan percepatan.** Kecepatan bersatuan jarak per detik dan percepatan bersatuan jarak per detik$^2$ mengikuti satuan jarak soal (cm khusus contoh senar), dan menukarnya membuat jawaban fisis tidak masuk akal.
+- **Memilih jangkar hampiran yang jauh atau tidak eksak.** Jangkar harus dekat dan diketahui persis, dan satu syarat yang gugur membuat taksiran tidak bertanggung jawab.
+- **Menyebut $dy$ sebagai perubahan sebenarnya.** Nilai $dy$ adalah ramalan garis singgung, sedangkan perubahan sebenarnya $\Delta y$ berbeda sebesar galat berarah kecekungan.
 
 </KesalahanUmum>
 
+### Bedah jebakan: salah vs benar
+
+**SALAH:** Untuk senar $s(t) = 3\sin(20\pi t)$ cm, kecepatannya adalah $v(t) = 3\cos(20\pi t)$ cm/detik.
+
+**BENAR:** Sudut dalam $20\pi t$ wajib diturunkan menjadi faktor $20\pi$, sehingga $v(t) = 60\pi \cos(20\pi t)$ cm/detik. Jawaban keliru itu kehilangan faktor frekuensi yang justru menjadi jebakan utama soal.
+
+**SALAH:** Percepatan senar di simpangan maksimum adalah $0$ cm/detik karena kecepatannya nol di sana, dan satuannya sama dengan kecepatan.
+
+**BENAR:** Kecepatan nol tidak berarti percepatan nol: di $t = \frac{1}{40}$ percepatannya $-1200\pi^2$ cm/detik$^2$, justru terbesar. Satuannya pun cm/detik$^2$, berbeda dari satuan kecepatan cm/detik.
+
+**SALAH:** Pada riak lingkaran dengan $r = 5$, substitusikan dulu $A = 25\pi$ lalu turunkan menjadi $\frac{dA}{dt} = 0$.
+
+**BENAR:** Hubungan $A = \pi r^2$ diturunkan lebih dulu menjadi $\frac{dA}{dt} = 2\pi r \frac{dr}{dt}$, baru nilai $r = 5$ dan $\frac{dr}{dt} = 2$ dimasukkan. Hasilnya $20\pi$ cm$^2$/detik, bukan nol.
+
+**SALAH:** Taksiran $\sqrt{25{,}06}$ boleh memakai jangkar $9$ karena $\sqrt{9} = 3$ diketahui persis, menghasilkan $3 + \frac{16{,}06}{6}$.
+
+**BENAR:** Jangkar harus dekat sekaligus eksak, dan untuk $\sqrt{25{,}06}$ jangkar yang benar adalah $25$ dengan $\sqrt{25} = 5$. Hampiran yang dipakai jauh dari titik singgung menghasilkan taksiran yang menyesatkan.
+
 ## Ringkasan
 
-- Pada gerak lurus, kecepatan adalah $v = s'$ dan percepatan adalah $a = v' = s''$. Benda **melaju** bila $v$ dan $a$ bertanda sama, dan **melambat** bila bertanda berlawanan.
-- Pada soal laju terkait, tulis hubungan pengikat semua besaran lalu turunkan terhadap $t$ dengan aturan rantai. Masukkan angka sesaat hanya **setelah** proses penurunan selesai.
-- Hampiran linear $f(a + dx) \approx f(a) + f'(a)\,dx$ memanfaatkan garis singgung di titik jangkar $a$ yang nilainya eksak untuk menaksir nilai titik terdekat.
-- Nilai diferensial $dy = f'(a)\,dx$ adalah taksiran garis singgung, sedangkan arah galatnya terhadap nilai asli kurva ditentukan oleh kecekungan grafik.
+- Pada gerak lurus, kecepatan adalah $v = s'$ dan percepatan adalah $a = v' = s''$. Benda melaju bila $v$ dan $a$ bertanda sama, dan melambat bila bertanda berlawanan.
+- Pada gerak bergetar sinus, setiap penurunan membayar faktor rantai sudut dalamnya. Satuan posisi, kecepatan, dan percepatan mengikuti satuan jarak soal, berturut-turut jarak, jarak per detik, dan jarak per detik$^2$, dengan cm khusus contoh senar.
+- Pada laju terkait, tulis hubungan pengikat semua besaran lalu turunkan terhadap $t$ dengan aturan rantai. Angka sesaat dimasukkan hanya setelah penurunan selesai.
+- Hampiran linear $f(a + dx) \approx f(a) + f'(a) \cdot dx$ adalah zoom grafik sampai terlihat lurus di sekitar jangkar eksak. Arah galatnya dibaca dari kecekungan, dan taksirannya hanya jujur di dekat jangkar.
 
 ## Latihan
 
-Kerjakan soal-soal berikut dari bank soal subbab ini. Pada soal laju terkait, tulis hubungan antarlajumu dalam simbol lengkap sebelum memasukkan angka apa pun.
+Kerjakan soal-soal berikut dari bank soal subbab ini. Pada soal laju terkait, tulis hubungan antarlajumu dalam simbol lengkap sebelum memasukkan angka apa pun, dan pada soal gerak, selalu tulis satuan setiap besaran.
 
 <Latihan bab="04-turunan-dan-diferensial" subbab="gerak-laju-terkait-dan-hampiran" />

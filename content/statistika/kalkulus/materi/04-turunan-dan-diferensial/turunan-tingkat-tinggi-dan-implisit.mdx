@@ -1,6 +1,6 @@
 ---
 title: "Turunan Tingkat Tinggi dan Diferensiasi Implisit"
-description: "Turunan kedua dan seterusnya sebagai turunan dari turunan, makna fisisnya sebagai percepatan, dan diferensiasi implisit untuk kurva yang bukan fungsi: menurunkan kedua ruas terhadap x sambil memperlakukan y sebagai fungsi dari x, lengkap dengan peran aturan rantai di setiap suku bery."
+description: "Turunan kedua sebagai seberapa cepat speedometer berubah, pola turunan ke-n untuk pangkat dan trigonometri, linearitas turunan kedua sebagai jembatan pembuktian kecekungan, dan diferensiasi implisit untuk kurva x dan y yang terikat satu tali hubungan."
 matkul: kalkulus
 bab: 4
 urutan: 3
@@ -9,68 +9,105 @@ ujian: uas
 sumber:
   - "materi 1.pdf (Bab 4 menurut peta silabus; berkas induk tidak ada di repo)"
 prasyarat: ["aturan-turunan-dan-aturan-rantai"]
-estimasi_menit: 55
+estimasi_menit: 80
 ---
 
 ## Tujuan belajar
 
 Setelah halaman ini kamu bisa:
 
-- Menghitung turunan kedua, ketiga, dan seterusnya sebagai penerapan berulang aturan turunan, dan membaca maknanya: turunan kedua adalah laju perubahan dari laju perubahan.
-- Menjelaskan makna fisis rantai posisi–kecepatan–percepatan dan kapan turunan tingkat tinggi suatu polinomial menjadi nol permanen.
-- Menurunkan hubungan implisit dengan diferensiasi implisit: menurunkan kedua ruas terhadap $x$, memperlakukan $y$ sebagai fungsi dari $x$, dan memakai aturan rantai pada setiap suku yang memuat $y$.
-- Menghitung kemiringan garis singgung kurva implisit (lingkaran, kurva hasil kali) di titik tertentu, dan memeriksa kewajaran hasilnya secara geometris.
+- Menghitung turunan kedua, ketiga, dan seterusnya sebagai penerapan berulang aturan turunan, generasi demi generasi.
+- Membaca makna turunan kedua sebagai laju perubahan dari laju perubahan, termasuk makna fisisnya sebagai percepatan.
+- Menjawab turunan ke-$n$ untuk monomial (suku pangkat tunggal berbentuk $c \cdot x^n$) dan fungsi trigonometri dari polanya, tanpa menurunkan puluhan kali.
+- Memakai linearitas $(f + g)'' = f'' + g''$ dan menjelaskan perannya sebagai jembatan pembuktian kecekungan di Bab 5.
+- Menurunkan hubungan implisit dengan menurunkan kedua ruas terhadap $x$ sambil memperlakukan $y$ sebagai fungsi dari $x$.
+- Menghitung kemiringan garis singgung kurva implisit di titik tertentu dan memeriksa kewajarannya secara geometris.
 
 ## Prasyarat
 
-Subbab 4.2 lengkap, terutama aturan rantai — diferensiasi implisit sesungguhnya tidak lain adalah aturan rantai yang diterapkan pada peubah yang tidak ditulis sebagai fungsi secara eksplisit. Subbab 4.1 untuk makna turunan sebagai kemiringan garis singgung.
+Subbab 4.2 harus sudah lancar, terutama aturan rantai dan aturan hasil kali. Diferensiasi implisit sesungguhnya adalah aturan rantai yang diterapkan pada peubah yang tidak ditulis sebagai fungsi secara eksplisit.
+
+Subbab 4.1 memberi makna turunan sebagai kemiringan garis singgung. Makna itulah yang membuat hasil akhir implisit berupa rumus kemiringan $y'$ terasa wajar.
+
+### Modal dasar 30 detik
+
+- **Turunan pangkat:** $(x^n)' = nx^{n-1}$, dan aturan ini akan dipakai berulang kali pada turunan tingkat tinggi.
+- **Turunan sinus dan kosinus:** $(\sin x)' = \cos x$ dan $(\cos x)' = -\sin x$, dua hasil yang berputar dengan periode empat saat diturunkan berulang.
+- **Akar sebagai pangkat:** $\sqrt{x} = x^{1/2}$ dengan turunan $\frac{1}{2\sqrt{x}}$ untuk $x > 0$.
+- **Kebalikan sebagai pangkat negatif:** $\frac{1}{x} = x^{-1}$ dengan turunan $-\frac{1}{x^2}$.
+- **Komposisi fungsi dari Bab 2:** fungsi di dalam fungsi seperti $y^2$ dengan $y$ bergantung pada $x$ adalah komposisi tersembunyi yang menuntut faktor rantai $y'$.
+- **Limit dasar dari Bab 3:** $\lim_{t \to 0} \frac{\sin t}{t} = 1$ adalah fondasi bukti turunan sinus yang kini dipakai sebagai alat siap pakai.
 
 ## Gambaran dan intuisi
 
 > **Fokus Kisi-Kisi UAS 2026.** Bab ini menopang pilar 4 kisi-kisi lewat konsep turunan kedua, yang pola soalnya muncul sebagai pembuktian Bagian 1 Nomor 5 tentang kecekungan $f + g$ memakai linearitas $(f+g)''(x) = f''(x) + g''(x)$. Pahami tanda turunan kedua sebagai penentu arah cekung, bukan sekadar hasil menurunkan dua kali.
 
-Jika turunan pertama menjawab seberapa cepat posisimu berubah (kecepatan), pertanyaan berikutnya adalah: seberapa cepat kecepatan itu sendiri berubah? Saat menginjak gas mobil, spidometer membaca turunan pertama ($v$), sedangkan dorongan ke jok yang kamu rasakan adalah turunan keduanya (**percepatan**).
+Turunan pertama menjawab pertanyaan "seberapa cepat posisimu berubah". Pertanyaan berikutnya yang sama wajarnya adalah "seberapa cepat kecepatan itu sendiri berubah".
 
-**Turunan tingkat tinggi** sebenarnya cuma memakai aturan turunan berulang kali pada hasil turunan sebelumnya: $f''$ adalah turunan dari $f'$, $f'''$ adalah turunan dari $f''$, dan seterusnya. Untuk polinomial berderajat $n$, setiap kali diturunkan pangkatnya turun satu hingga akhirnya habis menjadi nol di turunan ke-$(n+1)$.
+Bayangkan kamu menginjak gas mobil dan jarum speedometer naik dari $40$ ke $60$ km/jam dalam dua detik. Angka speedometer adalah turunan pertama, sedangkan kecepatan jarum itu bergerak adalah turunan kedua. Pagarnya: speedometer sungguhan hanya menunjukkan besar kelajuan dan tidak pernah negatif, sedangkan turunan pertama di sini adalah kecepatan berarah yang tandanya menunjukkan arah gerak.
 
-<BahasaGampang judul="Turunan implisit itu menurunkan kurva yang x dan y-nya belum dipisah">
+Turunan kedua itulah yang kamu rasakan sebagai dorongan ke jok, yaitu **percepatan** bertanda. Percepatan positif berarti kecepatan berarah bertambah (makin positif), sedangkan percepatan negatif berarti kecepatan berarah berkurang (makin negatif), dan keduanya belum sendirian menentukan melaju atau melambat. Jadi turunan kedua adalah seberapa cepat speedometer berarah itu berubah, bukan sekadar hasil mekanis menurunkan dua kali.
 
-Bayangkan persamaan lingkaran $x^2 + y^2 = 25$. Memaksa memecahnya menjadi rumus eksplisit $y = \pm \sqrt{25 - x^2}$ cukup merepotkan karena ada dua cabang akar.
+**Turunan tingkat tinggi** memang dikerjakan dengan memakai aturan turunan berulang kali pada hasil sebelumnya. Fungsi $f''$ adalah turunan dari $f'$, fungsi $f'''$ adalah turunan dari $f''$, dan seterusnya.
 
-Dengan **diferensiasi implisit**, kita tidak perlu memisahkan $y$ dulu! Anggap saja $y$ adalah fungsi dari $x$ yang sedang menyamar, jadi setiap kali menurunkan suku yang ada $y$-nya, aturan rantai wajib menempelkan faktor pengali $y'$ (misalnya turunan $y^2$ menjadi $2y \cdot y'$).
+Untuk polinomial berderajat $n$, setiap penurunan menurunkan pangkatnya satu tingkat. Akibatnya turunan ke-$(n+1)$ selalu nol dan tetap nol untuk semua turunan sesudahnya.
+
+Topik kedua halaman ini berangkat dari kurva yang secara global bukan fungsi, seperti lingkaran. Pada lingkaran, satu nilai $x$ bisa berpasangan dengan dua nilai $y$, jadi seluruh hubungan $x$ dan $y$ tidak bisa ditulis sebagai satu rumus $y = \ldots$ yang tunggal.
+
+<BahasaGampang judul="Implisit itu dua variabel terikat satu tali, turunkan kedua ruas apa adanya">
+
+Bayangkan $x$ dan $y$ terikat satu tali hubungan, misalnya $x^2 + y^2 = 25$ pada lingkaran. Kamu tidak perlu memotong tali itu dan memisahkan $y$ lebih dulu untuk mengetahui kemiringannya.
+
+Turunkan saja kedua ruas apa adanya terhadap $x$. Suku murni $x$ diturunkan seperti biasa, sedangkan setiap suku yang memuat $y$ wajib membayar faktor $y'$ karena $y$ ikut bergerak mengikuti $x$.
+
+Setelah semua suku diturunkan, kumpulkan suku berfaktor $y'$ di satu ruas lalu selesaikan untuk $y'$. Hasilnya adalah rumus kemiringan yang boleh memuat $x$ dan $y$ sekaligus.
 
 </BahasaGampang>
 
-Ide diferensiasi implisit ini sangat cerdik untuk kurva-kurva yang bukan fungsi, seperti lingkaran atau persamaan campuran $x^2 + xy = 6$. Kita cukup menurunkan kedua ruas terhadap $x$ secara langsung.
+Memaksa lingkaran menjadi $y = \pm \sqrt{25 - x^2}$ memang bisa, tetapi merepotkan karena ada dua cabang akar. Diferensiasi implisit melewati keribetan itu dengan satu gerakan yang bersih.
 
-Setelah semua suku diturunkan, kumpulkan seluruh suku yang mengandung $y'$ di satu ruas lalu faktorkan untuk memperoleh rumus kemiringannya. Jangan heran bila rumus $y'$ memuat $x$ dan $y$ sekaligus, karena kemiringan pada kurva tertutup memang bergantung pada koordinat lengkap $(x, y)$.
+Hasil akhir $y'$ yang memuat $x$ dan $y$ sekaligus bukan kekurangan. Kemiringan pada kurva tertutup memang bergantung pada titik lengkap $(x, y)$, bukan pada $x$ saja.
 
 ## Definisi formal
 
 <Definisi judul="Turunan tingkat tinggi dan diferensiasi implisit">
 
-Jika $f'$ masih terdiferensialkan, turunan keduanya adalah $f'' = (f')'$, dan secara umum $f^{(n)}$ adalah turunan ke-$n$ (notasi Leibniz: $\frac{d^n y}{dx^n}$).
+Jika $f'$ masih terdiferensialkan (punya turunan), turunan keduanya adalah $f'' = (f')'$. Secara umum $f^{(n)}$ adalah turunan ke-$n$, dengan notasi Leibniz $\frac{d^n y}{dx^n}$.
 
-**Diferensiasi implisit.** Jika $y$ terikat pada $x$ oleh suatu hubungan $F(x, y) = 0$ dan $y$ adalah fungsi terdiferensialkan dari $x$ pada kurva itu, maka $y'$ diperoleh dengan menurunkan kedua ruas terhadap $x$ — memakai aturan rantai $\frac{d}{dx}[g(y)] = g'(y) \cdot y'$ pada setiap suku bery — lalu menyelesaikan persamaan hasilnya untuk $y'$.
+**Diferensiasi implisit.** Jika $y$ terikat pada $x$ oleh hubungan $F(x, y) = 0$ (persamaan pengikat antara $x$ dan $y$, misalnya $x^2 + y^2 - 25 = 0$) dan di dekat titik yang dibahas kurva mengikuti satu cabang lokal yang bisa dibaca sebagai $y$ fungsi terdiferensialkan dari $x$, maka $y'$ diperoleh dengan menurunkan kedua ruas terhadap $x$ lalu menyelesaikan persamaan hasilnya untuk $y'$.
+
+Pada penurunan itu, setiap suku bery memakai aturan rantai $\frac{d}{dx}[g(y)] = g'(y) \cdot y'$.
 
 </Definisi>
 
-Bedah diferensiasi implisit suku demi suku, karena di sinilah mahasiswa paling sering kehilangan faktor $y'$:
+Gagasan cabang lokal itulah jembatannya: dekat titik $(3, 4)$ lingkaran mengikuti cabang atas $y = \sqrt{25 - x^2}$, jadi di sekitar titik itu $y$ memang fungsi dari $x$. Dekat titik $(5, 0)$ tidak ada cabang tunggal seperti itu, karena $x$ sedikit di bawah $5$ berpasangan dengan dua nilai $y$ dan garis singgungnya tegak. Diferensiasi implisit bekerja pada cabang lokal yang mulus, bukan mengklaim seluruh lingkaran adalah fungsi.
 
-1. Saat menurunkan $y^2$ terhadap $x$, kita menurunkan fungsi majemuk (luarannya kuadrat, dalamnya $y(x)$ yang tak dikenal), sehingga aturan rantai memberi $2y \cdot y'$ — faktor $y'$ **bukan** hiasan, melainkan turunan fungsi dalamnya, sama persis seperti faktor $2$ pada $(2x + 1)^5$ di subbab 4.2.
-2. Bandingkan dengan menurunkan $x^2$ terhadap $x$: fungsi dalamnya adalah $x$ itu sendiri yang turunannya 1, jadi faktor rantainya tidak terlihat.
-3. Untuk suku campuran seperti $xy$, aturan hasil kali bekerja dengan $y$ sebagai faktor kedua: $(xy)' = y + x y'$ — **setiap suku yang diturunkan terhadap peubah "asing"-nya membayar satu faktor turunan peubah itu**.
+Bedah diferensiasi implisit suku demi suku, karena di sinilah faktor $y'$ paling sering hilang.
 
-Terakhir, perhatikan bahwa hasil akhir $y'$ umumnya memuat $x$ **dan** $y$ — itu bukan kekurangan: kemiringan pada kurva memang bergantung pada titiknya $(x, y)$, bukan pada $x$ saja, dan soal selalu memberi titik lengkap untuk disubstitusikan.
+Saat menurunkan $y^2$ terhadap $x$, fungsi yang dihadapi adalah komposisi: lapis luarnya kuadrat dan intinya $y(x)$ yang rumusnya tidak dikenal. Aturan rantai memberi $2y \cdot y'$, dan faktor $y'$ adalah turunan intinya.
+
+Faktor $y'$ itu berperan persis seperti faktor $2$ pada $(2x + 1)^5$ di subbab 4.2. Bedanya hanya satu: turunan inti $2x + 1$ diketahui bernilai $2$, sedangkan turunan inti $y(x)$ belum diketahui dan ditulis sebagai simbol $y'$.
+
+Bandingkan dengan menurunkan $x^2$ terhadap $x$: intinya adalah $x$ itu sendiri yang turunannya $1$. Faktor rantai $1$ tidak terlihat, sehingga hasil $2x$ tampak sederhana.
+
+Untuk suku campuran seperti $xy$, aturan hasil kali bekerja dengan $y$ sebagai faktor kedua. Hasilnya $(xy)' = y + x y'$, karena turunan faktor pertama $x$ adalah $1$ dan turunan faktor kedua $y$ adalah $y'$.
+
+Aturan praktisnya bisa diringkas dalam satu kalimat: setiap suku bery yang diturunkan terhadap $x$ membayar satu faktor $y'$. Faktor itu muncul karena $y$ ikut berubah mengikuti $x$, persis seperti turunan inti pada aturan rantai.
+
+Bedah juga linearitas turunan kedua, yaitu $(f + g)'' = f'' + g''$. Alasannya berlapis dua: aturan jumlah memberi $(f + g)' = f' + g'$, lalu menurunkan sekali lagi memberi $(f' + g')' = f'' + g''$.
+
+Linearitas ini adalah jembatan menuju pembuktian kecekungan di Bab 5. Pada interval tempat $f'' > 0$ dan $g'' > 0$ di setiap titiknya, jumlah $(f + g)''$ positif di seluruh interval itu, sehingga kurva $f + g$ cekung ke atas pada interval tersebut.
 
 <KamusSimbol judul="Simbol pada halaman ini">
 
 | Simbol | Arti | Contoh |
 |---|---|---|
-| $f''(x)$, $\frac{d^2y}{dx^2}$ | turunan kedua: laju perubahan kemiringan / percepatan | $(x^4)'' = 12x^2$ |
-| $f^{(n)}$ | turunan ke-$n$ | polinomial derajat $n$: $f^{(n + 1)} = 0$ |
+| $f''(x)$, $\frac{d^2y}{dx^2}$ | turunan kedua: laju perubahan kemiringan | $(x^4)'' = 12x^2$ |
+| $f'''(x)$ | turunan ketiga: turunan dari $f''$ | $(x^4)''' = 24x$ |
+| $f^{(n)}$ | turunan ke-$n$ | polinomial derajat $n$ memberi $f^{(n+1)} = 0$ |
 | $y'$ pada suku bery | faktor rantai dari menurunkan $y(x)$ terhadap $x$ | $(y^2)' = 2y \cdot y'$ |
-| hubungan implisit | persamaan yang mengikat $x$ dan $y$ tanpa menyelesaikan $y$ | $x^2 + y^2 = 25$ |
+| hubungan implisit | persamaan pengikat $x$ dan $y$ tanpa menyelesaikan $y$ | $x^2 + y^2 = 25$ |
+| bentuk eksplisit | hubungan yang sudah dipisahkan menjadi $y = \ldots$ | $y = \sqrt{25 - x^2}$ untuk cabang atas |
 
 </KamusSimbol>
 
@@ -78,19 +115,35 @@ Terakhir, perhatikan bahwa hasil akhir $y'$ umumnya memuat $x$ **dan** $y$ — i
 
 <Rumus judul="Pola turunan tingkat tinggi dan resep implisit">
 
-Untuk monomial: $(x^n)^{(k)} = n(n - 1)\cdots(n - k + 1)\, x^{n - k}$ untuk $k \le n$, dan $0$ untuk $k > n$. Untuk trigonometri, turunan berputar dengan periode empat: $\sin \to \cos \to -\sin \to -\cos \to \sin$.
+Untuk monomial $x^n$ dengan $n$ bilangan bulat taknegatif berlaku $(x^n)^{(k)} = n(n-1)\cdots(n-k+1) \, x^{n-k}$ untuk $k \le n$, dan hasilnya $0$ untuk $k > n$. Syarat $n$ bilangan bulat taknegatif itu penting: $\sqrt{x} = x^{1/2}$ dan $\frac{1}{x} = x^{-1}$ tidak pernah habis menjadi nol, karena pangkatnya terus turun melewati nol menjadi makin negatif dan pengalinya tidak pernah nol.
 
-Resep implisit:
+Untuk trigonometri, turunan berputar dengan periode empat: $\sin x \to \cos x \to -\sin x \to -\cos x \to \sin x$.
 
-1. Turunkan kedua ruas terhadap $x$; suku murni-$x$ seperti biasa, suku bery membayar faktor $y'$, suku campuran memakai hasil kali.
-2. Kumpulkan semua suku ber-$y'$ di satu ruas dan suku lainnya di ruas seberang.
-3. Faktorkan $y'$ dan bagi — selesai. Substitusikan titiknya **terakhir**.
+Linearitas berlaku di setiap tingkat: $(f + g)'' = f'' + g''$ dan $(cf)'' = cf''$ untuk konstanta $c$.
+
+Resep implisit: turunkan kedua ruas terhadap $x$, kumpulkan suku berfaktor $y'$, faktorkan $y'$, lalu bagi dan substitusikan titiknya terakhir.
 
 </Rumus>
 
-Bedah langkah 3 resep implisit: membagi untuk mendapatkan $y'$ hanya sah bila koefisien $y'$ tidak nol di titik yang ditanyakan. Pada lingkaran, koefisiennya adalah $2y$ — di titik $(5, 0)$ dan $(-5, 0)$ koefisien itu nol, dan memang di sana garis singgung lingkaran **vertikal** (kemiringannya tidak terdefinisi), sehingga kegagalan aljabar pada langkah 3 justru menjadi detektor garis singgung vertikal.
+### Arti tiap bagian rumus
 
-Bedah kedua, untuk pola trigonometri berputar: periode empat itu berarti turunan ke-100 dari sinus dapat dijawab tanpa menghitung 100 kali — cukup $100 \bmod 4 = 0$, kembali ke $\sin$ itu sendiri. Pola periodik semacam ini adalah bentuk lain dari mesin yang sama: struktur yang dikenali menggantikan pengulangan.
+Simbol $f''(x)$ dibaca "f dua aksen x" dan nilainya adalah laju perubahan kemiringan di titik $x$. Kecekungan adalah sifat interval, bukan sifat satu titik: pada interval tempat $f'' > 0$ di setiap titiknya, kemiringan bertambah dan kurva cekung ke atas pada interval itu.
+
+Notasi $\frac{d^2y}{dx^2}$ adalah satu simbol utuh untuk turunan kedua, bukan pecahan biasa. Pangkat $2$ pada $d^2y$ dan $dx^2$ menandai dua kali penurunan, bukan penguadratan bilangan.
+
+Simbol $\frac{d}{dx}$ tetap berperan sebagai operator perintah "turunkan terhadap $x$". Menulis $\frac{d}{dx}(y^2) = 2y \cdot y'$ menegaskan bahwa penurunan dilakukan terhadap $x$, bukan terhadap $y$.
+
+Istilah **terdiferensialkan** (punya turunan) pada $f'$ berarti kemiringan itu sendiri berubah secara mulus. Istilah **komposisi** (fungsi di dalam fungsi) menjelaskan kenapa suku $y^2$ menuntut faktor rantai.
+
+Istilah **implisit** (hubungan yang belum dipisahkan) berlawanan dengan **eksplisit** (sudah berbentuk $y = \ldots$). Diferensiasi implisit bekerja justru karena pemisahan itu tidak diperlukan.
+
+Pada pola monomial, pengali $n(n-1)\cdots(n-k+1)$ adalah hasil kali pangkat-pangkat yang turun satu demi satu. Setiap penurunan menyumbang satu faktor pengali dan menurunkan pangkat $x$ satu tingkat.
+
+Pada pola trigonometri, periode empat berarti turunan ke-$100$ dari sinus bisa dijawab tanpa menghitung seratus kali. Karena $100$ habis dibagi $4$, hasilnya kembali ke $\sin x$ itu sendiri.
+
+Bedah langkah terakhir resep implisit: membagi untuk mendapatkan $y'$ hanya sah bila koefisien $y'$ tidak nol di titik soal. Kesimpulan garis singgung tegak dari koefisien nol hanya sah bila suku lain atau pembilangnya tidak ikut nol dan kurva mulus secara lokal di titik itu, artinya satu cabang kurva melewati titik tersebut. Pada lingkaran di $(5, 0)$ koefisien $2y$ nol sedangkan suku lain $2x = 10$ tidak nol, jadi garis singgungnya memang tegak.
+
+Bila koefisien $y'$ dan suku lainnya sama-sama nol, jangan menyimpulkan apa pun dan periksa titik itu secara khusus. Contohnya $y^2 = x^2$ di titik asal: penurunan memberi $2y \cdot y' = 2x$, yang di asal menjadi $0 = 0$ tanpa informasi kemiringan. Kurva itu sesungguhnya dua garis $y = x$ dan $y = -x$ yang bersilangan di asal, bukan satu garis singgung tegak.
 
 <Gambar
   src="/images/kalkulus/turunan-tingkat-tinggi.png"
@@ -100,6 +153,8 @@ Bedah kedua, untuk pola trigonometri berputar: periode empat itu berarti turunan
   caption="Satu fungsi dan dua generasi turunannya. Setiap kurva adalah kemiringan dari kurva di atasnya: perhatikan f'' berbentuk parabola yang membuka ke atas, mencerminkan kemiringan f' yang selalu bertambah."
 />
 
+Gambar pertama menunjukkan tiga generasi turunan pada satu bidang. Setiap kurva adalah kemiringan dari kurva di atasnya, dan $f''$ yang selalu tak negatif mencerminkan kemiringan $f'$ yang selalu bertambah.
+
 <Gambar
   src="/images/kalkulus/turunan-implisit-lingkaran.png"
   alt="Lingkaran x kuadrat tambah y kuadrat sama dengan 25 dengan garis singgung merah di titik (3, 4) berkemiringan minus 3 per 4 hasil diferensiasi implisit"
@@ -108,103 +163,257 @@ Bedah kedua, untuk pola trigonometri berputar: periode empat itu berarti turunan
   caption="Contoh 2: lingkaran bukan fungsi, tetapi garis singgungnya di (3, 4) ada dan berkemiringan -3/4 — tegak lurus terhadap jari-jari ke titik itu, seperti dituntut geometri lingkaran."
 />
 
+Gambar kedua menunjukkan lingkaran yang bukan fungsi tetapi tetap punya garis singgung. Kemiringan $-\frac{3}{4}$ di titik $(3, 4)$ tegak lurus terhadap jari-jari ke titik itu, persis seperti dituntut geometri lingkaran.
+
 ## Prosedur langkah demi langkah
 
-**Prosedur turunan tingkat tinggi.** Turunkan, lalu turunkan hasilnya, lalu turunkan lagi — menulis setiap generasi sebagai baris tersendiri dan tidak pernah melompat dua generasi sekaligus. Untuk soal yang meminta nilai di titik, substitusi dilakukan pada generasi terakhir yang diminta (menyubstitusi lebih awal akan memusnahkan turunan berikutnya, karena konstanta turunannya nol).
+**Prosedur turunan tingkat tinggi.**
 
-**Prosedur implisit di titik tertentu.** Jalankan resep kotak Rumus, dan sebelum mensubstitusikan titik, periksa bahwa titik itu benar-benar terletak pada kurva (memenuhi hubungan asal) — mensubstitusikan titik yang tidak pada kurva adalah kesalahan senyap yang menghasilkan bilangan yang tampak sah.
+1. Turunkan fungsi satu kali dan tulis hasilnya sebagai baris tersendiri bernama $f'$.
+2. Turunkan baris $f'$ untuk mendapat $f''$, tanpa melompat dua generasi sekaligus.
+3. Ulangi sampai generasi yang diminta soal tercapai.
+4. Substitusikan titik angka hanya pada generasi terakhir yang diminta.
+
+Menyubstitusi titik lebih awal akan memusnahkan turunan berikutnya. Bilangan hasil substitusi adalah konstanta, dan turunan konstanta adalah nol.
+
+**Prosedur implisit di titik tertentu.**
+
+1. Periksa bahwa titik soal benar-benar terletak pada kurva dengan mensubstitusikannya ke hubungan asal.
+2. Turunkan kedua ruas terhadap $x$: suku murni $x$ seperti biasa, suku bery membayar faktor $y'$, dan suku campuran memakai aturan hasil kali.
+3. Kumpulkan semua suku berfaktor $y'$ di satu ruas dan suku lainnya di ruas seberang.
+4. Faktorkan $y'$, bagi dengan koefisiennya, lalu substitusikan titiknya terakhir.
+
+Mensubstitusikan titik yang tidak terletak pada kurva adalah kesalahan senyap. Rumus $y'$ tetap menghasilkan bilangan, tetapi bilangan itu tidak berarti apa-apa.
+
+### Peta keputusan: lihat ciri soal, pilih jurus
+
+| Ciri soal | Jurus | Alasan |
+|---|---|---|
+| Diminta $f''$ atau $f'''$ dari fungsi eksplisit | Turunkan berulang generasi demi generasi, substitusi di akhir | Setiap generasi adalah turunan dari generasi sebelumnya |
+| Diminta turunan ke-$n$ besar dari $\sin x$ atau $\cos x$ | Pakai periode empat dan hitung sisa bagi $n$ oleh $4$ (itulah arti $n$ modulo $4$) | Pola berputar menggantikan pengulangan panjang |
+| Diminta turunan ke-$k$ dari monomial $x^n$ dengan $n$ bilangan bulat taknegatif | Pakai pengali $n(n-1)\cdots(n-k+1)$ dan pangkat $x^{n-k}$, atau nol bila $k > n$ | Setiap penurunan menyumbang satu faktor pangkat |
+| Polinomial diturunkan melebihi derajatnya | Simpulkan hasilnya nol permanen | Pangkat habis menjadi konstanta lalu nol |
+| $y$ tidak terisolasi, misalnya $x^2 + y^2 = 25$ | Diferensiasi implisit: turunkan kedua ruas apa adanya | Tali hubungan tidak perlu dipotong lebih dulu |
+| Suku campuran $xy$ atau $x^2y$ dalam hubungan implisit | Aturan hasil kali dengan turunan $y$ ditulis $y'$ | Kedua faktor berubah mengikuti $x$ |
+| Koefisien $y'$ nol, suku lain tidak nol, kurva mulus lokal | Simpulkan garis singgung tegak di titik itu | Pembagian yang gagal adalah detektor kemiringan tak hingga |
+| Koefisien $y'$ dan suku lain sama-sama nol | Periksa titik itu secara khusus, jangan simpulkan singgung tegak | Persamaan menjadi $0 = 0$, misalnya dua garis bersilangan pada $y^2 = x^2$ di asal |
+| Pembuktian kecekungan jumlah dua fungsi | Pakai linearitas $(f+g)'' = f'' + g''$ lalu baca tandanya | Tanda turunan kedua menentukan arah cekung di Bab 5 |
+| Posisi $s(t)$ ditanya percepatan | Hitung $a = s''$ dan tulis satuan percepatannya | Percepatan adalah turunan kedua posisi terhadap waktu |
 
 ## Contoh soal
 
 <Contoh id="ex-kal-04-03-001" tingkat="mudah" hasil="48">
 
-**Ide/Strategi.** Turunan tingkat tinggi adalah pengulangan yang disiplin: turunkan dua kali dengan aturan pangkat, tulis setiap generasi, substitusikan di generasi terakhir.
+**Ide/Strategi.** Turunan tingkat tinggi adalah pengulangan yang disiplin: turunkan dua kali dengan aturan pangkat, tulis setiap generasi, dan substitusikan hanya di generasi terakhir.
 
 **Diketahui.** Fungsi $f(x) = x^4$.
 
-**Ditanya.** $f''(2)$.
+**Ditanya.** Nilai $f''(2)$.
 
-**Langkah 1.** Generasi pertama: $f'(x) = 4x^3$.
+**Langkah 1.** Generasi pertama: $f'(x) = 4x^{4-1} = 4x^3$. Pangkat lama $4$ menjadi pengali dan pangkatnya turun menjadi $3$.
 
-**Langkah 2.** Generasi kedua: $f''(x) = 4 \cdot 3x^2 = 12x^2$.
+**Langkah 2.** Generasi kedua: turunkan $4x^3$ menjadi $f''(x) = 4 \cdot 3x^{3-1} = 12x^2$.
 
-**Langkah 3.** Substitusikan $x = 2$: $12 \cdot 4 = 48$.
+**Langkah 3.** Substitusikan $x = 2$ pada generasi terakhir: $f''(2) = 12 \cdot 2^2 = 12 \cdot 4 = 48$.
 
 $$
-\begin{aligned}
-f''(2) &= \boxed{48} &&\text{(dua kali aturan pangkat)}.
-\end{aligned}
+f''(2) = \boxed{48} \qquad \text{(dua kali aturan pangkat)}
 $$
 
-**Cek.** Derajat turun satu tingkat per generasi ($4 \to 3 \to 2$) persis seperti pola kotak Rumus, dan gambar tiga generasi di halaman ini menunjukkan $f''(x) = 12x^2$ sebagai parabola yang di $x = 2$ memang bernilai 48.
+**Cek.** Derajat turun satu tingkat per generasi, yaitu $4 \to 3 \to 2$, persis seperti pola kotak Rumus. Gambar tiga generasi di halaman ini menunjukkan $f''(x) = 12x^2$ sebagai parabola yang di $x = 2$ memang bernilai $48$.
+
+Nilai positif $48$ juga berarti kemiringan $f'$ sedang bertambah cepat di $x = 2$. Kurva $x^4$ di sana melengkung ke atas dengan kuat.
 
 </Contoh>
 
 <Contoh id="ex-kal-04-03-002" tingkat="sedang" hasil="-0.75">
 
-**Ide/Strategi.** Lingkaran tidak bisa ditulis sebagai satu $y(x)$, jadi turunkan hubungannya langsung: suku $y^2$ membayar faktor $y'$ lewat aturan rantai, lalu selesaikan untuk $y'$ dan substitusikan titiknya terakhir.
+**Ide/Strategi.** Lingkaran tidak bisa ditulis sebagai satu rumus $y(x)$, jadi turunkan tali hubungannya langsung. Suku $y^2$ membayar faktor $y'$ lewat aturan rantai, lalu persamaan diselesaikan untuk $y'$ dan titiknya disubstitusikan terakhir.
 
 **Diketahui.** Kurva $x^2 + y^2 = 25$ dan titik $(3, 4)$.
 
 **Ditanya.** Kemiringan garis singgung di titik itu.
 
-**Langkah 1.** Periksa titik pada kurva: $9 + 16 = 25$ — sah.
+**Langkah 1.** Periksa titik pada kurva: $3^2 + 4^2 = 9 + 16 = 25$. Titik itu sah terletak pada lingkaran.
 
-**Langkah 2.** Turunkan kedua ruas terhadap $x$: $2x + 2y \cdot y' = 0$.
+**Langkah 2.** Turunkan kedua ruas terhadap $x$: suku $x^2$ menjadi $2x$, suku $y^2$ menjadi $2y \cdot y'$, dan ruas kanan konstanta $25$ menjadi $0$. Persamaannya adalah $2x + 2y \cdot y' = 0$.
 
-**Langkah 3.** Selesaikan: $y' = -\frac{2x}{2y} = -\frac{x}{y}$. Substitusikan $(3, 4)$: $-\frac{3}{4}$.
+**Langkah 3.** Pindahkan suku tanpa $y'$ ke ruas kanan: $2y \cdot y' = -2x$.
+
+**Langkah 4.** Bagi kedua ruas dengan $2y$: $y' = -\frac{2x}{2y} = -\frac{x}{y}$.
+
+**Langkah 5.** Substitusikan titik $(3, 4)$ terakhir: $y' = -\frac{3}{4}$.
 
 $$
-\begin{aligned}
-y'\big|_{(3, 4)} &= \boxed{-0.75} &&\text{(implisit; } -\tfrac{3}{4} = -0{,}75\text{)}.
-\end{aligned}
+y'\big|_{(3, 4)} = \boxed{-0{,}75} \qquad \text{(implisit; } -\tfrac{3}{4} = -0{,}75\text{)}
 $$
 
-**Cek.** Jari-jari ke $(3, 4)$ berkemiringan $\frac{4}{3}$; garis singgung harus tegak lurus terhadapnya, dan hasil kali kemiringannya $\frac{4}{3} \cdot \left(-\frac{3}{4}\right) = -1$ — persis syarat tegak lurus, dan gambar di halaman ini memperlihatkannya.
+**Cek.** Jari-jari ke titik $(3, 4)$ berkemiringan $\frac{4}{3}$, dan garis singgung harus tegak lurus terhadap jari-jari itu. Hasil kali kemiringannya adalah $\frac{4}{3} \cdot \left(-\frac{3}{4}\right) = -1$, persis syarat tegak lurus.
+
+Gambar lingkaran di halaman ini memperlihatkan garis singgung menurun landai di kuadran pertama. Tanda negatif dan besar $\frac{3}{4}$ sama-sama cocok dengan gambar.
 
 </Contoh>
 
 <Contoh id="ex-kal-04-03-003" tingkat="ujian" hasil="-2.5">
 
-**Ide/Strategi.** Suku campuran $xy$ adalah ujian sebenarnya: aturan hasil kali dengan $y$ sebagai faktor yang turunannya $y'$. Kumpulkan suku ber-$y'$ setelah semua suku diturunkan, jangan menyelesaikannya di tengah jalan.
+**Ide/Strategi.** Suku campuran $xy$ adalah ujian sebenarnya: aturan hasil kali dengan $y$ sebagai faktor yang turunannya $y'$. Kumpulkan suku berfaktor $y'$ setelah semua suku diturunkan, jangan menyelesaikannya di tengah jalan.
 
 **Diketahui.** Kurva $x^2 + xy = 6$ dan titik $(2, 1)$.
 
-**Ditanya.** $y'$ di titik itu.
+**Ditanya.** Nilai $y'$ di titik itu.
 
-**Langkah 1.** Periksa titik: $4 + 2 \cdot 1 = 6$ — sah pada kurva.
+**Langkah 1.** Periksa titik pada kurva: $2^2 + 2 \cdot 1 = 4 + 2 = 6$. Titik itu sah terletak pada kurva.
 
-**Langkah 2.** Turunkan kedua ruas: $(x^2)' = 2x$; $(xy)' = y + x y'$ (hasil kali: turunan $x$ kali $y$, tambah $x$ kali turunan $y$); ruas kanan konstanta, turunannya 0. Persamaan: $2x + y + x y' = 0$.
+**Langkah 2.** Turunkan suku pertama: $(x^2)' = 2x$.
 
-**Langkah 3.** Kumpulkan: $x y' = -(2x + y)$, jadi $y' = -\frac{2x + y}{x}$. Substitusikan $(2, 1)$: $-\frac{4 + 1}{2} = -\frac{5}{2}$.
+**Langkah 3.** Turunkan suku campuran dengan aturan hasil kali: $(xy)' = (x)' \cdot y + x \cdot (y)' = 1 \cdot y + x y' = y + x y'$.
+
+**Langkah 4.** Turunkan ruas kanan konstanta $6$ menjadi $0$, sehingga persamaannya adalah $2x + y + x y' = 0$.
+
+**Langkah 5.** Kumpulkan suku berfaktor $y'$: $x y' = -(2x + y)$, lalu bagi dengan $x$ menjadi $y' = -\frac{2x + y}{x}$.
+
+**Langkah 6.** Substitusikan titik $(2, 1)$ terakhir: $y' = -\frac{2 \cdot 2 + 1}{2} = -\frac{5}{2}$.
 
 $$
-\begin{aligned}
-y'\big|_{(2, 1)} &= \boxed{-2.5} &&\text{(implisit dengan suku campuran)}.
-\end{aligned}
+y'\big|_{(2, 1)} = \boxed{-2{,}5} \qquad \text{(implisit dengan suku campuran)}
 $$
 
-**Cek.** Tanda negatif wajar: di kuadran pertama kurva $y = \frac{6}{x} - x$ menurun — dan menyelesaikan $y$ secara eksplisit lalu menurunkan memberi $y' = -\frac{6}{x^2} - 1$, yang di $x = 2$ juga $-\frac{6}{4} - 1 = -2{,}5$. Dua jalan, satu jawaban.
+**Cek.** Tanda negatif wajar karena di kuadran pertama kurva ini menurun. Jalan eksplisit juga bisa ditempuh: menyelesaikan $y$ memberi $y = \frac{6}{x} - x$ dengan turunan $y' = -\frac{6}{x^2} - 1$.
+
+Di $x = 2$ jalan eksplisit memberi $-\frac{6}{4} - 1 = -2{,}5$, sama persis dengan jalan implisit. Dua jalan yang berbeda memberi satu jawaban, dan kesepakatan itu adalah cek terkuat.
 
 </Contoh>
+
+### Contoh tambahan — pola turunan ke-$n$ sinus dan monomial
+
+**Diketahui.** Fungsi $f(x) = \sin x$ dan fungsi $g(x) = x^5$.
+
+**Ditanya.** Turunan ke-$100$ dan ke-$101$ dari $f$, serta turunan ketiga dan keenam dari $g$.
+
+**Langkah 1.** Tulis putaran turunan sinus: $\sin x \to \cos x \to -\sin x \to -\cos x \to \sin x$. Empat kali penurunan mengembalikan fungsi semula.
+
+**Langkah 2.** Karena $100$ habis dibagi $4$, turunan ke-$100$ dari $\sin x$ adalah $\sin x$ itu sendiri.
+
+**Langkah 3.** Turunan ke-$101$ adalah satu langkah sesudah putaran penuh, jadi hasilnya $\cos x$.
+
+**Langkah 4.** Untuk $g(x) = x^5$, turunan ketiganya memakai pengali $5 \cdot 4 \cdot 3 = 60$ dan pangkat $x^{5-3} = x^2$. Hasilnya $g'''(x) = 60x^2$.
+
+**Langkah 5.** Turunan kelima dari $x^5$ adalah konstanta $5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120$, dan turunan keenamnya adalah $0$.
+
+$$
+f^{(100)}(x) = \boxed{\sin x} \qquad \text{(dan } f^{(101)}(x) = \cos x\text{, } g'''(x) = 60x^2\text{)}
+$$
+
+**Cek.** Pola periode empat dan pola pengali pangkat adalah dua bentuk pengenalan struktur yang sama. Struktur yang dikenali menggantikan pengulangan yang panjang dan rawan salah.
+
+### Contoh tambahan — lingkaran umum $x^2 + y^2 = r^2$ dan rumus $y' = -\frac{x}{y}$
+
+**Diketahui.** Lingkaran berjari-jari $r$ dengan persamaan $x^2 + y^2 = r^2$, dengan $r$ konstanta positif.
+
+**Ditanya.** Rumus umum kemiringan garis singgungnya dan titik tempat garis singgung tegak.
+
+**Langkah 1.** Turunkan kedua ruas terhadap $x$: $2x + 2y \cdot y' = 0$, karena $r^2$ adalah konstanta.
+
+**Langkah 2.** Pindahkan suku tanpa $y'$: $2y \cdot y' = -2x$.
+
+**Langkah 3.** Bagi dengan $2y$ selama $y \ne 0$: $y' = -\frac{x}{y}$.
+
+**Langkah 4.** Di titik tertinggi $(0, r)$ kemiringannya $-\frac{0}{r} = 0$, sesuai garis singgung mendatar di puncak lingkaran.
+
+**Langkah 5.** Di titik $(r, 0)$ dan $(-r, 0)$ koefisien $2y$ bernilai nol sedangkan suku lain $2x$ bernilai $2r$ atau $-2r$ yang tidak nol untuk $r > 0$. Kurvanya mulus secara lokal di kedua titik itu, jadi garis singgungnya tegak.
+
+$$
+y' = \boxed{-\frac{x}{y}} \qquad \text{(berlaku selama } y \ne 0\text{)}
+$$
+
+**Cek.** Rumus umum ini memuat Contoh 2 sebagai kasus khusus: pada $r = 5$ dan titik $(3, 4)$, hasilnya $-\frac{3}{4}$. Satu penurunan umum membayar semua titik pada semua lingkaran berpusat di asal.
+
+### Contoh tambahan — implisit $x^2y + y^3 = 2$ di titik $(1, 1)$
+
+**Diketahui.** Kurva $x^2y + y^3 = 2$ dan titik $(1, 1)$.
+
+**Ditanya.** Nilai $y'$ di titik itu.
+
+**Langkah 1.** Periksa titik pada kurva: $1^2 \cdot 1 + 1^3 = 1 + 1 = 2$. Titik itu sah terletak pada kurva.
+
+**Langkah 2.** Turunkan suku $x^2y$ dengan aturan hasil kali: $(x^2y)' = 2x \cdot y + x^2 \cdot y'$. Faktor $y'$ muncul dari turunan faktor kedua.
+
+**Langkah 3.** Turunkan suku $y^3$ dengan aturan rantai: $(y^3)' = 3y^2 \cdot y'$. Faktor $y'$ muncul lagi sebagai turunan inti $y(x)$.
+
+**Langkah 4.** Turunkan ruas kanan konstanta $2$ menjadi $0$, sehingga persamaannya adalah $2xy + x^2 y' + 3y^2 y' = 0$.
+
+**Langkah 5.** Kumpulkan suku berfaktor $y'$: $(x^2 + 3y^2) y' = -2xy$, lalu bagi menjadi $y' = -\frac{2xy}{x^2 + 3y^2}$.
+
+**Langkah 6.** Substitusikan titik $(1, 1)$ terakhir: $y' = -\frac{2}{1 + 3} = -\frac{2}{4} = -\frac{1}{2}$.
+
+$$
+y'\big|_{(1, 1)} = \boxed{-\frac{1}{2}} \qquad \text{(implisit hasil kali dan rantai sekaligus)}
+$$
+
+**Cek.** Kedua suku di ruas kiri sama-sama menyumbang faktor $y'$, dan keduanya berhasil dikumpulkan dalam satu kurung. Jika salah satu faktor $y'$ hilang, penyebutnya akan berubah dan jawaban ikut berubah.
+
+### Contoh tambahan — linearitas $(f+g)'' = f'' + g''$ sebagai jembatan kecekungan
+
+**Diketahui.** Dua fungsi terdiferensialkan dua kali, $f$ dan $g$, dengan $f''(x) > 0$ dan $g''(x) > 0$ pada suatu interval.
+
+**Ditanya.** Bukti bahwa $(f + g)''(x) = f''(x) + g''(x)$, beserta kesimpulan kecekungannya.
+
+**Langkah 1.** Turunkan jumlahnya satu kali dengan aturan jumlah: $(f + g)'(x) = f'(x) + g'(x)$.
+
+**Langkah 2.** Turunkan hasil itu sekali lagi dengan aturan jumlah yang sama: $(f' + g')'(x) = f''(x) + g''(x)$.
+
+**Langkah 3.** Gabungkan kedua langkah: $(f + g)''(x) = f''(x) + g''(x)$, dan inilah linearitas turunan kedua.
+
+**Langkah 4.** Karena $f''(x) > 0$ dan $g''(x) > 0$, jumlahnya memenuhi $(f + g)''(x) > 0$ pada interval itu.
+
+**Langkah 5.** Turunan kedua positif berarti kemiringan bertambah, jadi kurva $f + g$ cekung ke atas pada interval tersebut.
+
+$$
+(f + g)''(x) = \boxed{f''(x) + g''(x)} \qquad \text{(positif, jadi } f + g \text{ cekung ke atas)}
+$$
+
+**Cek.** Contoh angkanya: untuk $f(x) = x^3$ dan $g(x) = x^4$, berlaku $f''(x) = 6x$ dan $g''(x) = 12x^2$. Jumlahnya $6x + 12x^2$ sama persis dengan turunan kedua langsung dari $x^3 + x^4$.
+
+Inilah jembatan menuju Bab 5: tanda turunan kedua menentukan arah cekung, dan linearitas membuat tanda jumlah dua fungsi mudah dibaca dari tanda masing-masing. Pola pembuktian inilah yang muncul pada kisi-kisi UAS.
 
 ## Kesalahan umum
 
 <KesalahanUmum>
 
-- **Melupakan faktor $y'$ pada suku bery.** Menulis $(y^2)' = 2y$ adalah kesalahan tanda tangan subbab ini. Setiap penurunan terhadap peubah asing membayar faktor turunan peubah itu — $2y \cdot y'$.
-- **Mensubstitusikan titik sebelum menurunkan (soal tingkat tinggi).** Jika $f(2)$ dihitung dulu menjadi bilangan, turunan berikutnya dari bilangan itu adalah nol dan seluruh soal runtuh. Substitusi selalu di generasi terakhir.
-- **Mengira $y'$ hasil implisit tidak boleh memuat $y$.** Boleh dan umumnya memang memuat: kemiringan pada kurva bergantung pada titik $(x, y)$ lengkapnya.
-- **Memaksa membagi saat koefisien $y'$ nol.** Itu bukan kegagalan — itu sinyal garis singgung vertikal di titik tersebut, seperti di $(5, 0)$ pada lingkaran Contoh 2.
-- **Tidak memeriksa titik terletak pada kurva.** Titik yang tidak memenuhi hubungan asal akan tetap menghasilkan bilangan dari rumus $y'$ — bilangan yang tidak berarti apa-apa.
+- **Melupakan faktor $y'$ pada suku bery.** Menulis $(y^2)' = 2y$ adalah kesalahan tanda tangan subbab ini, karena $y$ ikut berubah mengikuti $x$ sehingga aturan rantai menuntut faktor $y'$.
+- **Menganggap $y$ konstanta saat menurunkan.** Peubah $y$ bergerak mengikuti $x$ sepanjang kurva, jadi turunannya adalah $y'$, bukan nol.
+- **Mensubstitusikan titik sebelum menurunkan.** Pada soal tingkat tinggi, substitusi awal mengubah fungsi menjadi konstanta dan memusnahkan turunan berikutnya.
+- **Mengira $y'$ hasil implisit tidak boleh memuat $y$.** Rumus kemiringan boleh dan umumnya memang memuat $x$ dan $y$ sekaligus, karena kemiringan bergantung pada titik lengkapnya.
+- **Memaksa membagi saat koefisien $y'$ nol.** Keadaan itu sinyal garis singgung tegak hanya bila suku lain tidak ikut nol dan kurva mulus secara lokal, seperti di titik $(5, 0)$ pada lingkaran Contoh 2, sedangkan keadaan keduanya nol wajib diperiksa khusus.
+- **Tidak memeriksa titik terletak pada kurva.** Titik yang tidak memenuhi hubungan asal tetap menghasilkan bilangan dari rumus $y'$, tetapi bilangan itu tidak berarti.
 
 </KesalahanUmum>
 
+### Bedah jebakan: salah vs benar
+
+**SALAH:** Turunan $x^2 + y^2 = 25$ terhadap $x$ adalah $2x + 2y = 0$ karena $(y^2)' = 2y$, lalu persamaan itu diselesaikan untuk $y'$.
+
+**BENAR:** Turunan suku $y^2$ terhadap $x$ adalah $2y \cdot y'$, bukan $2y$, sehingga persamaannya $2x + 2y \cdot y' = 0$ dan $y'$ bisa diselesaikan menjadi $-\frac{x}{y}$. Versi yang salah menghapus $y'$ dari persamaan, jadi persamaan itu macet tanpa $y'$ dan tidak ada kemiringan yang bisa dicari darinya.
+
+**SALAH:** Pada $x^2 + xy = 6$, turunan suku $xy$ adalah $x y'$ saja karena $y$ dianggap tetap.
+
+**BENAR:** Suku $xy$ adalah hasil kali dua faktor yang sama-sama bergerak, jadi $(xy)' = y + x y'$. Menghilangkan suku $y$ mengubah jawaban di titik $(2, 1)$ dari $-\frac{5}{2}$ menjadi $-2$.
+
+**SALAH:** Untuk $f(x) = x^4$, nilai $f''(2)$ dicari dengan menghitung $f(2) = 16$ lebih dulu lalu menurunkan $16$ dua kali.
+
+**BENAR:** Substitusi dilakukan pada generasi terakhir: $f''(x) = 12x^2$ dan $f''(2) = 48$. Menurunkan konstanta $16$ memberi nol dan membuang seluruh soal.
+
+**SALAH:** Turunan kedua jumlah dua fungsi adalah hasil kali turunan keduanya, yaitu $(f + g)'' = f'' \cdot g''$.
+
+**BENAR:** Turunan bersifat linear terhadap penjumlahan di setiap tingkat, jadi $(f + g)'' = f'' + g''$. Kesalahan bentuk kali ini meruntuhkan pembuktian kecekungan yang menjadi pola soal UAS.
+
 ## Ringkasan
 
-- Turunan tingkat tinggi diperoleh dengan menurunkan secara berulang: $f''$ menunjukkan laju perubahan kemiringan (percepatan). Polinomial derajat $n$ habis menjadi nol pada turunan ke-$(n+1)$, sedangkan $\sin$ dan $\cos$ berputar dengan periode empat.
-- Diferensiasi implisit menurunkan persamaan $x$ dan $y$ secara langsung tanpa memisahkan $y$ dulu. Suku yang memuat $y$ wajib dikali faktor $y'$ lewat aturan rantai, dan suku campuran seperti $xy$ memakai aturan hasil kali.
-- Rumus akhir $y'$ boleh memuat $x$ dan $y$ sekaligus; selalu cek apakah titik $(x, y)$ memang terletak di kurva sebelum mensubstitusikannya. Jika koefisien $y'$ bernilai nol di suatu titik, berarti garis singgung di titik itu vertikal.
+- Turunan tingkat tinggi diperoleh dengan menurunkan berulang generasi demi generasi. Turunan kedua adalah seberapa cepat speedometer berubah, yaitu laju perubahan kemiringan dan percepatan pada gerak.
+- Polinomial derajat $n$ habis menjadi nol pada turunan ke-$(n+1)$. Fungsi sinus dan kosinus berputar dengan periode empat, sehingga turunan ke-$n$ besar dijawab dari pola.
+- Linearitas $(f + g)'' = f'' + g''$ berlaku karena aturan jumlah dipakai dua kali berturut-turut. Linearitas ini adalah jembatan pembuktian kecekungan jumlah dua fungsi di Bab 5.
+- Diferensiasi implisit menurunkan tali hubungan $x$ dan $y$ apa adanya tanpa memisahkan $y$ lebih dulu. Setiap suku bery membayar faktor $y'$ lewat aturan rantai, dan suku campuran memakai aturan hasil kali.
+- Rumus akhir $y'$ boleh memuat $x$ dan $y$ sekaligus, dan titik soal wajib diperiksa terletak pada kurva sebelum disubstitusikan. Koefisien $y'$ yang nol menandakan garis singgung tegak hanya bila suku lain tidak ikut nol dan kurva mulus secara lokal, sedangkan keadaan keduanya nol wajib diperiksa khusus.
 
 ## Latihan
 
