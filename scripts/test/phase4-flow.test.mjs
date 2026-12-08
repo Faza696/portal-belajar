@@ -95,7 +95,7 @@ test("manual purchase, approval, redemption, and revocation", async (t) => {
     import("../../src/proxy.ts"),
     import("../../src/app/materi-berbayar/[...path]/route.ts"),
   ]);
-  const email = "flow-" + randomUUID() + "@example.test";
+  const email = "flow_" + randomUUID() + "+receipt@example.test";
   const visit = (path, cookies) => proxy(request(path, { cookies }));
   const post = (handler, path, json, cookies, params) => {
     const req = request(path, { method: "POST", json, cookies });
@@ -119,11 +119,16 @@ test("manual purchase, approval, redemption, and revocation", async (t) => {
   const png = await readFile(new URL("../../public/materi/msp/bentuk-tlp.png", import.meta.url));
   form.set("proof", new File([png], "bukti-uji.png", { type: "image/png" }));
   const submit = () => purchase(request("/api/orders", { method: "POST", body: form }));
-  const { publicId } = await result(await submit(), 201);
+  const receipt = await result(await submit(), 201);
+  const { publicId } = receipt;
+  assert.equal(receipt.email, email);
   assert.match(publicId, /^ORD-/);
   assert.equal((await result(await submit(), 200)).publicId, publicId);
-  const status = () => post(lookup, "/api/orders/status", { publicId, email });
+  const status = () => post(lookup, "/api/orders/status", { publicId, email: receipt.email });
   assert.equal((await result(await status(), 200)).status, "pending");
+  const manualLookup = { publicId: ` ${publicId.toLowerCase()} `, email: ` ${receipt.email.toUpperCase()} ` };
+  assert.equal((await result(await post(lookup, "/api/orders/status", manualLookup), 200)).publicId, publicId);
+  await result(await post(lookup, "/api/orders/status", { publicId, email: "wrong@example.test" }), 404);
   const [order] = await fixtureRows("orders?public_id=eq." + publicId);
   assert.match(order.proof_path, /\.webp$/);
   const stored = await fixtureFetch(database + "/storage/v1/object/payment-proofs/" + order.proof_path, {
@@ -204,7 +209,7 @@ test("manual purchase, approval, redemption, and revocation", async (t) => {
   assert.equal(rejected.rejectReason, reason);
   assert.deepEqual(await fixtureRows("licenses?order_id=eq." + toReject.id), []);
   const statistics = await dashboardTab("tab=stats");
-  assert.deepEqual(statistics.stats, { pending: 0, approved: 1, rejected: 1, revenue: 2000, recentBuyers: 1 });
+  assert.deepEqual(statistics.stats, { pending: 0, approved: 1, rejected: 1, revenue: order.amount_idr, recentBuyers: 1 });
   const history = await dashboardTab("tab=history&q=" + publicId.toLowerCase());
   assert.deepEqual(history.orders.map((row) => row.id), [order.id]);
   const otherSite = await dashboardTab("tab=licenses&site=umum");

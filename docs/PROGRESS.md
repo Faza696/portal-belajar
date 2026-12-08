@@ -557,3 +557,9 @@ Verifikasi lulus setelah suntingan akhir: `02_data-kategorik.py` (7/7 ID), `09_k
 - Performa: store progres sidebar digabung menjadi satu listener/parse bersama (`useSyncExternalStore`); pembacaan prasyarat pelajaran dimemoisasi per pelajaran di production; tiga gambar beranda memakai `next/image` (hero `priority`).
 - SEO/produksi: `metadataBase` + Open Graph/Twitter di layout, deskripsi per halaman publik, `robots.ts` (memblokir `/admin`, `/api/`, `/masuk`, `/status`, `/materi-berbayar/`), `sitemap.ts` (rute publik + pelajaran gratis saja), `error.tsx`/`global-error.tsx`, dan `poweredByHeader: false`.
 - Verifikasi: `npm run lint` exit 0; build Turbopack mode compile untuk rute terdampak exit 0. Tidak ada temuan kritis hydration; pola `localStorage` yang ada sudah aman (state awal netral + `useEffect`).
+
+## 2026-12-08 — Pencarian status pesanan
+
+- Filter email PostgREST untuk status, deteksi pengiriman ulang formulir, dan pencocokan jalur bukti sekarang memakai nilai literal. Tanda kutip tambahan sebelumnya menyebabkan pencarian pesanan yang baru dibuat mengembalikan 404.
+- Uji lokal mereproduksi 404 sebelum perbaikan. Suite pembelian dan pembayaran lulus 4 dari 4 setelah perbaikan, termasuk pemeriksaan status dari tanda terima, normalisasi masukan manual, dan penolakan email yang berbeda.
+- Lint dan build produksi lulus. Tampilan awal `/beli` dan `/status` diperiksa di Chrome pada lebar 360 dan 1280 piksel tanpa luapan horizontal. Pengujian memakai data uji dan halaman lokal.

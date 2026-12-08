@@ -4,7 +4,8 @@ import { query, type License, type Order, type Product } from './db';
 import { HttpError } from './http';
 
 export function filterValue(value: string) {
-  return 'eq."' + value.replace(/[\\"]/g, (character) => '\\' + character) + '"';
+  // PostgREST single-value filters read the entire suffix literally. query() encodes it for the URL.
+  return 'eq.' + value;
 }
 
 export async function productForSite(site: string, active = false) {

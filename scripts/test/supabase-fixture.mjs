@@ -166,11 +166,11 @@ function unquote(value) {
   return value.startsWith('"') && value.endsWith('"') ? value.slice(1, -1).replace(/\\(.)/g, "$1") : value;
 }
 
-function matches(value, expression) {
+function matches(value, expression, logical = false) {
   const dot = expression.indexOf(".");
   const operator = expression.slice(0, dot);
   const raw = expression.slice(dot + 1);
-  const argument = unquote(raw);
+  const argument = logical ? unquote(raw) : raw;
   const text = String(value);
   switch (operator) {
     case "eq": return value != null && text === argument;
@@ -181,7 +181,7 @@ function matches(value, expression) {
     case "lt": return value != null && text < argument;
     case "lte": return value != null && text <= argument;
     case "is": return text === argument;
-    case "not": return !matches(value, raw);
+    case "not": return !matches(value, raw, logical);
     case "in": return value != null && raw.slice(1, -1).split(",").map(unquote).includes(text);
     default: throw new FixtureError(400, "PGRST100", "Unsupported fixture filter " + expression);
   }
@@ -207,7 +207,7 @@ async function restful(request, table, params) {
     if (column !== "or") return matches(row[column], expression);
     return expression.slice(1, -1).split(",").some((part) => {
       const dot = part.indexOf(".");
-      return matches(row[part.slice(0, dot)], part.slice(dot + 1));
+      return matches(row[part.slice(0, dot)], part.slice(dot + 1), true);
     });
   });
   const represent = (rows) => {
