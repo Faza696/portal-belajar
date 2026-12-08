@@ -47,7 +47,7 @@ export function LicenseCard({ license, reload, siteName, loginUrl }: {
       <span className={styles.muted}>{active ? expired ? 'Kedaluwarsa' : 'Aktif' : 'Dicabut'}</span>
     </div>
     <dl className={styles.facts}>
-      <dt>Perangkat</dt><dd>{license.devices.length} / 1</dd>
+      <dt>Perangkat</dt><dd>{license.devices.length} / {license.max_devices}</dd>
       <dt>Email kode</dt><dd>{license.email_sent_at ? displayTime(license.email_sent_at) : 'Belum terkirim'}</dd>
       {license.expires_at && <><dt>Kedaluwarsa</dt><dd>{displayTime(license.expires_at)}</dd></>}
       {license.note && <><dt>Catatan</dt><dd>{license.note}</dd></>}
@@ -56,7 +56,7 @@ export function LicenseCard({ license, reload, siteName, loginUrl }: {
     <div className={styles.actions}>
       <button type="button" disabled={busy || !active || expired} onClick={() => act('resend', {}, 'Email kode dikirim ulang.')}>Kirim ulang email</button>
       <button type="button" disabled={busy || !license.devices.length} onClick={() => {
-        if (window.confirm('Putuskan akses perangkat terdaftar? Pemilik lisensi bisa masuk lagi untuk mendaftarkan satu perangkat.')) void act('reset-devices', {}, 'Perangkat direset.');
+        if (window.confirm('Putuskan akses perangkat terdaftar? Pemilik lisensi bisa masuk lagi untuk mendaftarkan dua perangkat.')) void act('reset-devices', {}, 'Perangkat direset.');
       }}>Reset perangkat</button>
       <button type="button" disabled={busy} onClick={() => {
         if (!active || window.confirm('Cabut akses untuk lisensi ini?')) void act('status', { status: active ? 'revoked' : 'active' }, active ? 'Lisensi dicabut.' : 'Lisensi diaktifkan.');

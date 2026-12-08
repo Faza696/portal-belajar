@@ -18,7 +18,7 @@ export default function TermsPage() {
         <p>Foto bukti hanya dapat dilihat oleh admin dan dihapus paling lambat 30 hari setelah pesanan diproses. Sertakan nominal, waktu, dan referensi transaksi pada foto. Tutupi informasi lain seperti saldo rekening.</p>
       </section>
       <section className={styles.panel}><h2>Kode akses</h2>
-        <p>Kode akses bersifat pribadi dan berlaku untuk satu perangkat. Portal menyimpan pengenal browser yang kamu gunakan untuk masuk. Hubungi admin jika kamu perlu pindah perangkat atau memakai browser lain. Simpan kode dan jangan bagikan ke orang lain.</p>
+        <p>Kode akses bersifat pribadi dan berlaku untuk dua perangkat. Portal menyimpan pengenal browser yang kamu gunakan untuk masuk. Hubungi admin jika kamu perlu pindah perangkat atau memakai browser lain. Simpan kode dan jangan bagikan ke orang lain.</p>
       </section>
       <section className={styles.panel}><h2>Pengembalian dana</h2>
         <p>Pengembalian dana tersedia jika terjadi kesalahan sistem.</p>

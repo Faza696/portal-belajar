@@ -62,7 +62,7 @@ export function accessEmail(site: Site, license: {
   const logo = siteUrl(site, '/admin-assets/icon-192.png');
   login.searchParams.set('email', license.email);
   const instructions = 'Buka halaman masuk, lalu masukkan email pembelian dan kode akses di atas.';
-  const devices = 'Kode berlaku untuk satu perangkat. Hubungi admin jika kamu perlu pindah perangkat. Mohon jangan bagikan kode ini.';
+  const devices = 'Kode berlaku untuk dua perangkat. Hubungi admin jika kamu perlu pindah perangkat. Mohon jangan bagikan kode ini.';
   const whatsapp = process.env.OWNER_WHATSAPP?.trim();
   const contact = whatsapp && /^628[0-9]{7,13}$/.test(whatsapp)
     ? 'https://wa.me/' + whatsapp

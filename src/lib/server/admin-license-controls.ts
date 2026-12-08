@@ -7,7 +7,7 @@ import { body, HttpError, json, route, sameOrigin } from './http';
 const changes = {
   status: z.object({ status: z.enum(['active', 'revoked']) }),
   update: z.object({
-    maxDevices: z.literal(1).optional(),
+    maxDevices: z.literal(2).optional(),
     expiresAt: z.iso.datetime().nullable(),
   }).transform(({ expiresAt }) => ({ expires_at: expiresAt })),
 };

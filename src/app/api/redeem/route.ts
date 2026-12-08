@@ -26,7 +26,7 @@ export const POST = route(async (request) => {
       throw new HttpError(401, 'Email atau kode akses tidak berlaku.');
     }
     if (error instanceof DbError && error.message === 'device_limit') {
-      throw new HttpError(409, 'Kode ini sudah terdaftar di satu perangkat. Hubungi admin jika kamu perlu pindah perangkat.');
+      throw new HttpError(409, 'Kode ini sudah terdaftar di dua perangkat. Hubungi admin jika kamu perlu pindah perangkat.');
     }
     throw error;
   }
