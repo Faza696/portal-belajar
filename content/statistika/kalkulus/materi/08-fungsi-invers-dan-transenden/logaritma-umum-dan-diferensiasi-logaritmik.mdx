@@ -15,104 +15,165 @@ estimasi_menit: 55
 
 ## Tujuan belajar
 
-Setelah halaman ini kamu bisa:
+Halaman ini melatih satu refleks yang sangat sering menentukan nilai UAS: melihat **di mana variabel $x$ bersembunyi** sebelum tangan mulai menurunkan.
 
-- Menerjemahkan $a^x = e^{x\ln a}$ dan $\log_a x = \frac{\ln x}{\ln a}$ ke basis natural, lalu menurunkan serta mengintegralkan $a^{g(x)}$ dengan wajib menyertakan faktor $\ln a$.
-- Membedakan dengan cepat kapan memakai aturan pangkat, aturan eksponensial basis umum, atau diferensiasi logaritmik.
-- Menggunakan **diferensiasi logaritmik** untuk menurunkan fungsi berbentuk $u(x)^{v(x)}$ (seperti $x^{\sin x}$) maupun perkalian-pembagian banyak faktor.
-- Menyelesaikan limit bentuk tak tentu eksponensial $1^{\infty}$, $0^0$, dan $\infty^0$ lewat jembatan $\ln$.
+Setelah selesai, kamu bisa membedakan $(3x)^4$ dari $4^{3x}$ dalam dua detik. Kamu juga bisa menurunkan $a^{g(x)}$ dan $\log_a x$ tanpa kehilangan faktor $\ln a$.
+
+Terakhir, kamu bisa memakai diferensiasi logaritmik untuk bentuk $u(x)^{v(x)}$ dan hasil kali-bagi banyak faktor. Teknik yang sama membuka limit $1^{\infty}$, $0^0$, dan $\infty^0$.
 
 ## Prasyarat
 
-Bekal utama subbab ini adalah Subbab 8.3 (pasangan $\ln$/$e^x$ dan limit bentuk $e$) serta turunan implisit dari Bab 4.3 untuk langkah $\frac{y'}{y}$ pada diferensiasi logaritmik.
+Bekal pertama adalah pasangan $\ln x$ dan $e^x$ dari subbab sebelumnya. Kamu perlu ingat $(\ln|u|)' = u'/u$ dan $(e^u)' = e^u u'$.
+
+Bekal kedua adalah aturan rantai dan turunan implisit dari Bab 4. Nanti turunan $\ln|y|$ akan menghasilkan $y'/y$, dan bentuk itu bukan kesalahan ketik.
+
+Bekal ketiga cuma aljabar logaritma sekolah: $\ln(AB) = \ln A + \ln B$, $\ln(A/B) = \ln A - \ln B$, dan $\ln(A^r) = r\ln A$. Tiga sifat itu adalah mesin utama halaman ini.
 
 ## Gambaran dan intuisi
 
-> **Fokus Kisi-Kisi UAS 2026.** Soal #3c Halaman 3 Latihan Resmi Dosen meminta turunan $4^{3x} + (3x)^4$ dalam satu napas, persis untuk menguji apakah kamu bisa membedakan variabel di pangkat dari variabel di bawah. Kunci pembedanya adalah faktor $\ln 4$ yang hanya muncul pada suku pertama.
+> **Fokus Kisi-Kisi UAS 2026.** Soal #3c Halaman 3 Latihan Resmi Dosen meminta turunan $4^{3x} + (3x)^4$ dalam satu soal. Dua suku itu sengaja dibuat mirip supaya penguji tahu apakah kamu membaca posisi variabelnya.
 
-Di UAS, subbab ini adalah sarang soal turunan campuran dan jebakan bentuk pangkat: mulai dari $a^{g(x)}$ (seperti $5^{2x}$ atau $\pi^{\tan 2x}$), fungsi $u(x)^{v(x)}$ (seperti $x^{\sin x}$), perkalian-pembagian banyak faktor, hingga limit $1^{\infty}$, $0^0$, dan $\infty^0$. Tujuan utamamu adalah tiga refleks cepat: **sertakan faktor $\ln a$ untuk basis konstan $a$**, **pakai diferensiasi logaritmik untuk basis-pangkat peubah atau faktor bertumpuk**, dan **pakai jembatan $\ln$ untuk semua limit pangkat tak tentu**.
+Coba tatap dua bentuk ini pelan-pelan: $(3x)^4$ dan $4^{3x}$. Angka 3, angka 4, dan huruf $x$ sama persis, tetapi pekerjaannya berlawanan.
 
-Untuk $x^x$, aturan pangkat ($n x^{n-1}$) gugur karena pangkatnya ikut bergerak. Aturan eksponensial ($a^x \ln a$) juga gagal karena basisnya bukan konstanta.
+Pada $(3x)^4$, variabel duduk **di bawah** sebagai alas. Pangkat 4 diam saja seperti label tetap, jadi aturan pangkat yang bekerja.
 
-Untungnya kita tidak butuh teori baru. Basis umum $a^x$ cukup diterjemahkan ke $e^{x \ln a}$, sedangkan $u(x)^{v(x)}$ cukup ditaklukkan dengan mengambil $\ln$ di kedua ruas sebelum menurunkan.
+Pada $4^{3x}$, variabel naik **ke pangkat**. Alas 4 diam saja, sedangkan pangkatnya bergerak, jadi aturan eksponensial yang bekerja.
 
-<BahasaGampang judul="Basis umum itu ganti mata uang, diferensiasi logaritmik itu melucuti pangkat">
+<BahasaGampang judul="Tanya dulu: yang bergerak alasnya atau pangkatnya?">
 
-Mengubah $5^{2x}$ menjadi $e^{2x \ln 5}$ ibarat menukar mata uang asing ke Rupiah supaya bisa diproses di satu kasir yang sama. Faktor $\ln a$ yang muncul di turunan maupun integral hanyalah "kurs konversi" antarbasis — saat basisnya $e$, kursnya $\ln e = 1$ sehingga tidak terasa.
+Bayangkan sebuah lift. Pada $(3x)^4$, lantai tujuannya tetap lantai 4, tetapi orang yang naik berubah-ubah mengikuti $x$.
 
-Sementara itu, diferensiasi logaritmik untuk $y = x^{\sin x}$ bekerja seperti membuka kardus bertingkat: ambil $\ln$ di kedua ruas agar pangkat $\sin x$ jatuh ke bawah menjadi perkalian biasa ($\ln y = \sin x \cdot \ln x$). Setelah diturunkan secara implisit menjadi $y'/y$, kalikan kembali dengan $y$ asalnya!
+Pada $4^{3x}$, orangnya tetap angka 4, tetapi lantai tujuannya bergerak mengikuti $3x$. Menurunkan fungsi berarti menanyakan laju perubahan, jadi jawaban harus mengikuti bagian yang bergerak.
 
-Trik mengambil $\ln$ ini juga penyelamat untuk fungsi perkalian-pembagian banyak faktor seperti pecahan dengan akar dan pangkat tinggi. Logaritma memecah perkalian menjadi penjumlahan dan pembagian menjadi pengurangan, jadi kamu terhindar dari aturan hasil bagi yang panjang dan rawan salah tanda.
+Kalau alas yang bergerak dan pangkatnya tetap, pakai aturan pangkat. Kalau pangkat yang bergerak dan alasnya tetap, salin fungsinya lalu kalikan $\ln(\text{alas})$ dan turunan pangkatnya.
 
 </BahasaGampang>
 
-Hal yang sama berlaku untuk limit bentuk $0^0$ dan $\infty^0$ di soal limit UAS. Begitu kamu melihat limit fungsi berpangkat fungsi, langsung pasang jembatan $\ln L$ supaya pangkatnya turun dan berubah menjadi soal L'Hôpital biasa.
+### Uji angka kecil sebelum rumus umum
+
+Ambil $x = 0$ untuk merasakan bedanya. Nilai $(3x)^4$ di $x = 0$ adalah $0$, sedangkan nilai $4^{3x}$ di $x = 0$ adalah $4^0 = 1$.
+
+Ambil $x = 1$. Nilai $(3x)^4$ menjadi $3^4 = 81$, sedangkan $4^{3x}$ menjadi $4^3 = 64$.
+
+Dua fungsi itu berangkat dari tempat berbeda dan tumbuh dengan cara berbeda. Wajar kalau rumus turunannya juga berbeda total.
+
+Sekarang uji aturan pangkat pada bentuk yang salah. Andaikan $(4^{3x})'$ dipaksa memakai pola $n \cdot (\text{alas})^{n-1}$, hasilnya $3x \cdot 4^{3x-1}$.
+
+Di $x = 0$, hasil paksa itu bernilai $0$. Padahal grafik $4^{3x}$ di $x = 0$ sedang naik curam dari nilai 1 menuju 64 di $x = 1$, jadi kemiringannya tidak mungkin nol.
+
+Kesimpulan kecil ini penting: $3x \cdot 4^{3x-1}$ bukan sekadar kurang faktor. Bentuk itu salah sejak cara berpikirnya.
+
+### Dari mana faktor $\ln a$ datang?
+
+Kita hanya punya satu mesin eksponensial yang sudah dikenal baik, yaitu $e^x$. Basis lain seperti $4^x$, $5^{2x}$, atau $\pi^{\tan 2x}$ perlu diterjemahkan dulu ke mesin itu.
+
+Terjemahannya adalah $a^x = e^{x\ln a}$. Cek dengan angka: $4^1 = e^{\ln 4} = 4$, dan $4^2 = e^{2\ln 4} = (e^{\ln 4})^2 = 16$.
+
+Begitu bentuknya menjadi $e^{\text{sesuatu}}$, aturan rantai menyuruh kita mengalikan dengan turunan pangkatnya. Turunan pangkat $x\ln a$ adalah $\ln a$, dan dari situlah faktor $\ln a$ lahir.
+
+Jadi $\ln a$ bukan tempelan hafalan. Faktor itu adalah turunan dari pangkat setelah basisnya diterjemahkan ke $e$.
+
+### Diferensiasi logaritmik: melucuti pangkat yang bandel
+
+Ada bentuk ketiga yang lebih bandel, misalnya $x^x$ atau $x^{\sin x}$. Alasnya bergerak dan pangkatnya juga bergerak, jadi dua aturan sebelumnya sama-sama tidak berhak dipakai.
+
+Jalan keluarnya adalah mengambil $\ln$ di kedua ruas lebih dulu. Sifat $\ln(A^r) = r\ln A$ menarik pangkat turun menjadi pengali biasa.
+
+Setelah pangkatnya turun, soal berubah menjadi turunan hasil kali yang ramah. Di akhir, hasil $y'/y$ dikalikan kembali dengan $y$ supaya diperoleh $y'$ yang sesungguhnya.
+
+Teknik yang sama menolong hasil kali dan bagi banyak faktor. Logaritma mengubah kali menjadi tambah, bagi menjadi kurang, dan pangkat menjadi pengali.
 
 ## Definisi formal
 
-<Definisi judul="Pangkat dan logaritma basis umum">
+<Definisi judul="Pangkat basis umum dan logaritma basis umum">
 
-Untuk $a > 0$, $a \ne 1$, dan $x$ bilangan real:
-
-$$
-a^x = e^{x \ln a}, \qquad \log_a x = \frac{\ln x}{\ln a} \quad (x > 0).
-$$
-
-Dari definisi lewat basis natural itu, aturan turunan dan integral basis umum menjadi:
+Untuk $a > 0$ dan $a \ne 1$, pangkat basis $a$ didefinisikan lewat basis natural:
 
 $$
-\frac{d}{dx} a^{g(x)} = a^{g(x)} \ln a \cdot g'(x), \qquad \int a^{g(x)} g'(x)\,dx = \frac{a^{g(x)}}{\ln a} + C.
+a^x = e^{x\ln a}.
 $$
 
+Untuk $x > 0$, logaritma basis $a$ didefinisikan lewat perubahan basis:
+
 $$
-\frac{d}{dx} \log_a x = \frac{1}{x \ln a}.
+\log_a x = \frac{\ln x}{\ln a}.
 $$
+
+Syarat $a > 0$ menjaga $a^x$ tetap real untuk semua $x$ real. Syarat $a \ne 1$ menjaga penyebut $\ln a$ tidak nol, karena $\ln 1 = 0$.
 
 </Definisi>
 
-Mengapa faktor $\ln a$ muncul? Karena $a^{g(x)} = e^{g(x)\ln a}$, sehingga aturan rantai mengalikan dengan turunan pangkatnya yaitu $\ln a \cdot g'(x)$.
+Baca definisi pertama sebagai kalimat biasa: "$a^x$ adalah $e$ dipangkatkan $x$ kali $\ln a$". Simbol $\ln a$ di sana adalah bilangan tetap selama $a$ tetap.
 
-Perhatikan perbedaan arahnya: saat **menurunkan** $a^{g(x)}$ (misalnya $5^{2x}$ menjadi $5^{2x}\ln 5 \cdot 2$, atau $\pi^{\tan 2x}$ menjadi $\pi^{\tan 2x} \ln \pi \cdot 2\sec^2 2x$), faktor $\ln a$ **mengali**. Sebaliknya saat **mengintegralkan**, faktor $\ln a$ **membagi** supaya kalau diturunkan balik faktornya saling meniadakan.
+Baca definisi kedua sebagai kalimat biasa juga: "$\log_a x$ adalah $\ln x$ dibagi konstanta $\ln a$". Karena penyebutnya konstanta, turunan $\log_a x$ tinggal turunan $\ln x$ dibagi konstanta yang sama.
+
+Contoh angka: $\log_2 32 = \frac{\ln 32}{\ln 2} = \frac{5\ln 2}{\ln 2} = 5$. Hasilnya cocok dengan fakta $2^5 = 32$.
 
 <KamusSimbol judul="Simbol pada halaman ini">
 
-| Simbol | Arti | Contoh |
+| Simbol | Arti dalam bahasa manusia | Contoh |
 |---|---|---|
-| $a^x = e^{x\ln a}$ | definisi pangkat basis $a$ lewat basis $e$ | $5^{2x} = e^{2x \ln 5}$ |
-| $\log_a x$ | logaritma basis $a$ lewat perubahan basis | $\log_2 32 = \frac{\ln 32}{\ln 2} = 5$ |
-| $y'/y$ | hasil turunan $\ln\lvert y\rvert$ pada diferensiasi logaritmik | untuk $y = x^x$: $y'/y = \ln x + 1$ |
+| $a$ | alas tetap, misalnya 4 atau 5 | $4^{3x}$ |
+| $g(x)$ | pangkat yang bergerak | $g(x) = 3x$, $g'(x) = 3$ |
+| $\ln a$ | faktor kurs dari basis $a$ ke basis $e$ | $\ln 4 \approx 1{,}386$ |
+| $u(x)^{v(x)}$ | alas dan pangkat sama-sama bergerak | $x^{\sin x}$ |
+| $y'/y$ | hasil menurunkan $\ln\lvert y\rvert$ | untuk $y = x^x$: $y'/y = \ln x + 1$ |
 
 </KamusSimbol>
 
 ## Rumus
 
-<Rumus judul="Diferensiasi logaritmik dan jembatan limit pangkat">
-
-**1. Diferensiasi logaritmik** untuk $y = u(x)^{v(x)}$ atau hasil kali-bagi banyak faktor:
-
-1. Ambil $\ln$ kedua ruas: $\ln|y| = v(x) \ln|u(x)|$ (pecah kali jadi tambah, bagi jadi kurang, pangkat jadi pengali).
-2. Turunkan kedua ruas terhadap $x$ secara implisit: ruas kiri menjadi $\frac{y'}{y}$.
-3. Kalikan kedua ruas dengan $y$, lalu ganti $y$ kembali dengan bentuk fungsi asalnya.
-
-**2. Limit bentuk tak tentu eksponensial ($1^{\infty}$, $0^0$, $\infty^0$):**
-
-Misalkan $L = \lim u(x)^{v(x)}$, ambil logaritma natural kedua ruas:
+<Rumus judul="Turunan dan integral basis umum, dibaca pelan-pelan">
 
 $$
-\ln L = \lim \big[v(x) \ln u(x)\big].
+\frac{d}{dx} a^{g(x)} = a^{g(x)} \cdot \ln a \cdot g'(x)
 $$
 
-Ubah perkalian $0 \cdot \infty$ menjadi pecahan $0/0$ atau $\infty/\infty$, hitung limitnya dengan L'Hôpital, lalu eksponensiasikan kembali menjadi $L = e^{\ln L}$.
+Baca rumus itu dalam tiga ketukan: salin $a^{g(x)}$, kalikan $\ln a$, kalikan turunan pangkat $g'(x)$. Tiga ketukan itu tidak boleh ada yang hilang.
+
+$$
+\int a^{g(x)} g'(x)\,dx = \frac{a^{g(x)}}{\ln a} + C
+$$
+
+Pada integral, faktor $\ln a$ berpindah menjadi pembagi. Alasannya akan dicek sebentar lagi dengan menurunkan hasil integralnya.
+
+$$
+\frac{d}{dx} \log_a x = \frac{1}{x\ln a}, \qquad \frac{d}{dx} \log_a g(x) = \frac{g'(x)}{g(x)\ln a}
+$$
+
+Rumus logaritma umum adalah rumus $\ln$ yang dibagi konstanta $\ln a$. Kalau $a = e$, pembaginya $\ln e = 1$ sehingga rumus lama kembali persis.
 
 </Rumus>
 
-Syarat teknis $\ln y$ memang meminta $y > 0$, tetapi bila fungsinya bisa bernilai negatif cukup pakai $\ln|y|$ karena turunan $\ln|y|$ tetap $\frac{y'}{y}$. Pada perkalian-pembagian banyak faktor seperti:
+### Kenapa integral membagi $\ln a$ sedangkan turunan mengali?
 
-$$
-y = \frac{(x + 1)^3 \sqrt{2x - 1}}{(x^2 + 4)^5},
-$$
+Cek dengan menurunkan calon jawaban integral $\frac{a^{g(x)}}{\ln a}$. Turunannya adalah $\frac{a^{g(x)} \ln a \cdot g'(x)}{\ln a}$, dan $\ln a$ di pembilang menghapus $\ln a$ di penyebut.
 
-mengambil $\ln|y|$ langsung mengurainya menjadi $3\ln|x + 1| + \frac{1}{2}\ln|2x - 1| - 5\ln(x^2 + 4)$, yang tinggal diturunkan satu per satu dengan pola $u'/u$.
+Sisa hasil cek adalah $a^{g(x)} g'(x)$, persis integran awalnya. Jadi pembagian oleh $\ln a$ memang disiapkan untuk menghapus pengalian $\ln a$ saat diturunkan balik.
+
+Contoh angka kecil: $\int 5^{2x} \cdot 2\,dx = \frac{5^{2x}}{\ln 5} + C$. Turunan ruas kanan adalah $\frac{5^{2x} \ln 5 \cdot 2}{\ln 5} = 2 \cdot 5^{2x}$, cocok.
+
+### Diferensiasi logaritmik dalam tiga langkah
+
+Langkah pertama: tulis $y$ sama dengan fungsi yang mau diturunkan, lalu ambil $\ln|y|$ di kedua ruas. Pecah ruas kanan memakai sifat kali, bagi, dan pangkat.
+
+Langkah kedua: turunkan kedua ruas terhadap $x$. Ruas kiri menjadi $y'/y$ karena turunan $\ln|y|$ terhadap $x$ adalah $\frac{1}{y} \cdot y'$.
+
+Langkah ketiga: kalikan kedua ruas dengan $y$. Ganti $y$ dengan bentuk fungsi asalnya, karena jawaban akhir tidak boleh menyisakan huruf $y$ yang belum dikenal pembaca.
+
+Contoh bentuk banyak faktor: $y = \frac{(x+1)^3\sqrt{2x-1}}{(x^2+4)^5}$. Mengambil $\ln|y|$ mengubahnya menjadi $3\ln|x+1| + \frac{1}{2}\ln|2x-1| - 5\ln(x^2+4)$.
+
+Setiap suku sesudah itu berbentuk konstanta kali $\ln(\text{isi})$. Turunannya selalu konstanta kali $\frac{\text{turunan isi}}{\text{isi}}$, tanpa aturan hasil bagi yang panjang.
+
+### Jembatan $\ln$ untuk limit pangkat tak tentu
+
+Bentuk $1^{\infty}$, $0^0$, dan $\infty^0$ tidak boleh dijawab dengan menebak. Ketiganya adalah pertarungan antara alas dan pangkat yang bergerak berlawanan arah.
+
+Tulis limitnya sebagai $L = \lim u(x)^{v(x)}$. Ambil $\ln$ di kedua ruas sehingga $\ln L = \lim v(x)\ln u(x)$ dan pangkatnya turun menjadi pengali.
+
+Perkalian itu biasanya berbentuk $0 \cdot \infty$. Ubah menjadi pecahan, selesaikan dengan L'Hôpital, lalu tutup dengan $L = e^{\ln L}$.
+
+
 
 <Gambar
   src="/materi-berbayar/kalkulus/log-umum-basis.png"
@@ -132,17 +193,91 @@ mengambil $\ln|y|$ langsung mengurainya menjadi $3\ln|x + 1| + \frac{1}{2}\ln|2x
 
 ## Prosedur langkah demi langkah
 
-### 1. Radar pemilihan aturan turunan bentuk pangkat
+### Radar tiga pertanyaan sebelum menurunkan bentuk pangkat
 
-1. Cek apakah pangkatnya konstan dan basisnya peubah (misal $x^5$): pakai **aturan pangkat** ($n x^{n-1}$).
-2. Cek apakah basisnya konstan dan pangkatnya peubah (misal $5^{2x}$ atau $\pi^{\tan 2x}$): pakai **aturan eksponensial basis umum** ($a^{g(x)} \ln a \cdot g'(x)$) — jangan lupa $\ln a$!
-3. Cek apakah **kedua-duanya peubah** (misal $x^x$ atau $x^{\sin x}$) atau ada **banyak faktor perkalian/akar/pecahan**: pakai **diferensiasi logaritmik**.
+Pertanyaan pertama: apakah pangkatnya tetap dan alasnya bergerak, seperti $(3x)^4$ atau $x^5$? Kalau ya, pakai aturan pangkat ditambah aturan rantai untuk isi alasnya.
 
-### 2. Refleks UAS: limit bentuk $1^{\infty}$, $0^0$, dan $\infty^0$
+Pertanyaan kedua: apakah alasnya tetap dan pangkatnya bergerak, seperti $4^{3x}$ atau $\pi^{\tan 2x}$? Kalau ya, salin fungsinya, kalikan $\ln(\text{alas})$, lalu kalikan turunan pangkatnya.
 
-1. Identifikasi tipe tak tentunya saat disubstitusi langsung ($1^{\infty}$, $0^0$, atau $\infty^0$ — jangan pernah menebak $0^0 = 1$ atau $1^{\infty} = 1$!).
-2. Tulis $L = \lim u(x)^{v(x)}$, ambil $\ln L = \lim v(x) \ln u(x)$ sehingga pangkat turun menjadi perkalian $0 \cdot \infty$.
-3. Jadikan pecahan $\frac{\ln u(x)}{1/v(x)}$ atau $\frac{v(x)}{1/\ln u(x)}$, selesaikan dengan L'Hôpital, lalu **wajib** tutup dengan $L = e^{\text{hasil limit}}$.
+Pertanyaan ketiga: apakah alas dan pangkat sama-sama bergerak, seperti $x^{\sin x}$? Kalau ya, jangan memaksa dua aturan tadi; ambil $\ln$ kedua ruas dan pakai diferensiasi logaritmik.
+
+| Ciri soal | Jurus | Alasan satu kalimat |
+|---|---|---|
+| $(3x)^4$ | Aturan pangkat + rantai | Variabel di bawah, pangkat 4 tetap |
+| $4^{3x}$ | Salin, kalikan $\ln 4$, kalikan 3 | Variabel di pangkat, alas 4 tetap |
+| $x^{\sin x}$ | Diferensiasi logaritmik | Alas dan pangkat sama-sama bergerak |
+| $\log_a x$ | Ubah ke $\frac{\ln x}{\ln a}$ | Penyebutnya konstanta $\ln a$ |
+| Banyak faktor kali-bagi-akar | Diferensiasi logaritmik | $\ln$ memecah kali dan bagi |
+
+### Contoh berjenjang 1: kontras $4^{3x} + (3x)^4$ (tipe Soal #3c dosen)
+
+**Peta Pikir (bahasa tutor).** Soal ini berisi dua suku yang mirip tetapi berlawanan posisi variabelnya. Suku pertama variabelnya di pangkat, suku kedua variabelnya di bawah.
+
+Karena itu suku pertama memakai jurus eksponensial dan suku kedua memakai jurus pangkat. Turunan jumlah adalah jumlah turunan, jadi kerjakan satu suku sampai tuntas, lalu suku berikutnya.
+
+**Penyelesaian formal siap tulis di kertas ujian.**
+
+Diketahui $f(x) = 4^{3x} + (3x)^4$. Ditanya $f'(x)$.
+
+Penyelesaian: suku pertama berbentuk $a^{g(x)}$ dengan $a = 4$ dan $g(x) = 3x$, sehingga $g'(x) = 3$. Berdasarkan rumus turunan eksponensial basis umum, turunan suku pertama adalah $4^{3x} \cdot \ln 4 \cdot 3 = 3(\ln 4)\,4^{3x}$.
+
+Suku kedua berbentuk pangkat tetap 4 dengan alas $3x$. Berdasarkan aturan pangkat dan aturan rantai, turunannya adalah $4(3x)^3 \cdot 3$.
+
+Sederhanakan suku kedua baris demi baris: $(3x)^3 = 27x^3$, lalu $4 \cdot 27x^3 = 108x^3$, lalu $108x^3 \cdot 3 = 324x^3$. Jadi $f'(x) = 3(\ln 4)\,4^{3x} + 324x^3$.
+
+Cek jebakan: faktor $\ln 4$ hanya menempel pada suku pertama. Faktor rantai 3 muncul di kedua suku, tetapi alasannya berbeda: di suku pertama dari turunan pangkat $3x$, di suku kedua dari turunan isi alas $3x$.
+
+### Contoh berjenjang 2: rantai tiga lapis $\sin^2(x^3)$
+
+**Peta Pikir (bahasa tutor).** Bentuk $\sin^2(x^3)$ adalah singkatan dari $(\sin(x^3))^2$. Ada tiga lapis: kuadrat di luar, sinus di tengah, dan $x^3$ di dalam.
+
+Aturan rantai menyuruh kita mengupas dari lapis terluar ke dalam. Setiap kupasan menyumbang satu faktor turunan, dan semua faktor itu dikalikan.
+
+**Penyelesaian formal siap tulis di kertas ujian.**
+
+Diketahui $f(x) = \sin^2(x^3)$. Ditanya $f'(x)$.
+
+Penyelesaian: misalkan $u = \sin(x^3)$, sehingga $f(x) = u^2$ dan turunan lapis luar adalah $2u = 2\sin(x^3)$. Turunan lapis tengah $\sin(x^3)$ adalah $\cos(x^3)$ dikali turunan lapis dalam $3x^2$.
+
+Kalikan ketiga faktor itu: $f'(x) = 2\sin(x^3) \cdot \cos(x^3) \cdot 3x^2$. Susun ulang konstantanya menjadi $f'(x) = 6x^2\sin(x^3)\cos(x^3)$.
+
+Bentuk itu boleh dipadatkan memakai identitas $\sin(2\theta) = 2\sin\theta\cos\theta$ dengan $\theta = x^3$. Hasil padatnya adalah $f'(x) = 3x^2\sin(2x^3)$, dan kedua bentuk sama persis.
+
+Cek jebakan: pangkat 2 pada $\sin^2$ adalah pangkat tetap, jadi lapis luar memakai aturan pangkat. Jangan menulis $\ln(\sin)$ di sini, karena variabelnya tidak berada di pangkat.
+
+### Contoh berjenjang 3: integral basis umum
+
+**Peta Pikir (bahasa tutor).** Integral $\int 5^{2x}\,dx$ belum punya faktor turunan pangkat 2 di depannya. Kita boleh meminjam faktor 2 asalkan membayarnya dengan $\frac{1}{2}$ di luar integral.
+
+Sesudah faktor pinjamannya pas, rumus integral basis umum membagi dengan $\ln 5$. Dua pembagi itu, yaitu 2 dan $\ln 5$, sama-sama wajib ditulis.
+
+**Penyelesaian formal siap tulis di kertas ujian.**
+
+Diketahui integral $\int 5^{2x}\,dx$. Ditanya antiturunannya.
+
+Penyelesaian: misalkan $u = 2x$, sehingga $du = 2\,dx$ dan $dx = \frac{du}{2}$. Substitusi menghasilkan $\int 5^{2x}\,dx = \frac{1}{2}\int 5^u\,du$.
+
+Berdasarkan rumus integral eksponensial basis umum, $\int 5^u\,du = \frac{5^u}{\ln 5} + C$. Jadi $\int 5^{2x}\,dx = \frac{5^{2x}}{2\ln 5} + C$.
+
+Cek dengan menurunkan jawaban: turunan $\frac{5^{2x}}{2\ln 5}$ adalah $\frac{5^{2x} \ln 5 \cdot 2}{2\ln 5} = 5^{2x}$. Hasil cek cocok dengan integran awal.
+
+### Dialog Sokrates: "Tunggu Dulu, Kok Bisa Gitu?"
+
+**Pertanyaan 1: "Kenapa $(4^{3x})'$ bukan $3x \cdot 4^{3x-1}$?"** Karena pola $n \cdot (\text{alas})^{n-1}$ hanya sah kalau $n$ tetap dan alasnya yang bergerak. Pada $4^{3x}$, pangkat $3x$ justru yang bergerak, jadi pola itu memakai syarat yang terbalik.
+
+Bukti angkanya sudah kita lihat di $x = 0$: pola yang salah memberi kemiringan 0. Grafik $4^{3x}$ di titik itu sedang naik, jadi pola tersebut gugur oleh grafiknya sendiri.
+
+**Pertanyaan 2: "Kalau alasnya $e$, kenapa faktor $\ln$ tidak pernah terlihat?"** Karena faktornya tetap ada, hanya nilainya $\ln e = 1$. Mengalikan dengan 1 tidak mengubah apa pun, jadi faktor itu tidak perlu ditulis.
+
+Artinya rumus $e^{g(x)}$ bukan rumus terpisah. Rumus itu adalah kasus khusus rumus basis umum saat $a = e$.
+
+**Pertanyaan 3: "Kenapa diferensiasi logaritmik harus dikalikan $y$ lagi di akhir?"** Karena yang diperoleh di tengah jalan adalah $y'/y$, bukan $y'$. Membaca $y'/y$ sebagai jawaban sama seperti membaca harga per kilo sebagai total belanjaan.
+
+Mengalikan kedua ruas dengan $y$ mengubah $y'/y$ menjadi $y'$. Langkah terakhir itu bukan hiasan, melainkan langkah yang mengembalikan soal ke pertanyaan awalnya.
+
+**Pertanyaan 4: "Kenapa $\ln|y|$ memakai tanda mutlak?"** Karena $\ln$ hanya menerima masukan positif, sedangkan $y$ bisa bernilai negatif pada sebagian selang. Tanda mutlak membuat masukannya positif tanpa mengubah rumus turunannya, sebab $(\ln|y|)' = y'/y$ tetap berlaku.
+
+Kalau fungsi pada soal memang selalu positif, tanda mutlak boleh dilepas. Syarat positifnya harus disebutkan, bukan dianggap otomatis.
 
 ## Contoh soal
 
@@ -308,42 +443,30 @@ $$
 
 </Contoh>
 
-### Peta Keputusan: Lihat Ciri Soal, Pilih Jurus
-
-| Ciri soal | Jurus | Alasan satu kalimat |
-|---|---|---|
-| $(3x)^4$ | Aturan pangkat + rantai | Variabel di bawah, pangkat 4 konstan |
-| $4^{3x}$ | $a^{g(x)}$: salin, kalikan $\ln a$, kalikan $g'(x)$ | Variabel di pangkat, alas 4 konstan |
-| $x^{\sin x}$ | Diferensiasi logaritmik | Alas dan pangkat sama-sama peubah |
-| $\log_a x$ | Ubah ke $\frac{\ln x}{\ln a}$ | Satu kasir bersama bernama $\ln$ |
-
-**Contoh kontras tanpa langkah loncat.** Turunan $(3x)^4$ adalah $4(3x)^3 \cdot 3 = 4 \cdot 27x^3 \cdot 3 = 324x^3$. Turunan $4^{3x}$ adalah $4^{3x} \cdot \ln 4 \cdot 3 = 3(\ln 4)\,4^{3x}$. Jumlah keduanya memberi $(4^{3x} + (3x)^4)' = 3(\ln 4)\,4^{3x} + 324x^3$.
-
-**Jebakan SALAH vs BENAR 1.** SALAH: $(4^{3x})' = 3x \cdot 4^{3x-1}$ karena pangkat diperlakukan seperti variabel di bawah. BENAR: $(4^{3x})' = 3(\ln 4)\,4^{3x}$ karena alas konstan selalu memunculkan faktor $\ln(\text{alas})$.
-
-**Jebakan SALAH vs BENAR 2.** SALAH: $((3x)^4)' = 4(3x)^3$ karena faktor rantai 3 dari isi kurung hilang. BENAR: $((3x)^4)' = 4(3x)^3 \cdot 3 = 324x^3$.
-
 ## Kesalahan umum
 
 <KesalahanUmum>
 
-- **Menurunkan $x^x$ atau $x^{\sin x}$ dengan aturan pangkat atau eksponensial.** Keduanya salah karena mengandaikan salah satu komponen konstan; bentuk peubah berpangkat peubah wajib memakai diferensiasi logaritmik.
-- **Berhenti di $\frac{y'}{y}$ tanpa mengalikan kembali dengan $y$.** Hasil turunan logaritmik baru separuh jalan; jawaban akhir $y'$ wajib dikalikan dengan fungsi asalnya.
-- **Lupa faktor $\ln a$ pada basis konstan selain $e$.** Turunan $5^{2x}$ adalah $5^{2x} \cdot \ln 5 \cdot 2$ (bukan $2 \cdot 5^{2x}$), dan integralnya dibagi $\ln 5$.
-- **Menjawab $0^0 = 1$ atau $\infty^0 = 1$ pada soal limit.** Keduanya adalah bentuk tak tentu dan wajib diselesaikan lewat jembatan $\ln L$ serta L'Hôpital.
+- **Memakai aturan pangkat pada variabel di pangkat.** Bentuk $(4^{3x})' = 3x \cdot 4^{3x-1}$ salah total; jawaban benarnya $3(\ln 4)\,4^{3x}$.
+- **Lupa faktor $\ln a$ pada basis selain $e$.** Turunan $5^{2x}$ adalah $5^{2x} \ln 5 \cdot 2$, dan integralnya dibagi $\ln 5$.
+- **Lupa faktor rantai isi alas.** Turunan $(3x)^4$ adalah $4(3x)^3 \cdot 3 = 324x^3$, bukan $4(3x)^3$ saja.
+- **Berhenti di $y'/y$ pada diferensiasi logaritmik.** Jawaban akhir wajib dikalikan kembali dengan $y$ asal.
+- **Menjawab $1^{\infty} = 1$, $0^0 = 1$, atau $\infty^0 = 1$.** Ketiganya bentuk tak tentu dan wajib melewati jembatan $\ln L$ lalu eksponensiasi balik.
 
 </KesalahanUmum>
 
 ## Ringkasan
 
-- **Basis umum lewat basis natural:** $a^x = e^{x \ln a}$ dan $\log_a x = \frac{\ln x}{\ln a}$, sehingga $\ln a$ hadir sebagai faktor kurs konversi antarbasis.
-- **Turunan vs integral $a^{g(x)}$:** $\frac{d}{dx} a^{g(x)} = a^{g(x)} \ln a \cdot g'(x)$ ($\ln a$ mengali), sedangkan $\int a^{g(x)} g'(x)\,dx = \frac{a^{g(x)}}{\ln a} + C$ ($\ln a$ membagi).
-- **Diferensiasi logaritmik:** dipakai untuk $u(x)^{v(x)}$ atau perkalian-pembagian banyak faktor dengan cara mengambil $\ln|y|$, menurunkan implisit menjadi $y'/y$, lalu mengalikan kembali dengan $y$.
-- **Limit bentuk $1^{\infty}$, $0^0$, $\infty^0$:** misalkan $L$, ambil $\ln L$ untuk menurunkan pangkat, ubah jadi $0/0$ atau $\infty/\infty$, pakai L'Hôpital, lalu eksponensiasikan kembali $L = e^{\ln L}$.
-- **Penutup Bab 8 menanti:** di subbab berikutnya kita membangun $\sin^{-1} x$, $\cos^{-1} x$, dan $\tan^{-1} x$ beserta integral invers trigonometri.
+Satu pertanyaan mengendalikan seluruh halaman ini: bagian mana yang bergerak, alasnya atau pangkatnya? Jawaban pertanyaan itu memilih jurusnya sebelum hitungan dimulai.
+
+Kalau alas bergerak dan pangkat tetap, pakai aturan pangkat plus rantai. Kalau pangkat bergerak dan alas tetap, salin fungsi, kalikan $\ln(\text{alas})$, lalu kalikan turunan pangkatnya.
+
+Kalau keduanya bergerak, ambil $\ln$ kedua ruas, turunkan menjadi $y'/y$, lalu kalikan kembali dengan $y$. Kalau bentuknya limit pangkat tak tentu, ambil $\ln L$, selesaikan limit hasil kalinya, lalu tutup dengan $L = e^{\ln L}$.
+
+Rumus pegangannya: $a^x = e^{x\ln a}$, $\log_a x = \frac{\ln x}{\ln a}$, dan $(a^{g(x)})' = a^{g(x)} \ln a \cdot g'(x)$. Integral pasangannya membagi dengan $\ln a$ supaya turunan baliknya bersih.
 
 ## Latihan soal
 
-Kerjakan soal-soal berikut dari bank soal subbab ini. Sebelum menghitung turunan apa pun, sebutkan dulu apakah basisnya konstan, pangkatnya konstan, atau keduanya peubah.
+Kerjakan soal-soal berikut dari bank soal subbab ini. Sebelum menghitung, sebutkan dengan suara pelan posisi variabelnya: di bawah, di pangkat, atau di dua-duanya.
 
 <Latihan bab="08-fungsi-invers-dan-transenden" subbab="logaritma-umum-dan-diferensiasi-logaritmik" />
