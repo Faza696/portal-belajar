@@ -13,7 +13,7 @@
   color: var(--ink);
 }
 
-.dark {
+.dark .reader-layout {
   color-scheme: dark;
 }
 
@@ -1164,4 +1164,24 @@
     padding: 0;
     background: transparent;
   }
+}
+
+/* =========================================================
+   Wave 5 audit: isolasi & anti-overflow 360px
+   ========================================================= */
+
+/* Rumus inline sangat panjang (pecahan parsial di tengah kalimat)
+   scroll di tempatnya sendiri, tidak mendorong lebar halaman */
+.reader-body :where(p, li, td, th) > .katex {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  scrollbar-width: thin;
+}
+
+.reader-body :where(.katex-display) {
+  min-width: 0;
+  box-sizing: border-box;
 }
