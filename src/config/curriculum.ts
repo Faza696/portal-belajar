@@ -157,6 +157,34 @@ export const CHAPTERS: Readonly<Record<string, readonly ChapterMeta[]>> = {
       uasTopics: 'Simulasi UAS (15 Soal Resmi Dosen Halaman 1+2+3): limit trigonometri, aturan rantai, gerak partikel, kecekungan, antiturunan, TDK I & II, substitusi, sifat simetri, TNR integral, pecahan parsial, turunan transenden, dan volume benda putar.',
     },
   ],
+  'bahasa-indonesia': [
+    { slug: '01-identitas-dan-ejaan', number: 1, title: 'Identitas Bahasa & EYD V', ujian: 'pra-uts' },
+    { slug: '02-diksi-dan-kalimat-efektif', number: 2, title: 'Diksi, Istilah, & Kalimat Efektif', ujian: 'pra-uts' },
+    { slug: '03-pengembangan-paragraf', number: 3, title: 'Pengembangan Paragraf', ujian: 'uas', uasTopics: 'Gagasan utama, kalimat topik, kesatuan, kohesi, dan koherensi paragraf.' },
+    { slug: '04-karya-tulis-ilmiah', number: 4, title: 'Karya Tulis Ilmiah', ujian: 'uas', uasTopics: 'Hakikat KTI, abstrak, pendahuluan, tinjauan pustaka, dan metode penelitian.' },
+    { slug: '05-etika-akademik-dan-publikasi', number: 5, title: 'Etika Akademik & Publikasi', ujian: 'uas', uasTopics: 'Plagiarisme, teknik parafrase, sitasi, jurnal bereputasi, dan korespondensi akademik.' },
+  ],
+  pancasila: [
+    { slug: '01-pengantar-sejarah-dan-kearifan-lokal', number: 1, title: 'Pengantar, Sejarah, & Kearifan Lokal', ujian: 'pra-uts' },
+    { slug: '02-dasar-negara-ideologi-dan-filsafat', number: 2, title: 'Dasar Negara, Ideologi, & Filsafat', ujian: 'pra-uts' },
+    { slug: '03-nilai-ketuhanan-kemanusiaan-dan-persatuan', number: 3, title: 'Ketuhanan, Kemanusiaan, & Integrasi', ujian: 'pra-uts' },
+    { slug: '04-etika-demokrasi-dan-keadilan-sosial', number: 4, title: 'Etika, Demokrasi, & Keadilan Sosial', ujian: 'uas', uasTopics: 'Sistem etika Pancasila, demokrasi permusyawaratan, dan penguasaan negara Pasal 33 UUD 1945.' },
+    { slug: '05-pengembangan-ilmu-dan-antikorupsi', number: 5, title: 'Pengembangan Ilmu & Antikorupsi', ujian: 'uas', uasTopics: 'Pancasila sebagai dasar etika IPTEK, sumber historis, dan pencegahan konflik kepentingan.' },
+  ],
+  ppkn: [
+    { slug: '01-identitas-dan-integrasi-nasional', number: 1, title: 'Identitas & Integrasi Nasional', ujian: 'pra-uts' },
+    { slug: '02-konstitusi-hak-kewajiban-dan-sjsn', number: 2, title: 'Konstitusi, Hak-Kewajiban, & SJSN', ujian: 'pra-uts' },
+    { slug: '03-demokrasi-dan-negara-hukum', number: 3, title: 'Demokrasi Pancasila & Negara Hukum', ujian: 'uas', uasTopics: 'Demokrasi substantif, budaya demokrasi, unsur penegakan hukum, dan sektor pembangunan hukum.' },
+    { slug: '04-wawasan-nusantara-dan-ketahanan-nasional', number: 4, title: 'Wawasan Nusantara & Ketahanan Nasional', ujian: 'uas', uasTopics: 'Deklarasi Djuanda 1957, UNCLOS 1982, Astagatra, TAHG nonmiliter, dan bela negara.' },
+    { slug: '05-partisipasi-pemuda-dan-ketahanan-kampus', number: 5, title: 'Partisipasi Pemuda & Pencegahan Narkoba', ujian: 'uas', uasTopics: 'Partisipasi bermakna pemuda, Tangga Hart, dan desain program pencegahan berbasis bukti.' },
+  ],
+  agama: [
+    { slug: '01-konsep-ketuhanan-dan-manusia', number: 1, title: 'Konsep Ketuhanan, Manusia, & Alam', ujian: 'pra-uts' },
+    { slug: '02-iman-islam-ihsan-dan-sumber-ajaran', number: 2, title: 'Iman, Islam, Ihsan & Sumber Hukum', ujian: 'pra-uts' },
+    { slug: '03-ibadah-mahdhah-dan-istiqamah', number: 3, title: 'Ibadah Mahdhah & Istiqamah', ujian: 'uas', uasTopics: 'Prinsip ibadah mahdhah vs ghairu mahdhah serta strategi menjaga istiqamah.' },
+    { slug: '04-peran-masjid-dan-islam-di-indonesia', number: 4, title: 'Peran Masjid & Islam di Indonesia', ujian: 'uas', uasTopics: 'Fungsi historis-kontemporer masjid serta moderasi dan akulturasi Islam di Nusantara.' },
+    { slug: '05-islam-dan-isu-kontemporer', number: 5, title: 'Islam & Isu Kontemporer', ujian: 'uas', uasTopics: 'Integrasi nilai Islam dengan ilmu, etika sosial, dan tantangan peradaban modern.' },
+  ],
 };
 
 export function humanizeChapterSlug(chapterSlug: string): string {

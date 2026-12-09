@@ -3,6 +3,15 @@ import { basename, join, relative, sep } from 'node:path';
 import { parse } from 'yaml';
 import { checkImages, checkResult, checkText, filesUnder, lineAt, maskCode, mode, report, root, selectedLessons } from './validation.mjs';
 
+const sectionsUmum = [
+  /^(?:tujuan(?: pembelajaran)?|tujuan belajar)$/,
+  /^(?:gambaran singkat|gambaran|intuisi|gambaran dan intuisi)$/,
+  /^(?:konsep dan kaidah inti|konsep inti|kaidah inti|definisi(?: formal)?)$/,
+  /^(?:bedah kasus|contoh(?: soal)?)$/,
+  /^(?:jebakan umum|kesalahan umum)$/,
+  /^ringkasan$/,
+  /^latihan(?: soal)?$/,
+];
 const sections = [
   /^(?:tujuan(?: pembelajaran)?|tujuan belajar)$/,
   /^prasyarat$/,
@@ -76,19 +85,25 @@ function checkLesson(file) {
     line: offset + lineAt(body, heading.index),
     body: body.slice(heading.index + heading[0].length, headings[index + 1]?.index),
   }));
-  const indices = parts.map(({ name }) => sections.findIndex((pattern) => pattern.test(name)));
-  if (indices.length !== sections.length || indices.some((index, position) => index !== position)) {
-    report(file, parts[0]?.line ?? offset + 1, 'Sepuluh heading ## wajib ada dan berurutan sesuai docs/04.');
+  const profile = site === 'umum' ? sectionsUmum : sections;
+  const indices = parts.map(({ name }) => profile.findIndex((pattern) => pattern.test(name)));
+  if (indices.length !== profile.length || indices.some((index, position) => index !== position)) {
+    report(file, parts[0]?.line ?? offset + 1, site === 'umum'
+      ? 'Tujuh heading ## Ruang Umum wajib ada dan berurutan.'
+      : 'Sepuluh heading ## wajib ada dan berurutan sesuai docs/04.');
     return;
   }
   for (const part of parts) if (!part.body.trim()) report(file, part.line, `Bagian ${part.name} kosong.`);
-  for (const [index, pattern] of [[3, /<Definisi\b/], [4, /<(?:Teorema|Rumus)\b/], [7, /<KesalahanUmum\b/]]) {
+  const required = site === 'umum'
+    ? [[2, /<Definisi\b/], [4, /<KesalahanUmum\b/]]
+    : [[3, /<Definisi\b/], [4, /<(?:Teorema|Rumus)\b/], [7, /<KesalahanUmum\b/]];
+  for (const [index, pattern] of required) {
     if (!pattern.test(parts[index].body)) report(file, parts[index].line, `Komponen wajib untuk bagian ${parts[index].name} belum ada.`);
   }
 
   const context = { site, matkul, bab, subbab, file };
-  checkExamples(parts[6], context);
-  checkPractice(parts[9], context);
+  checkExamples(parts[site === 'umum' ? 3 : 6], context);
+  checkPractice(parts[site === 'umum' ? 6 : 9], context);
 }
 
 function prop(tag, name) {
@@ -108,8 +123,11 @@ function checkExamples(part, context) {
       continue;
     }
     const solution = part.body.slice(example.index + example[0].length, close.index);
-    if (!/\bdiketahui\b/i.test(solution) || !/\bditanya\b/i.test(solution) ||
-        !/\b(?:jawab|langkah\s+1)\b/i.test(solution)) {
+    const umum = context.site === 'umum';
+    const okA = umum ? /\b(?:diketahui|kasus)\b/i.test(solution) : /\bdiketahui\b/i.test(solution);
+    const okB = umum ? /\b(?:ditanya|pertanyaan)\b/i.test(solution) : /\bditanya\b/i.test(solution);
+    const okC = umum ? /\b(?:jawab|analisis|langkah\s+1)\b/i.test(solution) : /\b(?:jawab|langkah\s+1)\b/i.test(solution);
+    if (!okA || !okB || !okC) {
       report(context.file, line, 'Pembahasan Contoh harus mencakup Diketahui, Ditanya, serta Jawab atau Langkah 1.');
     }
     index++;

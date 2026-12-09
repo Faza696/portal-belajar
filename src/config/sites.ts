@@ -26,8 +26,8 @@ export const SITES = {
   },
   umum: {
     name: 'Ruang Umum', productSlug: 'paket-umum', codePrefix: 'UM', price: 5000,
-    qrisImage: '/qris/qris-umum.png',
-    qrisRecipient: '',
+    qrisImage: '/qris/qris-statistika.png',
+    qrisRecipient: 'Vandy Creative Creator',
     courses: [
       {
         slug: 'agama',

@@ -96,7 +96,7 @@ function validateBank(file: string) {
     const { id, subbab, hasil, hitungan } = question;
     const idLine = line(index, 'id');
     const [prefix, chapterNumber, subbabNumber] = id.split('-');
-    const prefixes: Readonly<Record<string, string>> = { 'aljabar-linier': 'al', kalkulus: 'kal', msp: 'msp' };
+    const prefixes: Readonly<Record<string, string>> = { 'aljabar-linier': 'al', kalkulus: 'kal', msp: 'msp', 'bahasa-indonesia': 'bi', pancasila: 'pan', ppkn: 'pkn', agama: 'pai' };
     const expectedPrefix = prefixes[matkul];
     if (expectedPrefix && prefix !== expectedPrefix) report(file, idLine, `Awalan ID untuk ${matkul} harus ${expectedPrefix}.`);
     if (chapterNumber !== bab.slice(0, 2)) report(file, idLine, 'Nomor bab di ID berbeda dari bank soal.');
