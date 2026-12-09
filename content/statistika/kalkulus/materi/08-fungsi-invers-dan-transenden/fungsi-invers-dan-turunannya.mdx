@@ -18,46 +18,130 @@ Setelah halaman ini kamu bisa:
 
 - Menentukan apakah suatu fungsi punya invers lewat uji garis horizontal dan konsep satu-satu, serta membatasi domain jika perlu.
 - Mencari rumus $f^{-1}(x)$ dengan menukar peran $x$ dan $y$ lalu memeriksa hasilnya lewat komposisi.
-- Menghitung $(f^{-1})'(b) = \frac{1}{f'(a)}$ lewat teorema turunan invers **tanpa** mencari rumus $f^{-1}(x)$ terlebih dahulu.
+- Menghitung $(f^{-1})'(b)$ lewat teorema turunan invers **tanpa** mencari rumus $f^{-1}(x)$ terlebih dahulu.
 - Menjelaskan secara geometris mengapa kemiringan $f$ dan $f^{-1}$ di titik cermin saling berkebalikan.
+- Membedakan tiga hal yang sering tertukar: $f^{-1}(x)$, $\frac{1}{f(x)}$, dan titik evaluasi $a$ versus $b$ pada turunan invers.
 
 ## Prasyarat
 
 Bekal utama subbab ini adalah Bab 2 (fungsi, domain, range) dan Bab 4 (turunan dan aturan rantai). Subbab ini membuka seluruh Bab 8 karena $\ln x$, $e^x$, dan invers trigonometri semuanya dibangun sebagai fungsi invers.
 
+Kamu juga perlu ingat arti kemiringan garis singgung sebagai laju perubahan sesaat. Turunan $f'(a)$ menjawab pertanyaan: kalau input bergerak sedikit dari $a$, output bergerak berapa kali lebih cepat?
+
 ## Gambaran dan intuisi
 
-> **Catatan prioritas 2026.** Bab ini berstatus pondasi: konsep invers menopang $\ln$/$e^x$ dan invers trigonometri yang wajib UAS, tetapi soal turunan invers murni tidak muncul di 15 soal resmi dosen 08/12/2026. Kuasai idenya, lalu dahulukan bab berlabel `uas`.
+> **Catatan prioritas 2026.** Bab ini berstatus pondasi: konsep invers menopang $\ln$/$e^x$ dan invers trigonometri yang wajib UAS, tetapi soal turunan invers murni tidak muncul di 15 soal resmi dosen 08/12/2026. Kuasai idenya sampai benar-benar nempel, lalu dahulukan bab berlabel `uas`.
 
-Di UAS, topik ini muncul dalam bentuk mencari nilai $(f^{-1})'(b)$ untuk fungsi yang tidak bisa dibalik secara aljabar rapi, misalnya $f(x) = x^3 + 2x$ atau $f(x) = x^5 + x$. Tujuan utamamu cuma dua langkah cepat: tebak titik asal $a$ lewat bilangan bulat kecil ($0, \pm 1, \pm 2$) hingga $f(a) = b$, lalu balik nilai $f'(a)$ — **jangan** membuang waktu mencari rumus eksplisit $f^{-1}(x)$.
+### Mulai dari mesin kecil: $f(x) = 2x + 3$
 
-Bayangkan mesin konverter suhu yang mengubah Celsius menjadi Fahrenheit lewat fungsi $f$. Kalau kamu cuma memegang angka Fahrenheit-nya dan ingin kembali ke Celsius, kamu butuh tombol *undo* yang membalik prosesnya.
+Bayangkan sebuah mesin yang menerima satu angka, mengali angka itu dengan $2$, lalu menambah hasilnya dengan $3$. Mesin tersebut bernama $f$, dan aturan kerjanya ditulis $f(x) = 2x + 3$.
 
-Tombol *undo* itulah fungsi invers $f^{-1}$. Apa pun yang dilakukan $f$, invers membatalkannya dan mengembalikanmu tepat ke angka awal.
+Masukkan angka $2$ ke mesin itu. Langkah pertama menghasilkan $2 \cdot 2 = 4$, lalu langkah kedua menghasilkan $4 + 3 = 7$, jadi $f(2) = 7$.
 
-Syaratnya cuma satu: prosesnya tidak boleh ambigu. Satu output harus berasal dari tepat satu input, alias fungsinya satu-satu dan lolos uji garis horizontal.
+Sekarang balik pertanyaannya. Kamu hanya memegang angka keluaran $7$ dan ingin tahu angka masukan apa yang tadi menghasilkan $7$.
 
-Parabola $y = x^2$ misalnya gagal di uji ini karena $2$ dan $-2$ sama-sama menghasilkan $4$. Solusinya mudah: pangkas domainnya ke satu sisi monoton, misalnya $x \ge 0$, agar inversnya sah terbentuk.
+Untuk menjawab pertanyaan balik itu, urutan kerja mesin harus dibalik satu per satu. Operasi terakhir pada mesin asal adalah tambah $3$, jadi operasi pertama pada mesin balik adalah kurang $3$, sehingga $7 - 3 = 4$.
 
-<BahasaGampang judul="Fungsi invers itu tombol undo dan cermin diagonal">
+Operasi pertama pada mesin asal adalah kali $2$, jadi operasi terakhir pada mesin balik adalah bagi $2$. Hasilnya $4/2 = 2$, dan angka awal berhasil ditemukan kembali.
+
+Mesin balik inilah yang disebut **fungsi invers**, ditulis $f^{-1}$. Untuk contoh kecil ini, $f^{-1}(7) = 2$ karena $f(2) = 7$.
+
+Perhatikan pola umumnya pada tabel berikut. Baris pertama membaca perjalanan berangkat, sedangkan baris kedua membaca perjalanan pulang.
+
+| Perjalanan | Masukan | Keluaran | Bacaan |
+|---|---:|---:|---|
+| Berangkat lewat $f$ | $2$ | $7$ | $f(2) = 7$ |
+| Pulang lewat $f^{-1}$ | $7$ | $2$ | $f^{-1}(7) = 2$ |
+
+Jadi, $f^{-1}$ bukan hiasan pangkat pada nama fungsi. Simbol $f^{-1}$ menamai mesin lain yang tugasnya membatalkan pekerjaan $f$.
+
+Contoh nyatanya dekat sekali dengan kehidupan sehari-hari. Termometer mengubah suhu Celsius menjadi Fahrenheit, lalu kebutuhan membaca angka Fahrenheit sebagai Celsius menuntut proses baliknya.
+
+Contoh lain adalah tarif perjalanan yang mengubah jarak menjadi biaya. Saat kamu memegang total biaya dan ingin menebak jarak tempuhnya, kamu sedang menjalankan fungsi invers di kepala.
+
+### Syarat mesin bisa dibalik: tidak boleh ada tabrakan
+
+Mesin balik hanya bisa bekerja kalau setiap keluaran berasal dari tepat satu masukan. Sifat ini disebut **satu-satu**, atau dalam bahasa Inggris *one-to-one*.
+
+Kenapa syarat itu wajib? Andaikan dua masukan berbeda menghasilkan keluaran yang sama, mesin balik akan bingung memilih masukan mana yang harus dikembalikan.
+
+Ambil mesin $f(x) = x^2$ pada seluruh bilangan real. Masukan $2$ menghasilkan $4$, dan masukan $-2$ juga menghasilkan $4$.
+
+Kalau keluaran $4$ diserahkan ke mesin balik, jawaban yang benar tidak tunggal. Jawabannya bisa $2$ dan bisa juga $-2$, padahal sebuah fungsi hanya boleh memberi satu keluaran untuk satu masukan.
+
+Secara grafik, tabrakan seperti itu terlihat lewat **uji garis horizontal**. Garis horizontal $y = 4$ memotong parabola $y = x^2$ di dua titik, yaitu $(-2, 4)$ dan $(2, 4)$.
+
+Kalau satu garis horizontal saja sudah memotong grafik lebih dari satu kali, fungsi tersebut belum satu-satu. Fungsi seperti itu belum punya invers pada domain penuhnya.
+
+Solusinya bukan memaksa rumus invers tetap ada. Solusinya adalah **membatasi domain** ke satu sisi yang perilakunya monoton, misalnya hanya $x \ge 0$ untuk $x^2$.
+
+Pada domain $x \ge 0$, masukan $2$ adalah satu-satunya masukan yang menghasilkan $4$. Mesin baliknya pun sah dan bernama $f^{-1}(x) = \sqrt{x}$ dengan domain $x \ge 0$.
+
+Kalau domain yang dipilih justru $x \le 0$, mesin baliknya berbeda. Inversnya menjadi $f^{-1}(x) = -\sqrt{x}$, karena masukan asal yang menghasilkan $4$ pada sisi itu adalah $-2$.
+
+Pelajaran pentingnya begini: invers bukan hanya soal rumus. Domain yang dipilih ikut menentukan invers mana yang sedang dibicarakan.
+
+### Cermin terhadap garis $y = x$
+
+Sekarang lihat mesin balik itu dari sisi grafik. Titik $(2, 7)$ terletak pada grafik $f$ karena masukan $2$ menghasilkan keluaran $7$.
+
+Pada grafik $f^{-1}$, peran kedua angka bertukar. Titik pasangannya adalah $(7, 2)$ karena masukan $7$ pada mesin balik menghasilkan keluaran $2$.
+
+Pertukaran koordinat $(a, b) \to (b, a)$ persis sama dengan pencerminan terhadap garis diagonal $y = x$. Karena itu, grafik $f^{-1}$ adalah cermin grafik $f$ terhadap garis $y = x$.
+
+Garis $y = x$ berperan seperti cermin miring $45$ derajat. Titik yang semula jauh ke kanan dan sedikit ke atas akan berpindah menjadi titik yang sedikit ke kanan dan jauh ke atas setelah dicerminkan.
+
+Pasangan $(a, b)$ pada $f$ dan $(b, a)$ pada $f^{-1}$ kita sebut **titik cermin**. Istilah ini akan terus muncul karena seluruh rumus turunan invers berputar di sekitar pasangan titik tersebut.
+
+<BahasaGampang judul="Fungsi invers itu mesin dibalik dan cermin diagonal">
 
 Anggap $f$ itu perjalanan berangkat dari rumah $a$ ke kampus $b$. Fungsi invers $f^{-1}$ adalah jalan pulang yang persis sama, cuma arahnya dibalik dari $b$ kembali ke $a$.
 
 Secara grafik, membalik arah ini sama dengan mencerminkan kurva terhadap garis diagonal $y = x$. Setiap titik $(a, b)$ pada $f$ berpindah menjadi titik cermin $(b, a)$ pada $f^{-1}$.
 
-Saat dicerminkan, perubahan tegak ($\Delta y$) dan perubahan mendatar ($\Delta x$) ikut bertukar tempat. Akibatnya, kalau kurva $f$ di $(a, b)$ punya kemiringan $5$, kurva $f^{-1}$ di $(b, a)$ otomatis punya kemiringan kebalikannya, yaitu $1/5$.
+Saat dicerminkan, perubahan tegak ($\Delta y$) dan perubahan mendatar ($\Delta x$) ikut bertukar tempat. Akibatnya, kemiringan kurva ikut terbalik menjadi kebalikannya.
 
 </BahasaGampang>
 
-Inilah alasan rumus turunan invers sangat sakti di ujian. Kamu cukup mencari titik asal $a$ yang menghasilkan $b$, menghitung $f'(a)$, lalu membalik pecahannya tanpa menyentuh rumus $f^{-1}(x)$ sama sekali.
+### Turunan invers: kemiringan yang dibalik
+
+Turunan mengukur kemiringan, dan kemiringan selalu berupa perbandingan perubahan tegak terhadap perubahan mendatar. Rumus ingatannya sederhana: kemiringan $= \Delta y / \Delta x$, alias *rise* dibagi *run*.
+
+Pada mesin kecil $f(x) = 2x + 3$, kemiringannya selalu $2$. Artinya, setiap masukan naik $1$ langkah, keluaran naik $2$ langkah.
+
+Mesin baliknya adalah $f^{-1}(x) = (x - 3)/2$, dan kemiringannya selalu $1/2$. Artinya, setiap masukan pada mesin balik naik $1$ langkah, keluarannya hanya naik setengah langkah.
+
+Kenapa angkanya terbalik? Pada perjalanan berangkat, perubahan mendatar $1$ berpasangan dengan perubahan tegak $2$, sehingga kemiringannya $2/1 = 2$.
+
+Setelah dicerminkan, perubahan yang tadinya tegak berubah menjadi mendatar, dan perubahan yang tadinya mendatar berubah menjadi tegak. Perbandingannya menjadi $1/2$, yaitu kebalikan dari $2$.
+
+Gambaran yang sama berlaku untuk kurva yang melengkung, bukan hanya garis lurus. Di dekat satu titik, kurva bisa didekati garis singgungnya, dan garis singgung pada titik cermin ikut saling mencerminkan.
+
+Jadi, kalau $f$ di titik $(a, b)$ punya kemiringan $5$, maka $f^{-1}$ di titik cermin $(b, a)$ punya kemiringan $1/5$. Kurva yang curam pada satu arah menjadi landai pada arah baliknya.
+
+Sebaliknya, kurva yang landai akan menjadi curam setelah dibalik. Kemiringan $1/4$ pada $f$ berubah menjadi kemiringan $4$ pada $f^{-1}$ di titik cerminnya.
+
+Tanda kemiringan tidak ikut berubah. Fungsi yang naik tetap mempunyai invers yang naik, dan fungsi yang turun tetap mempunyai invers yang turun.
+
+Alasannya terlihat dari pecahan kebalikannya. Kebalikan bilangan positif tetap positif, dan kebalikan bilangan negatif tetap negatif.
+
+### Kenapa rumus ini sangat berguna di ujian
+
+Ada fungsi yang rumus inversnya sangat sulit dicari, bahkan tidak bisa ditulis rapi dengan operasi aljabar biasa. Contohnya $f(x) = x^3 + 2x$ dan $f(x) = x^5 + x$.
+
+Kalau soal hanya menanyakan kemiringan invers di satu titik, mencari rumus invers lengkap adalah pekerjaan yang tidak perlu. Kamu cukup menemukan titik asal, menghitung kemiringan fungsi asal di titik itu, lalu membalik kemiringannya.
+
+Strategi hemat itu adalah jantung subbab ini. Tiga langkahnya adalah cari $a$ dari $f(a) = b$, hitung $f'(a)$, lalu tulis jawabannya sebagai $1/f'(a)$.
 
 ## Definisi formal
 
+### Definisi fungsi invers
+
 <Definisi judul="Fungsi invers dan turunannya">
 
-Fungsi $f$ yang satu-satu pada domainnya mempunyai invers $f^{-1}$ dengan $f^{-1}(f(x)) = x$ dan $f(f^{-1}(y)) = y$. Domain $f^{-1}$ adalah range $f$, dan range $f^{-1}$ adalah domain $f$.
+Fungsi $f$ yang satu-satu pada domainnya mempunyai invers $f^{-1}$ dengan $f^{-1}(f(x)) = x$ untuk setiap $x$ pada domain $f$, dan $f(f^{-1}(y)) = y$ untuk setiap $y$ pada range $f$. Domain $f^{-1}$ adalah range $f$, dan range $f^{-1}$ adalah domain $f$.
 
-Jika $f$ terdiferensialkan di $a$ dengan $f'(a) \ne 0$ dan $b = f(a)$, maka:
+Jika $f$ kontinu dan satu-satu pada sebuah interval, terdiferensialkan di titik dalam $a$, dan memenuhi $f'(a) \ne 0$, maka dengan $b = f(a)$ fungsi invers terdiferensialkan di $b$ dan berlaku:
 
 $$
 (f^{-1})'(b) = \frac{1}{f'(a)}.
@@ -65,44 +149,184 @@ $$
 
 </Definisi>
 
-Syarat $f'(a) \ne 0$ punya arti geometris yang jelas. Garis singgung mendatar pada $f$ ($f'(a) = 0$) ketika dicerminkan terhadap $y = x$ berubah menjadi garis singgung vertikal pada $f^{-1}$, yang kemiringannya tak terdefinisi.
+Mari bedah definisi itu pelan-pelan. Kalimat pertama mengatakan bahwa $f^{-1}$ membatalkan $f$ dari dua arah, bukan hanya dari satu arah.
 
-Perhatikan juga arah pemetaan di dalam rumus. Untuk menghitung $(f^{-1})'(b)$, kamu wajib mencari $a$ dari $f(a) = b$ lebih dulu, bukan langsung memasukkan $b$ ke dalam $f'$.
+Komposisi $f^{-1}(f(x)) = x$ dibaca dari dalam ke luar. Angka $x$ masuk ke $f$, keluar sebagai $f(x)$, lalu hasil itu masuk ke $f^{-1}$ dan kembali menjadi $x$.
+
+Komposisi $f(f^{-1}(y)) = y$ membaca perjalanan sebaliknya. Angka $y$ masuk ke $f^{-1}$, keluar sebagai masukan asal, lalu $f$ mengirim masukan asal itu kembali menjadi $y$.
+
+Dua komposisi itu sama-sama wajib diperiksa saat kamu mengklaim sebuah rumus adalah invers. Pemeriksaan dua arah menangkap kesalahan domain yang sering lolos kalau hanya satu arah yang dicek.
+
+Bagian domain dan range juga bukan kalimat pelengkap. Domain $f^{-1}$ adalah range $f$ karena mesin balik hanya menerima keluaran yang benar-benar pernah dihasilkan mesin asal.
+
+Range $f^{-1}$ adalah domain $f$ karena keluaran mesin balik adalah masukan asal. Kedua himpunan itu bertukar tempat, persis seperti koordinat titik yang bertukar tempat pada cermin $y = x$.
+
+### Terjemahan simbol satu per satu
+
+Rumus turunan invers terlihat pendek, tetapi setiap simbolnya membawa alamat titik yang berbeda. Tabel berikut menerjemahkan alamat tersebut ke bahasa sehari-hari.
 
 <KamusSimbol judul="Simbol pada halaman ini">
 
-| Simbol | Arti | Contoh |
+| Simbol | Arti dalam bahasa sehari-hari | Contoh kecil |
 |---|---|---|
-| $f^{-1}$ | fungsi invers yang membatalkan $f$ | invers $2x + 3$ adalah $(x - 3)/2$ |
-| satu-satu | setiap output berasal dari tepat satu input | lolos uji garis horizontal |
-| titik cermin | pasangan $(a, b)$ di $f$ dan $(b, a)$ di $f^{-1}$ | $(1, 3)$ dan $(3, 1)$ pada Contoh 2 |
+| $f$ | mesin berangkat | $f(x) = 2x + 3$ |
+| $f^{-1}$ | mesin pulang yang membatalkan $f$ | $f^{-1}(x) = (x - 3)/2$ |
+| $a$ | masukan asal pada mesin berangkat | $a = 2$ |
+| $b = f(a)$ | keluaran mesin berangkat | $b = f(2) = 7$ |
+| $(a, b)$ | titik pada grafik $f$ | $(2, 7)$ |
+| $(b, a)$ | titik cermin pada grafik $f^{-1}$ | $(7, 2)$ |
+| $f'(a)$ | kemiringan $f$ di titik asal | $f'(2) = 2$ |
+| $(f^{-1})'(b)$ | kemiringan $f^{-1}$ di titik cermin | $(f^{-1})'(7) = 1/2$ |
+| satu-satu | setiap keluaran berasal dari tepat satu masukan | lolos uji garis horizontal |
 
 </KamusSimbol>
+
+Perhatikan pasangan terakhir pada tabel itu. Kemiringan mesin berangkat dibaca di $a$, sedangkan kemiringan mesin pulang dibaca di $b$.
+
+Dua angka $a$ dan $b$ tidak boleh dipertukarkan sembarangan. Keduanya menunjuk titik yang berbeda, kecuali pada kasus khusus ketika titiknya terletak tepat pada garis $y = x$.
+
+### Syarat $f'(a) \ne 0$ itu bukan formalitas
+
+Syarat $f'(a) \ne 0$ sering dibaca sekilas lalu dilupakan. Padahal syarat tersebut menjaga rumus dari pembagian dengan nol dan menjaga geometri kurvanya tetap masuk akal.
+
+Secara aljabar, rumus $(f^{-1})'(b) = 1/f'(a)$ menaruh $f'(a)$ di penyebut. Penyebut nol membuat pecahannya tidak terdefinisi.
+
+Secara geometris, $f'(a) = 0$ berarti garis singgung $f$ di $(a, b)$ mendatar. Cermin garis mendatar terhadap $y = x$ adalah garis tegak.
+
+Garis tegak mempunyai kemiringan yang tidak terdefinisi. Karena itu, $f^{-1}$ tidak terdiferensialkan di titik cerminnya pada keadaan tersebut.
+
+Contoh paling dekat adalah $f(x) = x^2$ dengan domain $x \ge 0$ dan invers $f^{-1}(x) = \sqrt{x}$. Di titik asal $a = 0$, kemiringannya $f'(0) = 0$.
+
+Titik cerminnya adalah $(0, 0)$, dan grafik $\sqrt{x}$ memang menanjak sangat tegak di dekat titik itu. Turunan $\sqrt{x}$ di $x = 0$ tidak terdefinisi, sesuai dengan peringatan dari syarat $f'(a) \ne 0$.
+
+Jadi, syarat itu memberi tahu kapan kemiringan balik masih berupa angka berhingga. Kalau kemiringan asal mendatar sempurna, kemiringan baliknya meledak menjadi tegak.
+
+### Tunggu Dulu, Kok Bisa Gitu? — $\sin^{-1} x$ bukan $1/\sin x$
+
+**Kamu:** "Bukankah pangkat $-1$ selalu berarti satu per? Berarti $\sin^{-1} x$ sama dengan $1/\sin x$, dong?"
+
+**Tutor:** "Pertanyaan bagus, dan jebakannya memang di situ. Pangkat $-1$ pada bilangan berarti kebalikan perkalian, tetapi pangkat $-1$ pada nama fungsi berarti invers komposisi."
+
+**Kamu:** "Jadi $\sin^{-1} x$ itu apa?"
+
+**Tutor:** "$\sin^{-1} x$ adalah sudut yang nilai sinusnya sama dengan $x$. Nama lain yang lebih aman adalah $\arcsin x$, dan kebalikan perkalian dari $\sin x$ bernama $\csc x$."
+
+Perbedaan yang sama berlaku untuk fungsi umum. Simbol $f^{-1}(x)$ berarti keluaran mesin balik, sedangkan $1/f(x)$ berarti satu dibagi keluaran mesin berangkat.
+
+Pada mesin kecil $f(x) = 2x + 3$, kedua hal itu menghasilkan jawaban yang jauh berbeda. Nilai $f^{-1}(7) = 2$, sedangkan $1/f(7) = 1/17$.
+
+Kalau kamu menulis $f^{-1}(x) = 1/(2x + 3)$, kamu sedang menjawab soal yang sama sekali lain. Kesalahan itu termasuk kesalahan paling mahal di bab ini karena seluruh langkah berikutnya ikut salah arah.
+
+### Keberadaan turunan invers dari sudut pandang limit
+
+Rumus turunan invers juga bisa dipahami lewat hasil bagi selisih. Pemahaman ini penting supaya rumus tersebut tidak terasa seperti sulap yang jatuh dari langit.
+
+Misalkan masukan $f$ berubah dari $a$ menjadi $a + \Delta x$. Keluaran $f$ berubah dari $b$ menjadi $b + \Delta y$, dengan $\Delta y = f(a + \Delta x) - f(a)$.
+
+Kemiringan rata-rata $f$ pada perubahan kecil itu adalah $\Delta y / \Delta x$. Saat $\Delta x$ mendekati nol, perbandingan tersebut mendekati $f'(a)$.
+
+Sekarang baca perubahan yang sama dari arah mesin balik. Masukan $f^{-1}$ berubah sebesar $\Delta y$, dan keluarannya berubah sebesar $\Delta x$.
+
+Kemiringan rata-rata $f^{-1}$ karena itu adalah $\Delta x / \Delta y$. Perbandingan tersebut adalah kebalikan persis dari $\Delta y / \Delta x$.
+
+Saat perubahan dibuat makin kecil, $\Delta x / \Delta y$ mendekati $1/f'(a)$, selama $f'(a) \ne 0$. Di sinilah rumus turunan invers lahir dari definisi turunan itu sendiri.
+
+Penjelasan limit ini juga menunjukkan kenapa titik evaluasinya berbeda. Perubahan kecil pada $f$ berpusat di $a$, sedangkan perubahan kecil pada $f^{-1}$ berpusat di $b$.
+
 
 ## Rumus
 
 <Rumus judul="Mencari invers dan menurunkan invers">
 
-- **Mencari rumus invers:** tulis $y = f(x)$, tukar menjadi $x = f(y)$, lalu selesaikan untuk $y$. Tulis domain invers (= range $f$) di sebelahnya.
+- **Mencari rumus invers:** tulis $y = f(x)$, tukar menjadi $x = f(y)$, lalu selesaikan untuk $y$. Tulis domain invers (= range $f$) di sebelah rumus hasilnya.
 - **Turunan invers di satu titik:** temukan $a$ dengan $f(a) = b$, hitung $f'(a)$, lalu balik hasilnya:
 
 $$
-(f^{-1})'(b) = \frac{1}{f'(a)}.
+(f^{-1})'(b) = \frac{1}{f'(a)}, \qquad b = f(a), \qquad f'(a) \ne 0.
 $$
 
-- **Pemeriksaan komposisi:** pastikan $f(f^{-1}(x)) = x$ dan $f^{-1}(f(x)) = x$ berlaku sebagai identitas.
+- **Turunan invers sebagai fungsi:** untuk $x$ pada domain $f^{-1}$ berlaku $(f^{-1})'(x) = \dfrac{1}{f'(f^{-1}(x))}$, selama penyebutnya tidak nol.
+- **Pemeriksaan komposisi:** pastikan $f(f^{-1}(x)) = x$ dan $f^{-1}(f(x)) = x$ berlaku pada domain yang sesuai.
 
 </Rumus>
 
-Dari mana datangnya rumus $(f^{-1})'(b) = 1/f'(a)$? Berangkatlah dari identitas $f(f^{-1}(x)) = x$, lalu turunkan kedua ruas terhadap $x$ memakai aturan rantai Bab 4:
+### Membaca rumus $(f^{-1})'(b) = 1/f'(a)$ kata demi kata
+
+Ruas kiri $(f^{-1})'(b)$ dibaca "turunan fungsi invers di titik $b$". Angka $b$ adalah masukan untuk mesin balik, jadi $b$ adalah keluaran lama dari mesin berangkat.
+
+Ruas kanan $1/f'(a)$ dibaca "satu dibagi turunan fungsi asal di titik $a$". Angka $a$ adalah masukan asal, yaitu angka yang dulu dimasukkan ke mesin berangkat.
+
+Hubungan pengikat kedua angka itu adalah $b = f(a)$. Tanpa hubungan tersebut, rumus ini belum bisa dipakai karena pasangan titik cerminnya belum ditemukan.
+
+Urutan kerjanya karena itu selalu sama. Kenali $b$ dari soal, cari $a$ yang memenuhi $f(a) = b$, hitung $f'(a)$, lalu balik nilainya.
+
+Perhatikan bahwa rumus invers $f^{-1}(x)$ tidak muncul sebagai benda yang harus dicari. Yang dibutuhkan hanya satu nilai $a$, satu nilai turunan $f'(a)$, dan satu operasi membalik pecahan.
+
+### Asal rumus dari aturan rantai
+
+Selain lewat hasil bagi selisih, rumus ini juga lahir dari aturan rantai Bab 4. Titik berangkatnya adalah identitas pembatalan $f(f^{-1}(x)) = x$.
+
+Turunkan kedua ruas terhadap $x$. Ruas kanan $x$ turun menjadi $1$, sedangkan ruas kiri adalah komposisi sehingga aturan rantai wajib dipakai.
+
+Aturan rantai memberi hasil berikut. Turunan fungsi luar $f$ dievaluasi di $f^{-1}(x)$, lalu dikali turunan fungsi dalam $(f^{-1})'(x)$.
 
 $$
-f'(f^{-1}(x)) \cdot (f^{-1})'(x) = 1.
+\frac{d}{dx}\left[f(f^{-1}(x))\right] = \frac{d}{dx}[x]
 $$
 
-Saat kita substitusi $x = b$ (ingat $f^{-1}(b) = a$), persamaan langsung menyederhana menjadi $f'(a) \cdot (f^{-1})'(b) = 1$. Membagi kedua ruas dengan $f'(a) \ne 0$ langsung melahirkan rumusnya.
+$$
+f'(f^{-1}(x)) \cdot (f^{-1})'(x) = 1
+$$
 
-Keberadaan $(f^{-1})'$ sendiri dijamin bila $f'$ kontinu dan tak nol di sekitar $a$. Fakta teoretis ini kita pakai langsung untuk mengerjakan soal.
+Sekarang masukkan $x = b$. Karena $f^{-1}(b) = a$, faktor pertama berubah menjadi $f'(a)$.
+
+$$
+f'(a) \cdot (f^{-1})'(b) = 1
+$$
+
+Bagi kedua ruas dengan $f'(a)$, yang boleh dilakukan karena syaratnya $f'(a) \ne 0$. Hasil pembagian itu adalah rumus yang kita cari.
+
+$$
+(f^{-1})'(b) = \frac{1}{f'(a)}
+$$
+
+Ada catatan kejujuran matematis yang perlu kamu tahu. Penurunan lewat aturan rantai ini mengandaikan $(f^{-1})'$ sudah ada, sedangkan keberadaannya dijamin oleh teorema pada bagian definisi.
+
+Untuk keperluan mengerjakan soal, gabungan keduanya cukup. Teorema menjamin turunannya ada, lalu aturan rantai menunjukkan nilai turunannya harus berupa kebalikan $f'(a)$.
+
+### Tunggu Dulu, Kok Bisa Gitu? — Kenapa yang masuk ke $f'$ itu $a$, bukan $b$?
+
+**Kamu:** "Soalnya menanyakan $(f^{-1})'(3)$. Kenapa saya tidak boleh menghitung $1/f'(3)$ saja?"
+
+**Tutor:** "Karena angka $3$ pada soal adalah alamat di grafik invers, bukan alamat di grafik asal. Kemiringan asal yang menjadi pasangan cerminnya berada di titik asal $a$, bukan di titik $b$ pada grafik asal."
+
+**Kamu:** "Memangnya titik $(3, f(3))$ itu titik apa?"
+
+**Tutor:** "Untuk $f(x) = x^3 + 2x$, titik itu adalah $(3, 33)$ dengan kemiringan $f'(3) = 29$. Cerminnya adalah $(33, 3)$, jadi $1/29$ adalah kemiringan invers di $x = 33$, bukan di $x = 3$."
+
+**Kamu:** "Lalu kemiringan invers di $x = 3$ pasangan cerminnya yang mana?"
+
+**Tutor:** "Cari dulu masukan asal yang menghasilkan $3$, yaitu $a = 1$ karena $f(1) = 3$. Titik asalnya $(1, 3)$ berkemiringan $5$, jadi kemiringan invers di $(3, 1)$ adalah $1/5$."
+
+Dialog itu menyimpan inti jebakan terbesar subbab ini. Angka yang ditanyakan soal selalu $b$, tetapi angka yang dimasukkan ke $f'$ selalu $a$.
+
+Kalau kamu melewatkan langkah mencari $a$, kamu sedang mencerminkan titik yang salah. Jawabanmu mungkin terlihat rapi, tetapi jawaban itu milik soal lain.
+
+### Membaca besar kemiringan balik tanpa menghitung
+
+Sebelum menghitung, kamu bisa menebak apakah jawaban akhirnya besar atau kecil. Tebakan ini berguna sebagai alarm kalau hasil hitunganmu terasa tidak masuk akal.
+
+Kalau $f'(a)$ besar, misalnya $10$, maka $(f^{-1})'(b) = 1/10$ bernilai kecil. Kurva asal yang curam berubah menjadi kurva balik yang landai.
+
+Kalau $f'(a)$ kecil tetapi tidak nol, misalnya $1/10$, maka $(f^{-1})'(b) = 10$ bernilai besar. Kurva asal yang landai berubah menjadi kurva balik yang curam.
+
+Kalau $f'(a) = 1$, kemiringan baliknya juga $1$. Garis singgung berkemiringan $1$ sejajar dengan cermin $y = x$, sehingga pencerminan tidak mengubah kemiringannya.
+
+Kalau $f'(a) = -2$, kemiringan baliknya $-1/2$. Tanda negatif bertahan karena fungsi turun mempunyai invers yang juga turun.
+
+Kalau $f'(a)$ mendekati nol, kemiringan baliknya membesar tanpa batas. Keadaan ekstremnya adalah $f'(a) = 0$, yang membuat garis singgung invers menjadi tegak.
+
+### Dua gambar yang merangkum seluruh geometri
 
 <Gambar
   src="/materi-berbayar/kalkulus/invers-cermin-yx.png"
@@ -112,6 +336,8 @@ Keberadaan $(f^{-1})'$ sendiri dijamin bila $f'$ kontinu dan tak nol di sekitar 
   caption="Pencerminan terhadap garis y = x menukar koordinat setiap titik: itulah seluruh geometri fungsi invers."
 />
 
+Pada gambar pertama, perhatikan garis diagonal $y = x$ sebagai cerminnya. Setiap titik pada satu kurva mempunyai pasangan cermin pada kurva lainnya dengan koordinat yang bertukar tempat.
+
 <Gambar
   src="/images/kalkulus/invers-turunan-cermin.png"
   alt="Grafik fungsi x pangkat tiga tambah 2x dengan titik (1, 3) dan garis singgung miring 5, serta titik cermin (3, 1) dengan garis singgung miring seperlima"
@@ -120,22 +346,78 @@ Keberadaan $(f^{-1})'$ sendiri dijamin bila $f'$ kontinu dan tak nol di sekitar 
   caption="Contoh 2: kemiringan 5 pada f di (1, 3) menjadi kemiringan 1/5 pada invers di titik cermin (3, 1) — perubahan tegak dan mendatar bertukar tempat."
 />
 
+Pada gambar kedua, garis singgung di $(1, 3)$ menanjak curam dengan kemiringan $5$. Garis singgung pasangannya di $(3, 1)$ menanjak landai dengan kemiringan $1/5$.
+
+Dua garis singgung itu saling mencerminkan terhadap $y = x$. Pertukaran *rise* dan *run* pada kedua garis tersebut adalah alasan visual di balik pecahan kebalikan pada rumus.
+
 ## Prosedur langkah demi langkah
 
-### 1. Memeriksa keberadaan dan mencari rumus invers
+### 1. Memeriksa keberadaan invers
 
-1. Cek apakah $f$ satu-satu lewat uji garis horizontal atau uji aljabar $f(x_1) = f(x_2) \implies x_1 = x_2$.
-2. Jika gagal, pangkas domainnya ke bagian yang monoton naik atau monoton turun saja.
-3. Untuk mencari rumus eksplisit, tulis $y = f(x)$, tukar peran $x$ dan $y$, lalu selesaikan kembali untuk $y$.
+1. Gambar grafiknya secara kasar, lalu bayangkan garis horizontal menyapu grafik dari bawah ke atas. Kalau ada garis horizontal yang memotong grafik lebih dari satu kali, fungsi tersebut belum satu-satu.
+2. Kalau grafik sulit digambar, pakai uji aljabar $f(x_1) = f(x_2) \implies x_1 = x_2$. Kesimpulan $x_1 = x_2$ harus benar-benar mengikuti dari persamaan awalnya.
+3. Kalau uji itu gagal, batasi domain ke bagian yang monoton naik saja atau monoton turun saja. Tulis pembatasan domain itu sebagai bagian dari jawaban, bukan sebagai catatan kaki.
+4. Tentukan range fungsi pada domain yang dipilih. Range tersebut akan menjadi domain fungsi inversnya.
 
-### 2. Refleks UAS: menghitung turunan invers di satu titik
+Fungsi yang turunannya selalu positif pada sebuah interval pasti naik tegas di interval itu. Fungsi seperti itu satu-satu, sehingga inversnya ada tanpa perlu membatasi domain lebih jauh.
 
-1. Identifikasi nilai $b$ yang ditanyakan pada $(f^{-1})'(b)$.
-2. Pecahkan $f(a) = b$ dengan **mencoba bilangan bulat kecil dulu** ($a = 0, 1, -1, 2, -2$) sampai cocok.
-3. Hitung $f'(x)$, lalu masukkan nilai $a$ tadi untuk mendapat $f'(a)$.
-4. Balik nilainya menjadi $1/f'(a)$ — jangan pernah mencari rumus $f^{-1}(x)$ kalau soal hanya meminta turunannya di satu titik.
+Fungsi yang turunannya selalu negatif juga satu-satu karena fungsi tersebut turun tegas. Arah monotonnya berlawanan, tetapi ketunggalan masukan untuk setiap keluaran tetap terjaga.
+
+### 2. Mencari rumus invers secara eksplisit
+
+1. Tulis persamaan asal sebagai $y = f(x)$ beserta domainnya. Domain awal ini nanti menjadi range invers.
+2. Tukar peran $x$ dan $y$ sehingga persamaan menjadi $x = f(y)$. Pertukaran ini adalah versi aljabar dari pencerminan terhadap $y = x$.
+3. Selesaikan persamaan baru untuk $y$ dengan membalik operasi satu per satu. Operasi yang terakhir dilakukan pada $f$ biasanya menjadi operasi pertama yang dibalik.
+4. Ganti nama hasilnya menjadi $y = f^{-1}(x)$. Tulis domain invers di sebelahnya, yaitu range fungsi asal.
+5. Periksa dua komposisi, $f(f^{-1}(x)) = x$ dan $f^{-1}(f(x)) = x$. Pemeriksaan ini menangkap kesalahan tanda, kesalahan akar, dan kesalahan domain.
+
+Langkah menukar $x$ dan $y$ bukan sulap notasi. Pada grafik, pertukaran itu memindahkan titik $(a, b)$ menjadi $(b, a)$, dan pada aljabar pertukaran yang sama memindahkan peran masukan menjadi keluaran.
+
+Jangan berhenti pada persamaan hasil tukar seperti $x = 2y + 3$. Persamaan itu masih berupa relasi terbalik, dan rumus invers baru lahir setelah persamaan tersebut diselesaikan menjadi $y = (x - 3)/2$.
+
+### 3. Refleks ujian: turunan invers di satu titik
+
+1. Lingkari nilai $b$ pada pertanyaan $(f^{-1})'(b)$. Nilai $b$ adalah keluaran fungsi asal dan masukan fungsi invers.
+2. Pecahkan $f(a) = b$ untuk menemukan masukan asal $a$. Coba bilangan bulat kecil dulu, misalnya $a = 0$, $a = 1$, $a = -1$, $a = 2$, dan $a = -2$.
+3. Kalau tebakan bilangan bulat belum berhasil, selesaikan persamaannya secara aljabar. Pemfaktoran dan pengenalan pola pangkat sering membuka nilai $a$ yang tersembunyi.
+4. Turunkan fungsi asal menjadi $f'(x)$. Masukkan $a$ ke turunan itu untuk memperoleh $f'(a)$, dan periksa bahwa hasilnya tidak nol.
+5. Balik nilainya menjadi $(f^{-1})'(b) = 1/f'(a)$. Tulis pasangan titik cerminnya, $(a, b)$ dan $(b, a)$, sebagai bukti bahwa alamat titiknya tidak tertukar.
+6. Lakukan cek kewajaran tanda dan besar. Kemiringan asal yang besar harus menghasilkan kemiringan balik yang kecil, dan tanda keduanya harus sama.
+
+Kenapa tebakan bilangan bulat kecil layak dicoba lebih dulu? Soal ujian biasanya dirancang supaya titik asalnya rapi, karena yang diuji adalah pemahaman teorema, bukan ketahanan menyelesaikan persamaan kubik yang rumit.
+
+Kalau $f(a) = b$ ternyata menghasilkan $a$ yang tidak rapi, jangan panik. Persamaan itu tetap harus diselesaikan, dan nilai $a$ hasil penyelesaian tetap dimasukkan ke $f'$ dengan cara yang sama.
+
+### Peta keputusan sebelum mulai menghitung
+
+| Bunyi pertanyaan | Jurus yang dipakai | Langkah pertama |
+|---|---|---|
+| Tentukan $f^{-1}(x)$ | Tukar $x$ dan $y$, selesaikan untuk $y$ | Tulis $y = f(x)$ dan domainnya |
+| Tentukan $f^{-1}(b)$ | Baca sebagai pertanyaan balik | Cari $a$ dengan $f(a) = b$ |
+| Tentukan $(f^{-1})'(b)$ | Teorema turunan invers | Cari $a$ dengan $f(a) = b$ |
+| Tentukan $(f^{-1})'(x)$ | Rumus turunan invers sebagai fungsi | Cari $f^{-1}(x)$ atau pakai $1/f'(f^{-1}(x))$ |
+| Muncul $\sin^{-1} x$ | Invers trigonometri | Baca sebagai sudut, bukan pecahan |
+
+Perbedaan baris kedua dan ketiga sangat penting. Pertanyaan $f^{-1}(b)$ menanyakan nilai fungsi balik, sedangkan pertanyaan $(f^{-1})'(b)$ menanyakan kemiringan fungsi balik.
+
+Keduanya sama-sama dimulai dengan mencari $a$ dari $f(a) = b$. Bedanya, pertanyaan pertama berhenti di $a$, sedangkan pertanyaan kedua melanjutkan perjalanan ke $f'(a)$ lalu membaliknya.
+
 
 ## Contoh soal
+
+Tiga contoh berikut naik tingkat secara bertahap. Contoh pertama melatih mesin balik pada fungsi linear, contoh kedua memakai teorema turunan invers tanpa rumus invers, dan contoh ketiga menggabungkan pembatasan domain dengan dua jalur perhitungan.
+
+Setiap contoh dibaca dalam dua lapisan. Lapisan pertama adalah **Peta Pikir**, yaitu rencana berpikir sebelum angka disentuh, dan lapisan kedua adalah **Penyelesaian formal** bergaya dosen dengan setiap transformasi ditulis satu per satu.
+
+### Contoh 1 — Peta Pikir
+
+Soal ini menanyakan rumus mesin balik dan satu nilai keluarannya. Karena fungsi asalnya linear, rumus inversnya bisa dicari secara eksplisit dengan menukar $x$ dan $y$.
+
+Rencana berpikirnya ada tiga tahap. Pertama tukar peran kedua peubah, kedua selesaikan persamaan baru untuk $y$, dan ketiga periksa hasilnya lewat komposisi sebelum memasukkan angka $7$.
+
+Angka $7$ pada soal adalah $b$, yaitu keluaran mesin asal. Jawaban $f^{-1}(7)$ adalah masukan asal $a$ yang menghasilkan keluaran tersebut.
+
+**Penyelesaian formal Contoh 1:**
 
 <Contoh id="ex-kal-08-01-001" tingkat="mudah" hasil="2">
 
@@ -188,6 +470,24 @@ $$
 </Langkah>
 
 </Contoh>
+
+### Baca ulang hasil Contoh 1
+
+Hasil $f^{-1}(7) = 2$ bisa dibaca sebagai kalimat utuh. Mesin balik menerima $7$ dan mengembalikan $2$, karena mesin asal menerima $2$ dan menghasilkan $7$.
+
+Kemiringan kedua mesin juga saling berkebalikan. Mesin asal berkemiringan $2$, sedangkan mesin balik berkemiringan $1/2$ di semua titik.
+
+Contoh linear ini adalah versi paling telanjang dari seluruh subbab. Semua contoh berikutnya hanya mengganti mesin lurus ini dengan mesin melengkung.
+
+### Contoh 2 — Peta Pikir
+
+Soal ini tidak menanyakan rumus invers, melainkan kemiringan invers di satu titik. Karena itu, mencari $f^{-1}(x)$ untuk $f(x) = x^3 + 2x$ adalah jalan memutar yang membuang waktu.
+
+Angka $3$ pada $(f^{-1})'(3)$ adalah $b$. Tugas pertama adalah mencari masukan asal $a$ yang memenuhi $f(a) = 3$, dan tebakan bilangan bulat kecil adalah jalan tercepatnya.
+
+Setelah $a$ ketemu, hitung kemiringan asal $f'(a)$ di titik tersebut. Langkah terakhir adalah membalik kemiringan itu untuk memperoleh kemiringan invers di titik cermin.
+
+**Penyelesaian formal Contoh 2:**
 
 <Contoh id="ex-kal-08-01-002" tingkat="sedang" hasil="0.2">
 
@@ -244,6 +544,24 @@ $$
 
 </Contoh>
 
+### Baca ulang hasil Contoh 2
+
+Hasil $(f^{-1})'(3) = 1/5$ berarti grafik invers di titik $(3, 1)$ menanjak landai. Setiap masukan invers naik $5$ langkah, keluarannya naik kira-kira $1$ langkah di dekat titik itu.
+
+Bandingkan dengan grafik asal di titik $(1, 3)$ yang menanjak curam. Setiap masukan asal naik $1$ langkah, keluarannya naik kira-kira $5$ langkah di dekat titik tersebut.
+
+Dua kalimat itu adalah kalimat yang sama dibaca dari arah berlawanan. Pertukaran peran masukan dan keluaran menukar angka $5$ dan $1$ pada perbandingan kemiringannya.
+
+### Contoh 3 — Peta Pikir
+
+Soal ini dimulai dari fungsi yang sebenarnya belum punya invers pada domain penuh. Pembatasan $x \ge 0$ adalah kunci yang membuat mesin $x^2$ menjadi satu-satu.
+
+Setelah domain dibatasi, rumus inversnya adalah akar positif. Akar negatif harus ditolak karena keluaran mesin balik wajib berada pada domain asal $x \ge 0$.
+
+Nilai $(f^{-1})'(4)$ kemudian dihitung lewat dua jalur. Jalur pertama menurunkan $\sqrt{x}$ secara langsung, dan jalur kedua memakai teorema turunan invers sebagai cek silang.
+
+**Penyelesaian formal Contoh 3:**
+
 <Contoh id="ex-kal-08-01-003" tingkat="ujian" hasil="0.25">
 
 <Langkah judul="Soal">
@@ -290,41 +608,74 @@ $$
 
 </Contoh>
 
+### Baca ulang hasil Contoh 3
+
+Hasil $(f^{-1})'(4) = 1/4$ berarti grafik $\sqrt{x}$ di titik $(4, 2)$ sudah cukup landai. Kemiringan pasangannya pada parabola di titik $(2, 4)$ adalah $4$, dan kedua angka itu saling berkebalikan.
+
+Di dekat $x = 0$, ceritanya berubah total. Grafik $\sqrt{x}$ menanjak hampir tegak, dan turunan di titik itu tidak terdefinisi.
+
+Perubahan dari tegak menjadi landai itu masuk akal secara geometris. Parabola $x^2$ di dekat titik asal sangat landai, lalu makin curam saat $x$ membesar, sehingga cerminnya mulai tegak lalu makin landai.
+
 ### Peta Keputusan dan Jebakan Klasik
 
-Fungsi invers itu seperti memutar balik mesin: kalau mesin $f$ mengubah 2 menjadi 9, mesin inversnya mengubah 9 kembali menjadi 2. Kemiringan grafik di titik cermin saling berkebalikan, dan itulah isi teorema turunan invers.
+Fungsi invers itu seperti memutar balik mesin: kalau mesin $f$ mengubah $2$ menjadi $7$, mesin inversnya mengubah $7$ kembali menjadi $2$. Kemiringan grafik di titik cermin saling berkebalikan, dan itulah isi teorema turunan invers.
 
 | Ciri soal | Jurus | Langkah pertama |
 |---|---|---|
 | $(f^{-1})'(b)$ ditanya | Teorema turunan invers | Cari $a$ dengan $f(a) = b$ dulu |
 | Rumus $f^{-1}(x)$ ditanya | Tukar $x$ dan $y$, selesaikan $y$ | Periksa domain hasil tukar |
+| $f^{-1}(b)$ ditanya | Pertanyaan balik | Cari masukan asal yang menghasilkan $b$ |
 | $\sin^{-1} x$ atau $\tan^{-1} x$ | Bab invers trigonometri | Bukan $1/\sin x$ atau $1/\tan x$ |
+| Fungsi tidak satu-satu | Batasi domain lebih dulu | Pilih sisi yang monoton |
 
 **Jebakan SALAH vs BENAR 1.** SALAH: $(f^{-1})'(b) = \frac{1}{f'(b)}$ karena titik evaluasinya tertukar. BENAR: $(f^{-1})'(b) = \frac{1}{f'(a)}$ dengan $a$ dicari dari $f(a) = b$.
 
 **Jebakan SALAH vs BENAR 2.** SALAH: membaca $\sin^{-1} x$ sebagai $\frac{1}{\sin x}$. BENAR: $\sin^{-1} x$ adalah sudut yang sinusnya $x$, sedangkan kebalikan sinus bernama $\csc x$.
+
+**Jebakan SALAH vs BENAR 3.** SALAH: menulis invers $x^2$ sebagai $\sqrt{x}$ tanpa menyebut domain. BENAR: invers itu lahir dari pembatasan $x \ge 0$, dan domain inversnya adalah $x \ge 0$.
+
+**Jebakan SALAH vs BENAR 4.** SALAH: berhenti pada persamaan hasil tukar $x = f(y)$. BENAR: selesaikan persamaan itu untuk $y$, lalu periksa komposisinya dua arah.
 
 ## Kesalahan umum
 
 <KesalahanUmum>
 
 - **Mengira $f^{-1}(x)$ berarti $\frac{1}{f(x)}$.** Superskrip $-1$ pada nama fungsi berarti invers komposisi, bukan kebalikan perkalian: invers $2x + 3$ adalah $(x - 3)/2$, bukan $1/(2x + 3)$.
-- **Memasukkan $b$ ke $f'$ pada teorema turunan invers.** Rumusnya wajib memakai $f'(a)$ di titik asal $a$ (dengan $f(a) = b$), bukan $f'(b)$.
-- **Lupa membatasi domain fungsi yang tidak satu-satu.** Fungsi $x^2$ pada seluruh bilangan real tidak punya invers; pembatasan $x \ge 0$ wajib ditulis sebagai bagian dari definisinya.
-- **Menukar $x$ dan $y$ tanpa menyelesaikan ulang untuk $y$.** Menulis $x = 2y + 3$ saja baru berupa relasi; kamu tetap harus menyelesaikannya menjadi $y = \frac{x - 3}{2}$.
+- **Memasukkan $b$ ke $f'$ pada teorema turunan invers.** Rumusnya wajib memakai $f'(a)$ di titik asal $a$ dengan $f(a) = b$, bukan $f'(b)$ di titik yang salah alamat.
+- **Mencari rumus $f^{-1}(x)$ padahal soal hanya menanyakan $(f^{-1})'(b)$.** Jalan itu membuang waktu dan sering mustahil untuk fungsi seperti $x^3 + 2x$, padahal teorema turunan invers hanya membutuhkan satu titik asal.
+- **Lupa membatasi domain fungsi yang tidak satu-satu.** Fungsi $x^2$ pada seluruh bilangan real tidak punya invers, dan pembatasan seperti $x \ge 0$ wajib ditulis sebagai bagian dari definisinya.
+- **Menukar $x$ dan $y$ tanpa menyelesaikan ulang untuk $y$.** Persamaan $x = 2y + 3$ baru berupa relasi terbalik, sedangkan rumus inversnya adalah $y = (x - 3)/2$.
+- **Lupa menulis domain invers.** Domain $f^{-1}$ adalah range $f$, dan kelalaian menulis domain ini sering melahirkan jawaban akar atau logaritma yang tidak sah.
+- **Mengabaikan syarat $f'(a) \ne 0$.** Kemiringan asal yang nol membuat garis singgung invers menjadi tegak, sehingga turunan invers di titik cermin tidak terdefinisi.
+- **Membaca $\sin^{-1} x$ sebagai $1/\sin x$.** Simbol $\sin^{-1} x$ berarti sudut yang sinusnya $x$, sedangkan $1/\sin x$ adalah $\csc x$.
+- **Tidak memeriksa komposisi setelah mencari rumus invers.** Pemeriksaan $f(f^{-1}(x)) = x$ dan $f^{-1}(f(x)) = x$ adalah cara tercepat menangkap kesalahan tanda dan kesalahan domain.
 
 </KesalahanUmum>
 
 ## Ringkasan
 
-- **Refleks UAS turunan invers:** kalau ditanya $(f^{-1})'(b)$, jangan cari rumus $f^{-1}(x)$ — tebak $a$ dari bilangan bulat kecil sehingga $f(a) = b$, hitung $f'(a)$, lalu balik menjadi $1/f'(a)$.
-- **Syarat keberadaan invers:** fungsi harus satu-satu (lolos uji garis horizontal); kalau belum, batasi domainnya pada bagian yang monoton.
-- **Mencari rumus invers eksplisit:** tukar $x$ dan $y$ pada $y = f(x)$, selesaikan untuk $y$, tulis domainnya (= range $f$), lalu cek lewat komposisi.
-- **Jebakan terbesar:** tertukar antara $a$ dan $b$ di dalam $f'(a)$, serta mengira $f^{-1}$ sama dengan $1/f$.
-- **Fondasi Bab 8:** ide invers dan cermin kemiringan ini akan langsung kita pakai untuk mendefinisikan $e^x$ dan invers trigonometri di subbab berikutnya.
+- **Mesin dibalik:** $f^{-1}$ membatalkan pekerjaan $f$, sehingga $f^{-1}(f(x)) = x$ dan $f(f^{-1}(y)) = y$ pada domain yang sesuai.
+- **Syarat keberadaan invers:** fungsi harus satu-satu dan lolos uji garis horizontal. Kalau syarat itu belum terpenuhi, batasi domainnya pada bagian yang monoton.
+- **Cermin diagonal:** grafik $f^{-1}$ adalah cermin grafik $f$ terhadap garis $y = x$. Titik $(a, b)$ pada $f$ berpasangan dengan titik $(b, a)$ pada $f^{-1}$.
+- **Domain dan range bertukar:** domain $f^{-1}$ adalah range $f$, dan range $f^{-1}$ adalah domain $f$. Pertukaran ini wajib ditulis setiap kali rumus invers dinyatakan.
+- **Mencari rumus invers eksplisit:** tulis $y = f(x)$, tukar menjadi $x = f(y)$, selesaikan untuk $y$, lalu periksa komposisinya dua arah.
+- **Turunan invers adalah kemiringan dibalik:** perubahan tegak dan mendatar bertukar tempat saat kurva dicerminkan, sehingga *rise* dan *run* ikut bertukar posisi.
+- **Rumus inti:** $(f^{-1})'(b) = \dfrac{1}{f'(a)}$ dengan $b = f(a)$ dan $f'(a) \ne 0$. Angka $b$ adalah alamat pada grafik invers, sedangkan angka $a$ adalah alamat pada grafik asal.
+- **Refleks ujian:** kalau ditanya $(f^{-1})'(b)$, jangan cari rumus $f^{-1}(x)$. Cari $a$ dari $f(a) = b$ dengan mencoba bilangan bulat kecil, hitung $f'(a)$, lalu balik nilainya.
+- **Syarat kemiringan tidak nol:** $f'(a) = 0$ membuat garis singgung asal mendatar dan garis singgung invers tegak. Turunan invers pada keadaan itu tidak terdefinisi.
+- **Jebakan terbesar:** tertukar antara $a$ dan $b$ di dalam $f'(a)$, serta mengira $f^{-1}$ sama dengan $1/f$. Dua jebakan itu adalah sumber kesalahan terbanyak pada subbab ini.
+- **Fondasi Bab 8:** ide mesin dibalik dan cermin kemiringan ini akan langsung dipakai untuk mendefinisikan $\ln x$, $e^x$, dan invers trigonometri pada subbab berikutnya.
+
+Sebelum lanjut ke latihan, uji pemahamanmu dengan tiga pertanyaan lisan. Pertama, kalau $f(2) = 7$, berapa nilai $f^{-1}(7)$ dan titik cermin apa yang terbentuk?
+
+Kedua, kalau $f'(2) = 5$ dan $f(2) = 7$, berapa nilai $(f^{-1})'(7)$? Ketiga, kenapa jawaban pertanyaan kedua tidak memakai $f'(7)$?
+
+Kalau tiga pertanyaan itu bisa kamu jawab dengan kalimatmu sendiri, fondasi subbab ini sudah kokoh. Jawabannya berturut-turut adalah $2$ dengan titik cermin $(7, 2)$, lalu $1/5$, dan alasannya adalah kemiringan pasangan cermin dibaca di titik asal $a = 2$.
 
 ## Latihan soal
 
-Kerjakan soal-soal berikut dari bank soal subbab ini. Untuk soal turunan invers, biasakan menuliskan nilai $a$ dan $f(a) = b$ lebih dulu sebelum membalik $f'(a)$.
+Kerjakan soal-soal berikut dari bank soal subbab ini. Untuk soal turunan invers, biasakan menuliskan nilai $a$ dan persamaan $f(a) = b$ lebih dulu sebelum membalik $f'(a)$.
+
+Tulis juga pasangan titik cerminnya pada setiap soal. Kebiasaan kecil itu menjaga alamat $a$ dan $b$ tetap tidak tertukar saat soal mulai terasa menekan.
 
 <Latihan bab="08-fungsi-invers-dan-transenden" subbab="fungsi-invers-dan-turunannya" />
