@@ -8,7 +8,7 @@ export const SITES = {
         slug: 'kalkulus',
         title: 'Kalkulus I',
         color: 'blue',
-        summary: 'Fokus UAS 2026: limit trigonometri, aturan rantai, gerak partikel, kecekungan kurva, antiturunan umum, TDK I & II, substitusi integral, dan TNR integral.',
+        summary: 'Fokus UAS 2026 (15 Soal Resmi Dosen): limit trigonometri, aturan rantai, gerak partikel, kecekungan, antiturunan, TDK I & II, substitusi & sifat simetri, TNR integral, pecahan parsial, turunan transenden, serta luas & volume benda putar.',
       },
       {
         slug: 'aljabar-linier',
