@@ -1034,7 +1034,116 @@
   }
 }
 
+/* =========================================================
+   Wave 4 final: kertas ujian, pasangan soal, rumus panjang
+   (aditif, scoped ketat ke .reader-body)
+   ========================================================= */
+
+/* Pemisah --- antara Lembar Soal dan Kunci: garis tegas ala kertas ujian */
+.reader-body :where(hr) {
+  margin-block: 2.6rem;
+  border: 0;
+  border-block-start: 2px solid var(--border-strong);
+  position: relative;
+}
+
+/* Kotak ulangan soal: lega, kontras penuh, daftar di dalamnya rapat rapi */
+.reader-body :where(blockquote) {
+  color: var(--ink);
+  line-height: 1.82;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--panel) 65%, transparent);
+}
+
+.reader-body :where(blockquote) :where(ul, ol) {
+  margin-block: .6rem;
+  padding-inline-start: 1.3rem;
+  display: grid;
+  gap: .45rem;
+}
+
+.reader-body :where(blockquote) :where(p) {
+  margin-block: 0 .8rem;
+}
+
+.reader-body :where(blockquote) > :last-child {
+  margin-block-end: 0;
+}
+
+/* h4 pemisah pasangan soal: lebih tegas dari teks isi */
+.reader-body h4 {
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+/* Rumus display panjang (pecahan parsial): lega, scroll terkendali */
+.reader-body :where(.katex-display) {
+  max-width: 100%;
+  overscroll-behavior-x: contain;
+  text-align: center;
+}
+
+.reader-body :where(.katex-display) > .katex {
+  font-size: 1.04em;
+  line-height: 1.5;
+}
+
+.dark .reader-body :where(.katex-display),
+.dark .reader-body :where(blockquote),
+.dark .reader-body :where(details) {
+  border-color: var(--border-strong);
+}
+
+/* Tabel: header lengket saat scroll vertikal panjang tidak dipakai;
+   cukup pastikan sel rumus tidak memaksa lebar halaman */
+.reader-body :where(th, td) .katex {
+  white-space: nowrap;
+}
+
+.reader-body :where(img, svg, video) {
+  max-width: 100%;
+  height: auto;
+}
+
+.reader-body :where(pre) {
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+
+@media (max-width: 430px) {
+  .reader-body :where(hr) {
+    margin-block: 2rem;
+  }
+
+  .reader-body :where(blockquote) {
+    padding: .85rem .9rem;
+    border-radius: 10px;
+  }
+
+  .reader-body :where(.katex-display) {
+    margin-block: 1.1rem;
+    padding-block: .8rem;
+    border-radius: 10px;
+  }
+
+  .reader-body :where(.katex-display) > .katex {
+    font-size: .98em;
+  }
+
+  .reader-body :where(details) {
+    padding: .75rem .85rem;
+  }
+}
+
 @media print {
+  .reader-body :where(.katex-display),
+  .reader-body :where(blockquote) {
+    break-inside: avoid;
+    overflow: visible;
+  }
+
+  .reader-body h4 {
+    break-after: avoid;
+  }
   .reader-sidebar,
   .reader-toc,
   .reader-completion,
