@@ -38,19 +38,19 @@ export const SITES = {
       {
         slug: 'ppkn',
         title: 'Pendidikan Kewarganegaraan',
-        color: 'red',
+        color: 'blue',
         summary: 'Identitas nasional, konstitusi, hak dan kewajiban warga negara, demokrasi Indonesia, serta ketahanan nasional.',
       },
       {
         slug: 'pancasila',
         title: 'Pancasila',
-        color: 'amber',
+        color: 'crimson',
         summary: 'Sejarah perumusan, nilai dasar tiap sila, Pancasila sebagai dasar dan ideologi negara, serta studi kasus aktual.',
       },
       {
         slug: 'bahasa-indonesia',
         title: 'Bahasa Indonesia',
-        color: 'sky',
+        color: 'coral',
         summary: 'Penerapan ejaan baku, penyusunan kalimat efektif, pengembangan paragraf, hingga tata tulis karya ilmiah.',
       },
     ],

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { normalPracticeCourse } from '@/config/sites';
 import { source } from '@/lib/source';
 
 function siteOrigin(): string | undefined {
@@ -11,7 +12,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const origin = siteOrigin();
   if (!origin) return [];
 
-  const publicRoutes = ['/', '/belajar', '/latihan', '/uas', '/uas/tabel-z', '/beli', '/leaderboard', '/ketentuan'];
+  // /uas/tabel-z hanya ada di Ruang Statistika (di umum rutenya notFound).
+  const publicRoutes = ['/', '/belajar', '/latihan', '/uas', ...(normalPracticeCourse ? ['/uas/tabel-z'] : []), '/beli', '/leaderboard', '/ketentuan'];
   // source only exposes free (gratis) lessons, so paid material never leaks here.
   const lessonRoutes = source.getPages().map((page) => page.url);
 

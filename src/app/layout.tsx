@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { RootProvider } from 'fumadocs-ui/provider/next';
 import type { ReactNode } from 'react';
-import { formatRupiah, site } from '@/config/sites';
+import { formatRupiah, SITE, site } from '@/config/sites';
 import { TopLoadingBar } from '@/components/ui/top-loading-bar';
 import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 };
 
 export default function Layout({ children }: { children: ReactNode }) {
-  return <html lang="id" suppressHydrationWarning>
+  return <html lang="id" data-site={SITE} suppressHydrationWarning>
     <body className="portal flex min-h-screen flex-col">
       <a className="skip-link" href="#konten-utama">Lewati ke konten utama</a>
       <TopLoadingBar />

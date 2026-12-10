@@ -1,3 +1,5 @@
+import { SITE } from "@/config/sites";
+
 export const XP_BY_SOURCE = { read: 10, correct: 20 } as const;
 
 export const LEARNING_TIERS = [
@@ -5,7 +7,7 @@ export const LEARNING_TIERS = [
   { minimum: 100, label: "Mulai Paham" },
   { minimum: 300, label: "Si Pintar" },
   { minimum: 600, label: "Si Ambis" },
-  { minimum: 1000, label: "Suhu Statistika" },
+  { minimum: 1000, label: SITE === "umum" ? "Suhu Ruang Umum" : "Suhu Statistika" },
 ] as const;
 
 export function getLearningTier(xp: number) {

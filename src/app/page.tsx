@@ -28,6 +28,30 @@ const COURSE_ICONS: Record<string, { src: string; alt: string; width: number; he
     width: 512,
     height: 391,
   },
+  'bahasa-indonesia': {
+    src: '/images/home/umum/icon-bahasa-indonesia.png',
+    alt: 'Ilustrasi buku dan pena untuk Bahasa Indonesia',
+    width: 640,
+    height: 589,
+  },
+  pancasila: {
+    src: '/images/home/umum/icon-pancasila.png',
+    alt: 'Ilustrasi perisai Garuda Pancasila untuk Pancasila',
+    width: 639,
+    height: 640,
+  },
+  ppkn: {
+    src: '/images/home/umum/icon-kewarganegaraan.png',
+    alt: 'Ilustrasi bendera dan gedung negara untuk Pendidikan Kewarganegaraan',
+    width: 638,
+    height: 640,
+  },
+  agama: {
+    src: '/images/home/umum/icon-pai.png',
+    alt: 'Ilustrasi kitab dan masjid untuk Pendidikan Agama',
+    width: 640,
+    height: 625,
+  },
 };
 
 export default function Home() {
@@ -64,6 +88,11 @@ export default function Home() {
   const secondaryCourses = featuredCourse
     ? courseSummaries.filter((course) => course.slug !== featuredCourse.slug)
     : courseSummaries;
+
+  const mascot =
+    SITE === 'umum'
+      ? { src: '/images/home/umum/mascot-umum.png', width: 734, height: 900 }
+      : { src: '/images/home/mascot-hero.png', width: 960, height: 916 };
 
   const highlights = [
     {
@@ -161,11 +190,11 @@ export default function Home() {
               <div className={styles.heroArch} aria-hidden="true" />
               <div className={styles.heroAccentDisk} aria-hidden="true" />
               <Image
-                src="/images/home/mascot-hero.png"
-                alt={SITE === 'statistika' ? 'Maskot burung hantu Ruang Statistika membawa buku ajar' : 'Maskot belajar portal kuliah'}
-                width={960}
-                height={916}
-                sizes="(max-width: 960px) 100vw, 960px"
+                src={mascot.src}
+                alt={SITE === 'statistika' ? 'Maskot burung hantu Ruang Statistika membawa buku ajar' : 'Maskot Jelly Ruang Umum membawa buku ajar'}
+                width={mascot.width}
+                height={mascot.height}
+                sizes={SITE === 'umum' ? '(max-width: 734px) 100vw, 734px' : '(max-width: 960px) 100vw, 960px'}
                 className={styles.heroMascot}
                 priority
               />

@@ -8,13 +8,17 @@ import { getQuestions } from '@/lib/questions';
 import { getAuthorizedMaterialSource, getMaterialSource } from '@/lib/source';
 import styles from './uas.module.css';
 
+const uasDescription = normalPracticeCourse
+  ? 'Peta materi sesudah UTS, simulator kurva normal, dan latihan soal UAS untuk seluruh mata kuliah.'
+  : 'Peta materi sesudah UTS dan latihan soal UAS untuk seluruh mata kuliah.';
+
 export const metadata = {
   title: 'Jalur Cepat UAS',
-  description: 'Peta materi sesudah UTS, simulator kurva normal, dan latihan soal UAS untuk seluruh mata kuliah.',
+  description: uasDescription,
   openGraph: {
     type: 'website',
     title: 'Jalur Cepat UAS',
-    description: 'Peta materi sesudah UTS, simulator kurva normal, dan latihan soal UAS untuk seluruh mata kuliah.',
+    description: uasDescription,
   },
 };
 
