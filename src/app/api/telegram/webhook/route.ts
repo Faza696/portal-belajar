@@ -1,4 +1,4 @@
-﻿import { timingSafeEqual } from 'node:crypto';
+import { timingSafeEqual } from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { query, type Order } from '@/lib/server/db';
 import { approveOrder, fulfillmentProduct, rejectOrder, reviewOrder, revokeLicense, sendLicense } from '@/lib/server/fulfillment';
@@ -219,6 +219,8 @@ export async function POST(request: Request) {
       );
     }
   } catch (err) {
+    const detail = err instanceof Error ? `${err.name}: ${err.message}` : String(err);
+    console.error('Webhook Telegram gagal memproses.', detail);
     const msg = err instanceof Error ? err.message : 'Gagal memproses.';
     await tg(token, 'answerCallbackQuery', { callback_query_id: cb.id, text: msg, show_alert: true });
   }
