@@ -1,4 +1,4 @@
-﻿import 'server-only';
+import 'server-only';
 import { z } from 'zod';
 import { requireAdmin } from './admin-auth';
 import { DbError, query, rpc, write, type License, type Order, type Product } from './db';
@@ -145,8 +145,9 @@ export async function autoApproveOrderIfEligible(orderId: string): Promise<AutoA
   let emailSent = false;
   try {
     emailSent = await sendLicense(license, product.site);
-  } catch {
-    console.error('Pengiriman email auto-ACC gagal.');
+  } catch (error) {
+    const detail = error instanceof Error ? ${error.name}:  : String(error);
+    console.error('Pengiriman email auto-ACC gagal.', detail);
   }
   await notifyAutoApproved(order, license, emailSent);
 
