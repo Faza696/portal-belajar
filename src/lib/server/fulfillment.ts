@@ -146,7 +146,7 @@ export async function autoApproveOrderIfEligible(orderId: string): Promise<AutoA
   try {
     emailSent = await sendLicense(license, product.site);
   } catch (error) {
-    const detail = error instanceof Error ? ${error.name}:  : String(error);
+    const detail = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
     console.error('Pengiriman email auto-ACC gagal.', detail);
   }
   await notifyAutoApproved(order, license, emailSent);
