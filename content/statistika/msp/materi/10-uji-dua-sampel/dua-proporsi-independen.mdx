@@ -18,78 +18,54 @@ estimasi_menit: 45
 
 <TujuanBelajar>
 
-Setelah mempelajari halaman ini, kamu dapat menguasai empat keterampilan penting untuk ujian:
+Setelah mempelajari halaman ini, kamu dapat:
 
-- Menghitung **proporsi sampel** $p_1 = X_1/n_1$ dan $p_2 = X_2/n_2$ serta **penduga titik** $p_1 - p_2$ bagi selisih proporsi populasi $\pi_1 - \pi_2$, dan memeriksa **syarat pendekatan normal** $n_1\pi_1$, $n_1(1-\pi_1)$, $n_2\pi_2$, $n_2(1-\pi_2) \ge 5$.
-- Menjalankan **uji $Z$ dua proporsi** dengan **proporsi gabungan** $\bar{p} = (X_1 + X_2)/(n_1 + n_2)$ untuk $H_0: \pi_1 = \pi_2$, untuk ketiga arah hipotesis, lengkap dengan *p-value*.
-- Membangun **selang kepercayaan bagi $\pi_1 - \pi_2$** dengan galat baku **tak tergabung**, dan menjelaskan kenapa uji memakai proporsi gabungan sedangkan selang tidak.
-- Membedakan hasil uji satu sisi dan selang dua sisi yang terlihat berbeda, serta menjaga **arah selisih** $p_1 - p_2$ tetap konsisten dari hipotesis sampai kesimpulan.
+- Menghitung $p_1 = X_1/n_1$, $p_2 = X_2/n_2$, dan penduga titik $p_1 - p_2$ bagi $\pi_1 - \pi_2$, serta memeriksa syarat $n_1\pi_1$, $n_1(1-\pi_1)$, $n_2\pi_2$, $n_2(1-\pi_2) \ge 5$.
+- Menjalankan **uji $Z$ dua proporsi** dengan proporsi gabungan $\bar{p} = (X_1 + X_2)/(n_1 + n_2)$ untuk $H_0: \pi_1 = \pi_2$, ketiga arah hipotesis, lengkap dengan *p-value*.
+- Membangun **selang kepercayaan bagi $\pi_1 - \pi_2$** dengan galat baku tak tergabung, dan menjelaskan kenapa uji memakai $\bar{p}$ sedangkan selang tidak.
+- Membedakan uji satu sisi dari selang dua sisi, serta menjaga arah $p_1 - p_2$ konsisten dari hipotesis sampai kesimpulan.
 
 </TujuanBelajar>
 
 ## Prasyarat
 
-Pastikan kamu sudah lancar menjalankan [Uji satu proporsi](../09-uji-hipotesis-satu-sampel/uji-satu-proporsi), karena subbab ini memperluas ide yang sama dari satu proporsi populasi $\pi$ menjadi selisih dua proporsi populasi $\pi_1 - \pi_2$.
-
-Kamu juga perlu mengingat logika dua sampel independen dari [Uji Z dua rataan (ragam diketahui)](./dua-rataan-ragam-diketahui): dua kelompok yang berbeda dan saling bebas, masing-masing menyumbang satu penduga, lalu selisih kedua penduga itu yang diuji. Bedanya, di sini yang dibandingkan bukan rataan melainkan **proporsi keberhasilan** pada dua kelompok.
+Kamu perlu lancar [Uji satu proporsi](../09-uji-hipotesis-satu-sampel/uji-satu-proporsi): subbab ini memperluas satu proporsi $\pi$ menjadi selisih $\pi_1 - \pi_2$. Logika dua kelompok bebasnya sama seperti [Uji Z dua rataan (ragam diketahui)](./dua-rataan-ragam-diketahui), hanya yang dibandingkan adalah **proporsi keberhasilan**, bukan rataan.
 
 <Catatan judul="Peta bab">
 
-**Tag posisi bab: Fokus Utama UAS** — uji dua proporsi adalah pasangan uji dua rataan untuk data kategorik (keluarga uji proporsi Bab 9–10: satu proporsi 9.4 → dua proporsi di sini); notasi yang dipakai halaman ini mengikuti dosen/Levine: $\pi$ untuk proporsi populasi dan $p$ untuk proporsi sampel.
+**Tag posisi bab: Fokus Utama UAS** — pasangan uji dua rataan untuk data kategorik (satu proporsi 9.4 → dua proporsi di sini). Notasi mengikuti dosen/Levine: $\pi$ untuk populasi, $p$ untuk sampel.
 
 </Catatan>
 
 ## Gambaran dan intuisi
 
-Di UAS, topik ini muncul dalam bentuk soal cerita seperti membandingkan tingkat konversi dua halaman web, dukungan pemilih pria vs. wanita, atau tingkat kesembuhan grup obat vs. kontrol. Kata kunci yang harus langsung kamu lingkari adalah **dua kelompok berbeda yang saling bebas**, **proporsi / persentase / $X$ sukses dari $n$ percobaan**, serta bedakan **uji $H_0: \pi_1 = \pi_2$ (pakai $\bar{p}$ gabungan)** dari **selang kepercayaan (pakai $p_1, p_2$ terpisah)**.
+Di UAS, soal ini berbentuk membandingkan konversi dua halaman web, dukungan pemilih pria vs wanita, atau kesembuhan obat vs kontrol. Lingkari kata kuncinya: **dua kelompok berbeda yang saling bebas**, **$X$ sukses dari $n$ percobaan**, lalu bedakan **uji $H_0: \pi_1 = \pi_2$ (pakai $\bar{p}$)** dari **selang kepercayaan (pakai $p_1, p_2$ terpisah)**.
 
-Bayangkan dua cabang toko menawarkan program loyalitas yang sama, lalu Cabang A mencatat $60\%$ pendaftar dan Cabang B mencatat $40\%$. Selisih $20$ poin persentase terlihat besar, tetapi kita perlu memastikan apakah selisih itu nyata atau masih wajar akibat goyangan acak survei.
+<BahasaGampang judul="Intuisi 10 detik: uji pakai kacamata H0, selang pakai apa adanya">
 
-<BahasaGampang judul="Uji pakai kacamata H0 (digabung), selang pakai apa adanya (terpisah)">
+Kurir A tepat waktu $60/100$, Kurir B $40/100$. Saat **menguji** klaim *"keduanya sama persis"*, campur semua pengiriman jadi satu keranjang $\bar{p} = (60+40)/200 = 0{,}50$.
 
-Bayangkan kamu membandingkan tingkat ketepatan waktu dua kurir: Kurir A ($60/100$) dan Kurir B ($40/100$). Saat **menguji** klaim *"kedua kurir sebenarnya sama persis"*, kamu mencampur semua pengiriman menjadi satu keranjang bersama $\bar{p} = (60+40)/200 = 0{,}50$ untuk menaksir satu tingkat ketepatan tunggal.
-
-Sebaliknya, saat membuat **selang kepercayaan** untuk menebak selisih aslinya, kamu tidak menganggap keduanya sama sehingga masing-masing kurir tetap memakai catatannya sendiri ($p_1 = 0{,}60$ dan $p_2 = 0{,}40$). Ingat saja: **uji = gabung $\bar{p}$**, **selang = pisah $p_1, p_2$**.
+Saat membuat **selang** untuk menebak selisih aslinya, jangan anggap keduanya sama: tiap kurir memakai catatannya sendiri ($p_1 = 0{,}60$, $p_2 = 0{,}40$). Ingat: **uji = gabung $\bar{p}$**, **selang = pisah $p_1, p_2$**.
 
 </BahasaGampang>
 
-Untuk mengujinya, kita membagi selisih proporsi sampel $p_1 - p_2$ dengan "penggaris" galat bakunya. Namun di subbab ini ada satu aturan emas yang tidak boleh tertukar: rumus galat baku untuk **uji hipotesis** berbeda dengan galat baku untuk **selang kepercayaan**.
-
-
-<AlurVisual
-  judul="Alur Cepat Uji Dua Proporsi Independen"
-  langkah={[
-    { label: "1. Cek Desain", judul: "Dua Kelompok Berbeda dan Bebas", ringkas: "Dua sampel dari dua populasi berbeda, bukan orang yang sama diukur dua kali. Periksa syarat pendekatan normal: n1 pi1, n1(1-pi1), n2 pi2, n2(1-pi2) minimal 5.", warna: "sky" },
-    { label: "2. Hitung Proporsi", judul: "p1, p2, dan Selisihnya", ringkas: "p1 = X1/n1, p2 = X2/n2. Selisih p1 - p2 adalah penduga titik bagi pi1 - pi2. Tetapkan arah selisih secara tertulis.", warna: "teal" },
-    { label: "3. Pilih Galat Baku", judul: "Gabungan untuk Uji, Terpisah untuk Selang", ringkas: "Uji H0 pi1 = pi2 memakai proporsi gabungan pbar. Selang kepercayaan memakai p1 dan p2 masing-masing. Jangan tertukar.", warna: "emerald" },
-  ]}
-/>
+Selisih $p_1 - p_2$ selalu dibagi "penggaris" galat bakunya. Aturan emasnya: galat baku **uji** berbeda dari galat baku **selang**, dan keduanya tidak boleh tertukar.
 
 ## Definisi formal
 
 <Definisi judul="Proporsi sampel, penduga titik selisih, dan syarat pendekatan normal">
 
-Merujuk pada *Chapter 10.pdf* hlm. 34–36 dan *Pendugaan parameter.ppt* slide 29–31, misalkan dua sampel independen diambil dari dua populasi.
+Dua sampel independen diambil dari dua populasi (*Chapter 10.pdf* hlm. 34–36; *Pendugaan parameter.ppt* slide 29–31). Sampel 1 berukuran $n_1$ dengan $X_1$ keberhasilan, sampel 2 berukuran $n_2$ dengan $X_2$ keberhasilan:
 
-Sampel 1 berukuran $n_1$ dengan $X_1$ keberhasilan, dan sampel 2 berukuran $n_2$ dengan $X_2$ keberhasilan. **Proporsi sampel** masing-masing adalah:
+$$p_1 = \frac{X_1}{n_1}, \qquad p_2 = \frac{X_2}{n_2}, \qquad \text{penduga titik } \pi_1 - \pi_2 \text{ adalah } p_1 - p_2.$$
 
-$$p_1 = \frac{X_1}{n_1}, \qquad p_2 = \frac{X_2}{n_2}.$$
+Arah selisih mengikuti labelmu: populasi 1 dikurangi populasi 2. Membalik label membalik tanda $p_1 - p_2$, jadi hipotesis satu sisinya wajib ikut dibalik.
 
-Parameter yang diuji atau diduga adalah **selisih proporsi populasi** $\pi_1 - \pi_2$, dan **penduga titiknya** adalah selisih proporsi sampel:
-
-$$p_1 - p_2.$$
-
-Arah selisih selalu mengikuti label yang kamu tetapkan: populasi 1 dikurangi populasi 2. Membalik label akan membalik tanda $p_1 - p_2$, jadi hipotesis satu sisinya wajib ikut dibalik.
-
-Asumsi yang dipakai sumber:
-
-- Kedua sampel diambil secara **acak dan saling bebas** (kelompok 1 dan kelompok 2 berisi unit yang berbeda, bukan pasangan unit yang sama).
-- Banyaknya keberhasilan pada tiap sampel mengikuti sebaran **binomial**, dan ukuran sampel cukup besar sehingga pendekatan **normal** layak dipakai.
-- Syarat pendekatan normalnya adalah keempat hasil kali berikut minimal $5$ (*Chapter 10.pdf* hlm. 34):
+Asumsinya: kedua sampel **acak dan saling bebas** (unit berbeda, bukan pasangan unit yang sama), keberhasilan tiap sampel **binomial**, dan sampel cukup besar untuk pendekatan **normal**:
 
 $$n_1\pi_1 \ge 5, \qquad n_1(1 - \pi_1) \ge 5, \qquad n_2\pi_2 \ge 5, \qquad n_2(1 - \pi_2) \ge 5.$$
 
-Karena $\pi_1$ dan $\pi_2$ tidak diketahui, dalam praktik syarat ini diperiksa dengan proporsi yang tersedia: untuk keperluan uji, $\pi_1$ dan $\pi_2$ didekati oleh proporsi gabungan $\bar{p}$ (karena $H_0$ menyatakan keduanya sama), sehingga yang diperiksa adalah $n_1\bar{p}$, $n_1(1 - \bar{p})$, $n_2\bar{p}$, dan $n_2(1 - \bar{p})$; untuk keperluan selang, $\pi_1$ dan $\pi_2$ didekati oleh $p_1$ dan $p_2$ masing-masing, sehingga yang diperiksa pada dasarnya adalah banyaknya keberhasilan dan kegagalan teramati ($X_1$, $n_1 - X_1$, $X_2$, $n_2 - X_2$). Pada semua contoh di halaman ini kedua cara pemeriksaan itu terpenuhi.
+Karena $\pi_1, \pi_2$ tak diketahui, periksa syarat itu dengan penduga yang tersedia. Untuk uji pakai $\bar{p}$ (karena $H_0$ menyatakan keduanya sama): $n_1\bar{p}$, $n_1(1-\bar{p})$, $n_2\bar{p}$, $n_2(1-\bar{p})$; untuk selang pakai hitungan teramati $X_1$, $n_1-X_1$, $X_2$, $n_2-X_2$.
 
 </Definisi>
 
@@ -97,28 +73,27 @@ Karena $\pi_1$ dan $\pi_2$ tidak diketahui, dalam praktik syarat ini diperiksa d
 
 <TabelGeser judul="Daftar simbol dua proporsi independen">
 
-| Simbol | Arti dalam bahasa biasa | Contoh angka pada Proposition A (Contoh 2) |
+| Simbol | Arti | Contoh angka Proposition A (Contoh 2) |
 | --- | --- | --- |
-| $X_1$, $X_2$ | Banyaknya keberhasilan pada sampel 1 dan sampel 2 | $36$ dan $31$ suara Yes |
-| $n_1$, $n_2$ | Ukuran sampel 1 dan sampel 2 | $72$ laki-laki dan $50$ perempuan |
-| $p_1 = X_1/n_1$ | Proporsi sampel 1 | $36/72 = 0{,}50$ |
-| $p_2 = X_2/n_2$ | Proporsi sampel 2 | $31/50 = 0{,}62$ |
-| $\pi_1$, $\pi_2$ | Proporsi populasi 1 dan populasi 2 (parameter) | Proporsi Yes sebenarnya |
+| $X_1$, $X_2$ | Banyaknya keberhasilan sampel 1 dan 2 | $36$ dan $31$ suara Yes |
+| $n_1$, $n_2$ | Ukuran sampel 1 dan 2 | $72$ laki-laki dan $50$ perempuan |
+| $p_1 = X_1/n_1$, $p_2 = X_2/n_2$ | Proporsi sampel (penduga, *p-hat*) | $36/72 = 0{,}50$; $31/50 = 0{,}62$ |
+| $\pi_1$, $\pi_2$ | Proporsi populasi (parameter) | Proporsi Yes sebenarnya |
 | $p_1 - p_2$ | Penduga titik bagi $\pi_1 - \pi_2$ | $0{,}50 - 0{,}62 = -0{,}12$ |
-| $\bar{p} = (X_1 + X_2)/(n_1 + n_2)$ | Proporsi gabungan kedua sampel (hanya untuk uji) | $67/122 \approx 0{,}5492$ |
+| $\bar{p} = (X_1+X_2)/(n_1+n_2)$ | Proporsi gabungan (hanya untuk uji) | $67/122 \approx 0{,}5492$ |
 | $\text{SE}_{\text{gabungan}}$ | Galat baku uji, dari $\bar{p}$ | $0{,}0916$ |
-| $\text{SE}_{\text{terpisah}}$ | Galat baku selang, dari $p_1$ dan $p_2$ sendiri-sendiri | $0{,}0905$ |
+| $\text{SE}_{\text{terpisah}}$ | Galat baku selang, dari $p_1, p_2$ sendiri | $0{,}0905$ |
 
 </TabelGeser>
 
 </KamusSimbol>
 
-<Catatan judul="Jembatan notasi: π untuk populasi, p untuk sampel, dan jebakan label grup">
+<Catatan judul="Jembatan notasi dan jebakan label grup">
 
-Buku teks memakai huruf Yunani $\pi$ untuk proporsi **populasi** (parameter) dan huruf Latin $p$ untuk proporsi **sampel** (penduga, yang di sebagian slide ditulis $\hat{p}$ atau *p-hat*). Jadi $\pi_1, \pi_2$ adalah parameter yang tidak diketahui, sedangkan $p_1 = X_1/n_1$ dan $p_2 = X_2/n_2$ adalah penduga *p-hat* masing-masing; halaman ini konsisten menulis $\pi_1 - \pi_2$ untuk parameter dan $p_1 - p_2$ untuk penduganya. Slide UNPAD kadang menulis selang bagi $\pi_1 - \pi_2$ dengan lambang $p_1 - p_2$, tetapi maknanya tetap selisih proporsi populasi.
+$\pi_1, \pi_2$ adalah parameter tak diketahui; $p_1, p_2$ penduganya (sebagian slide menulis $\hat{p}$). Slide UNPAD kadang menulis selang bagi $\pi_1 - \pi_2$ dengan lambang $p_1 - p_2$, tetapi maknanya tetap selisih populasi.
 
-- **Jebakan label grup:** pada contoh tikus di slide UNPAD, Grup 1 adalah kontrol dan Grup 2 adalah perlakuan, tetapi jawaban di slide berikutnya menulis selang positif $0{,}04989$ sampai $0{,}43011$.
-- **Arah yang konsisten:** selang positif itu hanya masuk akal untuk arah **perlakuan dikurangi kontrol** ($0{,}60 - 0{,}36 = +0{,}24$), bukan untuk arah label literal Grup 1 dikurangi Grup 2 ($0{,}36 - 0{,}60 = -0{,}24$), dan Contoh 3 membedah jembatan arah itu secara eksplisit.
+- Pada contoh tikus, Grup 1 = kontrol dan Grup 2 = perlakuan, tetapi jawaban slide menulis selang positif $0{,}04989$ sampai $0{,}43011$.
+- Selang positif itu hanya masuk akal untuk arah **perlakuan − kontrol** ($0{,}60 - 0{,}36 = +0{,}24$), bukan label literalnya ($0{,}36 - 0{,}60 = -0{,}24$); Contoh 3 membedahnya.
 
 </Catatan>
 
@@ -128,16 +103,13 @@ Buku teks memakai huruf Yunani $\pi$ untuk proporsi **populasi** (parameter) dan
 
 $$\bar{p} = \frac{X_1 + X_2}{n_1 + n_2}, \qquad Z_{\text{hit}} = \frac{(p_1 - p_2) - 0}{\sqrt{\bar{p}(1 - \bar{p})\left(\dfrac{1}{n_1} + \dfrac{1}{n_2}\right)}}$$
 
-**Terjemahan lisan dan arti setiap simbol** (*Chapter 10.pdf* hlm. 36–38):
+**Bedah suku rumus** (*Chapter 10.pdf* hlm. 36–38):
 
-- **Pembilang $(p_1 - p_2) - 0$:** seberapa jauh selisih proporsi yang kamu amati meleset dari selisih yang diklaim di $H_0$. Karena $H_0$ menyatakan $\pi_1 = \pi_2$, selisih yang diklaim adalah $0$, sehingga pembilangnya menyusut menjadi $p_1 - p_2$.
-- **Proporsi gabungan $\bar{p}$:** di bawah $H_0$, kedua populasi berbagi satu proporsi bersama, jadi penduga terbaiknya diperoleh dengan menggabungkan seluruh keberhasilan dan seluruh sampel dari kedua kelompok. Inilah alasan galat baku uji memakai $\bar{p}$, bukan $p_1$ dan $p_2$ sendiri-sendiri.
-- **Penyebut $\sqrt{\bar{p}(1 - \bar{p})(1/n_1 + 1/n_2)}$:** galat baku selisih $p_1 - p_2$ bila $H_0$ benar. Faktor $\bar{p}(1 - \bar{p})$ adalah keragaman satu pengamatan Bernoulli dengan proporsi bersama $\bar{p}$, dan faktor $(1/n_1 + 1/n_2)$ muncul karena selisih dua penduga bebas menjumlahkan keragaman kedua penduga itu. Semakin besar $n_1$ dan $n_2$, faktor $(1/n_1 + 1/n_2)$ mengecil, galat baku mengecil, dan selisih proporsi yang sama menjadi bukti yang makin kuat.
-- **Statistik $Z$, bukan $t$:** karena proporsi adalah rataan dari data 0–1 dan keragamannya ditentukan oleh proporsinya sendiri, pendekatan normal langsung dipakai tanpa derajat bebas. Nilai kritisnya dibaca dari tabel $Z$ (Normal baku).
-
-**Bentuk umum dengan patokan tak-nol.** Sumber di halaman ini selalu menguji patokan $0$ ($\pi_1 = \pi_2$).
-
-Bila suatu soal menguji patokan $(\pi_1 - \pi_2)_0 \neq 0$, misalnya "proporsi 1 melebihi proporsi 2 sebesar $0{,}10$", proporsi gabungan tidak lagi masuk akal karena $H_0$ tidak menyatakan kedua proporsi sama; galat bakunya memakai $p_1$ dan $p_2$ terpisah seperti pada selang kepercayaan di bawah. Kenali bedanya agar kamu tidak memaksakan $\bar{p}$ pada patokan tak-nol.
+- **Pembilang $(p_1-p_2)-0$:** jarak selisih teramati dari selisih yang diklaim $H_0$. Karena $H_0: \pi_1 = \pi_2$, klaimnya $0$, jadi pembilang menyusut jadi $p_1 - p_2$.
+- **$\bar{p}$ gabungan:** di bawah $H_0$ kedua populasi berbagi satu proporsi, jadi penduga terbaiknya menggabungkan seluruh keberhasilan dan seluruh sampel. Inilah alasan SE uji memakai $\bar{p}$, bukan $p_1, p_2$ sendiri.
+- **Penyebut $\sqrt{\bar{p}(1-\bar{p})(1/n_1+1/n_2)}$:** galat baku selisih bila $H_0$ benar. Faktor $\bar{p}(1-\bar{p})$ adalah keragaman satu pengamatan Bernoulli berproporsi $\bar{p}$; faktor $(1/n_1+1/n_2)$ muncul karena selisih dua penduga bebas menjumlahkan keragaman keduanya, dan mengecil saat $n_1, n_2$ membesar.
+- **$Z$, bukan $t$:** proporsi adalah rataan data 0–1 dan keragamannya ditentukan proporsinya sendiri, jadi pendekatan normal langsung dipakai **tanpa derajat bebas** (df tidak ada). Nilai kritis dibaca dari tabel $Z$.
+- **Patokan tak-nol:** $\bar{p}$ hanya sah untuk $H_0: \pi_1 = \pi_2$. Bila patokannya $(\pi_1-\pi_2)_0 \neq 0$ (mis. selisih $0{,}10$), $H_0$ tidak menyatakan kesamaan, jadi SE memakai $p_1, p_2$ terpisah seperti selang.
 
 </Rumus>
 
@@ -145,24 +117,24 @@ Bila suatu soal menguji patokan $(\pi_1 - \pi_2)_0 \neq 0$, misalnya "proporsi 1
 
 $$(p_1 - p_2) - Z_{\alpha/2}\sqrt{\frac{p_1(1 - p_1)}{n_1} + \frac{p_2(1 - p_2)}{n_2}} < \pi_1 - \pi_2 < (p_1 - p_2) + Z_{\alpha/2}\sqrt{\frac{p_1(1 - p_1)}{n_1} + \frac{p_2(1 - p_2)}{n_2}}$$
 
-**Terjemahan lisan dan arti setiap simbol** (*Chapter 10.pdf* hlm. 42; *Pendugaan parameter.ppt* slide 30–31):
+**Bedah suku rumus** (*Chapter 10.pdf* hlm. 42; *Pendugaan parameter.ppt* slide 30–31):
 
-- **Titik tengah $p_1 - p_2$:** tebakan tunggal terbaikmu untuk $\pi_1 - \pi_2$ dari dua sampel yang ada.
-- **Galat baku terpisah $\sqrt{p_1(1 - p_1)/n_1 + p_2(1 - p_2)/n_2}$:** setiap kelompok menyumbang keragamannya sendiri, $p_1(1 - p_1)/n_1$ dan $p_2(1 - p_2)/n_2$, lalu keduanya dijumlahkan karena kedua sampel bebas. Di sini **tidak ada** $\bar{p}$, karena selang tidak mengasumsikan $\pi_1 = \pi_2$; justru selang dibangun untuk menampung kemungkinan keduanya berbeda. Proporsi yang mendekati $0$ atau $1$ menyumbang keragaman yang lebih kecil, karena hasil pengamatannya hampir selalu sama.
-- **Margin galat $Z_{\alpha/2} \times \text{SE}_{\text{terpisah}}$:** lebar ketidakpastian di kiri dan kanan titik tengah. Untuk selang $95\%$, $Z_{0{,}025} = 1{,}96$.
-- **Kaitan dengan uji dua sisi:** selang $(1 - \alpha)100\%$ berpasangan tepat dengan uji **dua sisi** pada taraf $\alpha$ hanya bila galat baku yang dipakai sama. Karena uji di subbab ini memakai galat baku gabungan sedangkan selang memakai galat baku terpisah, kaitan itu bersifat **hampir**, bukan persis: pada kasus perbatasan, uji dua sisi dan selang bisa memberi kesan berbeda. Contoh 4 menunjukkan versi yang lebih tajam lagi, yaitu uji **satu sisi** yang menolak $H_0$ sementara selang $95\%$ dua sisi masih memuat $0$.
+- **Titik tengah $p_1-p_2$:** tebakan tunggal terbaik bagi $\pi_1-\pi_2$.
+- **SE terpisah $\sqrt{p_1(1-p_1)/n_1 + p_2(1-p_2)/n_2}$:** tiap kelompok menyumbang keragamannya sendiri, lalu dijumlahkan karena sampelnya bebas. **Tidak ada $\bar{p}$** karena selang tidak mengasumsikan $\pi_1=\pi_2$ — selang justru menampung kemungkinan keduanya berbeda; proporsi dekat $0$ atau $1$ menyumbang keragaman lebih kecil.
+- **Margin $Z_{\alpha/2} \times \text{SE}_{\text{terpisah}}$:** lebar ketidakpastian kiri-kanan titik tengah; untuk $95\%$, $Z_{0{,}025} = 1{,}96$.
+- **Kaitan dengan uji:** selang $(1-\alpha)100\%$ berpasangan persis dengan uji **dua sisi** taraf $\alpha$ hanya bila SE-nya sama. Di sini SE uji gabungan dan SE selang terpisah, jadi kaitannya **hampir**, bukan persis — kasus perbatasan bisa tampak berbeda (Contoh 4).
 
 </Rumus>
 
 <KapanDipakai judul="Tiga arah hipotesis dan wilayah kritik (Chapter 10.pdf hlm. 37)">
 
-Tulis hipotesis selalu dalam bahasa $\pi_1 - \pi_2$ setelah label populasi 1 dan populasi 2 ditetapkan:
+Tulis hipotesis dalam bahasa $\pi_1-\pi_2$ setelah label populasi ditetapkan:
 
-- **Ekor kiri (*lower-tail*):** $H_0: \pi_1 - \pi_2 \ge 0$ vs. $H_1: \pi_1 - \pi_2 < 0$ $\implies$ **tolak $H_0$** bila $Z_{\text{hit}} < -Z_{\alpha}$.
-- **Ekor kanan (*upper-tail*):** $H_0: \pi_1 - \pi_2 \le 0$ vs. $H_1: \pi_1 - \pi_2 > 0$ $\implies$ **tolak $H_0$** bila $Z_{\text{hit}} > Z_{\alpha}$.
-- **Dua sisi (*two-tail*):** $H_0: \pi_1 - \pi_2 = 0$ vs. $H_1: \pi_1 - \pi_2 \neq 0$ $\implies$ **tolak $H_0$** bila $|Z_{\text{hit}}| > Z_{\alpha/2}$ (yakni $Z_{\text{hit}} < -Z_{\alpha/2}$ atau $Z_{\text{hit}} > Z_{\alpha/2}$).
+- **Ekor kiri:** $H_0: \pi_1-\pi_2 \ge 0$ vs. $H_1: \pi_1-\pi_2 < 0$ $\implies$ **tolak $H_0$** bila $Z_{\text{hit}} < -Z_{\alpha}$.
+- **Ekor kanan:** $H_0: \pi_1-\pi_2 \le 0$ vs. $H_1: \pi_1-\pi_2 > 0$ $\implies$ **tolak $H_0$** bila $Z_{\text{hit}} > Z_{\alpha}$.
+- **Dua sisi:** $H_0: \pi_1-\pi_2 = 0$ vs. $H_1: \pi_1-\pi_2 \neq 0$ $\implies$ **tolak $H_0$** bila $\vert Z_{\text{hit}}\vert > Z_{\alpha/2}$.
 
-Nilai kritis yang paling sering dipakai: $Z_{0{,}05} = 1{,}645$ untuk uji satu sisi pada $\alpha = 0{,}05$, dan $Z_{0{,}025} = 1{,}96$ untuk uji dua sisi pada $\alpha = 0{,}05$ (sekaligus untuk selang kepercayaan $95\%$).
+Nilai kritis tersering: $Z_{0{,}05} = 1{,}645$ (satu sisi, $\alpha=0{,}05$) dan $Z_{0{,}025} = 1{,}96$ (dua sisi $\alpha=0{,}05$, sekaligus selang $95\%$). Di luar wilayah kritik keputusannya **gagal menolak $H_0$** — bukan bukti $\pi_1=\pi_2$.
 
 </KapanDipakai>
 
@@ -171,19 +143,17 @@ Nilai kritis yang paling sering dipakai: $Z_{0{,}05} = 1{,}645$ untuk uji satu s
 | Kebutuhan di Soal UAS | Rumus Galat Baku | Statistik / Batas Kritis | Catatan Penting |
 | :--- | :--- | :--- | :--- |
 | **Uji $H_0: \pi_1 = \pi_2$** (2 sampel independen) | **Pakai $\bar{p}$ gabungan:** $\sqrt{\bar{p}(1-\bar{p})(1/n_1+1/n_2)}$ | Tabel $Z$ ($Z_\alpha$ atau $Z_{\alpha/2}$) | $\bar{p} = (X_1 + X_2)/(n_1 + n_2)$ |
-| **Selang kepercayaan $\pi_1 - \pi_2$** | **Pakai $p_1, p_2$ terpisah:** $\sqrt{p_1(1-p_1)/n_1 + p_2(1-p_2)/n_2}$ | $(p_1 - p_2) \pm Z_{\alpha/2}\text{SE}_{\text{terpisah}}$ | Jangan pakai $\bar{p}$ di selang kepercayaan |
-| **Uji satu proporsi** (1 sampel vs patokan) | $\sqrt{\pi_0(1-\pi_0)/n}$ | Tabel $Z$ (Subbab 9.4) | Hanya ada satu kelompok sampel |
-| **Tabel kontingensi $2\times 2$** dua arah | $E_{ij} = R_i C_j / N$ | $\chi^2_{\text{hit}}$ ($\text{db} = 1$, Subbab 10.7) | Nilai $\chi^2_{\text{hit}} = Z_{\text{hit}}^2$ (dua sisi) |
+| **Selang kepercayaan $\pi_1 - \pi_2$** | **Pakai $p_1, p_2$ terpisah:** $\sqrt{p_1(1-p_1)/n_1 + p_2(1-p_2)/n_2}$ | $(p_1 - p_2) \pm Z_{\alpha/2}\text{SE}_{\text{terpisah}}$ | Jangan pakai $\bar{p}$ di selang |
+| **Uji satu proporsi** (1 sampel vs patokan) | $\sqrt{\pi_0(1-\pi_0)/n}$ | Tabel $Z$ (Subbab 9.4) | Hanya satu kelompok sampel |
+| **Tabel kontingensi $2\times 2$** dua arah | $E_{ij} = R_i C_j / N$ | $\chi^2_{\text{hit}}$ ($\text{db} = 1$, Subbab 10.7) | $\chi^2_{\text{hit}} = Z_{\text{hit}}^2$ (dua sisi) |
 
 </TabelGeser>
 
 <Catatan judul="Cara cek cepat di Microsoft Excel">
 
-Kamu bisa mengecek hitungan manualmu di Excel tanpa mengubah prosedur di atas:
-
-- Nilai kritis satu sisi ekor kanan: `=NORM.S.INV(1-alpha)` (misalnya `=NORM.S.INV(0.95)` menghasilkan $1{,}6449$). Nilai kritis dua sisi: `=NORM.S.INV(1-alpha/2)` (misalnya `=NORM.S.INV(0.975)` menghasilkan $1{,}9600$).
-- *P-value* ekor kanan dari statistik uji: `=1-NORM.S.DIST(Zhit, TRUE)`. *P-value* dua sisi: `=2*(1-NORM.S.DIST(ABS(Zhit), TRUE))`. Tolak $H_0$ bila *p-value* $< \alpha$.
-- Proporsi gabungan dan kedua galat baku cukup dihitung dengan rumus sel biasa, misalnya `=(X1+X2)/(n1+n2)` untuk $\bar{p}$ dan `=SQRT(pbar*(1-pbar)*(1/n1+1/n2))` untuk galat baku uji. Periksa kembali bahwa sel galat baku uji benar-benar memakai $\bar{p}$, sedangkan sel galat baku selang memakai $p_1$ dan $p_2$ sendiri-sendiri.
+- Kritis satu sisi: `=NORM.S.INV(1-alpha)` (`=NORM.S.INV(0.95)` → $1{,}6449$); dua sisi: `=NORM.S.INV(1-alpha/2)` (`=NORM.S.INV(0.975)` → $1{,}9600$).
+- *P-value* ekor kanan: `=1-NORM.S.DIST(Zhit, TRUE)`; dua sisi: `=2*(1-NORM.S.DIST(ABS(Zhit), TRUE))`. Tolak $H_0$ bila *p-value* $< \alpha$.
+- $\bar{p}$: `=(X1+X2)/(n1+n2)`; SE uji: `=SQRT(pbar*(1-pbar)*(1/n1+1/n2))`. Pastikan sel SE uji memakai $\bar{p}$, sel SE selang memakai $p_1, p_2$ sendiri.
 
 </Catatan>
 
@@ -192,27 +162,26 @@ Kamu bisa mengecek hitungan manualmu di Excel tanpa mengubah prosedur di atas:
   alt="Dua panel kurva Normal baku untuk Contoh 1 dua cabang (dua sisi, tolak H0) dan Contoh 2 Proposition A (dua sisi, gagal menolak H0)"
   width={1760}
   height={696}
-  caption="Visualisasi keputusan uji Z dua proporsi dua sisi: Contoh 1 dua cabang (kiri, Z = +2,828 melewati +1,960 sehingga tolak H0) dan Contoh 2 Proposition A (kanan, Z = -1,310 di dalam daerah terima sehingga gagal menolak H0)."
+  caption="Visualisasi keputusan uji Z dua proporsi dua sisi: Contoh 1 dua cabang (kiri, Z = +2,828 melewati +1,960 sehingga tolak H0) dan Contoh 2 Proposition A (kanan, Z = -1,310 tidak melewati batas kritis sehingga gagal menolak H0)."
 />
 
 ## Prosedur langkah demi langkah
 
-Ikuti **7 langkah baku MSP** berikut untuk setiap soal dua proporsi independen. Langkah yang sama berlaku untuk selang kepercayaan, dengan Langkah 4–6 diganti oleh pembentukan batas bawah dan batas atas memakai galat baku terpisah.
+Ikuti **7 langkah baku MSP**; untuk selang, Langkah 4–6 diganti pembentukan batas bawah-atas dengan SE terpisah.
 
-1. **Rumuskan $H_0$ dan $H_1$ dalam bahasa $\pi_1 - \pi_2$.** Tetapkan dulu label populasi 1 dan populasi 2 secara tertulis (misalnya populasi 1 = perlakuan, populasi 2 = kontrol), lalu terjemahkan kata kunci soal menjadi arah uji: "berbeda" berarti dua sisi, "lebih besar" atau "melebihi" berarti ekor kanan, "lebih kecil" berarti ekor kiri, semuanya relatif terhadap arah $\pi_1 - \pi_2$ yang kamu tetapkan.
-2. **Tetapkan taraf nyata $\alpha$** (dan tingkat kepercayaan $1 - \alpha$ bila soal meminta selang), bersama ukuran sampel $n_1$ dan $n_2$.
-3. **Pilih statistik uji dan alasannya.** Nyatakan bahwa kamu memakai **uji $Z$ dua proporsi** karena dua sampel berasal dari dua populasi berbeda yang saling bebas, yang diuji adalah selisih proporsi $\pi_1 - \pi_2$, dan ukuran sampel cukup besar untuk pendekatan normal. Sebutkan syarat $n_1\pi_1$, $n_1(1 - \pi_1)$, $n_2\pi_2$, $n_2(1 - \pi_2) \ge 5$ dan periksa dengan angka yang tersedia.
-4. **Tentukan daerah kritis dan nilai kritis.** Gambarkan sketsa kurva Normal baku, arsir daerah penolakan seluas $\alpha$ (satu sisi) atau $\alpha/2$ di tiap ekor (dua sisi), lalu baca batasnya dari tabel $Z$ ($-Z_{\alpha}$, $+Z_{\alpha}$, atau $\pm Z_{\alpha/2}$).
-5. **Hitung statistik uji dengan substitusi lengkap.** Susun tabel $X$, $n$, dan $p$ untuk kedua kelompok, hitung proporsi gabungan $\bar{p} = (X_1 + X_2)/(n_1 + n_2)$, galat baku gabungan $\sqrt{\bar{p}(1 - \bar{p})(1/n_1 + 1/n_2)}$, lalu bagi selisih $p_1 - p_2$ dengan galat baku itu. Tulis satu transformasi per baris, simpan presisi penuh sampai langkah terakhir, dan untuk selang ganti galat baku gabungan dengan galat baku terpisah $\sqrt{p_1(1 - p_1)/n_1 + p_2(1 - p_2)/n_2}$.
-6. **Ambil keputusan statistik.** Bandingkan $Z_{\text{hit}}$ dengan batas kritis (atau bandingkan *p-value* dengan $\alpha$: tolak $H_0$ bila *p-value* $< \alpha$). Untuk selang kepercayaan, periksa apakah angka patokan $H_0$ berada di dalam atau di luar selang, dan ingat kaitan itu hanya berlaku untuk uji dua sisi dengan galat baku yang sama.
-7. **Tulis kesimpulan dalam konteks masalah.** Terjemahkan keputusan ke bahasa soal dengan menyebut arah selisih, taraf nyata, dan satuan poin persentase bila relevan (misalnya: "Pada taraf nyata $5\%$, belum terdapat cukup bukti bahwa proporsi pemilih Yes laki-laki dan perempuan berbeda").
+1. **Rumuskan $H_0, H_1$ dalam $\pi_1-\pi_2$.** Tetapkan label populasi 1 dan 2 tertulis, lalu terjemahkan kata kunci: "berbeda" = dua sisi, "lebih besar" = ekor kanan, "lebih kecil" = ekor kiri.
+2. **Tetapkan $\alpha$** (dan $1-\alpha$ bila diminta selang), beserta $n_1, n_2$.
+3. **Pilih statistik uji + alasan:** uji $Z$ dua proporsi karena dua populasi bebas, yang diuji $\pi_1-\pi_2$, dan pendekatan normal layak; periksa $n_1\pi_1, n_1(1-\pi_1), n_2\pi_2, n_2(1-\pi_2) \ge 5$ dengan angka tersedia.
+4. **Daerah kritis:** arsir $\alpha$ (satu sisi) atau $\alpha/2$ tiap ekor (dua sisi) pada kurva Normal baku; batasnya $-Z_\alpha$, $+Z_\alpha$, atau $\pm Z_{\alpha/2}$ (tanpa df).
+5. **Hitung bertahap:** tabel $X, n, p$ kedua kelompok → $\bar{p}$ → SE gabungan → $Z_{\text{hit}}$; simpan presisi penuh sampai akhir. Untuk selang, ganti SE gabungan dengan SE terpisah.
+6. **Keputusan:** bandingkan $Z_{\text{hit}}$ dengan batas kritis, atau *p-value* dengan $\alpha$ (tolak $H_0$ bila *p-value* $<\alpha$). Untuk selang, cek patokan $0$ di dalam/luar selang — kaitan itu hanya untuk uji dua sisi ber-SE sama.
+7. **Kesimpulan konteks:** sebut arah selisih, $\alpha$, dan poin persentase (mis. "Pada taraf $5\%$, belum cukup bukti proporsi Yes laki-laki dan perempuan berbeda").
 
 <Tips judul="Template Penulisan Kesimpulan Bisnis/Konteks di UAS">
 
-Sebutkan **taraf nyata $\alpha$**, **arah perbandingan**, dan **makna praktis poin persentasenya**. Contoh: *"Pada taraf nyata $5\%$, terdapat cukup bukti bahwa proporsi pembeli Tampilan A lebih tinggi daripada Tampilan B sekitar $8$ poin persentase (SK $95\%$: $0{,}35$ hingga $15{,}65$ poin), sehingga Tampilan A layak diuji ke seluruh pengunjung dengan mempertimbangkan biaya migrasi."*
+Sebutkan **$\alpha$**, **arah perbandingan**, dan **makna poin persentasenya**. Contoh: *"Pada taraf $5\%$, cukup bukti proporsi pembeli Tampilan A lebih tinggi daripada B sekitar $8$ poin persentase (SK $95\%$: $0{,}35$ hingga $15{,}65$ poin), sehingga A layak diuji ke seluruh pengunjung dengan mempertimbangkan biaya migrasi."*
 
 </Tips>
-
 
 ## Contoh soal
 
@@ -225,355 +194,209 @@ Sebutkan **taraf nyata $\alpha$**, **arah perbandingan**, dan **makna praktis po
 />
 
 <Contoh judul="Dua cabang toko: apakah proporsi pendaftar program loyalitas berbeda? (dua sisi)" tingkat="mudah" id="ex-msp-10-04-001" hasil="2.8284" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="1 · Diketahui dan cek syarat $np \ge 5$">
 
-*Sumber: Adaptasi (angka buatan untuk latihan terpandu dengan struktur yang sama seperti contoh sumber).* **Diketahui.** Dua cabang toko menawarkan program loyalitas yang sama: dari $100$ pelanggan yang disurvei di Cabang A (populasi 1), $60$ orang mendaftar, sedangkan dari $100$ pelanggan di Cabang B (populasi 2), $40$ orang mendaftar.
+*Sumber: Adaptasi (angka buatan latihan terpandu, struktur sama seperti contoh sumber).* Cabang A (populasi 1): $60$ dari $100$ pelanggan mendaftar; Cabang B (populasi 2): $40$ dari $100$. Ditanya: pada $\alpha=0{,}05$, apakah proporsi pendaftar kedua cabang berbeda ($Z_{0{,}025}=1{,}96$)?
 
-| Kelompok | $X$ (mendaftar) | $n$ (disurvei) | $p = X/n$ |
+| Kelompok | $X$ (mendaftar) | $n$ (disurvei) | $p=X/n$ |
 | :--- | :---: | :---: | :---: |
 | Cabang A (1) | $60$ | $100$ | $0{,}60$ |
 | Cabang B (2) | $40$ | $100$ | $0{,}40$ |
 
-Arah selisih ditetapkan sebagai $\pi_1 - \pi_2$ (Cabang A dikurangi Cabang B), dengan $p_1$ dan $p_2$ sebagai penduga *p-hat* masing-masing. **Ditanya.** Pada taraf nyata $\alpha = 0{,}05$, apakah proporsi pendaftar kedua cabang berbeda? (Batas kritis dua sisi $Z_{0{,}025} = 1{,}96$.)
+Kedua cabang berisi pelanggan berbeda, jadi sampelnya bebas. Cek syarat dengan $\bar{p}=0{,}50$ (dihitung di Langkah 3): $n_1\bar{p}=n_1(1-\bar{p})=n_2\bar{p}=n_2(1-\bar{p})=50 \ge 5$, dan hitungan teramati $60, 40, 40, 60$ juga $\ge 5$ — pendekatan normal layak.
 
 </Langkah>
-<Langkah judul="Langkah 1 · Ide Cepat, hipotesis, dan wilayah kritik">
+**Jawab.**
+<Langkah judul="2 · Hipotesis $\pi_1-\pi_2$ dan df">
 
-**Ide Cepat.** Lingkari **$60/100$ di Cabang A** vs **$40/100$ di Cabang B** serta kata **"berbeda"**: itu sinyal **uji $Z$ dua proporsi independen dua sisi** ($\pm 1{,}96$), dan karena $H_0$ menyatakan $\pi_1 = \pi_2$, galat bakunya wajib memakai **proporsi gabungan $\bar{p}$**.
-
-**Langkah 1 — Hipotesis dan wilayah kritik.** Kata "berbeda" tanpa arah memberi uji dua sisi $H_0: \pi_1 - \pi_2 = 0$ vs. $H_1: \pi_1 - \pi_2 \neq 0$. Pada $\alpha = 0{,}05$ dua sisi, nilai kritisnya $\pm Z_{0{,}025} = \pm 1{,}96$: **tolak $H_0$** jika $\vert Z_{\text{hit}}\vert > 1{,}96$.
-
-</Langkah>
-<Langkah judul="Langkah 2 · Proporsi sampel, selisih penduga, dan proporsi gabungan">
-
-**Langkah 2 — Hitung penduga dan $\bar{p}$.** Proporsi sampelnya $p_1 = 60/100 = 0{,}60$ dan $p_2 = 40/100 = 0{,}40$, sehingga penduga titik bagi $\pi_1 - \pi_2$ adalah $p_1 - p_2 = +0{,}20$. Di bawah $H_0$ kedua cabang berbagi satu proporsi, jadi gabungkan seluruh keberhasilan dan seluruh sampel:
-
-$$\bar{p} = \frac{X_1 + X_2}{n_1 + n_2} = \frac{60 + 40}{100 + 100} = \frac{100}{200} = 0{,}50.$$
+**Ide Cepat:** "$60/100$ vs $40/100$" + kata "berbeda" = uji $Z$ dua proporsi dua sisi ($\pm1{,}96$), SE memakai $\bar{p}$ karena $H_0: \pi_1=\pi_2$. Arah ditetapkan $\pi_1-\pi_2$ (A − B): $H_0: \pi_1-\pi_2=0$ vs. $H_1: \pi_1-\pi_2\neq0$; tolak $H_0$ jika $\vert Z_{\text{hit}}\vert>1{,}96$. Statistiknya $Z$ Normal baku, **df tidak ada**.
 
 </Langkah>
-<Langkah judul="Langkah 3 · Cek syarat pendekatan normal $n\pi \ge 5$">
-
-**Langkah 3 — Periksa syarat.** Kedua cabang berisi pelanggan yang berbeda sehingga kedua sampel saling bebas. Dengan $\bar{p} = 0{,}50$ sebagai penduga proporsi bersama di bawah $H_0$, keempat nilai syaratnya adalah:
-
-$$n_1\bar{p} = 50, \qquad n_1(1-\bar{p}) = 50, \qquad n_2\bar{p} = 50, \qquad n_2(1-\bar{p}) = 50,$$
-
-semuanya $\ge 5$, dan hitungan teramati $60, 40, 40, 60$ juga semuanya $\ge 5$, jadi pendekatan normal layak dipakai.
-
-</Langkah>
-<Langkah judul="Langkah 4 · Galat baku uji (gabungan)">
-
-**Langkah 4 — Hitung $\text{SE}_{\text{gabungan}}$.** Galat baku uji memakai $\bar{p}$, bukan $p_1$ dan $p_2$ terpisah:
+<Langkah judul="3 · Hitung $\bar{p}$, SE, dan $Z$ bertahap">
 
 $$
 \begin{aligned}
-\text{SE}_{\text{gabungan}} &= \sqrt{\bar{p}(1 - \bar{p})\left(\frac{1}{n_1} + \frac{1}{n_2}\right)} \\
-&= \sqrt{0{,}50(1 - 0{,}50)\left(\frac{1}{100} + \frac{1}{100}\right)} \\
-&= \sqrt{0{,}25 \times 0{,}02} = \sqrt{0{,}005} \approx 0{,}0707.
+p_1 &= 60/100 = 0{,}60, \qquad p_2 = 40/100 = 0{,}40, \qquad p_1-p_2 = +0{,}20, \\
+\bar{p} &= \frac{X_1+X_2}{n_1+n_2} = \frac{60+40}{100+100} = \frac{100}{200} = 0{,}50, \\
+\text{SE}_{\text{gabungan}} &= \sqrt{0{,}50(1-0{,}50)\left(\tfrac{1}{100}+\tfrac{1}{100}\right)} = \sqrt{0{,}25\times0{,}02} = \sqrt{0{,}005} \approx 0{,}0707, \\
+Z_{\text{hit}} &= \frac{(0{,}60-0{,}40)-0}{0{,}0707} = \frac{0{,}20}{0{,}0707} \approx \boxed{2{,}8284}.
 \end{aligned}
 $$
 
-</Langkah>
-<Langkah judul="Langkah 5 · Statistik $Z$ dan p-value">
-
-**Langkah 5 — Hitung $Z_{\text{hit}}$.** Bagi selisih penduga dengan galat baku gabungannya:
-
-$$Z_{\text{hit}} = \frac{(p_1 - p_2) - 0}{\text{SE}_{\text{gabungan}}} = \frac{(0{,}60 - 0{,}40) - 0}{0{,}0707} = \frac{0{,}20}{0{,}0707} \approx \boxed{2{,}8284}.$$
-
-*P-value* dua sisinya $2P(Z > 2{,}8284) \approx 0{,}0047$, jauh di bawah $\alpha = 0{,}05$.
+*P-value* dua sisi $2P(Z>2{,}8284)\approx0{,}0047$.
 
 </Langkah>
-<Langkah judul="Langkah 6 · Keputusan, kesimpulan, dan Cek Cepat selang">
+<Langkah judul="4 · Keputusan dan interpretasi">
 
-**Langkah 6 — Keputusan dan kesimpulan.** Karena $\vert Z_{\text{hit}}\vert = 2{,}8284 > 1{,}96$ (dan *p-value* $0{,}0047 < 0{,}05$), **tolak $H_0$** pada $\alpha = 0{,}05$. Terdapat cukup bukti statistik bahwa proporsi pendaftar program loyalitas di Cabang A dan Cabang B berbeda, dengan Cabang A lebih tinggi sekitar $20$ poin persentase.
+$\vert Z_{\text{hit}}\vert=2{,}8284>1{,}96$ dan *p-value* $0{,}0047<0{,}05$, jadi **tolak $H_0$** pada $\alpha=0{,}05$. Cukup bukti proporsi pendaftar kedua cabang berbeda, Cabang A lebih tinggi sekitar $20$ poin persentase.
 
-**Cek Cepat / Jebakan.** Selang $95\%$ memakai galat baku terpisah $\text{SE}_{\text{terpisah}} = \sqrt{0{,}60(0{,}40)/100 + 0{,}40(0{,}60)/100} \approx 0{,}0693$, sehingga selangnya $0{,}20 \pm 1{,}96(0{,}0693) = 0{,}20 \pm 0{,}1358 = (0{,}0642;\; 0{,}3358)$ dan tidak memuat $0$, kompak dengan keputusan uji. Jebakan: jangan memakai $\text{SE}_{\text{terpisah}}$ untuk uji $H_0: \pi_1 = \pi_2$ dan jangan memakai $\bar{p}$ untuk selang.
+**Cek Cepat.** SK $95\%$ memakai SE terpisah $\sqrt{0{,}60(0{,}40)/100+0{,}40(0{,}60)/100}\approx0{,}0693$: $0{,}20\pm1{,}96(0{,}0693)=0{,}20\pm0{,}1358=(0{,}0642;\;0{,}3358)$, tak memuat $0$ — kompak dengan uji. Jangan pakai SE terpisah untuk uji, jangan pakai $\bar{p}$ untuk selang.
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Proposition A: apakah proporsi pemilih Yes laki-laki dan perempuan berbeda? (dua sisi)" tingkat="sedang" id="ex-msp-10-04-002" hasil="-1.3101" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="1 · Diketahui dan cek syarat $np \ge 5$">
 
-*Sumber: Chapter 10.pdf hlm. 39–41 (Statistics for Managers Using Microsoft Excel, 5e).* **Diketahui.** Sebuah survei menanyakan dukungan terhadap Proposition A: dari $72$ laki-laki (populasi 1), $36$ orang menjawab Yes, sedangkan dari $50$ perempuan (populasi 2), $31$ orang menjawab Yes.
+*Sumber: Chapter 10.pdf hlm. 39–41.* Laki-laki (populasi 1): $36$ dari $72$ menjawab Yes; perempuan (populasi 2): $31$ dari $50$. Ditanya: pada $\alpha=0{,}05$, apakah proporsi Yes kedua kelompok berbeda ($Z_{0{,}025}=1{,}96$)?
 
-| Kelompok | $X$ (Yes) | $n$ (disurvei) | $p = X/n$ |
+| Kelompok | $X$ (Yes) | $n$ (disurvei) | $p=X/n$ |
 | :--- | :---: | :---: | :---: |
 | Laki-laki (1) | $36$ | $72$ | $0{,}50$ |
 | Perempuan (2) | $31$ | $50$ | $0{,}62$ |
 
-Arah selisih ditetapkan sebagai $\pi_1 - \pi_2$ (laki-laki dikurangi perempuan), dengan $p_1$ dan $p_2$ sebagai penduga *p-hat* masing-masing. **Ditanya.** Pada taraf nyata $\alpha = 0{,}05$, apakah proporsi pemilih Yes laki-laki dan perempuan berbeda? (Batas kritis dua sisi $Z_{0{,}025} = 1{,}96$.)
+Respondennya berbeda, jadi sampelnya bebas. Cek syarat dengan $\bar{p}\approx0{,}5492$: $n_1\bar{p}\approx39{,}5$, $n_1(1-\bar{p})\approx32{,}5$, $n_2\bar{p}\approx27{,}5$, $n_2(1-\bar{p})\approx22{,}5$, semuanya $\ge5$; hitungan teramati $36, 36, 31, 19$ juga $\ge5$.
 
 </Langkah>
-<Langkah judul="Langkah 1 · Ide Cepat, hipotesis, dan wilayah kritik">
+**Jawab.**
+<Langkah judul="2 · Hipotesis $\pi_1-\pi_2$ dan df">
 
-**Ide Cepat.** Lingkari **$36/72$ laki-laki** vs **$31/50$ perempuan** (dua kelompok independen) serta pertanyaan *"apakah berbeda"*: gunakan **uji $Z$ dua proporsi dua sisi** ($\pm 1{,}96$) dengan proporsi gabungan $\bar{p} = (36+31)/(72+50)$.
-
-**Langkah 1 — Hipotesis dan wilayah kritik.** Pertanyaan "apakah berbeda" tanpa arah memberi uji dua sisi $H_0: \pi_1 - \pi_2 = 0$ vs. $H_1: \pi_1 - \pi_2 \neq 0$. Pada $\alpha = 0{,}05$ dua sisi, nilai kritisnya $\pm Z_{0{,}025} = \pm 1{,}96$: **tolak $H_0$** jika $\vert Z_{\text{hit}}\vert > 1{,}96$.
-
-</Langkah>
-<Langkah judul="Langkah 2 · Proporsi sampel, selisih penduga, dan proporsi gabungan">
-
-**Langkah 2 — Hitung penduga dan $\bar{p}$.** Proporsi sampelnya $p_1 = 36/72 = 0{,}50$ dan $p_2 = 31/50 = 0{,}62$, sehingga penduga titik bagi $\pi_1 - \pi_2$ adalah $p_1 - p_2 = -0{,}12$ (tanda negatif karena arahnya laki-laki dikurangi perempuan). Di bawah $H_0$ kedua kelompok berbagi satu proporsi, jadi gabungkan seluruh jawaban Yes dan seluruh responden:
-
-$$\bar{p} = \frac{X_1 + X_2}{n_1 + n_2} = \frac{36 + 31}{72 + 50} = \frac{67}{122} \approx 0{,}5492.$$
+**Ide Cepat:** "$36/72$ vs $31/50$" + "apakah berbeda" = uji $Z$ dua sisi ($\pm1{,}96$) dengan $\bar{p}=(36+31)/(72+50)$. Arah $\pi_1-\pi_2$ (laki-laki − perempuan): $H_0: \pi_1-\pi_2=0$ vs. $H_1: \pi_1-\pi_2\neq0$; tolak $H_0$ jika $\vert Z_{\text{hit}}\vert>1{,}96$. **df tidak ada** ($Z$ Normal baku).
 
 </Langkah>
-<Langkah judul="Langkah 3 · Cek syarat pendekatan normal $n\pi \ge 5$">
-
-**Langkah 3 — Periksa syarat.** Kedua kelompok berisi responden yang berbeda sehingga kedua sampel saling bebas. Dengan $\bar{p} \approx 0{,}5492$ sebagai penduga proporsi bersama di bawah $H_0$, keempat nilai syaratnya adalah:
-
-$$n_1\bar{p} \approx 39{,}5, \qquad n_1(1-\bar{p}) \approx 32{,}5, \qquad n_2\bar{p} \approx 27{,}5, \qquad n_2(1-\bar{p}) \approx 22{,}5,$$
-
-semuanya $\ge 5$, dan hitungan teramati $36, 36, 31, 19$ juga semuanya $\ge 5$, jadi pendekatan normal layak dipakai.
-
-</Langkah>
-<Langkah judul="Langkah 4 · Galat baku uji (gabungan)">
-
-**Langkah 4 — Hitung $\text{SE}_{\text{gabungan}}$.** Galat baku uji memakai $\bar{p}$ (buku teks membulatkan $\bar{p} \approx 0{,}549$), bukan $p_1$ dan $p_2$ terpisah:
+<Langkah judul="3 · Hitung $\bar{p}$, SE, dan $Z$ bertahap">
 
 $$
 \begin{aligned}
-\text{SE}_{\text{gabungan}} &= \sqrt{\bar{p}(1 - \bar{p})\left(\frac{1}{n_1} + \frac{1}{n_2}\right)} \\
-&= \sqrt{0{,}5492(1 - 0{,}5492)\left(\frac{1}{72} + \frac{1}{50}\right)} \\
-&= \sqrt{0{,}2476 \times 0{,}0339} \approx \sqrt{0{,}008390} \approx 0{,}0916.
+p_1 &= 36/72 = 0{,}50, \qquad p_2 = 31/50 = 0{,}62, \qquad p_1-p_2 = -0{,}12, \\
+\bar{p} &= \frac{36+31}{72+50} = \frac{67}{122} \approx 0{,}5492, \\
+\text{SE}_{\text{gabungan}} &= \sqrt{0{,}5492(1-0{,}5492)\left(\tfrac{1}{72}+\tfrac{1}{50}\right)} = \sqrt{0{,}2476\times0{,}0339} \approx \sqrt{0{,}008390} \approx 0{,}0916, \\
+Z_{\text{hit}} &= \frac{(0{,}50-0{,}62)-0}{0{,}0916} = \frac{-0{,}12}{0{,}0916} \approx \boxed{-1{,}3101}.
 \end{aligned}
 $$
 
-</Langkah>
-<Langkah judul="Langkah 5 · Statistik $Z$ dan p-value">
-
-**Langkah 5 — Hitung $Z_{\text{hit}}$.** Bagi selisih penduga dengan galat baku gabungannya:
-
-$$Z_{\text{hit}} = \frac{(p_1 - p_2) - 0}{\text{SE}_{\text{gabungan}}} = \frac{(0{,}50 - 0{,}62) - 0}{0{,}0916} = \frac{-0{,}12}{0{,}0916} \approx \boxed{-1{,}3101}.$$
-
-*P-value* dua sisinya $2P(Z < -1{,}3101) \approx 0{,}1902$, di atas $\alpha = 0{,}05$ dan sejalan dengan $Z_{\text{hit}} \approx -1{,}31$ di buku teks.
+Tanda negatif karena arahnya laki-laki − perempuan; buku teks membulatkan $\bar{p}\approx0{,}549$ dan $Z_{\text{hit}}\approx-1{,}31$. *P-value* dua sisi $2P(Z<-1{,}3101)\approx0{,}1902$.
 
 </Langkah>
-<Langkah judul="Langkah 6 · Keputusan, kesimpulan, dan Cek Cepat selang">
+<Langkah judul="4 · Keputusan dan interpretasi">
 
-**Langkah 6 — Keputusan dan kesimpulan.** Karena $\vert Z_{\text{hit}}\vert = 1{,}3101 \le 1{,}96$ (dan *p-value* $0{,}1902 > 0{,}05$), **gagal menolak $H_0$** pada $\alpha = 0{,}05$. Belum terdapat cukup bukti statistik bahwa proporsi pemilih Yes laki-laki dan perempuan terhadap Proposition A berbeda, dan kesimpulan ini bukan bukti bahwa kedua proporsi populasi sama.
+$\vert Z_{\text{hit}}\vert=1{,}3101\le1{,}96$ dan *p-value* $0{,}1902>0{,}05$, jadi **gagal menolak $H_0$** pada $\alpha=0{,}05$. Belum cukup bukti proporsi Yes laki-laki dan perempuan berbeda — ini bukan bukti kedua proporsi populasi sama.
 
-**Cek Cepat / Jebakan.** Selang $95\%$ memakai galat baku terpisah $\text{SE}_{\text{terpisah}} = \sqrt{0{,}50(0{,}50)/72 + 0{,}62(0{,}38)/50} \approx 0{,}0905$, sehingga selangnya $-0{,}12 \pm 1{,}96(0{,}0905) = -0{,}12 \pm 0{,}1773 = (-0{,}2973;\; 0{,}0573)$ dan memuat $0$, kompak dengan keputusan uji. Jebakan: jangan memasukkan $X_1 = 36$ dan $X_2 = 31$ sebagai ukuran sampel $n_1, n_2$, dan jangan menulis "terbukti sama" saat gagal menolak $H_0$.
+**Cek Cepat.** SK $95\%$ memakai SE terpisah $\sqrt{0{,}50(0{,}50)/72+0{,}62(0{,}38)/50}\approx0{,}0905$: $-0{,}12\pm1{,}96(0{,}0905)=-0{,}12\pm0{,}1773=(-0{,}2973;\;0{,}0573)$, memuat $0$ — kompak dengan uji. Jangan jadikan $X_1=36, X_2=31$ sebagai $n_1, n_2$.
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Tikus viral infection: selang kepercayaan 95% bagi keunggulan obat baru (bedah arah selisih)" tingkat="sedang" id="ex-msp-10-04-003" hasil="0.0499" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="1 · Diketahui dan cek syarat $np \ge 5$">
 
-*Sumber: Pendugaan parameter.ppt slide 32–33 (Tim Pengajar Departemen Statistika UNPAD), diadaptasi dari Mendenhall (1987).* **Diketahui.** Seratus tikus yang terinfeksi virus dibagi menjadi dua grup berisi $50$ ekor: Grup 1 adalah **kontrol** dengan proporsi bertahan hidup $36\%$, sedangkan Grup 2 menerima **obat baru** (perlakuan) dengan proporsi bertahan hidup $60\%$. Di halaman ini label populasi ditetapkan mengikuti pertanyaan penelitiannya, yaitu populasi 1 = **perlakuan** dan populasi 2 = **kontrol**, sehingga selisih positif berarti obat unggul:
+*Sumber: Pendugaan parameter.ppt slide 32–33, diadaptasi dari Mendenhall (1987).* Seratus tikus terinfeksi dibagi dua grup $50$ ekor: Grup 1 **kontrol** bertahan hidup $36\%$, Grup 2 **obat baru** $60\%$. Label di sini mengikuti pertanyaan penelitian — populasi 1 = perlakuan, populasi 2 = kontrol — agar selisih positif berarti obat unggul. Ditanya: SK $95\%$ bagi $\pi_1-\pi_2$ ($Z_{0{,}025}=1{,}96$).
 
-| Kelompok | $X$ (hidup) | $n$ (tikus) | $p = X/n$ |
+| Kelompok | $X$ (hidup) | $n$ (tikus) | $p=X/n$ |
 | :--- | :---: | :---: | :---: |
 | Perlakuan, obat baru (1) | $30$ | $50$ | $0{,}60$ |
 | Kontrol (2) | $18$ | $50$ | $0{,}36$ |
 
-**Ditanya.** Dugalah selisih proporsi hidup perlakuan terhadap kontrol dengan **selang kepercayaan $95\%$** bagi $\pi_1 - \pi_2$! (Nilai kritis $Z_{0{,}025} = 1{,}96$.)
+Cek syarat dari hitungan teramati: $30, 20, 18, 32$ semuanya $\ge5$, dan kedua grup berisi tikus berbeda sehingga bebas.
 
 </Langkah>
-<Langkah judul="Langkah 1 · Ide Cepat, titik duga selisih, dan galat baku terpisah">
+**Jawab.**
+<Langkah judul="2 · Arah $\pi_1-\pi_2$ dan df">
 
-**Ide Cepat.** Lingkari yang ditanya: **selang kepercayaan $95\%$** bagi keunggulan obat ($\pi_1 - \pi_2$ dengan $1 = \text{perlakuan}, 2 = \text{kontrol}$). Karena ini **selang kepercayaan** (bukan uji $H_0$), galat bakunya memakai **$p_1$ dan $p_2$ terpisah**, jangan pakai $\bar{p}$ gabungan!
+**Ide Cepat.** Yang ditanya **selang $95\%$**, bukan uji $H_0$, jadi SE memakai $p_1, p_2$ **terpisah** — jangan pakai $\bar{p}$. Arahnya $\pi_1-\pi_2$ (perlakuan − kontrol) dengan titik duga $p_1-p_2=0{,}60-0{,}36=+0{,}24$; batasnya $Z_{0{,}025}=1{,}96$, **df tidak ada**.
 
-**Langkah 1.** Titik duga selisih proporsi hidup (perlakuan dikurangi kontrol) adalah $p_1 - p_2 = 0{,}60 - 0{,}36 = +0{,}24$, dan syarat normal terpenuhi ($30, 20, 18, 32 \ge 5$). Galat baku terpisahnya adalah:
+</Langkah>
+<Langkah judul="3 · Hitung SE terpisah dan batas selang bertahap">
 
 $$
 \begin{aligned}
-\text{SE}_{\text{terpisah}} &= \sqrt{\frac{p_1(1 - p_1)}{n_1} + \frac{p_2(1 - p_2)}{n_2}} \\
-&= \sqrt{\frac{0{,}60(1 - 0{,}60)}{50} + \frac{0{,}36(1 - 0{,}36)}{50}} \\
-&= \sqrt{0{,}0048 + 0{,}004608} = \sqrt{0{,}009408} \approx 0{,}0970.
+\text{SE}_{\text{terpisah}} &= \sqrt{\frac{0{,}60(1-0{,}60)}{50}+\frac{0{,}36(1-0{,}36)}{50}} = \sqrt{0{,}0048+0{,}004608} = \sqrt{0{,}009408} \approx 0{,}0970, \\
+\text{margin} &= 1{,}96\times0{,}0970 \approx 0{,}1901 \quad (\text{slide UNPAD: } 0{,}19011), \\
+\text{batas bawah} &= 0{,}24-0{,}1901 = \boxed{0{,}0499}, \\
+\text{batas atas} &= 0{,}24+0{,}1901 = 0{,}4301.
 \end{aligned}
 $$
 
-</Langkah>
-<Langkah judul="Langkah 2 · Hitung margin galat dan bangun selang kepercayaan 95%">
-
-**Langkah 2.** Dengan $Z_{0{,}025} = 1{,}96$, margin galat selang kepercayaan $95\%$ adalah $1{,}96 \times 0{,}0970 \approx 0{,}1901$ (slide UNPAD: $0{,}19011$). Kurangkan dan tambahkan margin itu pada titik tengah $+0{,}24$:
-
-$$
-\begin{aligned}
-\text{Batas bawah} &= 0{,}24 - 0{,}1901 = \boxed{0{,}0499}, \\
-\text{Batas atas} &= 0{,}24 + 0{,}1901 = 0{,}4301.
-\end{aligned}
-$$
-
-Jadi selang kepercayaan $95\%$ bagi keunggulan obat adalah $\boxed{0{,}0499 < \pi_1 - \pi_2 < 0{,}4301}$, persis angka slide UNPAD ($0{,}04989$ sampai $0{,}43011$).
+Jadi $\boxed{0{,}0499 < \pi_1-\pi_2 < 0{,}4301}$, persis angka slide ($0{,}04989$ sampai $0{,}43011$).
 
 </Langkah>
-<Langkah judul="Langkah 3 · Bedah arah selisih, simpulkan, & Cek Cepat">
+<Langkah judul="4 · Interpretasi dan bedah arah">
 
-**Langkah 3.** **Bedah arah:** apabila mengikuti label literal slide soal (Grup 1 kontrol, Grup 2 perlakuan), selisihnya menjadi $-0{,}24$ dan selangnya berbalik tanda dengan besar margin galat yang tetap sama:
+Kita yakin $95\%$ proporsi hidup obat baru unggul $4{,}99$ hingga $43{,}01$ poin persentase dari kontrol. **Bedah arah:** mengikuti label literal slide (Grup 1 kontrol, Grup 2 perlakuan), selisihnya $-0{,}24$ dan selangnya berbalik tanda, $-0{,}4301 < \pi_{\text{kontrol}}-\pi_{\text{perlakuan}} < -0{,}0499$, dengan margin yang sama.
 
-$$-0{,}4301 < \pi_{\text{kontrol}} - \pi_{\text{perlakuan}} < -0{,}0499.$$
-
-**Jawaban akhir.** Titik duga keunggulan obat adalah $+0{,}24$, dengan selang kepercayaan $95\%$ sebesar $(0{,}0499;\; 0{,}4301)$. Kita yakin $95\%$ bahwa proporsi tikus hidup dengan obat baru unggul $4{,}99$ hingga $43{,}01$ poin persentase dibanding kontrol.
-
-**Cek Cepat / Jebakan.** Seluruh selang positif dan tidak memuat $0$; uji dua sisi dengan $\bar{p} = 0{,}48$ memberi $\text{SE}_{\text{gab}} \approx 0{,}0999$ dan $Z_{\text{hit}} \approx 2{,}4019 > 1{,}96$ (*p-value* $\approx 0{,}0163$). Jebakan: perhatikan bahwa $\text{SE}_{\text{uji}} = 0{,}0999$ tidak sama dengan $\text{SE}_{\text{selang}} = 0{,}0970$, jadi jangan tertukar memakai $\bar{p}$ di selang kepercayaan.
+**Cek Cepat.** Seluruh selang positif, tak memuat $0$; uji dua sisi dengan $\bar{p}=0{,}48$ memberi $\text{SE}_{\text{gab}}\approx0{,}0999$, $Z_{\text{hit}}\approx2{,}4019>1{,}96$ (*p-value* $\approx0{,}0163$). Perhatikan $\text{SE}_{\text{uji}}=0{,}0999\neq\text{SE}_{\text{selang}}=0{,}0970$.
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Ujian: uji ekor kanan menolak H0 tetapi selang 95% dua sisi masih memuat 0" tingkat="ujian" id="ex-msp-10-04-004" hasil="1.9069" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="1 · Diketahui dan cek syarat $np \ge 5$">
 
-*Sumber: Adaptasi (angka buatan bergaya soal ujian untuk menguji perbedaan galat baku gabungan vs. terpisah dan uji satu sisi vs. selang dua sisi).* **Diketahui.** Sebuah perusahaan menguji dua versi halaman pendaftaran: versi baru (populasi 1) ditampilkan kepada $80$ pengunjung dan $50$ di antaranya mendaftar, sedangkan versi lama (populasi 2) ditampilkan kepada $80$ pengunjung lain dan $38$ di antaranya mendaftar. Arah selisih ditetapkan sebagai $\pi_1 - \pi_2$ (baru dikurangi lama):
+*Sumber: Adaptasi (angka buatan gaya ujian).* Versi baru (populasi 1): $50$ dari $80$ pengunjung mendaftar; versi lama (populasi 2): $38$ dari $80$ pengunjung lain. Ditanya: (a) uji $\alpha=0{,}05$ dugaan versi baru **lebih baik** ($Z_{0{,}05}=1{,}645$); (b) SK $95\%$ bagi $\pi_1-\pi_2$ ($Z_{0{,}025}=1{,}96$).
 
-| Kelompok | $X$ (mendaftar) | $n$ (pengunjung) | $p = X/n$ |
+| Kelompok | $X$ (mendaftar) | $n$ (pengunjung) | $p=X/n$ |
 | :--- | :---: | :---: | :---: |
 | Versi baru (1) | $50$ | $80$ | $0{,}625$ |
 | Versi lama (2) | $38$ | $80$ | $0{,}475$ |
 
-**Ditanya.** **Bagian (a):** pada taraf nyata $\alpha = 0{,}05$, ujilah dugaan bahwa versi baru **lebih baik** daripada versi lama ($H_1: \pi_1 - \pi_2 > 0$, ekor kanan; batas kritis $Z_{0{,}05} = 1{,}645$). **Bagian (b):** tentukan **selang kepercayaan $95\%$** bagi $\pi_1 - \pi_2$ (batas kritis dua sisi $Z_{0{,}025} = 1{,}96$).
+Pengunjungnya berbeda sehingga bebas; hitungan teramati $50, 30, 38, 42$ semuanya $\ge5$.
 
 </Langkah>
-<Langkah judul="Langkah 1 · Ide Cepat & Bagian (a): uji ekor kanan dengan proporsi gabungan">
+**Jawab.**
+<Langkah judul="2 · Hipotesis $\pi_1-\pi_2$ dan df">
 
-**Ide Cepat.** Lingkari dua bagian soal yang memakai galat baku dan batas berbeda: **Bagian (a)** uji ekor kanan $H_1: \pi_1 - \pi_2 > 0$ (pakai $\bar{p}$ gabungan dan batas $1{,}645$), sedangkan **Bagian (b)** selang $95\%$ dua sisi (pakai $p_1, p_2$ terpisah dan batas $1{,}96$).
+**Ide Cepat.** Dua bagian, dua SE dan dua batas: (a) uji ekor kanan memakai $\bar{p}$ + batas $1{,}645$; (b) selang dua sisi memakai $p_1,p_2$ terpisah + batas $1{,}96$. Arah $\pi_1-\pi_2$ (baru − lama): $H_0: \pi_1-\pi_2\le0$ vs. $H_1: \pi_1-\pi_2>0$; **df tidak ada**.
 
-**Langkah 1.** Dugaan "versi baru lebih baik" dengan arah baru dikurangi lama berbentuk ekor kanan:
+</Langkah>
+<Langkah judul="3 · Hitung $\bar{p}$, SE, $Z$, lalu selang bertahap">
 
-$$H_0: \pi_1 - \pi_2 \le 0 \qquad \text{vs.} \qquad H_1: \pi_1 - \pi_2 > 0.$$
-
-Kedua sampel independen dan syarat normal terpenuhi ($50, 30, 38, 42 \ge 5$). Proporsi gabungannya adalah $\bar{p} = (50 + 38)/(80 + 80) = 88/160 = 0{,}55$, sehingga galat baku uji dan $Z_{\text{hit}}$ adalah:
+Bagian (a), uji gabungan:
 
 $$
 \begin{aligned}
-\text{SE}_{\text{gabungan}} &= \sqrt{0{,}55(1 - 0{,}55)\left(\frac{1}{80} + \frac{1}{80}\right)} \\
-&= \sqrt{0{,}2475 \times 0{,}025} = \sqrt{0{,}0061875} \approx 0{,}0787, \\
-Z_{\text{hit}} &= \frac{(0{,}625 - 0{,}475) - 0}{0{,}0787} = \frac{0{,}150}{0{,}0787} \approx \boxed{1{,}9069}.
+\bar{p} &= \frac{50+38}{80+80} = \frac{88}{160} = 0{,}55, \\
+\text{SE}_{\text{gabungan}} &= \sqrt{0{,}55(1-0{,}55)\left(\tfrac{1}{80}+\tfrac{1}{80}\right)} = \sqrt{0{,}2475\times0{,}025} = \sqrt{0{,}0061875} \approx 0{,}0787, \\
+Z_{\text{hit}} &= \frac{(0{,}625-0{,}475)-0}{0{,}0787} = \frac{0{,}150}{0{,}0787} \approx \boxed{1{,}9069}.
 \end{aligned}
 $$
 
-Karena $Z_{\text{hit}} = 1{,}9069 > Z_{0{,}05} = 1{,}645$ (*p-value* ekor kanan $= 0{,}0283 < 0{,}05$), keputusan Bagian (a) adalah **tolak $H_0$**.
-
-</Langkah>
-<Langkah judul="Langkah 2 · Bagian (b): selang kepercayaan 95% dengan galat baku terpisah">
-
-**Langkah 2.** Bagian (b) meminta selang kepercayaan $95\%$ (**dua sisi**) dengan galat baku **terpisah**:
+Bagian (b), selang terpisah:
 
 $$
 \begin{aligned}
-\text{SE}_{\text{terpisah}} &= \sqrt{\frac{0{,}625(1 - 0{,}625)}{80} + \frac{0{,}475(1 - 0{,}475)}{80}} \\
-&= \sqrt{0{,}0029297 + 0{,}0031172} = \sqrt{0{,}0060469} \approx 0{,}0778.
+\text{SE}_{\text{terpisah}} &= \sqrt{\frac{0{,}625(1-0{,}625)}{80}+\frac{0{,}475(1-0{,}475)}{80}} = \sqrt{0{,}0029297+0{,}0031172} \approx 0{,}0778, \\
+\text{margin} &= 1{,}96\times0{,}0778 \approx 0{,}1524, \\
+\text{SK } 95\% &= 0{,}150\pm0{,}1524 = (-0{,}0024;\;0{,}3024).
 \end{aligned}
 $$
-
-Margin galatnya dengan $Z_{0{,}025} = 1{,}96$ adalah $1{,}96 \times 0{,}0778 \approx 0{,}1524$, sehingga batas selangnya:
-
-$$
-\begin{aligned}
-\text{Batas bawah} &= 0{,}150 - 0{,}1524 = -0{,}0024, \\
-\text{Batas atas} &= 0{,}150 + 0{,}1524 = 0{,}3024.
-\end{aligned}
-$$
-
-Jadi selang kepercayaan $95\%$ bagi $\pi_1 - \pi_2$ adalah $(-0{,}0024;\; 0{,}3024)$, yang **memuat angka $0$** (*p-value* dua sisi $= 0{,}0565 > 0{,}05$).
 
 </Langkah>
-<Langkah judul="Langkah 3 · Simpulkan & Cek Cepat / Jebakan">
+<Langkah judul="4 · Keputusan dan interpretasi">
 
-**Langkah 3.** **Jawaban akhir.** Statistik uji gabungannya adalah $Z_{\text{hit}} = \mathbf{1{,}9069}$. **Bagian (a): tolak $H_0$** pada $\alpha = 0{,}05$ karena $1{,}9069 > 1{,}645$ (proporsi pendaftar versi baru lebih tinggi), sedangkan **Bagian (b)** memberi SK $95\%$ $(-0{,}0024;\; 0{,}3024)$ yang memuat $0$.
+Bagian (a): $Z_{\text{hit}}=1{,}9069>1{,}645$ (*p-value* ekor kanan $0{,}0283<0{,}05$), jadi **tolak $H_0$** — proporsi pendaftar versi baru lebih tinggi. Bagian (b): SK $95\%$ $(-0{,}0024;\;0{,}3024)$ **memuat $0$** (*p-value* dua sisi $0{,}0565>0{,}05$).
 
-**Cek Cepat / Jebakan.** Kedua hasil tidak kontradiksi karena $1{,}645 < 1{,}9069 < 1{,}96$: Bagian (a) menaruh seluruh $\alpha = 0{,}05$ di satu ekor (batas $1{,}645$) dan memakai $\text{SE}_{\text{gab}} = 0{,}0787$, sedangkan selang $95\%$ membagi $\alpha$ ke dua ekor (batas $1{,}96$) dan memakai $\text{SE}_{\text{terpisah}} = 0{,}0778$. Jebakan UAS: jangan menyimpulkan hasil Bagian (a) salah hanya karena selang $95\%$ memuat $0$!
+**Cek Cepat.** Tidak kontradiksi: $1{,}645<1{,}9069<1{,}96$ karena (a) menaruh seluruh $\alpha=0{,}05$ di satu ekor dengan $\text{SE}_{\text{gab}}=0{,}0787$, sedangkan selang membagi $\alpha$ ke dua ekor dengan $\text{SE}_{\text{terpisah}}=0{,}0778$. Jangan nyatakan (a) salah hanya karena selang memuat $0$.
 
 </Langkah>
 </Contoh>
 
 ## Kesalahan umum
 
+<KesalahanUmum>
+
 <TabelGeser judul="Jebakan Klasik Dua Proporsi Independen">
 
 | Jebakan Klasik | Mengapa Keliru | Cara Aman |
 | :--- | :--- | :--- |
-| Galat baku tertukar antara uji dan selang | Uji bekerja di bawah $H_0: \pi_1 = \pi_2$, sedangkan selang tidak mengasumsikan kesamaan itu | Uji memakai $\bar{p}$ gabungan; selang memakai $p_1$ dan $p_2$ terpisah |
-| Parameter dan penduga tertukar notasinya | $\pi_1 - \pi_2$ adalah selisih populasi yang tidak diketahui, bukan angka dari sampel | Tulis hipotesis dan selang dalam $\pi_1 - \pi_2$; hitung penduganya sebagai $p_1 - p_2$ |
-| Arah selisih dibalik tanpa membalik hipotesis | Tanda $p_1 - p_2$ dan $Z_{\text{hit}}$ berbalik, sehingga ekor uji ikut salah | Tetapkan populasi 1 dan 2 di baris pertama, lalu terjemahkan kata kunci mengikuti label itu |
-| Banyaknya sukses $X$ dipakai sebagai ukuran sampel $n$ | Proporsi $p = X/n$ menjadi salah dan galat bakunya ikut meleset | Periksa $n$ adalah seluruh unit yang diamati dan $X$ adalah yang berhasil |
-| Syarat $n\pi \ge 5$ tidak diperiksa | Pendekatan normal untuk $Z$ bisa tidak layak pada proporsi ekstrem atau sampel kecil | Periksa keempat nilai dengan $\bar{p}$ untuk uji dan hitungan teramati untuk selang |
-| Selang dua sisi disamakan dengan uji satu sisi | Batas $1{,}96$ dan $1{,}645$ berbeda, dan galat bakunya pun berbeda | Pasangkan selang $95\%$ hanya dengan uji dua sisi $\alpha = 0{,}05$; nilai uji satu sisi dari batasnya sendiri |
+| SE tertukar antara uji dan selang | Uji bekerja di bawah $H_0: \pi_1=\pi_2$; selang tidak mengasumsikan kesamaan itu | Uji pakai $\bar{p}$ gabungan; selang pakai $p_1, p_2$ terpisah |
+| $\pi$ dan $p$ tertukar | $\pi_1-\pi_2$ parameter tak diketahui, bukan angka sampel | Hipotesis/selang dalam $\pi_1-\pi_2$; hitung penduga $p_1-p_2$ |
+| Arah selisih dibalik tanpa membalik hipotesis | Tanda $p_1-p_2$ dan $Z_{\text{hit}}$ berbalik, ekor uji ikut salah | Tetapkan populasi 1–2 di baris pertama, ikuti label itu |
+| $X$ sukses dipakai sebagai $n$ | $p=X/n$ dan SE ikut meleset (mis. $n_1=36, n_2=31$ di Proposition A) | $n$ = seluruh unit diamati; $X$ = yang berhasil |
+| Syarat $n\pi\ge5$ tak diperiksa, atau data berpasangan diuji sebagai independen | Pendekatan normal bisa tak layak; unit sama diukur dua kali bukan dua sampel bebas | Periksa keempat nilai; data berpasangan perlu prosedur khusus (rataan: uji $t$ berpasangan, Subbab 10.3) |
+| Selang dua sisi disamakan uji satu sisi; gagal menolak dianggap terbukti sama | Batas $1{,}96\neq1{,}645$ dan SE-nya berbeda; bukti belum cukup $\neq$ kesamaan terbukti | Pasangkan SK $95\%$ hanya dengan uji dua sisi $\alpha=0{,}05$; tulis "belum cukup bukti berbeda" |
 
 </TabelGeser>
 
-<KesalahanUmum>
-
-<Salah>
-
-**Memakai galat baku terpisah untuk uji $H_0: \pi_1 = \pi_2$, atau galat baku gabungan untuk selang kepercayaan.** Menghitung $Z_{\text{hit}}$ dengan $\sqrt{p_1(1 - p_1)/n_1 + p_2(1 - p_2)/n_2}$, atau membangun selang dengan $\bar{p}$.
-
-</Salah>
-<Benar>
-
-**Uji memakai proporsi gabungan, selang memakai proporsi terpisah.** Di bawah $H_0$ kedua populasi berbagi satu proporsi, jadi $\bar{p} = (X_1 + X_2)/(n_1 + n_2)$ adalah penduga bersama yang benar untuk galat baku uji. Selang tidak mengasumsikan kesamaan itu, jadi galat bakunya menjumlahkan keragaman tiap kelompok sendiri-sendiri.
-
-</Benar>
-
-<Salah>
-
-**Memakai banyaknya keberhasilan sebagai ukuran sampel.** Memasukkan $n_1 = 36$ dan $n_2 = 31$ pada contoh Proposition A, padahal angka itu adalah $X_1$ dan $X_2$.
-
-</Salah>
-<Benar>
-
-**$n$ adalah seluruh unit yang diamati, $X$ adalah yang berhasil.** Pada Proposition A, $n_1 = 72$ laki-laki dengan $X_1 = 36$ jawaban Yes, dan $n_2 = 50$ perempuan dengan $X_2 = 31$ jawaban Yes. Proporsi selalu $p = X/n$ dengan $n$ yang lebih besar.
-
-</Benar>
-
-<Salah>
-
-**Menguji proporsi berpasangan sebagai dua sampel independen.** Misalnya menguji proporsi keberhasilan orang yang sama sebelum dan sesudah perlakuan dengan rumus dua proporsi independen, padahal kedua pengukuran berasal dari unit yang sama.
-
-</Salah>
-<Benar>
-
-**Periksa dulu desainnya: unit yang sama atau unit yang berbeda?** Dua proporsi independen mensyaratkan dua kelompok unit yang berbeda dan bebas. Bila unit yang sama diukur dua kali, datanya berpasangan dan prosedur di subbab ini tidak berlaku; untuk rataan berpasangan gunakan uji $t$ berpasangan (Subbab 10.3), dan untuk proporsi berpasangan diperlukan prosedur khusus di luar cakupan subbab ini.
-
-</Benar>
-
-<Salah>
-
-**Membalik arah $p_1 - p_2$ tanpa membalik hipotesis.** Menghitung kontrol dikurangi perlakuan (sehingga selisihnya negatif), lalu tetap memakai $H_1: \pi_1 - \pi_2 > 0$ untuk dugaan "obat lebih baik".
-
-</Salah>
-<Benar>
-
-**Tetapkan label populasi 1 dan 2 di baris pertama dan terjemahkan kata kunci soal mengikuti label itu.** Dengan populasi 1 = perlakuan dan populasi 2 = kontrol, dugaan "obat lebih baik" berarti $\pi_1 - \pi_2 > 0$ (ekor kanan). Dengan label sebaliknya, dugaan yang sama berarti $\pi_1 - \pi_2 < 0$ (ekor kiri) dan tanda $Z_{\text{hit}}$ ikut berbalik, seperti dibedah pada Contoh 3.
-
-</Benar>
-
-<Salah>
-
-**Menyamakan selang kepercayaan $95\%$ dua sisi dengan uji satu sisi pada $\alpha = 0{,}05$.** Menyimpulkan "selang memuat $0$, jadi uji ekor kanan pasti gagal menolak $H_0$" (atau sebaliknya), seperti jebakan pada Contoh 4.
-
-</Salah>
-<Benar>
-
-**Pasangkan selang $(1 - \alpha)100\%$ hanya dengan uji dua sisi pada taraf $\alpha$, dan ingat galat bakunya pun berbeda.** Uji satu sisi pada $\alpha = 0{,}05$ memakai batas $Z_{0{,}05} = 1{,}645$ yang lebih rendah daripada batas dua sisi $Z_{0{,}025} = 1{,}96$, sehingga statistik uji bisa melewati batas satu sisi ($1{,}9069 > 1{,}645$) tanpa melewati batas dua sisi ($1{,}9069 < 1{,}96$).
-
-</Benar>
-
-<Salah>
-
-**Menganggap gagal menolak $H_0$ berarti $\pi_1$ terbukti sama dengan $\pi_2$.** Menulis kesimpulan "proporsi kedua kelompok sama" setelah memperoleh $|Z_{\text{hit}}| \le 1{,}96$.
-
-</Salah>
-<Benar>
-
-**Gagal menolak berarti bukti belum cukup, bukan kesamaan terbukti.** Pada Proposition A, selisih sampelnya $12$ poin persentase, tetapi selang $95\%$ membentang dari $-0{,}2973$ sampai $+0{,}0573$: data masih sejalan dengan selisih populasi yang cukup besar ke arah perempuan. Kesimpulan yang benar adalah "belum terdapat cukup bukti bahwa kedua proporsi berbeda".
-
-</Benar>
-
 </KesalahanUmum>
-
 ## Ringkasan
 
 <Ringkasan>
 
-- **Ide inti:** Selisih proporsi sampel $p_1 - p_2$ menduga $\pi_1 - \pi_2$, lalu selisih itu diukur dalam satuan galat bakunya — persis pola selisih dua rataan, hanya saja keragaman proporsi ditentukan oleh proporsinya sendiri. Satu hal yang tidak boleh tertukar: galat baku uji dan galat baku selang berbeda.
-- **Syarat utama:** Dua sampel acak yang **independen** dari dua populasi berbeda, dan syarat pendekatan normal $n_1\pi_1$, $n_1(1 - \pi_1)$, $n_2\pi_2$, $n_2(1 - \pi_2) \ge 5$ terpenuhi (diperiksa dengan $\bar{p}$ untuk uji atau dengan $p_1$, $p_2$ untuk selang).
-- **Penduga titik:** $p_1 = X_1/n_1$, $p_2 = X_2/n_2$, dan $p_1 - p_2$ menduga $\pi_1 - \pi_2$ dengan arah mengikuti label populasi yang ditetapkan.
-- **Statistik uji:** $Z_{\text{hit}} = (p_1 - p_2)/\sqrt{\bar{p}(1 - \bar{p})(1/n_1 + 1/n_2)}$ dengan proporsi gabungan $\bar{p} = (X_1 + X_2)/(n_1 + n_2)$, khusus untuk $H_0: \pi_1 = \pi_2$. Tolak $H_0$ bila $Z_{\text{hit}} < -Z_{\alpha}$ (ekor kiri), $Z_{\text{hit}} > Z_{\alpha}$ (ekor kanan), atau $|Z_{\text{hit}}| > Z_{\alpha/2}$ (dua sisi).
-- **Selang kepercayaan:** $(p_1 - p_2) \pm Z_{\alpha/2}\sqrt{p_1(1 - p_1)/n_1 + p_2(1 - p_2)/n_2}$ dengan galat baku terpisah. Angka patokan $H_0$ di luar selang $(1 - \alpha)100\%$ sejalan dengan menolak $H_0$ **dua sisi** pada taraf $\alpha$, dan tidak otomatis berlaku untuk uji satu sisi.
-- **Jebakan ujian:** (1) Tertukar galat baku — uji memakai $\bar{p}$ gabungan, selang memakai $p_1$ dan $p_2$ terpisah. (2) Memakai banyaknya keberhasilan $X$ sebagai ukuran sampel $n$. (3) Membalik arah $p_1 - p_2$ tanpa membalik hipotesis satu sisinya.
+- **Ide inti:** $p_1-p_2$ menduga $\pi_1-\pi_2$, lalu diukur dalam satuan galat bakunya; SE uji dan SE selang berbeda dan tak boleh tertukar.
+- **Syarat:** dua sampel acak **independen**, dan $n_1\pi_1, n_1(1-\pi_1), n_2\pi_2, n_2(1-\pi_2)\ge5$ (diperiksa via $\bar{p}$ untuk uji, $p_1,p_2$ untuk selang).
+- **Uji:** $Z_{\text{hit}}=(p_1-p_2)/\sqrt{\bar{p}(1-\bar{p})(1/n_1+1/n_2)}$, $\bar{p}=(X_1+X_2)/(n_1+n_2)$, khusus $H_0: \pi_1=\pi_2$, tanpa df. Tolak $H_0$ bila $Z_{\text{hit}}<-Z_\alpha$, $Z_{\text{hit}}>Z_\alpha$, atau $\vert Z_{\text{hit}}\vert>Z_{\alpha/2}$; selain itu gagal menolak $H_0$.
+- **Selang:** $(p_1-p_2)\pm Z_{\alpha/2}\sqrt{p_1(1-p_1)/n_1+p_2(1-p_2)/n_2}$ dengan SE terpisah; patokan di luar SK $(1-\alpha)100\%$ sejalan dengan uji **dua sisi** taraf $\alpha$, bukan otomatis uji satu sisi.
+- **Jebakan:** SE tertukar, $X$ jadi $n$, arah $p_1-p_2$ dibalik tanpa membalik hipotesis.
 
 </Ringkasan>
 
@@ -588,82 +411,72 @@ Jadi selang kepercayaan $95\%$ bagi $\pi_1 - \pi_2$ adalah $(-0{,}0024;\; 0{,}30
 <Latihan bab="10-uji-dua-sampel" subbab="dua-proporsi-independen" />
 
 <Contoh judul="Bagian I · Kenapa uji dua proporsi memakai proporsi gabungan tetapi selang kepercayaan tidak" tingkat="ujian" id="ex-msp-10-04-005" hitungan="false">
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="1 · Diketahui dan cek syarat $np \ge 5$">
 
-**Diketahui.** Uji $Z$ dua proporsi memakai galat baku tergabung $\sqrt{\bar{p}(1 - \bar{p})(1/n_1 + 1/n_2)}$ dengan $\bar{p} = (X_1 + X_2)/(n_1 + n_2)$, sedangkan selang kepercayaan bagi $\pi_1 - \pi_2$ memakai galat baku tak tergabung $\sqrt{p_1(1 - p_1)/n_1 + p_2(1 - p_2)/n_2}$.
+**Diketahui.** Uji memakai SE tergabung $\sqrt{\bar{p}(1-\bar{p})(1/n_1+1/n_2)}$, $\bar{p}=(X_1+X_2)/(n_1+n_2)$; selang bagi $\pi_1-\pi_2$ memakai SE tak tergabung $\sqrt{p_1(1-p_1)/n_1+p_2(1-p_2)/n_2}$. Keduanya tetap mensyaratkan sampel bebas dan $n_1\pi_1, n_1(1-\pi_1), n_2\pi_2, n_2(1-\pi_2)\ge5$.
 
-**Ditanya.** Jelaskan kenapa kedua prosedur yang tampak berpasangan ini memakai galat baku yang berbeda, dan apa akibatnya bila kamu tertukar memakainya.
-
-</Langkah>
-<Langkah judul="Ide/Strategi Pengerjaan">
-
-**Ide Cepat.** Kuncinya ada pada asumsi di balik masing-masing prosedur: uji bekerja **di bawah $H_0$ ($\pi_1 = \pi_2$)** sehingga memakai satu proporsi bersama $\bar{p}$, sedangkan selang kepercayaan menduga selisih apa adanya tanpa mengasumsikan kesamaan sehingga memakai $p_1$ dan $p_2$ terpisah.
+**Ditanya.** Kenapa dua prosedur berpasangan ini memakai SE berbeda, dan apa akibatnya bila tertukar?
 
 </Langkah>
-<Langkah judul="Jawab · Uji mengasumsikan H0 benar, selang tidak mengasumsikan apa-apa">
+**Jawab.**
+<Langkah judul="2 · Hipotesis $\pi_1-\pi_2$ dan df">
 
-**Langkah 1 — Mengapa uji memakai $\bar{p}$ dan selang memakai $p_1, p_2$ terpisah.** Pada uji hipotesis $H_0: \pi_1 = \pi_2$, kedua sampel berasal dari satu proporsi bersama sehingga $\bar{p} = (X_1 + X_2)/(n_1 + n_2)$ menjadi penduga paling stabil bagi ragamnya. Sebaliknya, selang kepercayaan menampung kemungkinan $\pi_1 \neq \pi_2$, jadi tiap proporsi sampel menyumbang ragamnya sendiri, $p_1(1-p_1)/n_1 + p_2(1-p_2)/n_2$.
+**Ide Cepat.** Kuncinya asumsi di balik tiap prosedur: uji bekerja **di bawah $H_0: \pi_1-\pi_2=0$** sehingga memakai satu proporsi bersama $\bar{p}$; selang menduga $\pi_1-\pi_2$ apa adanya tanpa asumsi kesamaan. Keduanya berbasis $Z$ Normal baku, **df tidak ada**.
+
+</Langkah>
+<Langkah judul="3 · Bedah kedua SE bertahap">
+
+Di bawah $H_0$, kedua sampel berasal dari satu proporsi bersama, jadi $\bar{p}$ penduga paling stabil bagi ragamnya. Selang menampung $\pi_1\neq\pi_2$, jadi tiap proporsi menyumbang ragamnya sendiri:
 
 $$\text{SE}_{\text{uji}} = \sqrt{\bar{p}(1-\bar{p})\left(\frac{1}{n_1}+\frac{1}{n_2}\right)}, \qquad \text{SE}_{\text{selang}} = \sqrt{\frac{p_1(1-p_1)}{n_1} + \frac{p_2(1-p_2)}{n_2}}.$$
 
-**Langkah 2 — Akibat bila tertukar.** Memakai galat baku terpisah di uji membuat kalibrasi peluang galat Tipe I meleset dari $\alpha$, sedangkan memakai $\bar{p}$ di selang kepercayaan membuat lebar selang salah ukur karena memaksakan asumsi $\pi_1 = \pi_2$.
+</Langkah>
+<Langkah judul="4 · Akibat tertukar dan interpretasi">
 
-**Cek Cepat / Jebakan.** Karena kedua galat baku angkanya sering mirip, uji dua sisi dan selang $(1-\alpha)$ umumnya sepakat, tetapi tidak dijamin persis pada kasus perbatasan—berbeda dari uji $Z$ dua rataan yang galat bakunya selalu identik.
+SE terpisah di uji membuat kalibrasi peluang galat Tipe I meleset dari $\alpha$; $\bar{p}$ di selang membuat lebar selang salah ukur karena memaksakan $\pi_1=\pi_2$. Karena angkanya sering mirip, uji dua sisi dan SK $(1-\alpha)$ umumnya sepakat, tetapi tidak dijamin persis di kasus perbatasan — beda dari uji $Z$ dua rataan yang SE-nya selalu identik.
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Bagian II · Studi kasus konversi e-commerce: uji Z dua proporsi dua sisi" tingkat="ujian" id="ex-msp-10-04-006" hasil="2.0393">
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="1 · Diketahui dan cek syarat $np \ge 5$">
 
-**Diketahui.** Sebuah toko daring menguji dua tampilan halaman produk: Tampilan A (Populasi 1) ditunjukkan kepada $n_1 = 200$ pengunjung dan $X_1 = 46$ di antaranya membeli, sedangkan Tampilan B (Populasi 2) ditunjukkan kepada $n_2 = 200$ pengunjung lain yang saling bebas dan $X_2 = 30$ di antaranya membeli. Taraf nyata $\alpha = 0{,}05$.
+**Diketahui.** Tampilan A (populasi 1): $X_1=46$ pembeli dari $n_1=200$ pengunjung; Tampilan B (populasi 2): $X_2=30$ dari $n_2=200$ pengunjung lain yang bebas; $\alpha=0{,}05$. **Ditanya.** Uji apakah proporsi pembeli kedua tampilan berbeda, bangun SK $95\%$ bagi $\pi_1-\pi_2$, dan simpulkan untuk keputusan bisnis.
 
-**Ditanya.** Uji apakah proporsi pembeli kedua tampilan berbeda, lalu bangun selang kepercayaan 95% bagi $\pi_1 - \pi_2$ dan simpulkan untuk keputusan bisnisnya.
-
-</Langkah>
-<Langkah judul="Ide/Strategi Pengerjaan">
-
-**Ide Cepat.** Lingkari **$46/200$ (Tampilan A)** vs **$30/200$ (Tampilan B)** dan kata **"berbeda"** (uji dua sisi $\pm 1{,}96$). Ingat dua rumus berbeda: uji memakai $\bar{p} = (46+30)/400 = 0{,}19$, sedangkan selang $95\%$ memakai $p_1 = 0{,}23$ dan $p_2 = 0{,}15$ terpisah.
+Cek syarat dengan $\bar{p}=0{,}19$: $n_1\bar{p}=n_2\bar{p}=200\times0{,}19=38$ dan $n_1(1-\bar{p})=n_2(1-\bar{p})=200\times0{,}81=162$, semuanya jauh $\ge5$.
 
 </Langkah>
-<Langkah judul="Jawab · Tujuh langkah: dari hipotesis sampai keputusan bisnis">
+**Jawab.**
+<Langkah judul="2 · Hipotesis $\pi_1-\pi_2$ dan df">
 
-**Langkah 1 — Hipotesis.** Pertanyaan "apakah proporsi pembeli kedua tampilan berbeda" tanpa menyebut arah menentukan uji dua sisi: $H_0: \pi_1 - \pi_2 = 0$ melawan $H_1: \pi_1 - \pi_2 \neq 0$.
+**Ide Cepat:** "$46/200$ vs $30/200$" + "berbeda" = uji dua sisi $\pm1{,}96$; uji memakai $\bar{p}=(46+30)/400=0{,}19$, selang memakai $p_1=0{,}23, p_2=0{,}15$ terpisah. $H_0: \pi_1-\pi_2=0$ vs. $H_1: \pi_1-\pi_2\neq0$; tolak $H_0$ bila $\vert Z_{\text{hit}}\vert>1{,}96$ (luas penolakan $0{,}025$ tiap ekor), **df tidak ada**. Risiko $\alpha=0{,}05$ berarti $5\%$ peluang salah mengklaim berbeda padahal proporsinya sama; pengunjung A dan B orang berbeda, jadi bukan berpasangan, dan yang dibandingkan proporsi sehingga statistiknya $Z$ ber-$\bar{p}$ di bawah $H_0$.
 
-$$H_0: \pi_1 - \pi_2 = 0 \qquad \text{vs.} \qquad H_1: \pi_1 - \pi_2 \neq 0.$$
-
-**Langkah 2 — Taraf nyata.** Dipakai $\alpha = 0{,}05$, artinya tim produk bersedia menanggung risiko $5\%$ salah mengklaim kedua tampilan berbeda padahal proporsi pembelinya sama.
-
-**Langkah 3 — Statistik uji dan alasan memilih uji Z dua proporsi.** Pengunjung yang melihat Tampilan A dan Tampilan B adalah orang yang berbeda-beda, sehingga kedua sampel saling bebas dan desainnya bukan berpasangan. Yang dibandingkan adalah proporsi pembeli ($\pi_1 - \pi_2$), bukan rataan, dan karena keragaman proporsi ditentukan oleh proporsinya sendiri, statistik ujinya $Z$ dengan proporsi gabungan $\bar{p}$ di bawah $H_0$:
-
-$$Z_{\text{hit}} = \frac{p_1 - p_2}{\sqrt{\bar{p}(1 - \bar{p})(1/n_1 + 1/n_2)}}, \qquad \bar{p} = \frac{X_1 + X_2}{n_1 + n_2}.$$
-
-**Langkah 4 — Daerah kritis dan cek syarat.** Syarat pendekatan normal terpenuhi dengan lega karena $n_1\bar{p} = n_2\bar{p} = 200 \times 0{,}19 = 38$ dan $n_1(1 - \bar{p}) = n_2(1 - \bar{p}) = 200 \times 0{,}81 = 162$, semuanya jauh di atas $5$. Untuk uji dua sisi pada $\alpha = 0{,}05$, luas penolakan $0{,}025$ ditaruh di tiap ekor kurva Normal baku sehingga batasnya $\pm Z_{0{,}025} = \pm 1{,}96$: tolak $H_0$ bila $\vert Z_{\text{hit}}\vert > 1{,}96$.
-
-**Langkah 5 — Hitung statistik uji dengan substitusi lengkap.**
+</Langkah>
+<Langkah judul="3 · Hitung $\bar{p}$, SE, dan $Z$ bertahap">
 
 $$
 \begin{aligned}
-p_1 &= \frac{46}{200} = 0{,}23, \qquad p_2 = \frac{30}{200} = 0{,}15, \qquad \bar{p} = \frac{46 + 30}{200 + 200} = \frac{76}{400} = 0{,}19, \\
-\text{SE}_{\text{gabungan}} &= \sqrt{0{,}19 \times 0{,}81 \times \left(\frac{1}{200} + \frac{1}{200}\right)} = \sqrt{0{,}1539 \times 0{,}01} = \sqrt{0{,}001539} \approx 0{,}0392, \\
-Z_{\text{hit}} &= \frac{0{,}23 - 0{,}15}{0{,}0392} = \frac{0{,}08}{0{,}0392} \approx \boxed{2{,}0393}.
+p_1 &= 46/200 = 0{,}23, \qquad p_2 = 30/200 = 0{,}15, \qquad \bar{p} = \frac{46+30}{200+200} = \frac{76}{400} = 0{,}19, \\
+\text{SE}_{\text{gabungan}} &= \sqrt{0{,}19\times0{,}81\times\left(\tfrac{1}{200}+\tfrac{1}{200}\right)} = \sqrt{0{,}1539\times0{,}01} = \sqrt{0{,}001539} \approx 0{,}0392, \\
+Z_{\text{hit}} &= \frac{0{,}23-0{,}15}{0{,}0392} = \frac{0{,}08}{0{,}0392} \approx \boxed{2{,}0393}.
 \end{aligned}
 $$
 
-**Langkah 6 — Keputusan dan *p-value*.** Karena $|Z_{\text{hit}}| = 2{,}0393 > 1{,}96$, statistik uji jatuh di daerah penolakan: **tolak $H_0$**. Cek lewat *p-value* dengan tabel luas $0\text{–}z$: $A(2{,}04) = 0{,}4793$, sehingga luas satu ekor $= 0{,}5000 - 0{,}4793 = 0{,}0207$ dan *p-value* dua sisi $= 2 \times 0{,}0207 = 0{,}0414 < 0{,}05$ — konsisten dengan keputusan dari batas kritis.
+Cek *p-value* via tabel luas $0\text{–}z$: $A(2{,}04)=0{,}4793$, satu ekor $0{,}5000-0{,}4793=0{,}0207$, dua sisi $2\times0{,}0207=0{,}0414<0{,}05$.
 
-**Langkah 7 — Kesimpulan dan selang kepercayaan.** Selang kepercayaan $95\%$ memakai galat baku **tak tergabung** (bukan $\bar{p}$):
+</Langkah>
+<Langkah judul="4 · Keputusan, selang, dan interpretasi bisnis">
+
+$\vert Z_{\text{hit}}\vert=2{,}0393>1{,}96$, jadi **tolak $H_0$**. SK $95\%$ memakai SE tak tergabung:
 
 $$
 \begin{aligned}
-\text{SE}_{\text{terpisah}} &= \sqrt{\frac{0{,}23 \times 0{,}77}{200} + \frac{0{,}15 \times 0{,}85}{200}} = \sqrt{0{,}0008855 + 0{,}0006375} = \sqrt{0{,}001523} \approx 0{,}0390, \\
-\text{SK } 95\% &= 0{,}08 \pm 1{,}96 \times 0{,}0390 = 0{,}08 \pm 0{,}0765,
+\text{SE}_{\text{terpisah}} &= \sqrt{\frac{0{,}23\times0{,}77}{200}+\frac{0{,}15\times0{,}85}{200}} = \sqrt{0{,}0008855+0{,}0006375} = \sqrt{0{,}001523} \approx 0{,}0390, \\
+\text{SK } 95\% &= 0{,}08\pm1{,}96\times0{,}0390 = 0{,}08\pm0{,}0765 \approx [0{,}0035;\;0{,}1565].
 \end{aligned}
 $$
 
-yakni kira-kira $[0{,}0035;\; 0{,}1565]$; angka $0$ berada di luar selang, konsisten dengan keputusan menolak $H_0$. Pada taraf nyata $5\%$, data memberi bukti bahwa proporsi pembeli kedua tampilan berbeda dengan keunggulan Tampilan A sekitar $8$ poin persentase, sehingga Tampilan A layak dipilih sambil menimbang biaya migrasi karena keunggulannya bisa sekecil $0{,}35$ poin.
-
-**Cek Cepat / Jebakan.** Perhatikan $\text{SE}_{\text{gab}} \approx 0{,}0392$ (untuk uji) dan $\text{SE}_{\text{terpisah}} \approx 0{,}0390$ (untuk selang) bernilai hampir sama tetapi rumusnya berbeda. Jebakan: jangan memakai $n\bar{p}$ sebagai syarat saja lalu lupa memakai $p_1, p_2$ terpisah saat menghitung selang kepercayaan.
+Angka $0$ di luar selang, konsisten menolak $H_0$: pada taraf $5\%$ proporsi pembeli berbeda, A unggul sekitar $8$ poin persentase dan layak dipilih sambil menimbang biaya migrasi karena keunggulannya bisa sekecil $0{,}35$ poin. **Cek Cepat:** $\text{SE}_{\text{gab}}\approx0{,}0392$ dan $\text{SE}_{\text{terpisah}}\approx0{,}0390$ hampir sama tetapi rumusnya berbeda.
 
 </Langkah>
 </Contoh>

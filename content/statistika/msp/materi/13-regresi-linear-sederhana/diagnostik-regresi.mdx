@@ -16,92 +16,56 @@ estimasi_menit: 60
 
 <TujuanBelajar>
 
-Setelah mempelajari halaman ini, kamu dapat menguasai tiga keterampilan penting untuk ujian:
-
-- Menyebutkan **asumsi L.I.N.E** (linearitas, independensi galat, normalitas galat, ragam sama) dan menjelaskan kenapa keempatnya diperiksa lewat residual $e_i$, bukan lewat galat populasi yang tidak teramati.
-- Membaca **plot residual terhadap $X$** dan **histogram residual**: membedakan sebaran acak dari lengkungan sistematis (linearitas) dan pita tetap dari corong (ragam sama), serta menyatakan batas cek normalitas pada sampel kecil dengan jujur.
-- Menghitung **statistik Durbin–Watson** $D$ untuk data runtut waktu, membaca zona keputusan $d_L$ dan $d_U$ termasuk zona tak tentu, dan memutuskan uji autokorelasi positif dengan kesimpulan kontekstual.
+- Menyebutkan **asumsi L.I.N.E** (linearitas, independensi, normalitas, ragam sama) dan menjelaskan kenapa keempatnya diperiksa lewat residual $e_i$, bukan galat populasi yang tidak teramati.
+- Membaca **plot residual terhadap $X$** dan **histogram residual**: acak vs lengkungan, pita tetap vs corong, serta batas cek normalitas sampel kecil.
+- Menghitung **statistik Durbin–Watson** $D$ untuk data runtut waktu dan memutuskannya lewat zona $d_L$ dan $d_U$, termasuk zona tak tentu.
 
 </TujuanBelajar>
 
 ## Prasyarat
 
-Pastikan kamu sudah lancar memakai [Variasi dan ukuran kecocokan (r kuadrat dan galat baku estimasi)](variasi-determinasi-dan-diagnostik), karena halaman ini melanjutkan residual data rumah yang sama: $\hat{y} = 98{,}2483 + 0{,}10977x$ dan $S_e = 41{,}3303$ ribu dolar.
-
-Kamu juga perlu mengingat [Pemeriksaan normalitas](pemeriksaan-normalitas), karena cek normalitas residual memakai prinsip yang sama: tampilan kira-kira simetris mendukung asumsi, sedangkan kemencengan ekstrem menandainya bermasalah.
+Halaman ini melanjutkan residual data rumah dari [Variasi dan ukuran kecocokan (r kuadrat dan galat baku estimasi)](variasi-determinasi-dan-diagnostik): $\hat{y} = 98{,}2483 + 0{,}10977x$ dan $S_e = 41{,}3303$ ribu dolar. Cek normalitas residual memakai prinsip [Pemeriksaan normalitas](pemeriksaan-normalitas): tampilan kira-kira simetris mendukung asumsi, kemencengan ekstrem menandainya bermasalah.
 
 ## Gambaran dan intuisi
 
 <Catatan judul="Peta bab">
 
-**Tag posisi bab: Fokus Utama UAS** — subbab ini memeriksa kesehatan asumsi garis OLS dari subbab 13.1–13.2 pada data rumah yang sama (satuan luas **square feet**), sebelum inferensi slope dan korelasi dibedah pada subbab 13.4.
+**Tag posisi bab: Fokus Utama UAS** — subbab ini memeriksa kesehatan asumsi garis OLS subbab 13.1–13.2 (satuan luas **square feet**), sebelum inferensi slope dan korelasi di subbab 13.4.
 
 </Catatan>
 
-Di UAS, topik ini muncul dalam bentuk soal cerita seperti memeriksa asumsi regresi dari plot residual atau histogram (apakah tampak lengkungan, corong, atau kemencengan), serta menghitung dan memutuskan uji autokorelasi Durbin–Watson $D$ pada data penjualan atau produksi bulanan. Kata kunci yang harus langsung kamu lingkari adalah **"asumsi L.I.N.E"**, **"plot residual / corong / lengkungan"**, **"data runtut waktu"**, dan **"Durbin–Watson ($d_L$, $d_U$)"**.
-
-### Cek kesehatan sesudah garis dan angka kecocokannya ada
-
-Pada dua subbab sebelumnya, garis rumah menjelaskan 58,08% variasi harga dengan jarak khas $S_e = 41{,}3303$ ribu dolar. Pertanyaan berikutnya adalah cek kesehatan: apakah garis lurus memang bentuk yang tepat, dan apakah galatnya berperilaku baik seperti syarat uji-uji inferensi nanti?
-
-Kalau residual ternyata berpola, garis perlu dipertanyakan walaupun $r^2$-nya tinggi. Nilai-$p$ dan selang kepercayaan di subbab 13.4 pun ikut goyah bila asumsi ini dilanggar.
+Kata kunci UAS: **"asumsi L.I.N.E"**, **"plot residual / corong / lengkungan"**, **"data runtut waktu"**, dan **"Durbin–Watson ($d_L$, $d_U$)"**. Garis rumah menjelaskan 58,08% variasi harga, tetapi apakah garis lurus memang bentuk yang tepat dan galatnya berperilaku baik? Kalau residual berpola, garis perlu dipertanyakan walaupun $r^2$-nya tinggi, dan nilai-$p$ serta selang kepercayaan subbab 13.4 ikut goyah.
 
 <BahasaGampang judul="Analogi 10 detik: sisa potongan kayu yang harus tampak acak">
 
-Bayangkan mesin pemotong kayu yang sudah disetel lurus. Setelah memotong papan (menarik garis regresi), kamu menyapu serbuk sisanya ke lantai—itulah **residual $e_i$**.
-
-Kalau mesinnya sehat, serbuk sisa tersebar acak merata di sepanjang papan tanpa gundukan melengkung dan tanpa corong yang makin melebar. Untuk data harian atau bulanan, **Durbin–Watson $D$** mengecek apakah sisa kemarin menular ke sisa hari ini seperti gelombang.
+Mesin pemotong kayu yang sehat menyisakan serbuk (**residual $e_i$**) yang tersebar acak merata di sepanjang papan — tanpa gundukan melengkung, tanpa corong yang makin melebar. Untuk data harian atau bulanan, **Durbin–Watson $D$** mengecek apakah sisa kemarin menular ke sisa hari ini seperti gelombang.
 
 </BahasaGampang>
 
-### Mengapa diagnostik residual wajib, padahal $r^2$ sudah dihitung
+### Mengapa diagnostik wajib, padahal $r^2$ sudah dihitung
 
-**OLS selalu mengembalikan garis.** Data melengkung, data bercorong, dan data yang urutan waktunya menular semuanya tetap menghasilkan $b_0$, $b_1$, $r^2$, dan nilai-$p$ yang tercetak rapi. Angka-angka ringkas itu merata-ratakan pola sampai hilang, sedangkan pola yang dilanggar justru masih utuh pada residual satu per satu.
+**OLS selalu mengembalikan garis.** Data melengkung, bercorong, dan yang urutan waktunya menular semuanya tetap menghasilkan $b_0$, $b_1$, $r^2$, dan nilai-$p$ yang tercetak rapi; angka ringkas itu merata-ratakan pola sampai hilang, sedangkan pola yang dilanggar masih utuh pada residual satu per satu.
 
-> **Asumsi menempel pada galat, bukan pada $X$ atau $Y$ mentah.** Histogram harga rumah yang menceng tidak melanggar apa pun, dan $X$ yang tidak normal juga tidak; yang dituntut normal, ragamnya sama, dan saling bebas adalah galat $\varepsilon_i$ pada tiap taraf $X$. Karena $\varepsilon_i$ tidak teramati, residual $e_i$ dipakai sebagai padanannya — dengan catatan $e_i$ sudah dipaksa berjumlah nol oleh OLS, jadi "rataan residual nol" bukan temuan diagnostik.
+> **Asumsi menempel pada galat, bukan $X$ atau $Y$ mentah.** Histogram harga yang menceng tidak melanggar apa pun; yang dituntut normal, ragamnya sama, dan saling bebas adalah galat $\varepsilon_i$ pada tiap taraf $X$. Karena $\varepsilon_i$ tidak teramati, residual $e_i$ dipakai sebagai padanannya — dengan catatan $e_i$ sudah dipaksa berjumlah nol oleh OLS, jadi "rataan residual nol" bukan temuan diagnostik.
 
-**Urutan kerjanya tidak boleh dibalik.** Diagnostik dibaca sebelum inferensi dipercaya: lengkungan membuat slope tunggal tidak lagi mewakili hubungan, corong dan autokorelasi membuat galat baku serta nilai-$p$ baku salah ukuran, dan satu titik berpengaruh dapat menyeret garis sendirian. Itulah sebabnya subbab ini berdiri di antara ukuran kecocokan dan uji slope.
-
-<AlurVisual
-  judul="Alur Cepat Memeriksa Asumsi Garis Regresi"
-  langkah={[
-    { label: "1. Gambar Residualnya", judul: "Residual vs X dan Histogram", ringkas: "Lengkungan sistematis melawan sebaran acak untuk linearitas; corong melawan pita tetap untuk ragam sama; histogram untuk cek kasar normalitas.", warna: "sky" },
-    { label: "2. Uji Urutan Waktunya", judul: "Durbin-Watson", ringkas: "Untuk data runtut waktu, hitung D dari selisih residual berurutan lalu putuskan melalui zona dL dan dU.", warna: "teal" },
-  ]}
-/>
+**Urutannya tidak boleh dibalik:** diagnostik dibaca sebelum inferensi dipercaya. Lengkungan membuat slope tunggal tidak mewakili hubungan, corong dan autokorelasi membuat galat baku serta nilai-$p$ baku salah ukuran, dan satu titik berpengaruh dapat menyeret garis sendirian.
 
 ## Definisi formal
 
 <Definisi judul="Asumsi regresi L.I.N.E dan analisis residual">
 
-Merujuk pada slide 35, model regresi linear sederhana bertumpu pada empat asumsi yang disingkat **L.I.N.E**:
+Merujuk pada slide 35, model regresi linear sederhana bertumpu pada empat asumsi **L.I.N.E**:
 
-- **L — Linearitas** (*linearity*): hubungan antara $X$ dan $Y$ adalah linear sehingga rataan $Y$ untuk tiap $X$ terletak pada garis lurus.
-- **I — Independensi galat** (*independence of errors*): galat antar-observasi saling bebas secara statistik.
-- **N — Normalitas galat** (*normality of errors*): galat berdistribusi normal pada setiap taraf $X$.
-- **E — Ragam sama** (*equal variance*, homoskedastisitas): ragam galat konstan untuk semua taraf $X$.
+- **L — Linearitas**: rataan $Y$ untuk tiap $X$ terletak pada garis lurus.
+- **I — Independensi galat**: galat antar-observasi saling bebas secara statistik.
+- **N — Normalitas galat**: galat berdistribusi normal pada setiap taraf $X$.
+- **E — Ragam sama** (homoskedastisitas): ragam galat konstan untuk semua taraf $X$.
 
-Karena galat populasi $\varepsilon_i$ tidak teramati, keempat asumsi itu diperiksa lewat residual sampel $e_i = Y_i - \hat{y}_i$ melalui **analisis residual** (slide 36–40). Plot residual terhadap $X$ memeriksa linearitas (acak vs melengkung) dan ragam sama (pita konstan vs corong), sedangkan histogram atau plot peluang normal memeriksa normalitas secara kasar.
+Karena $\varepsilon_i$ tidak teramati, keempatnya diperiksa lewat residual $e_i = Y_i - \hat{y}_i$ (**analisis residual**, slide 36–40): plot residual terhadap $X$ untuk linearitas dan ragam sama, histogram atau plot peluang normal untuk normalitas secara kasar.
 
-**Autokorelasi** (*autocorrelation*) adalah korelasi residual dari waktu ke waktu pada data runtut waktu, yang melanggar asumsi independensi (slide 42–43). **Statistik Durbin–Watson** $D$ ($0 \le D \le 4$) menguji $H_0$: autokorelasi positif tidak ada, melawan $H_1$: autokorelasi positif ada (slide 44–45). Nilai $D$ mendekati 2 sejalan dengan $H_0$, $D$ jauh di bawah 2 menandakan autokorelasi positif, dan $D$ jauh di atas 2 menandakan autokorelasi negatif.
+**Autokorelasi** adalah korelasi residual dari waktu ke waktu yang melanggar independensi (slide 42–43). **Statistik Durbin–Watson** $D$ ($0 \le D \le 4$) menguji $H_0$: autokorelasi positif tidak ada, melawan $H_1$: autokorelasi positif ada (slide 44–45); $D$ dekat 2 sejalan dengan $H_0$, jauh di bawah 2 menandakan autokorelasi positif, jauh di atas 2 autokorelasi negatif.
 
 </Definisi>
-
-<KamusSimbol judul="Simbol-simbol kunci pada diagnostik regresi">
-
-<TabelGeser judul="Daftar simbol diagnostik regresi">
-
-| Simbol | Arti dalam bahasa biasa | Contoh angka pada Contoh 2–3 |
-| --- | --- | --- |
-| $e_i$ | Residual observasi ke-$i$: $Y_i - \hat{y}_i$ | $-49{,}3883$ sampai $64{,}3326$ |
-| $S_e$ | Galat baku estimasi dari subbab 13.2: jarak khas $Y$ dari garis | $41{,}3303$ ribu dolar |
-| $D$ | Statistik Durbin–Watson: pengukur autokorelasi residual runtut waktu | $1{,}0049$ (contoh sumber) |
-| $d_L$, $d_U$ | Batas bawah dan atas tabel Durbin–Watson untuk $n$ dan $k$ | $1{,}29$ dan $1{,}45$ ($n=25$, $k=1$) |
-| $k$ | Banyak peubah independen pada tabel Durbin–Watson | $1$ pada regresi sederhana |
-
-</TabelGeser>
-
-</KamusSimbol>
 
 ## Rumus
 
@@ -109,77 +73,64 @@ Karena galat populasi $\varepsilon_i$ tidak teramati, keempat asumsi itu diperik
 
 $$D = \frac{\sum_{t=2}^{n} (e_t - e_{t-1})^2}{\sum_{t=1}^{n} e_t^2}, \qquad 0 \le D \le 4$$
 
-**Terjemahan lisan dan arti setiap simbol** (slide 42–47):
-
-- **Pembilang:** jumlah kuadrat **selisih residual berurutan** menurut waktu. Jika tanda sama beruntun (positif lalu positif lagi), selisihnya kecil sehingga $D$ mengecil jauh di bawah 2.
-- **Penyebut:** jumlah kuadrat residual ($SSE$), yang menormalkan nilai $D$ selalu di antara 0 dan 4 tanpa satuan.
-- **Uji satu sisi autokorelasi positif (slide 45–47):** tolak $H_0$ bila $D < d_L$, **tak tentu** (*inconclusive*) bila $d_L \le D \le d_U$, dan gagal menolak $H_0$ bila $D > d_U$.
-- **Uji dua sisi:** tolak autokorelasi positif bila $D < d_L$, tak tentu pada $[d_L, d_U]$ dan $[4 - d_U, 4 - d_L]$, gagal menolak bila $d_U < D < 4 - d_U$, dan tolak autokorelasi negatif bila $D > 4 - d_L$.
-- **Syarat pemakaian:** hanya untuk data runtut waktu dengan urutan pengamatan bermakna; jangan dihitung pada data lintas-seksi seperti 10 rumah yang diurutkan menurut luas.
+- **Pembilang vs penyebut** (slide 42–47): jumlah kuadrat **selisih residual berurutan** menurut waktu, dibagi $SSE$ yang menormalkannya ke $[0, 4]$ tanpa satuan. Tanda sama beruntun membuat selisih kecil, sehingga $D$ jauh di bawah 2.
+- **Uji satu sisi positif (slide 45–47):** tolak $H_0$ bila $D < d_L$, **tak tentu** bila $d_L \le D \le d_U$, gagal menolak $H_0$ bila $D > d_U$.
+- **Uji dua sisi:** tak tentu pada $[d_L, d_U]$ dan $[4 - d_U, 4 - d_L]$, gagal menolak bila $d_U < D < 4 - d_U$, tolak autokorelasi negatif bila $D > 4 - d_L$.
+- **Syarat:** hanya data runtut waktu berurutan bermakna, dengan $d_L$ dan $d_U$ dari tabel untuk $n$ dan $k$ ($k = 1$ pada regresi sederhana); jangan dihitung pada lintas-seksi seperti 10 rumah menurut luas.
 
 </Rumus>
 
-### Tabel Keputusan Cepat: Syarat Residual OLS (L.I.N.E) dan Zona Durbin–Watson
+### Tabel Keputusan Cepat: L.I.N.E dan Zona Durbin–Watson
 
 <TabelGeser judul="Keputusan cepat diagnostik asumsi L.I.N.E dan uji Durbin-Watson">
 
-| Asumsi / Uji | Alat Pemeriksaan | Pola Lolos (Sehat) | Tanda Pelanggaran / Keputusan |
+| Asumsi / Uji | Alat Pemeriksaan | Pola Lolos (Sehat) | Pelanggaran / Keputusan |
 | --- | --- | --- | --- |
-| **L** — Linearitas | Plot $e_i$ vs $X$ (atau $\hat{y}$) | Titik menyebar acak di kedua sisi nol | Pola melengkung sistematis (U atau terbalik) |
-| **I** — Independensi (lintas-seksi) | Desain acak / urutan pengamatan | Acak tanpa pengelompokan beruntun | Berkelompok menurut urutan ambil data |
-| **I** — Independensi (runtut waktu) | Uji **Durbin–Watson** $D$ (uji $+$ sisi) | $D > d_U$ (dekat 2): gagal menolak $H_0$ | $D < d_L$: tolak $H_0$ (autokorelasi $+$); $d_L \le D \le d_U$: **tak tentu** |
-| **N** — Normalitas galat | Histogram / plot peluang normal $e_i$ | Simetris lonceng / titik ikut garis lurus | Sangat menceng atau pencilan ekstrem ($n$ kecil hanya cek kasar) |
-| **E** — Ragam sama | Plot $e_i$ vs $X$ (lebar pita) | Lebar pita residual stabil sepanjang $X$ | Bentuk **corong** melebar atau menyempit mengikuti $X$ |
+| **L** — Linearitas | Plot $e_i$ vs $X$ (atau $\hat{y}$) | Acak di kedua sisi nol | Lengkungan sistematis (U atau terbalik) |
+| **I** — Independensi (lintas-seksi) | Desain acak / urutan pengamatan | Acak tanpa pengelompokan | Berkelompok menurut urutan ambil data |
+| **I** — Independensi (runtut waktu) | **Durbin–Watson** $D$ (sisi $+$) | $D > d_U$: gagal menolak $H_0$ | $D < d_L$: tolak $H_0$; $d_L \le D \le d_U$: **tak tentu** |
+| **N** — Normalitas galat | Histogram / plot peluang $e_i$ | Simetris lonceng / ikut garis lurus | Sangat menceng atau pencilan ekstrem ($n$ kecil hanya cek kasar) |
+| **E** — Ragam sama | Plot $e_i$ vs $X$ (lebar pita) | Lebar pita stabil sepanjang $X$ | **Corong** melebar atau menyempit mengikuti $X$ |
 
 </TabelGeser>
 
 ### Peta Pola Plot Residual: Diagnosis dan Tindakan
 
-Satu plot $e_i$ melawan $X$ (atau $\hat{y}$) memuat beberapa penyakit yang berbeda, dan tindakan untuk tiap penyakit juga berbeda. Baca bentuknya lebih dulu, baru sebutkan asumsi yang kena:
+Satu plot $e_i$ melawan $X$ memuat beberapa penyakit berbeda dengan tindakan berbeda pula — baca bentuknya lebih dulu, baru sebutkan asumsi yang kena:
 
 <TabelGeser judul="Peta pola plot residual menuju diagnosis dan tindakan">
 
 | Pola yang Terlihat | Diagnosis | Tindakan yang Masuk Akal |
 | --- | --- | --- |
-| Pita acak selebar tetap di kedua sisi nol | Tidak tampak pelanggaran L dan E | Lanjut ke inferensi; tetap tulis "tidak tampak", bukan "terbukti" |
-| Lengkungan U atau U terbalik yang sistematis | **L** dilanggar: rataan $Y$ tidak segaris lurus | Pertimbangkan suku kuadrat atau transformasi; jangan menambalnya dengan membuang titik ujung |
-| Corong melebar (atau menyempit) mengikuti $X$ | **E** dilanggar: ragam galat berubah | Pertimbangkan transformasi $Y$ (misalnya log) atau galat baku yang tahan heteroskedastisitas; nilai-$p$ baku jangan dipercaya apa adanya |
-| Satu titik jauh secara vertikal, $X$-nya biasa | Pencilan $Y$; menggelembungkan $SSE$ dan $S_e$ | Periksa asal datanya (salah catat atau kejadian nyata), lalu laporkan hasil dengan dan tanpa titik itu |
-| Satu titik jauh secara horizontal, residualnya kecil | *Leverage* tinggi yang kebetulan sejalan dengan garis | Waspadai: garis bisa tampak kokoh hanya karena titik ini; cek kepekaan slope |
-| Gerombol tanda sama beruntun menurut waktu | **I** dilanggar: autokorelasi positif | Hitung Durbin–Watson dan pertimbangkan model runtut waktu; jangan mengacak urutan datanya |
-| Dua gerombol terpisah menurut kelompok tersembunyi | Variabel pengelompok belum masuk model | Pisahkan menurut kelompoknya atau tambahkan peubah penjelas; satu garis gabungan menyesatkan |
+| Pita acak selebar tetap di kedua sisi nol | Tidak tampak pelanggaran L dan E | Lanjut ke inferensi; tulis "tidak tampak", bukan "terbukti" |
+| Lengkungan U atau U terbalik sistematis | **L** dilanggar | Suku kuadrat atau transformasi; jangan membuang titik ujung |
+| Corong melebar (atau menyempit) mengikuti $X$ | **E** dilanggar: ragam galat berubah | Transformasi $Y$ (misalnya log) atau galat baku tahan heteroskedastisitas; nilai-$p$ baku jangan dipercaya apa adanya |
+| Satu titik jauh vertikal, $X$-nya biasa | Pencilan $Y$; menggelembungkan $SSE$ dan $S_e$ | Periksa asal datanya, laporkan hasil dengan dan tanpa titik itu |
+| Satu titik jauh horizontal, residualnya kecil | *Leverage* tinggi yang sejalan dengan garis | Cek kepekaan slope; garis bisa tampak kokoh hanya karena titik ini |
+| Gerombol tanda sama beruntun menurut waktu | **I** dilanggar: autokorelasi positif | Hitung Durbin–Watson; jangan mengacak urutan datanya |
+| Dua gerombol menurut kelompok tersembunyi | Variabel pengelompok belum masuk model | Pisahkan kelompoknya atau tambahkan peubah penjelas |
 
 </TabelGeser>
 
 ### Leverage, Pencilan, dan Titik Berpengaruh: Tiga Hal Berbeda
 
-**Jarak mendatar dan jarak tegak adalah dua pertanyaan.** *Leverage* $h_i = \frac{1}{n} + \frac{(x_i - \bar{x})^2}{S_{xx}}$ hanya mengukur seberapa jauh $x_i$ dari $\bar{x}$, sedangkan pencilan diukur dari residual terstandardisasi $e_i^{*} = e_i/(S_e\sqrt{1-h_i})$. Titik baru disebut berpengaruh bila mengeluarkannya benar-benar menggeser garis, yang biasanya menuntut kedua jarak itu sekaligus.
+**Jarak mendatar dan tegak adalah dua pertanyaan.** *Leverage* $h_i = \frac{1}{n} + \frac{(x_i - \bar{x})^2}{S_{xx}}$ hanya mengukur jauhnya $x_i$ dari $\bar{x}$, sedangkan pencilan diukur dari residual terstandardisasi $e_i^{*} = e_i/(S_e\sqrt{1-h_i})$. Titik disebut berpengaruh bila mengeluarkannya benar-benar menggeser garis, yang biasanya menuntut keduanya sekaligus.
 
 <TabelGeser judul="Leverage melawan pencilan melawan titik berpengaruh pada data rumah">
 
-| Jenis Titik | Ukuran Bacanya | Contoh data rumah ($n = 10$, $\bar{x} = 1.715$) |
+| Jenis Titik | Ukuran Bacanya | Data rumah ($n = 10$, $\bar{x} = 1.715$) |
 | --- | --- | --- |
-| *Leverage* tinggi | $h_i$ besar; patokan kasar $h_i > 2p/n = 0{,}4$ untuk $p = 2$ parameter | Rumah 8 (2.450 *square feet*): $h_8 = 0{,}4438$, satu-satunya yang melewati patokan |
-| Pencilan tegak | $\lvert e_i^{*}\rvert$ besar; patokan kasar di atas 2 | Tidak ada: yang terbesar rumah 9, $e_9 = 64{,}3326$ tetapi $e_9^{*} = 1{,}6918$ dan $h_9 = 0{,}1535$ |
-| Berpengaruh | Gabungan keduanya, misalnya jarak Cook; patokan kasar di atas $4/n = 0{,}4$ untuk diperiksa | Rumah 8 ($0{,}7827$) dan rumah 7 ($0{,}6004$) layak uji kepekaan; rumah 9 hanya $0{,}2595$ walaupun residualnya terbesar |
+| *Leverage* tinggi | $h_i$ besar; patokan kasar $h_i > 2p/n = 0{,}4$ ($p = 2$) | Rumah 8 (2.450 *square feet*): $h_8 = 0{,}4438$, satu-satunya yang melewati patokan |
+| Pencilan tegak | $\lvert e_i^{*}\rvert$ besar; patokan kasar di atas 2 | Tidak ada: terbesar rumah 9, $e_9 = 64{,}3326$ tetapi $e_9^{*} = 1{,}6918$, $h_9 = 0{,}1535$ |
+| Berpengaruh | Gabungannya, misalnya jarak Cook; patokan kasar di atas $4/n = 0{,}4$ | Rumah 8 ($0{,}7827$) dan 7 ($0{,}6004$) layak uji kepekaan; rumah 9 hanya $0{,}2595$ |
 
 </TabelGeser>
 
-**Pelajaran dari ketiga rumah itu.** Residual terbesar (rumah 9) bukan titik paling berpengaruh, karena luasnya dekat rataan sehingga tarikannya pada slope kecil. Sebaliknya rumah 7 dan 8 berada di ujung luas besar, jadi residual sedang pun cukup untuk memiringkan garis — dan kesimpulan yang jujur adalah melaporkan kepekaan slope terhadap kedua rumah itu, bukan membuangnya.
-
-<KapanDipakai judul="Kapan diagnostik residual dan Durbin-Watson dipakai, dan kapan bukan">
-
-Pakai analisis residual setiap kali asumsi garis perlu diperiksa sebelum prediksi atau inferensi. Kata kunci soal mencakup "periksa asumsi", "plot residual", "L.I.N.E", atau blok *Residual Output* Excel.
-
-Pakai Durbin–Watson **hanya** bila observasi berurutan menurut waktu. Jangan memakai $D$ pada data lintas-seksi, dan jangan memutuskan $D$ hanya karena dekat angka 2 tanpa membandingkan dengan $d_L$ dan $d_U$ tabel.
-
-</KapanDipakai>
+**Pelajaran dari ketiga rumah itu.** Residual terbesar (rumah 9) bukan yang paling berpengaruh, karena luasnya dekat rataan sehingga tarikannya pada slope kecil. Rumah 7 dan 8 di ujung luas besar cukup beresidual sedang untuk memiringkan garis — laporkan kepekaan slope terhadap keduanya, jangan membuangnya.
 
 <Catatan judul="Tentang Excel pada subbab ini: Residual Output">
 
-Blok *Residual Output* (slide 41) menampilkan nilai dugaan (*Predicted House Price*) dan residual (*Residuals*) untuk tiap observasi. Dari kolom residual inilah kamu menggambar plot residual terhadap $X$, membuat histogram, serta menghitung statistik $D$ bila datanya runtut waktu.
-
-Sumber menyimpulkan dari output residual rumah bahwa tidak tampak pelanggaran asumsi (slide 41). Namun dengan $n = 10$, cek visual hanya mampu menangkap pelanggaran kasar, bukan membuktikan asumsi pasti terpenuhi.
+Blok *Residual Output* (slide 41) memberi nilai dugaan dan residual tiap observasi, bahan plot residual, histogram, dan statistik $D$ bila datanya runtut waktu. Sumber menyimpulkan tidak tampak pelanggaran pada data rumah, tetapi $n = 10$ hanya mampu menangkap pelanggaran kasar; dan $D$ jangan diputuskan dari kedekatannya ke 2 tanpa $d_L$ dan $d_U$.
 
 </Catatan>
 
@@ -193,12 +144,10 @@ Sumber menyimpulkan dari output residual rumah bahwa tidak tampak pelanggaran as
 
 ## Prosedur langkah demi langkah
 
-Ikuti **4 langkah** berikut untuk memeriksa asumsi garis regresi lewat residualnya:
-
 1. **Gambar residual terhadap $X$ (atau $\hat{y}$).** Periksa linearitas (acak vs melengkung) dan ragam sama (pita stabil vs corong) pada plot yang sama.
-2. **Periksa normalitas secara kasar.** Gambar histogram residual atau plot peluang normal; pada sampel kecil, catat jujur bahwa cek ini hanya menangkap penyimpangan ekstrem.
-3. **Periksa independensi menurut urutan pengamatan.** Untuk data runtut waktu, hitung $D$, ambil $d_L$ dan $d_U$ untuk $n$ dan $k$, lalu putuskan melalui zona (termasuk zona tak tentu); untuk lintas-seksi, jangan hitung $D$.
-4. **Tulis kesimpulan diagnostik yang jujur.** Laporkan hasil tiap unsur L.I.N.E dan keputusan Durbin–Watson; pada sampel kecil tulis "tidak tampak pelanggaran kasar", bukan "asumsi terbukti terpenuhi".
+2. **Normalitas secara kasar.** Histogram residual atau plot peluang normal; pada sampel kecil catat jujur batas daya deteksinya.
+3. **Independensi menurut urutan.** Data runtut waktu: hitung $D$, ambil $d_L$ dan $d_U$ untuk $n$ dan $k$, putuskan lewat zona; lintas-seksi: jangan hitung $D$.
+4. **Kesimpulan yang jujur.** Laporkan tiap unsur L.I.N.E; pada sampel kecil tulis "tidak tampak pelanggaran kasar", bukan "asumsi terbukti terpenuhi".
 
 ## Contoh soal
 
@@ -213,35 +162,20 @@ Ikuti **4 langkah** berikut untuk memeriksa asumsi garis regresi lewat residualn
 <Contoh judul="Lima residual: menghitung statistik Durbin-Watson selangkah demi selangkah" tingkat="mudah" id="ex-msp-13-03-001" hasil="0.2105" hitungan={true}>
 <Langkah judul="Diketahui dan ditanya">
 
-*Sumber: Adaptasi (angka buatan kecil untuk melatih rumus D langkah demi langkah).*
-
-**Diketahui.** Lima angka latihan runtut waktu, menurut urutan waktunya, adalah $1, 2, 3, 2, 1$. Angka buatan ini hanya untuk melatih rumus $D$: jumlahnya $9$, padahal residual OLS berintercept yang sungguhan wajib berjumlah nol.
-
-**Ditanya.** Hitung statistik Durbin–Watson $D$ dan sebutkan pola yang ditunjukkannya!
-
-</Langkah>
-<Langkah judul="Ide Cepat & Rencana">
-
-**Ide Cepat.** Residual berubah mulus ($1 \to 2 \to 3 \to 2 \to 1$) dan semuanya positif, ciri khas autokorelasi positif sehingga $D$ pasti jauh di bawah $2$. Kita hitung jumlah kuadrat selisih berurutan $\sum (e_t - e_{t-1})^2$ sebagai pembilang lalu bagi dengan $\sum e_t^2$.
+**Diketahui.** *(Adaptasi, angka buatan kecil.)* Lima angka latihan runtut waktu $1, 2, 3, 2, 1$ — hanya untuk melatih rumus $D$, karena jumlahnya $9$, padahal residual OLS berintercept sungguhan wajib berjumlah nol. **Ditanya.** Hitung $D$ dan sebutkan pola yang ditunjukkannya!
 
 </Langkah>
 <Langkah judul="Langkah 1 · Selisih berurutan, jumlah kuadrat, lalu bagi">
 
-Hitung selisih residual yang berurutan menurut waktu ($2 - 1 = 1$, $3 - 2 = 1$, $2 - 3 = -1$, $1 - 2 = -1$) lalu kuadratkan untuk pembilang:
+Angkanya berubah mulus dan semuanya positif, jadi $D$ diperkirakan jauh di bawah 2. Selisih berurutannya $1$, $1$, $-1$, $-1$:
 
-$$\sum_{t=2}^{5} (e_t - e_{t-1})^2 = 1^2 + 1^2 + (-1)^2 + (-1)^2 = 1 + 1 + 1 + 1 = 4.$$
-
-Hitung jumlah kuadrat seluruh residual sebagai penyebut ($SSE$):
-
-$$\sum_{t=1}^{5} e_t^2 = 1^2 + 2^2 + 3^2 + 2^2 + 1^2 = 1 + 4 + 9 + 4 + 1 = 19.$$
-
-Bagi pembilang dengan penyebut untuk memperoleh statistik $D$:
+$$\sum_{t=2}^{5} (e_t - e_{t-1})^2 = 1 + 1 + 1 + 1 = 4, \qquad \sum_{t=1}^{5} e_t^2 = 1 + 4 + 9 + 4 + 1 = 19.$$
 
 $$D = \frac{4}{19} = \boxed{0{,}2105}.$$
 
-Nilai $D = 0{,}2105$ berada sangat jauh di bawah patokan 2 karena residual naik dan turun perlahan sehingga selisih berurutannya kecil — pola khas autokorelasi positif.
+Nilai $0{,}2105$ sangat jauh di bawah 2 karena residual naik-turun perlahan sehingga selisih berurutannya kecil — pola khas autokorelasi positif.
 
-**Cek Cepat / Jebakan.** Nilai $D$ wajib berada di rentang $[0, 4]$, dan di sini $0{,}2105 \in [0, 4]$ masuk akal. Jebakan UAS: mengurutkan ulang residual atau lupa menyertakan suku $t = 1$ ($e_1^2$) pada penyebut $\sum e_t^2$.
+**Cek Cepat / Jebakan.** $D$ wajib di $[0, 4]$. Jebakan UAS: mengurutkan ulang residual, atau lupa suku $e_1^2$ pada penyebut.
 
 </Langkah>
 </Contoh>
@@ -249,28 +183,21 @@ Nilai $D = 0{,}2105$ berada sangat jauh di bawah patokan 2 karena residual naik 
 <Contoh judul="Diagnostik residual rumah: pemeriksaan LINE langkah demi langkah" tingkat="sedang" id="ex-msp-13-03-002" hitungan="false">
 <Langkah judul="Diketahui dan ditanya">
 
-*Sumber: Chapter13 fix.ppt slide 35–41 (asumsi LINE, pola residual, dan Excel Residual Output untuk data rumah).*
-
-**Diketahui.** Residual kesepuluh rumah dari subbab 13.2: $-6{,}9232$; $38{,}1233$; $-5{,}8535$; $3{,}9372$; $-19{,}9928$; $-49{,}3883$; $48{,}7975$; $-43{,}1793$; $64{,}3326$; dan $-29{,}8535$, dengan $S_e = 41{,}3303$ ribu dolar dan $n = 10$. Plot residual terhadap $X$ dan histogramnya tampak pada gambar di atas.
-
-**Ditanya.** Periksa keempat asumsi LINE dari residualnya dan rumuskan kesimpulan diagnostik yang jujur!
+**Diketahui.** *(Chapter13 fix.ppt slide 35–41.)* Residual kesepuluh rumah dari subbab 13.2: $-6{,}9232$; $38{,}1233$; $-5{,}8535$; $3{,}9372$; $-19{,}9928$; $-49{,}3883$; $48{,}7975$; $-43{,}1793$; $64{,}3326$; $-29{,}8535$, dengan $S_e = 41{,}3303$ ribu dolar dan $n = 10$; plot dan histogramnya pada gambar di atas. **Ditanya.** Periksa keempat asumsi LINE dan rumuskan kesimpulan yang jujur!
 
 </Langkah>
-<Langkah judul="Ide Cepat & Rencana">
+<Langkah judul="Langkah 1 · Periksa LINE satu per satu">
 
-**Ide Cepat.** Data rumah adalah sampel acak **lintas-seksi** (*cross-section*), bukan runtut waktu, jadi uji Durbin–Watson tidak dipakai. Kita periksa L dan E dari plot $e_i$ vs $X$, N dari histogram, serta I dari desain acaknya.
+Data rumah sampel **lintas-seksi**, jadi Durbin–Watson tidak dipakai; L dan E dibaca dari plot, N dari histogram, I dari desain acaknya.
 
-</Langkah>
-<Langkah judul="Langkah 1 · Periksa LINE satu per satu dari gambar residual">
+- **L:** titik menyebar di atas dan bawah nol tanpa lengkungan sistematis (bukan U atau terbaliknya).
+- **I:** tanpa urutan waktu, independensi dinilai dari pengambilan sampel acak antar-rumah berbeda.
+- **N:** histogram tanpa kemencengan ekstrem atau pencilan terpisah jauh di sekitar nol.
+- **E:** lebar sebaran tidak membentuk corong mengikuti luas $X$.
 
-- **L — Linearitas:** Pada plot residual terhadap $X$, titik menyebar di atas dan bawah garis nol tanpa lengkungan sistematis (tidak membentuk huruf U atau lengkungan terbalik).
-- **I — Independensi:** Kesepuluh rumah adalah sampel lintas-seksi tanpa urutan waktu sehingga $D$ tidak dipakai; independensi dinilai dari pengambilan sampel acak antar-rumah yang berbeda.
-- **N — Normalitas:** Histogram tidak memperlihatkan kemencengan ekstrem atau pencilan yang terpisah jauh, dengan nilai menyebar di sekitar nol dari $-49{,}3883$ sampai $+64{,}3326$.
-- **E — Ragam sama:** Lebar sebaran residual tidak membentuk corong yang melebar atau menyempit secara sistematis mengikuti luas $X$.
+Kesimpulan (sejalan slide 41): **tidak tampak pelanggaran asumsi yang kasar**.
 
-Kesimpulan diagnostiknya (sejalan dengan slide 41): **tidak tampak pelanggaran asumsi yang kasar** pada plot residual dan histogram data rumah.
-
-**Cek Cepat / Jebakan.** Karena $n = 10$ sangat kecil, daya deteksi plot dan histogram rendah. Jebakan UAS: menulis "keempat asumsi LINE terbukti terpenuhi" atau nekat menghitung Durbin–Watson pada 10 rumah yang diurutkan menurut luas.
+**Cek Cepat / Jebakan.** $n = 10$ membuat daya deteksi plot dan histogram rendah. Jebakan UAS: menulis "keempat asumsi terbukti terpenuhi", atau menghitung $D$ pada rumah menurut luas.
 
 </Langkah>
 </Contoh>
@@ -278,30 +205,21 @@ Kesimpulan diagnostiknya (sejalan dengan slide 41): **tidak tampak pelanggaran a
 <Contoh judul="Durbin-Watson: contoh penjualan sumber n = 25 dan perhitungan penuh adaptasi 12 bulan" tingkat="ujian" id="ex-msp-13-03-003" hasil="1.0049" hitungan={true}>
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Pada contoh penjualan sumber ($n = 25$, $k = 1$), jumlah kuadrat selisih residual berurutan adalah $3.296{,}18$ dan jumlah kuadrat residualnya adalah $3.279{,}98$ (slide 46). Tabel Durbin–Watson memberi $d_L = 1{,}29$ dan $d_U = 1{,}45$ (slide 47) untuk menguji $H_0$: autokorelasi positif tidak ada, melawan $H_1$: autokorelasi positif ada.
+**Diketahui.** Contoh penjualan sumber ($n = 25$, $k = 1$): jumlah kuadrat selisih residual berurutan $3.296{,}18$, jumlah kuadrat residual $3.279{,}98$ (slide 46), tabel memberi $d_L = 1{,}29$ dan $d_U = 1{,}45$ (slide 47) untuk $H_0$: autokorelasi positif tidak ada. Latihan adaptasinya, penjualan 12 bulan $Y$: $25{,}5$; $26{,}5$; $27{,}5$; $27{,}5$; $27{,}5$; $28{,}0$; $28{,}0$; $29{,}0$; $31{,}5$; $34{,}5$; $37{,}5$; $40{,}0$.
 
-Sebagai latihan hitungan mentah (adaptasi), data penjualan 12 bulan ($t = 1..12$) adalah $Y$: $25{,}5$; $26{,}5$; $27{,}5$; $27{,}5$; $27{,}5$; $28{,}0$; $28{,}0$; $29{,}0$; $31{,}5$; $34{,}5$; $37{,}5$; dan $40{,}0$.
-
-**Ditanya.** (a) Hitung statistik Durbin–Watson contoh sumber dan putuskan ujinya! (b) Hitung $D$ adaptasi dari data mentah langkah demi langkah dan tafsirkan polanya!
+**Ditanya.** (a) Hitung $D$ contoh sumber dan putuskan ujinya! (b) Hitung $D$ adaptasi dari data mentah dan tafsirkan polanya!
 
 </Langkah>
-<Langkah judul="Ide Cepat & Rencana">
-
-**Ide Cepat.** Data penjualan disusun menurut urutan waktu sehingga uji Durbin–Watson sah dipakai. Untuk contoh sumber, langsung bagi dua jumlah kuadrat lalu bandingkan dengan $d_L = 1{,}29$ dan $d_U = 1{,}45$; untuk adaptasi, hitung garis OLS dulu baru cari selisih berurutan residualnya.
-
-</Langkah>
-<Langkah judul="Langkah 1 · Hitung D contoh sumber dan putuskan melalui zona dL dan dU">
-
-Bagi jumlah kuadrat selisih berurutan dengan jumlah kuadrat residual (slide 46):
+<Langkah judul="Langkah 1 · D contoh sumber dan zona keputusannya">
 
 $$D = \frac{\sum_{t=2}^{n} (e_t - e_{t-1})^2}{\sum_{t=1}^{n} e_t^2} = \frac{3.296{,}18}{3.279{,}98} = \boxed{1{,}0049}.$$
 
-Bandingkan dengan batas tabel: karena $D = 1{,}0049 < d_L = 1{,}29$, statistik jatuh di zona penolakan sisi positif. Jadi **tolak $H_0$**: terdapat autokorelasi positif yang signifikan sehingga asumsi independensi dilanggar (slide 47).
+Karena $D = 1{,}0049 < d_L = 1{,}29$, statistik jatuh di zona penolakan sisi positif: **tolak $H_0$**, ada autokorelasi positif signifikan sehingga independensi dilanggar (slide 47).
 
 </Langkah>
-<Langkah judul="Langkah 2 · Hitung D adaptasi dari data mentah, residual demi residual">
+<Langkah judul="Langkah 2 · D adaptasi dari data mentah, residual demi residual">
 
-Garis OLS adaptasi adalah $\hat{y} = 22{,}7045 + 1{,}1608t$ ($\bar{t} = 6{,}5$, $\bar{y} = 30{,}25$, $S_{tt} = 143$, $S_{ty} = 166$). Tabel residual menurut urutan bulannya:
+Garis OLS adaptasi $\hat{y} = 22{,}7045 + 1{,}1608t$ ($\bar{t} = 6{,}5$, $\bar{y} = 30{,}25$, $S_{tt} = 143$, $S_{ty} = 166$), residual menurut bulannya:
 
 | $t$ | $Y_t$ | $\hat{y}_t$ | $e_t$ | $(e_t - e_{t-1})^2$ | $e_t^2$ |
 | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -319,13 +237,9 @@ Garis OLS adaptasi adalah $\hat{y} = 22{,}7045 + 1{,}1608t$ ($\bar{t} = 6{,}5$, 
 | $12$ | $40{,}0$ | $36{,}6346$ | $3{,}3654$ | $1{,}7934$ | $11{,}3258$ |
 | **Jumlah** |  |  |  | $14{,}9087$ | $45{,}5507$ |
 
-Dari angka sebelum pembulatan tampilan, statistiknya adalah:
+Dari angka sebelum pembulatan tampilan, $D = 14{,}9087/45{,}5507 = 0{,}3273$. Tandanya bergerombol panjang (positif bulan 1–4, negatif 5–9, positif 10–12; hanya 2 pergantian tanda), pola autokorelasi positif kuat.
 
-$$D = \frac{14{,}9087}{45{,}5507} = 0{,}3273.$$
-
-Tanda residual bergerombol panjang (positif bulan 1–4, negatif bulan 5–9, positif lagi bulan 10–12), menghasilkan $D = 0{,}3273$ yang jauh di bawah 2 (pola autokorelasi positif kuat).
-
-**Cek Cepat / Jebakan.** Cek urutan tanda pada adaptasi: hanya 2 kali pergantian tanda dalam 12 bulan! Jebakan UAS: menolak $H_0$ secara formal tanpa menyebut nilai $d_L$ dan $d_U$ tabel untuk $(n, k)$, atau membandingkan $D$ langsung terhadap $2$ saja.
+**Cek Cepat / Jebakan.** Jebakan UAS: menolak $H_0$ formal tanpa $d_L$ dan $d_U$ untuk $(n, k)$, atau membandingkan $D$ terhadap $2$ saja.
 
 </Langkah>
 </Contoh>
@@ -336,56 +250,34 @@ Tanda residual bergerombol panjang (positif bulan 1–4, negatif bulan 5–9, po
 
 <Salah>
 
-**Membaca plot residual terbalik.** Menyimpulkan "residual menyebar acak, jadi hubungan ini tidak linear" atau "residual membentuk corong, jadi ragamnya sama".
+**Membaca plot residual terbalik.** "Residual menyebar acak, jadi tidak linear" atau "membentuk corong, jadi ragamnya sama".
 
 </Salah>
 <Benar>
 
-**Sebaran acak di sekitar nol adalah pola yang sehat.** Residual acak mendukung linearitas dan ragam konstan, sedangkan lengkungan sistematis melanggar linearitas dan corong melanggar kesamaan ragam.
+**Acak di sekitar nol adalah pola sehat.** Sebaran acak mendukung linearitas dan ragam konstan; lengkungan sistematis melanggar L, corong melanggar E.
 
 </Benar>
 
 <Salah>
 
-**Memakai Durbin–Watson pada data bukan runtut waktu, atau membaca $D$ dekat 2 sebagai bukti pasti bebas autokorelasi.** Mengurutkan 10 rumah menurut luas lalu menghitung $D$, atau menulis "$D = 1{,}9$ dekat 2, jadi residual terbukti independen" tanpa melihat tabel.
+**Durbin–Watson di luar runtut waktu, atau sesudah data diurut ulang.** Mengurutkan 10 rumah menurut luas (atau residual menurut besarnya) lalu menghitung $D$, dan membaca "$D = 1{,}9$ dekat 2, terbukti independen".
 
 </Salah>
 <Benar>
 
-**$D$ hanya untuk urutan waktu, dan keputusannya melalui zona $d_L$ dan $d_U$.** Urutan luas rumah bukan urutan waktu, sehingga $D$ tidak menguji apa pun pada data rumah. Untuk data runtut waktu, selalu bandingkan $D$ dengan $d_L$ dan $d_U$ serta nyatakan tak tentu jika jatuh di antara keduanya.
+**Urutan waktu bagian dari data, keputusan lewat zona.** Mengurut ulang menghancurkan selisih $e_t - e_{t-1}$; bila urutan waktu tidak tercatat, $D$ tidak boleh dipakai. Untuk runtut waktu, bandingkan selalu dengan $d_L$ dan $d_U$, termasuk menyatakan tak tentu.
 
 </Benar>
 
 <Salah>
 
-**Menganggap tidak tampak pelanggaran berarti asumsi terbukti benar.** Menulis "plot residual rumah tidak menunjukkan pola, jadi keempat asumsi LINE terbukti terpenuhi" dari 10 titik.
+**Tidak tampak pelanggaran dianggap bukti, residual dianggap galat.** "Plot 10 rumah tanpa pola, jadi LINE terbukti terpenuhi dan galatnya terbukti normal."
 
 </Salah>
 <Benar>
 
-**Tidak tampak pelanggaran adalah batas daya deteksi, bukan bukti.** Dengan $n = 10$, plot residual hanya menangkap pelanggaran kasar. Tuliskan kesimpulan secara jujur sebagai "tidak tampak pelanggaran yang kasar" (slide 41).
-
-</Benar>
-
-<Salah>
-
-**Tertukar residual $e_i$ dengan galat populasi $\varepsilon_i$.** Menulis "galatnya terbukti normal karena histogram residualnya simetris" seolah-olah yang digambar adalah galat populasi itu sendiri.
-
-</Salah>
-<Benar>
-
-**Yang diperiksa adalah residual $e_i$, padanan sampel dari galat $\varepsilon_i$.** Galat populasi tidak pernah teramati karena $\beta_0$ dan $\beta_1$ tidak diketahui. Tuliskan "residual tidak menunjukkan pola penyimpangan ...", bukan "galat terbukti ...".
-
-</Benar>
-
-<Salah>
-
-**Mengurut ulang residual sebelum menghitung Durbin–Watson.** Mengurutkan residual dari yang terkecil ke yang terbesar (atau menurut $X$) lalu menghitung $D$ dari urutan baru itu.
-
-</Salah>
-<Benar>
-
-**Urutan waktu adalah bagian dari data, bukan pilihan tampilan.** Mengurut ulang residual menghancurkan selisih berurutan $e_t - e_{t-1}$ menurut waktu. Jika urutan waktu tidak tercatat, uji Durbin–Watson tidak boleh dipakai.
+**Batas daya deteksi, bukan bukti.** $n = 10$ hanya menangkap pelanggaran kasar, dan yang digambar residual $e_i$, bukan $\varepsilon_i$ yang tak teramati. Tulis "tidak tampak pelanggaran yang kasar" (slide 41).
 
 </Benar>
 
@@ -397,14 +289,12 @@ Tanda residual bergerombol panjang (positif bulan 1–4, negatif bulan 5–9, po
 
 | Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
 | --- | --- | --- |
-| Pencilan otomatis dibuang supaya $r^2$ naik | Titik yang sah adalah informasi; membuangnya diam-diam mengubah populasi yang dibicarakan dan menggelembungkan kecocokan | Periksa asal datanya, bedakan salah catat dari kejadian nyata, lalu laporkan hasil dengan dan tanpa titik itu |
-| Menyamakan *leverage*, pencilan, dan titik berpengaruh | Jarak mendatar ($h_i$), jarak tegak ($e_i^{*}$), dan geseran garis adalah tiga hal; rumah 9 residualnya terbesar tetapi bukan yang paling berpengaruh | Sebutkan ukurannya satu per satu sebelum menyimpulkan titik mana yang menyeret garis |
-| Residual $e_i$ dibaca sebagai galat $\varepsilon_i$ | $e_i$ lahir dari garis dugaan dan berjumlah nol karena konstruksi, jadi sebagian perilakunya sudah dipaksa OLS | Tulis "residual tidak menunjukkan pola …", bukan "galat terbukti normal" |
-| Menguji normalitas $Y$ atau $X$ mentah | Asumsi N menempel pada galat pada tiap taraf $X$; $Y$ gabungan boleh menceng hanya karena $X$-nya menyebar | Gambar histogram atau plot peluang residual, bukan histogram $Y$ |
-| "$r^2$ tinggi, diagnostik boleh dilewati" | Lengkungan dan corong yang rapi tetap memberi $r^2$ besar, sedangkan galat baku dan nilai-$p$ sudah salah ukuran | Plot residual selalu dibaca sebelum inferensi, berapa pun $r^2$-nya |
-| Durbin–Watson pada data lintas-seksi atau sesudah data diurut ulang | Selisih $e_t - e_{t-1}$ hanya bermakna bila urutannya urutan waktu yang tercatat | Cek dulu apakah observasi berurutan menurut waktu; bila tidak, nyatakan $D$ tidak dipakai |
-| Memutus $D$ dari kedekatannya ke 2, atau memaksa zona tak tentu | Batas keputusan adalah $d_L$ dan $d_U$ untuk $(n, k)$; di antara keduanya uji memang belum dapat memutuskan | Tulis ketiga angka $D$, $d_L$, $d_U$ lalu sebutkan zonanya, termasuk "tak tentu" bila itu hasilnya |
-| Mengekstrapolasi garis yang lolos diagnostik | Plot residual hanya memeriksa rentang $X$ teramati (rumah: 1.100–2.450 *square feet*); di luar rentang itu tidak ada residual yang bisa diperiksa | Batasi kesimpulan pada rentang data dan tandai dugaan di luarnya sebagai ekstrapolasi |
+| Pencilan otomatis dibuang supaya $r^2$ naik | Membuang titik sah diam-diam mengubah populasi dan menggelembungkan kecocokan | Bedakan salah catat dari kejadian nyata; laporkan dengan dan tanpa titik itu |
+| Menyamakan *leverage*, pencilan, titik berpengaruh | $h_i$, $e_i^{*}$, dan geseran garis tiga hal; rumah 9 residualnya terbesar tetapi bukan paling berpengaruh | Sebutkan ukurannya satu per satu |
+| Menguji normalitas $Y$ atau $X$ mentah | N menempel pada galat tiap taraf $X$; $Y$ gabungan boleh menceng karena $X$ menyebar | Gambar histogram atau plot peluang residual |
+| "$r^2$ tinggi, diagnostik boleh dilewati" | Lengkungan dan corong rapi tetap ber-$r^2$ besar, galat baku sudah salah ukuran | Plot residual selalu dibaca sebelum inferensi |
+| Memaksa zona tak tentu $D$ | Di antara $d_L$ dan $d_U$ uji memang belum dapat memutuskan | Tulis $D$, $d_L$, $d_U$, lalu sebutkan zonanya |
+| Mengekstrapolasi garis lolos diagnostik | Plot hanya memeriksa rentang teramati (rumah: 1.100–2.450 *square feet*) | Batasi kesimpulan pada rentang data |
 
 </TabelGeser>
 
@@ -412,18 +302,12 @@ Tanda residual bergerombol panjang (positif bulan 1–4, negatif bulan 5–9, po
 
 <Ringkasan>
 
-- **Asumsi L.I.N.E:** Linearitas, Independensi, Normalitas, dan ragam sama (Equal variance) diperiksa lewat residual $e_i$: acak vs melengkung (L), pita stabil vs corong (E), histogram/plot peluang (N), dan urutan waktu (I).
-- **Durbin–Watson:** $D = \sum_{t=2}^{n}(e_t - e_{t-1})^2 / \sum e_t^2 \in [0, 4]$ menguji autokorelasi pada data runtut waktu lewat batas $d_L$ dan $d_U$, termasuk zona tak tentu ($d_L \le D \le d_U$). Contoh sumber $n = 25$, $k = 1$ memberi $D = 1{,}0049 < d_L = 1{,}29$ sehingga $H_0$ ditolak.
-- **Jebakan H-1 UAS:** membaca plot residual terbalik, menghitung $D$ pada data lintas-seksi, memutus $D$ tanpa batas $d_L$ dan $d_U$, serta mengklaim "asumsi terbukti terpenuhi" dari sampel kecil $n = 10$.
-- **Tag posisi bab: Fokus Utama UAS.**
+- **L.I.N.E lewat residual:** acak vs melengkung (L), pita stabil vs corong (E), histogram/plot peluang (N), urutan waktu (I); $e_i$ padanan $\varepsilon_i$, bukan galat itu sendiri.
+- **Titik istimewa:** *leverage* $h_i$ (rumah 8: $0{,}4438$), pencilan $e_i^{*}$ (tidak ada; terbesar $1{,}6918$), berpengaruh via Cook (rumah 8: $0{,}7827$; 7: $0{,}6004$).
+- **Durbin–Watson:** $D = \sum_{t=2}^{n}(e_t - e_{t-1})^2 / \sum e_t^2 \in [0, 4]$, diputuskan lewat $d_L$ dan $d_U$ termasuk tak tentu; contoh sumber $D = 1{,}0049 < d_L = 1{,}29$, $H_0$ ditolak.
+- **Jebakan H-1 UAS:** plot dibaca terbalik, $D$ pada lintas-seksi, $D$ diputus tanpa tabel, "asumsi terbukti" dari $n = 10$. **Tag posisi bab: Fokus Utama UAS.**
 
 </Ringkasan>
-
-<CekPaham
-  judul="Cek cepat: corong pada plot residual melanggar asumsi apa?"
-  pertanyaan="Plot residual terhadap X sebuah regresi menunjukkan pita residual yang sempit pada X kecil lalu melebar membentuk corong pada X besar. Asumsi LINE mana yang dilanggar, dan kenapa kesimpulan itu tidak dapat dibaca dari r kuadrat saja?"
-  jawaban="Pola corong melanggar asumsi E (ragam sama): ragam galat tidak konstan melainkan membesar mengikuti X. Koefisien r kuadrat tidak mendeteksi pola ini karena r kuadrat hanya mengukur persen variasi yang dijelaskan, sehingga garis bisa ber-r kuadrat tinggi sambil tetap melanggar ragam sama."
-/>
 
 ## Latihan
 
@@ -432,23 +316,14 @@ Tanda residual bergerombol panjang (positif bulan 1–4, negatif bulan 5–9, po
 <Contoh judul="Bagian I · Zona tak tentu Durbin-Watson: kenapa ada dan apa kesimpulan jujurnya" tingkat="ujian" id="ex-msp-13-03-004" hitungan="false">
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Uji Durbin–Watson membandingkan statistik $D$ dengan dua batas tabel, $d_L$ dan $d_U$, sehingga ada wilayah nilai $D$ yang tidak menghasilkan keputusan.
-
-**Ditanya.** Jelaskan kenapa zona tak tentu itu ada, kenapa $D$ yang dekat dengan 2 tidak dapat langsung disimpulkan bebas autokorelasi, dan apa kesimpulan yang jujur bila $D$ jatuh di zona tak tentu!
+**Diketahui.** Uji Durbin–Watson memakai dua batas tabel, $d_L$ dan $d_U$, sehingga ada wilayah $D$ tanpa keputusan. **Ditanya.** Kenapa zona tak tentu itu ada, kenapa $D$ dekat 2 belum berarti bebas autokorelasi, dan apa kesimpulan jujurnya!
 
 </Langkah>
-<Langkah judul="Ide/Strategi Pengerjaan">
+<Langkah judul="Langkah 1 · Alasan dua batas dan kesimpulan jujurnya">
 
-**Ide Cepat.** Distribusi eksak $D$ di bawah $H_0$ ikut bergantung pada nilai-nilai $X$ pada data, bukan hanya $n$ dan $k$. Karena itu tabel menyediakan sepasang pengapit $[d_L, d_U]$ yang melahirkan zona tak tentu.
+Residual bergantung pada pola nilai $X$ pembentuk garis, sehingga nilai kritis eksak $D$ di bawah $H_0$ berubah mengikuti $X$, bukan hanya $n$ dan $k$. Tabel mengapit semua kemungkinan nilai kritis itu dengan $[d_L, d_U]$: di bawah $d_L$ semua batas terlampaui ($H_0$ ditolak), di atas $d_U$ tidak ada yang terlampaui (gagal menolak), dan di antaranya hasilnya bergantung pada $X$ sehingga **tak tentu** (*inconclusive*).
 
-</Langkah>
-<Langkah judul="Langkah 1 · Alasan dua batas dan kesimpulan jujur di zona tak tentu">
-
-Residual $e_t$ bergantung pada matriks peubah $X$ yang dipakai membentuk garis, sehingga nilai kritis eksak $D$ berubah mengikuti pola $X$. Tabel Durbin–Watson mengapit semua kemungkinan nilai kritis untuk $(n, k)$ dengan batas bawah $d_L$ dan batas atas $d_U$.
-
-Pada uji positif: jika $D < d_L$, semua batas kritis terlampaui sehingga $H_0$ ditolak; jika $D > d_U$, tidak ada batas terlampaui sehingga gagal menolak $H_0$. Di antara $d_L$ dan $d_U$, hasilnya bergantung pada pola $X$ sehingga dinyatakan **tak tentu** (*inconclusive*).
-
-**Cek Cepat / Jebakan.** Angka 2 hanya nilai tengah harapan bila bebas autokorelasi, bukan batas keputusan tabel; $D = 1{,}90$ bisa berada di zona tak tentu jika $n$ kecil. Jebakan UAS: memaksa keputusan "bebas autokorelasi" saat $D \in [d_L, d_U]$, padahal kesimpulan jujurnya adalah **uji belum dapat memutuskan**.
+**Cek Cepat / Jebakan.** Angka 2 hanya nilai tengah harapan, bukan batas keputusan; $D = 1{,}90$ bisa tak tentu bila $n$ kecil. Jebakan UAS: memaksa "bebas autokorelasi" saat $D \in [d_L, d_U]$.
 
 </Langkah>
 </Contoh>
@@ -456,33 +331,22 @@ Pada uji positif: jika $D < d_L$, semua batas kritis terlampaui sehingga $H_0$ d
 <Contoh judul="Bagian II · Studi kasus QC produksi mingguan: menghitung D dan membaca pola residual" tingkat="ujian" id="ex-msp-13-03-005" hasil="0.3137">
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Sebuah pabrik meregresikan hasil produksi mingguan terhadap indeks minggu selama 12 minggu. Angka latihan residualnya menurut urutan waktu adalah: $3, 2, 2, 1, -1, -2, -3, -2, -1, 1, 2, 3$ (disederhanakan untuk hitungan tangan; jumlahnya $5$, sedangkan residual OLS berintercept yang sungguhan wajib berjumlah nol).
-
-**Ditanya.** Hitung statistik Durbin–Watson $D$ langkah demi langkah, tafsirkan polanya, dan sebutkan apa yang masih diperlukan untuk keputusan formal!
+**Diketahui.** Angka latihan residual produksi 12 minggu menurut urutan waktu: $3, 2, 2, 1, -1, -2, -3, -2, -1, 1, 2, 3$ (disederhanakan; jumlahnya $5$, sedangkan residual OLS berintercept sungguhan wajib berjumlah nol). **Ditanya.** Hitung $D$, tafsirkan polanya, dan sebutkan syarat keputusan formalnya!
 
 </Langkah>
-<Langkah judul="Ide/Strategi Pengerjaan">
+<Langkah judul="Langkah 1 · Selisih berurutan, jumlah kuadrat, lalu D">
 
-**Ide Cepat.** Jangan ubah urutan 12 minggu tersebut. Hitung selisih $e_t - e_{t-1}$ dari minggu ke-2 sampai ke-12, kuadratkan dan jumlahkan sebagai pembilang, lalu bagi dengan jumlah kuadrat seluruh 12 residual.
-
-</Langkah>
-<Langkah judul="Langkah 1 · Selisih berurutan, jumlah kuadrat, lalu statistik D">
-
-Selisih residual berurutannya adalah $-1, 0, -1, -2, -1, -1, 1, 1, 2, 1, 1$, dengan kuadrat $1, 0, 1, 4, 1, 1, 1, 1, 4, 1, 1$:
+Jangan ubah urutan minggunya. Selisih berurutannya $-1, 0, -1, -2, -1, -1, 1, 1, 2, 1, 1$:
 
 $$\sum_{t=2}^{12} (e_t - e_{t-1})^2 = 1 + 0 + 1 + 4 + 1 + 1 + 1 + 1 + 4 + 1 + 1 = 16.$$
 
-Jumlah kuadrat ke-12 residual sebagai penyebutnya adalah:
-
 $$\sum_{t=1}^{12} e_t^2 = 9 + 4 + 4 + 1 + 1 + 4 + 9 + 4 + 1 + 1 + 4 + 9 = 51.$$
-
-Bagi kedua jumlah kuadrat tersebut untuk memperoleh $D$:
 
 $$D = \frac{16}{51} = \boxed{0{,}3137}.$$
 
-Nilai $D = 0{,}3137$ jauh di bawah 2 dengan tanda bergerombol (positif minggu 1–4, negatif minggu 5–9, positif minggu 10–12), menandakan pola autokorelasi positif yang kuat.
+Nilai $0{,}3137$ jauh di bawah 2 dengan tanda bergerombol (positif minggu 1–4, negatif 5–9, positif 10–12), pola autokorelasi positif kuat.
 
-**Cek Cepat / Jebakan.** Cek jumlah selisih ada $12 - 1 = 11$ suku dan penyebut ada $12$ suku. Jebakan UAS: langsung mengetok palu "tolak $H_0$" secara formal tanpa melihat nilai $d_L$ dan $d_U$ tabel Durbin–Watson untuk $n = 12, k = 1$.
+**Cek Cepat / Jebakan.** Pembilang $11$ suku, penyebut $12$ suku. Jebakan UAS: mengetok "tolak $H_0$" formal tanpa $d_L$ dan $d_U$ tabel untuk $n = 12, k = 1$.
 
 </Langkah>
 </Contoh>

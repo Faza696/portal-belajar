@@ -20,73 +20,50 @@ estimasi_menit: 45
 
 <TujuanBelajar>
 
-Setelah mempelajari halaman ini, kamu dapat menguasai empat keterampilan penting untuk ujian:
-
-- Mengenali desain **data berpasangan** (*paired / related samples*) dan membentuk satu kolom selisih $D_i$ dengan **arah pengurangan yang konsisten** dari awal sampai akhir perhitungan.
+Setelah mempelajari halaman ini, kamu dapat:
+- Mengenali desain **data berpasangan** (*paired / related samples*) dan membentuk satu kolom selisih $D_i$ dengan **arah pengurangan yang konsisten**.
 - Menghitung **rata-rata selisih $\bar{D}$**, **simpangan baku selisih $S_D$**, dan **galat baku $\text{SE} = S_D/\sqrt{n}$** dari data mentah per pasangan.
-- Menjalankan **uji $t$ berpasangan** dengan derajat bebas $\text{db} = n - 1$ (serta cabang **uji $Z$** bila $\sigma_D$ diketahui) untuk ketiga arah hipotesis, lengkap dengan *p-value*.
-- Membangun **selang kepercayaan bagi $\mu_D$** dan menjelaskan kenapa hasil uji satu sisi dan selang dua sisi bisa terlihat berbeda tanpa saling bertentangan, seperti pada **UAS MSP 2025 Soal 1b–1c**.
+- Menjalankan **uji $t$ berpasangan** dengan $\text{db} = n - 1$ (serta cabang **uji $Z$** bila $\sigma_D$ diketahui) untuk ketiga arah hipotesis, lengkap dengan *p-value*.
+- Membangun **selang kepercayaan bagi $\mu_D$** dan menjelaskan kenapa uji satu sisi dan selang dua sisi bisa terlihat berbeda tanpa bertentangan, seperti pada **UAS MSP 2025 Soal 1b–1c**.
 
 </TujuanBelajar>
 
 ## Prasyarat
 
-Pastikan kamu sudah lancar menjalankan [Uji t satu rataan](../09-uji-hipotesis-satu-sampel/uji-t-satu-rataan), karena uji berpasangan pada dasarnya adalah uji $t$ satu rataan yang diterapkan pada kolom selisih $D$.
-
-Kamu juga perlu mengingat bedanya dengan [Uji t dua rataan (ragam tidak diketahui)](./dua-rataan-ragam-tidak-diketahui): di sana dua kelompok orangnya berbeda dan saling bebas, sedangkan di sini dua pengukuran berasal dari **pasangan yang sama** (orang yang sama, lokasi yang sama, atau unit yang dipasangkan).
+Uji berpasangan adalah [uji t satu rataan](../09-uji-hipotesis-satu-sampel/uji-t-satu-rataan) yang diterapkan pada kolom selisih $D$. Bedanya dengan [uji t dua rataan (ragam tidak diketahui)](./dua-rataan-ragam-tidak-diketahui): di sana dua kelompoknya berbeda dan saling bebas, di sini dua pengukuran berasal dari **pasangan yang sama**.
 
 <Catatan judul="Peta bab">
-
-**Tag posisi bab: Fokus Utama UAS** — data berpasangan adalah salah satu desain dua sampel yang paling sering keluar di UAS (arsip UAS MSP 2025 Soal 1b–1c di halaman ini); subbab ini duduk di antara uji dua rataan independen (10.2) dan dua proporsi (10.4), dan kuncinya adalah mengenali desainnya sebelum memilih rumus.
-
+**Tag posisi bab: Fokus Utama UAS** — data berpasangan sering keluar di UAS (arsip UAS MSP 2025 Soal 1b–1c di halaman ini), di antara uji dua rataan independen (10.2) dan dua proporsi (10.4). Kuncinya: kenali desainnya sebelum memilih rumus.
 </Catatan>
 
 ## Gambaran dan intuisi
 
-Di UAS, topik ini muncul dalam bentuk soal cerita seperti pengukuran **sebelum dan sesudah** pada kelompok orang yang sama (persis seperti **UAS MSP 2025 Soal 1b–1c**) atau pengujian dua alat ukur pada lokasi yang sama. Kata kunci yang harus langsung kamu lingkari adalah **orang/lokasi/unit yang sama diukur dua kali**, **berpasangan**, dan **selisih per pasangan ($d = X_1 - X_2$, $\text{db} = n - 1$)**.
+Kata kunci yang langsung kamu lingkari: **orang/lokasi/unit yang sama diukur dua kali**, **berpasangan**, dan **selisih per pasangan ($d = X_1 - X_2$, $\text{db} = n - 1$)**. Bentuk soalnya biasanya sebelum–sesudah pada kelompok yang sama, atau dua alat ukur pada lokasi yang sama.
 
-Bayangkan lima wiraniaga mengikuti pelatihan *customer service*, lalu kamu catat banyaknya keluhan untuk **orang yang sama** sebelum dan sesudah pelatihan. Jika kamu mencampur semua angka "sebelum" menjadi satu grup dan "sesudah" menjadi grup lain, keragaman bawaan antarorang akan mengaburkan efek pelatihannya.
+<BahasaGampang judul="Intuisi 10 detik: tiap subjek melawan dirinya sendiri">
 
-<AlurVisual
-  judul="Alur Cepat Uji Data Berpasangan"
-  langkah={[
-    { label: "1. Cek Pasangan", judul: "Unit yang Sama Diukur Dua Kali", ringkas: "Sebelum–sesudah, alat lama–alat baru di lokasi yang sama, atau unit yang dipasangkan. Bukan dua kelompok orang berbeda.", warna: "sky" },
-    { label: "2. Bentuk Selisih", judul: "Satu Kolom D per Pasangan", ringkas: "Tetapkan arah D secara tertulis, hitung Dbar, S_D dari kolom D, lalu SE = S_D dibagi akar n.", warna: "teal" },
-    { label: "3. Uji Satu Sampel", judul: "Uji t pada D dengan db = n − 1", ringkas: "Uji apakah mu_D sama dengan nol (atau patokan lain), atau bangun selang kepercayaan bagi mu_D.", warna: "emerald" },
-  ]}
-/>
+Untuk pasangan ke-$i$ dengan dua pengukuran $X_i$ dan $Y_i$, bentuk **satu** angka $D_i = X_i - Y_i$. Karena kedua angka berasal dari subjek yang sama, keragaman bawaan **antarsubjek** (ada yang sejak awal besar, ada yang kecil) saling menghapus di dalam selisih — yang tersisa murni perubahan/perbedaan di dalam pasangan itu.
 
-Triknya sederhana: hitung dulu **selisih tiap orang** ($D = \text{Sesudah} - \text{Sebelum}$) supaya setiap orang dibandingkan dengan dirinya sendiri. Setelah kolom $D$ terbentuk, soal dua pengukuran ini menyusut menjadi uji $t$ satu sampel biasa terhadap rata-rata selisih $\mu_D$.
-
-<BahasaGampang judul="Satu kolom selisih menyulap dua pengukuran jadi satu sampel">
-
-Bayangkan program diet 3 bulan untuk 10 karyawan kantor. Kamu tidak membandingkan rata-rata berat semua orang di awal melawan rata-rata semua orang di akhir, karena karyawan yang sejak awal berbadan besar akan membuat sebaran data melebar dan mengaburkan hasil. Yang kamu catat adalah penurunan berat badan **masing-masing karyawan satu per satu**—tiap orang berlomba melawan dirinya sendiri!
-
-Dengan begitu, $10$ pasang pengukuran berubah menjadi $10$ angka selisih ($n = 10$ pasangan, $\text{db} = 9$), bukan $20$ data lepas. Cukup kunci arah pengurangan di awal (misalnya $D = \text{Sesudah} - \text{Sebelum}$) dan pakai terus sampai kesimpulan.
+Itulah bedanya dengan sampel **independen**: di sana subjek kedua kelompok berbeda, jadi keragaman antarorang tetap masuk ke galat baku dan mengaburkan sinyal. Di sini $n$ pasang pengukuran menyusut menjadi $n$ nilai $D$ (bukan $2n$ data lepas), lalu diuji sebagai satu sampel terhadap $\mu_D$.
 
 </BahasaGampang>
+
 
 ## Definisi formal
 
 <Definisi judul="Selisih per pasangan, parameter μ_D, dan asumsi data berpasangan">
 
-Merujuk pada *Chapter 10.pdf* hlm. 22–23, *Pendugaan parameter.ppt* slide 23–26,
+Merujuk *Chapter 10.pdf* hlm. 22–23, *Pendugaan parameter.ppt* slide 23–26, dan *Pengujian Hipotesis.pptx* slide 22: pasangan ke-$i$ ($i = 1, \ldots, n$) menyumbang dua pengukuran $X_{1i}$ dan $X_{2i}$, dan **selisih per pasangan** (*paired difference*) adalah:
 
-dan *Pengujian Hipotesis.pptx* slide 22, misalkan pasangan ke-$i$ ($i = 1, \ldots, n$) menyumbang dua pengukuran $X_{1i}$ dan $X_{2i}$. **Selisih per pasangan** (*paired difference*) didefinisikan sebagai:
+$$D_i = X_{1i} - X_{2i}, \qquad \bar{D} = \frac{1}{n}\sum_{i=1}^{n} D_i.$$
 
-$$D_i = X_{1i} - X_{2i}.$$
+Parameter yang diuji adalah **rata-rata populasi selisih** $\mu_D$ (slide UNPAD: $\mu_d$), diduga titik oleh $\bar{D}$, dan $n$ adalah **banyaknya pasangan**. Label $X_1, X_2$ mengikuti sumber tiap contoh, jadi arah $D$ selalu dinyatakan eksplisit agar tandanya tidak tertukar.
 
-Parameter yang diuji adalah **rata-rata populasi selisih** $\mu_D$ (slide UNPAD menulisnya $\mu_d$), dan penduga titiknya adalah rata-rata sampel selisih:
+Asumsinya:
 
-$$\bar{D} = \frac{1}{n}\sum_{i=1}^{n} D_i.$$
-
-Di sini $n$ adalah **banyaknya pasangan**. Pada contoh-contoh di halaman ini, label $X_1$ dan $X_2$ mengikuti sumber masing-masing (misalnya Sebelum dan Sesudah, atau Lama dan Baru), sehingga arah $D$ selalu dinyatakan secara eksplisit per contoh agar tandanya tidak tertukar.
-
-Asumsi yang dipakai sumber:
-
-- Pasangan-pasangan diambil secara **acak dan saling bebas antar pasangan** (selisih satu pasangan tidak memengaruhi selisih pasangan lain).
-- Sumber menyebut kedua populasi pengukuran **berdistribusi normal** (*Chapter 10.pdf* hlm. 22). Syarat yang benar-benar dipakai uji $t$ berpasangan adalah kolom selisih $D$ menyebar mendekati normal, terutama penting saat $n$ kecil, karena uji ini diterapkan pada $n$ nilai $D_i$.
-- Bila simpangan baku populasi selisih $\sigma_D$ **diketahui**, statistik ujinya mengikuti sebaran Normal baku ($Z$). Bila $\sigma_D$ **tidak diketahui** (kasus yang hampir selalu muncul di soal), $\sigma_D$ ditaksir oleh $S_D$ dari kolom $D$ dan statistik ujinya mengikuti sebaran $t$ dengan $\text{db} = n - 1$.
+- Pasangan diambil **acak dan saling bebas antar pasangan**.
+- Sumber menyebut kedua populasi pengukuran **berdistribusi normal** (*Chapter 10.pdf* hlm. 22); syarat yang benar-benar dipakai adalah kolom selisih $D$ menyebar mendekati normal, terutama saat $n$ kecil.
+- Bila $\sigma_D$ **diketahui**, statistiknya Normal baku ($Z$); bila **tidak diketahui** (kasus soal yang biasa), $\sigma_D$ ditaksir $S_D$ dan statistiknya $t$ dengan $\text{db} = n - 1$.
 
 </Definisi>
 
@@ -105,38 +82,24 @@ Asumsi yang dipakai sumber:
 | $\text{SE} = S_D/\sqrt{n}$ | Galat baku $\bar{D}$ (penggaris goyangan wajar rata-rata selisih) | $0{,}3786$ |
 | $\text{db} = n - 1$ | Derajat bebas uji $t$ berpasangan | $9$ |
 
-</TabelGeser>
+</TabelGeser>Buku teks menulis huruf besar ($D_i$, $\bar{D}$, $S_D$, $\mu_D$, $\sigma_D$), slide UNPAD sering huruf kecil ($d_i$, $\bar{d}$, $s_d$, $\mu_d$) — maknanya sama. Halaman ini memakai huruf besar $D$ mengikuti *Chapter 10.pdf*.
 
 </KamusSimbol>
-
-<Catatan judul="Jembatan notasi buku teks vs. slide UNPAD">
-
-Buku teks menulis selisih dengan huruf besar ($D_i$, $\bar{D}$, $S_D$, $\mu_D$, $\sigma_D$), sedangkan slide UNPAD sering menulisnya dengan huruf kecil ($d_i$, $\bar{d}$, $s_d$, $\mu_d$). Maknanya sama persis.
-
-Halaman ini memakai huruf besar $D$ agar konsisten dengan *Chapter 10.pdf*, dan setiap contoh tetap menyebutkan arah pengurangannya dengan kata-kata (misalnya $D = \text{Sesudah} - \text{Sebelum}$) supaya kamu tidak perlu menebak dari subskrip saja.
-
-</Catatan>
 
 ## Rumus
 
 <Rumus judul="Uji t berpasangan (σ_D tidak diketahui) dan cabang Z (σ_D diketahui)" latex={'S_D = \\sqrt{\\frac{\\sum_{i=1}^{n}(D_i - \\bar{D})^2}{n - 1}}, \\qquad t_{\\text{hit}} = \\frac{\\bar{D} - (\\mu_D)_0}{S_D/\\sqrt{n}}, \\qquad \\text{db} = n - 1'}>
 
-$$S_D = \sqrt{\frac{\sum_{i=1}^{n}(D_i - \bar{D})^2}{n - 1}}, \qquad \text{SE} = \frac{S_D}{\sqrt{n}}$$
+$$S_D = \sqrt{\frac{\sum_{i=1}^{n}(D_i - \bar{D})^2}{n - 1}}, \qquad \text{SE} = \frac{S_D}{\sqrt{n}}, \qquad t_{\text{hit}} = \frac{\bar{D} - (\mu_D)_0}{S_D/\sqrt{n}}, \qquad \text{db} = n - 1$$
 
-$$t_{\text{hit}} = \frac{\bar{D} - (\mu_D)_0}{S_D/\sqrt{n}}, \qquad \text{db} = n - 1$$
+**Bedah suku demi suku** (*Chapter 10.pdf* hlm. 23–26; *Pengujian Hipotesis.pptx* slide 22):
 
-**Terjemahan lisan dan arti setiap simbol** (*Chapter 10.pdf* hlm. 23–26; *Pengujian Hipotesis.pptx* slide 22):
+- **Pembilang $\bar{D} - (\mu_D)_0$:** seberapa jauh rata-rata selisih teramati meleset dari klaim $H_0$; biasanya $(\mu_D)_0 = 0$, artinya kedua pengukuran rata-rata tidak berbeda.
+- **Penyebut $S_D/\sqrt{n}$ (SE):** penggaris goyangan wajar $\bar{D}$. $S_D$ mengukur pencaran selisih antar pasangan, pembagian $\sqrt{n}$ mengecilkan ketidakpastian seiring bertambahnya pasangan — $\bar{D}$ yang sama jadi bukti makin kuat.
+- **$S_D$ hanya dari kolom $D$:** kuadratkan simpangan tiap $D_i$ terhadap $\bar{D}$, jumlahkan, bagi $n - 1$, tarik akar. Jangan dihitung dari simpangan baku kolom pertama dan kedua secara terpisah.
+- **$\text{db} = n - 1$:** hanya satu rata-rata ($\bar{D}$) yang ditaksir dari $n$ selisih, jadi derajat bebas yang hilang hanya satu — beda dari independen yang $n_1 + n_2 - 2$. Batas kritis $t$ memang sedikit lebih besar, tetapi SE yang jauh lebih kecil biasanya lebih dari menutupnya.
 
-- **Pembilang $\bar{D} - (\mu_D)_0$:** seberapa jauh rata-rata selisih yang kamu amati meleset dari rata-rata selisih yang diklaim di $H_0$. Pada kebanyakan soal $(\mu_D)_0 = 0$, artinya $H_0$ menyatakan kedua pengukuran rata-rata tidak berbeda.
-- **Penyebut $S_D/\sqrt{n}$:** galat baku $\bar{D}$. $S_D$ mengukur seberapa berpencar selisih antar pasangan, lalu pembagian dengan $\sqrt{n}$ mengecilkan ketidakpastian itu seiring bertambahnya pasangan. Semakin banyak pasangan, semakin kecil galat bakunya, dan rata-rata selisih yang sama menjadi bukti yang makin kuat.
-- **$S_D$ dihitung dari kolom $D$ saja:** kuadratkan simpangan tiap $D_i$ terhadap $\bar{D}$, jumlahkan, bagi dengan $n - 1$, lalu tarik akar. Jangan menghitung $S_D$ dari simpangan baku kolom pertama dan kolom kedua secara terpisah.
-- **Derajat bebas $\text{db} = n - 1$:** kamu hanya menaksir satu rata-rata ($\bar{D}$) dari $n$ nilai selisih, jadi derajat bebas yang hilang hanya satu. Angka ini berbeda dari uji dua sampel independen yang memakai $n_1 + n_2 - 2$. Derajat bebas yang lebih kecil membuat batas kritis $t$ sedikit lebih besar, tetapi galat baku yang jauh lebih kecil biasanya lebih dari cukup menutup selisih itu.
-
-**Cabang $Z$ bila $\sigma_D$ diketahui** (*Chapter 10.pdf* hlm. 24): bila simpangan baku populasi selisih $\sigma_D$ diketahui, ganti $S_D$ dengan $\sigma_D$ dan gunakan statistik $Z$:
-
-$$Z_{\text{hit}} = \frac{\bar{D} - (\mu_D)_0}{\sigma_D/\sqrt{n}}.$$
-
-Di soal ujian MSP, $\sigma_D$ hampir tidak pernah diberikan, sehingga cabang $t$ di atas yang akan kamu pakai. Cabang $Z$ tetap perlu kamu kenali agar tidak tertukar saat membaca buku teks.
+**Cabang $Z$** (*Chapter 10.pdf* hlm. 24): bila $\sigma_D$ diketahui, ganti $S_D$ dengan $\sigma_D$: $Z_{\text{hit}} = (\bar{D} - (\mu_D)_0)/(\sigma_D/\sqrt{n})$. Di soal MSP $\sigma_D$ hampir tidak pernah diberikan, jadi cabang $t$ yang kamu pakai; cabang $Z$ cukup dikenali.
 
 </Rumus>
 
@@ -144,24 +107,24 @@ Di soal ujian MSP, $\sigma_D$ hampir tidak pernah diberikan, sehingga cabang $t$
 
 $$\bar{D} - t_{\alpha/2;\,n-1}\frac{S_D}{\sqrt{n}} < \mu_D < \bar{D} + t_{\alpha/2;\,n-1}\frac{S_D}{\sqrt{n}}$$
 
-**Terjemahan lisan dan arti setiap simbol** (*Chapter 10.pdf* hlm. 32–33; *Pendugaan parameter.ppt* slide 25–26):
+**Bedah suku demi suku** (*Chapter 10.pdf* hlm. 32–33; *Pendugaan parameter.ppt* slide 25–26):
 
-- **Titik tengah $\bar{D}$:** tebakan tunggal terbaikmu untuk $\mu_D$ dari data pasangan yang ada.
-- **Margin galat $t_{\alpha/2;\,n-1} \times S_D/\sqrt{n}$:** lebar ketidakpastian di kiri dan kanan $\bar{D}$. Nilai $t_{\alpha/2;\,n-1}$ dibaca dari tabel $t$ dengan $\text{db} = n - 1$ (misalnya $2{,}2622$ untuk SK $95\%$ dengan $n = 10$).
-- **Bila $\sigma_D$ diketahui,** bentuk yang sama berlaku dengan $Z_{\alpha/2}$ dan $\sigma_D/\sqrt{n}$ menggantikan $t_{\alpha/2;\,n-1}$ dan $S_D/\sqrt{n}$ (*Chapter 10.pdf* hlm. 32).
-- **Kaitan dengan uji dua sisi:** selang $(1 - \alpha)100\%$ berpasangan tepat dengan uji **dua sisi** pada taraf $\alpha$. Angka patokan $H_0$ (biasanya $0$) di dalam selang berarti gagal menolak $H_0$ dua sisi; angka patokan di luar selang berarti menolak $H_0$ dua sisi. Selang dua sisi ini **tidak** berpasangan dengan uji satu sisi pada $\alpha$ yang sama, dan perbedaan itulah yang diuji pada Contoh 4.
+- **Titik tengah $\bar{D}$:** tebakan tunggal terbaik untuk $\mu_D$.
+- **Margin galat $t_{\alpha/2;\,n-1} \times S_D/\sqrt{n}$:** lebar ketidakpastian di kiri-kanan $\bar{D}$, dengan $t_{\alpha/2;\,n-1}$ dari tabel $t$ ber-$\text{db} = n - 1$ (mis. $2{,}2622$ untuk SK $95\%$, $n = 10$).
+- Bila $\sigma_D$ diketahui, pakai $Z_{\alpha/2}$ dan $\sigma_D/\sqrt{n}$ (*Chapter 10.pdf* hlm. 32).
+- **Kaitan uji:** selang $(1 - \alpha)100\%$ berpasangan tepat dengan uji **dua sisi** taraf $\alpha$ — patokan $H_0$ (biasanya $0$) di dalam selang berarti gagal menolak $H_0$ dua sisi, di luar berarti menolak. Selang ini **tidak** berpasangan dengan uji satu sisi pada $\alpha$ sama (diuji di Contoh 4).
 
 </Rumus>
 
 <KapanDipakai judul="Tiga arah hipotesis dan wilayah kritik (Chapter 10.pdf hlm. 27; Pengujian Hipotesis.pptx slide 22)">
 
-Tulis hipotesis selalu dalam bahasa $\mu_D$ setelah arah $D$ ditetapkan:
+Tulis hipotesis dalam bahasa $\mu_D$ setelah arah $D$ ditetapkan:
 
-- **Ekor kiri (*lower-tail*):** $H_0: \mu_D \ge 0$ vs. $H_1: \mu_D < 0$ $\implies$ **tolak $H_0$** bila $t_{\text{hit}} < -t_{\alpha;\,n-1}$.
-- **Ekor kanan (*upper-tail*):** $H_0: \mu_D \le 0$ vs. $H_1: \mu_D > 0$ $\implies$ **tolak $H_0$** bila $t_{\text{hit}} > t_{\alpha;\,n-1}$.
-- **Dua sisi (*two-tail*):** $H_0: \mu_D = 0$ vs. $H_1: \mu_D \neq 0$ $\implies$ **tolak $H_0$** bila $|t_{\text{hit}}| > t_{\alpha/2;\,n-1}$ (yakni $t_{\text{hit}} < -t_{\alpha/2;\,n-1}$ atau $t_{\text{hit}} > t_{\alpha/2;\,n-1}$).
+- **Ekor kiri:** $H_0: \mu_D \ge 0$ vs. $H_1: \mu_D < 0$ $\implies$ **tolak $H_0$** bila $t_{\text{hit}} < -t_{\alpha;\,n-1}$.
+- **Ekor kanan:** $H_0: \mu_D \le 0$ vs. $H_1: \mu_D > 0$ $\implies$ **tolak $H_0$** bila $t_{\text{hit}} > t_{\alpha;\,n-1}$.
+- **Dua sisi:** $H_0: \mu_D = 0$ vs. $H_1: \mu_D \neq 0$ $\implies$ **tolak $H_0$** bila $|t_{\text{hit}}| > t_{\alpha/2;\,n-1}$.
 
-Untuk cabang $Z$ ($\sigma_D$ diketahui), aturan yang sama berlaku dengan $Z_{\text{hit}}$, $Z_{\alpha}$, dan $Z_{\alpha/2}$ menggantikan statistik dan batas $t$.
+Untuk cabang $Z$, aturan sama dengan $Z_{\text{hit}}$, $Z_{\alpha}$, $Z_{\alpha/2}$ menggantikan statistik dan batas $t$.
 
 </KapanDipakai>
 
@@ -169,7 +132,8 @@ Untuk cabang $Z$ ($\sigma_D$ diketahui), aturan yang sama berlaku dengan $Z_{\te
 
 | Pertanyaan Desain di Soal UAS | Uji yang Dipilih | Rumus Inti & Derajat Bebas | Catatan Penting |
 | :--- | :--- | :--- | :--- |
-| **1 kelompok sama** diukur dua kali (Sebelum–Sesudah / 2 alat di lokasi sama) | **Uji $t$ berpasangan** (halaman ini) | $d = X_1 - X_2$, $t = \bar{D}/(S_D/\sqrt{n})$, $\text{db} = n - 1$ | $n$ = banyaknya pasangan, bukan $2n$ |
+| **1 kelompok sama** diukur dua kali (Sebelum–Sesudah / 2 alat di lokasi sama) | **Uji $t$ berpasangan** (halaman ini) | $d = X_1 - X_2$, $t = \bar{D}/(S_D/\sqrt{n})$, $\text{db} = n - 1$ | $n$ = banyaknya pasangan, bukan $2n$; keragaman antarsubjek hilang di selisih |
+| **2 kelompok berbeda** orangnya, satu pengukuran tiap orang | **Uji $t$ independen** (10.1–10.2) | $t$ gabungan/Welch, $\text{db} = n_1 + n_2 - 2$ (atau Welch) | Keragaman antarorang tetap masuk SE |
 | **2 kelompok berbeda** dibandingkan perubahan $\Delta$-nya (mis. UAS 2025 No. 1d) | **Uji $t$ independen** (10.2) | $t_{\text{pooled}}$, $\text{db} = n_1 + n_2 - 2$ (atau Welch) | Tetap independen karena subjek kedua grup berbeda |
 | Uji 1 sisi $\alpha = 0{,}05$ vs. SK $95\%$ dua sisi pada data berpasangan | **Beda batas kritis** | Uji 1 sisi pakai $t_{\alpha;\,n-1}$; SK $95\%$ pakai $t_{\alpha/2;\,n-1}$ | Bisa tolak $H_0$ 1 sisi meski SK $95\%$ memuat $0$ |
 
@@ -177,11 +141,7 @@ Untuk cabang $Z$ ($\sigma_D$ diketahui), aturan yang sama berlaku dengan $Z_{\te
 
 <Catatan judul="Cara cek cepat di Microsoft Excel">
 
-Setelah kolom selisih $D$ terbentuk, kamu bisa mengecek hitungan manualmu di Excel tanpa mengubah prosedur di atas:
-
-- Rata-rata dan simpangan baku selisih: `=AVERAGE(rentang_D)` untuk $\bar{D}$ dan `=STDEV.S(rentang_D)` untuk $S_D$ (pembagi $n - 1$, sesuai rumus $S_D$).
-- Nilai kritis dua sisi: `=T.INV.2T(alpha, n-1)` (misalnya `=T.INV.2T(0.05, 9)` menghasilkan $2{,}2622$). Untuk uji satu sisi ekor kanan pakai `=T.INV(1-alpha, n-1)`.
-- Uji berpasangan langsung dari dua kolom pengukuran: `=T.TEST(rentang_1, rentang_2, tails, 1)` dengan `tails` bernilai $1$ untuk uji satu sisi atau $2$ untuk uji dua sisi, dan tipe $1$ yang berarti berpasangan (*paired*). Hasilnya adalah *p-value*, yang kamu bandingkan dengan $\alpha$ (tolak $H_0$ bila *p-value* $< \alpha$). Menu *Data Analysis* juga menyediakan *t-Test: Paired Two Sample for Means* dengan hasil uji yang sama.
+`=AVERAGE(rentang_D)` untuk $ar{D}$, `=STDEV.S(rentang_D)` untuk $S_D$; kritis dua sisi `=T.INV.2T(alpha, n-1)` (mis. `=T.INV.2T(0.05, 9)` $= 2{,}2622$), ekor kanan `=T.INV(1-alpha, n-1)`. Langsung dari dua kolom: `=T.TEST(rentang_1, rentang_2, tails, 1)` (`tails` $1$/$2$, tipe $1$ = berpasangan) menghasilkan *p-value* — tolak $H_0$ bila *p-value* $< lpha$; menu *Data Analysis* menyediakan *t-Test: Paired Two Sample for Means*.
 
 </Catatan>
 
@@ -190,26 +150,20 @@ Setelah kolom selisih $D$ terbentuk, kamu bisa mengecek hitungan manualmu di Exc
   alt="Dua panel kurva distribusi t untuk Contoh 1 komplain pelatihan (dua sisi, db 4) dan Contoh 2 alat curah hujan UNPAD (dua sisi, db 9)"
   width={1760}
   height={696}
-  caption="Visualisasi keputusan uji t berpasangan dua sisi: Contoh 1 komplain pelatihan (kiri, t = -1,66 jauh di dalam daerah terima) dan Contoh 2 alat curah hujan UNPAD (kanan, t = +0,039 hampir tepat di 0). Keduanya gagal menolak H0."
+  caption="Visualisasi keputusan uji t berpasangan dua sisi: Contoh 1 komplain pelatihan (kiri, t = -1,66 jauh di luar daerah penolakan) dan Contoh 2 alat curah hujan UNPAD (kanan, t = +0,039 hampir tepat di 0). Keduanya gagal menolak H0."
 />
 
 ## Prosedur langkah demi langkah
 
-Ikuti **7 langkah baku MSP** berikut untuk setiap soal data berpasangan. Langkah yang sama berlaku untuk selang kepercayaan, dengan Langkah 4–6 diganti oleh pembentukan batas bawah dan batas atas.
+Ikuti **7 langkah baku MSP**; untuk selang kepercayaan, Langkah 4–6 diganti pembentukan batas bawah dan atas.
 
-1. **Rumuskan $H_0$ dan $H_1$ dalam bahasa $\mu_D$.** Tetapkan dulu arah selisih secara tertulis (misalnya $D = \text{Sesudah} - \text{Sebelum}$), lalu terjemahkan kata kunci soal menjadi arah uji: "berbeda" berarti dua sisi, "meningkat" atau "lebih besar" berarti ekor kanan, "menurun" atau "lebih kecil" berarti ekor kiri, semuanya relatif terhadap arah $D$ yang kamu tetapkan.
-2. **Tetapkan taraf nyata $\alpha$** (dan tingkat kepercayaan $1 - \alpha$ bila soal meminta selang), bersama banyaknya pasangan $n$.
-3. **Pilih statistik uji dan alasannya.** Nyatakan bahwa kamu memakai **uji $t$ berpasangan** karena dua pengukuran berasal dari pasangan yang sama, yang diuji adalah rata-rata selisih $\mu_D$, dan $\sigma_D$ tidak diketahui sehingga ditaksir oleh $S_D$. Sebutkan cabang $Z$ hanya bila soal benar-benar memberikan $\sigma_D$.
-4. **Tentukan daerah kritis dan nilai kritis.** Hitung $\text{db} = n - 1$, gambarkan sketsa kurva $t$, arsir daerah penolakan seluas $\alpha$ (satu sisi) atau $\alpha/2$ di tiap ekor (dua sisi), lalu baca batasnya dari tabel $t$ ($-t_{\alpha}$, $+t_{\alpha}$, atau $\pm t_{\alpha/2}$) dengan menyebut tabel dan derajat bebasnya.
-5. **Hitung statistik uji dengan substitusi lengkap.** Susun tabel $D_i$ per pasangan, hitung $\bar{D}$, jumlah kuadrat $\sum (D_i - \bar{D})^2$, ragam $S_D^2$, simpangan baku $S_D$, galat baku $S_D/\sqrt{n}$, lalu bagi selisih $\bar{D} - (\mu_D)_0$ dengan galat baku itu. Tulis satu transformasi per baris dan simpan presisi penuh sampai langkah terakhir.
-6. **Ambil keputusan statistik.** Bandingkan $t_{\text{hit}}$ dengan batas kritis (atau bandingkan *p-value* dengan $\alpha$: tolak $H_0$ bila *p-value* $< \alpha$). Untuk selang kepercayaan, periksa apakah angka patokan $H_0$ berada di dalam atau di luar selang, dan ingat kaitan itu hanya berlaku untuk uji dua sisi.
-7. **Tulis kesimpulan dalam konteks masalah.** Terjemahkan keputusan ke bahasa soal dengan menyebut arah $D$, taraf nyata, dan satuan pengukuran (misalnya: "Pada taraf nyata $5\%$, belum terdapat cukup bukti bahwa rata-rata selisih curah hujan kedua alat berbeda dari nol").
-
-<Tips judul="Template Penulisan Kesimpulan Bisnis/Konteks di UAS">
-
-Selalu sebutkan **arah selisih** agar pembaca tahu mana yang lebih besar, ditambah **taraf nyata $\alpha$** dan **implikasi keputusannya**. Contoh kalimat siap pakai: *"Pada taraf nyata $5\%$, terdapat cukup bukti bahwa kalibrasi mengubah rata-rata isi botol dengan kenaikan rata-rata sekitar $1{,}2$ gram (SK $95\%$: $0{,}1343$ hingga $2{,}2657$ gram), sehingga tim produksi perlu memeriksa target pengisian mesin."*
-
-</Tips>
+1. **Rumuskan $H_0$ dan $H_1$ dalam $\mu_D$.** Tetapkan arah selisih tertulis (mis. $D = \text{Sesudah} - \text{Sebelum}$), lalu terjemahkan kata kunci: "berbeda" = dua sisi, "meningkat/lebih besar" = ekor kanan, "menurun/lebih kecil" = ekor kiri, relatif terhadap arah $D$ itu.
+2. **Tetapkan $\alpha$** (dan $1 - \alpha$ bila diminta selang) serta banyaknya pasangan $n$.
+3. **Pilih statistik uji dan alasannya:** uji $t$ berpasangan karena pasangan yang sama, yang diuji $\mu_D$, $\sigma_D$ tidak diketahui sehingga ditaksir $S_D$ (cabang $Z$ hanya bila $\sigma_D$ diberikan).
+4. **Daerah kritis:** $\text{db} = n - 1$, sketsa kurva $t$, arsir penolakan seluas $\alpha$ (satu sisi) atau $\alpha/2$ tiap ekor (dua sisi), baca batas $-t_{\alpha}$, $+t_{\alpha}$, atau $\pm t_{\alpha/2}$ dari tabel $t$.
+5. **Hitung statistik uji:** tabel $D_i$, lalu $\bar{D}$, $\sum (D_i - \bar{D})^2$, $S_D^2$, $S_D$, $\text{SE} = S_D/\sqrt{n}$, dan $t_{\text{hit}}$ — satu transformasi per baris, presisi penuh sampai akhir.
+6. **Keputusan:** bandingkan $t_{\text{hit}}$ dengan batas kritis, atau *p-value* dengan $\alpha$ (tolak $H_0$ bila *p-value* $< \alpha$); untuk selang, cek patokan $H_0$ di dalam/luar selang (hanya untuk uji dua sisi).
+7. **Kesimpulan konteks:** sebut arah $D$, taraf nyata, dan satuan (mis. "Pada taraf nyata $5\%$, belum terdapat cukup bukti bahwa rata-rata selisih curah hujan kedua alat berbeda dari nol").
 
 
 ## Contoh soal
@@ -223,13 +177,11 @@ Selalu sebutkan **arah selisih** agar pembaca tahu mana yang lebih besar, ditamb
 />
 
 <Contoh judul="Pelatihan customer service: apakah banyaknya keluhan berubah? (dua sisi)" tingkat="mudah" id="ex-msp-10-03-001" hasil="-1.6550" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+**Jawab.**
 
-*Sumber: Chapter 10.pdf hlm. 28–31 (Statistics for Managers Using Microsoft Excel, 5e).*
+<Langkah judul="Langkah 1 · Diketahui dan asumsi selisih D">
 
-**Diketahui.** Lima wiraniaga dikirim mengikuti lokakarya pelatihan *customer service*.
-
-Banyaknya keluhan pelanggan untuk wiraniaga yang sama dicatat sebelum pelatihan (Before, pengukuran 1) dan sesudah pelatihan (After, pengukuran 2). Selisih dihitung dengan arah $D = \text{After} - \text{Before}$ (pengukuran 2 dikurangi pengukuran 1), sehingga $D$ negatif berarti keluhan berkurang:
+*Sumber: Chapter 10.pdf hlm. 28–31 (Statistics for Managers Using Microsoft Excel, 5e).* Lima wiraniaga yang sama dicatat keluhannya sebelum (Before, 1) dan sesudah (After, 2) pelatihan, dengan $D = \text{After} - \text{Before}$ sehingga $D$ negatif berarti keluhan berkurang. Asumsi: pasangan saling bebas, selisih mendekati normal, $\sigma_D$ tidak diketahui.
 
 | Wiraniaga | Before (1) | After (2) | $D_i = (2) - (1)$ |
 | :--- | :---: | :---: | :---: |
@@ -239,83 +191,52 @@ Banyaknya keluhan pelanggan untuk wiraniaga yang sama dicatat sebelum pelatihan 
 | R.K. | $0$ | $0$ | $0$ |
 | M.O | $4$ | $0$ | $-4$ |
 
-**Ditanya.** Pada taraf nyata $\alpha = 0{,}01$, apakah pelatihan membuat perbedaan pada banyaknya keluhan? (Batas kritis $t_{0{,}005;\,4} = 4{,}6041$.)
+**Ditanya:** pada $\alpha = 0{,}01$, apakah pelatihan membuat perbedaan? (Batas kritis $t_{0{,}005;\,4} = 4{,}6041$.)
 
 </Langkah>
-<Langkah judul="Langkah 1 · Ide Cepat dan hipotesis">
+<Langkah judul="Langkah 2 · Hipotesis μ_D dan derajat bebas n − 1">
 
-**Ide Cepat.** Lingkari frasa **"wiraniaga yang sama sebelum dan sesudah"**. Frasa tersebut menjadi ciri mutlak **uji $t$ berpasangan**: bentuk $n = 5$ nilai $D = \text{After} - \text{Before}$, lalu uji rata-rata selisih $\mu_D$.
+**Ide Cepat:** "wiraniaga yang sama sebelum dan sesudah" = **uji $t$ berpasangan**, $n = 5$ nilai $D$. "Membuat perbedaan" tanpa arah = dua sisi:
 
-**Langkah 1 — Hipotesis.** Karena soal menanyakan *"apakah membuat perbedaan"* tanpa menyebut arah, kita gunakan **uji dua sisi** terhadap rata-rata selisih:
+$$H_0: \mu_D = 0 \qquad \text{vs.} \qquad H_1: \mu_D \neq 0, \qquad \text{db} = n - 1 = 5 - 1 = 4.$$
 
-$$H_0: \mu_D = 0 \qquad \text{vs.} \qquad H_1: \mu_D \neq 0.$$
-
-</Langkah>
-<Langkah judul="Langkah 2 · Taraf nyata, derajat bebas, dan wilayah kritik">
-
-**Langkah 2 — Taraf nyata, derajat bebas, dan wilayah kritik.** Taraf nyata yang dipakai adalah $\alpha = 0{,}01$. Kelima wiraniaga yang sama diukur dua kali ($n = 5$ pasangan) dan $\sigma_D$ tidak diketahui, sehingga kita memakai **uji $t$ berpasangan** dengan $\text{db} = n - 1 = 5 - 1 = 4$.
-
-Untuk uji dua sisi, luas penolakan $0{,}005$ ditaruh di tiap ekor kurva $t$. Nilai kritisnya $\pm t_{0{,}005;\,4} = \pm 4{,}6041$: **tolak $H_0$** jika $\vert t_{\text{hit}}\vert > 4{,}6041$.
+Penolakan $0{,}005$ di tiap ekor: tolak $H_0$ bila $\vert t_{\text{hit}}\vert > t_{0{,}005;\,4} = 4{,}6041$.
 
 </Langkah>
-<Langkah judul="Langkah 3 · Hitung rata-rata selisih">
+<Langkah judul="Langkah 3 · Hitung Dbar, S_D, SE, dan t bertahap">
 
-**Langkah 3 — Rata-rata selisih.** Jumlahkan kolom selisih lalu bagi dengan banyaknya pasangan untuk memperoleh $\bar{D}$:
+$$\bar{D} = \frac{(-2) + (-14) + (-1) + 0 + (-4)}{5} = \frac{-21}{5} = -4{,}2$$
 
-$$\bar{D} = \frac{(-2) + (-14) + (-1) + 0 + (-4)}{5} = \frac{-21}{5} = -4{,}2.$$
-
-Tanda negatif masuk akal karena arah kita adalah After dikurangi Before: rata-rata keluhan turun $4{,}2$ keluhan per wiraniaga.
-
-</Langkah>
-<Langkah judul="Langkah 4 · Hitung simpangan baku selisih dan galat baku">
-
-**Langkah 4 — Simpangan baku selisih dan galat baku.** Hitung jumlah kuadrat simpangan tiap selisih terhadap $\bar{D} = -4{,}2$:
+(tanda negatif wajar: rata-rata keluhan turun $4{,}2$ per wiraniaga).
 
 $$
 \begin{aligned}
-\sum (D_i - \bar{D})^2 &= (-2 + 4{,}2)^2 + (-14 + 4{,}2)^2 + (-1 + 4{,}2)^2 + (0 + 4{,}2)^2 + (-4 + 4{,}2)^2 \\
-&= (2{,}2)^2 + (-9{,}8)^2 + (3{,}2)^2 + (4{,}2)^2 + (0{,}2)^2 \\
-&= 4{,}84 + 96{,}04 + 10{,}24 + 17{,}64 + 0{,}04 = 128{,}80.
+\sum (D_i - \bar{D})^2 &= (2{,}2)^2 + (-9{,}8)^2 + (3{,}2)^2 + (4{,}2)^2 + (0{,}2)^2 \\
+&= 4{,}84 + 96{,}04 + 10{,}24 + 17{,}64 + 0{,}04 = 128{,}80, \\
+S_D^2 &= \frac{128{,}80}{4} = 32{,}20, \qquad S_D = \sqrt{32{,}20} \approx 5{,}6745, \\
+\text{SE} &= \frac{5{,}6745}{\sqrt{5}} \approx 2{,}5377, \qquad
+t_{\text{hit}} = \frac{-4{,}2 - 0}{2{,}5377} \approx \boxed{-1{,}6550}.
 \end{aligned}
 $$
 
-Bagi jumlah kuadrat tersebut dengan $n - 1 = 4$ untuk memperoleh ragam selisih, tarik akarnya, lalu bagi dengan $\sqrt{n}$:
-
-$$
-\begin{aligned}
-S_D^2 &= \frac{128{,}80}{4} = 32{,}20, \\
-S_D &= \sqrt{32{,}20} \approx 5{,}6745, \\
-\text{SE} &= \frac{S_D}{\sqrt{n}} = \frac{5{,}6745}{\sqrt{5}} \approx 2{,}5377.
-\end{aligned}
-$$
+*p-value* dua sisi ($\text{db} = 4$) $= 0{,}1733$, jauh di atas $\alpha = 0{,}01$.
 
 </Langkah>
-<Langkah judul="Langkah 5 · Hitung statistik uji dan p-value">
+<Langkah judul="Langkah 4 · Keputusan dan interpretasi">
 
-**Langkah 5 — Statistik uji dan *p-value*.** Bagi selisih $\bar{D} - 0$ dengan galat bakunya, dengan presisi penuh selama menghitung:
+Karena $\vert t_{\text{hit}}\vert = \vert\mathbf{-1{,}6550}\vert \le 4{,}6041$ (*p-value* $0{,}1733 > 0{,}01$): **gagal menolak $H_0$** pada $\alpha = 0{,}01$. Belum cukup bukti pelatihan mengubah rata-rata banyaknya keluhan.
 
-$$t_{\text{hit}} = \frac{-4{,}2 - 0}{2{,}5377} \approx \boxed{-1{,}6550}.$$
-
-Untuk uji dua sisi dengan $\text{db} = 4$, *p-value* yang bersesuaian adalah $0{,}1733$. Nilai tersebut jauh lebih besar daripada $\alpha = 0{,}01$.
-
-</Langkah>
-<Langkah judul="Langkah 6 · Keputusan, kesimpulan konteks, dan Cek Cepat">
-
-**Langkah 6 — Keputusan dan kesimpulan konteks.** Karena $\vert t_{\text{hit}}\vert = \vert\mathbf{-1{,}6550}\vert \le 4{,}6041$ (*p-value* $= 0{,}1733 > 0{,}01$), maka **gagal menolak $H_0$** pada $\alpha = 0{,}01$. Belum terdapat cukup bukti statistik bahwa pelatihan *customer service* mengubah rata-rata banyaknya keluhan pelanggan.
-
-**Cek Cepat / Jebakan.** Bila memakai $S_D = 5{,}67$ yang dibulatkan seperti di slide, diperoleh $t_{\text{hit}} \approx -1{,}6563 \approx -1{,}66$ (persis angka *Chapter 10.pdf* hlm. 30–31), dan selang kepercayaan $99\%$ adalah $(-15{,}8839;\; 7{,}4839)$ yang masih memuat $0$. Jebakan: jangan memakai $\text{db} = 5 + 5 - 2 = 8$, karena kelima orangnya sama sehingga $\text{db} = 4$.
+**Cek Cepat / Jebakan:** dengan $S_D = 5{,}67$ bulat ala slide, $t_{\text{hit}} \approx -1{,}6563 \approx -1{,}66$ (angka *Chapter 10.pdf* hlm. 30–31) dan SK $99\%$ $(-15{,}8839;\; 7{,}4839)$ memuat $0$. Jangan pakai $\text{db} = 5 + 5 - 2 = 8$ — orangnya sama, $\text{db} = 4$.
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Contoh Kasus 3 UNPAD: alat ukur curah hujan baru vs. alat biasa (dua sisi)" tingkat="sedang" id="ex-msp-10-03-002" hasil="0.039" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+**Jawab.**
 
-*Sumber: Pengujian Hipotesis.pptx slide 25–26 (Tim Pengajar Departemen Statistika UNPAD).*
+<Langkah judul="Langkah 1 · Diketahui dan asumsi selisih D">
 
-**Diketahui.** Seorang ahli menemukan alat baru untuk mengukur tingkat curah hujan.
-
-Alat baru itu diuji coba pada $10$ lokasi, dan sebagai pembanding tingkat curah hujan di lokasi yang sama juga dicatat memakai alat biasa (lama). Selisih dihitung dengan arah $d = \text{Lama} - \text{Baru}$ (satuan mm), sehingga $d$ positif berarti alat lama membaca lebih tinggi daripada alat baru di lokasi tersebut:
+*Sumber: Pengujian Hipotesis.pptx slide 25–26 (Tim Pengajar Departemen Statistika UNPAD).* Alat baru dan alat biasa (lama) mengukur curah hujan di $10$ lokasi yang sama, $d = \text{Lama} - \text{Baru}$ (mm), jadi $d$ positif berarti alat lama membaca lebih tinggi. Asumsi: pasangan lokasi saling bebas, selisih mendekati normal, $\sigma_d$ tidak diketahui.
 
 | Lokasi | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -323,84 +244,54 @@ Alat baru itu diuji coba pada $10$ lokasi, dan sebagai pembanding tingkat curah 
 | Baru | $105$ | $115$ | $140$ | $110$ | $90$ | $80$ | $75$ | $125$ | $110$ | $125$ |
 | $d_i$ | $5$ | $5$ | $-5$ | $-9$ | $-10$ | $15$ | $-5$ | $5$ | $5$ | $-5$ |
 
-**Ditanya.** Lakukan pengujian untuk mengetahui apakah kedua alat berbeda dalam mengukur tingkat curah hujan pada taraf nyata $5\%$! (Batas kritis $t_{0{,}025;\,9} = 2{,}2622$.)
+**Ditanya:** apakah kedua alat berbeda pada taraf nyata $5\%$? (Batas kritis $t_{0{,}025;\,9} = 2{,}2622$.)
 
 </Langkah>
-<Langkah judul="Langkah 1 · Ide Cepat dan hipotesis">
+<Langkah judul="Langkah 2 · Hipotesis μ_D dan derajat bebas n − 1">
 
-**Ide Cepat.** Lingkari frasa **"di lokasi yang sama"** ($n = 10$ lokasi). Kedua alat mengukur tempat yang sama, jadi desainnya **uji $t$ berpasangan**, dan kata *"berbeda"* menentukan uji dua sisi terhadap rata-rata selisih $\mu_d$.
+**Ide Cepat:** "di lokasi yang sama" ($n = 10$) = **uji $t$ berpasangan**; "berbeda" = dua sisi:
 
-**Langkah 1 — Hipotesis.** Pertanyaan *"apakah kedua alat berbeda"* tidak menyebut alat mana yang lebih tinggi, jadi kita gunakan **uji dua sisi**:
+$$H_0: \mu_d = 0 \qquad \text{vs.} \qquad H_1: \mu_d \neq 0, \qquad \text{db} = n - 1 = 10 - 1 = 9.$$
 
-$$H_0: \mu_d = 0 \qquad \text{vs.} \qquad H_1: \mu_d \neq 0.$$
-
-</Langkah>
-<Langkah judul="Langkah 2 · Taraf nyata, derajat bebas, dan wilayah kritik">
-
-**Langkah 2 — Taraf nyata, derajat bebas, dan wilayah kritik.** Taraf nyata yang dipakai adalah $\alpha = 0{,}05$. Kedua alat mengukur **lokasi yang sama**, sehingga $10$ lokasi membentuk $n = 10$ pasangan dan $\text{db} = n - 1 = 10 - 1 = 9$.
-
-Untuk uji dua sisi, luas penolakan $0{,}025$ ditaruh di tiap ekor kurva $t$. Nilai kritisnya $\pm t_{0{,}025;\,9} = \pm 2{,}2622$ (slide UNPAD: $2{,}262$): **tolak $H_0$** jika $\vert t_{\text{hitung}}\vert > 2{,}2622$.
+Penolakan $0{,}025$ di tiap ekor: tolak $H_0$ bila $\vert t_{\text{hitung}}\vert > t_{0{,}025;\,9} = 2{,}2622$ (slide UNPAD: $2{,}262$).
 
 </Langkah>
-<Langkah judul="Langkah 3 · Hitung rata-rata selisih">
+<Langkah judul="Langkah 3 · Hitung dbar, S_d, SE, dan t bertahap">
 
-**Langkah 3 — Rata-rata selisih.** Jumlahkan kesepuluh selisih lalu bagi dengan $n = 10$:
+$$\bar{d} = \frac{5 + 5 + (-5) + (-9) + (-10) + 15 + (-5) + 5 + 5 + (-5)}{10} = \frac{1}{10} = 0{,}1$$
 
-$$\bar{d} = \frac{5 + 5 + (-5) + (-9) + (-10) + 15 + (-5) + 5 + 5 + (-5)}{10} = \frac{1}{10} = 0{,}1.$$
-
-Rata-rata selisih hanya $0{,}1$ mm dengan arah Lama dikurangi Baru, jadi kedua alat rata-rata membaca hampir sama.
-
-</Langkah>
-<Langkah judul="Langkah 4 · Hitung simpangan baku selisih dan galat baku">
-
-**Langkah 4 — Simpangan baku selisih dan galat baku.** Hitung jumlah kuadrat simpangan tiap selisih terhadap $\bar{d} = 0{,}1$:
+(rata-rata selisih hanya $0{,}1$ mm: kedua alat membaca hampir sama).
 
 $$
 \begin{aligned}
 \sum (d_i - \bar{d})^2 &= (4{,}9)^2 + (4{,}9)^2 + (-5{,}1)^2 + (-9{,}1)^2 + (-10{,}1)^2 \\
 &\quad + (14{,}9)^2 + (-5{,}1)^2 + (4{,}9)^2 + (4{,}9)^2 + (-5{,}1)^2 \\
 &= 24{,}01 + 24{,}01 + 26{,}01 + 82{,}81 + 102{,}01 \\
-&\quad + 222{,}01 + 26{,}01 + 24{,}01 + 24{,}01 + 26{,}01 = 580{,}90.
+&\quad + 222{,}01 + 26{,}01 + 24{,}01 + 24{,}01 + 26{,}01 = 580{,}90, \\
+S_d^2 &= \frac{580{,}90}{9} \approx 64{,}5444, \qquad S_d = \sqrt{64{,}5444} \approx 8{,}0340, \\
+\text{SE} &= \frac{8{,}0340}{\sqrt{10}} \approx 2{,}5406, \qquad
+t_{\text{hitung}} = \frac{0{,}1 - 0}{2{,}5406} \approx \boxed{0{,}039}.
 \end{aligned}
 $$
 
-Bagi dengan $n - 1 = 9$ untuk memperoleh ragam selisih, tarik akarnya, lalu bagi dengan $\sqrt{10}$:
-
-$$
-\begin{aligned}
-S_d^2 &= \frac{580{,}90}{9} \approx 64{,}5444, \\
-S_d &= \sqrt{64{,}5444} \approx 8{,}0340, \\
-\text{SE} &= \frac{S_d}{\sqrt{n}} = \frac{8{,}0340}{\sqrt{10}} \approx 2{,}5406.
-\end{aligned}
-$$
+*p-value* dua sisi ($\text{db} = 9$) $= 0{,}9695$, jauh di atas $\alpha = 0{,}05$.
 
 </Langkah>
-<Langkah judul="Langkah 5 · Hitung statistik uji dan p-value">
+<Langkah judul="Langkah 4 · Keputusan dan interpretasi">
 
-**Langkah 5 — Statistik uji dan *p-value*.** Bagi $\bar{d} - 0$ dengan galat bakunya:
+Karena $\vert t_{\text{hitung}}\vert = \vert\mathbf{0{,}039}\vert \le 2{,}2622$ (*p-value* $0{,}9695 > 0{,}05$): **gagal menolak $H_0$** pada taraf $5\%$. Belum cukup bukti alat baru dan alat biasa berbeda mengukur curah hujan.
 
-$$t_{\text{hitung}} = \frac{0{,}1 - 0}{2{,}5406} \approx \boxed{0{,}039}.$$
-
-Untuk uji dua sisi dengan $\text{db} = 9$, *p-value* yang bersesuaian adalah $0{,}9695$. Nilai tersebut jauh lebih besar daripada $\alpha = 0{,}05$.
-
-</Langkah>
-<Langkah judul="Langkah 6 · Keputusan, kesimpulan konteks, dan Cek Cepat">
-
-**Langkah 6 — Keputusan dan kesimpulan konteks.** Karena $\vert t_{\text{hitung}}\vert = \vert\mathbf{0{,}039}\vert \le 2{,}2622$ (*p-value* $= 0{,}9695 > 0{,}05$), maka **gagal menolak $H_0$** pada taraf nyata $5\%$. Belum terdapat cukup bukti statistik bahwa alat baru dan alat biasa berbeda dalam mengukur tingkat curah hujan.
-
-**Cek Cepat / Jebakan.** Nilai eksaknya $0{,}03936 \approx 0{,}039$ cocok persis dengan slide UNPAD, dan selang $95\%$ adalah $(-5{,}6471;\; 5{,}8471)$ yang memuat $0$ dengan lega. Jebakan: jangan menghitung $S_d$ dari simpangan baku kolom Lama dan kolom Baru secara terpisah, karena kita wajib menghitung $S_d$ langsung dari kolom selisih $d_i$.
+**Cek Cepat / Jebakan:** nilai eksak $0{,}03936 \approx 0{,}039$ cocok dengan slide UNPAD; SK $95\%$ $(-5{,}6471;\; 5{,}8471)$ memuat $0$ dengan lega. $S_d$ wajib dari kolom $d_i$, bukan dari simpangan baku kolom Lama dan Baru terpisah.
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Program diet 3 bulan: selang kepercayaan 95% bagi rata-rata penurunan berat badan" tingkat="sedang" id="ex-msp-10-03-003" hasil="5.1" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+**Jawab.**
 
-*Sumber: Pendugaan parameter.ppt slide 27–28 (Tim Pengajar Departemen Statistika UNPAD), Contoh (4).*
+<Langkah judul="Langkah 1 · Diketahui dan asumsi selisih D">
 
-**Diketahui.** Suatu klub kesegaran jasmani memilih secara acak $10$ orang anggotanya untuk mengikuti program diet selama $3$ bulan.
-
-Berat badan (kg) tiap peserta dicatat sebelum program (Sebelum, $X_1$) dan sesudah program (Sesudah, $X_2$). Selisih dihitung dengan arah $D = \text{Sebelum} - \text{Sesudah}$ ($X_1 - X_2$), sehingga $D$ positif berarti berat badan turun:
+*Sumber: Pendugaan parameter.ppt slide 27–28 (Tim Pengajar Departemen Statistika UNPAD), Contoh (4).* Sepuluh anggota dipilih acak mengikuti diet $3$ bulan; berat (kg) dicatat Sebelum ($X_1$) dan Sesudah ($X_2$), $D = \text{Sebelum} - \text{Sesudah}$ sehingga $D$ positif berarti turun. Asumsi: pasangan saling bebas, selisih mendekati normal, $\sigma_D$ tidak diketahui.
 
 | Peserta | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -408,74 +299,56 @@ Berat badan (kg) tiap peserta dicatat sebelum program (Sebelum, $X_1$) dan sesud
 | Sesudah ($X_2$) | $85$ | $86$ | $87$ | $86$ | $87$ | $85$ | $85$ | $87$ | $86$ | $86$ |
 | $D_i$ | $5$ | $3$ | $5$ | $4$ | $4$ | $7$ | $6$ | $6$ | $6$ | $5$ |
 
-**Ditanya.** Dugalah rata-rata beda berat badan sebelum dan sesudah mengikuti program diet, lengkap dengan **selang kepercayaan $95\%$** bagi $\mu_D$! (Nilai kritis $t_{0{,}025;\,9} = 2{,}2622$.)
+**Ditanya:** duga rata-rata beda berat dengan **selang kepercayaan $95\%$** bagi $\mu_D$ (kritis $t_{0{,}025;\,9} = 2{,}2622$).
 
 </Langkah>
-<Langkah judul="Langkah 1 · Ide Cepat & hitung titik duga rata-rata selisih">
+<Langkah judul="Langkah 2 · Target μ_D dan derajat bebas n − 1">
 
-**Ide Cepat.** Lingkari **$10$ orang peserta sebelum dan sesudah diet** serta arah **$D = \text{Sebelum} - \text{Sesudah}$**. Karena ditanya selang kepercayaan $95\%$ untuk rata-rata selisih pasangan, langsung pakai rumus $\bar{D} \pm t_{0{,}025;\,9} (S_D/\sqrt{10})$ dengan $\text{db} = 9$.
-
-**Langkah 1.** Jumlahkan kesepuluh selisih lalu bagi dengan $n = 10$ pasangan untuk memperoleh titik duga $\bar{D}$:
-
-$$\bar{D} = \frac{5 + 3 + 5 + 4 + 4 + 7 + 6 + 6 + 6 + 5}{10} = \frac{51}{10} = \boxed{5{,}1}.$$
-
-Artinya, rata-rata penurunan berat badan pada sampel ini adalah $5{,}1$ kg per peserta. Nilai $\bar{D} = 5{,}1$ inilah yang menjadi titik tengah selang kepercayaan.
+**Ide Cepat:** $10$ orang yang sama sebelum–sesudah, yang diduga $\mu_D$ (bukan hipotesis arah), jadi pakai $\bar{D} \pm t_{0{,}025;\,9}(S_D/\sqrt{10})$ dengan $\text{db} = n - 1 = 9$. Selang dua sisi $95\%$ ini setara uji dua sisi $\alpha = 0{,}05$ terhadap $\mu_D = 0$.
 
 </Langkah>
-<Langkah judul="Langkah 2 · Hitung simpangan baku selisih, galat baku, dan margin galat">
+<Langkah judul="Langkah 3 · Hitung Dbar, S_D, SE, dan margin bertahap">
 
-**Langkah 2.** Hitung jumlah kuadrat simpangan tiap selisih terhadap $\bar{D} = 5{,}1$:
+$$\bar{D} = \frac{5 + 3 + 5 + 4 + 4 + 7 + 6 + 6 + 6 + 5}{10} = \frac{51}{10} = \boxed{5{,}1}$$
+
+(titik tengah selang: rata-rata penurunan sampel $5{,}1$ kg per peserta).
 
 $$
 \begin{aligned}
 \sum (D_i - \bar{D})^2 &= (-0{,}1)^2 + (-2{,}1)^2 + (-0{,}1)^2 + (-1{,}1)^2 + (-1{,}1)^2 \\
 &\quad + (1{,}9)^2 + (0{,}9)^2 + (0{,}9)^2 + (0{,}9)^2 + (-0{,}1)^2 \\
 &= 0{,}01 + 4{,}41 + 0{,}01 + 1{,}21 + 1{,}21 \\
-&\quad + 3{,}61 + 0{,}81 + 0{,}81 + 0{,}81 + 0{,}01 = 12{,}90.
+&\quad + 3{,}61 + 0{,}81 + 0{,}81 + 0{,}81 + 0{,}01 = 12{,}90, \\
+S_D^2 &= \frac{12{,}90}{9} \approx 1{,}4333, \qquad S_D = \sqrt{1{,}4333} \approx 1{,}1972, \\
+\text{SE} &= \frac{1{,}1972}{\sqrt{10}} \approx 0{,}3786, \qquad
+\text{margin} = 2{,}2622 \times 0{,}37859 \approx 0{,}8564.
 \end{aligned}
 $$
-
-Bagi dengan $n - 1 = 9$ untuk memperoleh ragam selisih, tarik akarnya, lalu bagi dengan $\sqrt{n}$:
-
-$$
-\begin{aligned}
-S_D^2 &= \frac{12{,}90}{9} \approx 1{,}4333, \\
-S_D &= \sqrt{1{,}4333} \approx 1{,}1972, \\
-\text{SE} &= \frac{S_D}{\sqrt{n}} = \frac{1{,}1972}{\sqrt{10}} \approx 0{,}3786.
-\end{aligned}
-$$
-
-Dengan $\text{db} = 9$ dan $\alpha/2 = 0{,}025$, nilai kritisnya $t_{0{,}025;\,9} = 2{,}2622$, sehingga margin galat selang kepercayaan $95\%$ adalah:
-
-$$\text{Margin galat} = 2{,}2622 \times 0{,}37859 \approx 0{,}8564.$$
 
 </Langkah>
-<Langkah judul="Langkah 3 · Bangun SK 95%, simpulkan, & Cek Cepat">
-
-**Langkah 3.** Kurangkan dan tambahkan margin galat pada titik tengah $\bar{D} = 5{,}1$:
+<Langkah judul="Langkah 4 · Selang kepercayaan dan interpretasi">
 
 $$
 \begin{aligned}
 \text{Batas bawah} &= 5{,}1 - 0{,}8564 = 4{,}2436, \\
-\text{Batas atas} &= 5{,}1 + 0{,}8564 = 5{,}9564.
+\text{Batas atas} &= 5{,}1 + 0{,}8564 = 5{,}9564,
 \end{aligned}
+\qquad \boxed{4{,}2436 < \mu_D < 5{,}9564}
 $$
 
-Jadi selang kepercayaan $95\%$ bagi rata-rata penurunan berat badan adalah $\boxed{4{,}2436 < \mu_D < 5{,}9564}$.
+**Jawaban akhir:** titik duga $\bar{D} = \mathbf{5{,}1}$ kg, SK $95\%$ $(4{,}2436;\; 5{,}9564)$ kg — kita yakin $95\%$ program diet menurunkan rata-rata berat antara $4{,}2436$ hingga $5{,}9564$ kg.
 
-**Jawaban akhir.** Titik duga rata-rata penurunan berat badan adalah $\bar{D} = \mathbf{5{,}1}$ kg, dengan selang kepercayaan $95\%$ sebesar $(4{,}2436;\; 5{,}9564)$ kg. Kita yakin $95\%$ bahwa program diet $3$ bulan menurunkan rata-rata berat badan peserta antara $4{,}2436$ kg hingga $5{,}9564$ kg.
-
-**Cek Cepat / Jebakan.** Seluruh selang bernilai positif dan $0$ berada jauh di luar selang ($t_{\text{hit}} = 5{,}1/0{,}37859 \approx 13{,}4709 \gg 2{,}2622$). Jebakan: perhatikan arah $D = \text{Sebelum} - \text{Sesudah}$ yang membuat penurunan bernilai positif; jika arahnya dibalik, batas selangnya ikut menjadi $(-5{,}9564;\; -4{,}2436)$.
+**Cek Cepat / Jebakan:** seluruh selang positif, $0$ jauh di luar ($t_{\text{hit}} = 5{,}1/0{,}37859 \approx 13{,}4709 \gg 2{,}2622$), jadi uji dua sisi $\mu_D = 0$ akan menolak $H_0$. Arah $D = \text{Sebelum} - \text{Sesudah}$ membuat penurunan positif; dibalik, selangnya $(-5{,}9564;\; -4{,}2436)$.
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Arsip UAS MSP 2025 Soal 1b–1c: peningkatan BMI wanita bukan perokok (uji satu sisi vs. selang dua sisi)" tingkat="ujian" id="ex-msp-10-03-004" hasil="2.1461" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+**Jawab.**
 
-*Sumber: UAS MSP 2025.xlsx Sheet Soal 1 (Soal 1b dan Soal 1c). Data yang sama dipakai sebagai Kelompok 2 pada Subbab 10.2 Contoh 4.*
+<Langkah judul="Langkah 1 · Diketahui dan asumsi selisih D">
 
-**Diketahui.** Sepuluh wanita **bukan perokok** (ID 1–10) diukur BMI-nya di **Awal** dan **Akhir** ($6$ tahun kemudian). Selisih dihitung dengan arah $D = \text{Akhir} - \text{Awal}$, sehingga $D$ positif berarti BMI naik:
+*Sumber: UAS MSP 2025.xlsx Sheet Soal 1 (Soal 1b dan 1c); data sama dipakai sebagai Kelompok 2 pada Subbab 10.2 Contoh 4.* Sepuluh wanita **bukan perokok** (ID 1–10) diukur BMI-nya di **Awal** dan **Akhir** ($6$ tahun kemudian), $D = \text{Akhir} - \text{Awal}$ sehingga $D$ positif berarti BMI naik. Asumsi: pasangan saling bebas, selisih mendekati normal, $\sigma_D$ tidak diketahui.
 
 | ID | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -483,65 +356,40 @@ Jadi selang kepercayaan $95\%$ bagi rata-rata penurunan berat badan adalah $\box
 | Akhir | $29{,}3$ | $32{,}9$ | $25{,}5$ | $28{,}3$ | $27{,}3$ | $37{,}1$ | $35{,}4$ | $28{,}8$ | $30{,}4$ | $37{,}1$ |
 | $D_i$ | $2{,}8$ | $-0{,}9$ | $-2{,}1$ | $3{,}9$ | $1{,}7$ | $4{,}8$ | $3{,}5$ | $1{,}8$ | $-0{,}8$ | $0{,}8$ |
 
-**Ditanya.** **Soal 1b:** dengan taraf signifikansi $\alpha = 0{,}05$, ujilah dugaan bahwa rata-rata BMI wanita bukan perokok **meningkat** selama enam tahun ($H_1: \mu_D > 0$, ekor kanan; batas kritis $t_{0{,}05;\,9} = 1{,}8331$). **Soal 1c:** tentukan **selang kepercayaan $95\%$** bagi $\mu_D$ (batas kritis dua sisi $t_{0{,}025;\,9} = 2{,}2622$).
+**Ditanya:** **1b** uji dugaan BMI **meningkat** pada $\alpha = 0{,}05$ ($H_1: \mu_D > 0$, kritis $t_{0{,}05;\,9} = 1{,}8331$); **1c** **selang kepercayaan $95\%$** bagi $\mu_D$ (kritis dua sisi $t_{0{,}025;\,9} = 2{,}2622$).
 
 </Langkah>
-<Langkah judul="Langkah 1 · Ide Cepat, statistik bersama untuk Soal 1b & 1c">
+<Langkah judul="Langkah 2 · Hipotesis μ_D dan derajat bebas n − 1">
 
-**Ide Cepat.** Lingkari **$10$ wanita bukan perokok yang sama** (Awal vs. Akhir), sehingga ini **uji $t$ berpasangan** dengan $\text{db} = 9$. Kedua soal memakai $t_{\text{hit}}$ yang sama—bedanya **Soal 1b** uji ekor kanan ($t_{0{,}05;\,9} = 1{,}8331$), sedangkan **Soal 1c** selang $95\%$ dua sisi ($t_{0{,}025;\,9} = 2{,}2622$).
+**Ide Cepat:** $10$ wanita yang sama Awal–Akhir = **uji $t$ berpasangan**, $\text{db} = n - 1 = 9$; kedua soal memakai $t_{\text{hit}}$ yang sama, beda batas kritisnya.
 
-**Langkah 1.** Jumlahkan kesepuluh selisih ($D = \text{Akhir} - \text{Awal}$) lalu bagi dengan $n = 10$:
+Soal 1b (meningkat, ekor kanan): $H_0: \mu_D \le 0$ vs. $H_1: \mu_D > 0$, tolak $H_0$ bila $t_{\text{hit}} > 1{,}8331$. Soal 1c selang $95\%$ dua sisi memakai batas $2{,}2622$.
 
-$$\bar{D} = \frac{2{,}8 + (-0{,}9) + (-2{,}1) + 3{,}9 + 1{,}7 + 4{,}8 + 3{,}5 + 1{,}8 + (-0{,}8) + 0{,}8}{10} = \frac{15{,}5}{10} = 1{,}55.$$
+</Langkah>
+<Langkah judul="Langkah 3 · Hitung Dbar, S_D, SE, dan t bertahap">
 
-Hitung jumlah kuadrat simpangan tiap selisih terhadap $\bar{D} = 1{,}55$:
+$$\bar{D} = \frac{2{,}8 + (-0{,}9) + (-2{,}1) + 3{,}9 + 1{,}7 + 4{,}8 + 3{,}5 + 1{,}8 + (-0{,}8) + 0{,}8}{10} = \frac{15{,}5}{10} = 1{,}55$$
 
 $$
 \begin{aligned}
 \sum (D_i - \bar{D})^2 &= (1{,}25)^2 + (-2{,}45)^2 + (-3{,}65)^2 + (2{,}35)^2 + (0{,}15)^2 \\
 &\quad + (3{,}25)^2 + (1{,}95)^2 + (0{,}25)^2 + (-2{,}35)^2 + (-0{,}75)^2 \\
 &= 1{,}5625 + 6{,}0025 + 13{,}3225 + 5{,}5225 + 0{,}0225 \\
-&\quad + 10{,}5625 + 3{,}8025 + 0{,}0625 + 5{,}5225 + 0{,}5625 = 46{,}945.
-\end{aligned}
-$$
-
-Bagi dengan $n - 1 = 9$, tarik akar, bagi dengan $\sqrt{10}$, lalu hitung $t_{\text{hit}}$:
-
-$$
-\begin{aligned}
-S_D^2 &= \frac{46{,}945}{9} \approx 5{,}2161, \\
-S_D &= \sqrt{5{,}2161} \approx 2{,}2839, \\
-\text{SE} &= \frac{S_D}{\sqrt{n}} = \frac{2{,}2839}{\sqrt{10}} \approx 0{,}7222, \\
-t_{\text{hit}} &= \frac{1{,}55 - 0}{0{,}72223} \approx \boxed{2{,}1461}.
+&\quad + 10{,}5625 + 3{,}8025 + 0{,}0625 + 5{,}5225 + 0{,}5625 = 46{,}945, \\
+S_D^2 &= \frac{46{,}945}{9} \approx 5{,}2161, \qquad S_D = \sqrt{5{,}2161} \approx 2{,}2839, \\
+\text{SE} &= \frac{2{,}2839}{\sqrt{10}} \approx 0{,}7222, \qquad
+t_{\text{hit}} = \frac{1{,}55 - 0}{0{,}72223} \approx \boxed{2{,}1461}.
 \end{aligned}
 $$
 
 </Langkah>
-<Langkah judul="Langkah 2 · Soal 1b: uji ekor kanan pada taraf 5%">
+<Langkah judul="Langkah 4 · Keputusan 1b, selang 1c, dan interpretasi">
 
-**Langkah 2.** Soal 1b menduga BMI **meningkat**, dan dengan arah $D = \text{Akhir} - \text{Awal}$ dugaan itu berbentuk ekor kanan:
+**Soal 1b:** seluruh $\alpha = 0{,}05$ di ekor kanan, $t_{\text{hit}} = 2{,}1461 > 1{,}8331$ (*p-value* ekor kanan $0{,}0302 < 0{,}05$) $\implies$ **tolak $H_0$**: cukup bukti rata-rata BMI wanita bukan perokok meningkat selama enam tahun.
 
-$$H_0: \mu_D \le 0 \qquad \text{vs.} \qquad H_1: \mu_D > 0.$$
+**Soal 1c:** margin $= 2{,}2622 \times 0{,}7222 \approx 1{,}6338$, sehingga SK $95\%$ $= 1{,}55 \pm 1{,}6338 = (-0{,}0838;\; 3{,}1838)$, yang **memuat $0$** (*p-value* dua sisi $0{,}0604 > 0{,}05$).
 
-Seluruh taraf nyata $\alpha = 0{,}05$ diletakkan di ekor kanan, sehingga batas kritisnya $t_{0{,}05;\,9} = 1{,}8331$. Karena $t_{\text{hit}} = 2{,}1461 > 1{,}8331$ (*p-value* ekor kanan $= 0{,}0302 < 0{,}05$), keputusan Soal 1b adalah **tolak $H_0$**.
-
-</Langkah>
-<Langkah judul="Langkah 3 · Soal 1c: SK 95% dua sisi, simpulkan, & Cek Cepat">
-
-**Langkah 3.** Soal 1c meminta selang kepercayaan $95\%$ (**dua sisi**), sehingga batas kritisnya lebih besar, $t_{0{,}025;\,9} = 2{,}2622$, dengan margin galat $2{,}2622 \times 0{,}7222 \approx 1{,}6338$:
-
-$$
-\begin{aligned}
-\text{Batas bawah} &= 1{,}55 - 1{,}6338 = -0{,}0838, \\
-\text{Batas atas} &= 1{,}55 + 1{,}6338 = 3{,}1838.
-\end{aligned}
-$$
-
-Jadi selang kepercayaan $95\%$ bagi $\mu_D$ adalah $(-0{,}0838;\; 3{,}1838)$, yang **memuat angka $0$** (*p-value* dua sisi $= 0{,}0604 > 0{,}05$).
-
-**Jawaban akhir.** Statistik uji bersama adalah $t_{\text{hit}} = \mathbf{2{,}1461}$. **Soal 1b: tolak $H_0$** pada $\alpha = 0{,}05$ karena $2{,}1461 > 1{,}8331$ (terdapat cukup bukti bahwa rata-rata BMI wanita bukan perokok meningkat selama enam tahun), sedangkan **Soal 1c** memberi SK $95\%$ $(-0{,}0838;\; 3{,}1838)$ yang memuat $0$.
-
-**Cek Cepat / Jebakan.** Kedua jawaban tidak bertentangan karena $1{,}8331 < 2{,}1461 < 2{,}2622$: Soal 1b menaruh seluruh $\alpha = 0{,}05$ di satu ekor sehingga batas $1{,}8331$ terlampaui, sementara selang $95\%$ dua sisi membagi $\alpha$ ke dua ekor sehingga batas $2{,}2622$ belum terlampaui. Jebakan UAS: jangan menyimpulkan *"selang 95% memuat 0, jadi uji ekor kanan pasti gagal menolak $H_0$"*!
+**Cek Cepat / Jebakan:** tidak bertentangan karena $1{,}8331 < 2{,}1461 < 2{,}2622$ — batas satu sisi terlampaui, batas dua sisi belum. Jangan menyimpulkan "selang $95\%$ memuat $0$, jadi uji ekor kanan pasti gagal menolak $H_0$"!
 
 </Langkah>
 </Contoh>
@@ -552,95 +400,77 @@ Jadi selang kepercayaan $95\%$ bagi $\mu_D$ adalah $(-0{,}0838;\; 3{,}1838)$, ya
 
 <Salah>
 
-**Memperlakukan data berpasangan sebagai dua sampel independen.** Memasukkan kolom Sebelum dan kolom Sesudah ke uji $t$ ragam gabungan atau Welch dengan $\text{db} = n_1 + n_2 - 2$, padahal kedua kolom berisi orang yang sama.
+**Memperlakukan data berpasangan sebagai dua sampel independen** (uji gabungan/Welch, $\text{db} = n_1 + n_2 - 2$), padahal kedua kolom berisi orang yang sama.
 
 </Salah>
 <Benar>
 
-**Bentuk satu kolom selisih $D$ terlebih dahulu, lalu uji kolom itu sebagai satu sampel.** Banyaknya pengamatan yang diuji adalah $n$ pasangan (bukan $2n$ pengukuran), derajat bebasnya $\text{db} = n - 1$, dan galat bakunya $S_D/\sqrt{n}$.
+**Bentuk satu kolom $D$, uji sebagai satu sampel:** $n$ pasangan (bukan $2n$), $\text{db} = n - 1$, $\text{SE} = S_D/\sqrt{n}$.
 
 </Benar>
-
 <Salah>
 
-**Menghitung $S_D$ dari simpangan baku kedua kolom secara terpisah**, misalnya $S_D = S_1 - S_2$ atau $S_D = \sqrt{S_1^2 + S_2^2}$.
+**Menghitung $S_D$ dari simpangan baku kedua kolom terpisah**, mis. $S_D = S_1 - S_2$ atau $\sqrt{S_1^2 + S_2^2}$.
 
 </Salah>
 <Benar>
 
-**Hitung $S_D$ langsung dari kolom selisih.** Simpangan baku selisih adalah $S_D = \sqrt{\sum (D_i - \bar{D})^2/(n - 1)}$. Rumus $\sqrt{S_1^2/n_1 + S_2^2/n_2}$ adalah galat baku untuk dua sampel **independen** (Subbab 10.1–10.2), bukan untuk data berpasangan.
+**$S_D$ langsung dari kolom selisih:** $S_D = \sqrt{\sum (D_i - \bar{D})^2/(n - 1)}$. Bentuk $\sqrt{S_1^2/n_1 + S_2^2/n_2}$ adalah SE dua sampel **independen** (10.1–10.2).
 
 </Benar>
-
 <Salah>
 
-**Membalik arah selisih di tengah jalan tanpa membalik hipotesis.** Menghitung $D = \text{Sebelum} - \text{Sesudah}$ (sehingga penurunan bernilai positif), lalu tetap memakai $H_1: \mu_D < 0$ untuk dugaan "berat badan turun".
+**Membalik arah selisih tanpa membalik hipotesis:** $D = \text{Sebelum} - \text{Sesudah}$ (turun = positif) tetapi tetap $H_1: \mu_D < 0$ untuk "berat turun".
 
 </Salah>
 <Benar>
 
-**Tetapkan arah $D$ di baris pertama dan terjemahkan kata kunci soal mengikuti arah itu.** Dengan $D = \text{Sebelum} - \text{Sesudah}$, dugaan "turun" berarti $\mu_D > 0$ (ekor kanan). Dengan arah sebaliknya, dugaan yang sama berarti $\mu_D < 0$ (ekor kiri) dan tanda $t_{\text{hit}}$ ikut berbalik.
+**Kunci arah $D$ di baris pertama, terjemahkan kata kunci mengikutinya:** arah itu membuat "turun" berarti $\mu_D > 0$ (ekor kanan); arah sebaliknya $\mu_D < 0$ dan tanda $t_{\text{hit}}$ berbalik.
 
 </Benar>
-
 <Salah>
 
-**Menyamakan selang kepercayaan $95\%$ dua sisi dengan uji satu sisi pada $\alpha = 0{,}05$.** Menyimpulkan "selang memuat $0$, jadi uji ekor kanan pasti gagal menolak $H_0$" (atau sebaliknya), seperti jebakan pada UAS 2025 Soal 1b–1c.
+**Menyamakan SK $95\%$ dua sisi dengan uji satu sisi $\alpha = 0{,}05$** ("selang memuat $0$, jadi ekor kanan pasti gagal menolak"), jebakan UAS 2025 Soal 1b–1c.
 
 </Salah>
 <Benar>
 
-**Pasangkan selang $(1 - \alpha)100\%$ hanya dengan uji dua sisi pada taraf $\alpha$.** Uji satu sisi pada $\alpha = 0{,}05$ memakai batas $t_{0{,}05}$ yang lebih rendah daripada batas dua sisi $t_{0{,}025}$, sehingga statistik uji bisa melewati batas satu sisi ($2{,}1461 > 1{,}8331$) tanpa melewati batas dua sisi ($2{,}1461 < 2{,}2622$).
+**Selang $(1 - \alpha)100\%$ hanya berpasangan dengan uji dua sisi $\alpha$.** Batas satu sisi $t_{0{,}05}$ lebih rendah dari $t_{0{,}025}$, jadi $2{,}1461 > 1{,}8331$ tetapi $2{,}1461 < 2{,}2622$.
 
 </Benar>
-
 <Salah>
 
-**Memakai batas kritis $Z$ ($1{,}645$ atau $1{,}96$) untuk sampel berpasangan kecil** karena merasa selisihnya "sudah seperti satu sampel besar", atau menghitung $n$ sebagai $2n$ pengukuran.
+**Memakai batas $Z$ ($1{,}645$/$1{,}96$) untuk pasangan kecil**, atau menghitung $n$ sebagai $2n$ pengukuran.
 
 </Salah>
 <Benar>
 
-**Gunakan distribusi $t$ dengan $\text{db} = n - 1$ selama $\sigma_D$ ditaksir oleh $S_D$.** Ekor distribusi $t$ lebih tebal daripada Normal baku untuk memperhitungkan ketidakpastian penaksiran $S_D$, dan $n$ selalu berarti banyaknya pasangan.
+**Pakai $t$ ber-$\text{db} = n - 1$ selama $\sigma_D$ ditaksir $S_D$** — ekornya lebih tebal untuk ketidakpastian taksiran itu, dan $n$ selalu banyaknya pasangan.
 
 </Benar>
-
 <Salah>
 
-**Memeriksa normalitas kolom Sebelum dan kolom Sesudah secara terpisah, lalu panik karena salah satu kolom terlihat miring.** Asumsi uji $t$ berpasangan tidak menuntut kedua kolom pengukuran itu normal satu per satu.
+**Memeriksa normalitas kolom Sebelum dan Sesudah terpisah**, lalu panik karena satu kolom miring.
 
 </Salah>
 <Benar>
 
-**Yang harus menyebar mendekati normal adalah kolom selisih $D$.** Uji $t$ berpasangan pada dasarnya adalah uji $t$ satu sampel yang diterapkan pada $n$ nilai $D_i$, jadi periksa sebaran $D$ (misalnya lewat plot Q–Q selisih), bukan sebaran tiap kolom pengukuran. Kolom Sebelum yang miring tidak masalah selama selisihnya berperilaku wajar.
+**Yang harus mendekati normal adalah kolom $D$** (uji ini uji satu sampel pada $n$ nilai $D_i$; cek mis. plot Q–Q selisih). Kolom Sebelum yang miring tidak masalah selama selisihnya wajar.
 
 </Benar>
 
 </KesalahanUmum>
 
-<TabelGeser judul="Jebakan klasik data berpasangan">
-
-| Jebakan Klasik | Mengapa Keliru | Cara Aman |
-| :--- | :--- | :--- |
-| Memakai uji dua sampel independen untuk sebelum–sesudah | Dua kolom berisi unit yang sama, jadi kedua kolom tidak saling bebas dan keragaman antarunit mengaburkan selisih | Bentuk satu kolom $D$ per pasangan, lalu uji kolom tersebut sebagai satu sampel dengan $\text{db} = n - 1$ |
-| Menghitung $S_D$ dari $S_1$ dan $S_2$ secara terpisah | Simpangan baku selisih bergantung pada kaitan kedua pengukuran dalam pasangan yang sama | Hitung $S_D$ langsung dari kolom $D$ dengan pembagi $n - 1$, lalu $\text{SE} = S_D/\sqrt{n}$ |
-| Membalik arah $D$ tanpa membalik hipotesis | Tanda $\bar{D}$ dan $t_{\text{hit}}$ ikut berbalik, sehingga ekor uji menjadi terbalik | Tulis arah $D$ di baris pertama dan terjemahkan kata kunci soal mengikuti arah tersebut |
-| Menyamakan selang $95\%$ dua sisi dengan uji satu sisi $\alpha = 0{,}05$ | Selang dua sisi memakai $t_{0{,}025;\,n-1}$, sedangkan uji satu sisi memakai $t_{0{,}05;\,n-1}$ yang lebih kecil | Pasangkan selang $(1 - \alpha)100\%$ hanya dengan uji dua sisi pada taraf $\alpha$ |
-| Memakai batas $Z$ atau menghitung $n$ sebagai $2n$ pengukuran | $\sigma_D$ ditaksir oleh $S_D$ dan unit bebasnya adalah pasangan, bukan pengukuran lepas | Pakai distribusi $t$ dengan $\text{db} = n - 1$ dan $n$ sama dengan banyaknya pasangan |
-| Memeriksa normalitas kolom Sebelum dan Sesudah satu per satu | Uji berpasangan diterapkan pada selisih, bukan pada tiap kolom pengukuran secara terpisah | Periksa sebaran kolom $D$, terutama saat $n$ kecil |
-
-</TabelGeser>
-
 ## Ringkasan
 
 <Ringkasan>
 
-- **Ide inti:** Tiap pasangan menyumbang satu selisih, sehingga dua pengukuran berubah menjadi satu sampel berisi $n$ nilai $D$. Setelah itu prosedurnya persis uji $t$ satu rataan dari Bab 9 yang diterapkan pada kolom selisih.
-- **Syarat utama:** Dua pengukuran berasal dari **pasangan yang sama** (sebelum–sesudah, dua alat di lokasi yang sama, atau unit yang dipasangkan), pasangan-pasangan saling bebas, dan kolom selisih $D$ menyebar mendekati normal.
-- **Satu kolom selisih:** Tetapkan arah $D_i = X_{1i} - X_{2i}$ secara tertulis, lalu hitung $\bar{D} = \sum D_i/n$, $S_D = \sqrt{\sum (D_i - \bar{D})^2/(n - 1)}$, dan $\text{SE} = S_D/\sqrt{n}$ dengan $n$ = banyaknya pasangan.
-- **Statistik uji:** $t_{\text{hit}} = (\bar{D} - (\mu_D)_0)/(S_D/\sqrt{n})$ dengan $\text{db} = n - 1$ bila $\sigma_D$ tidak diketahui; ganti $S_D$ dengan $\sigma_D$ dan gunakan $Z_{\text{hit}}$ hanya bila $\sigma_D$ benar-benar diketahui.
-- **Selang kepercayaan:** $\bar{D} \pm t_{\alpha/2;\,n-1} \times S_D/\sqrt{n}$. Angka patokan $H_0$ di luar selang $(1 - \alpha)100\%$ setara dengan menolak $H_0$ **dua sisi** pada taraf $\alpha$, dan tidak otomatis berlaku untuk uji satu sisi.
-- **Jebakan ujian:** (1) Memperlakukan data berpasangan sebagai dua sampel independen dengan $\text{db} = n_1 + n_2 - 2$. (2) Menghitung $S_D$ dari simpangan baku kedua kolom secara terpisah — $S_D$ selalu dihitung dari kolom $D$ saja. (3) Membalik arah selisih di tengah jalan tanpa membalik hipotesis satu sisinya.
+- **Ide inti:** tiap pasangan menyumbang satu selisih, dua pengukuran menjadi satu sampel $n$ nilai $D$ — prosedurnya uji $t$ satu rataan Bab 9 pada kolom selisih, dan keragaman antarsubjek hilang di dalam $D_i = X_i - Y_i$.
+- **Syarat:** pasangan yang sama (sebelum–sesudah, dua alat di lokasi sama, unit dipasangkan), pasangan saling bebas, kolom $D$ mendekati normal.
+- **Satu kolom selisih:** arah $D_i = X_{1i} - X_{2i}$ tertulis, $\bar{D} = \sum D_i/n$, $S_D = \sqrt{\sum (D_i - \bar{D})^2/(n - 1)}$, $\text{SE} = S_D/\sqrt{n}$, $n$ = banyaknya pasangan.
+- **Statistik uji:** $t_{\text{hit}} = (\bar{D} - (\mu_D)_0)/(S_D/\sqrt{n})$, $\text{db} = n - 1$; $Z_{\text{hit}}$ dengan $\sigma_D$ hanya bila $\sigma_D$ benar-benar diketahui.
+- **Selang:** $\bar{D} \pm t_{\alpha/2;\,n-1} \times S_D/\sqrt{n}$; patokan di luar selang $(1 - \alpha)100\%$ setara menolak $H_0$ **dua sisi** taraf $\alpha$, tidak otomatis untuk satu sisi.
+- **Jebakan:** (1) memperlakukan sebagai independen ($\text{db} = n_1 + n_2 - 2$); (2) $S_D$ dari dua kolom terpisah; (3) membalik arah $D$ tanpa membalik hipotesis satu sisi.
 
 </Ringkasan>
 
@@ -655,57 +485,52 @@ Jadi selang kepercayaan $95\%$ bagi $\mu_D$ adalah $(-0{,}0838;\; 3{,}1838)$, ya
 <Latihan bab="10-uji-dua-sampel" subbab="data-berpasangan" />
 
 <Contoh judul="Bagian I · Kenapa data berpasangan tidak boleh dianalisis sebagai dua sampel independen" tingkat="ujian" id="ex-msp-10-03-005" hitungan="false">
-<Langkah judul="Diketahui dan ditanya">
+**Jawab.**
 
-**Diketahui.** Sepuluh pasien yang sama diukur tekanan darahnya sebelum dan sesudah terapi. Seorang mahasiswa mengusulkan jalan pintas: perlakukan sepuluh angka "sebelum" sebagai Sampel 1 dan sepuluh angka "sesudah" sebagai Sampel 2, lalu jalankan uji $t$ dua rataan independen dari Subbab 10.2.
+<Langkah judul="Langkah 1 · Diketahui dan asumsi selisih D">
 
-**Ditanya.** Jelaskan (a) kenapa usulan itu salah secara desain, dan (b) apa yang hilang dari analisis bila pasangan-pasangan itu dipecah.
-
-</Langkah>
-<Langkah judul="Ide/Strategi Pengerjaan">
-
-**Ide Cepat.** Bagian (a) dijawab dari syarat kebebasan antar-kelompok (pasien sama berarti bukan sampel independen). Bagian (b) dijawab dari kekuatan desain berpasangan yang membuang keragaman antarorang sehingga galat baku $S_D/\sqrt{n}$ jauh lebih kecil.
+**Diketahui:** $10$ pasien yang sama diukur tekanan darahnya sebelum dan sesudah terapi; mahasiswa mengusulkan $10$ angka "sebelum" sebagai Sampel 1 dan $10$ "sesudah" sebagai Sampel 2 untuk uji $t$ independen 10.2. **Ditanya:** (a) kenapa salah secara desain, (b) apa yang hilang bila pasangan dipecah? Asumsi yang benar: unit bebasnya pasangan, selisih $D$ per pasien yang dianalisis.
 
 </Langkah>
-<Langkah judul="Jawab · Pasangan adalah unit analisisnya, bukan dua kelompok lepas">
+<Langkah judul="Langkah 2 · Hipotesis μ_D dan derajat bebas n − 1">
 
-**Langkah 1 — Jawaban bagian (a).** Uji $t$ dua rataan independen mensyaratkan setiap observasi di Sampel 1 bebas dari Sampel 2. Pada pengukuran sebelum–sesudah pasien yang sama, asumsi itu runtuh karena keduanya berasal dari tubuh yang sama, dan memaksakan rumus independen membuat derajat bebas keliru ($18$ melawan $n - 1 = 9$).
+**Ide Cepat:** (a) dijawab syarat kebebasan antarkelompok, (b) dari hilangnya keragaman antarorang di selisih. Yang diuji seharusnya $\mu_D$ (rata-rata selisih per pasien) dengan $\text{db} = n - 1 = 9$, bukan dua rataan kelompok lepas ber-$\text{db} = 18$.
 
-**Langkah 2 — Jawaban bagian (b).** Pasien yang awalnya bertekanan darah tinggi cenderung tetap tinggi sesudah terapi, sehingga keragaman **antarorang** ikut masuk mengaburkan sinyal pada analisis independen. Dengan membentuk selisih $D$ per pasien, setiap orang menjadi kontrol bagi dirinya sendiri sehingga $S_D/\sqrt{n}$ menyusut.
+</Langkah>
+<Langkah judul="Langkah 3 · Hitung Dbar, S_D, SE, dan t bertahap">
 
-**Cek Cepat / Jebakan.** Membagi $20$ pengukuran menjadi dua kolom lepas membuat $n$ terlihat ganda padahal jumlah unit bebasnya tetap $10$ pasangan.
+Tidak ada angka mentah di soal konsep ini; yang dibandingkan adalah struktur galat bakunya. Analisis benar: $\bar{D}$ dan $S_D$ dari $10$ selisih, $\text{SE} = S_D/\sqrt{10}$, $t_{\text{hit}} = \bar{D}/\text{SE}$. Analisis usulan mahasiswa memasukkan keragaman **antarorang** ke SE independen, sehingga SE membengkak dan sinyal terapi teredam.
+
+</Langkah>
+<Langkah judul="Langkah 4 · Keputusan dan interpretasi">
+
+**(a)** Uji independen mensyaratkan Sampel 1 bebas dari Sampel 2; sebelum–sesudah pasien yang sama berasal dari tubuh yang sama, jadi asumsi runtuh dan $\text{db}$ keliru ($18$ vs. $9$). **(b)** Pasien bertekanan awal tinggi cenderung tetap tinggi sesudah terapi; selisih $D$ menjadikan tiap orang kontrol bagi dirinya, $S_D/\sqrt{n}$ menyusut, dan uji jauh lebih peka.
+
+**Cek Cepat / Jebakan:** $20$ pengukuran bukan $20$ unit bebas — unit bebasnya tetap $10$ pasangan.
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Bagian II · Studi kasus kalibrasi mesin pengisi: uji t berpasangan dua sisi" tingkat="ujian" id="ex-msp-10-03-006" hasil="2.4000">
-<Langkah judul="Diketahui dan ditanya">
+**Jawab.**
 
-**Diketahui.** Sebuah pabrik minuman mengkalibrasi ulang mesin pengisinya, lalu menimbang 16 botol yang sama sebelum dan sesudah kalibrasi. Arah selisih ditetapkan $D = \text{Sesudah} - \text{Sebelum}$ (gram).
+<Langkah judul="Langkah 1 · Diketahui dan asumsi selisih D">
 
-Dari 16 pasangan diperoleh rata-rata selisih $\bar{D} = 1{,}2$ gram dan simpangan baku selisih $S_D = 2{,}0$ gram. Taraf nyata $\alpha = 0{,}05$.
-
-**Ditanya.** Uji apakah kalibrasi mengubah rata-rata isi botol, lalu bangun selang kepercayaan 95% bagi $\mu_D$ dan simpulkan dalam konteks produksi.
+**Diketahui:** $16$ botol yang sama ditimbang sebelum dan sesudah kalibrasi ulang mesin pengisi, $D = \text{Sesudah} - \text{Sebelum}$ (gram), diperoleh $\bar{D} = 1{,}2$ gram dan $S_D = 2{,}0$ gram, $\alpha = 0{,}05$. Asumsi: pasangan botol saling bebas, selisih mendekati normal, $\sigma_D$ tidak diketahui. **Ditanya:** apakah kalibrasi mengubah rata-rata isi, plus SK $95\%$ bagi $\mu_D$ dan kesimpulan produksi.
 
 </Langkah>
-<Langkah judul="Ide/Strategi Pengerjaan">
+<Langkah judul="Langkah 2 · Hipotesis μ_D dan derajat bebas n − 1">
 
-**Ide Cepat.** Lingkari **$16$ botol yang sama sebelum dan sesudah kalibrasi** serta kata **"mengubah"**. Desainnya adalah **uji $t$ berpasangan dua sisi** dengan $\text{db} = 16 - 1 = 15$, $\text{SE} = 2{,}0/\sqrt{16} = 0{,}5$, dan batas kritis $\pm 2{,}1314$.
+**Ide Cepat:** "$16$ botol yang sama" + "mengubah" = **uji $t$ berpasangan dua sisi**:
+
+$$H_0: \mu_D = 0 \qquad \text{vs.} \qquad H_1: \mu_D \neq 0, \qquad \text{db} = 16 - 1 = 15.$$
+
+Penolakan $0{,}025$ tiap ekor: tolak $H_0$ bila $\vert t_{\text{hit}}\vert > t_{0{,}025;\,15} = 2{,}1314$.
 
 </Langkah>
-<Langkah judul="Jawab · Tujuh langkah: dari hipotesis sampai keputusan produksi">
+<Langkah judul="Langkah 3 · Hitung Dbar, S_D, SE, dan t bertahap">
 
-**Langkah 1 — Hipotesis.** Pertanyaan "apakah kalibrasi mengubah isi" tanpa menyebut arah menentukan uji dua sisi terhadap rata-rata selisih: $H_0: \mu_D = 0$ melawan $H_1: \mu_D \neq 0$.
-
-**Langkah 2 — Taraf nyata.** Dipakai $\alpha = 0{,}05$, artinya tim produksi bersedia menanggung risiko $5\%$ salah menyimpulkan kalibrasi berpengaruh padahal rata-rata isi sebenarnya tidak berubah.
-
-**Langkah 3 — Statistik uji dan alasan memilih uji t berpasangan.** Ke-16 botol adalah botol yang sama yang ditimbang sebelum dan sesudah kalibrasi, jadi desainnya berpasangan — bukan dua sampel independen seperti pada Subbab 10.2. Yang diuji adalah rata-rata selisih $\mu_D$ dari satu kolom $D$, dan karena $\sigma_D$ tidak diketahui (ditaksir oleh $S_D = 2{,}0$ gram), statistik ujinya $t$ berpasangan:
-
-$$t_{\text{hit}} = \frac{\bar{D} - (\mu_D)_0}{S_D/\sqrt{n}}, \qquad \text{db} = n - 1.$$
-
-**Langkah 4 — Daerah kritis dan derajat bebas.** Dengan $n = 16$ pasangan, derajat bebasnya $\text{db} = 16 - 1 = 15$. Untuk uji dua sisi pada $\alpha = 0{,}05$, luas penolakan $0{,}025$ ditaruh di tiap ekor kurva $t$, dan tabel $t$ memberi batas $\pm t_{0{,}025;\,15} = \pm 2{,}1314$: tolak $H_0$ bila $|t_{\text{hit}}| > 2{,}1314$.
-
-**Langkah 5 — Hitung statistik uji dengan substitusi lengkap.**
+$\bar{D} = 1{,}2$ dan $S_D = 2{,}0$ sudah diberikan dari kolom selisih, jadi tinggal:
 
 $$
 \begin{aligned}
@@ -714,11 +539,14 @@ t_{\text{hit}} &= \frac{\bar{D} - 0}{\text{SE}} = \frac{1{,}2 - 0}{0{,}5} = \box
 \end{aligned}
 $$
 
-**Langkah 6 — Keputusan dan *p-value*.** Karena $|t_{\text{hit}}| = 2{,}4000 > 2{,}1314$, statistik uji jatuh di daerah penolakan: **tolak $H_0$**. Cek lewat tabel $t$ pada $\text{db} = 15$: nilai $2{,}40$ terletak di antara $t_{0{,}025} = 2{,}1314$ dan $t_{0{,}01} = 2{,}6025$, sehingga *p-value* dua sisi berada di antara $0{,}02$ dan $0{,}05$ (nilai tepatnya $\approx 0{,}0298 < 0{,}05$) — konsisten dengan keputusan dari batas kritis.
+Cek tabel $t$ ($\text{db} = 15$): $2{,}40$ di antara $t_{0{,}025} = 2{,}1314$ dan $t_{0{,}01} = 2{,}6025$, jadi *p-value* dua sisi antara $0{,}02$ dan $0{,}05$ (tepatnya $\approx 0{,}0298$).
 
-**Langkah 7 — Kesimpulan dan selang kepercayaan.** Selang kepercayaan $95\%$ bagi $\mu_D$ adalah $1{,}2 \pm 2{,}1314 \times 0{,}5 = [0{,}1343;\; 2{,}2657]$ gram; angka $0$ berada di luar selang, konsisten menolak $H_0$. Pada taraf nyata $5\%$, data memberi bukti bahwa kalibrasi mengubah rata-rata isi botol dengan kenaikan rata-rata sekitar $1{,}2$ gram, sehingga tim produksi perlu memeriksa apakah kenaikan ini melampaui target pengisian.
+</Langkah>
+<Langkah judul="Langkah 4 · Keputusan dan interpretasi">
 
-**Cek Cepat / Jebakan.** Karena $t_{\text{hit}} = 2{,}4000 > 2{,}1314$ dan selang $95\%$ seluruhnya positif, uji dan selang kompak sepakat menolak $H_0$. Jebakan: jangan lupa membagi $S_D = 2{,}0$ dengan $\sqrt{16} = 4$ (bukan langsung membagi $1{,}2$ dengan $2{,}0$).
+Karena $\vert t_{\text{hit}}\vert = 2{,}4000 > 2{,}1314$ (*p-value* $\approx 0{,}0298 < 0{,}05$): **tolak $H_0$**. SK $95\%$: $1{,}2 \pm 2{,}1314 \times 0{,}5 = [0{,}1343;\; 2{,}2657]$ gram, $0$ di luar selang — konsisten.
+
+**Kesimpulan:** pada taraf $5\%$, kalibrasi mengubah rata-rata isi botol, naik rata-rata sekitar $1{,}2$ gram; tim produksi perlu memeriksa apakah kenaikan ini melampaui target pengisian. **Jebakan:** jangan lupa membagi $S_D = 2{,}0$ dengan $\sqrt{16} = 4$ (bukan $1{,}2$ langsung dibagi $2{,}0$).
 
 </Langkah>
 </Contoh>

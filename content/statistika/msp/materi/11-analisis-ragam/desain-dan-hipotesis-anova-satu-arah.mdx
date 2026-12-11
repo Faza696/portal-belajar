@@ -17,113 +17,72 @@ estimasi_menit: 40
 
 <TujuanBelajar>
 
-Setelah mempelajari halaman ini, kamu dapat menguasai empat keterampilan penting untuk ujian:
-
-- Menjelaskan **desain percobaan satu faktor**: faktor, taraf (kelompok), unit percobaan, perlakuan, dan desain acak lengkap, lalu menerjemahkannya menjadi hipotesis $H_0: \mu_1 = \mu_2 = \dots = \mu_c$ melawan $H_1$: tidak semua rataan populasi sama.
-- Menjelaskan **kenapa uji $t$ berpasangan tidak boleh diulang-ulang** untuk tiga kelompok atau lebih: peluang galat keluarga membengkak menjadi $1 - (1 - \alpha)^m$ untuk $m$ pasangan.
-- Menentukan **derajat bebas** ANOVA satu arah dari desainnya: antar kelompok $c - 1$, dalam kelompok $n_T - c$, dan total $n_T - 1$, termasuk untuk ukuran kelompok yang tidak sama.
-- Membaca **keputusan uji $F$ menyeluruh** dari $F_{\text{hit}}$ dan $F_U$ yang diberikan, lalu menulis kesimpulan bisnis yang tepat: menolak $H_0$ hanya berarti paling sedikit satu rataan berbeda, bukan semua berbeda dan bukan pasangan tertentu yang berbeda.
+- Menjelaskan **desain satu faktor**: faktor, taraf (kelompok), unit percobaan, perlakuan, dan desain acak lengkap, lalu menulis $H_0: \mu_1 = \mu_2 = \dots = \mu_c$ melawan $H_1$: tidak semua rataan populasi sama.
+- Menjelaskan kenapa **uji $t$ berpasangan tidak boleh diulang-ulang**: peluang galat keluarga membengkak menjadi $1 - (1 - \alpha)^m$ untuk $m$ pasangan.
+- Menentukan **derajat bebas** antar $c - 1$, dalam $n_T - c$, dan total $n_T - 1$, termasuk ukuran kelompok tak sama.
+- Membaca keputusan uji $F$ menyeluruh: menolak $H_0$ hanya berarti paling sedikit satu rataan berbeda, bukan semua berbeda dan bukan pasangan tertentu.
 
 </TujuanBelajar>
 
 ## Prasyarat
 
-Pastikan kamu sudah lancar memakai [Uji kesamaan ragam (uji F dua ragam)](../10-uji-dua-sampel/uji-kesamaan-ragam), karena Bab 11 memakai distribusi $F$ yang sama dengan peran baru: rasio kuadrat tengah antar kelompok terhadap kuadrat tengah dalam kelompok.
-
-Kamu juga perlu mengingat [Uji t dua rataan (ragam tidak diketahui)](../10-uji-dua-sampel/dua-rataan-ragam-tidak-diketahui), karena ANOVA satu arah menjawab kasus tiga kelompok atau lebih. Kerangka 7 langkah pengujian dari Bab 9 tetap dipakai apa adanya di sini.
+Kamu perlu [Uji kesamaan ragam (uji F dua ragam)](../10-uji-dua-sampel/uji-kesamaan-ragam), karena Bab 11 memakai distribusi $F$ dengan peran baru: rasio kuadrat tengah antar kelompok terhadap kuadrat tengah dalam kelompok. Kamu juga perlu [Uji t dua rataan (ragam tidak diketahui)](../10-uji-dua-sampel/dua-rataan-ragam-tidak-diketahui) sebagai pembanding kasus dua kelompok.
 
 <Catatan judul="Peta bab">
 
-**Tag posisi bab: Fokus Utama UAS** — ANOVA membuka keluarga uji untuk tiga kelompok atau lebih; subbab ini menyiapkan desain dan hipotesisnya, lalu subbab berikutnya (11.2) mengerjakan dekomposisi jumlah kuadrat dan uji $F$-nya sampai tuntas.
+**Fokus Utama UAS** — subbab ini menyiapkan desain, hipotesis, dan derajat bebas; dekomposisi jumlah kuadrat dan uji $F$ dikerjakan tuntas di Subbab 11.2.
 
 </Catatan>
 
 ## Gambaran dan intuisi
 
-Di UAS, topik ini muncul dalam bentuk soal cerita seperti membandingkan rata-rata jarak tempuh 4–5 merek ban, skor 3 metode pelatihan karyawan, atau hasil uji 3 club golf — baik meminta desain dan hipotesis maupun alasan kenapa uji $t$ tidak boleh diulang-ulang. Kata kunci yang harus langsung kamu lingkari adalah **"tiga kelompok atau lebih"**, **"satu faktor"**, **"ditetapkan secara acak"**, **"apakah ada perbedaan rata-rata"**, serta jebakan **"uji t berulang"** dan **"peluang galat keluarga"**.
+Soal UAS biasanya berbunyi membandingkan rata-rata 4–5 merek ban, 3 metode pelatihan, atau 3 club golf. Lingkari kata kunci **"tiga kelompok atau lebih"**, **"satu faktor"**, **"ditetapkan secara acak"**, dan jebakan **"uji t berulang"**.
 
-Bayangkan sebuah mesin penguji otomatis memukul bola golf dengan tiga jenis club yang berbeda. Setiap club dipukul lima kali dan jaraknya dicatat: Club 1 cenderung jauh, Club 3 cenderung pendek, dan Club 2 berada di tengah.
+Bayangkan mesin penguji memukul bola dengan tiga club, masing-masing lima kali: Club 1 cenderung jauh, Club 3 pendek, Club 2 di tengah. Apakah rataan populasinya sungguh berbeda, atau selisih sampel masih wajar akibat goyangan pukulan?
 
-Pertanyaannya sekarang: apakah ketiga club itu memang menghasilkan jarak rata-rata yang berbeda, atau selisih rata-rata sampelnya masih bisa dijelaskan oleh goyangan pukulan yang wajar? Dua kemungkinan itu harus dipisahkan dengan uji yang tepat.
+Godaan pertama adalah tiga uji $t$ berpasangan, padahal tiap uji membawa peluang salah menolak sebesar $\alpha$. Pada $\alpha = 0{,}05$, peluang paling sedikit satu keliru menolak menjadi $1 - (0{,}95)^3 \approx 0{,}1426$ untuk 3 pasangan dan $1 - (0{,}95)^6 \approx 0{,}2649$ untuk 6 pasangan (empat kelompok), dengan anggapan uji-uji bebas.
 
-Di Bab 10 kamu membandingkan **dua** rataan dengan uji $t$. Godaan pertama untuk tiga kelompok adalah mengulang uji $t$ berpasangan: Club 1 vs Club 2, Club 1 vs Club 3, lalu Club 2 vs Club 3. Masalahnya, setiap uji memberi peluang salah menolak $H_0$ sebesar $\alpha$.
+**Intuisi antar vs dalam:** ragam **antar** kelompok mengukur seberapa jauh rataan kelompok menyebar dari grand mean, jadi memuat sinyal perbedaan perlakuan. Ragam **di dalam** kelompok mengukur goyangan unit sejenis yang menerima perlakuan sama, jadi murni derau. ANOVA membandingkan keduanya dalam satu uji: sinyal besar melawan derau kecil berarti perbedaan sulit dijelaskan kebetulan.
 
-Dengan tiga uji pada $\alpha = 0{,}05$, peluang paling sedikit satu uji keliru menolak membengkak menjadi $1 - (0{,}95)^3 \approx 0{,}1426$ (dengan anggapan uji-ujinya bebas), jauh di atas $0{,}05$ yang dijanjikan. Untuk empat kelompok ada enam pasangan dan peluangnya naik lagi menjadi $1 - (0{,}95)^6 \approx 0{,}2649$.
+<BahasaGampang judul="Tiga cabang kedai kopi: satu inspeksi menyeluruh">
 
-Semakin banyak kelompok, semakin besar peluang kamu "menemukan perbedaan" yang sebenarnya hanya kebetulan. ANOVA menyelesaikan masalah itu dengan **satu uji sekaligus** memakai rasio variasi **antar** kelompok (*sinyal*) terhadap variasi **di dalam** kelompok (*derau*).
+Mengulang uji $t$ untuk tiap pasang cabang seperti memancing alarm palsu berkali-kali: 3 pasangan pada batas salah $5\%$ memberi peluang minimal satu alarm palsu $14{,}26\%$. ANOVA menggantinya dengan **satu inspeksi menyeluruh** yang menjaga risiko salah tetap $5\%$.
 
-<BahasaGampang judul="Tiga cabang kedai kopi: satu inspeksi menyeluruh vs lempar dadu tiga kali">
-
-Bayangkan kamu mengelola 3 cabang kedai kopi dan ingin tahu apakah omzet hariannya berbeda. Mengulang uji $t$ untuk tiap pasang cabang itu seperti memancing alarm palsu berkali-kali: dengan 3 pasangan pada batas salah $5\%$, peluang kena minimal satu alarm palsu langsung melonjak ke $14{,}26\%$!
-
-ANOVA mengganti tiga pemeriksaan terpisah itu dengan **satu inspeksi menyeluruh** yang menjaga risiko salah tetap $5\%$. Caranya seperti membandingkan gap omzet **antar-cabang** (sinyal) melawan naik-turunnya omzet harian **di dalam tiap cabang** (derau).
-
-Kalau omzet harian di dalam tiap cabang stabil tetapi rata-rata antar-cabangnya berjauhan, sinyalnya menang dan kamu yakin ada perbedaan. Sebaliknya, kalau omzet harian tiap cabang sudah liar, perbedaan antar-cabang masih bisa sekadar kebetulan, dan ANOVA tetap jujur tidak menunjuk pasangan mana yang unggul sebelum ada uji lanjut.
+Caranya membandingkan gap omzet **antar-cabang** (sinyal) melawan naik-turun omzet harian **di dalam tiap cabang** (derau). Cabang stabil di dalam tetapi berjauhan antar-rataan berarti sinyal menang; omzet harian yang liar membuat perbedaan antar-cabang masih bisa sekadar kebetulan.
 
 </BahasaGampang>
-
-<AlurVisual
-  judul="Alur Cepat Menyiapkan ANOVA Satu Arah"
-  langkah={[
-    { label: "1. Cek Desain", judul: "Satu Faktor, c Kelompok", ringkas: "Satu faktor dengan c taraf membentuk c kelompok independen. Tulis H0: semua rataan populasi sama; H1: tidak semua sama.", warna: "sky" },
-    { label: "2. Hitung Derajat Bebas", judul: "c − 1, nT − c, nT − 1", ringkas: "Derajat bebas antar kelompok, dalam kelompok, dan total ditentukan murni oleh desain: banyak kelompok dan total observasi.", warna: "teal" },
-    { label: "3. Satu Uji Menyeluruh", judul: "F Ekor Kanan di 11.2", ringkas: "Dekomposisi jumlah kuadrat dan statistik F = MSA/MSW dikerjakan di subbab berikutnya; di sini kamu menyiapkan hipotesis dan batas kritisnya.", warna: "emerald" },
-  ]}
-/>
 
 ## Definisi formal
 
 <Definisi judul="Faktor, taraf, unit percobaan, dan desain acak lengkap">
 
-Merujuk pada *Chapter 11.pdf* hlm. 4–6, percobaan pada ANOVA satu arah disusun sebagai berikut.
+Peneliti mengendalikan **satu faktor** (peubah bebas), misalnya jenis club golf, yang memiliki dua atau lebih **taraf** (*level*); tiap taraf membentuk satu **kelompok**. **Unit percobaan** adalah subjek/benda penerima satu taraf, **perlakuan** adalah taraf yang diberikan, dan peubah yang diukur hasilnya (misalnya jarak pukulan) adalah peubah tak bebas.
 
-Peneliti mengendalikan **satu faktor** (peubah bebas) yang sedang diselidiki, misalnya jenis club golf. Faktor itu memiliki dua atau lebih **taraf** (*level*), dan setiap taraf membentuk satu **kelompok**.
+Desainnya adalah **desain acak lengkap** (*completely randomized design*): unit yang homogen ditetapkan secara acak ke taraf-taraf satu faktor. Contoh sejenis: kecelakaan pada shift 1, 2, 3 dan jarak tempuh lima merek ban.
 
-Taraf dapat bersifat kategorik (Club 1, Club 2, Club 3) maupun numerik. **Unit percobaan** adalah subjek atau benda yang menerima satu taraf, misalnya satu pukulan percobaan, dan **perlakuan** adalah taraf yang diberikan kepada unit tersebut.
-
-Peubah yang diamati hasilnya, misalnya jarak pukulan, adalah peubah tak bebas. Kelompok-kelompok itu dipandang sebagai populasi yang rataannya ingin dibandingkan, dan rencana pengumpulan datanya disebut **desain percobaan**.
-
-Desain yang dianalisis dengan ANOVA satu arah adalah **desain acak lengkap** (*completely randomized design*). Unit percobaan yang homogen ditetapkan secara acak ke taraf-taraf dari satu faktor yang memiliki dua atau lebih taraf.
-
-Contoh lain dari sumber: angka kecelakaan pada shift 1, 2, dan 3, serta jarak tempuh dari lima merek ban. Keduanya membandingkan rataan beberapa kelompok sekaligus dari satu faktor, persis wilayah ANOVA satu arah.
-
-Misalkan faktor memiliki $c$ taraf sehingga terbentuk $c$ kelompok. Kelompok ke-$j$ memiliki rataan populasi $\mu_j$, ukuran sampel $n_j$, dan rataan sampel $\bar{x}_j$, dengan total observasi $n_T = n_1 + n_2 + \dots + n_c$ dan **grand mean** $\bar{x}$.
-
-Hipotesis ANOVA satu arah adalah:
+Misalkan ada $c$ kelompok; kelompok ke-$j$ berukuran $n_j$, berataan sampel $\bar{x}_j$, dan berataan populasi $\mu_j$, dengan $n_T = n_1 + \dots + n_c$ dan grand mean $\bar{x}$. Hipotesisnya:
 
 $$H_0: \mu_1 = \mu_2 = \dots = \mu_c \qquad \text{vs.} \qquad H_1: \text{tidak semua } \mu_j \text{ sama}.$$
 
-$H_0$ berarti tidak ada pengaruh perlakuan karena semua rataan populasi sama. $H_1$ berarti paling sedikit satu rataan populasi berbeda dari yang lain — **bukan** berarti semua rataan saling berbeda.
+$H_0$ berarti tidak ada pengaruh perlakuan, sedangkan $H_1$ berarti **paling sedikit satu** rataan berbeda — bukan semua saling berbeda. Untuk tiga kelompok, $\mu_1 = \mu_2 \neq \mu_3$ sudah cukup membuat $H_0$ salah.
 
-Untuk tiga kelompok, keadaan $\mu_1 = \mu_2 \neq \mu_3$ sudah cukup untuk membuat $H_0$ salah, sama sahnya dengan $\mu_1 \neq \mu_2 \neq \mu_3$. Jadi satu rataan yang menyendiri pun sudah berarti ada perbedaan di suatu tempat.
-
-Asumsi klasik yang dipakai (*Chapter 11.pdf* hlm. 6):
-
-- Setiap populasi berdistribusi **normal**.
-- Populasi-populasi memiliki **ragam yang sama**.
-- Sampel diambil secara **acak dan saling bebas**.
-
-Pemeriksaan asumsi secara formal dan perbandingan lanjut antar pasangan kelompok dibahas pada Subbab 11.3, bila uji $F$ menolak $H_0$.
+Asumsi klasiknya: tiap populasi **normal**, ragam populasi **sama**, dan sampel **acak serta saling bebas**. Pemeriksaan asumsi dan perbandingan lanjut antar pasangan dibahas di Subbab 11.3 bila uji $F$ menolak $H_0$.
 
 </Definisi>
 
-<KamusSimbol judul="Simbol-simbol desain pada ANOVA satu arah">
+<KamusSimbol judul="Simbol desain ANOVA satu arah">
 
 <TabelGeser judul="Daftar simbol desain ANOVA satu arah">
 
-| Simbol | Arti dalam bahasa biasa | Contoh angka pada tiga club |
+| Simbol | Arti | Contoh tiga club |
 | --- | --- | --- |
 | $c$ | Banyak kelompok (taraf faktor) | $3$ club |
-| $n_j$ | Ukuran sampel kelompok ke-$j$ | $5$ pukulan per club |
-| $n_T$ | Total seluruh observasi | $15$ pukulan |
+| $n_j$; $n_T$ | Ukuran kelompok ke-$j$; total observasi | $5$ per club; $15$ |
 | $X_{ij}$ | Observasi ke-$i$ pada kelompok ke-$j$ | $X_{11} = 254$ |
-| $\bar{x}_j$ | Rataan sampel kelompok ke-$j$ | $249{,}2$; $226{,}0$; $205{,}8$ |
-| $\bar{x}$ | Grand mean, rataan semua data | $227{,}0$ |
+| $\bar{x}_j$; $\bar{x}$ | Rataan sampel kelompok ke-$j$; grand mean | $249{,}2$; $226{,}0$; $205{,}8$; grand mean $227{,}0$ |
 | $\mu_j$ | Rataan populasi kelompok ke-$j$ (parameter) | Rataan jarak sebenarnya tiap club |
 | $m = c(c-1)/2$ | Banyak pasangan kelompok | $3$ pasangan |
-| $\text{db}_{\text{antar}} = c - 1$ | Derajat bebas antar kelompok | $2$ |
-| $\text{db}_{\text{dalam}} = n_T - c$ | Derajat bebas dalam kelompok | $12$ |
-| $\text{db}_{\text{total}} = n_T - 1$ | Derajat bebas total | $14$ |
+| $\text{db}_{\text{antar}} = c - 1$; $\text{db}_{\text{dalam}} = n_T - c$; $\text{db}_{\text{total}} = n_T - 1$ | Derajat bebas antar; dalam; total | $2$; $12$; $14$ |
 
 </TabelGeser>
 
@@ -135,14 +94,9 @@ Pemeriksaan asumsi secara formal dan perbandingan lanjut antar pasangan kelompok
 
 $$P(\text{paling sedikit satu keliru menolak}) = 1 - (1 - \alpha)^m, \qquad m = \frac{c(c-1)}{2}$$
 
-**Terjemahan lisan dan arti setiap simbol:**
+**Bedah suku:** $c$ kelompok membentuk $m = c(c-1)/2$ pasangan ($c = 3, 4, 5$ memberi $m = 3, 6, 10$), dan $\alpha$ adalah peluang galat Tipe I **per uji**. Suku $(1 - \alpha)^m$ adalah peluang **semua** uji benar, sehingga komplemennya $1 - (1 - \alpha)^m$ adalah peluang minimal satu meleset.
 
-- **$c$:** banyak kelompok. Banyaknya pasangan yang bisa dibandingkan adalah $m = c(c-1)/2$: untuk $c = 3$ ada $3$ pasangan, untuk $c = 4$ ada $6$ pasangan, dan untuk $c = 5$ ada $10$ pasangan.
-- **$\alpha$:** peluang galat Tipe I **per uji**. Satu uji pada $\alpha = 0{,}05$ berjanji alarm palsu $5\%$, tetapi janji itu tidak otomatis berlaku untuk gabungan banyak uji.
-- **$1 - (1 - \alpha)^m$:** peluang paling sedikit satu dari $m$ uji keliru menolak $H_0$ (dengan anggapan bebas). Suku $(1 - \alpha)^m$ adalah peluang **semua** uji benar, sehingga komplemennya adalah peluang minimal satu meleset.
-- **Akibatnya:** untuk $c = 3$ peluangnya $1 - (0{,}95)^3 \approx 0{,}1426$ dan untuk $c = 5$ melonjak ke $1 - (0{,}95)^{10} \approx 0{,}4013$. ANOVA mengganti $m$ uji berpasangan dengan **satu** uji $F$ menyeluruh agar peluang galat tetap terkendali di $\alpha$.
-
-Anggapan kebebasan antaruji adalah penyederhanaan untuk melihat arah masalahnya. Pada praktiknya uji-uji berpasangan berbagi data yang sama, tetapi kesimpulan kualitatifnya tetap sama: peluang alarm palsu gabungan melampaui $\alpha$.
+Akibatnya pada $\alpha = 0{,}05$: $c = 3$ memberi $0{,}1426$ dan $c = 5$ memberi $1 - (0{,}95)^{10} \approx 0{,}4013$. Anggapan bebas adalah penyederhanaan — uji berpasangan berbagi data yang sama — tetapi arah kesimpulannya tetap: alarm palsu gabungan melampaui $\alpha$, jadi ANOVA memakai **satu** uji $F$.
 
 </Rumus>
 
@@ -150,41 +104,40 @@ Anggapan kebebasan antaruji adalah penyederhanaan untuk melihat arah masalahnya.
 
 $$\text{db}_{\text{antar}} = c - 1, \qquad \text{db}_{\text{dalam}} = n_T - c, \qquad \text{db}_{\text{total}} = n_T - 1$$
 
-**Terjemahan lisan dan arti setiap simbol:**
+**Asal df:** $c$ rataan kelompok dibandingkan dengan satu grand mean dari data yang sama, jadi satu df terpakai dan tersisa $c - 1$ selisih bebas. Di dalam kelompok, tiap kelompok menyumbang $n_j - 1$ df karena satu terpakai untuk rataan kelompoknya, sehingga totalnya $n_T - c$ — berlaku juga untuk $n_j$ tak sama.
 
-- **$\text{db}_{\text{antar}} = c - 1$:** ada $c$ rataan kelompok yang dibandingkan dengan satu grand mean dari data yang sama. Satu derajat bebas terpakai untuk grand mean itu, sehingga tersisa $c - 1$ selisih bebas.
-- **$\text{db}_{\text{dalam}} = n_T - c$:** setiap kelompok menyumbang $n_j - 1$ derajat bebas karena satu terpakai untuk rataan kelompoknya sendiri. Rumus $n_T - c$ ini tetap berlaku untuk ukuran kelompok yang tidak sama.
-- **$\text{db}_{\text{total}} = n_T - 1$:** seluruh data dibandingkan dengan satu grand mean. Ketiga derajat bebas wajib memenuhi $(c - 1) + (n_T - c) = n_T - 1$ sebagai cek desainmu.
-- **$F_U$:** batas kritis ekor kanan dari tabel $F$ dengan derajat bebas pembilang $df_1 = c - 1$ (kolom) dan penyebut $df_2 = n_T - c$ (baris) pada taraf $\alpha$.
+Seluruh data melawan satu grand mean memberi $\text{db}_{\text{total}} = n_T - 1$, dan wajib berlaku $(c - 1) + (n_T - c) = n_T - 1$ sebagai cek. Batas kritis $F_U$ dibaca ekor kanan tabel $F$ pada kolom $df_1 = c - 1$ dan baris $df_2 = n_T - c$.
 
 </Rumus>
 
+<TabelGeser judul="Kerangka tabel ANOVA satu arah (hitungan di 11.2)">
+
+| Sumber variasi | df | JK | KT | $F_{\text{hit}}$ |
+| --- | --- | --- | --- | --- |
+| Antar kelompok | $c - 1$ | $SSA$ | $MSA = SSA/(c-1)$ | $MSA/MSW$ |
+| Dalam kelompok | $n_T - c$ | $SSW$ | $MSW = SSW/(n_T-c)$ | — |
+| Total | $n_T - 1$ | $SST = SSA + SSW$ | — | — |
+
+</TabelGeser>
+
 <TabelGeser judul="Tabel Keputusan Cepat ANOVA & Trik UAS">
 
-| Pertanyaan UAS | Uji yang Dipilih | Kenapa & Bahaya Salah Pilih | Rumus / Trik Tabel Bolong & $F$ | Bahasa Kesimpulan Bisnis/Konteks |
+| Pertanyaan UAS | Uji yang Dipilih | Kenapa & Bahaya Salah Pilih | Rumus / Trik | Bahasa Kesimpulan |
 | :--- | :--- | :--- | :--- | :--- |
-| Bandingkan **2 kelompok** independen | **Uji $t$ dua rataan** (Bab 10) | Memberi arah selisih ($\mu_1 > \mu_2$ atau $<$); cukup 1 uji | Uji $t$ standar / Welch; 1 atau 2 ekor sesuai bunyi soal | Sebutkan kelompok mana lebih tinggi/rendah bila $H_0$ ditolak |
-| Bandingkan **$\ge 3$ kelompok**, **1 faktor** | **ANOVA Satu Arah** (11.1–11.2) | Uji-$t$ berulang membengkakkan error Tipe I jadi $1 - (1-\alpha)^m$! | $df_1 = c-1$, $df_2 = n_T-c$; $SST = SSA + SSW$; $MS = SS/df$; $F = MSA/MSW$ (baca ekor kanan $F(df_1, df_2)$) | **Tolak $H_0$:** minimal 1 rataan berbeda (belum menunjuk pasangan!). **Gagal tolak:** belum cukup bukti berbeda |
-| Setelah ANOVA 1 arah **menolak $H_0$**, cari pasangan mana beda | **Uji Lanjut Tukey–Kramer** (11.3) | Jangan lanjut bila $F$ ANOVA gagal menolak $H_0$! | Hitung $CR$ dari $Q_U$ tabel E.9 & $MSW$ bersama; bandingkan $\lvert \bar{x}_j - \bar{x}_{j'}\rvert > CR$ | Sebutkan pasangan spesifik mana yang berbeda signifikan untuk keputusan adopsi/kontrak |
-| Bandingkan **2 faktor sekaligus** + ulangan sel $n' \ge 2$ | **ANOVA Dua Arah** (11.4) | Dua ANOVA 1 arah terpisah membuang **interaksi** ke galat | $SS_T = SS_A + SS_B + SS_{AB} + SS_E$; semua $F = MS_{\text{faktor}}/MS_E$; baca $F_{AB}$ **lebih dulu** | Jika $AB$ signifikan, simpulkan **per sel/kombinasi**; jangan pukul rata efek utama |
+| **2 kelompok** independen | **Uji $t$ dua rataan** (Bab 10) | Cukup 1 uji dan memberi arah selisih | Uji $t$ standar/Welch; ekor sesuai soal | Sebut kelompok lebih tinggi/rendah bila $H_0$ ditolak |
+| **$\ge 3$ kelompok**, **1 faktor** | **ANOVA satu arah** (11.1–11.2) | Uji $t$ berulang membengkakkan galat jadi $1 - (1-\alpha)^m$ | $df_1 = c-1$, $df_2 = n_T-c$; $F = MSA/MSW$ ekor kanan | **Tolak $H_0$:** minimal 1 rataan berbeda. **Gagal tolak $H_0$:** belum cukup bukti berbeda |
+| ANOVA menolak $H_0$, cari pasangan beda | **Tukey–Kramer** (11.3) | Jangan lanjut bila $F$ gagal menolak $H_0$ | Bandingkan $\lvert \bar{x}_j - \bar{x}_{j'}\rvert$ dengan $CR$ dari $Q_U$ dan $MSW$ | Sebut pasangan spesifik yang berbeda signifikan |
+| **2 faktor** + ulangan sel $n' \ge 2$ | **ANOVA dua arah** (11.4) | Dua ANOVA terpisah membuang interaksi ke galat | $SS_T = SS_A + SS_B + SS_{AB} + SS_E$; baca $F_{AB}$ lebih dulu | Interaksi signifikan: simpulkan per sel/kombinasi |
 
 </TabelGeser>
 
 <KapanDipakai judul="Kapan desain ANOVA satu arah dipakai, dan kapan bukan">
 
-Siapkan desain ANOVA satu arah bila **satu** faktor dengan **tiga kelompok atau lebih** dibandingkan rataannya sekaligus, sampelnya saling bebas, dan peubah hasilnya numerik. Kata kunci soal: *"apakah ada perbedaan rataan di antara ketiga/keempat kelompok"* atau *"bandingkan rata-rata ... dari beberapa merek/metode/shift"*.
+Pakai bila **satu** faktor dengan **tiga kelompok atau lebih** dibandingkan rataannya sekaligus, sampel saling bebas, dan peubah hasil numerik. Jangan pakai untuk dua kelompok (uji $t$ Bab 10), data berpasangan (10.3), proporsi ya/tidak (10.4), dua faktor sekaligus (11.4), atau menunjuk pasangan berbeda (Tukey–Kramer 11.3).
 
-Jangan gunakan desain ini untuk dua kelompok saja (pakai uji $t$ dua rataan di Bab 10), data berpasangan pada unit yang sama (Subbab 10.3), atau proporsi ya/tidak (Subbab 10.4). Dua faktor sekaligus adalah wilayah ANOVA dua arah di Subbab 11.4, sedangkan pasangan spesifik yang berbeda adalah tugas Tukey–Kramer di Subbab 11.3.
+Membaca soal cerita: **faktor** adalah yang divariasikan (metode/merek/shift), **taraf** nilai-nilainya, **unit percobaan** penerimanya (siswa/ban/pekerja), dan **peubah hasil** yang diukur. Dari situ $c$ = banyak taraf dan $n_j$ = banyak unit per taraf.
 
 </KapanDipakai>
-
-<Catatan judul="Membaca soal desain dari bunyi ceritanya">
-
-Soal ujian tentang desain ANOVA sering menyembunyikan $c$ dan $n_j$ di dalam cerita. Cara membacanya tetap sama: **faktor** adalah yang divariasikan peneliti (metode, merek, shift) dan **taraf** adalah nilai-nilainya (Metode A/B/C).
-
-**Unit percobaan** adalah yang menerima taraf (siswa, ban, pekerja), sedangkan **peubah hasil** adalah yang diukur (nilai, jarak tempuh, banyak kecelakaan). Begitu keempatnya jelas, $c$ adalah banyak taraf, $n_j$ banyak unit per taraf, dan hipotesisnya ditulis $H_0: \mu_1 = \dots = \mu_c$ melawan $H_1$: tidak semua sama.
-
-</Catatan>
 
 <Gambar
   src="/materi-berbayar/msp/anova-inflasi-galat-uji-berganda.png"
@@ -196,224 +149,152 @@ Soal ujian tentang desain ANOVA sering menyembunyikan $c$ dan $n_j$ di dalam cer
 
 ## Prosedur langkah demi langkah
 
-Ikuti **7 langkah baku MSP** berikut untuk menyiapkan setiap soal ANOVA satu arah; langkah hitungan jumlah kuadratnya dilanjutkan di Subbab 11.2.
+Ikuti **7 langkah baku MSP**; hitungan jumlah kuadratnya dilanjutkan di Subbab 11.2.
 
-1. **Rumuskan $H_0$ dan $H_1$.** Tulis $H_0: \mu_1 = \mu_2 = \dots = \mu_c$ (semua rataan populasi sama, tidak ada pengaruh perlakuan) melawan $H_1$: tidak semua $\mu_j$ sama (paling sedikit satu rataan berbeda). Sebutkan faktor, tarafnya, unit percobaan, dan peubah hasilnya.
-2. **Tetapkan taraf nyata $\alpha$**, bersama banyak kelompok $c$, ukuran sampel $n_j$ tiap kelompok, dan total observasi $n_T$.
-3. **Pilih statistik uji dan alasannya.** Nyatakan bahwa kamu memakai **ANOVA satu arah (uji $F$)** karena satu faktor dengan tiga kelompok atau lebih dibandingkan rataannya sekaligus dan sampelnya saling bebas, bukan uji $t$ berulang. Sebutkan pasangan derajat bebasnya: pembilang $c - 1$ dan penyebut $n_T - c$.
-4. **Tentukan daerah kritis dan nilai kritis.** Gambarkan sketsa kurva $F$ yang miring ke kanan, arsir daerah penolakan seluas $\alpha$ di **ekor kanan saja**, lalu baca $F_U$ dari tabel $F$ (kolom $df_1 = c - 1$, baris $df_2 = n_T - c$). Aturan keputusan: tolak $H_0$ bila $F_{\text{hit}} > F_U$.
-5. **Hitung statistik uji dengan substitusi lengkap** (Subbab 11.2): susun $n_j$, $T_j$, dan $\bar{x}_j$ tiap kelompok, hitung grand mean tertimbang, lalu $SSA$, $SSW$, $SST$, $MSA$, $MSW$, dan $F_{\text{hit}} = MSA/MSW$ dalam tabel ANOVA.
-6. **Ambil keputusan statistik.** Bandingkan $F_{\text{hit}}$ dengan $F_U$ (tolak $H_0$ bila $F_{\text{hit}} > F_U$), atau bandingkan *p-value* ekor kanan dengan $\alpha$ (tolak $H_0$ bila *p-value* $< \alpha$).
-7. **Tulis kesimpulan dalam konteks bisnis/masalah.** Bila $H_0$ ditolak, simpulkan bahwa terdapat cukup bukti paling sedikit satu rataan kelompok berbeda pada taraf nyata yang dipakai, **tanpa** menunjuk pasangan mana yang unggul sebelum uji lanjut (11.3). Bila $H_0$ gagal ditolak, simpulkan bahwa belum terdapat cukup bukti perbedaan rataan antar kelompok, bukan bahwa semua rataan terbukti sama.
+1. **Rumuskan $H_0$ dan $H_1$** dalam $\mu_j$, sebutkan faktor, taraf, unit percobaan, dan peubah hasil.
+2. **Tetapkan $\alpha$**, banyak kelompok $c$, ukuran $n_j$ tiap kelompok, dan total $n_T$.
+3. **Pilih ANOVA satu arah (uji $F$)** karena satu faktor $\ge 3$ kelompok dibandingkan sekaligus dengan sampel bebas — bukan uji $t$ berulang; df-nya $(c - 1, n_T - c)$.
+4. **Tentukan nilai kritis:** sketsa kurva $F$ miring kanan, arsir $\alpha$ di **ekor kanan saja**, baca $F_U$ (kolom $df_1 = c - 1$, baris $df_2 = n_T - c$); tolak $H_0$ bila $F_{\text{hit}} > F_U$.
+5. **Hitung statistik uji** (11.2): $n_j$, $T_j$, $\bar{x}_j$, grand mean tertimbang, lalu $SSA$, $SSW$, $SST$, $MSA$, $MSW$, $F_{\text{hit}} = MSA/MSW$ dalam tabel ANOVA.
+6. **Ambil keputusan:** tolak $H_0$ bila $F_{\text{hit}} > F_U$, atau bila *p-value* ekor kanan $< \alpha$.
+7. **Kesimpulan konteks:** $H_0$ ditolak berarti cukup bukti paling sedikit satu rataan berbeda, tanpa menunjuk pasangan sebelum uji lanjut; gagal tolak $H_0$ berarti belum cukup bukti perbedaan, bukan semua rataan terbukti sama.
 
 ## Contoh soal
 
 <Contoh judul="Tiga kelompok: peluang alarm palsu bila uji t diulang tiga kali" tingkat="mudah" id="ex-msp-11-01-001" hasil="0.1426" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="1 · Diketahui & cek asumsi">
 
-**Diketahui.** Tiga club golf dibandingkan jarak pukulannya. Seorang mahasiswa mengusulkan tiga uji $t$ berpasangan (Club 1 vs 2, Club 1 vs 3, Club 2 vs 3), masing-masing pada $\alpha = 0{,}05$.
-
-**Ditanya.** Berapa peluang paling sedikit satu dari ketiga uji itu keliru menolak $H_0$ (dengan anggapan uji-ujinya bebas)?
+Tiga club golf dibandingkan; usulnya tiga uji $t$ berpasangan, masing-masing $\alpha = 0{,}05$. Ditanya: peluang paling sedikit satu keliru menolak, dengan anggapan uji-uji bebas sebagai penyederhanaan.
 
 </Langkah>
-<Langkah judul="Ide Cepat · Strategi Pengerjaan">
+<Langkah judul="2 · Hipotesis parameter & df">
 
-**Ide Cepat.** Hitung dulu banyak pasangan $m = c(c-1)/2$, lalu cari peluang "paling sedikit satu salah" lewat komplemen dari semua uji benar, yaitu $1 - (1 - \alpha)^m$.
+Tiap uji berpasangan menguji $H_0: \mu_j = \mu_{j'}$ melawan $H_1: \mu_j \neq \mu_{j'}$ untuk parameter rataan club. Banyak pasangan $m = c(c-1)/2$ dengan $c = 3$; belum ada df $F$ karena belum masuk ANOVA.
 
 </Langkah>
-<Langkah judul="Jawab · Komplemen dari semua uji benar">
+<Langkah judul="3 · Jawab · hitung bertahap">
 
-**Langkah 1.** Tentukan banyak pasangan dari $c = 3$ kelompok:
+$m = 3 \times 2 / 2 = 3$ pasangan. Peluang semua uji benar $(1 - \alpha)^m = (0{,}95)^3 = 0{,}857375$, sehingga peluang minimal satu meleset $1 - 0{,}857375 = \boxed{0{,}1426}$.
 
-$$
-m = \frac{c(c-1)}{2} = \frac{3 \times 2}{2} = 3.
-$$
+</Langkah>
+<Langkah judul="4 · Keputusan & interpretasi">
 
-**Langkah 2.** Hitung peluang semua $3$ uji berperilaku benar pada $\alpha = 0{,}05$:
-
-$$
-(1 - \alpha)^m = (0{,}95)^3 = 0{,}857375.
-$$
-
-**Langkah 3.** Ambil komplemennya untuk memperoleh peluang paling sedikit satu uji keliru menolak $H_0$:
-
-$$
-1 - (0{,}95)^3 = 1 - 0{,}857375 = \boxed{0{,}1426}.
-$$
-
-**Kesimpulan.** Peluang alarm palsu gabungannya sekitar $14{,}26\%$, hampir tiga kali lipat janji $\alpha = 5\%$, sehingga ketiga pasangan tidak boleh diuji dengan uji $t$ berulang.
-
-**Cek Cepat / Jebakan.** Untuk $m = 1$ rumus memberi $1 - 0{,}95 = 0{,}05$, cocok dengan satu uji. Jebakan UAS: langsung mengalikan $3 \times 0{,}05 = 0{,}15$ (itu hanya aproksimasi kasar, bukan rumus komplemen eksak $1 - (1-\alpha)^m$).
+**Tolak gagasan uji $t$ berulang:** alarm palsu gabungan $14{,}26\%$, hampir tiga kali janji $5\%$, jadi pakai satu uji $F$ menyeluruh. Jebakan: $3 \times 0{,}05 = 0{,}15$ hanya aproksimasi kasar, bukan rumus komplemen eksak.
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Empat metode belajar: derajat bebas dan batas kritis dari desain" tingkat="sedang" id="ex-msp-11-01-002" hasil="3, 28, 31" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="1 · Diketahui & cek asumsi">
 
-**Diketahui.** Empat metode belajar dibandingkan nilai ujiannya. Setiap metode diikuti 8 siswa yang ditetapkan secara acak, dan taraf nyata yang dipakai $\alpha = 0{,}05$.
-
-**Ditanya.** Tuliskan hipotesisnya, tentukan ketiga derajat bebas ANOVA, dan baca batas kritis $F_U$.
+Empat metode belajar dibandingkan nilai ujiannya; tiap metode diikuti 8 siswa yang ditetapkan acak, $\alpha = 0{,}05$. Ditanya hipotesis, df, dan $F_U$; asumsi: nilai tiap metode normal, ragam sama, sampel bebas.
 
 </Langkah>
-<Langkah judul="Ide Cepat · Strategi Pengerjaan">
+<Langkah judul="2 · Hipotesis parameter & df">
 
-**Ide Cepat.** Identifikasi $c = 4$ kelompok dan $n_T = 4 \times 8 = 32$ total siswa. Ketiga derajat bebas langsung dihitung dari $c - 1$, $n_T - c$, dan $n_T - 1$ sebelum data apa pun dihitung.
+$H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4$ melawan $H_1$: tidak semua $\mu_j$ sama, dengan $\mu_j$ rataan nilai populasi metode ke-$j$. Di sini $c = 4$ dan $n_T = 4 \times 8 = 32$.
 
 </Langkah>
-<Langkah judul="Jawab · Hipotesis, derajat bebas, dan F_U">
+<Langkah judul="3 · Jawab · hitung bertahap">
 
-**Langkah 1.** Rumuskan hipotesis dengan faktor metode belajar ($c = 4$ taraf) dan peubah hasil nilai ujian:
+$\text{db}_{\text{antar}} = 4 - 1 = 3$, $\text{db}_{\text{dalam}} = 32 - 4 = 28$, $\text{db}_{\text{total}} = 31$, yaitu $\boxed{3, 28, 31}$. Batas kritis ekor kanan $F_U = F_{0{,}05;\,3,28} = 2{,}9467$.
 
-$$H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4 \qquad \text{vs.} \qquad H_1: \text{tidak semua } \mu_j \text{ sama}.$$
+</Langkah>
+<Langkah judul="4 · Keputusan & interpretasi">
 
-**Langkah 2.** Hitung ketiga derajat bebasnya:
-
-$$
-\begin{aligned}
-\text{db}_{\text{antar}} &= c - 1 = 4 - 1 = 3, \\
-\text{db}_{\text{dalam}} &= n_T - c = 32 - 4 = 28, \\
-\text{db}_{\text{total}} &= n_T - 1 = 31,
-\end{aligned}
-$$
-
-yaitu $(\text{db}_{\text{antar}}, \text{db}_{\text{dalam}}, \text{db}_{\text{total}}) = \boxed{3, 28, 31}$.
-
-**Langkah 3.** Baca batas kritis dari tabel $F$ ekor kanan $\alpha = 0{,}05$ pada kolom $df_1 = 3$ dan baris $df_2 = 28$: $F_U = F_{0{,}05;\,3,28} = 2{,}9467$.
-
-**Kesimpulan.** Desain ini menolak $H_0$ bila $F_{\text{hit}} > 2{,}9467$ pada analisis data di Subbab 11.2.
-
-**Cek Cepat / Jebakan.** Pastikan jumlahnya tepat: $3 + 28 = 31$. Jebakan umum: mengisi $\text{db}_{\text{dalam}}$ sebagai $n_T - 1 = 31$ atau salah membaca kolom $df_1$ sebagai baris di tabel $F$.
+Aturan keputusan: **tolak $H_0$** bila kelak $F_{\text{hit}} > 2{,}9467$; selain itu **gagal tolak $H_0$**. Cek $3 + 28 = 31$; jebakan umum mengisi $\text{db}_{\text{dalam}} = n_T - 1$ atau menukar kolom-baris tabel $F$.
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Membaca keputusan dari F hitung yang diberikan (ukuran tak sama)" tingkat="sedang" id="ex-msp-11-01-003" hasil="3.0984" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="1 · Diketahui & cek asumsi">
 
-**Diketahui.** Empat lini produksi dibandingkan rata-rata waktu prosesnya dengan ukuran sampel tak sama: $n_1 = 5$, $n_2 = 6$, $n_3 = 7$, $n_4 = 6$. Hasil olah data memberi $F_{\text{hit}} = 3{,}90$ pada $\alpha = 0{,}05$.
-
-**Ditanya.** Tentukan derajat bebas dan $F_U$, lalu ambil keputusan dan tuliskan kesimpulan yang tepat.
+Empat lini produksi dibandingkan rataan waktu prosesnya, $n_1 = 5$, $n_2 = 6$, $n_3 = 7$, $n_4 = 6$, dengan $F_{\text{hit}} = 3{,}90$ pada $\alpha = 0{,}05$. Ditanya df, $F_U$, dan keputusannya; ukuran tak sama tetap sah selama normalitas, kesamaan ragam, dan kebebasan terpenuhi.
 
 </Langkah>
-<Langkah judul="Ide Cepat · Strategi Pengerjaan">
+<Langkah judul="2 · Hipotesis parameter & df">
 
-**Ide Cepat.** Ukuran sampel tak sama tetap memakai rumus derajat bebas yang persis sama: jumlahkan dulu $n_T = n_1 + \dots + n_c$, lalu pakai $df_1 = c - 1$ dan $df_2 = n_T - c$ untuk membaca $F_U$ ekor kanan.
+$H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4$ melawan $H_1$: tidak semua $\mu_j$ sama. Total $n_T = 5 + 6 + 7 + 6 = 24$ dengan $c = 4$, jadi df antar $3$, dalam $20$, total $23$.
 
 </Langkah>
-<Langkah judul="Jawab · Derajat bebas, batas kritis, dan keputusan">
+<Langkah judul="3 · Jawab · hitung bertahap">
 
-**Langkah 1.** Jumlahkan semua observasi untuk mendapat $n_T$ dan derajat bebas:
+Batas kritis ekor kanan $F_U = F_{0{,}05;\,3,20} = \boxed{3{,}0984}$. Bandingkan: $F_{\text{hit}} = 3{,}90 > 3{,}0984$, setara *p-value* $\approx 0{,}0241 < 0{,}05$.
 
-$$n_T = 5 + 6 + 7 + 6 = 24.$$
+</Langkah>
+<Langkah judul="4 · Keputusan & interpretasi">
 
-Dari $c = 4$ dan $n_T = 24$, diperoleh $\text{db}_{\text{antar}} = 4 - 1 = 3$, $\text{db}_{\text{dalam}} = 24 - 4 = 20$, dan $\text{db}_{\text{total}} = 23$.
-
-**Langkah 2.** Baca batas kritis tabel $F$ berderajat bebas $(3, 20)$ pada ekor kanan $0{,}05$:
-
-$$
-F_U = F_{0{,}05;\,3,20} = \boxed{3{,}0984}.
-$$
-
-**Langkah 3.** Bandingkan dengan $F_{\text{hit}} = 3{,}90$: karena $3{,}90 > 3{,}0984$ (*p-value* $\approx 0{,}0241 < 0{,}05$), keputusan adalah **tolak $H_0$**.
-
-**Kesimpulan.** Pada taraf nyata 5%, terdapat cukup bukti bahwa paling sedikit satu rataan waktu proses lini berbeda dari yang lain, tanpa menyebut lini mana yang berbeda sebelum uji lanjut (Subbab 11.3).
-
-**Cek Cepat / Jebakan.** Cek jumlah derajat bebas: $3 + 20 = 23$. Jebakan umum: mengira ANOVA tidak sah saat $n_j$ tak sama atau mengira $n_j$ tak sama mengubah rumus $\text{db}_{\text{dalam}}$.
+**Tolak $H_0$:** pada taraf $5\%$ cukup bukti paling sedikit satu rataan waktu proses lini berbeda, tanpa menyebut lini mana sebelum uji lanjut 11.3. Cek $3 + 20 = 23$; $n_j$ tak sama tidak mengubah rumus $\text{db}_{\text{dalam}} = n_T - c$.
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Ujian: menyiapkan desain tiga metode pelatihan sampai batas kritis" tingkat="ujian" id="ex-msp-11-01-004" hasil="3.4028" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="1 · Diketahui & cek asumsi">
 
-**Diketahui.** Sebuah perusahaan membandingkan tiga metode pelatihan karyawan.
-
-Sebanyak 27 karyawan baru ditetapkan secara acak ke tiga metode, masing-masing 9 orang, lalu diukur skor keterampilan akhirnya. Taraf nyata $\alpha = 0{,}05$.
-
-**Ditanya.** Identifikasi faktor, taraf, unit percobaan, dan peubah hasilnya; tuliskan hipotesis; tentukan derajat bebas dan $F_U$; lalu nyatakan aturan keputusannya.
+Sebanyak 27 karyawan baru ditetapkan acak ke tiga metode pelatihan, masing-masing 9 orang, lalu diukur skor keterampilan akhirnya; $\alpha = 0{,}05$. Ditanya desain, hipotesis, df, dan $F_U$; faktor = metode ($c = 3$), unit = karyawan, hasil = skor, dan penetapan acak membentuk desain acak lengkap.
 
 </Langkah>
-<Langkah judul="Ide Cepat · Strategi Pengerjaan">
+<Langkah judul="2 · Hipotesis parameter & df">
 
-**Ide Cepat.** Bongkar cerita ke empat komponen desain ($c = 3$, $n_T = 27$), tulis hipotesis rataan $\mu_j$, hitung derajat bebas $(2, 24)$, lalu siapkan ambang $F_U$ ekor kanan sebagai aturan bisnis sebelum skor dilihat.
+$H_0: \mu_1 = \mu_2 = \mu_3$ (sama efektif) melawan $H_1$: tidak semua $\mu_j$ sama. Dengan $n_T = 27$: df antar $2$, dalam $24$, total $26$.
 
 </Langkah>
-<Langkah judul="Jawab · Desain lengkap sampai aturan keputusan">
+<Langkah judul="3 · Jawab · hitung bertahap">
 
-**Langkah 1.** Identifikasi komponen desain: faktornya adalah metode pelatihan dengan tiga taraf ($c = 3$), unit percobaannya karyawan baru, dan peubah hasilnya skor keterampilan akhir. Penetapan acak karyawan ke metode membentuk desain acak lengkap.
+Batas kritis ekor kanan $F_U = F_{0{,}05;\,2,24} = \boxed{3{,}4028}$. Nilai ini ambang kekuatan sinyal antar-metode melawan derau skor di dalam metode, disiapkan sebelum skor dilihat.
 
-**Langkah 2.** Tulis hipotesisnya: $H_0: \mu_1 = \mu_2 = \mu_3$ (ketiga metode sama efektifnya) melawan $H_1$: tidak semua $\mu_j$ sama (paling sedikit satu metode berbeda efektivitasnya).
+</Langkah>
+<Langkah judul="4 · Keputusan & interpretasi">
 
-**Langkah 3.** Hitung derajat bebas dari $n_T = 3 \times 9 = 27$: $\text{db}_{\text{antar}} = 3 - 1 = 2$, $\text{db}_{\text{dalam}} = 27 - 3 = 24$, dan $\text{db}_{\text{total}} = 26$.
-
-**Langkah 4.** Baca batas kritis dari tabel $F$ berderajat bebas $(2, 24)$ pada ekor kanan $0{,}05$:
-
-$$
-F_U = F_{0{,}05;\,2,24} = \boxed{3{,}4028}.
-$$
-
-**Aturan keputusan dan makna manajerial.** Tolak $H_0$ bila kelak $F_{\text{hit}} > 3{,}4028$; nilai $F_U$ ini adalah ambang kekuatan sinyal antar-metode melawan derau skor karyawan di dalam metode. Secara bisnis, batas ini disiapkan **sebelum** data dilihat agar perusahaan tidak langsung membayar lebih mahal untuk metode berataan sampel tertinggi bila perbedaannya masih sebatas kebetulan penugasan.
-
-**Cek Cepat / Jebakan.** Cek derajat bebas: $2 + 24 = 26$. Jebakan ujian: menulis $H_1: \mu_1 \neq \mu_2 \neq \mu_3$ (salah karena menuntut semua saling berbeda) atau langsung menyebut metode terbaik tanpa uji lanjut Tukey–Kramer.
+**Tolak $H_0$** bila kelak $F_{\text{hit}} > 3{,}4028$, selain itu **gagal tolak $H_0$**; perusahaan tidak membayar lebih mahal untuk metode berataan sampel tertinggi bila bedanya masih kebetulan penugasan. Jebakan: menulis $H_1: \mu_1 \neq \mu_2 \neq \mu_3$ atau menyebut metode terbaik tanpa Tukey–Kramer.
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Bagian I · Kenapa namanya analisis ragam padahal yang diuji adalah rataan" tingkat="ujian" id="ex-msp-11-01-005" hitungan="false">
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="1 · Diketahui & cek asumsi">
 
-**Diketahui.** ANOVA adalah singkatan dari *analysis of variance* (analisis ragam), tetapi hipotesisnya $H_0: \mu_1 = \dots = \mu_c$ jelas-jelas tentang rataan populasi, bukan ragam.
-
-**Ditanya.** Jelaskan kenapa prosedur penguji rataan ini dinamai analisis ragam, dan apa peran ragam di dalam statistik ujinya.
+ANOVA singkatan *analysis of variance*, tetapi hipotesisnya $H_0: \mu_1 = \dots = \mu_c$ tentang rataan populasi. Ditanya alasan nama tersebut; asumsi kesamaan ragam $\sigma_1^2 = \dots = \sigma_c^2$ tetap menjadi syarat alat ujinya.
 
 </Langkah>
-<Langkah judul="Ide Cepat · Strategi Pengerjaan">
+<Langkah judul="2 · Hipotesis parameter & df">
 
-**Ide Cepat.** Statistik $F = MSA/MSW$ menguji perbedaan rataan dengan membandingkan dua penduga ragam: satu dari sebaran antar rataan kelompok ($MSA$) dan satu lagi dari sebaran data di dalam kelompok ($MSW$).
+Parameter yang diuji adalah $\mu_j$; df antar $c - 1$ melekat pada $MSA$ dan df dalam $n_T - c$ pada $MSW$. Statistiknya $F = MSA/MSW$, rasio dua penduga ragam.
 
 </Langkah>
-<Langkah judul="Jawab · Rataan diuji lewat perbandingan dua penduga ragam">
+<Langkah judul="3 · Jawab · hitung bertahap">
 
-**Langkah 1.** Lihat pembilang dan penyebut statistik $F = MSA/MSW$. Kuadrat tengah ($MS$) pada dasarnya adalah penduga ragam: $MSW$ menduga ragam murni di dalam kelompok, sedangkan $MSA$ menduga ragam yang sama **ditambah** efek selisih rataan populasi antar kelompok.
+$MSW$ menduga ragam murni di dalam kelompok, sedangkan $MSA$ menduga ragam yang sama ditambah efek selisih rataan antar kelompok. Bila semua $\mu_j$ sama, $F \approx 1$; bila ada yang berbeda, hanya $MSA$ membengkak sehingga $F$ bergerak ke ekor kanan.
 
-**Langkah 2.** Hubungkan ke $H_0$ dan $H_1$. Bila semua $\mu_j$ sama, $MSA$ dan $MSW$ menduga ragam yang sama sehingga $F \approx 1$; bila ada $\mu_j$ yang berbeda, hanya $MSA$ yang membengkak sehingga $F$ membesar ke ekor kanan.
+</Langkah>
+<Langkah judul="4 · Keputusan & interpretasi">
 
-**Kesimpulan konseptual.** Nama "analisis ragam" merujuk pada **alatnya** (mempartisi variasi total menjadi antar dan dalam kelompok lalu membandingkan dua penduga ragam), sedangkan **pertanyaannya** tetap tentang rataan.
-
-**Cek Cepat / Jebakan.** Ragam muncul sebagai **penggaris** pembanding (dan asumsi kesamaan ragam $\sigma_1^2 = \dots = \sigma_c^2$), bukan sebagai hipotesis utama ANOVA. Jebakan esai: menjawab bahwa ANOVA menguji apakah ragam semua kelompok sama (itu tugas uji Levene di 11.3!).
+$F$ besar melewati $F_U$ berarti **tolak $H_0$** tentang rataan, dicapai lewat perbandingan ragam sebagai penggaris. Nama "analisis ragam" merujuk alatnya (partisi variasi antar vs dalam), bukan pertanyaannya; menguji kesamaan ragam adalah tugas uji Levene di 11.3.
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Bagian II · Studi kasus lima merek ban: keputusan uji F menyeluruh" tingkat="ujian" id="ex-msp-11-01-006" hasil="4.8000">
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="1 · Diketahui & cek asumsi">
 
-**Diketahui.** Lima merek ban dibandingkan jarak tempuhnya.
-
-Setiap merek diuji pada 10 ban yang ditetapkan secara acak ke kendaraan uji yang sama. Hasil olah data memberi $F_{\text{hit}} = 4{,}80$ pada $\alpha = 0{,}05$.
-
-**Ditanya.** Tuliskan hipotesisnya, tentukan derajat bebas dan $F_U$, ambil keputusan, dan nyatakan langkah berikutnya yang sah.
+Lima merek ban dibandingkan jarak tempuhnya; tiap merek diuji pada 10 ban yang ditetapkan acak ke kendaraan uji yang sama. Ditanya hipotesis, df, $F_U$, dan keputusan dari $F_{\text{hit}} = 4{,}80$ pada $\alpha = 0{,}05$, dengan asumsi normal, ragam sama, dan bebas.
 
 </Langkah>
-<Langkah judul="Ide Cepat · Strategi Pengerjaan">
+<Langkah judul="2 · Hipotesis parameter & df">
 
-**Ide Cepat.** Ada $c = 5$ merek dan $n_T = 50$ ban, sehingga $df = (4, 45)$. Bandingkan $F_{\text{hit}}$ ekor kanan terhadap $F_U$, lalu berhenti pada kesimpulan menyeluruh sebelum menunjuk merek pemenang.
+$H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4 = \mu_5$ melawan $H_1$: tidak semua $\mu_j$ sama. Dengan $c = 5$ dan $n_T = 50$: df antar $4$, dalam $45$, total $49$.
 
 </Langkah>
-<Langkah judul="Jawab · Hipotesis, batas kritis, keputusan, dan langkah lanjut">
+<Langkah judul="3 · Jawab · hitung bertahap">
 
-**Langkah 1.** Rumuskan hipotesis dengan $\mu_j$ rataan jarak tempuh populasi merek ban ke-$j$:
+Batas kritis $F_U = F_{0{,}05;\,4,45} = 2{,}5787$. Karena $F_{\text{hit}} = \boxed{4{,}8000} > 2{,}5787$ (*p-value* $\approx 0{,}0026 < 0{,}05$), sinyal antar-merek melewati ambang.
 
-$$H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4 = \mu_5 \qquad \text{vs.} \qquad H_1: \text{tidak semua } \mu_j \text{ sama}.$$
+</Langkah>
+<Langkah judul="4 · Keputusan & interpretasi">
 
-**Langkah 2.** Hitung derajat bebas dan baca $F_U$: $\text{db}_{\text{antar}} = 5 - 1 = 4$, $\text{db}_{\text{dalam}} = 50 - 5 = 45$, $\text{db}_{\text{total}} = 49$. Dari tabel $F$ berderajat bebas $(4, 45)$ pada ekor kanan $0{,}05$: $F_U = F_{0{,}05;\,4,45} = 2{,}5787$.
-
-**Langkah 3.** Ambil keputusan: karena $F_{\text{hit}} = \boxed{4{,}8000} > 2{,}5787$ (*p-value* $\approx 0{,}0026 < 0{,}05$), **tolak $H_0$**.
-
-**Kesimpulan bisnis.** Pada taraf nyata 5%, terdapat cukup bukti paling sedikit satu merek ban berbeda rataan jarak tempuhnya, tetapi bagian pengadaan belum boleh mengunci kontrak pada merek berataan sampel tertinggi. Kelima merek layak dilanjutkan ke uji lanjut Tukey–Kramer (Subbab 11.3) untuk menentukan merek pemenang yang sah secara statistik sebelum negosiasi harga.
-
-**Cek Cepat / Jebakan.** Cek derajat bebas: $4 + 45 = 49$. Jebakan bisnis di UAS: langsung memilih merek dengan rataan sampel tertinggi sebagai pemenang hanya dari penolakan $F$ ANOVA tanpa uji lanjut.
+**Tolak $H_0$:** cukup bukti paling sedikit satu merek berbeda rataan jarak tempuhnya, tetapi pengadaan belum boleh mengunci kontrak pada rataan sampel tertinggi. Lanjutkan ke Tukey–Kramer (11.3) untuk menentukan pemenang yang sah sebelum negosiasi harga.
 
 </Langkah>
 </Contoh>
@@ -424,31 +305,25 @@ $$H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4 = \mu_5 \qquad \text{vs.} \qquad H_1: \text
 
 <Salah judul="Menulis H1 sebagai semua rataan saling berbeda">
 
-$H_1: \mu_1 \neq \mu_2 \neq \mu_3$ menuntut **setiap** pasangan rataan berbeda. Itu lebih kuat daripada negasi $H_0$: keadaan $\mu_1 = \mu_2 \neq \mu_3$ sudah membuat $H_0$ salah. Rumusan yang benar adalah "tidak semua $\mu_j$ sama", artinya paling sedikit satu rataan berbeda dari yang lain.
+$H_1: \mu_1 \neq \mu_2 \neq \mu_3$ menuntut setiap pasangan berbeda, padahal $\mu_1 = \mu_2 \neq \mu_3$ sudah membuat $H_0$ salah. Tulis "tidak semua $\mu_j$ sama".
 
 </Salah>
 
 <Salah judul="Mengulang uji t berpasangan untuk tiga kelompok atau lebih">
 
-Tiga uji $t$ pada $\alpha = 0{,}05$ memberi peluang alarm palsu gabungan kira-kira $0{,}1426$, dan sepuluh uji (lima kelompok) kira-kira $0{,}4013$. Kamu tidak lagi mengendalikan peluang galat pada taraf yang dijanjikan. Satu uji $F$ menyeluruh menggantikan semuanya dengan satu peluang galat $\alpha$.
+Tiga uji $t$ pada $\alpha = 0{,}05$ memberi alarm palsu gabungan $\approx 0{,}1426$ dan sepuluh uji $\approx 0{,}4013$. Satu uji $F$ menyeluruh menjaga peluang galat tetap $\alpha$.
 
 </Salah>
 
 <Salah judul="Menyebut pasangan yang berbeda sesudah menolak H0">
 
-Uji $F$ ANOVA hanya menjawab "apakah ada perbedaan di suatu tempat". Uji $F$ tidak pernah menunjuk pasangan mana yang berbeda, dan rataan sampel yang tampak berjauhan belum tentu berbeda signifikan. Pertanyaan pasangan dijawab uji lanjut Tukey–Kramer (Subbab 11.3) sesudah $H_0$ ditolak.
-
-</Salah>
-
-<Salah judul="Menghitung derajat bebas dalam sebagai nT − 1">
-
-Derajat bebas dalam kelompok adalah $n_T - c$, bukan $n_T - 1$: setiap kelompok kehilangan satu derajat bebas untuk rataan kelompoknya sendiri. Ceknya selalu $(c - 1) + (n_T - c) = n_T - 1$; bila jumlahnya tidak cocok, desainmu salah hitung.
+Uji $F$ hanya menjawab "ada perbedaan di suatu tempat", tidak pernah menunjuk pasangan mana. Pertanyaan pasangan dijawab Tukey–Kramer (11.3) sesudah $H_0$ ditolak.
 
 </Salah>
 
 <Benar judul="Menulis kesimpulan gagal menolak dengan bahasa yang benar">
 
-Gagal menolak $H_0$ berarti "belum terdapat cukup bukti perbedaan rataan antar kelompok pada taraf nyata yang dipakai". Gagal menolak tidak membuktikan semua rataan populasi sama, persis seperti pada uji dua rataan di Bab 10.
+Gagal tolak $H_0$ berarti "belum cukup bukti perbedaan rataan antar kelompok pada taraf yang dipakai". Keadaan tersebut tidak membuktikan semua rataan populasi sama.
 
 </Benar>
 
@@ -458,21 +333,21 @@ Gagal menolak $H_0$ berarti "belum terdapat cukup bukti perbedaan rataan antar k
 
 | Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
 |---|---|---|
-| Menulis $H_1$ sebagai semua $\mu_j$ saling berbeda | Negasi $H_0$ cukup satu rataan berbeda | Tulis "tidak semua $\mu_j$ sama" |
-| Mengulang uji $t$ berpasangan | Galat Tipe I gabungan membengkak | Satu uji $F$ menyeluruh, lalu Tukey bila signifikan |
-| $df$ dalam $= n_T-1$ | Tiap kelompok kehilangan 1 $df$ untuk rataannya | $df_{\text{dalam}}=n_T-c$, cek jumlah $=n_T-1$ |
-| Menulis "menerima $H_0$" | Gagal menolak bukan bukti $H_0$ benar | Tulis "gagal tolak $H_0$" |
+| $H_1$ ditulis semua $\mu_j$ saling berbeda | Negasi $H_0$ cukup satu rataan berbeda | Tulis "tidak semua $\mu_j$ sama" |
+| Uji $t$ berpasangan diulang-ulang | Galat Tipe I gabungan membengkak | Satu uji $F$, lalu Tukey bila signifikan |
+| $df$ dalam $= n_T - 1$ | Tiap kelompok kehilangan 1 df untuk rataannya | $df_{\text{dalam}} = n_T - c$, cek jumlah $= n_T - 1$ |
+| Pasangan pemenang disebut dari $F$ saja | $F$ menyeluruh tidak menunjuk pasangan | Uji lanjut Tukey–Kramer di 11.3 |
+| Gagal tolak dibaca sebagai $H_0$ terbukti | Bukti belum cukup bukan bukti kesamaan | Tulis "gagal tolak $H_0$", bukan klaim sama |
 
 ## Ringkasan
 
 <Ringkasan>
 
-- **Ide inti:** ANOVA menguji rataan lewat perbandingan dua variasi — sinyal antar kelompok melawan derau di dalam kelompok. Satu faktor dengan $c$ taraf membentuk $c$ kelompok independen pada desain acak lengkap.
-- **Hipotesis:** $H_0: \mu_1 = \mu_2 = \dots = \mu_c$ melawan $H_1$: tidak semua $\mu_j$ sama (paling sedikit satu berbeda, bukan semua saling berbeda).
-- **Kapan dipakai:** satu faktor, tiga kelompok atau lebih, sampel saling bebas, peubah hasil numerik. Dua kelompok tetap wilayah uji $t$ Bab 10; dua faktor masuk Subbab 11.4.
-- **Kenapa bukan uji t berulang:** $m = c(c-1)/2$ uji berpasangan memberi peluang alarm palsu gabungan $1 - (1 - \alpha)^m$, jauh di atas $\alpha$. ANOVA menggantinya dengan satu uji $F$ menyeluruh pada taraf $\alpha$.
-- **Derajat bebas:** antar $c - 1$, dalam $n_T - c$, total $n_T - 1$. Batas kritis $F_U$ dibaca ekor kanan pada $(c - 1, n_T - c)$, dan hitungan $F_{\text{hit}} = MSA/MSW$ dikerjakan di Subbab 11.2.
-- **Jebakan ujian:** (1) mengulang uji $t$ berpasangan sehingga galat keluarga membengkak; (2) menyimpulkan pasangan tertentu berbeda hanya dari penolakan $F$; (3) menulis $H_1$ sebagai "semua rataan saling berbeda" atau menghitung $\text{db}_{\text{dalam}}$ sebagai $n_T - 1$.
+- **Ide inti:** sinyal ragam antar kelompok melawan derau ragam di dalam kelompok; satu faktor $c$ taraf membentuk $c$ kelompok bebas pada desain acak lengkap.
+- **Hipotesis:** $H_0: \mu_1 = \dots = \mu_c$ melawan $H_1$: tidak semua $\mu_j$ sama (paling sedikit satu berbeda).
+- **Kapan dipakai:** satu faktor, $\ge 3$ kelompok, sampel bebas, hasil numerik; dua kelompok tetap uji $t$, dua faktor masuk 11.4.
+- **Kenapa bukan uji $t$ berulang:** $m = c(c-1)/2$ pasangan memberi alarm palsu $1 - (1 - \alpha)^m$; ANOVA memakai satu uji $F$ pada taraf $\alpha$.
+- **Derajat bebas:** antar $c - 1$, dalam $n_T - c$, total $n_T - 1$; $F_U$ ekor kanan pada $(c - 1, n_T - c)$ dan $F_{\text{hit}} = MSA/MSW$ dihitung di 11.2.
 
 </Ringkasan>
 

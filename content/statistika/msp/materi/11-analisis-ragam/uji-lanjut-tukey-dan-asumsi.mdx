@@ -18,46 +18,42 @@ estimasi_menit: 60
 
 <TujuanBelajar>
 
-Setelah mempelajari halaman ini, kamu dapat menguasai empat keterampilan penting untuk ujian:
-
-- Menjelaskan **kapan uji lanjut boleh dilakukan**: hanya sesudah uji $F$ ANOVA satu arah menolak $H_0$, dan mengapa mengulang uji $t$ berpasangan tanpa koreksi membuat peluang galat keluarga membengkak jauh di atas $\alpha$.
-- Menjalankan **prosedur Tukey–Kramer** langkah demi langkah: menghitung selisih absolut semua pasangan rataan, membaca nilai $Q_U$ dari tabel rentang terstudentisasi (Lampiran E.9), menghitung *critical range* untuk ukuran sampel sama maupun tak sama, lalu memutuskan pasangan mana yang berbeda signifikan.
-- Menyebutkan dan menilai **tiga asumsi ANOVA** (keacakan dan kebebasan, normalitas, kesamaan ragam) beserta akibat pelanggarannya bagi kesimpulan uji $F$ dan Tukey–Kramer.
-- Menjalankan **uji Levene berbasis median** seperti pada sumber: mengubah data menjadi simpangan absolut terhadap median kelompok, menjalankan ANOVA satu arah atas simpangan itu, dan menulis kesimpulan ragam tanpa menganggap gagal menolak sebagai bukti ragam terbukti sama.
+- Menjelaskan **kapan uji lanjut boleh jalan**: hanya sesudah uji $F$ ANOVA menolak $H_0$, dan kenapa uji $t$ berpasangan berulang membengkakkan galat keluarga di atas $\alpha$.
+- Menjalankan **Tukey–Kramer**: selisih absolut semua pasangan, nilai $Q_U$ tabel E.9, *critical range* untuk $n$ sama maupun tak sama, lalu keputusan per pasangan.
+- Menilai **tiga asumsi ANOVA** (keacakan/kebebasan, normalitas, kesamaan ragam) dan akibat pelanggarannya.
+- Menjalankan **uji Levene berbasis median**: simpangan absolut dari median kelompok, lalu ANOVA atas simpangan itu — tanpa menyebut gagal menolak sebagai bukti ragam sama.
 
 </TujuanBelajar>
 
 ## Prasyarat
 
-Pastikan kamu sudah tuntas membaca [ANOVA satu arah (uji F dan tabel ANOVA)](./anova-satu-arah), karena halaman ini adalah kelanjutan langsungnya: contoh tiga club golf yang sama dipakai lagi di sini (rataan $249{,}2$; $226{,}0$; $205{,}8$, grand mean $227{,}0$, $MSW = 93{,}3$, $F_{\text{hit}} = 25{,}2755$).
+Baca dulu [ANOVA satu arah (uji F dan tabel ANOVA)](./anova-satu-arah): contoh tiga club golf yang sama dipakai lagi (rataan $249{,}2$; $226{,}0$; $205{,}8$, grand mean $227{,}0$, $MSW = 93{,}3$, $F_{\text{hit}} = 25{,}2755$).
 
-Kamu juga perlu mengingat [Uji kesamaan ragam (uji F dua ragam)](../10-uji-dua-sampel/uji-kesamaan-ragam), karena uji Levene memperluas pertanyaan kesamaan ragam dari dua kelompok menjadi $c$ kelompok. Kerangka 7 langkah pengujian dari Bab 9 tetap dipakai untuk kedua uji di halaman ini.
+Ingat juga [Uji kesamaan ragam (uji F dua ragam)](../10-uji-dua-sampel/uji-kesamaan-ragam): Levene memperluas pertanyaan ragam sama dari dua kelompok menjadi $c$ kelompok. Kerangka 7 langkah Bab 9 tetap dipakai.
 
 <Catatan judul="Peta bab">
 
-**Tag posisi bab: Fokus Utama UAS** — subbab ini melanjutkan uji $F$ ANOVA satu arah di 11.2: Tukey–Kramer menentukan pasangan rataan mana yang berbeda sesudah $H_0$ ditolak, dan uji Levene memeriksa asumsi kesamaan ragam yang menjadi fondasi kedua uji itu.
+**Tag posisi bab: Fokus Utama UAS** — Tukey–Kramer menentukan pasangan rataan mana yang berbeda sesudah $H_0$ ANOVA ditolak. Levene memeriksa asumsi kesamaan ragam, fondasi kedua uji itu.
 
 </Catatan>
 
 ## Gambaran dan intuisi
 
-Di UAS, topik ini muncul dalam bentuk soal cerita seperti *"setelah ANOVA menolak $H_0$, tentukan merek/mesin/club mana saja yang berbeda"* atau pemeriksaan asumsi kesamaan ragam lewat uji Levene berbasis median. Kata kunci yang harus langsung kamu lingkari adalah **"pasangan mana yang berbeda"**, **"uji lanjut / post-hoc"**, **"critical range / Tukey–Kramer"**, **"nilai $Q_U$ tabel E.9"**, serta **"uji Levene berbasis median"**.
+Kata kunci UAS: **"pasangan mana yang berbeda"**, **"uji lanjut / post-hoc"**, **"critical range / Tukey–Kramer"**, **"nilai $Q_U$ tabel E.9"**, **"uji Levene berbasis median"**.
 
-Di subbab sebelumnya, uji $F$ ANOVA pada tiga club golf menolak $H_0$ dengan sangat meyakinkan: $F_{\text{hit}} = 25{,}2755 > F_U = 3{,}8853$. Tetapi ingat batasannya: kamu baru tahu *paling sedikit satu* rataan jarak club berbeda dari yang lain, belum tahu club mana berbeda dari club mana.
+Uji $F$ tiga club menolak $H_0$: $F_{\text{hit}} = 25{,}2755 > F_U = 3{,}8853$. Tetapi baru ketahuan *paling sedikit satu* rataan berbeda — belum club mana berbeda dari club mana. Godaan tercepat: ulang uji $t$ tiap pasangan (1–2, 1–3, 2–3). Dengan tiga uji pada $\alpha = 0{,}05$, peluang paling sedikit satu pasangan keliru dinyatakan berbeda menjadi $1 - (0{,}95)^3 \approx 0{,}1426$.
 
-Godaan tercepat adalah mengulang uji $t$ untuk tiap pasangan: Club 1 vs Club 2, Club 1 vs Club 3, dan Club 2 vs Club 3. Masalahnya, dengan tiga uji pada $\alpha = 0{,}05$, peluang paling sedikit satu pasangan keliru dinyatakan berbeda membengkak menjadi $1 - (0{,}95)^3 \approx 0{,}1426$ — hampir tiga kali lipat janji $5\%$-mu!
+Angka $14{,}26\%$ itu hampir tiga kali janji $5\%$-mu — inilah **galat keluarga** (*family-wise error*): makin banyak pasangan, makin besar peluang satu alarm palsu muncul.
 
-Prosedur **Tukey–Kramer** menyelesaikan masalah itu dengan satu batas pembanding bersama yang sudah dikoreksi untuk banyaknya pasangan, disebut *critical range*. Pasangan yang selisih absolut rataannya melewati *critical range* dinyatakan berbeda signifikan, sementara peluang error Tipe I gabungan tetap terkendali di $\alpha$.
-
-Bagian kedua subbab ini berbalik memeriksa asumsi kesamaan ragam lewat **uji Levene berbasis median**. Caranya sederhana: ubah tiap observasi menjadi jarak absolutnya terhadap **median** kelompoknya, lalu jalankan ANOVA satu arah atas jarak-jarak tersebut.
+**Tukey–Kramer** memperbaikinya dengan satu batas bersama yang sudah dikoreksi banyaknya pasangan: *critical range*. Selisih absolut yang melewati batas itu dinyatakan berbeda signifikan, dan galat keluarga tetap terkendali di $\alpha$. Bagian kedua memeriksa asumsi ragam sama lewat **Levene berbasis median**. Tiap observasi diubah jadi jarak absolut dari **median** kelompoknya, lalu ANOVA dijalankan atas jarak-jarak itu.
 
 <BahasaGampang judul="Satu penggaris bersama untuk semua vendor, plus ukur jarak dari median">
 
-Bayangkan kamu membandingkan 3 vendor pengantar barang dan uji $F$ ANOVA sudah memberi sinyal ada perbedaan. Jika kamu mengecek pasangan satu per satu memakai uji $t$ biasa, itu seperti memakai penggaris pendek yang gampang membuat selisih kebetulan terlihat besar — makin banyak vendor, makin sering kamu tertipu alarm palsu.
+Bayangkan membandingkan 3 vendor pengantar barang, dan ANOVA sudah memberi sinyal ada perbedaan. Mengecek pasangan satu per satu dengan uji $t$ biasa seperti memakai penggaris pendek: selisih kebetulan gampang terlihat besar, dan makin banyak vendor makin sering kamu tertipu alarm palsu.
 
-Tukey–Kramer menggantinya dengan **satu penggaris yang lebih panjang** (*critical range*) karena sudah membayar penalti banyaknya pasangan di muka lewat nilai $Q_U$. Hanya selisih rataan antar-vendor yang melampaui panjang penggaris bersama ini yang sah disebut berbeda signifikan.
+Tukey–Kramer memakai **satu penggaris lebih panjang** (*critical range*), karena penalti banyaknya pasangan sudah dibayar di muka lewat $Q_U$. Hanya selisih yang melampaui penggaris bersama ini yang sah disebut berbeda signifikan.
 
-Sementara itu, uji Levene ibarat mengecek apakah sebaran keterlambatan tiap vendor sama-sama stabil atau ada yang liar. Kamu cukup menghitung seberapa jauh tiap pengiriman menyimpang dari median vendornya, lalu menjalankan ANOVA atas angka penyimpangan itu.
+Levene ibarat mengecek sebaran keterlambatan tiap vendor sama stabil atau ada yang liar. Hitung jauh tiap pengiriman dari median vendornya, lalu ANOVA atas angka penyimpangan itu.
 
 </BahasaGampang>
 
@@ -74,19 +70,17 @@ Sementara itu, uji Levene ibarat mengecek apakah sebaran keterlambatan tiap vend
 
 <Definisi judul="Prosedur Tukey–Kramer dan uji Levene">
 
-Merujuk pada *Chapter 11.pdf* hlm. 29–34, **prosedur Tukey–Kramer** adalah uji lanjut (*post-hoc*) yang memberi tahu pasangan rataan populasi mana saja yang berbeda signifikan sesudah ANOVA menolak $H_0$. Prosedur ini membandingkan selisih absolut rataan sampel tiap pasangan $|\bar{x}_j - \bar{x}_{j'}|$ dengan *critical range* pasangan tersebut.
+Merujuk *Chapter 11.pdf* hlm. 29–34, **Tukey–Kramer** adalah uji lanjut (*post-hoc*) sesudah ANOVA menolak $H_0$. Selisih absolut tiap pasangan $\lvert\bar{x}_j - \bar{x}_{j'}\rvert$ dibandingkan dengan *critical range* pasangan itu.
 
-Banyaknya pasangan dari $c$ kelompok adalah $c(c-1)/2$. Suatu pasangan dinyatakan berbeda signifikan bila selisih absolutnya **lebih besar** daripada *critical range*-nya, dengan $MSW$ dan derajat bebas galat $n_T - c$ diambil dari tabel ANOVA asal.
+Banyak pasangan dari $c$ kelompok adalah $c(c-1)/2$. Pasangan berbeda signifikan bila selisih absolutnya **lebih besar** daripada *critical range*-nya, dengan $MSW$ dan db galat $n_T - c$ dari tabel ANOVA asal.
 
-**Asumsi ANOVA** yang dinyatakan sumber (hlm. 33) adalah:
+**Tiga asumsi ANOVA** (hlm. 33):
 
-- **Keacakan dan kebebasan** (*randomness and independence*): sampel acak diambil dari $c$ kelompok (atau perlakuan ditetapkan secara acak) dan observasi saling bebas.
-- **Normalitas** (*normality*): nilai sampel tiap kelompok berasal dari populasi berdistribusi normal.
-- **Kesamaan ragam** (*homogeneity of variance*): ragam populasi tiap kelompok sama, yang diperiksa secara formal dengan **uji Levene**:
+- **Keacakan dan kebebasan**: sampel acak dari $c$ kelompok (atau perlakuan ditetapkan acak) dan observasi saling bebas.
+- **Normalitas**: nilai tiap kelompok berasal dari populasi berdistribusi normal.
+- **Kesamaan ragam**: ragam populasi tiap kelompok sama, diperiksa formal dengan **uji Levene**: $$H_0: \sigma_1^2 = \sigma_2^2 = \dots = \sigma_c^2 \qquad \text{vs.} \qquad H_1: \text{tidak semua } \sigma_j^2 \text{ sama}.$$
 
-$$H_0: \sigma_1^2 = \sigma_2^2 = \dots = \sigma_c^2 \qquad \text{vs.} \qquad H_1: \text{tidak semua } \sigma_j^2 \text{ sama}.$$
-
-Uji Levene berbasis **median** (bentuk Brown–Forsythe yang dipakai sumber) berjalan dalam tiga langkah: rumuskan $H_0/H_1$ di atas, hitung $Z_{ij} = |X_{ij} - \text{median}_j|$, lalu jalankan ANOVA satu arah atas $Z_{ij}$. Statistik $F$ dari ANOVA atas $Z_{ij}$ adalah $F_{\text{Levene}}$ dengan daerah penolakan ekor kanan.
+Levene berbasis **median** (bentuk Brown–Forsythe pada sumber) berjalan tiga langkah: rumuskan $H_0/H_1$, hitung $Z_{ij} = \lvert X_{ij} - \text{median}_j\rvert$, lalu ANOVA satu arah atas $Z_{ij}$. Statistik $F$ hasil ANOVA itu adalah $F_{\text{Levene}}$, daerah penolakan ekor kanan.
 
 </Definisi>
 
@@ -94,16 +88,16 @@ Uji Levene berbasis **median** (bentuk Brown–Forsythe yang dipakai sumber) ber
 
 <TabelGeser judul="Daftar simbol Tukey–Kramer dan Levene">
 
-| Simbol | Arti dalam bahasa biasa | Contoh angka pada tiga club (Contoh 2–3) |
+| Simbol | Arti | Contoh tiga club (Contoh 2–3) |
 | --- | --- | --- |
-| $c$ | Banyak kelompok (taraf faktor) | $3$ club |
+| $c$ | Banyak kelompok | $3$ club |
 | $n_j$, $n_{j'}$ | Ukuran sampel dua kelompok yang dibandingkan | $5$ dan $5$ |
 | $n_T - c$ | Derajat bebas galat (penyebut $MSW$) | $15 - 3 = 12$ |
 | $MSW$ | Kuadrat tengah dalam kelompok dari ANOVA | $93{,}3$ |
-| $Q_U$ | Nilai kritis rentang terstudentisasi (*studentized range*) untuk $c$ kelompok dan $n_T - c$ db galat | $3{,}77$ (tabel, $\alpha = 5\%$) |
-| $\lvert\bar{x}_j - \bar{x}_{j'}\rvert$ | Selisih absolut rataan sampel pasangan $j$ dan $j'$ | $23{,}2$; $43{,}4$; $20{,}2$ |
-| *Critical range* | Batas minimum selisih agar pasangan dinyatakan berbeda signifikan | $16{,}2980$ (eksak); $16{,}285$ (tabel sumber) |
-| $Z_{ij} = \lvert X_{ij} - \text{median}_j\rvert$ | Simpangan absolut observasi dari median kelompoknya (data uji Levene) | Club 1: $3, 12, 10, 14, 0$ |
+| $Q_U$ | Nilai kritis rentang terstudentisasi untuk $c$ kelompok, db galat $n_T-c$ | $3{,}77$ (tabel, $\alpha = 5\%$) |
+| $\lvert\bar{x}_j - \bar{x}_{j'}\rvert$ | Selisih absolut rataan pasangan | $23{,}2$; $43{,}4$; $20{,}2$ |
+| *Critical range* | Batas minimum selisih agar berbeda signifikan | $16{,}2980$ (eksak); $16{,}285$ (tabel sumber) |
+| $Z_{ij} = \lvert X_{ij} - \text{median}_j\rvert$ | Simpangan absolut dari median kelompok (data Levene) | Club 1: $3, 12, 10, 14, 0$ |
 | $F_{\text{Levene}}$ | Statistik $F$ dari ANOVA atas $Z_{ij}$ | $0{,}0924$ |
 
 </TabelGeser>
@@ -116,21 +110,14 @@ Uji Levene berbasis **median** (bentuk Brown–Forsythe yang dipakai sumber) ber
 
 $$\text{Critical Range} = Q_U \sqrt{\frac{MSW}{2} \left( \frac{1}{n_j} + \frac{1}{n_{j'}} \right)}$$
 
-**Terjemahan lisan dan arti setiap simbol** (*Chapter 11.pdf* hlm. 30):
+**Bedah suku demi suku** (hlm. 30):
 
-- **$Q_U$:** nilai dari distribusi rentang terstudentisasi pada Lampiran E.9 dengan $c$ kelompok (kolom $k = c$) dan derajat bebas galat $n_T - c$ (baris) pada taraf $\alpha$. Nilai $Q_U$ membesar saat $c$ bertambah untuk membayar koreksi error Tipe I gabungan di muka.
-- **$MSW$:** kuadrat tengah dalam kelompok dari tabel ANOVA asal, sehingga Tukey–Kramer meminjam informasi ragam dari **semua** kelompok, bukan hanya dua kelompok yang sedang dibandingkan.
-- **Faktor galat baku pasangan:** penggaris selisih dua rataan memakai $MSW$ bersama:
+- **$Q_U$ — harga koreksi keluarga.** Nilai distribusi rentang terstudentisasi, Lampiran E.9: kolom $k = c$, baris db galat $n_T - c$, pada taraf $\alpha$. $Q_U$ membesar saat $c$ bertambah, karena pasangan yang dibandingkan makin banyak dan alarm palsu harus tetap terkendali.
+- **$MSW$ — ragam bersama semua kelompok.** Diambil dari tabel ANOVA asal, bukan hanya dua kelompok yang dibandingkan. Semua kelompok menyumbang informasi ragam, sehingga db-nya $n_T - c$.
+- **$\sqrt{(MSW/2)(1/n_j + 1/n_{j'})}$ — galat baku selisih dua rataan.** Sampel kecil membuat $1/n$ besar, penggaris memanjang, dan bukti yang dituntut lebih kuat. Faktor $1/2$ muncul karena rentang terstudentisasi diskalakan terhadap galat baku satu rataan.
+- **$n$ sama ($n_j = n_{j'} = n$):** $(MSW/2)(1/n + 1/n) = MSW/n$, jadi $\text{Critical Range} = Q_U\sqrt{MSW/n}$, satu batas untuk semua pasangan. Bila $n$ tak sama, tiap pasangan punya batas sendiri.
 
-$$SE_{\text{Tukey}} = \sqrt{\frac{MSW}{2} \left( \frac{1}{n_j} + \frac{1}{n_{j'}} \right)}.$$
-
-- **Kasus ukuran sampel sama ($n_j = n_{j'} = n$):** karena faktor di dalam akar menyederhana:
-
-$$\frac{MSW}{2}\left(\frac{1}{n} + \frac{1}{n}\right) = \frac{MSW}{n},$$
-
-  maka rumus menyederhana menjadi $\text{Critical Range} = Q_U \sqrt{MSW/n}$. Jika $n_j \neq n_{j'}$, tiap pasangan mempunyai *critical range*-nya sendiri (pasangan bersampel lebih kecil mendapat batas lebih lebar).
-
-**Cara membaca tabel E.9.** Baris adalah derajat bebas galat ($n_T - c$), kolom adalah banyak kelompok ($k = c$), angka atas untuk $\alpha = 5\%$ dan angka bawah untuk $\alpha = 1\%$ (slide 36–37):
+**Baca tabel E.9:** baris = db galat ($n_T - c$), kolom = banyak kelompok ($k = c$), angka atas $\alpha = 5\%$, angka bawah $\alpha = 1\%$ (slide 36–37).
 
 <TabelGeser judul="Cuplikan tabel Tukey (Lampiran E.9): angka atas α = 5%, angka bawah α = 1%">
 
@@ -141,49 +128,49 @@ $$\frac{MSW}{2}\left(\frac{1}{n} + \frac{1}{n}\right) = \frac{MSW}{n},$$
 
 </TabelGeser>
 
-Untuk tiga club pada $\alpha = 5\%$, baris db galat $12$ dan kolom $k = 3$ memberi $Q_U = 3{,}77$ (eksak: $3{,}7729$).
+Tiga club, $\alpha = 5\%$: baris $12$, kolom $k = 3$ memberi $Q_U = 3{,}77$ (eksak $3{,}7729$). Db galat membesar membuat $Q_U$ mengecil, karena $MSW$ diduga makin presisi.
 
 </Rumus>
 
 <Rumus judul="Uji Levene: ANOVA satu arah atas simpangan absolut dari median" latex={'Z_{ij} = |X_{ij} - \\text{median}_j|, \\qquad F_{\\text{Levene}} = \\frac{MSA^{*}}{MSW^{*}}'}>
 
-$$Z_{ij} = |X_{ij} - \text{median}_j|, \qquad F_{\text{Levene}} = \frac{MSA^{*}}{MSW^{*}}$$
+$$Z_{ij} = \lvert X_{ij} - \text{median}_j\rvert, \qquad F_{\text{Levene}} = \frac{MSA^{*}}{MSW^{*}}$$
 
-**Terjemahan lisan dan arti setiap simbol** (*Chapter 11.pdf* hlm. 34):
-
-- **$Z_{ij}$:** jarak absolut observasi terhadap **median** kelompoknya. Kelompok yang ragamnya besar menghasilkan rata-rata $Z_{ij}$ yang besar, sedangkan kelompok yang rapat menghasilkan rata-rata $Z_{ij}$ yang kecil.
-- **$MSA^{*}$ dan $MSW^{*}$:** kuadrat tengah antar dan dalam kelompok yang dihitung **dari data $Z_{ij}$** dengan derajat bebas $(c - 1, n_T - c)$.
-- **$F_{\text{Levene}}$ dan daerah penolakan:** selalu **ekor kanan**. Tolak $H_0: \sigma_1^2 = \dots = \sigma_c^2$ bila $F_{\text{Levene}} > F_U$ pada $(c - 1, n_T - c)$, atau *p-value* $< \alpha$.
-- **Kaitan ke Subbab 10.5:** untuk $c = 2$, uji $F$ dua ragam memakai rasio $s_1^2/s_2^2$, sedangkan uji Levene memakai ANOVA atas $Z_{ij}$ sehingga langsung terdefinisi untuk $c \ge 3$ kelompok dan lebih tahan terhadap pelanggaran normalitas.
+- **$Z_{ij}$:** jarak absolut dari **median** kelompok. Ragam besar menghasilkan rataan $Z_{ij}$ besar; kelompok rapat menghasilkan rataan $Z_{ij}$ kecil. Median dipilih agar tahan terhadap pencilan dan pelanggaran normalitas.
+- **$MSA^{*}$, $MSW^{*}$:** kuadrat tengah antar dan dalam kelompok dari data $Z_{ij}$, db $(c-1, n_T-c)$.
+- **Keputusan:** selalu ekor kanan. Tolak $H_0$ ragam sama bila $F_{\text{Levene}} > F_U$ pada $(c-1, n_T-c)$, atau *p-value* $< \alpha$.
+- **Kaitan 10.5:** untuk $c = 2$ ada uji $F$ dua ragam ($s_1^2/s_2^2$). Levene terdefinisi langsung untuk $c \ge 3$ dan lebih tahan pelanggaran normalitas.
 
 </Rumus>
 
-<TabelGeser judul="Tabel Keputusan Cepat ANOVA, Tukey–Kramer & Uji Levene">
+<TabelGeser judul="Tabel Keputusan: kapan Tukey, kapan asumsi dilanggar">
 
-| Pertanyaan UAS | Syarat Masuk & Alat Uji | Rumus & Cara Baca Tabel | Kesimpulan Bisnis/Konteks |
+| Situasi | Alat / tindakan | Cara baca | Kesimpulan yang sah |
 | :--- | :--- | :--- | :--- |
-| Apakah minimal 1 rataan berbeda ($c \ge 3$, 1 faktor)? | **ANOVA Satu Arah** (11.2); cegah inflasi $1-(1-\alpha)^m$ dari uji-$t$ berulang | $SST = SSA + SSW$; $MS = SS/df$; baca $F_U$ pada kolom $c-1$, baris $n_T-c$ (ekor kanan) | **Tolak $H_0$:** minimal 1 rataan berbeda (jangan tunjuk pasangan dulu!) |
-| Setelah ANOVA signifikan, **pasangan mana yang berbeda**? | **Tukey–Kramer** (hanya jika $F$ ANOVA menolak $H_0$!) | Baca $Q_U$ tabel E.9 (baris $n_T-c$, kolom $c$); beda signifikan bila $\lvert \bar{x}_j - \bar{x}_{j'}\rvert > CR$ | Sebutkan pasangan mana berbeda signifikan dan mana yang belum terbukti berbeda untuk dasar keputusan |
-| Apakah **ragam semua kelompok sama** ($c \ge 3$)? | **Uji Levene (median)** (untuk $c=2$, bisa pakai uji $F$ 2 ragam 10.5) | Bentuk $Z_{ij} = \lvert X_{ij} - \text{median}_j\rvert$; hitung $F_{\text{Levene}} = MSA^*/MSW^*$; baca $F(c-1, n_T-c)$ ekor kanan | **Gagal tolak $H_0$:** belum cukup bukti ragam berbeda (asumsi aman, **bukan** ragam terbukti sama!) |
-| Menguji **2 faktor + interaksi** sekaligus ($n' \ge 2$)? | **ANOVA Dua Arah** (11.4) | $SS_T = SS_A + SS_B + SS_{AB} + SS_E$; baca $F_{AB}$ **lebih dulu** | Jika interaksi signifikan, simpulkan **per sel/kombinasi** |
+| ANOVA menolak $H_0$, ditanya pasangan mana berbeda | **Tukey–Kramer** | $Q_U$ E.9 (baris $n_T-c$, kolom $c$); beda bila $\lvert\bar{x}_j-\bar{x}_{j'}\rvert > CR$ | Sebut pasangan signifikan dan yang belum terbukti berbeda |
+| ANOVA gagal menolak $H_0$ | **Berhenti** — jangan Tukey, jangan uji $t$ berulang | Galat keluarga uji berulang $1-(1-\alpha)^{c(c-1)/2}$ | Belum ada perbedaan terbukti untuk dilacak |
+| Ragam kelompok dicurigai tak sama ($c \ge 3$) | **Levene (median)** | $Z_{ij}=\lvert X_{ij}-\text{median}_j\rvert$; $F_{\text{Levene}}=MSA^*/MSW^*$ vs $F(c-1,n_T-c)$ ekor kanan | Gagal tolak = belum cukup bukti ragam berbeda, bukan terbukti sama |
+| Levene menolak $H_0$ ragam | Asumsi ragam sama dilanggar | $F$ ANOVA dan Tukey bisa menyesatkan, terutama $n$ tak sama | Laporkan pelanggaran; pertimbangkan transformasi / metode tahan ragam tak sama |
+| Observasi tidak bebas / tidak acak | Asumsi kebebasan dilanggar | Tidak ada koreksi hitung yang menyelamatkan | Kesimpulan $F$ dan Tukey tidak dapat dipercaya |
+| Normalitas diragukan, $n$ kecil | Baca *p-value* hati-hati | Levene median lebih tahan; plot residu membantu | ANOVA cukup tahan bila $n$ seimbang dan pelanggaran ringan |
 
 </TabelGeser>
 
 <KapanDipakai judul="Kapan Tukey–Kramer dan Levene dipakai, dan kapan bukan">
 
-Gunakan **Tukey–Kramer** hanya bila ANOVA satu arah sudah menolak $H_0$ pada $\alpha$ yang sama dan kamu membandingkan rataan semua pasangan kelompok secara independen. Kata kunci soal: *"pasangan mana yang berbeda"*, *"uji lanjut"*, atau *"setelah ANOVA signifikan, tentukan kelompok mana yang berbeda"*.
+Pakai **Tukey–Kramer** hanya bila ANOVA sudah menolak $H_0$ pada $\alpha$ yang sama dan semua pasangan rataan dibandingkan. Kata kunci soal: *"pasangan mana yang berbeda"*, *"uji lanjut"*, *"setelah ANOVA signifikan"*.
 
-Jangan jalankan Tukey–Kramer bila ANOVA gagal menolak $H_0$, dan jangan menggantinya dengan uji $t$ berulang tanpa koreksi. Gunakan **uji Levene** khusus untuk memeriksa asumsi kesamaan ragam ($\sigma_j^2$), bukan untuk menguji rataan ($\mu_j$).
+Jangan jalankan Tukey bila ANOVA gagal menolak, dan jangan ganti dengan uji $t$ berulang tanpa koreksi. Pakai **Levene** untuk asumsi ragam ($\sigma_j^2$), bukan menguji rataan ($\mu_j$).
 
 </KapanDipakai>
 
 <Catatan judul="Cara hitung di lembar Excel (lembar JUNA) dan cek dengan fungsi">
 
-Sumber menyertakan lembar hitung **CHAPTER 11 JUNA MANTAP.xlsx** (lembar 1) yang mengerjakan ANOVA club, uji Levene, dan Tukey–Kramer:
+Lembar **CHAPTER 11 JUNA MANTAP.xlsx** (lembar 1) mengerjakan ANOVA club, Levene, dan Tukey–Kramer:
 
-- **Median dan simpangan absolut:** median tiap club dihitung dengan `=MEDIAN(...)` ($251$, $227$, $204$), lalu tiap simpangan absolut dengan `=ABS(data - median_kelompok)` sehingga rataan simpangannya $7{,}8$, $7{,}0$, dan $6{,}2$ (grand mean $7{,}0$).
-- **ANOVA atas simpangan absolut:** lembar itu menyusun $SSA^{*} = 6{,}4$ dan $SSW^{*} = 415{,}6$, memberi $F_{\text{Levene}} = (6{,}4/2)/(415{,}6/12) \approx 0{,}0924$ melawan $F$ tabel $3{,}88$.
-- **Critical range Tukey:** lembar itu memakai `=QU*(SQRT((MSW/2)*(1/5+1/5)))` dengan $QU = 3{,}77$ untuk $\alpha = 5\%$ ($16{,}285$) dan $QU = 5{,}05$ untuk $\alpha = 1\%$ ($21{,}815$). Nilai kritis $F$ untuk Levene dicek dengan `=F.INV.RT(alpha, c-1, nT-c)`, sedangkan $Q_U$ tetap dibaca dari tabel E.9.
+- **Median dan simpangan:** `=MEDIAN(...)` memberi $251$, $227$, $204$; `=ABS(data - median_kelompok)` memberi rataan simpangan $7{,}8$, $7{,}0$, $6{,}2$ (grand mean $7{,}0$).
+- **ANOVA atas simpangan:** $SSA^{*} = 6{,}4$, $SSW^{*} = 415{,}6$, jadi $F_{\text{Levene}} = (6{,}4/2)/(415{,}6/12) \approx 0{,}0924$ melawan $F$ tabel $3{,}88$.
+- **Critical range:** `=QU*(SQRT((MSW/2)*(1/5+1/5)))`, $QU = 3{,}77$ pada 5% ($16{,}285$) dan $5{,}05$ pada 1% ($21{,}815$). $F$ kritis Levene dicek `=F.INV.RT(alpha, c-1, nT-c)`; $Q_U$ tetap dari tabel E.9.
 
 </Catatan>
 
@@ -197,15 +184,15 @@ Sumber menyertakan lembar hitung **CHAPTER 11 JUNA MANTAP.xlsx** (lembar 1) yang
 
 ## Prosedur langkah demi langkah
 
-Ikuti **7 langkah baku MSP** berikut untuk uji lanjut Tukey–Kramer (dan modifikasi yang ditandai untuk uji Levene).
+Ikuti **7 langkah baku MSP**; tanda Levene menunjukkan modifikasinya.
 
-1. **Rumuskan $H_0$ dan $H_1$, serta periksa syarat masuknya.** Untuk Tukey–Kramer, pastikan uji $F$ ANOVA satu arah sudah menolak $H_0$; hipotesis berpasangannya $H_0: \mu_j = \mu_{j'}$ melawan $H_1: \mu_j \neq \mu_{j'}$. Untuk Levene, tuliskan $H_0: \sigma_1^2 = \dots = \sigma_c^2$ melawan $H_1$: tidak semua $\sigma_j^2$ sama.
-2. **Tetapkan taraf nyata $\alpha$**, bersama $c$, $n_j$, total $n_T$, dan derajat bebas galat $n_T - c$ (pada Tukey–Kramer, $\alpha$ harus sama dengan $\alpha$ ANOVA sebelumnya).
-3. **Pilih statistik uji dan alasannya.** Gunakan **Tukey–Kramer** untuk membandingkan semua pasangan sesudah ANOVA signifikan (terkoreksi untuk $c$ kelompok dan memakai $MSW$ bersama). Gunakan **uji Levene berbasis median** (ANOVA atas $Z_{ij} = |X_{ij} - \text{median}_j|$) untuk kesamaan ragam.
-4. **Tentukan nilai kritis dan aturan keputusan.** Untuk Tukey–Kramer, baca $Q_U$ dari tabel E.9 (baris $n_T - c$, kolom $k = c$), hitung *critical range*, lalu putuskan berbeda signifikan bila $|\bar{x}_j - \bar{x}_{j'}| > \text{Critical Range}$. Untuk Levene, baca $F_U$ ekor kanan berderajat bebas $(c - 1, n_T - c)$ dan tolak $H_0$ bila $F_{\text{Levene}} > F_U$.
-5. **Hitung dengan substitusi lengkap.** Untuk Tukey–Kramer: hitung semua $|\bar{x}_j - \bar{x}_{j'}|$ dan *critical range* tiap pasangan (sama untuk semua bila $n_j$ sama; berbeda per pasangan bila $n_j$ tak sama). Untuk Levene: hitung median kelompok, susun $Z_{ij}$, lalu hitung $SSA^{*}$, $SSW^{*}$, $MSA^{*}$, $MSW^{*}$, dan $F_{\text{Levene}}$.
-6. **Ambil keputusan per pasangan (Tukey) atau keputusan ragam (Levene).** Rangkum hasil Tukey–Kramer dalam tabel perbandingan pasangan; untuk Levene, bandingkan $F_{\text{Levene}}$ terhadap $F_U$ atau *p-value* terhadap $\alpha$.
-7. **Tulis kesimpulan dalam konteks bisnis/masalah.** Untuk Tukey–Kramer, sebutkan pasangan mana yang berbeda signifikan dan mana yang tidak untuk tindak lanjut keputusan. Untuk Levene, gagal menolak berarti belum terdapat cukup bukti ragam berbeda, **bukan** ragam terbukti sama.
+1. **Hipotesis dan syarat masuk.** Tukey: pastikan $F$ ANOVA sudah menolak $H_0$; per pasangan $H_0: \mu_j = \mu_{j'}$ vs $H_1: \mu_j \neq \mu_{j'}$. Levene: $H_0: \sigma_1^2 = \dots = \sigma_c^2$ vs $H_1$: tidak semua $\sigma_j^2$ sama.
+2. **Tetapkan $\alpha$, $c$, $n_j$, $n_T$, db galat $n_T-c$.** Pada Tukey, $\alpha$ sama dengan $\alpha$ ANOVA sebelumnya.
+3. **Pilih statistik uji.** Tukey–Kramer untuk semua pasangan sesudah ANOVA signifikan ($MSW$ bersama, terkoreksi $c$). Levene median (ANOVA atas $Z_{ij}$) untuk ragam sama.
+4. **Nilai kritis dan aturan.** Tukey: baca $Q_U$ E.9 (baris $n_T-c$, kolom $k=c$), hitung *critical range*, beda signifikan bila $\lvert\bar{x}_j-\bar{x}_{j'}\rvert > CR$. Levene: tolak bila $F_{\text{Levene}} > F_U$ ekor kanan $(c-1, n_T-c)$.
+5. **Hitung lengkap.** Tukey: semua selisih absolut dan $CR$ tiap pasangan (satu bila $n$ sama). Levene: median, $Z_{ij}$, lalu $SSA^{*}$, $SSW^{*}$, $MSA^{*}$, $MSW^{*}$, $F_{\text{Levene}}$.
+6. **Keputusan.** Tukey: tabel per pasangan. Levene: bandingkan $F_{\text{Levene}}$ dengan $F_U$, atau *p-value* dengan $\alpha$.
+7. **Kesimpulan konteks.** Sebut pasangan yang berbeda dan yang belum terbukti. Levene gagal menolak berarti belum cukup bukti ragam berbeda, **bukan** ragam terbukti sama.
 
 ## Contoh soal
 
@@ -218,338 +205,205 @@ Ikuti **7 langkah baku MSP** berikut untuk uji lanjut Tukey–Kramer (dan modifi
 />
 
 <Contoh judul="Tiga metode belajar: critical range terpandu sesudah ANOVA signifikan" tingkat="mudah" id="ex-msp-11-03-001" hasil="2.5052" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="1 · Diketahui, ditanya, ide cepat">
+*Adaptasi data Contoh 1 Subbab 11.1–11.2: tiga metode belajar, tiga siswa per metode.*
 
-*Sumber: Adaptasi (melanjutkan data Contoh 1 pada Subbab 11.1–11.2: tiga metode belajar, tiga siswa per metode).*
+**Diketahui.** Rataan A, B, C adalah $6$, $9$, $12$; $n = 3$ per metode; $MSW = 1$; db galat $6$; $F_{\text{hit}} = 27{,}0000 > F_U = 5{,}1433$, jadi $H_0$ ditolak pada $\alpha = 0{,}05$.
 
-**Diketahui.** Rataan skor Metode A, B, C adalah $6$, $9$, dan $12$ dengan $n = 3$ siswa per metode. ANOVA satu arah menghasilkan $MSW = 1$, derajat bebas galat $6$, dan $F_{\text{hit}} = 27{,}0000 > F_U = 5{,}1433$ sehingga $H_0$ ditolak pada $\alpha = 0{,}05$.
+**Ditanya.** Pasangan mana berbeda signifikan menurut Tukey–Kramer 5%? ($Q_U$ E.9, $c=3$, db galat $6$: $4{,}34$.)
 
-**Ditanya.** Dengan prosedur Tukey–Kramer pada $\alpha = 0{,}05$, pasangan metode mana saja yang berbeda signifikan? ($Q_U$ tabel E.9 untuk $c = 3$ dan db galat $6$ adalah $4{,}34$.)
-
+**Ide Cepat.** Syarat masuk sah dan $n$ sama, jadi cukup satu $CR = Q_U\sqrt{MSW/n}$ untuk ketiga selisih.
 </Langkah>
-<Langkah judul="Ide Cepat · Strategi Pengerjaan">
+**Jawab.**
+<Langkah judul="2 · Syarat masuk dan nilai QU">
+Banyak pasangan $3(3-1)/2 = 3$ (A–B, A–C, B–C), tiap pasangan menguji $H_0: \mu_j = \mu_{j'}$ vs $H_1: \mu_j \neq \mu_{j'}$.
 
-**Ide Cepat.** Karena $F$ ANOVA sudah menolak $H_0$, syarat masuk Tukey–Kramer sah. Semua ukuran sampel sama ($n = 3$), jadi cukup hitung satu *critical range* bersama $Q_U \sqrt{MSW/n}$ lalu bandingkan terhadap ketiga selisih absolut.
-
+Tabel E.9 baris db galat $6$, kolom $k = 3$: $Q_U = 4{,}34$ pada 5% (eksak $4{,}3392$).
 </Langkah>
-<Langkah judul="Langkah 1 · Periksa syarat masuk dan baca QU">
-
-**Langkah 1.** Banyaknya pasangan untuk $c = 3$ adalah $3(3-1)/2 = 3$ pasangan (A–B, A–C, B–C), masing-masing menguji $H_0: \mu_j = \mu_{j'}$ melawan $H_1: \mu_j \neq \mu_{j'}$.
-
-Dari tabel E.9, baris db galat $6$ dan kolom $k = 3$ memberi $Q_U = 4{,}34$ untuk $\alpha = 5\%$ (nilai eksak: $4{,}3392$).
-
-</Langkah>
-<Langkah judul="Langkah 2 · Hitung critical range dan selisih pasangan">
-
-Karena $n = 3$ sama untuk semua kelompok, *critical range* bersamanya adalah:
-
+<Langkah judul="3 · Critical range dan selisih pasangan">
 $$
-\begin{aligned}
-\text{Critical Range} &= Q_U \sqrt{\frac{MSW}{n}} = 4{,}3392 \sqrt{\frac{1}{3}} \\
-&\approx 4{,}3392 \times 0{,}5774 \approx \boxed{2{,}5052}.
-\end{aligned}
+\text{Critical Range} = 4{,}3392\sqrt{\frac{1}{3}} \approx 4{,}3392 \times 0{,}5774 \approx \boxed{2{,}5052}.
 $$
 
-(Dengan $Q_U$ tabel $4{,}34$, hasilnya $2{,}5062$; keputusan tiap pasangan identik.) Selisih absolut tiap pasangan adalah:
-
-$$
-\begin{aligned}
-|\bar{x}_A - \bar{x}_B| &= |6 - 9| = 3, \\
-|\bar{x}_A - \bar{x}_C| &= |6 - 12| = 6, \\
-|\bar{x}_B - \bar{x}_C| &= |9 - 12| = 3.
-\end{aligned}
-$$
-
+Dengan $Q_U$ tabel $4{,}34$ hasilnya $2{,}5057$; keputusan tidak berubah. Selisih absolut: $\lvert6-9\rvert = 3$ (A–B), $\lvert6-12\rvert = 6$ (A–C), $\lvert9-12\rvert = 3$ (B–C).
 </Langkah>
-<Langkah judul="Langkah 3 · Putuskan dan simpulkan">
+<Langkah judul="4 · Keputusan dan cek jebakan">
+Ketiga selisih ($3, 6, 3$) melewati $2{,}5052$, jadi **setiap pasangan metode berbeda signifikan** pada 5%.
 
-| Pasangan | Selisih absolut | *Critical range* | Keputusan pada 5% |
-| :--- | :---: | :---: | :--- |
-| A–B | $3$ | $2{,}5052$ | Berbeda signifikan |
-| A–C | $6$ | $2{,}5052$ | Berbeda signifikan |
-| B–C | $3$ | $2{,}5052$ | Berbeda signifikan |
-
-**Jawaban akhir.** *Critical range* bersama adalah $\mathbf{2{,}5052}$, dan karena ketiga selisih absolut ($3, 6, 3$) melampauinya, **setiap pasangan metode berbeda signifikan** pada $\alpha = 0{,}05$.
-
-**Cek Cepat / Jebakan.** Batas $2{,}5052$ jauh lebih lebar daripada batas uji $t$ biasa karena sudah menjaga error Tipe I keluarga di $5\%$. Jebakan UAS: membaca tabel E.9 memakai baris $c - 1 = 2$ (bukan db galat $6$) sehingga *critical range* menjadi terlalu besar atau keliru.
-
+**Cek / Jebakan.** Batas ini lebih lebar daripada batas uji $t$ biasa karena menjaga galat keluarga di 5%. Jangan baca E.9 dengan baris $c-1 = 2$; baris yang benar db galat $6$.
 </Langkah>
 </Contoh>
-
 <Contoh judul="Tiga club golf: pasangan club mana yang berbeda? (sumber)" tingkat="sedang" id="ex-msp-11-03-002" hasil="16.2980" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="1 · Diketahui, ditanya, ide cepat">
+*Chapter 11.pdf hlm. 29–32; CHAPTER 11 JUNA MANTAP.xlsx lembar 1 baris 42–59.*
 
-*Sumber: Chapter 11.pdf hlm. 29–32 dan CHAPTER 11 JUNA MANTAP.xlsx lembar 1 (baris 42–59).*
+**Diketahui.** Rataan Club 1, 2, 3: $249{,}2$; $226{,}0$; $205{,}8$; lima pukulan per club. ANOVA menolak $H_0$: $F_{\text{hit}} = 25{,}2755$, $MSW = 93{,}3$, db galat $15-3 = 12$.
 
-**Diketahui.** Tiga club golf masing-masing dipukul lima kali dengan rataan jarak Club 1 $= 249{,}2$, Club 2 $= 226{,}0$, dan Club 3 $= 205{,}8$. ANOVA satu arah menolak $H_0$ dengan $F_{\text{hit}} = 25{,}2755$, $MSW = 93{,}3$, dan db galat $15 - 3 = 12$.
+**Ditanya.** Pasangan mana berbeda signifikan pada 5%, dan apa berubah pada 1%? (E.9: $Q_U = 3{,}77$ untuk 5%, $5{,}05$ untuk 1%.)
 
-**Ditanya.** Dengan prosedur Tukey–Kramer pada $\alpha = 0{,}05$, pasangan club mana saja yang berbeda signifikan, dan apa yang berubah pada $\alpha = 0{,}01$? (Tabel Lampiran E9: $Q_U = 3{,}77$ untuk 5% dan $Q_U = 5{,}05$ untuk 1%.)
-
+**Ide Cepat.** $n = 5$ sama, jadi satu $CR$ bersama per $\alpha$; bandingkan tiga selisih absolut terhadapnya.
 </Langkah>
-<Langkah judul="Ide Cepat · Strategi Pengerjaan">
-
-**Ide Cepat.** Hitung dulu tiga selisih absolut pasangan club, lalu bandingkan terhadap satu *critical range* bersama ($n = 5$ sama) untuk $\alpha = 5\%$ dan bandingkan ulang untuk cek $\alpha = 1\%$.
-
+**Jawab.**
+<Langkah judul="2 · Selisih absolut semua pasangan">
+$$
+\lvert249{,}2-226{,}0\rvert = 23{,}2, \quad \lvert249{,}2-205{,}8\rvert = 43{,}4, \quad \lvert226{,}0-205{,}8\rvert = 20{,}2.
+$$
 </Langkah>
-<Langkah judul="Langkah 1 · Hitung selisih absolut semua pasangan">
-
-**Langkah 1.** Syarat masuk terpenuhi karena ANOVA sudah menolak $H_0$. Ketiga selisih absolut pasangannya adalah:
+<Langkah judul="3 · QU dan critical range">
+E.9 baris $12$, kolom $k = 3$: $Q_U = 3{,}77$ pada 5% (eksak $3{,}7729$), $5{,}05$ pada 1% (eksak $5{,}0459$).
 
 $$
-\begin{aligned}
-|\bar{x}_1 - \bar{x}_2| &= |249{,}2 - 226{,}0| = 23{,}2, \\
-|\bar{x}_1 - \bar{x}_3| &= |249{,}2 - 205{,}8| = 43{,}4, \\
-|\bar{x}_2 - \bar{x}_3| &= |226{,}0 - 205{,}8| = 20{,}2.
-\end{aligned}
+\text{Critical Range}_{5\%} = 3{,}7729\sqrt{\frac{93{,}3}{5}} \approx 3{,}7729 \times 4{,}3205 \approx \boxed{16{,}2980}.
 $$
 
+Dengan $Q_U$ tabel, sumber/JUNA memperoleh $16{,}285$. Pada 1%: $5{,}0459 \times 4{,}3205 \approx 21{,}7970$ (tabel $21{,}815$).
 </Langkah>
-<Langkah judul="Langkah 2 · Baca QU dan hitung critical range">
+<Langkah judul="4 · Keputusan dan cek jebakan">
+Pada 5%, $23{,}2$, $43{,}4$, $20{,}2$ semuanya $> 16{,}2980$: **ketiga pasangan club berbeda signifikan**. Pada 1%, Club 2–Club 3 ($20{,}2 < 21{,}7970$) tidak lagi signifikan; dua pasangan lain tetap signifikan.
 
-Dari tabel E.9, baris db galat $12$ dan kolom $k = 3$ memberi $Q_U = 3{,}77$ pada 5% (eksak: $3{,}7729$) dan $Q_U = 5{,}05$ pada 1% (eksak: $5{,}0459$).
-
-Karena semua $n = 5$ sama, *critical range* pada 5% adalah:
-
-$$
-\begin{aligned}
-\text{Critical Range} &= Q_U \sqrt{\frac{MSW}{n}} = 3{,}7729 \sqrt{\frac{93{,}3}{5}} \\
-&\approx 3{,}7729 \times 4{,}3205 \approx \boxed{16{,}2980}.
-\end{aligned}
-$$
-
-(Dengan $Q_U$ tabel $3{,}77$, sumber dan lembar JUNA memperoleh $16{,}285$.) Pada 1%, *critical range* naik menjadi $5{,}0459 \times 4{,}3205 \approx 21{,}7970$ (tabel: $21{,}815$).
-
-</Langkah>
-<Langkah judul="Langkah 3 · Bandingkan, putuskan, dan simpulkan">
-
-| Pasangan | Selisih absolut | *Critical range* 5% | Keputusan pada 5% | Keputusan pada 1% (cek) |
-| :--- | :---: | :---: | :--- | :--- |
-| Club 1–Club 2 | $23{,}2$ | $16{,}2980$ | Berbeda signifikan | Berbeda signifikan ($23{,}2 > 21{,}7970$) |
-| Club 1–Club 3 | $43{,}4$ | $16{,}2980$ | Berbeda signifikan | Berbeda signifikan ($43{,}4 > 21{,}7970$) |
-| Club 2–Club 3 | $20{,}2$ | $16{,}2980$ | Berbeda signifikan | Tidak signifikan ($20{,}2 < 21{,}7970$) |
-
-**Jawaban akhir.** *Critical range* pada 5% adalah $\mathbf{16{,}2980}$ (sumber: $16{,}285$), dan **ketiga pasangan club berbeda signifikan pada 5%**. Pada 1%, pasangan Club 2–Club 3 ($20{,}2$) tidak lagi signifikan.
-
-**Cek Cepat / Jebakan.** Perubahan hasil di $\alpha = 1\%$ mengingatkan bahwa $\alpha$ harus dikunci sebelum melihat data. Jebakan umum: memakai ragam gabungan hanya dua club yang dibandingkan, bukan $MSW = 93{,}3$ dari ANOVA keseluruhan.
-
+**Cek / Jebakan.** $\alpha$ dikunci sebelum melihat data. Penyebutnya $MSW = 93{,}3$ dari ANOVA keseluruhan, bukan ragam gabungan dua club saja.
 </Langkah>
 </Contoh>
-
 <Contoh judul="Uji Levene pada data club: apakah ragam ketiga club sama? (sumber/JUNA)" tingkat="sedang" id="ex-msp-11-03-003" hasil="0.0924" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="1 · Diketahui, ditanya, ide cepat">
+*Chapter 11.pdf hlm. 33–34; Chapter11.ppt slide 40–41; JUNA lembar 1 baris 1–40.*
 
-*Sumber: Chapter 11.pdf hlm. 33–34, Chapter11.ppt slide 40–41, dan CHAPTER 11 JUNA MANTAP.xlsx lembar 1 (baris 1–40).*
+**Diketahui.** Club 1: $254, 263, 241, 237, 251$; Club 2: $234, 218, 235, 227, 216$; Club 3: $200, 222, 197, 206, 204$. Tiap $n_j = 5$, $n_T = 15$, $c = 3$.
 
-**Diketahui.** Data jarak tiga club golf: Club 1: $254, 263, 241, 237, 251$; Club 2: $234, 218, 235, 227, 216$; Club 3: $200, 222, 197, 206, 204$. Masing-masing $n_j = 5$, $n_T = 15$, $c = 3$.
+**Ditanya.** Levene median pada 5%: asumsi ragam sama dapat dipertahankan? ($F_U = F_{0{,}05;\,2,\,12} = 3{,}8853$; JUNA memakai $3{,}88$.)
 
-**Ditanya.** Dengan uji Levene berbasis median pada $\alpha = 0{,}05$, apakah asumsi kesamaan ragam antar club dapat dipertahankan? ($F_U = F_{0{,}05;\,2,\,12} = 3{,}8853$; lembar JUNA memakai $3{,}88$.)
-
+**Ide Cepat.** Median tiap club, ubah ke $Z_{ij} = \lvert X_{ij} - \text{median}_j\rvert$, ANOVA atas $Z_{ij}$, batas ekor kanan $3{,}8853$.
 </Langkah>
-<Langkah judul="Ide Cepat · Strategi Pengerjaan">
+**Jawab.**
+<Langkah judul="2 · Hipotesis dan simpangan absolut dari median">
+$H_0: \sigma_1^2 = \sigma_2^2 = \sigma_3^2$ vs $H_1$: tidak semua $\sigma_j^2$ sama. Median terurut: $251$, $227$, $204$.
 
-**Ide Cepat.** Cari median tiap club lebih dulu, ubah semua angka menjadi simpangan absolut $Z_{ij} = |X_{ij} - \text{median}_j|$, lalu jalankan ANOVA satu arah atas $Z_{ij}$ dengan batas ekor kanan $F_U = 3{,}8853$.
-
-</Langkah>
-<Langkah judul="Langkah 1 · Rumuskan hipotesis dan ubah data menjadi simpangan absolut">
-
-**Langkah 1.** Hipotesis uji Levene menguji kesamaan ragam, bukan rataan:
-
-$$H_0: \sigma_1^2 = \sigma_2^2 = \sigma_3^2 \qquad \text{vs.} \qquad H_1: \text{tidak semua } \sigma_j^2 \text{ sama}.$$
-
-Urutkan tiap club untuk memperoleh median ($251$, $227$, $204$), lalu hitung $Z_{ij} = |X_{ij} - \text{median}_j|$:
-
-| Club | Data asal | Median | $Z_{ij}$ (simpangan absolut) | $\bar{z}_j$ |
+| Club | Data asal | Median | $Z_{ij}$ | $\bar{z}_j$ |
 | :--- | :--- | :---: | :--- | :---: |
 | Club 1 | $254, 263, 241, 237, 251$ | $251$ | $3, 12, 10, 14, 0$ | $7{,}8$ |
 | Club 2 | $234, 218, 235, 227, 216$ | $227$ | $7, 9, 8, 0, 11$ | $7{,}0$ |
 | Club 3 | $200, 222, 197, 206, 204$ | $204$ | $4, 18, 7, 2, 0$ | $6{,}2$ |
 
-Grand mean simpangan absolut adalah $\bar{z} = (39 + 35 + 31)/15 = 105/15 = 7{,}0$.
-
+Grand mean simpangan $\bar{z} = (39+35+31)/15 = 7{,}0$.
 </Langkah>
-<Langkah judul="Langkah 2 · Jalankan ANOVA atas simpangan absolut">
-
-Hitung jumlah kuadrat antar dan dalam kelompok atas $Z_{ij}$:
-
+<Langkah judul="3 · ANOVA atas simpangan absolut">
 $$
-\begin{aligned}
-SSA^{*} &= 5(7{,}8 - 7{,}0)^2 + 5(7{,}0 - 7{,}0)^2 + 5(6{,}2 - 7{,}0)^2 \\
-&= 3{,}2 + 0 + 3{,}2 = 6{,}4.
-\end{aligned}
+SSA^{*} = 5(7{,}8-7{,}0)^2 + 5(7{,}0-7{,}0)^2 + 5(6{,}2-7{,}0)^2 = 3{,}2 + 0 + 3{,}2 = 6{,}4.
 $$
 
-Simpangan dalam kelompok menyumbang $144{,}8$ (Club 1), $70{,}0$ (Club 2), dan $200{,}8$ (Club 3), sehingga $SSW^{*} = 144{,}8 + 70{,}0 + 200{,}8 = 415{,}6$ (cek $SST^{*} = 6{,}4 + 415{,}6 = 422{,}0$). Bagi dengan derajat bebasnya:
+Dalam kelompok: $144{,}8 + 70{,}0 + 200{,}8 = SSW^{*} = 415{,}6$ (cek $SST^{*} = 422{,}0$).
 
 $$
-\begin{aligned}
-MSA^{*} &= \frac{6{,}4}{2} = 3{,}2, \\
-MSW^{*} &= \frac{415{,}6}{12} \approx 34{,}6333, \\
-F_{\text{Levene}} &= \frac{3{,}2}{34{,}6333} \approx \boxed{0{,}0924}.
-\end{aligned}
+F_{\text{Levene}} = \frac{6{,}4/2}{415{,}6/12} = \frac{3{,}2}{34{,}6333} \approx \boxed{0{,}0924}.
 $$
-
 </Langkah>
-<Langkah judul="Langkah 3 · Putuskan dan simpulkan dengan bahasa yang tepat">
+<Langkah judul="4 · Keputusan dan cek jebakan">
+$F_{\text{Levene}} = \mathbf{0{,}0924} < 3{,}8853$ (*p-value* $\approx 0{,}9124$): **gagal menolak $H_0$**. Belum cukup bukti ragam ketiga club berbeda, jadi asumsi ragam sama dapat dipertahankan.
 
-**Jawaban akhir.** Karena $F_{\text{Levene}} = \mathbf{0{,}0924} < F_U = 3{,}8853$ (*p-value* $\approx 0{,}9124 > 0{,}05$), **gagal menolak $H_0$** pada $\alpha = 0{,}05$. Belum terdapat cukup bukti bahwa ragam jarak ketiga club berbeda, sehingga asumsi kesamaan ragam ANOVA dapat dipertahankan.
-
-**Cek Cepat / Jebakan.** Pusat rataan memberi $F = 0{,}1246$ (*p-value* $\approx 0{,}8840$, keputusan sama), tetapi di MSP gunakan **median** sesuai sumber. Jebakan ujian: menyimpulkan "terbukti ketiga ragam sama" padahal gagal menolak $H_0$.
-
+**Cek / Jebakan.** Pusat rataan memberi $F = 0{,}1246$ (*p-value* $\approx 0{,}8840$, keputusan sama), tetapi MSP memakai **median** sesuai sumber. Jangan tulis "terbukti ketiga ragam sama".
 </Langkah>
 </Contoh>
-
 <Contoh judul="Ujian: alur lengkap ANOVA, Tukey–Kramer, lalu Levene dengan n tak sama" tingkat="ujian" id="ex-msp-11-03-004" hasil="2.5831" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="1 · Diketahui, ditanya, ide cepat">
+**Diketahui.** A ($n_A=4$): $12, 14, 13, 15$, $\bar{x}_A = 13{,}5$; B ($n_B=5$): $16, 18, 17, 19, 15$, $\bar{x}_B = 17{,}0$; C ($n_C=6$): $20, 22, 21, 19, 23, 21$, $\bar{x}_C = 21{,}0$. ANOVA: $MSW = 2{,}0833$, db galat $12$, $F_{\text{hit}} = 33{,}2000 > F_U = 3{,}8853$.
 
-**Diketahui.** Skor akhir Metode A ($n_A = 4$): $12, 14, 13, 15$ ($\bar{x}_A = 13{,}5$); Metode B ($n_B = 5$): $16, 18, 17, 19, 15$ ($\bar{x}_B = 17{,}0$); Metode C ($n_C = 6$): $20, 22, 21, 19, 23, 21$ ($\bar{x}_C = 21{,}0$). ANOVA satu arah memberi $MSW = 2{,}0833$, db galat $12$, dan $F_{\text{hit}} = 33{,}2000 > F_U = 3{,}8853$.
+**Ditanya.** (a) Tukey–Kramer 5% ($Q_U = 3{,}77$, $c=3$, db $12$): pasangan mana berbeda, kenapa $CR$ berbeda per pasangan? (b) Levene median: ragam sama dapat dipertahankan?
 
-**Ditanya.** Pada $\alpha = 0{,}05$, tentukan: (a) dengan Tukey–Kramer ($Q_U = 3{,}77$ untuk $c = 3$, db galat $12$), pasangan mana berbeda signifikan dan kenapa *critical range*-nya berbeda per pasangan; (b) dengan uji Levene berbasis median, apakah asumsi kesamaan ragam dapat dipertahankan?
-
+**Ide Cepat.** $n$ tak sama ($4,5,6$), wajib bentuk umum Kramer $(1/n_j+1/n_{j'})$; pasangan sampel terkecil berbatas paling lebar. Levene: median $\to Z_{ij} \to$ ANOVA.
 </Langkah>
-<Langkah judul="Ide Cepat · Strategi Pengerjaan">
+**Jawab.**
+<Langkah judul="2 · Selisih absolut pasangan">
+Syarat masuk terpenuhi (ANOVA menolak $H_0$ pada 5%).
 
-**Ide Cepat.** Karena $n_j$ tidak sama ($4, 5, 6$), wajib pakai bentuk umum Kramer dengan $(1/n_j + 1/n_{j'})$ sehingga tiap pasangan punya *critical range* sendiri (pasangan sampel terkecil mendapat batas paling lebar). Untuk Levene, ulangi prosedur median $\to Z_{ij} \to$ ANOVA.
-
+$$
+\lvert13{,}5-17{,}0\rvert = 3{,}5, \quad \lvert13{,}5-21{,}0\rvert = 7{,}5, \quad \lvert17{,}0-21{,}0\rvert = 4{,}0.
+$$
 </Langkah>
-<Langkah judul="Langkah 1 · Periksa syarat masuk Tukey–Kramer">
-
-**Langkah 1.** Syarat masuk terpenuhi karena ANOVA sudah menolak $H_0$ pada $\alpha = 0{,}05$. Selisih absolut ketiga pasangannya adalah:
+<Langkah judul="3 · Critical range tiap pasangan (Kramer)">
+Dengan $Q_U = 3{,}7729$ (tabel $3{,}77$):
 
 $$
 \begin{aligned}
-|\bar{x}_A - \bar{x}_B| &= |13{,}5 - 17{,}0| = 3{,}5, \\
-|\bar{x}_A - \bar{x}_C| &= |13{,}5 - 21{,}0| = 7{,}5, \\
-|\bar{x}_B - \bar{x}_C| &= |17{,}0 - 21{,}0| = 4{,}0.
+\text{CR}_{A-B} &= 3{,}7729\sqrt{\tfrac{2{,}0833}{2}\left(\tfrac14+\tfrac15\right)} \approx \boxed{2{,}5831}, \\
+\text{CR}_{A-C} &= 3{,}7729\sqrt{\tfrac{2{,}0833}{2}\left(\tfrac14+\tfrac16\right)} \approx 2{,}4856, \\
+\text{CR}_{B-C} &= 3{,}7729\sqrt{\tfrac{2{,}0833}{2}\left(\tfrac15+\tfrac16\right)} \approx 2{,}3317.
 \end{aligned}
 $$
 
+Selisih $3{,}5$, $7{,}5$, $4{,}0$ melewati batas pasangannya: **setiap pasangan berbeda signifikan** pada 5%. A–B berbatas terbesar karena sampelnya paling kecil.
 </Langkah>
-<Langkah judul="Langkah 2 · Hitung critical range tiap pasangan (Kramer: n tak sama)">
+<Langkah judul="4 · Levene median, kesimpulan, cek jebakan">
+Median $13{,}5$; $17{,}0$; $21{,}0$. Simpangan absolut: A ($1{,}5; 0{,}5; 0{,}5; 1{,}5$, rataan $1{,}0$), B ($1; 1; 0; 2; 2$, rataan $1{,}2$), C ($1; 1; 0; 2; 2; 0$, rataan $1{,}0$); grand mean $16/15 \approx 1{,}0667$.
 
-Dengan $Q_U = 3{,}7729$ (tabel E.9: $3{,}77$) untuk $c = 3$ dan db galat $12$, *critical range* tiap pasangan berbeda karena ukuran sampel berbeda:
+$SSA^{*} \approx 0{,}1333$, $SSW^{*} = 7{,}8$, jadi $F_{\text{Levene}} = (0{,}1333/2)/(7{,}8/12) \approx 0{,}1026 < 3{,}8853$ (*p-value* $\approx 0{,}9033$): **gagal menolak $H_0$** ragam sama.
 
-$$
-\begin{aligned}
-\text{CR}_{A-B} &= 3{,}7729 \sqrt{\frac{2{,}0833}{2} \left( \frac{1}{4} + \frac{1}{5} \right)} \approx \boxed{2{,}5831}, \\
-\text{CR}_{A-C} &= 3{,}7729 \sqrt{\frac{2{,}0833}{2} \left( \frac{1}{4} + \frac{1}{6} \right)} \approx 2{,}4856, \\
-\text{CR}_{B-C} &= 3{,}7729 \sqrt{\frac{2{,}0833}{2} \left( \frac{1}{5} + \frac{1}{6} \right)} \approx 2{,}3317.
-\end{aligned}
-$$
+**Kesimpulan.** $CR$ terbesar $\mathbf{2{,}5831}$ (A–B). Urutan C ($21{,}0$) $>$ B ($17{,}0$) $>$ A ($13{,}5$) sah jadi dasar memprioritaskan Metode C bila biaya sebanding.
 
-Pasangan A–B mendapat batas terbesar karena sampelnya paling kecil ($4$ dan $5$), sehingga selisih rataannya diduga paling kasar.
-
-| Pasangan | Selisih absolut | *Critical range* pasangan | Keputusan pada 5% |
-| :--- | :---: | :---: | :--- |
-| A–B | $3{,}5$ | $2{,}5831$ | Berbeda signifikan |
-| A–C | $7{,}5$ | $2{,}4856$ | Berbeda signifikan |
-| B–C | $4{,}0$ | $2{,}3317$ | Berbeda signifikan |
-
-Ketiga selisih melewati batas pasangannya masing-masing, sehingga **setiap pasangan metode berbeda signifikan** pada 5%.
-
-</Langkah>
-<Langkah judul="Langkah 3 · Uji Levene berbasis median dan kesimpulan alur lengkap">
-
-Median ketiga metode adalah $13{,}5$, $17{,}0$, dan $21{,}0$. Simpangan absolutnya: A ($1{,}5; 0{,}5; 0{,}5; 1{,}5$, rataan $1{,}0$), B ($1; 1; 0; 2; 2$, rataan $1{,}2$), C ($1; 1; 0; 2; 2; 0$, rataan $1{,}0$), dengan grand mean simpangan $16/15 \approx 1{,}0667$.
-
-ANOVA atas $Z_{ij}$ memberi $SSA^{*} \approx 0{,}1333$ dan $SSW^{*} = 7{,}8$, sehingga:
-
-$$F_{\text{Levene}} = \frac{0{,}1333/2}{7{,}8/12} = \frac{0{,}0667}{0{,}65} \approx 0{,}1026 < F_U = 3{,}8853,$$
-
-dengan *p-value* $\approx 0{,}9033$, sehingga **gagal menolak $H_0$** kesamaan ragam pada 5%.
-
-**Jawaban akhir & kesimpulan bisnis.** *Critical range* terbesar (pasangan A–B) adalah $\mathbf{2{,}5831}$. Secara alur bisnis, karena ketiganya terbukti berbeda dan asumsi ragam tidak bertentangan dengan data, urutan rataan ($21{,}0$ untuk C $>$ $17{,}0$ untuk B $>$ $13{,}5$ untuk A) sah dijadikan dasar memprioritaskan adopsi Metode C bila biayanya sebanding.
-
-**Cek Cepat / Jebakan.** Cek ukuran *critical range*: A–B ($2{,}5831$) $>$ A–C ($2{,}4856$) $>$ B–C ($2{,}3317$), terbalik dengan ukuran sampel. Jebakan ujian: memaksakan satu nilai $n$ (misal rata-rata $n=5$) untuk menghitung satu *critical range* bersama saat $n_j$ berbeda.
-
+**Cek / Jebakan.** Urutan $CR$: A–B $>$ A–C $>$ B–C, terbalik dengan ukuran sampel. Jangan paksa satu $n$ (misal rataan $n=5$) saat $n_j$ berbeda.
 </Langkah>
 </Contoh>
-
 <Contoh judul="Bagian I · Kenapa Tukey–Kramer tidak boleh jalan sebelum F ANOVA menolak" tingkat="ujian" id="ex-msp-11-03-005" hitungan="false">
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="1 · Diketahui, ditanya, ide cepat">
+**Diketahui.** Tukey–Kramer hanya sesudah $F$ ANOVA menolak $H_0$ pada $\alpha$ yang sama. Bila $F$ gagal menolak, tidak ada pasangan boleh dinyatakan berbeda, sekalipun selisih sampel tampak besar.
 
-**Diketahui.** Prosedur Tukey–Kramer hanya dijalankan sesudah uji $F$ ANOVA satu arah menolak $H_0$ pada taraf nyata yang sama. Bila $F$ gagal menolak, tidak ada pasangan yang boleh dinyatakan berbeda, sekalipun ada selisih rataan sampel yang tampak besar.
+**Ditanya.** Kenapa syarat masuk itu wajib, dan kenapa uji $t$ berpasangan berulang bukan jalan pintas sah?
 
-**Ditanya.** Jelaskan kenapa syarat masuk itu wajib dan kenapa mengulang uji $t$ berpasangan bukan jalan pintas yang sah untuk menjawab pasangan mana yang berbeda.
-
+**Ide Cepat.** $F$ adalah penjaga gerbang galat keluarga. Tanpa penolakannya, berburu pasangan "paling beda" sama dengan berburu kebisingan acak.
 </Langkah>
-<Langkah judul="Ide Cepat · Strategi Pengerjaan">
+<Langkah judul="2 · Bahaya uji t berulang">
+**Jawab.** Bila $H_0$ benar dan $c = 3$ ($3$ pasangan), tiga uji $t$ pada $\alpha = 0{,}05$ menaikkan peluang paling sedikit satu pasangan keliru dinyatakan berbeda menjadi $1 - (0{,}95)^3 \approx 0{,}1426$.
 
-**Ide Cepat.** Uji $F$ adalah penjaga gerbang peluang galat keluarga ($\alpha$). Tanpa penolakan $F$, mencari pasangan yang "paling beda" sama dengan berburu kebisingan acak, sementara uji $t$ berulang membengkakkan error Tipe I menjadi $1 - (1 - \alpha)^{c(c-1)/2}$.
-
+Umumnya galat keluarga membengkak menjadi $1 - (1-\alpha)^{c(c-1)/2}$, jauh di atas $\alpha$ yang dijanjikan.
 </Langkah>
-<Langkah judul="Jawab · Uji F adalah penjaga gerbang, Tukey–Kramer adalah pembagi bukti">
+<Langkah judul="3 · Urutan dua tahap">
+Uji $F$ menyeluruh menjaga alarm palsu tepat di $\alpha$: gagal menolak berarti pencarian pasangan berhenti. Menolak berarti ada bukti perbedaan untuk dilacak.
 
-**Langkah 1.** Tinjau bahaya mengulang uji $t$ berpasangan. Jika $H_0$ benar dan ada $c = 3$ kelompok ($3$ pasangan), tiga uji $t$ pada $\alpha = 0{,}05$ membuat peluang paling sedikit satu pasangan keliru dinyatakan berbeda naik menjadi $1 - (0{,}95)^3 \approx 0{,}1426$ — hampir tiga kali lipat janji $5\%$-mu.
-
-**Langkah 2.** Tinjau peran urutan dua tahap: uji $F$ menyeluruh menjaga peluang alarm palsu tepat di $\alpha$, sehingga jika $F$ gagal menolak, pencarian pasangan harus berhenti.
-
-Jika $F$ menolak, barulah Tukey–Kramer mengambil alih dengan mengoreksi batasnya lewat $Q_U$ dan $MSW$ bersama agar error Tipe I gabungan tetap terkendali di $\alpha$:
+Barulah Tukey–Kramer membagi bukti itu per pasangan, mengoreksi batas lewat $Q_U$ dan $MSW$ bersama:
 
 $$\text{Critical Range} = Q_U \sqrt{\frac{MSW}{2}\left(\frac{1}{n_j} + \frac{1}{n_{j'}}\right)}.$$
+</Langkah>
+<Langkah judul="4 · Kesimpulan dan cek jebakan">
+Bila $F$ tiga vendor gagal menolak, mengklaim vendor berataan tertinggi "terbukti terbaik" tidak berdasar. Bila $F$ menolak dan Tukey hanya meloloskan satu pasangan, keputusan kontrak fokus pada pasangan itu.
 
-**Kesimpulan bisnis.** Bila tiga vendor dibanding dan $F$ gagal menolak, mengklaim vendor berataan sampel tertinggi "terbukti terbaik" tidak punya dasar statistik. Bila $F$ menolak lalu Tukey–Kramer hanya meloloskan satu pasangan, keputusan kontrak cukup difokuskan pada pasangan itu.
-
-**Cek Cepat / Jebakan.** Jebakan esai: menjawab "tidak boleh pakai uji $t$ karena rumusnya lebih sulit" alih-alih menjelaskan **pembengkakan peluang error Tipe I keluarga (family-wise error rate)**.
-
+**Cek / Jebakan.** Jawaban esai wajib menyebut **pembengkakan galat keluarga (family-wise error)**, bukan "rumus uji $t$ lebih sulit".
 </Langkah>
 </Contoh>
-
 <Contoh judul="Bagian II · Studi kasus tiga mesin pengisi: ANOVA signifikan, tetapi hanya satu pasangan yang berbeda" tingkat="ujian" id="ex-msp-11-03-006" hasil="6.4479">
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="1 · Diketahui, ditanya, ide cepat">
+**Diketahui.** Volume isi (ml), empat botol per mesin. A: $496, 500, 504, 500$; B: $502, 506, 510, 506$; C: $508, 512, 516, 512$. $\alpha = 0{,}05$.
 
-**Diketahui.** Tiga mesin pengisi botol dibandingkan rata-rata volume isiannya (ml).
+**Ditanya.** ANOVA: rataan ketiga mesin berbeda? Bila $H_0$ ditolak, Tukey–Kramer: pasangan mana berbeda signifikan? Simpulkan operasional.
 
-Empat botol per mesin: Mesin A: $496, 500, 504, 500$; Mesin B: $502, 506, 510, 506$; Mesin C: $508, 512, 516, 512$. Taraf nyata $\alpha = 0{,}05$.
-
-**Ditanya.** Uji dengan ANOVA satu arah apakah rataan volume ketiga mesin berbeda. Bila $H_0$ ditolak, tentukan dengan Tukey–Kramer pasangan mesin mana saja yang berbeda signifikan, lalu simpulkan dalam konteks operasional.
-
+**Ide Cepat.** Rataan $500$, $506$, $512$ (jarak $6$, grand mean $506$). Jangan anggap semua pasangan berbeda: uji $F$ db $(2,9)$ dulu, lalu selisih $6, 12, 6$ melawan $CR$.
 </Langkah>
-<Langkah judul="Ide Cepat · Strategi Pengerjaan">
+<Langkah judul="2 · ANOVA satu arah">
+**Jawab.** $H_0: \mu_A = \mu_B = \mu_C$ vs $H_1$: tidak semua $\mu_j$ sama.
 
-**Ide Cepat.** Rataan tiap mesin adalah $500$, $506$, dan $512$ ml (jarak seragam $6$ ml, grand mean $506$). Jangan langsung menganggap semua pasangan berbeda: jalankan uji $F$ ANOVA pada $df = (2, 9)$ dulu, lalu bandingkan selisih $6, 12, 6$ melawan *critical range* Tukey–Kramer.
+$$
+SSA = 4(500-506)^2 + 4(506-506)^2 + 4(512-506)^2 = 288.
+$$
 
+Tiap mesin menyumbang $16+0+16+0 = 32$ dalam kelompok, jadi $SSW = 96$, $SST = 384$.
+
+$$
+F_{\text{hit}} = \frac{288/2}{96/9} = \frac{144}{10{,}6667} = 13{,}5000 > F_U = F_{0{,}05;\,2,9} = 4{,}2565.
+$$
+
+*P-value* $\approx 0{,}0020$: **tolak $H_0$**, syarat masuk Tukey terpenuhi.
 </Langkah>
-<Langkah judul="Jawab · Uji F dulu, lalu critical range Tukey–Kramer">
-
-**Langkah 1.** Rumuskan hipotesis ANOVA: $H_0: \mu_A = \mu_B = \mu_C$ melawan $H_1$: tidak semua $\mu_j$ sama.
-
-**Langkah 2.** Hitung jumlah kuadrat antar mesin:
+<Langkah judul="3 · Critical range Tukey–Kramer">
+$n = 4$ sama, db galat $9$, $k = c = 3$, $Q_U = 3{,}9485$:
 
 $$
-SSA = 4(500 - 506)^2 + 4(506 - 506)^2 + 4(512 - 506)^2 = 144 + 0 + 144 = 288.
+\text{Critical range} = 3{,}9485\sqrt{\frac{10{,}6667}{4}} \approx 3{,}9485 \times 1{,}6330 \approx \boxed{6{,}4479} \text{ ml}.
 $$
 
-**Langkah 3.** Hitung jumlah kuadrat dalam mesin: tiap mesin menyumbang $(16 + 0 + 16 + 0) = 32$, sehingga $SSW = 32 + 32 + 32 = 96$ dan $SST = 384$.
+Selisih absolut: A–B $= 6$, A–C $= 12$, B–C $= 6$. Hanya A–C melewati $6{,}4479$.
+</Langkah>
+<Langkah judul="4 · Kesimpulan operasional dan cek jebakan">
+ANOVA membuktikan ada perbedaan, tetapi hanya **Mesin A dan Mesin C** terbukti berbeda ($12$ ml): kalibrasi diprioritaskan pada kesenjangan A–C. Mesin B di tengah, belum terbukti berbeda dari A maupun C.
 
-**Langkah 4.** Hitung kuadrat tengah dan statistik uji:
-
-$$
-\begin{aligned}
-MSA &= \frac{288}{2} = 144, \\
-MSW &= \frac{96}{9} = 10{,}6667, \\
-F_{\text{hit}} &= \frac{144}{10{,}6667} = 13{,}5000.
-\end{aligned}
-$$
-
-**Langkah 5.** Karena $F_{\text{hit}} = 13{,}5000 > F_U = F_{0{,}05;\,2,9} = 4{,}2565$ (*p-value* $\approx 0{,}0020 < 0{,}05$), **tolak $H_0$**: syarat masuk Tukey–Kramer terpenuhi.
-
-**Langkah 6.** Hitung *critical range* Tukey–Kramer ($n = 4$ sama, db galat $9$, $k = c = 3$, $Q_U = 3{,}9485$):
-
-$$
-\begin{aligned}
-\text{Critical range} &= Q_U\sqrt{\frac{MSW}{n}} \\
-&= 3{,}9485\sqrt{\frac{10{,}6667}{4}} \\
-&= 3{,}9485 \times 1{,}6330 \\
-&= \boxed{6{,}4479} \text{ ml}.
-\end{aligned}
-$$
-
-**Langkah 7.** Bandingkan selisih absolut: $|500 - 506| = 6$ (A–B), $|500 - 512| = 12$ (A–C), dan $|506 - 512| = 6$ (B–C). Hanya selisih A–C ($12$) yang melewati $6{,}4479$.
-
-**Kesimpulan operasional.** Pada taraf 5%, ANOVA membuktikan ada perbedaan rataan volume, tetapi Tukey–Kramer menunjukkan hanya **Mesin A dan Mesin C** yang terbukti berbeda ($12$ ml), sehingga kalibrasi diprioritaskan pada kesenjangan A–C. Mesin B berada di tengah dan belum terbukti berbeda dari A maupun C.
-
-**Cek Cepat / Jebakan.** Cek partisi $288 + 96 = 384$. Jebakan klasik ujian: karena rataan berjarak sama ($500, 506, 512$), banyak mahasiswa langsung menyimpulkan semua pasangan berbeda, padahal $6 < 6{,}4479$ sehingga A–B dan B–C gagal melewati *critical range*.
-
+**Cek / Jebakan.** Partisi $288 + 96 = 384$. Rataan berjarak sama bukan berarti semua pasangan berbeda: $6 < 6{,}4479$ menggagalkan A–B dan B–C.
 </Langkah>
 </Contoh>
 
@@ -559,109 +413,77 @@ $$
 
 <Salah>
 
-**Menjalankan Tukey–Kramer tanpa ANOVA yang signifikan.** Langsung membandingkan semua pasangan rataan dengan *critical range* walaupun uji $F$ ANOVA gagal menolak $H_0$, lalu menyatakan pasangan dengan selisih terbesar "berbeda signifikan".
+**Tukey tanpa ANOVA signifikan.** Membandingkan semua pasangan dengan *critical range* walau $F$ gagal menolak $H_0$, lalu menyebut selisih terbesar "berbeda signifikan".
 
 </Salah>
-
 <Benar>
 
-**Tukey–Kramer adalah uji lanjut sesudah penolakan ANOVA.** Sumber menegaskan prosedur ini hanya dilakukan setelah uji $F$ ANOVA menolak kesamaan semua rataan.
-
-Bila $F$ gagal menolak $H_0$, belum ada perbedaan rataan yang terbukti untuk dilacak pasangannya. Urutannya selalu: ANOVA dulu, uji lanjut kemudian.
+**Tukey adalah uji lanjut sesudah penolakan ANOVA.** Bila $F$ gagal menolak, belum ada perbedaan terbukti untuk dilacak. Urutannya selalu ANOVA dulu, uji lanjut kemudian.
 
 </Benar>
-
 <Salah>
 
-**Mengganti Tukey–Kramer dengan uji $t$ berpasangan berulang.** Menjalankan tiga uji $t$ dua rataan pada $\alpha = 0{,}05$ untuk tiga kelompok, lalu melaporkan pasangan yang *p-value*-nya di bawah $0{,}05$ sebagai berbeda signifikan.
+**Uji $t$ berpasangan berulang.** Tiga uji $t$ pada $\alpha = 0{,}05$ untuk tiga kelompok, pasangan ber-*p-value* kecil dilaporkan berbeda.
 
 </Salah>
-
 <Benar>
 
-**Uji berulang tanpa koreksi membengkakkan galat keluarga.** Tiga uji pada $5\%$ memberi peluang paling sedikit satu pasangan keliru dinyatakan berbeda sebesar $1 - (0{,}95)^3 \approx 14{,}26\%$, bukan $5\%$. Tukey–Kramer membayar koreksi itu di muka melalui $Q_U$ dan $MSW$ bersama agar error Tipe I keluarga tetap $\alpha$.
+**Galat keluarga membengkak.** Tiga uji 5% memberi peluang alarm palsu $1 - (0{,}95)^3 \approx 14{,}26\%$. Tukey membayar koreksi di muka lewat $Q_U$ dan $MSW$ bersama.
 
 </Benar>
-
 <Salah>
 
-**Memakai ragam pasangan itu saja sebagai penyebut Tukey.** Menghitung *critical range* dengan ragam gabungan dua kelompok yang sedang dibandingkan, seperti pada uji $t$ *pooled* dua sampel, alih-alih $MSW$ dari tabel ANOVA.
+**Ragam pasangan saja sebagai penyebut.** *Critical range* dihitung dari ragam gabungan dua kelompok yang dibandingkan, seperti uji $t$ *pooled*.
 
 </Salah>
-
 <Benar>
 
-**Penyebut Tukey–Kramer selalu $MSW$ bersama.** Faktor penggarisnya memakai $MSW$ dari ANOVA atas **semua** kelompok:
-
-$$SE_{\text{Tukey}} = \sqrt{\frac{MSW}{2}\left(\frac{1}{n_j} + \frac{1}{n_{j'}}\right)}.$$
-
-Memakai ragam pasangan saja membuang derajat bebas dari kelompok lain sehingga mengubah nilai $Q_U$ yang seharusnya dibaca dari $n_T - c$.
+**Penyebut selalu $MSW$ bersama** dari ANOVA semua kelompok: $SE_{\text{Tukey}} = \sqrt{(MSW/2)(1/n_j + 1/n_{j'})}$. Ragam pasangan membuang db kelompok lain dan mengacaukan baris $Q_U$ ($n_T-c$).
 
 </Benar>
-
 <Salah>
 
-**Membaca $Q_U$ dengan derajat bebas yang tertukar.** Misalnya memakai baris $c - 1 = 2$ sebagai derajat bebas galat, atau membaca kolom $n_T$ sebagai banyak perlakuan, sehingga *critical range* meleset jauh.
+**$Q_U$ dibaca dengan db tertukar.** Baris $c-1 = 2$ dipakai sebagai db galat, atau kolom $n_T$ sebagai banyak perlakuan.
 
 </Salah>
-
 <Benar>
 
-**Baris tabel E.9 adalah derajat bebas galat, kolomnya banyak perlakuan.** Untuk tiga club: baris $n_T - c = 12$, kolom $k = c = 3$, angka atas untuk 5% memberi $Q_U = 3{,}77$.
-
-Periksa selalu: derajat bebas galat adalah penyebut $MSW$, dan $k$ adalah banyak kelompok, bukan banyak observasi.
+**Baris E.9 = db galat, kolom = banyak perlakuan.** Tiga club: baris $n_T-c = 12$, kolom $k = c = 3$, angka atas 5% memberi $Q_U = 3{,}77$.
 
 </Benar>
-
 <Salah>
 
-**Memakai satu *critical range* bersama untuk data $n$ tak sama.** Menghitung $Q_U\sqrt{MSW/n}$ dengan satu $n$ pilihan (misalnya $n$ terkecil atau rataan $n_j$) lalu memakainya untuk semua pasangan.
+**Satu $CR$ bersama untuk $n$ tak sama.** $Q_U\sqrt{MSW/n}$ dengan satu $n$ pilihan dipakai untuk semua pasangan.
 
 </Salah>
-
 <Benar>
 
-**Kramer memberi *critical range* berbeda per pasangan bila $n$ tak sama.** Faktor $(1/n_j + 1/n_{j'})$ membuat pasangan bersampel kecil mendapat batas lebih lebar.
-
-Pada Contoh 4, batasnya $2{,}5831$ (A–B), $2{,}4856$ (A–C), dan $2{,}3317$ (B–C). Satu batas bersama hanya sah bila semua $n_j$ sama.
+**Kramer memberi $CR$ per pasangan.** Contoh 4: $2{,}5831$ (A–B), $2{,}4856$ (A–C), $2{,}3317$ (B–C). Satu batas bersama hanya sah bila semua $n_j$ sama.
 
 </Benar>
-
 <Salah>
 
-**Menyimpulkan ragam terbukti sama dari Levene yang gagal menolak, atau memakai Levene untuk menguji rataan.** Misalnya menulis "uji Levene membuktikan ketiga ragam sama" setelah memperoleh $F_{\text{Levene}} < F_U$, atau melaporkan $F_{\text{Levene}}$ sebagai bukti rataan berbeda.
+**Levene disalahartikan.** "Levene membuktikan ragam sama" sesudah $F_{\text{Levene}} < F_U$, atau $F_{\text{Levene}}$ dilaporkan sebagai bukti rataan berbeda.
 
 </Salah>
-
 <Benar>
 
-**Levene menguji ragam, dan gagal menolak bukan bukti kesamaan.** Hipotesis Levene selalu $H_0: \sigma_1^2 = \dots = \sigma_c^2$, sehingga $F_{\text{Levene}} = 0{,}0924$ pada Contoh 3 berarti belum ada bukti ragam berbeda, bukan ragam terbukti sama.
-
-Pertanyaan rataan tetap dijawab ANOVA dan Tukey–Kramer, sedangkan pertanyaan ragam dijawab Levene (atau uji $F$ dua ragam untuk $c = 2$).
+**Levene menguji ragam; gagal menolak bukan bukti sama.** $F_{\text{Levene}} = 0{,}0924$ (Contoh 3) berarti belum ada bukti ragam berbeda. Rataan dijawab ANOVA + Tukey; ragam dijawab Levene (uji $F$ dua ragam bila $c = 2$).
 
 </Benar>
 
 </KesalahanUmum>
 
-### Tabel Jebakan Klasik Bab 11.3
-
-| Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
-|---|---|---|
-| Tukey tanpa ANOVA signifikan | Belum ada perbedaan terbukti untuk dilacak | ANOVA dulu, uji lanjut kemudian |
-| Uji $t$ berpasangan berulang | Galat keluarga tidak terkendali | Tukey–Kramer dengan $Q_U$ |
-| $MSW$ dari kelompok yang dibandingkan saja | Penyebut harus ragam gabungan semua kelompok | Pakai $MSW$ tabel ANOVA |
-| Mengabaikan asumsi ragam sama | $F$ dan Tukey bisa menyesatkan | Cek Levene dan plot residu |
-
 ## Ringkasan
 
 <Ringkasan>
 
-- **Syarat masuk:** Tukey–Kramer hanya dijalankan sesudah uji $F$ ANOVA menolak $H_0$ pada $\alpha$ yang sama. Mengulang uji $t$ berpasangan tanpa koreksi membengkakkan galat keluarga menjadi $1 - (1-\alpha)^{c(c-1)/2}$.
-- **Tukey–Kramer:** Hitung $|\bar{x}_j - \bar{x}_{j'}|$ untuk semua $c(c-1)/2$ pasangan, baca $Q_U$ dari tabel E.9 (baris db galat $n_T - c$, kolom $k = c$, atas 5% / bawah 1%), lalu bandingkan terhadap $CR = Q_U\sqrt{(MSW/2)(1/n_j + 1/n_{j'})}$.
-- **Asumsi ANOVA:** Keacakan dan kebebasan observasi, normalitas tiap kelompok, dan kesamaan ragam antar kelompok. Pelanggaran kebebasan merusak seluruh prosedur; pelanggaran normalitas/ragam membuat *p-value* perlu dibaca hati-hati.
-- **Uji Levene (median):** Bentuk $Z_{ij} = |X_{ij} - \text{median}_j|$, jalankan ANOVA satu arah atas $Z_{ij}$, lalu tolak $H_0: \sigma_1^2 = \dots = \sigma_c^2$ bila $F_{\text{Levene}} = MSA^{*}/MSW^{*} > F_U$ pada $(c - 1, n_T - c)$. Gagal menolak bukan bukti ragam terbukti sama.
-- **Angka jangkar club:** *Critical range* 5% adalah $16{,}2980$ (sumber $16{,}285$) dengan ketiga pasangan signifikan; pada 1% Club 2–Club 3 tidak lagi signifikan. $F_{\text{Levene}} = 0{,}0924$ (*p-value* $0{,}9124$) menjaga asumsi kesamaan ragam.
-- **Jebakan ujian:** (1) menjalankan Tukey–Kramer saat ANOVA gagal menolak; (2) memakai uji $t$ berulang tanpa koreksi; (3) memakai satu $CR$ bersama saat $n_j$ tak sama; (4) menyimpulkan ragam terbukti sama dari Levene yang gagal menolak.
+- **Syarat masuk:** Tukey–Kramer hanya sesudah $F$ ANOVA menolak $H_0$ pada $\alpha$ yang sama. Uji $t$ berulang membengkakkan galat keluarga jadi $1-(1-\alpha)^{c(c-1)/2}$.
+- **Tukey–Kramer:** $\lvert\bar{x}_j-\bar{x}_{j'}\rvert$ semua $c(c-1)/2$ pasangan vs $CR = Q_U\sqrt{(MSW/2)(1/n_j+1/n_{j'})}$; $Q_U$ E.9 baris db galat $n_T-c$, kolom $k=c$ (atas 5%, bawah 1%).
+- **Asumsi:** keacakan/kebebasan, normalitas, ragam sama. Kebebasan dilanggar merusak semua; normalitas/ragam dilanggar membuat *p-value* dibaca hati-hati.
+- **Levene (median):** $Z_{ij} = \lvert X_{ij}-\text{median}_j\rvert$, ANOVA atas $Z_{ij}$, tolak $H_0$ ragam sama bila $F_{\text{Levene}} = MSA^{*}/MSW^{*} > F_U$ pada $(c-1, n_T-c)$. Gagal menolak bukan bukti ragam sama.
+- **Angka jangkar club:** $CR$ 5% $= 16{,}2980$ (sumber $16{,}285$), ketiga pasangan signifikan; pada 1% Club 2–Club 3 tidak signifikan. $F_{\text{Levene}} = 0{,}0924$ (*p-value* $0{,}9124$).
+- **Jebakan:** Tukey saat ANOVA gagal menolak; uji $t$ berulang; satu $CR$ saat $n_j$ tak sama; ragam "terbukti sama" dari Levene gagal menolak.
 
 </Ringkasan>
 
