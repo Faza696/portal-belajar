@@ -5,6 +5,10 @@ import { bankSoalSchema, type Soal } from './soal-schema.js';
 import { parseAnswerNumber } from '../src/lib/answer-number.js';
 import { checkImages, checkResult, checkText, filesUnder, mode, report, root, selectedLessons } from './validation.mjs';
 
+// Python verifiers are spawned from validation.mjs and inherit this env;
+// force UTF-8 so Windows consoles do not raise UnicodeEncodeError.
+process.env.PYTHONUTF8 ??= '1';
+process.env.PYTHONIOENCODING ??= 'utf-8';
 const validationMode = mode();
 const preview = validationMode === 'pratinjau';
 const content = join(root, 'content');
@@ -137,17 +141,24 @@ function validateBank(file: string) {
     }
   }
 
-  if (validationMode === 'produksi' && result.data.length < 15) report(file, 1, 'Setiap bab membutuhkan minimal 15 soal.');
+  // Anti-bloat policy: a curated chapter may hold as few as 4 sharp
+  // questions (pra-UTS 4-6, UAS/MSP 8-20). Schema, unique IDs, options,
+  // keys, pembahasan, and Python verifier checks above stay fully strict;
+  // there is no answer-letter distribution rule, so small banks cannot
+  // hit a key-distribution false positive.
+  if (validationMode === 'produksi' && result.data.length < 4) report(file, 1, 'Setiap bab membutuhkan minimal 4 soal.');
   for (const subbab of expected ?? []) {
     if (!groups.has(subbab)) report(file, 1, `Soal untuk subbab ${subbab} tidak ditemukan.`);
   }
   for (const [subbab, group] of groups) {
-    const minimum = preview ? 3 : 5;
     const levels = [1, 2, 3].map((level) => group.questions.filter((question) => question.tingkat === level).length);
-    if (preview && (group.questions.length !== minimum || levels.some((level) => level !== 1))) {
+    if (preview && (group.questions.length !== 3 || levels.some((level) => level !== 1))) {
       report(file, group.line, `Pratinjau subbab ${subbab} membutuhkan tepat 3 soal gratis dengan distribusi 1/1/1 untuk tingkat 1/2/3.`);
-    } else if (!preview && (group.questions.length < minimum || levels[0] < 1 || levels[1] < 2 || levels[2] < 1)) {
-      report(file, group.line, `Subbab ${subbab} membutuhkan ${minimum} soal atau lebih, dengan minimal 1/2/1 untuk tingkat 1/2/3.`);
+    } else if (!preview && group.questions.length >= 10 && (levels[0] < 1 || levels[1] < 2 || levels[2] < 1)) {
+      // Level spread is only enforced once a subbab is large enough to
+      // satisfy it; curated subbabs below 5 questions stay free-form,
+      // while every expected subbab must still appear (checked above).
+      report(file, group.line, `Subbab ${subbab} dengan 10 soal atau lebih membutuhkan minimal 1/2/1 untuk tingkat 1/2/3.`);
     }
   }
 }

@@ -50,8 +50,17 @@ export default async function Material({ params }: Params) {
         <table {...props} />
       </div>
     ),
+    // Filter on the server: Latihan is a client component, so passing the
+    // whole course bank would serialize hundreds of questions (with full
+    // pembahasan) into every material page that renders only one subbab.
     Latihan: (props: { bab: string; subbab: string; jumlah?: number }) => (
-      <div className="reader-exercises"><Latihan {...props} soal={questions} site={SITE} /></div>
+      <div className="reader-exercises">
+        <Latihan
+          {...props}
+          soal={questions.filter((question) => question.bab === props.bab && question.subbab === props.subbab)}
+          site={SITE}
+        />
+      </div>
     ),
   } satisfies MDXComponents;
 

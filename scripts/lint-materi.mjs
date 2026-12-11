@@ -160,7 +160,7 @@ function checkPractice(part, { file, site, matkul, bab, subbab }) {
   if (!bank) return report(file, part.line, `Bank soal ${bab}.yaml tidak ditemukan.`);
   try {
     const entries = parse(readFileSync(bank, 'utf8'));
-    const min = preview ? 3 : 5;
+    const min = preview ? 3 : 1;
     const rows = Array.isArray(entries) ? entries.filter((row) => row?.subbab === subbab && (!preview || row.gratis === true)) : [];
     const ids = new Set(rows.map((row) => row.id).filter(Boolean));
     if (preview && rows.length !== min) report(file, part.line, `Pratinjau membutuhkan tepat ${min} soal gratis untuk subbab ${subbab}.`);

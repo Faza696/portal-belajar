@@ -64,7 +64,12 @@ function getParsedBank(course: string): Promise<BankQuestion[]> {
   if (process.env.NODE_ENV !== 'production') return loadParsedBank(course);
   let cached = parsedBankCache.get(course);
   if (!cached) {
-    cached = loadParsedBank(course);
+    // Do not memoize a failure: a transient read error must not poison
+    // the course bank for the rest of the server process.
+    cached = loadParsedBank(course).catch((error: unknown) => {
+      parsedBankCache.delete(course);
+      throw error;
+    });
     parsedBankCache.set(course, cached);
   }
   return cached;
