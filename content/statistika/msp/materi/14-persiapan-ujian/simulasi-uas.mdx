@@ -39,7 +39,13 @@ Gunakan [Cheat Sheet Rumus Final](cheat-sheet-rumus-final) saat mengulang materi
 
 </Catatan>
 
-Di UAS, topik ini muncul dalam bentuk soal cerita campuran Bab 7–13 seperti menguji klaim berat kemasan kopi, menyusun selang kepercayaan waktu kirim atau proporsi kepuasan, menguji tabel kontingensi dengan sel kecil, membandingkan 3+ metode lewat ANOVA dan Tukey–Kramer, hingga meramal penjualan dari luas *square feet* dan menolak ekstrapolasinya. Kata kunci yang harus langsung kamu lingkari adalah **"$\sigma$ diketahui / tidak diketahui"**, **"sebelum–sesudah / berpasangan"**, **"lebih dari / kurang dari / berbeda"**, **"$E \ge 5$ / tabel kontingensi"**, dan **"3+ kelompok / slope / ekstrapolasi"**.
+Di UAS, topik ini muncul dalam bentuk soal cerita campuran Bab 7–13 seperti menguji klaim berat kemasan kopi, menyusun selang kepercayaan waktu kirim atau proporsi kepuasan, menguji tabel kontingensi dengan sel kecil, membandingkan 3+ metode lewat ANOVA dan Tukey–Kramer, hingga meramal penjualan dari luas *square feet* dan menolak ekstrapolasinya. Kata kunci yang harus langsung kamu lingkari adalah:
+
+- **"$\sigma$ diketahui / tidak diketahui"** — penentu $Z$ atau $t$;
+- **"sebelum–sesudah / berpasangan"** — penentu satu sampel selisih atau dua sampel independen;
+- **"lebih dari / kurang dari / berbeda"** — penentu ekor uji;
+- **"$E \ge 5$ / tabel kontingensi"** — pintu masuk chi-square;
+- **"3+ kelompok / slope / ekstrapolasi"** — penanda ANOVA dan regresi.
 
 Bayangkan ini adalah gladi bersih UAS: 20 soal dalam 90 menit. Hampir semua soal inferensi menanyakan hal yang sama dengan pakaian berbeda: seberapa jauh statistik sampel boleh meleset dari klaim populasi sebelum kita berhenti percaya pada klaim tersebut?
 
@@ -83,6 +89,32 @@ Tujuh rumus di atas mencakup sebagian besar soal hitungan pada simulasi ini. Pen
 | **4. Tulis kesimpulan sah** | Keputusan statistik & konteks satuan | Tulis "menolak $H_0$" atau "gagal menolak $H_0$" + konteks bisnis | Menulis "menerima $H_0$" atau mengklaim sebab-akibat dari asosiasi |
 
 </TabelGeser>
+
+### Tabel Keputusan Pemilihan Metode Uji
+
+Empat gerakan di atas menyaring soal ke satu baris tabel berikut. Baca dari kiri: kata kuncinya mengunci metode, lalu syarat pintu masuk dan derajat bebasnya tinggal disalin sebelum kamu menyentuh kalkulator.
+
+<TabelGeser judul="Keputusan pemilihan metode uji UAS: kata kunci, syarat, dan derajat bebas">
+
+| Kata Kunci di Soal | Metode | Syarat Pintu Masuk | Derajat Bebas |
+| --- | --- | --- | --- |
+| Satu rataan, "$\sigma$ diketahui" | **$Z$ satu rataan** | Populasi normal, atau $n$ besar (TLP); penyebut $\sigma/\sqrt{n}$ | — (normal baku) |
+| Satu rataan, hanya $S$ sampel | **$t$ satu rataan** | $\sigma$ tidak diketahui; populasi normal bila $n$ kecil | $n - 1$ |
+| Dua kelompok terpisah, $\sigma_1$ dan $\sigma_2$ diketahui | **$Z$ dua rataan independen** | Kedua sampel independen; ragam selisih **dijumlahkan** | — (normal baku) |
+| Dua kelompok terpisah, hanya $S_1, S_2$, "ragam sama" | **$t$ gabungan (*pooled*)** | $\sigma_1^2 = \sigma_2^2$ diasumsikan atau lolos uji $F$; gabung jadi $S_p^2$ | $n_1 + n_2 - 2$ |
+| Dua kelompok terpisah, hanya $S_1, S_2$, ragam tak sama | **$t$ Welch** | Ragam tidak digabung; penyebut $\sqrt{S_1^2/n_1 + S_2^2/n_2}$ | $\text{db}_{\text{eff}}$ Welch–Satterthwaite, bulatkan ke bawah untuk tabel |
+| "Sebelum–sesudah", subjek sama, pasangan alami | **$t$ berpasangan** | Bentuk satu sampel selisih $D$ dulu; $n$ adalah jumlah pasangan | $n - 1$ pasangan |
+| Satu proporsi melawan klaim $\pi_0$ | **$Z$ satu proporsi** | $n\pi_0 \ge 5$ dan $n(1-\pi_0) \ge 5$; penyebut memakai $\pi_0$, bukan $p$ | — (normal baku) |
+| Dua proporsi, klaim $\pi_1 = \pi_2$ | **$Z$ dua proporsi** | Sampel independen, cacah sukses dan gagal tiap sampel $\ge 5$; pakai proporsi gabungan $\bar{p}$ | — (normal baku) |
+| "Apakah ragam kedua populasi sama" | **$F$ dua ragam** | Kedua populasi normal dan independen; yang dirasiokan $S_1^2/S_2^2$, bukan simpangan bakunya | $(n_1 - 1,\ n_2 - 1)$ |
+| Satu peubah kategori melawan peluang klaim | **Chi-square kebaikan-suai** | Semua $E \ge 5$; $m$ adalah banyak parameter yang diduga dari data | $k - 1 - m$ |
+| Tabel kontingensi, "berhubungan" atau "homogen" | **Chi-square independensi / homogenitas** | Semua $E_{ij} \ge 5$, kalau tidak gabungkan sel lalu sesuaikan db | $(r-1)(c-1)$ |
+| 3+ rataan, satu faktor | **ANOVA satu arah ($F = MSB/MSW$)** | Kelompok independen, normal, ragam sama; $\bar{\bar{x}}$ berbobot $n_i$; Tukey–Kramer hanya sesudah $F$ menolak | $(k - 1,\ N - k)$ |
+| *Slope*, korelasi, ramalan dari garis | **Regresi linear sederhana** | Hubungan linear, sisaan acak; ramalan hanya di dalam rentang $X$ amatan | $n - 2$ untuk uji $b_1$ dan $r$ |
+
+</TabelGeser>
+
+Perhatikan pola notasi pada tabel itu: huruf Yunani ($\mu$, $\sigma$, $\pi$) selalu parameter populasi yang sedang diklaim atau diduga, sedangkan huruf Latin ($\bar{x}$, $S$, $p$, $b_1$) selalu penduga dari sampel. Kalau penyebutmu memuat parameter padahal soal hanya memberi penduganya, kamu salah baris.
 
 ## Prosedur langkah demi langkah
 
@@ -1318,7 +1350,7 @@ r &= \frac{407500{,}0000}{\sqrt{4375000{,}0000 \times 38000{,}0000}} = 0{,}9994,
 \end{aligned}
 $$
 
-Ramalan pada $x = 2800$ adalah $\hat{y} = 25{,}4286 + 0{,}0931(2800) = 286{,}2286$ juta rupiah (interpolasi sah). Sebaliknya, $\hat{y}(10000) = 956{,}8571$ juta rupiah **ditolak** sebagai ekstrapolasi jauh di luar rentang $[1000, 3500]$.
+Ramalan pada $x = 2800$, dihitung dari $b_0$ dan $b_1$ **sebelum** dibulatkan, adalah $\hat{y}(2800) = 286{,}2286$ juta rupiah (interpolasi sah). Memasukkan $b_1$ yang sudah dibulatkan menjadi $0{,}0931$ menggeser hasilnya sekitar $0{,}12$ juta rupiah, jadi simpan digit penuh di kalkulator sampai langkah terakhir. Sebaliknya, $\hat{y}(10000) = 956{,}8571$ juta rupiah **ditolak** sebagai ekstrapolasi jauh di luar rentang $[1000, 3500]$.
 
 **Jebakan ujian.** Melaporkan ramalan 10000 *square feet* tanpa menolak ekstrapolasi, atau mengira $b_1 = 0{,}0931$ kecil tanpa mengalikan skala per 100 *square feet* ($9{,}3143$ juta rupiah sebelum pembulatan slope).
 
@@ -1328,18 +1360,18 @@ Ramalan pada $x = 2800$ adalah $\hat{y} = 25{,}4286 + 0{,}0931(2800) = 286{,}228
 
 #### Pembahasan Nomor 1
 
-**(a) BMI awal.** Untuk kelompok bukan perokok, uji $H_0:\mu\le25$ terhadap $H_1:\mu>25$. Dari sepuluh pengamatan awal, $\bar x=29{,}66$ dan $s=3{,}9587$, sehingga $t=(29{,}66-25)/(3{,}9587/\sqrt{10})=3{,}7225$.
+**(a) BMI awal.** Untuk kelompok bukan perokok, uji $H_0:\mu\le25$ terhadap $H_1:\mu>25$. Dari sepuluh pengamatan awal, $\bar{x}=29{,}66$ dan $S=3{,}9587$, sehingga $t=(29{,}66-25)/(3{,}9587/\sqrt{10})=3{,}7225$.
 
 Dengan 9 derajat bebas, batas ekor kanan 5% adalah 1,8331. Karena statistik uji melampaui batas tersebut, tolak $H_0$: data mendukung dugaan bahwa rata-rata BMI awal kelompok ini melebihi 25 kg/m².
 
-**(b) Perubahan selama enam tahun.** Hitung $D=\text{akhir}-\text{awal}$ untuk tiap orang yang sama. Di kelompok bukan perokok, $\bar D=1{,}55$ dan $s_D=2{,}2839$.
+**(b) Perubahan selama enam tahun.** Hitung $D=\text{akhir}-\text{awal}$ untuk tiap orang yang sama. Di kelompok bukan perokok, $\bar{D}=1{,}55$ dan $S_D=2{,}2839$.
 
 Uji $H_0:\mu_D\le0$ terhadap $H_1:\mu_D>0$. Statistik $t=1{,}55/(2{,}2839/\sqrt{10})=2{,}1461$ melebihi 1,8331, sehingga pada taraf 5% ada bukti bahwa rata-rata BMI kelompok ini meningkat.
 
 **(c) Rentang peningkatan.** Untuk selang dua sisi 95% dengan 9 derajat bebas, gunakan nilai kritis 2,2622.
 
 $$
-\bar D\pm t_{0{,}025;9}\frac{s_D}{\sqrt{10}}
+\bar{D}\pm t_{0{,}025;9}\frac{S_D}{\sqrt{10}}
 =1{,}55\pm1{,}6338
 =(-0{,}0838;\ 3{,}1838)\ \mathrm{kg/m^2}.
 $$
@@ -1348,7 +1380,7 @@ Selang ini mencakup nol. Pada (b) seluruh peluang galat 5% ditempatkan di ekor k
 
 **(d) Perbandingan antarkelompok.** Sekarang tiap orang menyumbang satu angka perubahan. Rataan dan ragam sampel perubahan masing-masing adalah 3,36 dan 6,0649 untuk perokok berat, serta 1,55 dan 5,2161 untuk bukan perokok.
 
-Misalkan $\delta$ adalah selisih rata-rata perubahan populasi perokok berat dikurangi bukan perokok. Uji $H_0:\delta\le0$ terhadap $H_1:\delta>0$. Dengan model dua kelompok independen beragam sama pada pembahasan sumber, ragam gabungannya $s_p^2=(9\cdot6{,}0649+9\cdot5{,}2161)/18=5{,}6405$.
+Misalkan $\delta$ adalah selisih rata-rata perubahan populasi perokok berat dikurangi bukan perokok. Uji $H_0:\delta\le0$ terhadap $H_1:\delta>0$. Dengan model dua kelompok independen beragam sama pada pembahasan sumber, ragam gabungannya $S_p^2=(9\cdot6{,}0649+9\cdot5{,}2161)/18=5{,}6405$.
 
 $$
 t=\frac{3{,}36-1{,}55}{\sqrt{5{,}6405(1/10+1/10)}}=1{,}7041.
@@ -1410,10 +1442,10 @@ Kesimpulan Soal 2b: kadar kayu **tinggi** berbeda nyata dari kadar rendah dan se
 
 **Data arsip.** Misalkan $X$ adalah jumlah penerima obat yang mengalami sakit kepala. Proporsi sampel adalah $X/200$; tanpa cacah kasus tersebut, arsip tidak memberikan dasar untuk keputusan numerik.
 
-**Latihan dengan 76 kasus.** Uji $H_0:p\le0{,}30$ terhadap $H_1:p>0{,}30$. Di batas hipotesis nol, jumlah kejadian dan nonkejadian yang diharapkan adalah 60 dan 140, sehingga pendekatan normal layak digunakan.
+**Latihan dengan 76 kasus.** Uji $H_0:\pi\le0{,}30$ terhadap $H_1:\pi>0{,}30$, dengan $\pi$ proporsi populasi dan $p$ proporsi sampelnya. Di batas hipotesis nol, jumlah kejadian dan nonkejadian yang diharapkan adalah 60 dan 140, sehingga pendekatan normal layak digunakan.
 
 $$
-\hat p=\frac{76}{200}=0{,}38,\qquad
+p=\frac{76}{200}=0{,}38,\qquad
 Z=\frac{0{,}38-0{,}30}{\sqrt{0{,}30(1-0{,}30)/200}}=2{,}4689.
 $$
 
@@ -1490,6 +1522,28 @@ Nilai ini melampaui batas ekor kanan 1,645. Pada data ilustrasi, tolak $H_0$ pad
 </Benar>
 
 </KesalahanUmum>
+
+### Jebakan Klasik UAS dalam Satu Tabel
+
+Enam kartu di atas adalah jebakan yang paling sering membalik keputusan. Tabel berikut adalah daftar periksa lengkapnya untuk dibaca sekali lagi sebelum lembar soal dibuka.
+
+<TabelGeser judul="Jebakan klasik UAS MSP dan cara amannya">
+
+| Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
+| --- | --- | --- |
+| Memakai $1{,}96$ padahal $\sigma$ tidak diketahui | Penyebutnya memuat penduga $S$, jadi sebarannya $t$ yang berekor lebih tebal; $Z$ membuat $H_0$ terlalu mudah ditolak | Lingkari status $\sigma$ lebih dulu: ada $\sigma$ berarti $Z$, hanya ada $S$ berarti $t$ beserta db-nya |
+| Lupa $\sqrt{n}$ pada galat baku | Galat baku mengukur sebaran rataan sampel, bukan sebaran satu pengamatan | Tulis galat baku sebagai baris tersendiri sebelum statistik uji, lalu cek nilainya jauh lebih kecil daripada $\sigma$ atau $S$ |
+| Membulatkan $n = 96{,}04$ menjadi 96 | Pada $n = 96$ margin galatnya masih melampaui batas yang diminta soal | Ukuran sampel selalu dibulatkan ke atas, sekecil apa pun pecahannya |
+| Ekor uji dibaca dari tanda hasil hitungan | Arah $H_1$ ditentukan bunyi soal sebelum data dilihat; menggantinya sesudah menghitung mengubah $\alpha$ yang sebenarnya | Kunci "kurang dari / lebih dari / berbeda" saat menulis hipotesis, sebelum menyentuh kalkulator |
+| Penyebut uji proporsi memakai $p$, atau dua proporsi tanpa $\bar{p}$ | Uji mengandaikan $H_0$ benar, jadi galat bakunya dihitung dari $\pi_0$ atau proporsi gabungan; $p$ bebas hanya untuk selang | Tanya dulu "ini uji atau selang": uji memakai klaim, selang memakai data |
+| Ragam selisih dua rataan dikurangkan | Ketidakpastian dua sampel independen menumpuk, tidak saling menghapus | Tanda minus hanya di pembilang $\bar{x}_1 - \bar{x}_2$; di dalam akar selalu tanda tambah |
+| Data sebelum–sesudah diuji sebagai dua sampel independen | Informasi pasangan terbuang dan db-nya membengkak menjadi $n_1 + n_2 - 2$ | Subjek sama berarti satu kolom selisih $D$ dengan db $n - 1$ pasangan |
+| Chi-square dihitung sebelum memeriksa $E$ | Pendekatan chi-square runtuh pada sel harapan kecil, dan db tabel awal ikut tidak sah | Hitung semua $E$ dulu; gabungkan sel di bawah 5, lalu hitung ulang db tabel barunya |
+| Rataan keseluruhan ANOVA tanpa bobot, lalu Tukey sebelum $F$ menolak | Kelompok yang lebih besar harus menarik $\bar{\bar{x}}$ lebih kuat, dan uji lanjut tanpa penolakan $F$ mencari perbedaan yang belum terbukti ada | $\bar{\bar{x}}$ selalu dari total seluruh data dibagi $N$; satu uji $F$ dulu, uji lanjut kemudian |
+| Meramal jauh di luar rentang $X$ dan membaca $R^2$ sebagai sebab-akibat | Garis hanya teruji pada rentang data amatan, dan asosiasi observasional bisa lahir dari perancu | Cek rentang $X$ sebelum memprediksi; tulis "berasosiasi" dan "variasi yang dijelaskan garis", bukan "menyebabkan" |
+| Menulis "menerima $H_0$" atau nilai-$p$ sebagai peluang $H_0$ benar | Uji tidak pernah membuktikan $H_0$, dan nilai-$p$ dihitung dengan mengandaikan $H_0$ benar | Tutup selalu dengan "menolak $H_0$" atau "gagal menolak $H_0$", lalu satu kalimat konteks satuannya |
+
+</TabelGeser>
 
 ## Ringkasan
 

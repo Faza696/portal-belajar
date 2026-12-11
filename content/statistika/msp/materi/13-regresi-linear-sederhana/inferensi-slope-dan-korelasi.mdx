@@ -41,9 +41,13 @@ Dari subbab tersebut kamu membawa slope sampel $b_1$, galat baku estimasi $S_e$,
 
 Di UAS, topik ini muncul dalam bentuk soal cerita seperti menguji apakah luas rumah atau biaya iklan benar-benar berhubungan dengan penjualan atau harga ($\beta_1 \ne 0$ atau $\rho \ne 0$), menyusun selang kepercayaan 95% untuk slope $\beta_1$, atau membaca *t Stat*, *F*, dan *Significance F* dari output Excel *Regression*. Kata kunci yang harus langsung kamu lingkari adalah **"uji signifikansi slope / $H_0: \beta_1 = 0$"**, **"selang kepercayaan slope"**, **"uji korelasi $\rho = 0$"**, dan **"*t Stat* / *Significance F* / *P-value*"**.
 
+### Dari garis sampel ke pertanyaan populasi
+
 Dari 10 rumah sebelumnya, slope sampelnya $b_1 = 0{,}10977$ (naik \$109,77 per *square foot*). Pertanyaannya: jika di populasi sebenarnya luas tidak berhubungan sama sekali dengan harga ($\beta_1 = 0$), mungkinkah slope sampel sebesar $0{,}10977$ muncul hanya karena kebetulan?
 
 Halaman ini menjawabnya dengan tiga alat yang saling mengunci: uji $t$ slope, uji $F$ signifikansi ($F = t^2$), dan selang kepercayaan slope, ditambah uji $t$ korelasi ($\rho = 0$) yang memberi statistik persis sama.
+
+> **Bedakan targetnya sejak awal:** $b_1$ dan $r$ sudah diketahui dari sampel, jadi keduanya tidak diuji. Hipotesis selalu tentang parameter populasi, yaitu $H_0: \beta_1 = 0$ untuk slope atau $H_0: \rho = 0$ untuk korelasi.
 
 <BahasaGampang judul="Analogi 10 detik: seberapa jauh garis miring dari nol dalam satuan penggaris">
 
@@ -61,6 +65,21 @@ Pada data rumah, kemiringannya $0{,}10977$ dengan penggaris $0{,}03297$, artinya
     { label: "3. Balik Menjadi Selang", judul: "SK slope dan uji korelasi", ringkas: "SK slope memberi rentang beta1 yang sejalan dengan data; uji t korelasi menanyakan rho = 0 dengan statistik yang sama.", warna: "emerald" },
   ]}
 />
+
+### Asumsi galat: syarat agar nilai-$p$ dan selang dapat dipercaya
+
+OLS memilih garis yang meminimalkan jumlah kuadrat galat sampel, $\sum e_i^2$, tetapi hitungan itu sendiri belum membuktikan apa-apa tentang populasi. Uji $t$, uji $F$, dan selang pada halaman ini baru sah bila galat populasi $\varepsilon$ memenuhi asumsi berikut, yang diperiksa lewat diagnostik residual subbab 13.3.
+
+| Asumsi galat $\varepsilon$ | Perannya pada inferensi | Tanda bahaya / akibat pelanggaran |
+| --- | --- | --- |
+| **Linearitas rataan** | Memastikan $\beta_1$ memang merangkum perubahan rataan $Y$ | Pola melengkung pada residual membuat satu slope menyesatkan |
+| **$E(\varepsilon \mid X) = 0$** | Membuat $b_1$ berpusat pada $\beta_1$, bukan bergeser sistematis | Perancu yang bergerak bersama $X$ dapat membiaskan slope |
+| **Ragam konstan (homoskedastisitas)** | Menopang satu $S_e$ dan rumus $S_{b_1} = S_e/\sqrt{S_{xx}}$ untuk semua $X$ | Corong pada residual membuat galat baku, nilai-$p$, dan lebar selang keliru |
+| **Galat saling bebas** | Memastikan $n$ observasi benar-benar memberi $n$ potong informasi | Data berurutan yang berkorelasi membuat uji tampak lebih pasti daripada seharusnya |
+| **Normalitas galat** | Menopang distribusi $t$ dan $F$ eksak, terutama pada sampel kecil | Pencilan berat dapat mengacaukan nilai-$p$ sampel kecil |
+
+- **Signifikan bukan kausal:** menolak $H_0: \beta_1 = 0$ pada data pengamatan hanya menyatakan asosiasi linearnya sukar dijelaskan oleh kebetulan saja. Klaim sebab-akibat tetap memerlukan rancangan yang mendukung.
+- **Signifikan bukan besar:** nilai-$p$ kecil dapat menyertai slope yang kecil secara praktis. Karena itu selang kepercayaan slope wajib dibaca beserta satuannya, bukan hanya keputusan ujinya.
 
 ## Definisi formal
 
@@ -172,6 +191,19 @@ $$b_1 - t_{\alpha/2} S_{b_1} \;\le\; \beta_1 \;\le\; b_1 + t_{\alpha/2} S_{b_1},
 | **Uji $t$ korelasi** ($\rho = 0$) | $t = r\sqrt{n-2}/\sqrt{1 - r^2}$ | $\text{db} = n - 2$; nilainya **identik** dengan $t$ slope | Memasukkan $r^2$ (*R Square*) ke pembilang rumus alih-alih $r$ (*Multiple R* bertanda $b_1$) |
 
 </TabelGeser>
+
+### Peta memilih alat: slope, korelasi, respons rata-rata, atau prediksi individu
+
+Keempat pertanyaan berikut sering tercampur karena semuanya berangkat dari garis yang sama. Targetnya berbeda, sehingga alat dan lebar selangnya pun berbeda.
+
+| Bunyi pertanyaan soal | Target populasi | Alat yang tepat |
+| --- | --- | --- |
+| "Apakah $X$ berhubungan linear dengan $Y$? Berapa perubahan rataan $Y$ per satuan $X$?" | Slope $\beta_1$ | Uji $t$ slope (atau uji $F$ dua sisi yang setara), dilanjutkan selang kepercayaan $\beta_1$ |
+| "Seberapa rekat hubungan linearnya, tanpa arah prediksi?" | Korelasi $\rho$ | Uji $t$ korelasi $H_0: \rho = 0$; pada regresi sederhana statistiknya identik dengan $t$ slope |
+| "Berapa **rataan** $Y$ bagi semua unit ber-$X$ sebesar $x_0$?" | Rataan respons pada $x_0$ | Selang kepercayaan respons rata-rata di sekitar $\hat{y}(x_0)$, bukan selang slope |
+| "Berapa $Y$ **satu unit baru** ber-$X$ sebesar $x_0$?" | Satu observasi baru | Selang prediksi di sekitar $\hat{y}(x_0)$; selalu lebih lebar karena ikut menampung galat individu |
+
+> **Batas halaman ini:** yang dihitung tuntas di sini adalah dua baris pertama. Dua baris terakhir dicantumkan agar selang slope tidak disalahgunakan sebagai selang harga satu rumah; ketidakpastian satu individu selalu lebih besar daripada ketidakpastian rataannya.
 
 <KapanDipakai judul="Kapan inferensi slope dan korelasi dipakai, dan kapan bukan">
 
@@ -296,7 +328,7 @@ Nilai-$p$ dua sisinya adalah $p = 0{,}0039 < 0{,}05$.
 
 $$
 \begin{aligned}
-S_{b_1} &= \frac{S_e}{\sqrt{S_{xx}}} = \frac{41{,}3303}{\sqrt{1.571.500}} = \frac{41{,}3303}{1.253{,}5953} = 0{,}03297, \\
+S_{b_1} &= \frac{S_e}{\sqrt{S_{xx}}} = \frac{41{,}3303}{\sqrt{1.571.500}} = \frac{41{,}3303}{1.253{,}5948} = 0{,}03297, \\
 t &= \frac{b_1 - \beta_1}{S_{b_1}} = \frac{0{,}10977 - 0}{0{,}03297} = \boxed{3{,}3294}.
 \end{aligned}
 $$
@@ -389,8 +421,8 @@ Uji $H_0: \rho = 0$ melawan $H_1: \rho \ne 0$ pada $\alpha = 0{,}05$ dua sisi da
 $$
 \begin{aligned}
 t &= \frac{r\sqrt{n-2}}{\sqrt{1 - r^2}} \\
-&= \frac{0{,}9653 \times \sqrt{6}}{\sqrt{1 - 0{,}9318}} \\
-&= \frac{0{,}9653 \times 2{,}4495}{0{,}2612} \\
+&= \frac{0{,}965294 \times \sqrt{6}}{\sqrt{1 - 0{,}931793}} \\
+&= \frac{2{,}364479}{0{,}261164} \\
 &= \boxed{9{,}0536}.
 \end{aligned}
 $$
@@ -400,7 +432,7 @@ Karena $t = 9{,}0536 > 2{,}4469$ (nilai-$p = 0{,}00010 < 0{,}05$), **tolak $H_0$
 </Langkah>
 <Langkah judul="Langkah 3 · Cek gabungan: t slope, F, dan selang slope memberi keputusan yang sama">
 
-Dari $S_{b_1} = 0{,}6562/\sqrt{42} = 0{,}1012$, uji $t$ slope memberi $t = 0{,}9167/0{,}1012 = 9{,}0536$, uji $F$ memberi $F = 35{,}2917/0{,}4306 = 81{,}9677 = (9{,}0536)^2 > 5{,}9874$, dan selang 95% slope $(0{,}6689;\ 1{,}1644)$ tidak memuat nol.
+Dari $S_{b_1} = 0{,}656167/\sqrt{42} = 0{,}101249$, uji $t$ slope memberi $t = 0{,}916667/0{,}101249 = 9{,}0536$, uji $F$ memberi $F = 35{,}291667/0{,}430556 = 81{,}9677 = (9{,}0536)^2 > 5{,}9874$, dan selang 95% slope $(0{,}6689;\ 1{,}1644)$ tidak memuat nol.
 
 **Cek Cepat / Jebakan.** Keempat jalur memberi kesimpulan seragam menolak $H_0$. Jebakan UAS: memasukkan $r^2 = 0{,}9318$ sebagai $r$ ke rumus $t$ korelasi, atau menganggap signifikansi statistik pada data observasional otomatis membuktikan sebab-akibat.
 
@@ -478,6 +510,19 @@ Dari $S_{b_1} = 0{,}6562/\sqrt{42} = 0{,}1012$, uji $t$ slope memberi $t = 0{,}9
 </Benar>
 
 </KesalahanUmum>
+
+### Tabel jebakan klasik inferensi slope dan korelasi
+
+| Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
+| --- | --- | --- |
+| **Ekstrapolasi kesimpulan di luar rentang $X$** | Slope signifikan hanya didukung pada rentang $X$ yang diamati; pola di luar itu belum tentu lurus | Batasi tafsir dan prediksi pada rentang data, lalu sebut rentangnya secara eksplisit |
+| **$R^2$ dimasukkan sebagai $r$** | Rumus $t$ korelasi memerlukan $r$ pada pembilang; $R^2 = r^2$ mengecilkan statistik dan menghilangkan tanda | Ambil *Multiple R* lalu beri tanda $b_1$, atau hitung $r = \pm\sqrt{R^2}$ dengan tanda slope |
+| **Derajat bebas $n - 1$** | $b_0$ dan $b_1$ sama-sama diduga, sehingga db uji $t$, selang, dan penyebut $F$ adalah $n - 2$ | Tulis $\text{db} = n - 2$ sebelum membuka tabel; rumah ber-$n = 10$ memakai db $8$ |
+| **Korelasi signifikan dibaca sebagai kausalitas** | Nilai-$p$ kecil menyingkirkan kebetulan sebagai penjelasan mudah, bukan perancu | Simpulkan "cukup bukti hubungan linear", bukan "$X$ terbukti menyebabkan $Y$" |
+| **Slope disamakan dengan korelasi** | $\beta_1$ bersatuan $Y$ per $X$ dan berubah bila satuan diubah; $\rho$ tak bersatuan di antara $-1$ dan $1$ | Uji boleh setara pada regresi sederhana, tetapi tafsir besarannya wajib dibedakan |
+| **Satuan slope dan selangnya dipotong** | Batas $0{,}03374$ adalah ribuan dolar per *square foot*, bukan \$0,03374 | Wariskan satuan $Y$ per $X$ sampai akhir, lalu kalikan $1.000$ sekali bila dibaca dalam dolar |
+| **Selang slope dipakai meramal satu individu** | Selang $\beta_1$ mengukur ketidakpastian kemiringan, bukan goyangan satu observasi baru | Cocokkan target soal dengan peta alat: slope, rataan respons, atau prediksi individu |
+| **$H_0$ ditulis dengan penduga sampel** | $b_1$ dan $r$ sudah teramati sehingga tidak perlu diuji | Tulis selalu $H_0: \beta_1 = 0$ atau $H_0: \rho = 0$ |
 
 ## Ringkasan
 
@@ -559,8 +604,8 @@ Hitung $S_{b_1}$ lalu statistik uji $t$:
 
 $$
 \begin{aligned}
-S_{b_1} &= \frac{S_e}{\sqrt{S_{xx}}} = \frac{0{,}5164}{\sqrt{40}} = \frac{0{,}5164}{6{,}3246} = 0{,}0816, \\
-t &= \frac{b_1 - 0}{S_{b_1}} = \frac{2{,}4}{0{,}0816} = \boxed{29{,}3939}.
+S_{b_1} &= \frac{S_e}{\sqrt{S_{xx}}} = \frac{0{,}516398}{\sqrt{40}} = \frac{0{,}516398}{6{,}324555} = 0{,}0816497, \\
+t &= \frac{b_1 - 0}{S_{b_1}} = \frac{2{,}4}{0{,}0816497} = \boxed{29{,}3939}.
 \end{aligned}
 $$
 
@@ -570,7 +615,7 @@ Bentuk selang kepercayaan 95% untuk $\beta_1$:
 
 $$
 \begin{aligned}
-2{,}4 \pm 3{,}1824 \times 0{,}0816 &= 2{,}4 \pm 0{,}2598, \\
+2{,}4 \pm 3{,}182446 \times 0{,}0816497 &= 2{,}4 \pm 0{,}259846, \\
 \text{yaitu } (2{,}1402;\ 2{,}6598) &\text{ juta rupiah penjualan per juta rupiah iklan}.
 \end{aligned}
 $$

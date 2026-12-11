@@ -45,8 +45,6 @@ Di UAS, topik ini muncul dalam bentuk soal cerita seperti menguji apakah distrib
 
 Bayangkan sebuah toko daring mengklaim keluhan pelanggannya terbagi 50% pengiriman, 25% produk rusak, 15% pembayaran, dan 10% lain-lain. Ketika kamu mengambil 300 keluhan terakhir, hasilnya pasti tidak persis sama dengan angka klaim.
 
-Uji kebaikan-suai (*goodness-of-fit*) mengukur apakah selisih antara frekuensi **amatan** $O_i$ dan frekuensi **harapan** $E_i = n\pi_{i0}$ masih wajar sebagai goyangan acak atau sudah cukup besar untuk menolak klaim. Statistik $\chi^2$ berfungsi sebagai "skor ketidakcocokan total" dari seluruh kategori sekaligus.
-
 <BahasaGampang judul="Chi-square = skor ketidakcocokan total yang adil untuk kategori besar maupun kecil">
 
 Bayangkan kamu melempar dadu 120 kali di warung kopi untuk mengecek apakah dadunya adil ($E_i = 20$ untuk setiap mata). Selisih $5$ lemparan pada kategori berharapan $20$ jauh lebih mencurigakan daripada selisih $5$ pada kategori berharapan $200$!
@@ -54,6 +52,8 @@ Bayangkan kamu melempar dadu 120 kali di warung kopi untuk mengecek apakah dadun
 Rumus $\chi^2 = \sum (O_i - E_i)^2 / E_i$ mengkuadratkan selisih supaya tanda minus tidak saling menghapus, lalu membaginya dengan $E_i$ agar tiap kategori dinilai relatif terhadap ukurannya. Karena setiap suku tidak pernah negatif, $\chi^2 = 0$ berarti cocok sempurna, sehingga penolakan $H_0$ **selalu berada di ekor kanan**.
 
 </BahasaGampang>
+
+Uji kebaikan-suai (*goodness-of-fit*) mengukur apakah selisih antara frekuensi **amatan** $O_i$ dan frekuensi **harapan** $E_i = n\pi_{i0}$ masih wajar sebagai goyangan acak atau sudah cukup besar untuk menolak klaim. Statistik $\chi^2$ berfungsi sebagai "skor ketidakcocokan total" dari seluruh kategori sekaligus.
 
 <AlurVisual
   judul="Alur Cepat Uji Kebaikan-Suai Chi-Square"
@@ -90,9 +90,11 @@ Rumus $\chi^2 = \sum (O_i - E_i)^2 / E_i$ mengkuadratkan selisih supaya tanda mi
 
 **Syarat pemakaian (wajib dicek, bukan formalitas):**
 
-1. Data berasal dari **sampel acak** dan tiap pengamatan jatuh pada **tepat satu** kategori (kategori saling lepas dan mencakup semua kemungkinan).
-2. **Setiap frekuensi harapan $E_i \geq 5$.** Ini syarat aproksimasi chi-square: bila ada $E_i < 5$, gabungkan kategori itu dengan kategori tetangga yang bermakna sebelum menghitung $\chi^2$ — dan penggabungan itu mengurangi $k$ (lihat Contoh 3). Syaratnya pada $E_i$, **bukan** pada $O_i$.
-3. Frekuensi yang dipakai adalah **cacah (count)**, bukan persentase atau proporsi — statistik $\chi^2$ dibangun dari cacah.
+1. Data berasal dari **sampel acak** dengan pengamatan yang saling bebas, dan tiap pengamatan jatuh pada **tepat satu** kategori. Kategori harus saling lepas, mencakup semua kemungkinan, dan ditetapkan dari pertanyaan penelitiannya — bukan diutak-atik sesudah melihat hasil uji demi memperoleh keputusan tertentu.
+2. **Setiap frekuensi harapan $E_i \geq 5$.** Distribusi chi-square di sini adalah aproksimasi sampel besar, dan batas $5$ adalah aturan praktis agar aproksimasi itu layak dipakai. Syaratnya berlaku pada $E_i$ di bawah $H_0$, **bukan** pada $O_i$: kategori boleh saja teramati $2$ kali asalkan harapannya minimal $5$.
+3. Bila ada $E_i < 5$, **gabungkan** kategori itu dengan kategori tetangga yang bermakna (untuk kategori berurutan, biasanya kategori ekor di sebelahnya), jumlahkan $O_i$ dan $E_i$-nya, lalu periksa ulang semua $E_i$ hasil gabungan. Penggabungan mengurangi $k$ sehingga derajat bebas ikut berubah (lihat Contoh 3); kategori berharapan kecil tidak boleh dibuang, karena membuangnya mengubah $n$ dan merusak total $\sum O_i = \sum E_i = n$.
+4. Frekuensi yang dipakai adalah **cacah (count)**, bukan persentase atau proporsi — statistik $\chi^2$ dibangun dari cacah, sehingga mengganti cacah dengan persen mengubah skala statistiknya.
+5. Sesudah penggabungan dan pengurangan parameter yang ditaksir, derajat bebas harus masih positif: $\text{db} = k - 1 - m \geq 1$. Bila tidak, uji chi-square apa adanya tidak dapat dipakai; jalan keluarnya memperbesar sampel atau menyederhanakan kategori secara bermakna sejak perancangan, bukan memaksakan tabel chi-square.
 
 </Definisi>
 
@@ -137,7 +139,9 @@ $$
 | **1 variabel ($k$ kategori)** vs proporsi klaim penuh (mis. dadu adil, pangsa 40/30/20/10) | **Kebaikan-suai** ($m = 0$) | $\text{db} = k - 1$ | Cek setiap $E_i = n\pi_{i0} \ge 5$; pakai **cacah**, bukan persen |
 | **1 variabel** vs keluarga distribusi bernama dengan **$m$ parameter ditaksir** (mis. $\hat{\lambda}$ Poisson) | **Kebaikan-suai** ($m \ge 1$) | $\text{db} = k - 1 - m$ | Gabung kategori dengan $E_i < 5$ **dulu**, baru hitung $k$ |
 | Hanya **1 kategori** vs sisanya (biner) | **Uji satu proporsi** (9.4) | Tabel $Z$ | Menunjukkan arah ($>$ atau $<$) |
-| **2 variabel** pada tabel $r \times c$ | **Independensi / Homogenitas** (10.7) | $\text{db} = (r - 1)(c - 1)$ | Syarat tiap sel $E_{ij} = R_i C_j / N \ge 5$ |
+| **1 sampel, 2 variabel kategorik** pada tabel $r \times c$; $H_0$: kedua variabel bebas | **Independensi** (10.7) | $\text{db} = (r - 1)(c - 1)$ | $E_{ij} = (\text{total baris } i)(\text{total kolom } j)/N \ge 5$ untuk tiap sel |
+| **Dua sampel atau lebih** dari populasi berbeda, 1 variabel respons; $H_0$: distribusinya sama di semua populasi | **Homogenitas** (10.7) | $\text{db} = (r - 1)(c - 1)$ | Rumus $E_{ij}$ dan syarat $\ge 5$ sama seperti independensi; yang membedakan adalah rancangan sampel dan bunyi $H_0$-nya |
+| Ada kategori atau sel dengan $E < 5$ | **Gabung kategori dulu**, bukan ganti uji | Hitung ulang $k$ (atau $r, c$) sesudah penggabungan | Gabung dengan tetangga yang bermakna, jumlahkan $O$ dan $E$, periksa ulang; jangan membuang kategori |
 
 </TabelGeser>
 
@@ -204,7 +208,13 @@ Klaim yang diuji: dadu adil, $\pi_i = 1/6$ untuk tiap mata. Taraf nyata $\alpha 
 
 **Langkah 1 — Hipotesis.** $H_0: \pi_i = 1/6$ untuk semua mata (dadu adil) melawan $H_1$: paling sedikit satu mata berproporsi tidak sama dengan $1/6$.
 
-**Langkah 2 — Tabel hitungan.**
+**Langkah 2 — Taraf nyata.** Dipakai $\alpha = 0{,}05$ sesuai soal.
+
+**Langkah 3 — Statistik uji dan cek syarat.** Satu sampel kategorik dengan $k = 6$ kategori diuji melawan distribusi klaim yang ditentukan penuh dan tidak ada parameter yang ditaksir ($m = 0$), jadi alatnya uji kebaikan-suai chi-square. Frekuensi harapannya $E_i = 120 \times 1/6 = 20$ untuk tiap mata, sehingga syarat $E_i \geq 5$ terpenuhi tanpa penggabungan.
+
+**Langkah 4 — Daerah kritis.** Derajat bebasnya $\text{db} = k - 1 - m = 6 - 1 - 0 = 5$, dan daerah penolakannya ekor kanan: tolak $H_0$ bila $\chi^2_{\text{hit}} > \chi^2_{0{,}05;5} = 11{,}0705$.
+
+**Langkah 5 — Tabel hitungan dan statistik uji.**
 
 | Mata | $O_i$ | $E_i$ | $O_i - E_i$ | $(O_i - E_i)^2$ | $(O_i-E_i)^2/E_i$ |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -215,13 +225,13 @@ Klaim yang diuji: dadu adil, $\pi_i = 1/6$ untuk tiap mata. Taraf nyata $\alpha 
 | 5 | 19 | 20 | $-1$ | 1 | 0,05 |
 | 6 | 21 | 20 | $1$ | 1 | 0,05 |
 
-**Langkah 3 — Statistik uji.**
+Menjumlahkan kolom terakhir:
 
 $$
 \chi^2_{\text{hit}} = 0{,}20 + 0{,}20 + 1{,}25 + 1{,}25 + 0{,}05 + 0{,}05 = \boxed{3{,}0000}.
 $$
 
-**Langkah 4 — Keputusan.** Nilai kritis $\chi^2_{0{,}05;5} = 11{,}0705$. Karena $\chi^2_{\text{hit}} = 3{,}0000 < 11{,}0705$ (*p-value* $\approx 0{,}7000 > 0{,}05$), **gagal menolak $H_0$**: pada taraf nyata $5\%$, belum terdapat cukup bukti bahwa dadu tidak adil.
+**Langkah 6 — Keputusan dan kesimpulan.** Karena $\chi^2_{\text{hit}} = 3{,}0000 < 11{,}0705$ (*p-value* $\approx 0{,}7000 > 0{,}05$), **gagal menolak $H_0$**: pada taraf nyata $5\%$, belum terdapat cukup bukti bahwa dadu tidak adil.
 
 **Cek Cepat / Jebakan.** Total $\sum O_i = 120$ sama dengan $\sum E_i = 120$ dan seluruh $E_i = 20 \ge 5$. Jebakan: gagal menolak bukan berarti dadu *terbukti* adil, dan jangan memakai $\text{db} = 6$ (lupa dikurangi $1$).
 
@@ -245,9 +255,15 @@ Sampel acak $200$ transaksi memberi cacah penjualan $(70, 66, 42, 22)$ untuk lin
 </Langkah>
 <Langkah judul="Jawab · Harapan, statistik uji, keputusan, & Cek Cepat">
 
-**Langkah 1 — Frekuensi harapan.** $E = (200 \times 0{,}40;\ 200 \times 0{,}30;\ 200 \times 0{,}20;\ 200 \times 0{,}10) = (80, 60, 40, 20)$.
+**Langkah 1 — Hipotesis.** $H_0: \pi = (0{,}40;\ 0{,}30;\ 0{,}20;\ 0{,}10)$ untuk lini 1–4 melawan $H_1$: paling sedikit satu proporsi lini berbeda dari klaimnya.
 
-**Langkah 2 — Statistik uji.**
+**Langkah 2 — Taraf nyata.** Dipakai $\alpha = 0{,}05$ sesuai soal.
+
+**Langkah 3 — Frekuensi harapan dan cek syarat.** $E = (200 \times 0{,}40;\ 200 \times 0{,}30;\ 200 \times 0{,}20;\ 200 \times 0{,}10) = (80, 60, 40, 20)$. Semua $E_i \geq 5$, jadi tidak ada kategori yang perlu digabung.
+
+**Langkah 4 — Daerah kritis.** Dengan $k = 4$ dan $m = 0$ (proporsi klaim diberikan, bukan ditaksir), derajat bebasnya $\text{db} = 4 - 1 - 0 = 3$: tolak $H_0$ bila $\chi^2_{\text{hit}} > \chi^2_{0{,}05;3} = 7{,}8147$.
+
+**Langkah 5 — Statistik uji.**
 
 $$
 \begin{aligned}
@@ -257,7 +273,7 @@ $$
 \end{aligned}
 $$
 
-**Langkah 3 — Keputusan.** Nilai kritis $\chi^2_{0{,}05;3} = 7{,}8147$. Karena $2{,}1500 < 7{,}8147$ (*p-value* $\approx 0{,}5419$), **gagal menolak $H_0$**: pada taraf nyata $5\%$, belum terdapat cukup bukti bahwa pangsa penjualan menyimpang dari klaim manajemen.
+**Langkah 6 — Keputusan dan kesimpulan.** Karena $2{,}1500 < 7{,}8147$ (*p-value* $\approx 0{,}5419$), **gagal menolak $H_0$**: pada taraf nyata $5\%$, belum terdapat cukup bukti bahwa pangsa penjualan menyimpang dari klaim manajemen.
 
 **Cek Cepat / Jebakan.** Sumbangan terbesar ada di Lini 1 ($1{,}25$ dari total $2{,}15$), namun totalnya masih jauh di bawah $7{,}8147$. Jebakan: jangan lupa mengalikan proporsi klaim dengan $n = 200$ (jangan menghitung $\chi^2$ dari persentase atau proporsi langsung!).
 
@@ -279,13 +295,19 @@ $$
 </Langkah>
 <Langkah judul="Jawab · Taksir lambda, gabung kategori, uji, & Cek Cepat">
 
-**Langkah 1 — Taksir $\lambda$.** Rata-rata keluhan per hari:
+**Langkah 1 — Hipotesis.** $H_0$: banyak keluhan harian mengikuti distribusi Poisson dengan suatu $\lambda$ (nilainya tidak diberikan) melawan $H_1$: distribusinya bukan Poisson.
+
+**Langkah 2 — Taraf nyata.** Dipakai $\alpha = 0{,}05$ sesuai soal.
+
+**Langkah 3 — Taksir $\lambda$ ($m = 1$).** Karena $\lambda$ tidak diberikan, nilainya ditaksir dari data yang sama lewat rata-rata keluhan per hari, dan taksiran inilah yang nanti mengurangi satu derajat bebas:
 
 $$
 \hat{\lambda} = \frac{0(15) + 1(17) + 2(10) + 3(6) + 4(2)}{50} = \frac{63}{50} = 1{,}26.
 $$
 
-**Langkah 2 — Frekuensi harapan dari Poisson(1,26).** Dengan $P(X = x) = e^{-1{,}26} 1{,}26^x / x!$:
+Kategori "$4+$" dihitung sebagai $4$ karena hanya data terkelompok itulah yang tersedia; bila cacah asli tiap hari diketahui, rata-rata data mentahnya yang dipakai.
+
+**Langkah 4 — Frekuensi harapan dari Poisson(1,26) dan penggabungan kategori.** Dengan $P(X = x) = e^{-1{,}26} 1{,}26^x / x!$:
 
 | $x$ | $O$ | $P(X=x)$ | $E = 50 \cdot P$ |
 | --- | ---: | ---: | ---: |
@@ -295,17 +317,20 @@ $$
 | 3 | 6 | 0,0946 | 4,7285 |
 | 4+ | 2 | 0,0392 | 1,9604 |
 
+Jumlah kolom $P(X=x)$ tampak $1{,}0001$ hanya karena pembulatan tampilan; nilai $E$ dihitung dari peluang yang tidak dibulatkan dan totalnya tepat $50$.
+
 Kategori $x = 4+$ berharapan $1{,}9604 < 5$ dan $x = 3$ berharapan $4{,}7285 < 5$, sehingga keduanya **digabung** menjadi kategori "$\geq 3$" dengan $O = 8$ dan $E = 6{,}6889$. Kini $k = 4$ kategori dan semua $E_i \geq 5$.
 
-**Langkah 3 — Statistik uji.**
+**Langkah 5 — Statistik uji.**
 
 $$
 \begin{aligned}
-\chi^2_{\text{hit}} &= \frac{(15-14{,}1827)^2}{14{,}1827} + \frac{(17-17{,}8702)^2}{17{,}8702} + \frac{(10-11{,}2582)^2}{11{,}2582} + \frac{(8-6{,}6889)^2}{6{,}6889} \approx \boxed{0{,}4871}.
+\chi^2_{\text{hit}} &= \frac{(15-14{,}1827)^2}{14{,}1827} + \frac{(17-17{,}8702)^2}{17{,}8702} + \frac{(10-11{,}2582)^2}{11{,}2582} + \frac{(8-6{,}6889)^2}{6{,}6889} \\
+&\approx 0{,}0471 + 0{,}0424 + 0{,}1406 + 0{,}2570 \approx \boxed{0{,}4871}.
 \end{aligned}
 $$
 
-**Langkah 4 — Keputusan.** Derajat bebasnya $\text{db} = k - 1 - m = 4 - 1 - 1 = 2$, nilai kritis $\chi^2_{0{,}05;2} = 5{,}9915$. Karena $0{,}4871 < 5{,}9915$ (*p-value* $\approx 0{,}7838$), **gagal menolak $H_0$**: belum terdapat cukup bukti bahwa keluhan harian menyimpang dari distribusi Poisson.
+**Langkah 6 — Keputusan dan kesimpulan.** Derajat bebasnya $\text{db} = k - 1 - m = 4 - 1 - 1 = 2$, sehingga daerah penolakannya $\chi^2_{\text{hit}} > \chi^2_{0{,}05;2} = 5{,}9915$. Karena $0{,}4871 < 5{,}9915$ (*p-value* $\approx 0{,}7838$), **gagal menolak $H_0$**: belum terdapat cukup bukti bahwa keluhan harian menyimpang dari distribusi Poisson.
 
 **Cek Cepat / Jebakan.** Dua jebakan UAS berhasil dihindari sekaligus: menggabung kategori ekor berharapan $< 5$ (sehingga $k$ turun dari $5$ ke $4$) **dan** mengurangi $m = 1$ karena $\lambda$ ditaksir dari data ($\text{db} = 4 - 1 - 1 = 2$, bukan $4$ atau $3$).
 
@@ -313,6 +338,22 @@ $$
 </Contoh>
 
 ## Kesalahan umum
+
+<TabelGeser judul="Tabel Jebakan Klasik Uji Kebaikan-Suai Chi-Square">
+
+| Jebakan | Kenapa Keliru | Perbaikan |
+| :--- | :--- | :--- |
+| Memasukkan persen atau proporsi ke $(O_i - E_i)^2/E_i$ | Statistiknya dibangun dari cacah; persen mengubah skalanya | Kalikan proporsi klaim dengan $n$ menjadi $E_i = n\pi_{i0}$, pakai cacah $O_i$ |
+| Mengecek syarat minimal $5$ pada $O_i$ | Syarat aproksimasi berlaku pada harapan di bawah $H_0$ | Periksa setiap $E_i \geq 5$; $O_i$ kecil tetap boleh |
+| Membiarkan $E_i < 5$, atau membuang kategorinya | Aproksimasi chi-square tidak layak; membuang kategori mengubah $n$ | Gabung dengan tetangga yang bermakna, jumlahkan $O$ dan $E$, hitung ulang $k$ |
+| Memakai $\text{db} = k$ | Total cacah tetap menghilangkan satu derajat bebas | $\text{db} = k - 1 - m$ |
+| Lupa mengurangi $m$ saat parameter ditaksir dari data | $E_i$ ikut menyesuaikan diri ke data lewat taksiran itu | Kurangi satu derajat bebas per parameter yang ditaksir, mis. $\hat{\lambda}$ Poisson |
+| Mengira uji ini dua sisi | $\chi^2$ kecil berarti data cocok dengan klaim | Daerah penolakan selalu ekor kanan |
+| Menyimpulkan klaim terbukti benar saat gagal menolak | Gagal menolak hanya berarti bukti penyimpangan belum cukup | Tulis "belum terdapat cukup bukti bahwa distribusi menyimpang dari klaim" |
+| Menjalankan $k$ uji satu proporsi terpisah | Peluang salah tipe I gabungan tidak lagi terkendali pada $\alpha$ dan pola keseluruhannya tidak teruji | Satu pertanyaan distribusi dijawab satu uji kebaikan-suai |
+| Memakai `CHISQ.TEST` saat $m \geq 1$ | Fungsi itu tidak mengurangi derajat bebas untuk parameter yang ditaksir | Hitung $\chi^2_{\text{hit}}$ manual, lalu `CHISQ.DIST.RT` dengan $\text{db} = k - 1 - m$ |
+
+</TabelGeser>
 
 <KesalahanUmum>
 
@@ -420,7 +461,7 @@ $$
 </Langkah>
 <Langkah judul="Jawab · Satu kategori vs seluruh pola">
 
-**Langkah 1 — Jawaban (a) & (b).** Uji satu proporsi menjawab pertanyaan biner (misalnya puas vs. tidak puas), sedangkan kebaikan-suai menjawab pertanyaan pola keseluruhan (misalnya pangsa 40/30/20/10). Menjalankan $k$ uji proporsi terpisah pada $\alpha = 0{,}05$ membuat peluang salah Tipe I gabungan melonjak jauh di atas $5\%$.
+**Langkah 1 — Jawaban (a) & (b).** Uji satu proporsi menjawab pertanyaan biner (misalnya puas vs. tidak puas), sedangkan kebaikan-suai menjawab pertanyaan pola keseluruhan (misalnya pangsa 40/30/20/10). Menjalankan $k$ uji proporsi terpisah pada $\alpha = 0{,}05$ membuat peluang salah Tipe I gabungan tidak lagi terkendali pada $5\%$, karena ada $k$ kesempatan menolak secara keliru.
 
 **Langkah 2 — Jawaban (c).** Pada $k = 2$ kategori, kedua uji setara matematis ($\chi^2 = Z^2$ dengan $\text{db} = 1$), namun untuk dua kategori tetap lebih baik memakai uji $Z$ satu proporsi karena $Z$ mempertahankan arah ($+$ atau $-$).
 

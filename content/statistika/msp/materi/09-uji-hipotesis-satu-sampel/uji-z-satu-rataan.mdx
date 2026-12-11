@@ -30,6 +30,8 @@ Setelah halaman ini kamu bisa melakukan lima hal berikut:
 
 ## Prasyarat
 
+### Bekal konsep, selang kepercayaan, dan Teorema Limit Pusat
+
 Pastikan kamu sudah memahami [Konsep dan prosedur pengujian hipotesis](./konsep-dan-prosedur-pengujian) (9.1: cara menyusun $H_0$/$H_1$, arti $\alpha$, dan tujuh langkah uji), [Selang Kepercayaan untuk Rataan](../08-selang-kepercayaan/selang-kepercayaan-rataan) (8.2: selang $Z$ untuk $\mu$ yang menjadi cermin uji dua sisi pada halaman ini),
 
 serta [Teorema Limit Pusat](../07-penarikan-sampel/teorema-limit-pusat) (sebaran $\bar{X}$ dengan galat baku $\sigma/\sqrt{n}$).
@@ -44,11 +46,13 @@ Intinya sederhana: kita sedang mengukur seberapa jauh hasil sampel menyimpang da
 
 ## Gambaran dan intuisi
 
+### Peta masalah dan kata kunci uji Z
+
 Di UAS, topik ini muncul dalam bentuk soal cerita seperti uji berat kemasan produk, rataan tagihan pelanggan, atau evaluasi batas $\bar{X}$ ketika simpangan baku populasi ($\sigma$) sudah diketahui dari catatan produksi lama. Kata kunci yang harus langsung kamu lingkari adalah **"diketahui simpangan baku populasi $\sigma$"** (tanda wajib pakai Uji $Z$, bukan $t$), arah klaim (**"tidak sama / berbeda"**, **"lebih dari / meningkat"**, atau **"kurang dari / di bawah"**), serta jalur keputusan yang diminta (nilai kritis, *p-value*, atau selang kepercayaan).
 
 Bayangkan sebuah pabrik cokelat mengklaim rata-rata berat setiap batang cokelat buatannya adalah $3$ ons. Kamu menimbang sampel acak $100$ batang dan mendapati rata-ratanya hanya $2{,}84$ ons (selisih $0{,}16$ ons lebih ringan).
 
-Pertanyaan besarnya: apakah selisih $0{,}16$ ons itu cukup **"besar"** untuk menuduh pabrik meleset dari klaimnya, atau masih **"kecil"** dan wajar karena kebetulan sampel?
+> **Pertanyaan besarnya:** apakah selisih $0{,}16$ ons itu cukup **"besar"** untuk menuduh pabrik meleset dari klaimnya, atau masih **"kecil"** dan wajar karena kebetulan sampel?
 
 <BahasaGampang judul="Analogi penggaris goyangan wajar di lini produksi">
 
@@ -80,6 +84,18 @@ Selisih $-0{,}16$ ons dibagi penggaris $0{,}08$ ons menghasilkan $Z = -2{,}0$, a
   jawaban="Menjadi jauh lebih kuat! Ketika n naik menjadi 400, galat baku mengecil menjadi 0,8 / akar(400) = 0,04 ons. Penggaris goyangan wajarnya makin rapat, sehingga selisih -0,16 ons kini setara dengan -0,16 / 0,04 = -4,0 kali simpangan baku — sangat ekstrem untuk muncul secara kebetulan."
 />
 
+### Asumsi dan syarat yang dicek sebelum memakai uji Z
+
+Tuliskan pemeriksaan berikut secara eksplisit sebelum menghitung, karena satu syarat yang gugur mengubah keluarga ujinya:
+
+- **$\sigma$ populasi benar-benar diketahui:** nilai $\sigma$ berasal dari catatan proses jangka panjang atau spesifikasi baku, bukan simpangan baku $S$ dari sampel yang sedang diuji; bila hanya ada $S$, pindah ke uji $t$ subbab 9.3.
+- **Sampel acak dan saling bebas:** pengamatan mewakili populasi sasaran dan tidak saling memengaruhi, sehingga galat baku $\sigma/\sqrt{n}$ sah dipakai.
+- **Sebaran $\bar{X}$ normal atau mendekati normal:** populasi normal memberi dasar eksak pada $n$ berapa pun; bila populasi tidak normal, andalkan Teorema Limit Pusat dengan $n$ cukup besar — patokan $n > 30$ adalah aturan praktis dan perlu kehati-hatian ekstra pada sebaran sangat miring atau pencilan berat.
+- **Arah uji dan $\alpha$ dikunci sebelum data:** kata kunci soal menentukan dua sisi, ekor kanan, atau ekor kiri; menggantinya setelah melihat $\bar{X}$ adalah *data snooping*.
+- **Tanpa derajat bebas:** karena $\sigma$ diketahui dan tidak ada besaran sebaran yang diduga dari sampel, statistik $Z$ mengacu ke normal baku $N(0,1)$ dan tidak memakai df seperti uji $t$.
+
+> **Prinsip keputusan:** $Z_{\text{hitung}}$ yang masuk wilayah kritis (atau nilai-$p$ $< \alpha$) berarti tolak $H_0$. Di luar wilayah kritis berarti gagal menolak $H_0$ — bukti belum cukup, bukan bukti bahwa $\mu = \mu_0$ benar.
+
 ## Definisi formal
 
 ### Kamus simbol subbab ini
@@ -101,6 +117,8 @@ Selisih $-0{,}16$ ons dibagi penggaris $0{,}08$ ons menghasilkan $Z = -2{,}0$, a
 | *p-value* | Peluang mendapat hasil sampel seekstrem ini atau lebih ekstrem jika $H_0$ benar | $0{,}0456$ |
 
 </TabelGeser>
+
+- **Kapital vs kecil:** $\bar{X}$ dan $Z$ menandai peubah acak sebelum sampel diambil, sedangkan nilai teramatinya sering ditulis $\bar{x}$ dan $z_{\text{hitung}}$; halaman ini menulis statistik teramati sebagai $Z_{\text{hitung}}$ mengikuti konvensi slide dan batas tabel sebagai $z_{\alpha}$/$z_{\alpha/2}$. Yang tidak boleh tertukar adalah **parameter** ($\mu$, $\sigma$) melawan **statistik** ($\bar{X}$, $S$).
 
 </KamusSimbol>
 
@@ -126,6 +144,7 @@ Pada **pendekatan nilai kritis** (*critical value approach*), kita mengubah rata
 
 - Secara intuitif, *p-value* menjawab: *"Jika klaim $H_0$ benar, seberapa kaget kita melihat data sampel seperti ini?"*
 - Jika *p-value* sangat kecil (*p-value* $< \alpha$), kejadian sampel itu terlalu langka untuk dianggap kebetulan semata, sehingga $H_0$ **ditolak**. Sebaliknya, jika *p-value* $\ge \alpha$, $H_0$ **gagal ditolak**.
+- Bila $Z_{\text{hitung}}$ jatuh berlawanan arah dengan $H_1$ pada uji satu sisi, *p-value* lebih besar dari $0{,}5$; rumus luas ekor harus tetap dibaca ke arah $H_1$, bukan dibalik mengikuti tanda data.
 
 **Kaitan dengan selang kepercayaan (untuk uji dua sisi).** Untuk taraf nyata $\alpha$, selang kepercayaan $(1-\alpha)100\%$ bagi $\mu$ dan uji hipotesis dua sisi $H_0: \mu = \mu_0$ melawan $H_1: \mu \ne \mu_0$ selalu memberikan keputusan yang identik:
 
@@ -135,6 +154,8 @@ Pada **pendekatan nilai kritis** (*critical value approach*), kita mengubah rata
 </Definisi>
 
 ## Rumus
+
+### Makna pembilang dan penyebut sebelum menghitung
 
 Sebelum memasukkan angka, mari bedah dulu makna rumus di bawah ini dengan kata-kata:
 
@@ -172,10 +193,17 @@ $$
 **Selang kepercayaan $(1-\alpha)100\%$ bagi $\mu$ (saat $\sigma$ diketahui):**
 
 $$
-\begin{gathered}
-\bar{X} - z_{\alpha/2}\frac{\sigma}{\sqrt{n}} \;\le\; \mu \;\le\; \bar{X} \\
-+ z_{\alpha/2}\frac{\sigma}{\sqrt{n}}
-\end{gathered}
+\bar{X} - z_{\alpha/2}\frac{\sigma}{\sqrt{n}} \;\le\; \mu \;\le\; \bar{X} + z_{\alpha/2}\frac{\sigma}{\sqrt{n}}
+$$
+
+**Bentuk umum *p-value* dengan fungsi kumulatif normal baku $\Phi$ (berlaku untuk tanda $Z_{\text{hitung}}$ apa pun):**
+
+$$
+\begin{aligned}
+\text{Ekor kanan}&: \quad p\text{-value} = 1 - \Phi(Z_{\text{hitung}}) \\[4pt]
+\text{Ekor kiri}&: \quad p\text{-value} = \Phi(Z_{\text{hitung}}) \\[4pt]
+\text{Dua sisi}&: \quad p\text{-value} = 2\bigl(1 - \Phi(\lvert Z_{\text{hitung}} \rvert)\bigr)
+\end{aligned}
 $$
 
 **Ringkasan cepat simbol di dalam rumus:**
@@ -202,6 +230,22 @@ Panduan membaca nilai kritis di **tabel luas $0\text{–}z$ MSP**:
 - **Uji satu sisi** ($\alpha$ utuh di satu ekor): cari $A(z_\alpha) = 0{,}5 - \alpha$. Contoh: untuk $\alpha = 0{,}10$, cari $0{,}4000$ (setara $0{,}9000$ di tabel kumulatif slide) → $z_{0{,}10} = 1{,}28$.
 - **Uji dua sisi** ($\alpha/2$ di tiap ekor): cari $A(z_{\alpha/2}) = 0{,}5 - \alpha/2$. Contoh: untuk $\alpha = 0{,}05$, cari $0{,}4750$ → $z_{0{,}025} = 1{,}96$.
 
+### Tabel keputusan: arah uji, sigma, n, wilayah kritis, dan nilai-p
+
+<TabelGeser judul="Tabel Keputusan Uji Z Satu Rataan: Arah, Sigma, n, Statistik, Wilayah Kritis, dan Nilai-p">
+
+| Situasi (arah, $\sigma$, $n$) | Statistik uji dan df | Wilayah kritis (tolak $H_0$) | Nilai-$p$ dan keputusan |
+| --- | --- | --- | --- |
+| Dua sisi $H_1: \mu \ne \mu_0$, $\sigma$ diketahui, normal atau $n$ besar | $Z_{\text{hitung}} = (\bar{X} - \mu_0)/(\sigma/\sqrt{n})$, tanpa df | $Z_{\text{hitung}} < -z_{\alpha/2}$ atau $Z_{\text{hitung}} > z_{\alpha/2}$ | $2(0{,}5 - A(\lvert Z_{\text{hitung}} \rvert))$; tolak bila $< \alpha$ |
+| Ekor kanan $H_1: \mu > \mu_0$, $\sigma$ diketahui, normal atau $n$ besar | $Z_{\text{hitung}} = (\bar{X} - \mu_0)/(\sigma/\sqrt{n})$, tanpa df | $Z_{\text{hitung}} > z_{\alpha}$ ($\alpha$ utuh di kanan) | $1 - \Phi(Z_{\text{hitung}})$; tolak bila $< \alpha$ |
+| Ekor kiri $H_1: \mu < \mu_0$, $\sigma$ diketahui, normal atau $n$ besar | $Z_{\text{hitung}} = (\bar{X} - \mu_0)/(\sigma/\sqrt{n})$, tanpa df | $Z_{\text{hitung}} < -z_{\alpha}$ ($\alpha$ utuh di kiri) | $\Phi(Z_{\text{hitung}})$; tolak bila $< \alpha$ |
+| $\sigma$ tidak diketahui, hanya ada $S$ sampel | Bukan uji $Z$: pakai $t = (\bar{X} - \mu_0)/(S/\sqrt{n})$, $\text{db} = n - 1$ | Batas $t$ mengikuti arah $H_1$ (subbab 9.3) | Nilai-$p$ dari sebaran $t_{n-1}$; tolak bila $< \alpha$ |
+| $\sigma$ diketahui tetapi $n$ kecil dan populasi jauh dari normal | Pendekatan $Z$ tidak dapat dibenarkan hanya dari $\sigma$ | Jangan paksakan wilayah kritis normal baku | Periksa normalitas/transformasi atau metode lain sesuai soal |
+
+</TabelGeser>
+
+### Keputusan cepat pembacaan tabel dan kesimpulan
+
 <TabelGeser judul="Tabel Keputusan Cepat: Uji Z Satu Rataan, Pembacaan Tabel 0–z, dan Kesimpulan">
 
 | Keputusan di UAS | Aturan Cepat | Detail Penerapan pada Uji $Z$ |
@@ -209,7 +253,7 @@ Panduan membaca nilai kritis di **tabel luas $0\text{–}z$ MSP**:
 | **Merumuskan $H_0$ vs $H_1$** | Tanda $=$, $\le$, atau $\ge$ **selalu di $H_0$**; klaim/dugaan penelitian ($\ne, >, <$) di $H_1$. | Gunakan parameter $\mu$ dan nilai patokan $\mu_0$ dari soal. |
 | **Pilih $Z$ vs $t$ vs Proporsi $Z$** | Ada $\sigma$ populasi $\to$ **Uji $Z$**; hanya ada $S$ sampel $\to$ **Uji $t$** ($df = n - 1$); data biner $\to$ **Proporsi $Z$**. | Syarat Uji $Z$: populasi normal, atau $n > 30$ (Teorema Limit Pusat). |
 | **1 sisi vs 2 sisi** | "Meningkat / lebih dari" $\to$ ekor kanan ($>$); "kurang dari / di bawah" $\to$ ekor kiri ($<$); "berbeda / tepat" $\to$ 2 sisi ($\ne$). | 1 sisi memakai $\alpha$ utuh; 2 sisi membelah $\alpha$ menjadi $\alpha/2$. |
-| **Baca Tabel $Z$ ($0\text{–}z$)** | Nilai kritis: cari $0{,}5 - \alpha$ (1 sisi) atau $0{,}5 - \alpha/2$ (2 sisi). | *p-value*: hitung $0{,}5 - A(\|Z_{\text{hitung}}\|)$, lalu **kalikan $2$** jika uji dua sisi. |
+| **Baca Tabel $Z$ ($0\text{–}z$)** | Nilai kritis: cari $0{,}5 - \alpha$ (1 sisi) atau $0{,}5 - \alpha/2$ (2 sisi). | *p-value*: hitung $0{,}5 - A(\lvert Z_{\text{hitung}}\rvert)$, lalu **kalikan $2$** jika uji dua sisi. |
 | **Kesimpulan Bisnis/Konteks** | **Tolak $H_0$** (masuk wilayah kritik / *p-value* $< \alpha$ / $\mu_0$ di luar SK) vs **Gagal Tolak $H_0$**. | Tulis konteks: *"Pada $\alpha = \dots$, cukup / belum cukup bukti bahwa rata-rata [objek soal] [isi $H_1$]."* |
 
 </TabelGeser>
@@ -217,6 +261,8 @@ Panduan membaca nilai kritis di **tabel luas $0\text{–}z$ MSP**:
 **Review Tabel Z.** Seluruh keterampilan membaca tabel ini — standardisasi $Z = (X - \mu)/\sigma$, manipulasi luas dengan simetri kurva, dan invers normal untuk mencari nilai $z$ dari luas yang diketahui — dibangun di [Sebaran Normal dan Standardisasi](../06-sebaran-kontinu/normal-dan-standardisasi) (6.1).
 
 Bila kamu masih ragu membedakan luas $0\text{–}z$, luas ekor, dan luas kumulatif, ulangi subbab itu lebih dulu: nilai kritis pada halaman ini hanyalah invers normal dari luas ekor $\alpha$ (atau $\alpha/2$), dan *p-value* hanyalah luas ekor di luar $Z$ hitung. Petunjuk nilai tabel pada naskah ujian MSP terbatas, sehingga manipulasi luas dan simetri dari 6.1 adalah keterampilan yang wajib dikuasai, bukan sekadar pelengkap.
+
+### Memilih uji Z atau berpindah ke uji t
 
 <KapanDipakai judul="Kapan memakai Uji Z (9.2) vs pindah ke Uji t (9.3)?">
 
@@ -226,6 +272,8 @@ Periksa informasi simpangan baku yang tersedia di soal:
 - **Pindah ke Uji $t$ satu rataan (subbab 9.3)** jika $\sigma$ **tidak diketahui** dan kamu hanya diberi data mentah sampel atau simpangan baku **sampel ($S$ atau $s$)**.
 
 </KapanDipakai>
+
+### Cek hitungan dengan Microsoft Excel
 
 <Catatan judul="Cara cek cepat di Microsoft Excel">
 
@@ -237,6 +285,8 @@ Di praktikum atau saat mengecek jawaban tugas menggunakan Excel (`Chapter 9.pdf`
 </Catatan>
 
 ## Prosedur langkah demi langkah
+
+### Tujuh langkah baku uji Z satu rataan
 
 Ikuti **7 langkah baku MSP** berikut untuk menyelesaikan setiap soal Uji $Z$ satu rataan (di slide buku `Chap 9-21` sampai `Chap 9-22`, prosedur ini diringkas menjadi 6 langkah karena buku menggabungkan $\alpha$ dan $n$ di Langkah 2 serta menggabungkan keputusan dan kesimpulan kontekstual di Langkah 6):
 
@@ -250,7 +300,15 @@ Ikuti **7 langkah baku MSP** berikut untuk menyelesaikan setiap soal Uji $Z$ sat
    - *Jalur cepat p-value (`Chap 9-24`):* Hitung *p-value* dari $Z_{\text{hitung}}$ memakai tabel atau Excel. Tolak $H_0$ jika $\text{p-value} < \alpha$; gagal menolak $H_0$ jika $\text{p-value} \ge \alpha$.
 7. **Tulis kesimpulan dalam konteks masalah.** Terjemahkan keputusan statistik ke bahasa nyata soal (misalnya: *"Pada taraf nyata $5\%$, terdapat cukup bukti untuk menyatakan bahwa rata-rata berat cokelat tidak sama dengan $3$ ons"*).
 
+### Template kesimpulan kontekstual
+
+> **Bila menolak $H_0$:** "Pada taraf nyata $\alpha = \dots$, terdapat cukup bukti bahwa rata-rata [objek soal] [isi $H_1$: tidak sama dengan / lebih dari / kurang dari $\mu_0$], sehingga [tindakan]."
+>
+> **Bila gagal menolak $H_0$:** "Pada taraf nyata $\alpha = \dots$, bukti sampel belum cukup untuk menyatakan bahwa rata-rata [objek soal] [isi $H_1$]; hasil ini tidak membuktikan rata-ratanya sama dengan $\mu_0$."
+
 ## Contoh soal
+
+### Empat pola contoh: dua sisi, satu sisi, dan aturan batas
 
 <FokusUAS judul="Pola soal Uji Z di UAS dan kuis MSP">
 
@@ -267,22 +325,24 @@ Ada empat variasi soal Uji $Z$ yang paling sering muncul di kuliah dan ujian MSP
 </FokusUAS>
 
 <Contoh judul="Contoh 1 · Uji dua sisi berat cokelat batangan: nilai kritis, p-value, dan selang kepercayaan" tingkat="mudah" id="ex-msp-09-02-001" hasil="-2, 0.0456, 2.6832, 2.9968">
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="Diketahui, ditanya, dan cek asumsi">
 
-**Diketahui.** Diambil dari `Chapter 9.pdf` hlm. 17–20 dan 25–27: sebuah pabrik mengklaim rata-rata berat sebenarnya dari cokelat batangan produksinya adalah $3$ ons ($\mu_0 = 3$). Dari catatan perusahaan terdahulu, simpangan baku populasi diketahui sebesar $\sigma = 0{,}8$ ons.
+- **Diketahui.** Diambil dari `Chapter 9.pdf` hlm. 17–20 dan 25–27: sebuah pabrik mengklaim rata-rata berat sebenarnya dari cokelat batangan produksinya adalah $3$ ons ($\mu_0 = 3$). Dari catatan perusahaan terdahulu, simpangan baku populasi diketahui sebesar $\sigma = 0{,}8$ ons.
 
-Diambil sampel acak sebanyak $n = 100$ batang cokelat dan diperoleh rata-rata sampel $\bar{X} = 2{,}84$ ons. Pengujian dilakukan pada taraf nyata $\alpha = 0{,}05$.
+  Diambil sampel acak sebanyak $n = 100$ batang cokelat dan diperoleh rata-rata sampel $\bar{X} = 2{,}84$ ons. Pengujian dilakukan pada taraf nyata $\alpha = 0{,}05$.
 
-**Ditanya.**
+- **Ditanya.**
 
-1. Ujilah klaim pabrik dengan 7 langkah pendekatan nilai kritis.
-2. Hitung *p-value*-nya menggunakan tabel $0\text{–}z$ dan ambil keputusan.
-3. Bangun selang kepercayaan $95\%$ bagi $\mu$ dan tunjukkan konsistensinya dengan hasil uji.
+  1. Ujilah klaim pabrik dengan 7 langkah pendekatan nilai kritis.
+  2. Hitung *p-value*-nya menggunakan tabel $0\text{–}z$ dan ambil keputusan.
+  3. Bangun selang kepercayaan $95\%$ bagi $\mu$ dan tunjukkan konsistensinya dengan hasil uji.
 
-**Ide Cepat.** Lingkari dua petunjuk kunci: **"$\sigma = 0{,}8$ diketahui"** (wajib Uji $Z$) dan klaim **"adalah $3$ ons"** tanpa kata lebih/kurang (uji **dua sisi** $\ne$, belah $\alpha$ menjadi $0{,}025$ per ekor sehingga batas kritisnya $\pm 1{,}96$). Ketiga jalur (nilai kritis, *p-value*, dan selang kepercayaan $95\%$) pasti memberi keputusan yang sama.
+- **Cek asumsi.** Sampel $100$ batang diambil acak, $\sigma = 0{,}8$ ons diketahui dari catatan perusahaan (bukan $S$ sampel), $n = 100$ memberi dasar normal bagi $\bar{X}$ lewat Teorema Limit Pusat, dan uji dua sisi beserta $\alpha = 0{,}05$ dikunci dari klaim pabrik sebelum data diolah.
+
+- **Ide Cepat.** Lingkari dua petunjuk kunci: **"$\sigma = 0{,}8$ diketahui"** (wajib Uji $Z$) dan klaim **"adalah $3$ ons"** tanpa kata lebih/kurang (uji **dua sisi** $\ne$, belah $\alpha$ menjadi $0{,}025$ per ekor sehingga batas kritisnya $\pm 1{,}96$). Ketiga jalur (nilai kritis, *p-value*, dan selang kepercayaan $95\%$) pasti memberi keputusan yang sama.
 
 </Langkah>
-<Langkah judul="Langkah 1 · Susun hipotesis, pilih uji Z, dan tentukan nilai kritis">
+<Langkah judul="Langkah 1 · Model hipotesis, statistik uji Z, dan nilai kritis">
 
 **Langkah 1.** Klaim pabrik menyatakan berat rata-rata "adalah $3$ ons" tanpa arah khusus, sehingga dipakai **uji dua sisi**:
 
@@ -295,7 +355,7 @@ Taraf nyata $\alpha = 0{,}05$, $n = 100 > 30$, dan $\sigma = 0{,}8$ **diketahui*
 Aturan penolakan: tolak $H_0$ jika $Z_{\text{hitung}} < -1{,}96$ atau $Z_{\text{hitung}} > 1{,}96$.
 
 </Langkah>
-<Langkah judul="Langkah 2 · Hitung galat baku dan statistik uji Z">
+<Langkah judul="Langkah 2 · Substitusi bertahap: galat baku dan statistik uji Z">
 
 **Langkah 2.** Hitung galat baku untuk $n = 100$ batang, lalu ukur jarak $\bar{X}$ dari $\mu_0$ dalam satuan galat baku:
 
@@ -309,7 +369,7 @@ Z_{\text{hitung}} &= \frac{\bar{X} - \mu_0}{\sigma / \sqrt{n}} = \frac{2{,}84 - 
 $$
 
 </Langkah>
-<Langkah judul="Langkah 3 · Keputusan nilai kritis, p-value, dan selang kepercayaan">
+<Langkah judul="Langkah 3 · Keputusan tolak H0 dan interpretasi konteks (nilai kritis, p-value, selang kepercayaan)">
 
 <Gambar src="/materi-berbayar/msp/uji-z-dua-sisi-cokelat.png" alt="Dua panel uji Z dua sisi berat cokelat: panel kiri menunjukkan Z hitung minus 2,0 jatuh di sebelah kiri nilai kritis minus 1,96 pada daerah tolak H0; panel kanan menunjukkan p-value dua ekor luar plus minus 2,0 sebesar 0,0456." width={1760} height={720} caption="Visualisasi Contoh 1 (adaptasi hlm. 19 & 25): perbandingan pendekatan nilai kritis (kiri) dan pendekatan p-value (kanan)." />
 
@@ -338,24 +398,26 @@ $$
 
 Selang kepercayaan $95\%$ bagi $\mu$ adalah $2{,}6832 \le \mu \le 2{,}9968$. Pada taraf nyata $5\%$, terdapat cukup bukti bahwa rata-rata berat cokelat **tidak sama dengan $3$ ons** (pabrik perlu mengecek takaran mesin karena rataan aktual cenderung di bawah label).
 
-**Cek Cepat / Jebakan.** Nilai patokan $\mu_0 = 3{,}0$ berada **di luar** selang $[2{,}6832;\; 2{,}9968]$, sehingga ketiga pendekatan (nilai kritis, *p-value*, dan SK $95\%$) konsisten $100\%$. Jebakan umum di UAS: lupa mengalikan dua ekor sehingga menulis *p-value* $= 0{,}0228$, atau memakai $\sigma = 0{,}8$ tanpa dibagi $\sqrt{100}$.
+- **Cek Cepat / Jebakan.** Nilai patokan $\mu_0 = 3{,}0$ berada **di luar** selang $[2{,}6832;\; 2{,}9968]$, sehingga ketiga pendekatan (nilai kritis, *p-value*, dan SK $95\%$) konsisten $100\%$. Jebakan umum di UAS: lupa mengalikan dua ekor sehingga menulis *p-value* $= 0{,}0228$, atau memakai $\sigma = 0{,}8$ tanpa dibagi $\sqrt{100}$.
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Contoh 2 · Uji ekor kanan tagihan ponsel bulanan (konversi tabel 0-z dan p-value)" tingkat="sedang" id="ex-msp-09-02-002" hasil="1.28, 0.88, 0.1894">
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="Diketahui, ditanya, dan cek asumsi">
 
-**Diketahui.** Diambil dari `Chapter 9.pdf` hlm. 31–36: seorang manajer industri telekomunikasi menduga bahwa rata-rata tagihan ponsel bulanan pelanggan telah meningkat dan kini **lebih dari \$52** per bulan ($\mu_0 = 52$). Catatan historis perusahaan menunjukkan simpangan baku populasi sebesar \$10 ($\sigma = 10$).
+- **Diketahui.** Diambil dari `Chapter 9.pdf` hlm. 31–36: seorang manajer industri telekomunikasi menduga bahwa rata-rata tagihan ponsel bulanan pelanggan telah meningkat dan kini **lebih dari \$52** per bulan ($\mu_0 = 52$). Catatan historis perusahaan menunjukkan simpangan baku populasi sebesar \$10 ($\sigma = 10$).
 
-Dari sampel acak $n = 64$ pelanggan, diperoleh rata-rata tagihan \$53,1 ($\bar{X} = 53{,}1$). Pengujian dilakukan pada taraf nyata $\alpha = 0{,}10$.
+  Dari sampel acak $n = 64$ pelanggan, diperoleh rata-rata tagihan \$53,1 ($\bar{X} = 53{,}1$). Pengujian dilakukan pada taraf nyata $\alpha = 0{,}10$.
 
-**Ditanya.** Lakukan uji hipotesis satu rataan dengan pendekatan nilai kritis dan *p-value* memakai tabel luas $0\text{–}z$ MSP.
+- **Ditanya.** Lakukan uji hipotesis satu rataan dengan pendekatan nilai kritis dan *p-value* memakai tabel luas $0\text{–}z$ MSP.
 
-**Ide Cepat.** Lingkari frasa **"meningkat"** dan **"lebih dari \$52"** (uji **ekor kanan** $H_1: \mu > 52$, pakai $\alpha = 0{,}10$ utuh di ekor kanan) serta **"$\sigma = 10$ diketahui"** (pakai Uji $Z$). Karena uji satu sisi, *p-value* hanya luas satu ekor di kanan $Z_{\text{hitung}}$ tanpa dikali dua.
+- **Cek asumsi.** Sampel $64$ pelanggan diambil acak, $\sigma = 10$ diketahui dari catatan historis, $n = 64$ memberi dasar normal bagi $\bar{X}$, dan arah ekor kanan beserta $\alpha = 0{,}10$ ditetapkan dari dugaan manajer sebelum data diolah.
+
+- **Ide Cepat.** Lingkari frasa **"meningkat"** dan **"lebih dari \$52"** (uji **ekor kanan** $H_1: \mu > 52$, pakai $\alpha = 0{,}10$ utuh di ekor kanan) serta **"$\sigma = 10$ diketahui"** (pakai Uji $Z$). Karena uji satu sisi, *p-value* hanya luas satu ekor di kanan $Z_{\text{hitung}}$ tanpa dikali dua.
 
 </Langkah>
-<Langkah judul="Langkah 1 · Hipotesis ekor kanan, taraf nyata, statistik uji, dan nilai kritis">
+<Langkah judul="Langkah 1 · Model hipotesis ekor kanan, statistik uji Z, dan nilai kritis">
 
 **Langkah 1.** Kata kunci *"meningkat"* dan *"lebih dari \$52"* mengarahkan $H_1$ ke kanan ($\mu > 52$):
 
@@ -380,7 +442,7 @@ $$
 Aturan keputusan: **tolak $H_0$ jika $Z_{\text{hitung}} > 1{,}28$**.
 
 </Langkah>
-<Langkah judul="Langkah 2 · Hitung galat baku dan statistik uji Z">
+<Langkah judul="Langkah 2 · Substitusi bertahap: galat baku dan statistik uji Z">
 
 **Langkah 2.** Hitung galat baku untuk $n = 64$, lalu hitung $Z_{\text{hitung}}$:
 
@@ -394,7 +456,7 @@ Z_{\text{hitung}} &= \frac{\bar{X} - \mu_0}{\sigma / \sqrt{n}} = \frac{53{,}1 - 
 $$
 
 </Langkah>
-<Langkah judul="Langkah 3 · Keputusan nilai kritis, p-value, dan kesimpulan">
+<Langkah judul="Langkah 3 · Keputusan gagal menolak H0 dan interpretasi konteks (nilai kritis dan p-value)">
 
 <Gambar src="/materi-berbayar/msp/uji-z-ekor-kanan-ponsel.png" alt="Dua panel uji Z ekor kanan tagihan ponsel: panel kiri menunjukkan Z hitung 0,88 berada di kiri batas kritis 1,28 pada daerah gagal tolak H0; panel kanan menunjukkan luas di kanan 0,88 adalah p-value 0,1894 yang lebih besar dari alfa 0,10." width={1760} height={720} caption="Visualisasi Contoh 2 (adaptasi hlm. 35–36): nilai kritis ekor kanan (kiri) dan p-value ekor kanan (kanan)." />
 
@@ -408,26 +470,28 @@ p\text{-value} &= P(Z \ge 0{,}88) = 0{,}5 - A(0{,}88) &&\text{(luas ekor kanan d
 \end{aligned}
 $$
 
-Karena $p\text{-value} = 0{,}1894 > \alpha = 0{,}10$, keputusannya tetap **gagal menolak $H_0$**. Pada taraf nyata $10\%$, **belum terdapat cukup bukti** untuk menyimpulkan bahwa rata-rata tagihan ponsel bulanan pelanggan kini lebih dari \$52 (manajemen belum bisa mengklaim adanya kenaikan tarif rata-rata).
+Karena $p\text{-value} = 0{,}1894 > \alpha = 0{,}10$, keputusannya tetap **gagal menolak $H_0$**. Pada taraf nyata $10\%$, **belum terdapat cukup bukti** untuk menyimpulkan bahwa rata-rata tagihan ponsel bulanan pelanggan kini lebih dari \$52 (manajemen belum bisa mengklaim adanya kenaikan tarif rata-rata); gagal menolak ini tidak membuktikan rata-rata tagihan tepat \$52 atau lebih rendah.
 
-**Cek Cepat / Jebakan.** Nilai $Z_{\text{hitung}} = 0{,}88 < 1{,}28$ selalu berpasangan dengan *p-value* $= 0{,}1894 > 0{,}10$. Jebakan umum: mengira $A(0{,}88) = 0{,}3106$ adalah *p-value*-nya, atau membelah $\alpha = 0{,}10$ menjadi $0{,}05$ ($z = 1{,}645$).
+- **Cek Cepat / Jebakan.** Nilai $Z_{\text{hitung}} = 0{,}88 < 1{,}28$ selalu berpasangan dengan *p-value* $= 0{,}1894 > 0{,}10$. Jebakan umum: mengira $A(0{,}88) = 0{,}3106$ adalah *p-value*-nya, atau membelah $\alpha = 0{,}10$ menjadi $0{,}05$ ($z = 1{,}645$).
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Contoh 3 · Uji dua sisi volume air minum kemasan gelas 220 mL (Slide 10 UNPAD)" tingkat="sedang" id="ex-msp-09-02-003" hasil="-5.66, 1.96">
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="Diketahui, ditanya, dan cek asumsi">
 
-**Diketahui.** Diambil dari `Pengujian Hipotesis.pptx` slide 10: pada kemasan gelas suatu produk air minum tercantum volume $220\text{ mL}$ ($\mu_0 = 220$). Produk ini dianggap baik apabila volume airnya **"tidak lebih dan tidak kurang"** dari $220\text{ mL}$.
+- **Diketahui.** Diambil dari `Pengujian Hipotesis.pptx` slide 10: pada kemasan gelas suatu produk air minum tercantum volume $220\text{ mL}$ ($\mu_0 = 220$). Produk ini dianggap baik apabila volume airnya **"tidak lebih dan tidak kurang"** dari $220\text{ mL}$.
 
-Pemeriksaan terhadap $n = 50$ contoh produk menghasilkan rata-rata volume $\bar{X} = 218\text{ mL}$. Diketahui volume air menyebar normal dengan simpangan baku populasi $\sigma = 2{,}5\text{ mL}$. Taraf nyata $\alpha = 5\% = 0{,}05$.
+  Pemeriksaan terhadap $n = 50$ contoh produk menghasilkan rata-rata volume $\bar{X} = 218\text{ mL}$. Diketahui volume air menyebar normal dengan simpangan baku populasi $\sigma = 2{,}5\text{ mL}$. Taraf nyata $\alpha = 5\% = 0{,}05$.
 
-**Ditanya.** Kesimpulan apa yang diambil pada $\alpha = 5\%$?
+- **Ditanya.** Kesimpulan apa yang diambil pada $\alpha = 5\%$?
 
-**Ide Cepat.** Lingkari frasa **"tidak lebih dan tidak kurang"** (penyimpangan ke kedua arah berarti **uji dua sisi** $\ne$, nilai kritis $\pm 1{,}96$ untuk $\alpha = 0{,}05$) dan **"$\sigma = 2{,}5\text{ mL}$ diketahui"** (Uji $Z$). Siapkan kalkulator untuk menjaga presisi $\sqrt{50}$ sebelum pembulatan akhir.
+- **Cek asumsi.** Contoh $50$ produk diperiksa sebagai sampel acak, volume dinyatakan menyebar normal dengan $\sigma = 2{,}5\text{ mL}$ diketahui, dan uji dua sisi beserta $\alpha = 0{,}05$ dikunci dari standar label sebelum hasil pemeriksaan dilihat.
+
+- **Ide Cepat.** Lingkari frasa **"tidak lebih dan tidak kurang"** (penyimpangan ke kedua arah berarti **uji dua sisi** $\ne$, nilai kritis $\pm 1{,}96$ untuk $\alpha = 0{,}05$) dan **"$\sigma = 2{,}5\text{ mL}$ diketahui"** (Uji $Z$). Siapkan kalkulator untuk menjaga presisi $\sqrt{50}$ sebelum pembulatan akhir.
 
 </Langkah>
-<Langkah judul="Langkah 1 · Rumuskan hipotesis, statistik uji, dan wilayah kritik">
+<Langkah judul="Langkah 1 · Model hipotesis dua sisi, statistik uji Z, dan wilayah kritik">
 
 **Langkah 1.** Frasa *"tidak lebih dan tidak kurang dari $220\text{ mL}$"* berarti produk dinilai menyimpang baik jika terlalu sedikit maupun terlalu banyak, sehingga dipakai **uji dua sisi**:
 
@@ -438,7 +502,7 @@ $$
 Taraf nyata $\alpha = 0{,}05$ ($n = 50$), data menyebar normal, dan $\sigma = 2{,}5\text{ mL}$ diketahui, maka digunakan **Uji $Z$ satu rataan**. Untuk uji dua sisi dengan $\alpha/2 = 0{,}025$, $A(z_{\alpha/2}) = 0{,}5 - 0{,}025 = 0{,}4750$ sehingga $z_{0{,}025} = \boxed{1{,}96}$, dan wilayah kritiknya: **tolak $H_0$ jika $|Z_{\text{hitung}}| > 1{,}96$**.
 
 </Langkah>
-<Langkah judul="Langkah 2 · Hitung statistik uji, ambil keputusan, dan simpulkan">
+<Langkah judul="Langkah 2 · Substitusi bertahap, keputusan tolak H0, dan interpretasi konteks">
 
 **Langkah 2.** Hitung galat baku dan $Z_{\text{hitung}}$ dengan menyimpan presisi penuh selama menghitung:
 
@@ -453,28 +517,30 @@ $$
 
 Karena $|Z_{\text{hitung}}| = |-5{,}66| = 5{,}66 > 1{,}96$, statistik uji jatuh jauh ke wilayah penolakan ekor kiri sehingga **tolak $H_0$**. Pada taraf nyata $5\%$, terdapat cukup bukti bahwa rata-rata volume air minum kemasan gelas **tidak sama dengan $220\text{ mL}$** (mesin pengisi perlu dikalibrasi ulang karena tidak memenuhi standar isi label).
 
-**Cek Cepat / Jebakan.** Selisih $-2\text{ mL}$ setara lebih dari $5{,}6$ kali galat baku ($0{,}35\text{ mL}$), mustahil terjadi karena variasi sampel acak semata. Jebakan umum: mengira karena $\bar{X} = 218 < 220$ lalu mengubah hipotesis menjadi uji satu sisi setelah melihat data (*data snooping*).
+- **Cek Cepat / Jebakan.** Selisih $-2\text{ mL}$ setara lebih dari $5{,}6$ kali galat baku ($0{,}35\text{ mL}$), mustahil terjadi karena variasi sampel acak semata. Jebakan umum: mengira karena $\bar{X} = 218 < 220$ lalu mengubah hipotesis menjadi uji satu sisi setelah melihat data (*data snooping*).
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Contoh 4 · Mengevaluasi aturan penolakan mentah pada pengeluaran mahasiswa UNPAD (Slide 9 UNPAD)" tingkat="ujian" id="ex-msp-09-02-004" hasil="-0.75, 0.2266, 445.17">
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="Diketahui, ditanya, dan cek asumsi">
 
-**Diketahui.** Diambil dari `Pengujian Hipotesis.pptx` slide 9: tim pengamat mahasiswa UNPAD menyatakan bahwa rata-rata pengeluaran mahasiswa per bulan untuk tempat tinggal adalah $\text{Rp}500\text{ ribu}$ ($\mu_0 = 500$). Kriteria pengujian yang diusulkan di slide berbunyi: **tolak $H_0$ bila rata-rata sampel di bawah $\text{Rp}475\text{ ribu}$** ($\bar{X} < 475$).
+- **Diketahui.** Diambil dari `Pengujian Hipotesis.pptx` slide 9: tim pengamat mahasiswa UNPAD menyatakan bahwa rata-rata pengeluaran mahasiswa per bulan untuk tempat tinggal adalah $\text{Rp}500\text{ ribu}$ ($\mu_0 = 500$). Kriteria pengujian yang diusulkan di slide berbunyi: **tolak $H_0$ bila rata-rata sampel di bawah $\text{Rp}475\text{ ribu}$** ($\bar{X} < 475$).
 
-Pengeluaran mahasiswa diasumsikan menyebar normal dengan simpangan baku populasi diketahui $\sigma = \text{Rp}200\text{ ribu}$, dan digunakan contoh acak berukuran $n = 36$.
+  Pengeluaran mahasiswa diasumsikan menyebar normal dengan simpangan baku populasi diketahui $\sigma = \text{Rp}200\text{ ribu}$, dan digunakan contoh acak berukuran $n = 36$.
 
-**Ditanya.**
+- **Ditanya.**
 
-1. Rumuskan $H_0$ dan $H_1$ yang sesuai dengan aturan penolakan tersebut.
-2. Hitung batas skor $Z$ dari aturan $\bar{X} < 475$ ribu dan temukan peluang **Galat Tipe I ($\alpha$ tersirat)** dari aturan tersebut.
-3. Bandingkan aturan tersebut dengan batas $\bar{X}$ jika kita memakai taraf nyata standar $\alpha = 5\%$ ($0{,}05$).
+  1. Rumuskan $H_0$ dan $H_1$ yang sesuai dengan aturan penolakan tersebut.
+  2. Hitung batas skor $Z$ dari aturan $\bar{X} < 475$ ribu dan temukan peluang **Galat Tipe I ($\alpha$ tersirat)** dari aturan tersebut.
+  3. Bandingkan aturan tersebut dengan batas $\bar{X}$ jika kita memakai taraf nyata standar $\alpha = 5\%$ ($0{,}05$).
 
-**Ide Cepat.** Soal ini membalik alur biasa: batas penolakan sudah ditulis dalam rupiah ($\bar{X} < 475$), tugas kita menstandardisasikannya menjadi $Z_{\text{batas}}$ di bawah $\mu_0 = 500$ lalu membaca luas ekor kirinya sebagai $\alpha_{\text{tersirat}}$. Setelah itu, balik lagi dari $\alpha = 0{,}05$ ($z = -1{,}645$) ke skala rupiah memakai $\mu_0 - z_{0{,}05}(\sigma/\sqrt{n})$.
+- **Cek asumsi.** Pengeluaran diasumsikan menyebar normal dengan $\sigma = \text{Rp}200\text{ ribu}$ diketahui, contoh acak berukuran $n = 36$, dan arah ekor kiri dibaca dari aturan penolakan yang diusulkan; yang dievaluasi adalah aturan ujinya, bukan data survei baru.
+
+- **Ide Cepat.** Soal ini membalik alur biasa: batas penolakan sudah ditulis dalam rupiah ($\bar{X} < 475$), tugas kita menstandardisasikannya menjadi $Z_{\text{batas}}$ di bawah $\mu_0 = 500$ lalu membaca luas ekor kirinya sebagai $\alpha_{\text{tersirat}}$. Setelah itu, balik lagi dari $\alpha = 0{,}05$ ($z = -1{,}645$) ke skala rupiah memakai $\mu_0 - z_{0{,}05}(\sigma/\sqrt{n})$.
 
 </Langkah>
-<Langkah judul="Langkah 1 · Rumuskan hipotesis dan ubah batas X-bar = 475 ribu ke skor Z">
+<Langkah judul="Langkah 1 · Model hipotesis ekor kiri dan substitusi batas X-bar = 475 ribu ke skor Z">
 
 **Langkah 1.** Karena penolakan $H_0$ terjadi ketika rata-rata sampel jatuh **di bawah** $\text{Rp}475\text{ ribu}$, arah dugaan alternatifnya mengarah ke kiri ($\mu < 500$):
 
@@ -504,7 +570,7 @@ $$
 $$
 
 </Langkah>
-<Langkah judul="Langkah 3 · Bandingkan dengan batas jika alfa = 5%">
+<Langkah judul="Langkah 3 · Keputusan pada alfa = 5% dan interpretasi konteks batas X-bar">
 
 <Gambar src="/materi-berbayar/msp/uji-z-ekor-kiri-unpad.png" alt="Kurva normal distribusi X-bar pengeluaran mahasiswa UNPAD dengan rataan 500 ribu: batas aturan slide di 475 ribu (Z = -0,75) menghasilkan alfa tersirat 22,66%, jauh lebih longgar daripada batas standar alfa 5% di 445,17 ribu (Z = -1,645)." width={1568} height={752} caption="Visualisasi Contoh 4 (Slide 9 UNPAD): membandingkan aturan penolakan mentah di 475 ribu (alfa 22,66%) dengan batas standar alfa 5% di 445,17 ribu." />
 
@@ -519,12 +585,14 @@ $$
 \end{aligned}
 $$
 
-**Cek Cepat / Jebakan.** Agar risiko salah menolak $H_0$ maksimal $5\%$, $H_0$ baru layak ditolak bila rataan pengeluaran sampel jatuh di bawah $\text{Rp}445{,}17\text{ ribu}$—bukan $\text{Rp}475\text{ ribu}$. Jebakan umum: memakai $+1{,}645$ sehingga batasnya lebih besar dari $500$, atau lupa bahwa aturan $\bar{X} < 475$ tidak disertai $\bar{X}$ survei baru karena soalnya memang mengevaluasi aturan ujinya.
+- **Cek Cepat / Jebakan.** Agar risiko salah menolak $H_0$ maksimal $5\%$, $H_0$ baru layak ditolak bila rataan pengeluaran sampel jatuh di bawah $\text{Rp}445{,}17\text{ ribu}$—bukan $\text{Rp}475\text{ ribu}$. Jebakan umum: memakai $+1{,}645$ sehingga batasnya lebih besar dari $500$, atau lupa bahwa aturan $\bar{X} < 475$ tidak disertai $\bar{X}$ survei baru karena soalnya memang mengevaluasi aturan ujinya.
 
 </Langkah>
 </Contoh>
 
 ## Kesalahan umum
+
+### Pasangan salah dan benar yang paling sering muncul
 
 <KesalahanUmum>
 
@@ -600,7 +668,26 @@ $$
 
 </KesalahanUmum>
 
+### Tabel jebakan klasik
+
+<TabelGeser judul="Jebakan Klasik Uji Z Satu Rataan dan Cara Aman di Ujian">
+
+| Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
+| --- | --- | --- |
+| Memakai $\sigma$ mentah tanpa dibagi $\sqrt{n}$ | Yang diuji adalah rataan sampel, bukan satu pengamatan | Hitung galat baku $\sigma/\sqrt{n}$ lebih dulu, baru bagi selisihnya |
+| Memakai uji $Z$ padahal hanya ada $S$ sampel | Galat baku ikut acak sehingga acuan yang sah adalah sebaran $t$ | $\sigma$ diketahui $\to$ $Z$ tanpa df; $S$ saja $\to$ $t$ dengan $\text{db} = n - 1$ |
+| Lupa mengalikan dua *p-value* uji dua sisi | Penyimpangan ekstrem di kedua ekor sama-sama melawan $H_0$ | Dua sisi: $2(0{,}5 - A(\lvert Z_{\text{hitung}} \rvert))$; satu sisi: satu ekor saja |
+| Mengira $A(z)$ pada tabel $0\text{–}z$ adalah luas ekor | Tabel MSP memuat luas dari $0$ sampai $z$, bukan di luar $z$ | Luas satu ekor $= 0{,}5 - A(\lvert z \rvert)$ |
+| Membagi $\alpha$ dengan $2$ pada uji satu sisi | Seluruh luas penolakan berada di satu ekor sesuai arah $H_1$ | $H_1$ bertanda $>$ atau $<$ memakai $z_{\alpha}$; $\ne$ memakai $z_{\alpha/2}$ |
+| Menolak $H_0$ saat *p-value* $> \alpha$ | *P-value* besar berarti data masih wajar di bawah $H_0$ | Tolak $H_0$ hanya bila *p-value* $< \alpha$ atau $Z_{\text{hitung}}$ di wilayah kritis |
+| Menulis gagal menolak $H_0$ sebagai bukti $\mu = \mu_0$ | Bukti yang lemah juga menghasilkan gagal tolak | Tulis "belum cukup bukti" untuk isi $H_1$ dalam bahasa konteks |
+| Mengganti arah uji setelah melihat tanda $\bar{X} - \mu_0$ | Peluang Galat Tipe I sebenarnya melampaui $\alpha$ yang dilaporkan | Kunci arah dari kata kunci soal sebelum menghitung |
+
+</TabelGeser>
+
 ## Ringkasan
+
+### Inti yang wajib dibawa ke uji t dan uji proporsi
 
 <Ringkasan>
 
@@ -622,49 +709,53 @@ $$
 <Latihan bab="09-uji-hipotesis-satu-sampel" subbab="uji-z-satu-rataan" />
 
 <Contoh judul="Bagian I · Nilai kritis melawan p-value: dua bahasa untuk keputusan yang sama" tingkat="ujian" id="ex-msp-09-02-005" hitungan="false">
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="Diketahui, ditanya, dan cek asumsi">
 
-**Diketahui.** Uji $Z$ satu rataan dapat diputuskan dengan dua pendekatan: membandingkan $Z$ hitung terhadap nilai kritis $z_\alpha$ (atau $z_{\alpha/2}$), atau membandingkan *p-value* terhadap taraf nyata $\alpha$.
+- **Diketahui.** Uji $Z$ satu rataan dapat diputuskan dengan dua pendekatan: membandingkan $Z$ hitung terhadap nilai kritis $z_\alpha$ (atau $z_{\alpha/2}$), atau membandingkan *p-value* terhadap taraf nyata $\alpha$.
 
-**Ditanya.** Jelaskan (a) mengapa kedua pendekatan itu selalu menghasilkan keputusan yang sama pada $\alpha$ yang sama, dan (b) informasi tambahan apa yang diberikan *p-value* yang tidak diberikan pendekatan nilai kritis.
+- **Ditanya.** Jelaskan (a) mengapa kedua pendekatan itu selalu menghasilkan keputusan yang sama pada $\alpha$ yang sama, dan (b) informasi tambahan apa yang diberikan *p-value* yang tidak diberikan pendekatan nilai kritis.
 
-**Ide Cepat.** Bagian (a) membandingkan dua sisi mata uang yang sama: **jarak** ($Z$ hitung vs $z_\alpha$) dan **luas ekor** (*p-value* vs $\alpha$) terhubung satu-satu pada kurva Normal baku. Bagian (b) menyoroti nilai praktis *p-value* sebagai ukuran kekuatan bukti kontinu yang bisa dibaca ulang oleh pengambil keputusan dengan $\alpha$ berbeda.
+- **Cek asumsi.** Kedua pendekatan memakai $\alpha$, arah uji, dan sebaran normal baku yang sama, dengan arah serta $\alpha$ ditetapkan sebelum data; tanpa kesamaan itu, perbandingan keputusan keduanya tidak berlaku.
+
+- **Ide Cepat.** Bagian (a) membandingkan dua sisi mata uang yang sama: **jarak** ($Z$ hitung vs $z_\alpha$) dan **luas ekor** (*p-value* vs $\alpha$) terhubung satu-satu pada kurva Normal baku. Bagian (b) menyoroti nilai praktis *p-value* sebagai ukuran kekuatan bukti kontinu yang bisa dibaca ulang oleh pengambil keputusan dengan $\alpha$ berbeda.
 
 </Langkah>
-<Langkah judul="Jawab · Satu garis potong, dua cara membacanya">
+<Langkah judul="Jawab · Model garis potong, penalaran bertahap, keputusan, dan interpretasi konteks">
 
-**Langkah 1 — Kaitan jarak dan luas (a).** Nilai kritis $z_\alpha$ adalah titik potong yang menyisakan luas tepat $\alpha$ di ekor penolakan, sedangkan *p-value* adalah luas ekor di luar $Z$ hitung teramati.
+- **Langkah 1 — Kaitan jarak dan luas (a).** Nilai kritis $z_\alpha$ adalah titik potong yang menyisakan luas tepat $\alpha$ di ekor penolakan, sedangkan *p-value* adalah luas ekor di luar $Z$ hitung teramati.
 
-Bila $Z$ hitung melewati $z_\alpha$ ke arah ekor, luas ekor di luarnya otomatis lebih kecil dari $\alpha$ (*p-value* $< \alpha$). Karena jarak dan luas pada kurva normal baku berhubungan satu-satu lewat Tabel Z, keputusannya pasti identik.
+  Bila $Z$ hitung melewati $z_\alpha$ ke arah ekor, luas ekor di luarnya otomatis lebih kecil dari $\alpha$ (*p-value* $< \alpha$). Karena jarak dan luas pada kurva normal baku berhubungan satu-satu lewat Tabel Z, keputusannya pasti identik.
 
-**Langkah 2 — Kekuatan bukti (b).** Pendekatan nilai kritis hanya memberi keputusan biner ("tolak atau gagal tolak") pada satu $\alpha$ tetap. Sebaliknya, *p-value* mengukur **seberapa kuat** bukti melawan $H_0$: misalnya *p-value* $= 0{,}0062$ jauh lebih meyakinkan daripada $0{,}049$ yang nyaris di perbatasan.
+- **Langkah 2 — Kekuatan bukti (b).** Pendekatan nilai kritis hanya memberi keputusan biner ("tolak atau gagal tolak") pada satu $\alpha$ tetap. Sebaliknya, *p-value* mengukur **seberapa kuat** bukti melawan $H_0$: misalnya *p-value* $= 0{,}0062$ jauh lebih meyakinkan daripada $0{,}049$ yang nyaris di perbatasan.
 
-Bagi manajemen, satu angka *p-value* memungkinkan pembaca menilai sendiri apakah keputusan tetap bertahan pada standar lebih ketat seperti $\alpha = 1\%$.
+  Bagi manajemen, satu angka *p-value* memungkinkan pembaca menilai sendiri apakah keputusan tetap bertahan pada standar lebih ketat seperti $\alpha = 1\%$.
 
-**Cek Cepat / Jebakan.** Jangan pernah menafsirkan *p-value* sebagai peluang $H_0$ benar: *p-value* adalah peluang memperoleh hasil seekstrem data **dengan mengandaikan** $H_0$ benar.
+- **Cek Cepat / Jebakan.** Jangan pernah menafsirkan *p-value* sebagai peluang $H_0$ benar: *p-value* adalah peluang memperoleh hasil seekstrem data **dengan mengandaikan** $H_0$ benar.
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Bagian II · Studi kasus QC berat kemasan: uji Z ekor kiri dengan p-value" tingkat="ujian" id="ex-msp-09-02-006" hasil="-2.5, 0.0062">
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="Diketahui, ditanya, dan cek asumsi">
 
-**Diketahui.** Sebuah lini pengemasan mengklaim rataan berat isi kemasan adalah 500 gram. Dari catatan lama proses diketahui simpangan baku populasi $\sigma = 8$ gram.
+- **Diketahui.** Sebuah lini pengemasan mengklaim rataan berat isi kemasan adalah 500 gram. Dari catatan lama proses diketahui simpangan baku populasi $\sigma = 8$ gram.
 
-Tim QC mencurigai rataan isi sebenarnya **kurang** dari 500 gram. Sampel acak 64 kemasan memberi rataan $\bar{X} = 497{,}5$ gram. Taraf nyata $\alpha = 0{,}05$.
+  Tim QC mencurigai rataan isi sebenarnya **kurang** dari 500 gram. Sampel acak 64 kemasan memberi rataan $\bar{X} = 497{,}5$ gram. Taraf nyata $\alpha = 0{,}05$.
 
-**Ditanya.** Uji klaim tersebut dengan pendekatan nilai kritis dan *p-value*, lalu simpulkan dalam konteks QC.
+- **Ditanya.** Uji klaim tersebut dengan pendekatan nilai kritis dan *p-value*, lalu simpulkan dalam konteks QC.
 
-**Ide Cepat.** Lingkari kata **"kurang dari 500"** (ekor kiri $H_1: \mu < 500$, batas kritis $-1{,}645$) dan **"$\sigma = 8$ diketahui"** (Uji $Z$). Karena galat bakunya $8/\sqrt{64} = 1$ gram, perhitungan $Z$ hitung langsung bulat dan *p-value* dicari lewat $0{,}5 - A(|Z|)$.
+- **Cek asumsi.** Sampel $64$ kemasan diambil acak, $\sigma = 8$ gram diketahui dari catatan lama proses (bukan $S$ sampel), $n = 64$ memberi dasar normal bagi $\bar{X}$, dan arah ekor kiri beserta $\alpha = 0{,}05$ ditetapkan dari kecurigaan QC sebelum data diolah.
+
+- **Ide Cepat.** Lingkari kata **"kurang dari 500"** (ekor kiri $H_1: \mu < 500$, batas kritis $-1{,}645$) dan **"$\sigma = 8$ diketahui"** (Uji $Z$). Karena galat bakunya $8/\sqrt{64} = 1$ gram, perhitungan $Z$ hitung langsung bulat dan *p-value* dicari lewat $0{,}5 - A(|Z|)$.
 
 </Langkah>
-<Langkah judul="Jawab · Z hitung, nilai kritis, dan p-value ekor kiri">
+<Langkah judul="Jawab · Model, substitusi bertahap, keputusan tolak H0, dan interpretasi konteks">
 
-**Langkah 1 — Hipotesis.** $H_0: \mu \ge 500$ melawan $H_1: \mu < 500$ (uji ekor kiri).
+- **Langkah 1 — Hipotesis.** $H_0: \mu \ge 500$ melawan $H_1: \mu < 500$ (uji ekor kiri).
 
-**Langkah 2 — Taraf nyata dan daerah kritis.** $\alpha = 0{,}05$ seluruhnya di ekor kiri. Dari tabel luas $0\text{–}z$ MSP, cari $0{,}5 - 0{,}05 = 0{,}4500$ untuk memperoleh $z \approx 1{,}645$, sehingga batas kritis ekor kirinya $-1{,}645$ (tolak $H_0$ bila $Z < -1{,}645$).
+- **Langkah 2 — Taraf nyata dan daerah kritis.** $\alpha = 0{,}05$ seluruhnya di ekor kiri. Dari tabel luas $0\text{–}z$ MSP, cari $0{,}5 - 0{,}05 = 0{,}4500$ untuk memperoleh $z \approx 1{,}645$, sehingga batas kritis ekor kirinya $-1{,}645$ (tolak $H_0$ bila $Z < -1{,}645$).
 
-**Langkah 3 — Statistik uji.**
+- **Langkah 3 — Statistik uji.**
 
 $$
 \begin{aligned}
@@ -684,7 +775,7 @@ $$
 
 Karena *p-value* $= 0{,}0062 < \alpha = 0{,}05$, keputusan tetap **tolak $H_0$**. Pada taraf nyata 5%, data QC memberi bukti kuat bahwa rataan berat isi kemasan kurang dari klaim 500 gram, sehingga lini pengemasan perlu dikalibrasi ulang.
 
-**Cek Cepat / Jebakan.** Karena *p-value* $= 0{,}0062 < 0{,}01$, keputusan tolak $H_0$ bahkan tetap bertahan pada $\alpha = 1\%$ (batas $-2{,}33$). Jebakan umum: lupa tanda minus pada batas kritis ekor kiri ($-1{,}645$) atau mengalikan *p-value* dengan $2$ padahal ujinya satu sisi.
+- **Cek Cepat / Jebakan.** Karena *p-value* $= 0{,}0062 < 0{,}01$, keputusan tolak $H_0$ bahkan tetap bertahan pada $\alpha = 1\%$ (batas $-2{,}33$). Jebakan umum: lupa tanda minus pada batas kritis ekor kiri ($-1{,}645$) atau mengalikan *p-value* dengan $2$ padahal ujinya satu sisi.
 
 </Langkah>
 </Contoh>

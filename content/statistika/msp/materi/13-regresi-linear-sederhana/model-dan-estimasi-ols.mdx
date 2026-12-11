@@ -31,7 +31,7 @@ Pastikan kamu sudah lancar memakai [Konsep dan prosedur pengujian](konsep-dan-pr
 
 Kamu juga perlu mengingat [ANOVA satu arah (uji F dan tabel ANOVA)](anova-satu-arah), karena output Excel regresi memuat tabel ANOVA dengan jumlah kuadrat dan derajat bebas yang polanya sama. Pada halaman ini tabel tersebut baru dibaca seperlunya untuk mengambil koefisiennya, sedangkan pembedahan variasi dan kecocokan modelnya adalah cakupan subbab berikutnya.
 
-Kemampuan menggambar titik $(x, y)$ pada bidang Cartesius dan menghitung rataan $\bar{x}$ serta $\bar{y}$ dipakai di semua contoh.
+**Bekal hitung.** Kemampuan menggambar titik $(x, y)$ pada bidang Cartesius dan menghitung rataan $\bar{x}$ serta $\bar{y}$ dipakai di semua contoh.
 
 <Catatan judul="Peta bab">
 
@@ -43,9 +43,13 @@ Kemampuan menggambar titik $(x, y)$ pada bidang Cartesius dan menghitung rataan 
 
 Di UAS, topik ini muncul dalam bentuk soal cerita seperti menaksir harga jual rumah dari luasnya (*square feet*), memprediksi penjualan dari biaya iklan, atau membaca tabel output Excel *Regression* untuk menuliskan persamaan garis dan meramal nilai $Y$ pada $x_0$ tertentu. Kata kunci yang harus langsung kamu lingkari adalah **"persamaan regresi"**, **"slope dan intercept"**, **"prediksi / taksiran"**, serta **"rentang relevan / ekstrapolasi"**.
 
+### Satu awan titik, dua pertanyaan yang berbeda
+
 Bayangkan kamu agen real estat yang ingin menebak harga jual sebuah rumah dari luasnya (*Chapter13 fix.ppt* slide 14–15). Kamu mengumpulkan 10 rumah yang baru terjual: luasnya berkisar 1.100 sampai 2.450 *square feet* dan harganya 199 sampai 405 dalam ribuan dolar.
 
 Rumah yang lebih luas cenderung lebih mahal, tetapi harganya tidak persis mengikuti satu pola lurus: rumah seluas 1.425 *square feet* terjual 319 ribu dolar, lebih mahal daripada rumah seluas 1.600 *square feet* yang terjual 312 ribu dolar.
+
+> **Inti yang harus terkunci sebelum rumus:** titik-titik tidak wajib segaris. Garis regresi menaksir **rataan** $Y$ pada tiap $X$, sedangkan selisih tiap individu dari rataan itu adalah galat. Kemiringan garis menunjukkan asosiasi yang teramati, bukan bukti bahwa mengubah $X$ akan menyebabkan $Y$ berubah.
 
 Pertanyaannya ada dua lapis. Pertama, seberapa kuat kecenderungan "lebih luas, lebih mahal" tersebut? Kedua, garis lurus mana yang paling layak dipakai untuk menebak harga rumah kesebelas yang luasnya 2.000 *square feet*?
 
@@ -70,6 +74,21 @@ Dua peran peubah tidak boleh tertukar: **$Y$ (dependen)** adalah yang ingin kamu
   ]}
 />
 
+### Asumsi galat: kapan garis sekadar ringkasan, kapan layak dipercaya
+
+Secara aljabar, OLS selalu dapat dihitung selama $S_{xx} > 0$: pilih $b_0$ dan $b_1$ yang membuat $\sum e_i^2$ paling kecil. Asumsi berikut menentukan apakah garis itu layak ditafsirkan sebagai rataan populasi dan dipakai untuk inferensi pada subbab berikutnya.
+
+| Asumsi galat $\varepsilon$ | Makna dalam bahasa biasa | Akibat bila dilanggar |
+| --- | --- | --- |
+| **Linearitas rataan** | Rataan $Y$ pada tiap $X$ benar-benar mengikuti $\beta_0 + \beta_1 X$ | Garis lurus meleset secara sistematis pada sebagian rentang $X$, walau hitungan OLS tetap keluar |
+| **$E(\varepsilon \mid X) = 0$** | Pada tiap $X$, galat tidak cenderung selalu positif atau selalu negatif | Slope dapat bias karena faktor yang terlewat ikut bergerak bersama $X$ |
+| **Ragam konstan (homoskedastisitas)** | Lebar goyangan $Y$ di sekitar garis sama di semua $X$ | Garis titiknya masih dapat dihitung, tetapi galat baku, uji, dan selang standar menjadi tidak dapat dipercaya |
+| **Galat saling bebas** | Galat satu observasi tidak meramalkan galat observasi lain | Informasi efektif lebih sedikit daripada $n$; galat baku standar cenderung terlalu optimistis |
+| **Normalitas galat** | Galat menyebar mendekati normal di sekitar garis | Tidak diperlukan untuk menghitung OLS, tetapi menopang uji $t$ dan $F$ eksak pada sampel kecil |
+
+- **Korelasi bukan kausalitas:** asumsi di atas tidak mengubah data pengamatan menjadi eksperimen. Lokasi rumah, misalnya, dapat menggerakkan luas dan harga bersama-sama.
+- **Parameter melawan penduga:** $\beta_0$, $\beta_1$, dan $\varepsilon_i$ milik populasi dan tidak teramati. Yang dihitung dari sampel adalah $b_0$, $b_1$, dan residual $e_i$.
+
 ## Definisi formal
 
 <Definisi judul="Korelasi, regresi, model populasi, dan persamaan estimasi">
@@ -78,7 +97,7 @@ Merujuk pada *Chapter13 fix.ppt* slide 3–5, **diagram pencar** (*scatter plot*
 
 **Analisis regresi** dipakai untuk (1) memprediksi nilai peubah dependen berdasarkan sekurang-kurangnya satu peubah independen, dan (2) menjelaskan dampak perubahan peubah independen terhadap peubah dependen. Pada **regresi linear sederhana** (*simple linear regression*), hanya ada satu peubah independen $X$ sehingga hubungan digambarkan oleh fungsi linear.
 
-Bentuk hubungan pada diagram pencar dibaca dalam tiga hal (slide 6–8): **bentuknya** linear atau melengkung (*curvilinear*), **arahnya** positif atau negatif, dan **kekuatannya** kuat, lemah, atau tidak ada hubungan. Halaman ini hanya menangani pola lurus; pola melengkung memerlukan model di luar cakupan bab ini.
+**Membaca diagram pencar.** Bentuk hubungan pada diagram pencar dibaca dalam tiga hal (slide 6–8): **bentuknya** linear atau melengkung (*curvilinear*), **arahnya** positif atau negatif, dan **kekuatannya** kuat, lemah, atau tidak ada hubungan. Halaman ini hanya menangani pola lurus; pola melengkung memerlukan model di luar cakupan bab ini.
 
 **Model regresi populasi** (slide 9–10) ditulis sebagai berikut:
 
@@ -92,7 +111,7 @@ $$\hat{y}_i = b_0 + b_1 x_i.$$
 
 Di sini $\hat{y}_i$ adalah nilai dugaan $Y$, $b_0$ estimasi intercept, dan $b_1$ estimasi slope. Selisih $e_i = Y_i - \hat{y}_i$ disebut **residual**, yaitu padanan sampel dari $\varepsilon_i$ yang dapat dihitung dari data.
 
-Tafsir kedua koefisien (slide 13): $b_0$ adalah estimasi rataan $Y$ saat $X = 0$, dan $b_1$ adalah estimasi perubahan rataan $Y$ untuk tiap kenaikan satu satuan $X$. Tafsir $b_0$ hanya bermakna praktis bila $X = 0$ berada di dalam atau dekat rentang $X$ yang diamati (slide 20).
+**Tafsir kedua koefisien (slide 13).** $b_0$ adalah estimasi rataan $Y$ saat $X = 0$, dan $b_1$ adalah estimasi perubahan rataan $Y$ untuk tiap kenaikan satu satuan $X$. Tafsir $b_0$ hanya bermakna praktis bila $X = 0$ berada di dalam atau dekat rentang $X$ yang diamati (slide 20).
 
 Perhatikan satuan pada contoh rumah: tabel slide 15 berlabel *Square Feet (X)* dengan rentang 1.100–2.450 dan prediksi slide 22 pada 2.000 *square feet*. Karena itu, halaman ini memakai **square feet** untuk $X$ dan **ribuan dolar (\$1000-an)** untuk $Y$ secara konsisten tanpa mengonversi angka.
 
@@ -176,6 +195,20 @@ $$\hat{y} = b_0 + b_1 x, \qquad e_i = Y_i - \hat{y}_i$$
 
 </TabelGeser>
 
+### Kerangka tabel perhitungan $S_{xx}$, $S_{xy}$, dan $S_{yy}$
+
+Susun satu baris per observasi dengan kolom $x_i$, $y_i$, $x_i^2$, $x_i y_i$, dan $y_i^2$, lalu jumlahkan tiap kolom tepat satu kali. Tabel berikut menunjukkan untuk apa tiap jumlah dipakai dan cek yang menangkap salah salin sebelum slope dihitung.
+
+| Bahan dari tabel | Dipakai untuk | Cek aman sebelum lanjut |
+| --- | --- | --- |
+| $\sum x_i$ dan $\sum y_i$ | $\bar{x}$, $\bar{y}$, dan suku pengurang semua rumus hitung | Bagi dengan $n$; kedua rataan wajib berada di dalam rentang datanya |
+| $\sum x_i^2$ | $S_{xx} = \sum x_i^2 - (\sum x_i)^2/n$ | $S_{xx}$ wajib positif bila nilai $X$ tidak semuanya sama |
+| $\sum x_i y_i$ | $S_{xy} = \sum x_i y_i - (\sum x_i)(\sum y_i)/n$ | Tanda $S_{xy}$ wajib sama dengan arah awan titik dan tanda $b_1$ |
+| $\sum y_i^2$ | $S_{yy} = \sum y_i^2 - (\sum y_i)^2/n$ untuk variasi total | $S_{yy}$ wajib tak negatif dan sama dengan $SST$ pada tabel ANOVA |
+| $b_1 = S_{xy}/S_{xx}$, lalu $b_0 = \bar{y} - b_1\bar{x}$ | Persamaan $\hat{y} = b_0 + b_1 x$ | Substitusi $\bar{x}$ wajib mengembalikan $\bar{y}$; simpan digit ekstra sampai langkah terakhir |
+
+> **Aturan pembulatan:** jangan membulatkan $b_1$ menjadi dua atau tiga desimal lalu mengalikannya dengan $x_0$ yang besar. Pada data rumah, selisih kecil pada slope dikalikan $2.000$ sehingga mudah menggeser prediksi; bulatkan hanya jawaban akhir.
+
 <KapanDipakai judul="Kapan regresi linear sederhana dipakai, dan kapan bukan">
 
 Gunakan regresi linear sederhana bila **satu** peubah numerik $X$ dipakai memprediksi peubah numerik $Y$, diagram pencarnya mendekati pola lurus, dan datanya saling bebas. Kata kunci soal mencakup "prediksi ... berdasarkan ...", "persamaan garis regresi", atau "perubahan rataan ... per kenaikan satu satuan ...".
@@ -188,7 +221,7 @@ Jangan gunakan model ini untuk membandingkan beberapa kelompok kategorik (itu wi
 
 Sumber memakai Excel lewat menu *Tools → Data Analysis → Regression* (pada Excel modern: *Data → Data Analysis → Regression*, slide 17). Output lengkapnya pada slide 18 memuat tiga blok: *Regression Statistics*, tabel ANOVA, dan tabel koefisien.
 
-Pada halaman ini, persamaan diambil dari kolom *Coefficients*: baris *Intercept* memberi $b_0 = 98{,}24833$ dan baris *Square Feet* memberi $b_1 = 0{,}10977$, sehingga $\hat{y} = 98{,}24833 + 0{,}10977x$ (slide 18–19).
+**Yang diambil di sini.** Persamaan diambil dari kolom *Coefficients*: baris *Intercept* memberi $b_0 = 98{,}24833$ dan baris *Square Feet* memberi $b_1 = 0{,}10977$, sehingga $\hat{y} = 98{,}24833 + 0{,}10977x$ (slide 18–19).
 
 Kolom lain seperti *Multiple R*, *R Square*, *Standard Error*, *t Stat*, dan *P-value* dibedah pada subbab berikutnya. Di sini pastikan kamu tidak salah mengambil kolom *Standard Error* sebagai koefisien garis.
 
@@ -342,7 +375,7 @@ Sekarang hitung kemiringan $b_1$ dan intercept $b_0$ dengan memaksa garis melewa
 $$
 \begin{aligned}
 b_1 &= \frac{S_{xy}}{S_{xx}} = \frac{172.500}{1.571.500} = 0{,}10977, \\
-b_0 &= \bar{y} - b_1 \bar{x} = 286{,}5 - 0{,}10977 \times 1.715 = 286{,}5 - 188{,}25 = 98{,}2483.
+b_0 &= \bar{y} - b_1 \bar{x} = 286{,}5 - 0{,}10976774 \times 1.715 = 286{,}5 - 188{,}2517 = 98{,}2483.
 \end{aligned}
 $$
 
@@ -372,7 +405,7 @@ Perhatikan rumah 3 dan 10 yang sama-sama berluas $1.700$: dugaan garisnya sama $
 
 **Prediksi.** Substitusi $x_0 = 2.000$ *square feet* ke persamaan dugaan (interpolasi yang sah di dalam $1.100\text{–}2.450$):
 
-$$\hat{y} = 98{,}2483 + 0{,}10977 \times 2.000 = 98{,}2483 + 219{,}5352 = \boxed{317{,}7838} \text{ (ribuan dolar)}.$$
+$$\hat{y} = 98{,}24833 + 0{,}10976774 \times 2.000 = 98{,}24833 + 219{,}5355 = \boxed{317{,}7838} \text{ (ribuan dolar)}.$$
 
 **Cek Cepat / Jebakan.** Cek titik rataan: $\hat{y}(1.715) = 286{,}5 = \bar{y}$ dan $\sum e_i = 0$ (pembulatan tampilan dua desimal). Jebakan UAS: jangan baca $b_0 = 98{,}2483$ sebagai "harga rumah tanpa luas \$98.248", dan ingat slide 22 menulis $317{,}85$ karena membulatkan koefisien lebih awal sebelum dikalikan 2.000.
 
@@ -388,7 +421,7 @@ $$\hat{y} = 98{,}2483 + 0{,}10977 \times 2.000 = 98{,}2483 + 219{,}5352 = \boxed
 
 |  | *Coefficients* | *Standard Error* | *t Stat* | *P-value* | *Lower 95%* | *Upper 95%* |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| *Intercept* | $98{,}24833$ | $58{,}03348$ | $1{,}69296$ | $0{,}12892$ | $-35{,}57720$ | $232{,}07386$ |
+| *Intercept* | $98{,}24833$ | $58{,}03348$ | $1{,}69296$ | $0{,}12892$ | $-35{,}57710$ | $232{,}07376$ |
 | *Square Feet* | $0{,}10977$ | $0{,}03297$ | $3{,}32938$ | $0{,}01039$ | $0{,}03374$ | $0{,}18580$ |
 
 Blok *Regression Statistics* pada tabel output yang sama memuat *Multiple R* $0{,}76211$, *R Square* $0{,}58082$, *Adjusted R Square* $0{,}52842$, *Standard Error* $41{,}33032$, dan *Observations* $10$. Blok ANOVA-nya memuat *Regression* (db $1$, SS $18.934{,}9348$), *Residual* (db $8$, SS $13.665{,}5652$), dan *Total* (db $9$, SS $32.600{,}5000$).
@@ -416,7 +449,7 @@ Substitusikan $x_0 = 1.500$ *square feet* (berada dalam rentang $1.100\text{–}
 
 $$\hat{y} = 98{,}24833 + 0{,}10977 \times 1.500 = 98{,}24833 + 164{,}655 = \boxed{262{,}9033} \text{ (ribuan dolar)}.$$
 
-Artinya, dugaan **rataan** harga rumah seluas 1.500 *square feet* adalah sekitar \$262.903. Bagian yang belum dibedah di halaman ini adalah *R Square* serta *Standard Error* (subbab 13.2) dan *t Stat*, *P-value*, serta *Lower/Upper 95%* (subbab 13.4).
+Artinya, dugaan **rataan** harga rumah seluas 1.500 *square feet* adalah sekitar \$262.903. Angka ini memakai koefisien tampilan output ($0{,}10977$); koefisien berdigit penuh dari Contoh 2 memberi $262{,}8999$, dan selisih $0{,}0034$ ribuan dolar itu murni akibat pembulatan tampilan. Bagian yang belum dibedah di halaman ini adalah *R Square* serta *Standard Error* (subbab 13.2) dan *t Stat*, *P-value*, serta *Lower/Upper 95%* (subbab 13.4).
 
 **Cek Cepat / Jebakan.** Cocokkan jumlah kuadrat *Total* ANOVA ($32.600{,}5000$) dengan $S_{yy} = 32.600{,}5$ dari Contoh 2 sebagai cek silang data. Jebakan UAS: mengambil angka dari kolom *Standard Error* atau *Lower 95%* ke persamaan garis, atau mengira \$262.903 adalah harga pasti satu rumah tunggal.
 
@@ -470,7 +503,7 @@ $$
 S_{xx} &= 258 - \frac{36^2}{6} = 258 - 216 = 42, \\
 S_{xy} &= 2.736 - \frac{36 \times 427}{6} = 2.736 - 2.562 = 174, \\
 b_1 &= \frac{174}{42} = 4{,}1429, \\
-b_0 &= 71{,}1667 - 4{,}1429 \times 6 = 71{,}1667 - 24{,}8571 = 46{,}3095.
+b_0 &= 71{,}1667 - 4{,}142857 \times 6 = 71{,}1667 - 24{,}8571 = 46{,}3095.
 \end{aligned}
 $$
 
@@ -483,9 +516,9 @@ Persamaan dugaannya adalah $\hat{y} = 46{,}3095 + 4{,}1429x$.
 
 **Prediksi interpolasi ($x_0 = 9$ jam).** Karena $9 \in [2, 10]$, prediksi sah dihitung:
 
-$$\hat{y} = 46{,}3095 + 4{,}1429 \times 9 = 46{,}3095 + 37{,}2857 = \boxed{83{,}5952} \text{ poin}.$$
+$$\hat{y} = 46{,}3095 + 4{,}142857 \times 9 = 46{,}3095 + 37{,}2857 = \boxed{83{,}5952} \text{ poin}.$$
 
-**Keputusan ekstrapolasi ($x_0 = 20$ jam).** Garis memberi $\hat{y} = 46{,}3095 + 4{,}1429 \times 20 = 129{,}1667$ poin. Angka ini **ditolak dan tidak layak dipakai** karena 20 jam berada jauh di luar rentang 2–10 jam dan melampaui batas maksimal skor ujian 100 poin (slide 23).
+**Keputusan ekstrapolasi ($x_0 = 20$ jam).** Garis memberi $\hat{y} = 46{,}3095 + 4{,}142857 \times 20 = 129{,}1667$ poin. Angka ini **ditolak dan tidak layak dipakai** karena 20 jam berada jauh di luar rentang 2–10 jam dan melampaui batas maksimal skor ujian 100 poin (slide 23).
 
 **Cek Cepat / Jebakan.** Cek titik rataan: $\hat{y}(6) = 46{,}3095 + 4{,}1429(6) = 71{,}1667 = \bar{y}$. Jebakan UAS: tetap melaporkan angka $129{,}1667$ sebagai jawaban sah tanpa menolak ekstrapolasi, atau mengklaim jam belajar sebagai penyebab mutlak kenaikan skor.
 
@@ -564,6 +597,18 @@ $$\hat{y} = 46{,}3095 + 4{,}1429 \times 9 = 46{,}3095 + 37{,}2857 = \boxed{83{,}
 
 </KesalahanUmum>
 
+### Tabel jebakan klasik estimasi OLS
+
+| Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
+| --- | --- | --- |
+| **Ekstrapolasi di luar rentang $X$** | Pola lurus hanya didukung data pada rentang yang diamati; di luar itu hubungan dapat melengkung atau jenuh | Tulis rentang $[X_{\min}, X_{\max}]$ dulu, lalu labeli $x_0$ sebagai interpolasi atau tolak ekstrapolasinya |
+| **Menukar $R^2$ dan $r$** | Pada rumah *Multiple R* adalah $r = 0{,}76211$, sedangkan *R Square* adalah $R^2 = 0{,}58082$; yang kedua adalah kuadrat yang pertama | Baca nama barisnya, bukan besar angkanya; tanda $r$ mengikuti tanda $b_1$ |
+| **Derajat bebas residual $n - 1$** | Dua parameter diduga ($b_0$ dan $b_1$), sehingga db residual adalah $n - 2$ (rumah: $8$, bukan $9$) | Bedakan db *Total* $n - 1$ dari db *Residual* $n - 2$ pada tabel ANOVA |
+| **Korelasi dibaca sebagai kausalitas** | Perancu pada data pengamatan dapat menggerakkan $X$ dan $Y$ bersama-sama | Pakai "berasosiasi" atau "cenderung", bukan "menyebabkan" atau "pasti menaikkan" |
+| **Slope disamakan dengan korelasi** | $b_1$ bersatuan $Y$ per $X$ dan dapat melebihi $1$; $r$ tak bersatuan dan selalu di antara $-1$ dan $1$ | Tanya dulu: soal meminta perubahan rataan per satuan ($b_1$) atau kerekatan pola ($r$)? |
+| **Satuan slope dipotong** | $0{,}10977$ adalah ribuan dolar per *square foot*, bukan $109{,}77$ ribu dolar | Sebut kedua satuan, lalu konversi sekali di akhir: sekitar \$109,77 per *square foot* |
+| **Membulatkan koefisien terlalu awal** | Kesalahan kecil pada $b_1$ membesar saat dikalikan $x_0$ yang besar | Simpan sekurang-kurangnya enam digit berarti sampai prediksi selesai |
+
 ## Ringkasan
 
 <Ringkasan>
@@ -606,7 +651,7 @@ Slope $b_1 = 0{,}10977$ hanya merangkum rata-rata pengamatan: di antara 10 rumah
 
 Selain itu, tidak ada penugasan acak untuk luas rumah. Rumah luas sering berada di lingkungan mahal atau memakai material lebih baik, sehingga peubah ketiga (perancu) dapat menggerakkan luas dan harga bersama-sama.
 
-Di sinilah peran korelasi dan regresi terpisah. Korelasi bersifat simetris mengukur seberapa rapat titik mengikuti pola lurus (menukar $X$ dan $Y$ tidak mengubah $r$), sedangkan regresi meminimalkan kuadrat residual **vertikal** dari $Y$ sehingga menukar $X$ dan $Y$ menghasilkan garis yang berbeda.
+**Beda korelasi dan regresi.** Peran keduanya terpisah di sini. Korelasi bersifat simetris mengukur seberapa rapat titik mengikuti pola lurus (menukar $X$ dan $Y$ tidak mengubah $r$), sedangkan regresi meminimalkan kuadrat residual **vertikal** dari $Y$ sehingga menukar $X$ dan $Y$ menghasilkan garis yang berbeda.
 
 **Cek Cepat / Jebakan.** Garis rumah sah dipakai untuk menaksir harga **rataan** pada luas 2.000 *square feet* (interpolasi), tetapi keliru jika dipakai menjanjikan bahwa renovasi 100 *square feet* pasti menaikkan harga \$10.977. Jebakan UAS: menganggap slope signifikan atau besar otomatis membuktikan hubungan sebab-akibat.
 

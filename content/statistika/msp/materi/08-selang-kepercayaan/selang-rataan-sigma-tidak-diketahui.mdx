@@ -45,9 +45,21 @@ Pelajari [Rataan dengan σ diketahui](selang-kepercayaan-rataan) terlebih dahulu
 
 Ingat: dari 8.2 kamu membawa seluruh mesin selang $Z$ — rumus umum penduga titik $\pm$ (nilai kritis $\times$ galat baku), pembagian $\alpha$ menjadi dua ekor, galat baku $\sigma/\sqrt{n}$, dan tafsir tingkat kepercayaan. Halaman ini hanya mengganti dua hal: galat bakunya menjadi $S/\sqrt{n}$ karena $\sigma$ diduga dari sampel, dan pengalinya menjadi nilai kritis $t$ berdb $n-1$ karena pendugaan itu memasukkan ketidakpastian tambahan. Semua langkah lain — substitusi, batas, cek titik tengah, tafsir — persis sama.
 
+### Yang berubah dan yang tetap dari 8.2
+
+| Unsur | 8.2 ($\sigma$ diketahui) | Halaman ini ($\sigma$ tidak diketahui) |
+| --- | --- | --- |
+| Parameter yang diduga | $\mu$ | $\mu$ |
+| Penduga titik | $\bar{x}$ | $\bar{x}$ |
+| Galat baku | $\sigma/\sqrt{n}$ (pasti) | $S/\sqrt{n}$ (diduga dari sampel yang sama) |
+| Pengali | $Z_{\alpha/2}$ | $t_{\alpha/2,\,n-1}$, selalu lebih besar |
+| Derajat bebas | tidak ada | $n - 1$ |
+
 ## Gambaran dan intuisi
 
 Di UAS, topik ini muncul dalam bentuk soal cerita seperti menduga rataan kadar zat aktif tablet, waktu tunggu layanan, atau selang kepercayaan dari daftar data mentah berukuran kecil ketika simpangan baku populasi tidak diketahui. Kata kunci yang harus langsung kamu lingkari adalah **"$\sigma$ tidak diketahui"**, **"simpangan baku sampel $S$"** (atau daftar data mentah), dan **derajat bebas $df = n - 1$**.
+
+### Pilar 1 — Penggarisnya ikut diduga dari sampel yang sama
 
 Bayangkan kamu menduga rataan berat isi kemasan dari sampel 25 kemasan, tetapi tidak ada catatan pengujian terdahulu tentang simpangan baku populasinya. Satu-satunya penggaris goyangan yang kamu punya adalah simpangan baku sampel itu sendiri, $S = 8$ gram.
 
@@ -61,6 +73,13 @@ Distribusi $t$ menebalkan ekornya sebagai premi asuransi jujur untuk menampung s
 
 </BahasaGampang>
 
+### Pilar 2 — Asumsi yang harus dinyatakan sebelum rumus dipakai
+
+- **Sampel acak dan pengamatan saling bebas.** Tanpa ini, galat baku $S/\sqrt{n}$ tidak menggambarkan goyangan $\bar{x}$ antarsampel.
+- **Populasi normal, atau sampel besar bila tidak normal.** Selang $t$ bersifat eksak untuk populasi normal; pada sampel kecil dari populasi yang sangat miring atau penuh pencilan, selang ini tidak dapat dipercaya apa adanya.
+- **$\sigma$ benar-benar tidak diketahui.** Simpangan baku diduga dengan $S$ dari sampel yang sama, dan ketidakpastian pendugaan itulah yang dibayar pengali $t$.
+- **Parameter $\mu$ tetap, selangnya yang acak.** Sebelum sampel diambil, $\bar X$ dan $S$ adalah peubah acak sehingga kedua batas selang ikut acak; $\mu$ sendiri tidak bergeser.
+
 <AlurVisual
   judul="Alur Cepat Selang t untuk Rataan"
   langkah={[
@@ -72,6 +91,8 @@ Distribusi $t$ menebalkan ekornya sebagai premi asuransi jujur untuk menampung s
 
 ## Definisi formal
 
+### Pilar 1 — Definisi selang dan distribusi $t$
+
 <Definisi judul="Selang rataan dengan sigma tidak diketahui dan distribusi t">
 
 Merujuk pada *Chapter 7 (1)_merged.pdf* hlm. 52–53, bila $\sigma$ **tidak diketahui**, $\sigma$ diganti dengan simpangan baku sampel $S$.
@@ -82,11 +103,11 @@ $$\bar{x} \pm t_{\alpha/2,\,n-1}\,\frac{S}{\sqrt{n}},$$
 
 dengan $t_{\alpha/2,\,n-1}$ nilai kritis distribusi $t$ berderajat bebas $n - 1$ yang menyisakan luas $\alpha/2$ di tiap ekor. Nilai $t$ bergantung pada derajat bebasnya (hlm. 54), yaitu banyak pengamatan yang bebas berubah setelah rataan sampel dihitung.
 
-Sebagai ilustrasi (hlm. 55): bila rataan tiga nilai adalah $8{,}0$ dan dua nilai pertama sudah diketahui, nilai ketiga terpaksa tertentu sehingga tidak bebas.
+**Ilustrasi derajat bebas (hlm. 55):** bila rataan tiga nilai adalah $8{,}0$ dan dua nilai pertama sudah diketahui, nilai ketiga terpaksa tertentu sehingga tidak bebas.
 
 Kurva $t$ berbentuk lonceng simetris seperti normal baku tetapi ekornya lebih tebal, dan makin besar derajat bebasnya makin menyerupai kurva normal (hlm. 56).
 
-Nilai kritisnya dibaca dari tabel $t$ menurut luas ekor atas dan derajat bebas (hlm. 57), sesuai rumus di foto papan dosen: $\bar{x} \pm t_{\alpha/2}(n-1)\,S/\sqrt{n}$.
+**Cara baca nilai kritis:** nilai kritisnya dibaca dari tabel $t$ menurut luas ekor atas dan derajat bebas (hlm. 57), sesuai rumus di foto papan dosen: $\bar{x} \pm t_{\alpha/2}(n-1)\,S/\sqrt{n}$.
 
 </Definisi>
 
@@ -105,10 +126,15 @@ Nilai kritisnya dibaca dari tabel $t$ menurut luas ekor atas dan derajat bebas (
 | $\alpha/2$ | Luas tiap ekor di luar selang | $0{,}025$ untuk selang 95% |
 | $t_{\alpha/2,\,n-1}$ | Nilai kritis $t$ berdb $n-1$ | $2{,}0639$ untuk db $24$ |
 | $S/\sqrt{n}$ | Galat baku dugaan rataan sampel | $1{,}6000$ (Contoh 2) |
+| $\bar X$, $S$ | Statistik acak sebelum sampel diambil | Berubah dari sampel ke sampel |
+| $\bar{x}$, nilai $S$ teramati | Realisasi sesudah data terkumpul (sumber tetap menulis $S$ kapital untuk nilai teramatinya) | $\bar{x} = 50$, $S = 8$ (Contoh 2) |
+| $T$ | Statistik pivot $(\bar X-\mu)/(S/\sqrt{n})$ | Bersebaran $t$ berdb $n-1$ |
 
 </TabelGeser>
 
 </KamusSimbol>
+
+### Pilar 2 — Derajat bebas dan harga pendugaan $\sigma$
 
 <Definisi judul="Derajat bebas dan kenapa pengali t selalu di atas Z">
 
@@ -116,7 +142,7 @@ Derajat bebas $n - 1$ muncul karena satu derajat dipakai menduga $\mu$ dengan $\
 
 Pengali $t$ selalu lebih besar daripada pengali $Z$ pada kepercayaan yang sama karena penyebut $(\bar{x}-\mu)/(S/\sqrt{n})$ ikut acak dan membesar saat $S$ kebetulan kecil (hlm. 56).
 
-Selisih pengalinya besar pada db kecil (misalnya $2{,}3060$ melawan $1{,}96$ pada db $8$) dan menyusut pada db besar ($2{,}0639$ melawan $1{,}96$ pada db $24$), tetapi tidak pernah hilang selama $\sigma$ diduga dari sampel.
+**Selisih pengali $t$ vs $Z$:** selisih pengalinya besar pada db kecil (misalnya $2{,}3060$ melawan $1{,}96$ pada db $8$) dan menyusut pada db besar ($2{,}0639$ melawan $1{,}96$ pada db $24$), tetapi tidak pernah hilang selama $\sigma$ diduga dari sampel.
 
 </Definisi>
 
@@ -130,6 +156,8 @@ Selisih pengalinya besar pada db kecil (misalnya $2{,}3060$ melawan $1{,}96$ pad
 
 ## Rumus
 
+### Pilar 1 — Rumus selang dan statistik pivot di belakangnya
+
 <Rumus judul="Selang t untuk rataan, sigma tidak diketahui" latex={'\\bar{x} \\pm t_{\\alpha/2,\\,n-1}\\,\\frac{S}{\\sqrt{n}}'}>
 
 Bentuknya sama persis dengan selang $Z$, hanya penggaris dan pengalinya yang diganti. Galat bakunya sekarang diduga dari data yang sama, $S/\sqrt{n}$, dan pengalinya adalah nilai kritis $t$ berderajat bebas $n - 1$. Karena $S$ sendiri bergoyang dari sampel ke sampel, pengali $t$ selalu lebih besar daripada pengali $Z$ pada tingkat kepercayaan yang sama (misalnya $2{,}0639$ melawan $1{,}96$ pada db $24$), dan selang $t$ selalu lebih lebar daripada selang yang akan diperoleh bila $S$ diperlakukan seolah-olah $\sigma$ yang diketahui.
@@ -137,6 +165,26 @@ Bentuknya sama persis dengan selang $Z$, hanya penggaris dan pengalinya yang dig
 Kelebihan lebar itu menyusut bila $n$ membesar, karena kurva $t$ mendekati kurva normal, tetapi prosedurnya tetap memakai $t$ selama $\sigma$ diduga dari sampel. Derajat bebas $n - 1$ muncul karena satu derajat dipakai menduga $\mu$ dengan $\bar{x}$ sebelum simpangan dihitung.
 
 </Rumus>
+
+<Teorema judul="Statistik pivot t untuk rataan populasi normal">
+
+Bila $X_1, \dots, X_n$ adalah sampel acak dari populasi normal berataan $\mu$ dan bersimpangan baku $\sigma$ yang tidak diketahui, maka statistik
+
+$$T = \frac{\bar X - \mu}{S/\sqrt{n}}$$
+
+bersebaran $t$ Student berderajat bebas $n - 1$, apa pun nilai $\mu$ dan $\sigma$ yang sebenarnya. Karena sebarannya tidak bergantung pada parameter yang tidak diketahui, $T$ disebut **statistik pivot**: peluang $T$ jatuh di antara $-t_{\alpha/2,\,n-1}$ dan $t_{\alpha/2,\,n-1}$ tepat $1 - \alpha$, dan membalik pertidaksamaan itu menghasilkan selang $\bar{x} \pm t_{\alpha/2,\,n-1}\,S/\sqrt{n}$.
+
+</Teorema>
+
+<Bukti judul="Kenapa pivotnya bersebaran t, bukan normal baku">
+
+Pembilangnya, $(\bar X - \mu)/(\sigma/\sqrt{n})$, adalah peubah normal baku $Z$; yang berubah hanyalah penyebutnya, karena $\sigma$ diganti $S$ yang acak.
+
+Untuk populasi normal, $(n-1)S^2/\sigma^2$ bersebaran khi-kuadrat berdb $n-1$ dan bebas dari $\bar X$. Membagi $Z$ dengan akar peubah khi-kuadrat itu per derajat bebasnya menghasilkan tepat sebaran $t$ berdb $n-1$ — dan pembagian oleh $S$ yang kadang kebetulan kecil inilah yang menggemukkan ekornya.
+
+</Bukti>
+
+### Pilar 2 — Tabel keputusan memilih penggaris
 
 <TabelGeser judul="Tabel Keputusan Cepat: Selang t (df = n - 1), Cara Baca Tabel t, dan Kesimpulan">
 
@@ -148,6 +196,8 @@ Kelebihan lebar itu menyusut bila $n$ membesar, karena kurva $t$ mendekati kurva
 | Penulisan kesimpulan bisnis | Cek apakah klaim/label di dalam selang | *"Kita $(1-\alpha)\times100\%$ yakin rataan [konteks] antara [bawah] dan [atas] [satuan]."* | Menarik lot hanya karena $\bar{x} \ne \text{label}$ padahal label ada di dalam selang |
 
 </TabelGeser>
+
+### Pilar 3 — Kapan memakai $t$, kapan tetap $Z$, dan cara membaca tabelnya
 
 <KapanDipakai judul="Kapan memakai t dan kapan tetap Z">
 
@@ -163,7 +213,8 @@ Tabel $t$ dibaca menurut dua unsur: luas ekor atas $\alpha/2$ (kolom) dan deraja
 
 Nilai yang dipakai pada halaman ini — $t_{0{,}025;\,15} = 2{,}1314$, $t_{0{,}025;\,24} = 2{,}0639$, $t_{0{,}025;\,8} = 2{,}3060$, $t_{0{,}025;\,11} = 2{,}2010$, dan $t_{0{,}005;\,9} = 3{,}2498$ — sama dengan nilai eksaknya sampai pembulatan tabel.
 
-Fungsi Excel yang setara adalah: `T.INV.2T(alfa; db)` untuk $t_{\alpha/2,\,n-1}$ (misalnya `T.INV.2T(0,05; 24)` menghasilkan $2{,}0639$) serta `CONFIDENCE.T(alfa; S; n)` yang langsung mengembalikan margin galat selang $t$. Batas selangnya tetap $\bar{x}$ dikurangi dan ditambah margin dari fungsi tersebut.
+- **Excel untuk nilai kritis:** `T.INV.2T(alfa; db)` untuk $t_{\alpha/2,\,n-1}$ (misalnya `T.INV.2T(0,05; 24)` menghasilkan $2{,}0639$).
+- **Excel untuk margin:** `CONFIDENCE.T(alfa; S; n)` mengembalikan margin galat selang $t$; batas selangnya tetap $\bar{x}$ dikurangi dan ditambah margin tersebut.
 
 </Catatan>
 
@@ -179,6 +230,14 @@ Ikuti **7 langkah** berikut untuk setiap soal selang kepercayaan rataan dengan $
 6. **Bentuk batas bawah dan batas atas.** Batas bawah adalah $\bar{x}$ dikurangi margin galat, batas atas adalah $\bar{x}$ ditambah margin galat. Periksa bahwa $\bar{x}$ tepat berada di tengah selang dan lebarnya dua kali margin galat.
 7. **Tafsirkan dalam konteks soal.** Tulis kalimat "kita $(1-\alpha)\times100\%$ yakin bahwa rataan [konteks] berada antara [batas bawah] dan [batas atas] [satuan]", dengan tafsir jangka panjang prosedurnya.
 
+<Tips judul="Tiga cek sebelum jawaban dikumpulkan">
+
+- **Cek pasangan penggaris:** $S$ selalu berpasangan dengan $t$ berdb $n-1$; $\sigma$ selalu berpasangan dengan $Z$.
+- **Cek titik tengah:** rata-rata kedua batas harus kembali ke $\bar{x}$, dan lebar selang harus dua kali margin galat.
+- **Cek kewajaran pengali:** pengali $t$ pada kepercayaan 95% selalu di atas $1{,}96$; bila hasil bacaan tabelmu di bawah itu, baris atau kolom tabelnya keliru.
+
+</Tips>
+
 ## Contoh soal
 
 <Gambar
@@ -190,7 +249,7 @@ Ikuti **7 langkah** berikut untuk setiap soal selang kepercayaan rataan dengan $
 />
 
 <Contoh judul="Sampel n sama dengan 16: selang t langkah demi langkah" tingkat="mudah" id="ex-msp-08-03-001" hasil="27.87" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="Diketahui & Cek Asumsi">
 
 *Sumber: Adaptasi (pola contoh selang t hlm. 52–58 dengan angka yang bersih untuk latihan pertama).*
 
@@ -198,15 +257,17 @@ Ikuti **7 langkah** berikut untuk setiap soal selang kepercayaan rataan dengan $
 
 Simpangan baku populasi tidak diketahui. Tingkat kepercayaan yang diminta 95%.
 
+**Cek asumsi.** Populasi dinyatakan normal dan sampelnya acak, jadi selang $t$ berlaku eksak; karena $\sigma$ tidak diketahui, $S$ dari sampel yang sama menjadi penduga penggarisnya.
+
 **Ditanya.** Bentuk selang kepercayaan 95% untuk $\mu$!
 
 </Langkah>
-<Langkah judul="Ide Cepat">
+<Langkah judul="Identifikasi Model, Rumus, dan df">
 
-**Ide Cepat.** Kata kunci **"$\sigma$ tidak diketahui"** dan tersedia **$S = 4$** mengunci pilihan ke **selang $t$** dengan $df = n - 1 = 15$. Baca kolom $\alpha/2 = 0{,}025$ pada baris $df = 15$ ($t = 2{,}1314$), lalu hitung $\bar{x} \pm t(S/\sqrt{n})$.
+**Identifikasi model.** Kata kunci **"$\sigma$ tidak diketahui"** dan tersedia **$S = 4$** mengunci pilihan ke **selang $t$** dengan $df = n - 1 = 15$. Baca kolom $\alpha/2 = 0{,}025$ pada baris $df = 15$ ($t = 2{,}1314$), lalu hitung $\bar{x} \pm t(S/\sqrt{n})$.
 
 </Langkah>
-<Langkah judul="Langkah 1 · Jalur t dan nilai kritis">
+<Langkah judul="Substitusi & Perhitungan Bertahap">
 
 **Langkah 1–2 (penduga dan jalur).** Parameternya $\mu$, penduga titiknya $\bar{x} = 30$. Karena $\sigma$ **tidak diketahui** dan yang tersedia adalah $S = 4$, dipakai selang $t$; memakai $Z$ di sini adalah kesalahan penggaris yang dibedah pada Contoh 3.
 
@@ -215,7 +276,7 @@ Simpangan baku populasi tidak diketahui. Tingkat kepercayaan yang diminta 95%.
 Derajat bebasnya $n - 1 = 16 - 1 = 15$, sehingga dari tabel $t$ diperoleh $t_{0{,}025;\,15} = 2{,}1314$. Perhatikan bahwa pengali ini lebih besar daripada $1{,}96$: selisihnya adalah harga yang dibayar karena $\sigma$ diduga dengan $S$ dari sampel yang sama.
 
 </Langkah>
-<Langkah judul="Langkah 2 · Substitusi, batas, dan Cek Cepat">
+<Langkah judul="Keputusan/Hasil Akhir & Interpretasi Konteks">
 
 **Langkah 5 (substitusi).** Galat baku dugaan dan marginnya adalah:
 
@@ -245,7 +306,7 @@ $$
 </Contoh>
 
 <Contoh judul="Sampel n sama dengan 25: selang t 95 persen dari contoh sumber" tingkat="sedang" id="ex-msp-08-03-002" hasil="46.698" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="Diketahui & Cek Asumsi">
 
 *Sumber: Chapter 7 (1)_merged.pdf hlm. 58 (contoh selang t untuk rataan).*
 
@@ -253,15 +314,17 @@ $$
 
 Simpangan baku populasi tidak diketahui. Populasinya dapat dianggap normal.
 
+**Cek asumsi.** Sampel acak dari populasi yang dapat dianggap normal memenuhi syarat selang $t$; $\sigma$ yang tidak diketahui diduga dengan $S = 8$ dari sampel yang sama.
+
 **Ditanya.** Bentuk selang kepercayaan 95% untuk $\mu$!
 
 </Langkah>
-<Langkah judul="Ide Cepat">
+<Langkah judul="Identifikasi Model, Rumus, dan df">
 
-**Ide Cepat.** $\sigma$ tidak diketahui dengan $S = 8$ dan populasi normal menunjuk **selang $t$**. Dengan $df = 25 - 1 = 24$ dan $\alpha/2 = 0{,}025$, nilai kritisnya $t_{0{,}025;\,24} = 2{,}0639$.
+**Identifikasi model.** $\sigma$ tidak diketahui dengan $S = 8$ dan populasi normal menunjuk **selang $t$**. Dengan $df = 25 - 1 = 24$ dan $\alpha/2 = 0{,}025$, nilai kritisnya $t_{0{,}025;\,24} = 2{,}0639$.
 
 </Langkah>
-<Langkah judul="Langkah 1 · Jalur t dan nilai kritis">
+<Langkah judul="Substitusi & Perhitungan Bertahap">
 
 **Langkah 1–2 (penduga dan jalur).** Parameternya $\mu$, penduga titiknya $\bar{x} = 50$. Karena $\sigma$ **tidak diketahui** dan yang tersedia adalah $S = 8$, dipakai selang $t$.
 
@@ -270,7 +333,7 @@ Simpangan baku populasi tidak diketahui. Populasinya dapat dianggap normal.
 Derajat bebasnya $n - 1 = 25 - 1 = 24$, sehingga dari tabel $t$ diperoleh $t_{0{,}025;\,24} = 2{,}0639$ (hlm. 58). Pengali ini lebih besar daripada $1{,}96$, tetapi selisihnya sudah menyusut dibandingkan db $15$ pada Contoh 1 ($2{,}1314$): makin besar db, makin dekat kurva $t$ ke kurva normal.
 
 </Langkah>
-<Langkah judul="Langkah 2 · Substitusi, batas, dan Cek Cepat">
+<Langkah judul="Keputusan/Hasil Akhir & Interpretasi Konteks">
 
 **Langkah 5 (substitusi).** Galat baku dugaan dan marginnya adalah:
 
@@ -292,7 +355,7 @@ $$
 
 persis selang $(46{,}698;\ 53{,}302)$ pada hlm. 58 dan panel kanan gambar lebar selang.
 
-**Cek Cepat / Jebakan.** Titik tengah $(46{,}698 + 53{,}302)/2 = 50 = \bar{x}$ dan lebarnya $6{,}604 = 2 \times 3{,}3022$. Jebakan UAS: membaca tabel $t$ pada kolom $\alpha = 0{,}05$ satu sisi (atau salah baris $df = 25$), yang membuat margin mengecil secara keliru.
+**Cek Cepat / Jebakan.** Titik tengah $(46{,}698 + 53{,}302)/2 = 50 = \bar{x}$ dan lebarnya $53{,}302 - 46{,}698 = 6{,}604$, yaitu dua kali margin galat sebelum pembulatan. Jebakan UAS: membaca tabel $t$ pada kolom $\alpha = 0{,}05$ satu sisi (atau salah baris $df = 25$), yang membuat margin mengecil secara keliru.
 
 **Langkah 7 (tafsir).** Kita 95% yakin bahwa rataan populasi $\mu$ berada antara $46{,}698$ dan $53{,}302$, dalam satuan yang sama dengan data asal.
 
@@ -302,19 +365,21 @@ persis selang $(46{,}698;\ 53{,}302)$ pada hlm. 58 dan panel kanan gambar lebar 
 </Contoh>
 
 <Contoh judul="Data mentah sembilan pengamatan: memilih t dan menolak Z" tingkat="ujian" id="ex-msp-08-03-003" hasil="15.0868" hitungan={true}>
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="Diketahui & Cek Asumsi">
 
 **Diketahui.** Sembilan pengamatan dari populasi yang dapat dianggap normal adalah $12, 15, 14, 13, 16, 15, 14, 13, 15$. Simpangan baku populasi tidak diketahui.
+
+**Cek asumsi.** Sembilan pengamatan ini sampel kecil, jadi kenormalan populasi yang dinyatakan soal adalah syarat penopangnya; tanpa itu selang $t$ tidak dapat dipercaya apa adanya. Karena $\sigma$ tidak diketahui, $S$ harus dihitung dari data mentah ini sendiri.
 
 **Ditanya.** Bentuk selang kepercayaan 95% untuk $\mu$ dari data mentah ini, dan jelaskan mengapa penggarisnya bukan $Z$!
 
 </Langkah>
-<Langkah judul="Ide Cepat">
+<Langkah judul="Identifikasi Model, Rumus, dan df">
 
-**Ide Cepat.** Diberikan data mentah dengan $\sigma$ tidak diketahui, jadi hitung $\bar{x}$ dan $S$ terlebih dahulu (pembagi ragam sampel **$n - 1 = 8$**!), lalu pakai **selang $t$** dengan $df = 8$ ($t_{0{,}025;\,8} = 2{,}3060$).
+**Identifikasi model.** Diberikan data mentah dengan $\sigma$ tidak diketahui, jadi hitung $\bar{x}$ dan $S$ terlebih dahulu (pembagi ragam sampel **$n - 1 = 8$**!), lalu pakai **selang $t$** dengan $df = 8$ ($t_{0{,}025;\,8} = 2{,}3060$).
 
 </Langkah>
-<Langkah judul="Langkah 1 · Hitung rataan dan simpangan baku sampel">
+<Langkah judul="Substitusi & Perhitungan Bertahap — Bagian 1: rataan dan simpangan baku sampel">
 
 **Langkah 1 (identifikasi parameter dan penduga titik).** Parameter yang diduga adalah rataan populasi $\mu$ dari sembilan pengamatan ini.
 
@@ -336,7 +401,7 @@ $$
 Pembaginya $n - 1 = 8$, bukan $n$, karena $s^2$ adalah penduga tak bias bagi $\sigma^2$ dan satu derajat bebas telah dipakai menduga $\mu$ dengan $\bar{x}$.
 
 </Langkah>
-<Langkah judul="Langkah 2 · Nilai kritis t, margin, dan batas selang">
+<Langkah judul="Substitusi & Perhitungan Bertahap — Bagian 2: nilai kritis t, margin, dan batas selang">
 
 **Langkah 3–4 (alfa dan nilai kritis).** Kepercayaan 95% memberi $\alpha/2 = 0{,}025$. Derajat bebasnya $n - 1 = 8$, sehingga nilai kritisnya $t_{0{,}025;\,8} = 2{,}3060$ dari tabel $t$.
 
@@ -359,9 +424,9 @@ $$
 $$
 
 </Langkah>
-<Langkah judul="Langkah 3 · Kenapa bukan Z, Cek Cepat, dan tafsir akhir">
+<Langkah judul="Keputusan/Hasil Akhir & Interpretasi Konteks">
 
-**Kenapa bukan $Z$.** Seandainya $S = 1{,}2693$ keliru diperlakukan sebagai $\sigma$ yang diketahui, pengalinya menjadi $1{,}96$ dan selangnya menyempit palsu menjadi $(13{,}2819;\ 14{,}9404)$. Selang itu mengabaikan fakta bahwa $S$ sendiri bergoyang antarsampel, yang seharusnya dibayar oleh ekor $t$ yang lebih gemuk ($2{,}3060$ vs $1{,}96$).
+**Kenapa bukan $Z$.** Seandainya $S = 1{,}2693$ keliru diperlakukan sebagai $\sigma$ yang diketahui, pengalinya menjadi $1{,}96$ dan selangnya menyempit palsu menjadi $(13{,}2818;\ 14{,}9404)$. Selang itu mengabaikan fakta bahwa $S$ sendiri bergoyang antarsampel, yang seharusnya dibayar oleh ekor $t$ yang lebih gemuk ($2{,}3060$ vs $1{,}96$).
 
 **Cek Cepat / Jebakan.** Titik tengah $(13{,}1354 + 15{,}0868)/2 = 14{,}1111 = \bar{x}$. Jebakan klasik data mentah di UAS ada dua: membagi $s^2$ dengan $n = 9$ (seharusnya $n - 1 = 8$), lalu memakai $Z = 1{,}96$ alih-alih $t_{0{,}025;\,8} = 2{,}3060$.
 
@@ -385,7 +450,7 @@ $$
 
 **Galat baku dan pengalinya adalah pasangan yang tidak boleh dicampur.** Bila $\sigma$ diketahui, pasangannya adalah $\sigma/\sqrt{n}$ dengan $Z_{\alpha/2}$ (8.2). Bila $\sigma$ tidak diketahui, pasangannya adalah $S/\sqrt{n}$ dengan $t_{\alpha/2,\,n-1}$ (hlm. 52–53).
 
-Pada Contoh 3, pasangan yang keliru menghasilkan selang $(13{,}2819;\ 14{,}9404)$ yang terlalu sempit; pasangan yang benar menghasilkan $(13{,}1354;\ 15{,}0868)$. Sampel besar membuat kedua pengali berdekatan secara numerik, tetapi tidak mengganti pasangannya.
+Pada Contoh 3, pasangan yang keliru menghasilkan selang $(13{,}2818;\ 14{,}9404)$ yang terlalu sempit; pasangan yang benar menghasilkan $(13{,}1354;\ 15{,}0868)$. Sampel besar membuat kedua pengali berdekatan secara numerik, tetapi tidak mengganti pasangannya.
 
 </Benar>
 
@@ -430,6 +495,20 @@ Lebar yang jujur mengalahkan sempit yang palsu.
 
 </KesalahanUmum>
 
+### Tabel jebakan klasik selang $t$
+
+<TabelGeser judul="Jebakan klasik selang t rataan">
+
+| Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
+| --- | --- | --- |
+| Memakai $Z$ dengan $S$ karena $n$ dianggap cukup besar | Goyangan $S$ tidak dibayar, selang terlalu sempit dan meleset lebih sering daripada $\alpha$ | Selama $\sigma$ diduga dengan $S$, pengalinya $t$ berdb $n-1$ |
+| Membaca tabel $t$ pada db $n$ atau $n-2$ | Satu derajat bebas sudah dipakai menduga $\mu$ dengan $\bar{x}$ | Tulis $df = n - 1$ sebelum membuka tabel |
+| Membagi ragam sampel dengan $n$ | $S$ menjadi terlalu kecil dan galat baku menyusut palsu | Pembagi ragam sampel selalu $n - 1$ |
+| Membaca kolom $\alpha$ satu sisi untuk selang dua sisi | Luas ekor yang dipakai dua kali terlalu besar, pengali terlalu kecil | Bagi $\alpha$ menjadi $\alpha/2$ di tiap ekor lebih dulu |
+| Menafsirkan selang sebagai peluang $\mu$ berada di dalamnya | $\mu$ tetap; yang acak adalah selangnya sebelum sampel diambil | Tulis tafsir jangka panjang prosedurnya |
+
+</TabelGeser>
+
 ## Ringkasan
 
 <Ringkasan>
@@ -438,6 +517,7 @@ Lebar yang jujur mengalahkan sempit yang palsu.
 - **Derajat bebas:** $n - 1$, karena satu derajat dipakai menduga $\mu$ dengan $\bar{x}$. Tabel $t$ dibaca menurut luas ekor atas $\alpha/2$ dan db; makin besar db, makin dekat kurva $t$ ke kurva normal.
 - **Data mentah:** hitung $\bar{x}$ lalu $S$ dengan pembagi $n-1$ satu transformasi per baris sebelum membentuk selang; jangan pernah memperlakukan $S$ hasil hitungan itu sebagai $\sigma$ yang diketahui.
 - **Pilihan penggaris ditentukan status $\sigma$:** diketahui → $Z$ dengan $\sigma/\sqrt{n}$ (8.2); tidak diketahui → $t$ dengan $S/\sqrt{n}$ dan db $n - 1$. Mencampur $S$ dengan $Z$ menghasilkan selang yang terlalu sempit dan keyakinan yang palsu.
+- **Statistik pivot:** $T = (\bar X-\mu)/(S/\sqrt{n})$ bersebaran $t$ berdb $n-1$ untuk populasi normal, dan membalik pertidaksamaan pivot itulah yang menghasilkan selangnya. $\mu$ tetap, batas selangnya yang acak sebelum sampel diambil.
 - **Tag posisi bab: Fokus Utama UAS** — selang $t$ di halaman ini adalah cermin langsung uji $t$ satu rataan di 9.3, dengan galat baku dan derajat bebas yang sama.
 
 </Ringkasan>
@@ -445,7 +525,7 @@ Lebar yang jujur mengalahkan sempit yang palsu.
 <CekPaham
   judul="Cek cepat: kenapa pengali t pada db 8 jauh di atas 1,96?"
   pertanyaan="Pada Contoh 3, pengali t berdb 8 adalah 2,3060 melawan 1,96 untuk Z, sedangkan pada Contoh 2 berdb 24 pengalinya 2,0639. Kenapa selisihnya menyusut bila db membesar, dan apa yang terjadi pada selang bila pengali Z tetap dipaksakan pada db 8?"
-  jawaban="Selisihnya menyusut karena S makin stabil bila n membesar: pada db kecil, S dari sampel ke sampel sangat bergoyang dan kadang kebetulan jauh terlalu kecil, sehingga statistik (xbar-mu)/(S/akar-n) sering membesar dan ekor sebarannya gemuk. Pada db besar, S hampir konstan, statistik itu berperilaku seperti Z, dan kurva t mendekati kurva normal. Memaksakan pengali Z = 1,96 pada db 8 menghasilkan selang (13,2819; 14,9404) yang terlalu sempit: dalam jangka panjang selang itu meleset dari mu lebih sering daripada 5% yang dijanjikan, karena selang itu tidak membayar goyangan S."
+  jawaban="Selisihnya menyusut karena S makin stabil bila n membesar: pada db kecil, S dari sampel ke sampel sangat bergoyang dan kadang kebetulan jauh terlalu kecil, sehingga statistik (xbar-mu)/(S/akar-n) sering membesar dan ekor sebarannya gemuk. Pada db besar, S hampir konstan, statistik itu berperilaku seperti Z, dan kurva t mendekati kurva normal. Memaksakan pengali Z = 1,96 pada db 8 menghasilkan selang (13,2818; 14,9404) yang terlalu sempit: dalam jangka panjang selang itu meleset dari mu lebih sering daripada 5% yang dijanjikan, karena selang itu tidak membayar goyangan S."
 />
 
 ## Latihan
@@ -455,19 +535,19 @@ Lebar yang jujur mengalahkan sempit yang palsu.
 Latihan berikut mengikuti gaya soal dosen: **Bagian I** menguji alasan dan interpretasi bisnis (esai), **Bagian II** adalah studi kasus hitungan bertahap. Kerjakan dulu sendiri, lalu buka kunci pembahasannya.
 
 <Contoh judul="Bagian I · Kenapa ekor t lebih gemuk, dan apa arti derajat bebas" tingkat="ujian" id="ex-msp-08-03-004" hitungan="false">
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="Diketahui & Cek Asumsi">
 
 **Diketahui.** Selang rataan dengan $\sigma$ tidak diketahui memakai distribusi $t$ berderajat bebas $n-1$, yang kurvanya berbentuk lonceng simetris seperti normal baku tetapi ekornya lebih tebal (hlm. 56), dan makin besar derajat bebasnya makin menyerupai kurva normal.
 
 **Ditanya.** Jelaskan (a) mengapa ekor $t$ lebih gemuk daripada ekor normal baku, dan (b) apa arti derajat bebas $n-1$ dalam bahasa sehari-hari, dengan contoh tiga nilai yang rataannya 8,0 dari sumber (hlm. 55).
 
 </Langkah>
-<Langkah judul="Ide Cepat">
+<Langkah judul="Identifikasi Model dan Konsep">
 
-**Ide Cepat.** Bagian (a) dijawab dari penyebut statistik $t$: $S$ yang acak kadang terlalu kecil sehingga statistiknya membesar. Bagian (b) dijawab dari definisi sumber: derajat bebas adalah banyak nilai yang bebas berubah setelah rataan ditetapkan.
+**Identifikasi konsep.** Bagian (a) dijawab dari penyebut statistik $t$: $S$ yang acak kadang terlalu kecil sehingga statistiknya membesar. Bagian (b) dijawab dari definisi sumber: derajat bebas adalah banyak nilai yang bebas berubah setelah rataan ditetapkan.
 
 </Langkah>
-<Langkah judul="Jawab · Penyebut yang acak dan nilai yang terpaksa">
+<Langkah judul="Jawab Bertahap — Penyebut yang acak dan nilai yang terpaksa">
 
 **Jawab.** (a) Statistik $t$ adalah $(\bar{x}-\mu)/(S/\sqrt{n})$. Pada sampel yang $S$-nya kebetulan terlalu kecil, penyebutnya menyusut sehingga statistiknya membesar melampaui kurva normal baku — itulah arti ekor yang lebih gemuk. Bila $n$ membesar, $S$ makin stabil mendekati $\sigma$ dan ekor gemuk itu menyusut menuju normal.
 
@@ -475,15 +555,17 @@ Latihan berikut mengikuti gaya soal dosen: **Bagian I** menguji alasan dan inter
 
 Bila rataan tiga nilai adalah 8,0 dan dua nilai pertama adalah 7 dan 9, nilai ketiga terpaksa $24 - 7 - 9 = 8$ sehingga derajat bebasnya $3 - 1 = 2$.
 
-**Cek Cepat / Jebakan.** Konsekuensi bisnisnya: pada sampel kecil, memakai pengali $Z$ dengan $S$ membuat selang terlihat tajam padahal lebih sering meleset. Jebakan UAS: lupa mengurangi $n$ dengan $1$ saat membaca tabel $t$, atau membagi ragam sampel dengan $n$ alih-alih $n - 1$.
+**Keputusan/Hasil Akhir & Interpretasi Konteks.** Ekor yang gemuk dan db $n-1$ adalah dua sisi pembayaran yang sama: penggaris diduga dari data yang sama. Konsekuensi bisnisnya: pada sampel kecil, memakai pengali $Z$ dengan $S$ membuat selang terlihat tajam padahal lebih sering meleset. Jebakan UAS: lupa mengurangi $n$ dengan $1$ saat membaca tabel $t$, atau membagi ragam sampel dengan $n$ alih-alih $n - 1$.
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Bagian II · Studi kasus kadar obat laboratorium farmasi" tingkat="ujian" id="ex-msp-08-03-005" hasil="2.29, 96.21, 100.79">
-<Langkah judul="Diketahui dan ditanya">
+<Langkah judul="Diketahui & Cek Asumsi">
 
 **Diketahui.** Sebuah laboratorium farmasi memeriksa kadar zat aktif tablet yang berlabel 100 mg. Simpangan baku populasi tidak diketahui.
+
+**Cek asumsi.** Sampelnya acak dan kadar satu tablet dapat dianggap normal, jadi selang $t$ berlaku; $\sigma$ diduga dengan $S$ dari 12 tablet yang sama.
 
 Sampel acak $n = 12$ tablet memberi rataan $\bar{x} = 98{,}5$ mg dan simpangan baku sampel $S = 3{,}6$ mg. Kadar satu tablet dapat dianggap normal.
 
@@ -492,12 +574,12 @@ Sampel acak $n = 12$ tablet memberi rataan $\bar{x} = 98{,}5$ mg dan simpangan b
 (c) Apakah kadar label 100 mg masih masuk akal sebagai rataan sebenarnya?
 
 </Langkah>
-<Langkah judul="Ide Cepat">
+<Langkah judul="Identifikasi Model, Rumus, dan df">
 
-**Ide Cepat.** Karena $\sigma$ tidak diketahui dan tersedia $S = 3{,}6$ mg, pakai **selang $t$** berdb $n - 1 = 11$ ($t_{0{,}025;\,11} = 2{,}2010$). Bagian (c) cukup dicek apakah nilai label $100$ mg berada di dalam rentang selang yang terbentuk.
+**Identifikasi model.** Karena $\sigma$ tidak diketahui dan tersedia $S = 3{,}6$ mg, pakai **selang $t$** berdb $n - 1 = 11$ ($t_{0{,}025;\,11} = 2{,}2010$). Bagian (c) cukup dicek apakah nilai label $100$ mg berada di dalam rentang selang yang terbentuk.
 
 </Langkah>
-<Langkah judul="Langkah 1 · Galat baku dan margin galat">
+<Langkah judul="Substitusi & Perhitungan Bertahap — Bagian 1: galat baku dan margin galat">
 
 **Langkah 1.** Kepercayaan 95% memberi $\alpha/2 = 0{,}025$ di tiap ekor. Derajat bebasnya $12 - 1 = 11$, sehingga nilai kritisnya $t_{0{,}025;\,11} = 2{,}2010$.
 
@@ -514,7 +596,7 @@ $$
 $$
 
 </Langkah>
-<Langkah judul="Langkah 2 · Batas bawah dan batas atas">
+<Langkah judul="Substitusi & Perhitungan Bertahap — Bagian 2: batas bawah dan batas atas">
 
 **Langkah 2.** Hitung batas bawah dan batas atas selang:
 
@@ -530,7 +612,7 @@ $$
 $$
 
 </Langkah>
-<Langkah judul="Cek Cepat, Jebakan, dan Interpretasi">
+<Langkah judul="Keputusan/Hasil Akhir & Interpretasi Konteks">
 
 **Cek Cepat / Jebakan.** Titik tengah $(96{,}21 + 100{,}79)/2 = 98{,}5 = \bar{x}$ dan lebarnya $4{,}58 = 2 \times 2{,}29$. Jebakan umum: menganggap lot produksi gagal memenuhi label 100 mg hanya karena $\bar{x} = 98{,}5 < 100$, padahal $100$ mg masih termuat di dalam selang $(96{,}21;\ 100{,}79)$ mg.
 

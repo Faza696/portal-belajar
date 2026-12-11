@@ -29,9 +29,7 @@ Setelah mempelajari halaman ini, kamu dapat menguasai empat keterampilan penting
 
 Pastikan kamu sudah menguasai [Uji kebaikan-suai chi-square](./uji-kebaikan-suai-chi-square) — statistik, syarat $E \geq 5$, dan daerah penolakan ekor kanannya dipakai persis sama di sini; yang berubah hanyalah cara memperoleh frekuensi harapan.
 
-Kamu juga perlu mengingat [Penyajian dua variabel](../02-penyajian-data/penyajian-dua-variabel) (tabel kontingensi dan tiga macam persen: baris, kolom, total) dan [Uji dua proporsi independen](./dua-proporsi-independen), karena tabel $2 \times 2$ pada subbab ini adalah bentuk lain dari uji tersebut.
-
-Notasi proporsi mengikuti keputusan terkunci portal: $\pi$ untuk proporsi populasi, $p$ untuk proporsi sampel.
+Kamu juga perlu mengingat [Penyajian dua variabel](../02-penyajian-data/penyajian-dua-variabel) (tabel kontingensi dan tiga macam persen: baris, kolom, total) dan [Uji dua proporsi independen](./dua-proporsi-independen), karena tabel $2 \times 2$ pada subbab ini adalah bentuk lain dari uji tersebut. Notasi proporsi mengikuti keputusan terkunci portal: $\pi$ untuk proporsi populasi, $p$ untuk proporsi sampel.
 
 <Catatan judul="Peta bab">
 
@@ -47,8 +45,6 @@ Di UAS, topik ini muncul dalam bentuk soal cerita seperti tabel kontingensi $r \
 
 Di Subbab 2.4 kamu menyusun tabel kontingensi merek favorit menurut gender, lalu melihat selisih persen antarbaris. Subbab ini menjawab pertanyaan lanjutan yang paling sering keluar di UAS: apakah selisih pola antarbaris itu benar-benar nyata atau sekadar goyangan acak sampel?
 
-Idenya sama persis dengan uji kebaikan-suai: kita bangun "tabel bayangan" harapan $E_{ij}$ seandainya tidak ada hubungan, lalu kita ukur jarak tabel amatan $O_{ij}$ terhadap bayangan tersebut dengan $\chi^2$. Bedanya, frekuensi harapan di sini tidak datang dari klaim luar, melainkan dari total baris dan total kolom tabel itu sendiri.
-
 <BahasaGampang judul="Tabel bayangan = 'kalau tidak ada hubungan, tiap sel seharusnya berisi berapa?'">
 
 Bayangkan kamu mensurvei 400 konsumen untuk mencatat gender dan merek favoritnya (A atau B). Jika gender dan merek benar-benar tidak berhubungan, maka persentase pemilih Merek A di kelompok pria harus sama persis dengan persentase pemilih Merek A secara keseluruhan!
@@ -56,6 +52,8 @@ Bayangkan kamu mensurvei 400 konsumen untuk mencatat gender dan merek favoritnya
 Rumus $E_{ij} = (R_i \times C_j) / N$ hanyalah cara cepat menghitung angka ideal itu: ambil pangsa kolom secara total ($C_j / N$), lalu kalikan dengan banyaknya orang di baris tersebut ($R_i$). Semakin jauh isi tabel nyata ($O_{ij}$) menyimpang dari tabel bayangan ($E_{ij}$), semakin besar $\chi^2$ dan semakin kuat bukti adanya hubungan.
 
 </BahasaGampang>
+
+Idenya sama persis dengan uji kebaikan-suai: kita bangun "tabel bayangan" harapan $E_{ij}$ seandainya tidak ada hubungan, lalu kita ukur jarak tabel amatan $O_{ij}$ terhadap bayangan tersebut dengan $\chi^2$. Bedanya, frekuensi harapan di sini tidak datang dari klaim luar, melainkan dari total baris dan total kolom tabel itu sendiri.
 
 <AlurVisual
   judul="Alur Cepat Uji Independensi & Homogenitas Chi-Square"
@@ -105,7 +103,13 @@ Dua desain penelitian memakai hitungan yang **persis sama** ini, tetapi menjawab
 
 </KamusSimbol>
 
-**Syarat pemakaian** sama dengan kebaikan-suai: sampel acak, tiap pengamatan jatuh pada tepat satu sel, frekuensi berupa **cacah**, dan **setiap $E_{ij} \geq 5$** (gabungkan kategori yang berdekatan bila ada sel berharapan kurang dari 5 — penggabungan mengubah $r$ atau $c$ dan derajat bebasnya). Data **berpasangan** (unit yang sama diukur dua kali, misalnya sebelum–sesudah) tidak boleh diuji dengan cara ini — itu wilayah uji data berpasangan (10.3).
+**Syarat pemakaian (asumsi)** sama dengan kebaikan-suai — periksa satu per satu sebelum menghitung:
+
+- **Sampel acak dan pengamatan saling bebas** antarunit; pada homogenitas, sampel antarpopulasi juga harus saling bebas.
+- **Kategori saling lepas dan mencakup semua kemungkinan**, sehingga tiap pengamatan jatuh pada tepat satu sel.
+- Frekuensi berupa **cacah** $O_{ij}$, bukan persen atau proporsi.
+- **Setiap $E_{ij} \geq 5$** — syaratnya pada frekuensi *harapan*, bukan amatan; ini aturan praktis agar pendekatan distribusi $\chi^2$ layak. Bila ada sel berharapan kurang dari 5, gabungkan kategori yang berdekatan dan bermakna, lalu hitung ulang marjinnya (penggabungan mengubah $r$ atau $c$ dan derajat bebasnya).
+- Data **berpasangan** (unit yang sama diukur dua kali, misalnya sebelum–sesudah) tidak boleh diuji dengan cara ini — itu wilayah uji data berpasangan (10.3).
 
 </Definisi>
 
@@ -127,6 +131,9 @@ $$
 - **Kenapa $\text{db} = (r-1)(c-1)$?** Tabel harapan dibangun dari total baris dan kolom tabel amatan itu sendiri, jadi tabel amatan dan harapan berbagi marjin yang sama.
 
   Dari $rc$ sel, kamu hanya bebas mengisi $(r-1)(c-1)$ sel; sisanya ditentukan oleh marjin. Contoh tabel $2 \times 2$: db $= 1$ — satu sel saja yang bebas, tiga lainnya mengikuti.
+- **Kenapa dikuadratkan lalu dibagi $E_{ij}$?** Kuadrat membuat penyimpangan positif dan negatif sama-sama menambah jarak (selisih bertanda akan saling meniadakan karena marjin amatan dan harapan sama), sedangkan pembagi $E_{ij}$ menimbang selisih terhadap skala selnya: meleset 15 pada sel berharapan 20 jauh lebih mengejutkan daripada meleset 15 pada sel berharapan 500.
+
+  Konsekuensinya, $\chi^2$ **bukan ukuran kekuatan hubungan**: bila semua cacah dilipatgandakan dengan proporsi baris yang persis sama, $\chi^2_{\text{hit}}$ ikut berlipat sebesar faktor yang sama. Nilai besar bisa berarti hubungan kuat, bisa juga sekadar $N$ yang besar — baca polanya dari proporsi baris.
 - **Kasus khusus $2 \times 2$.** Uji independensi/homogenitas pada tabel $2 \times 2$ setara persis dengan uji dua proporsi dua sisi di Subbab 10.4: $\chi^2_{\text{hit}} = Z_{\text{hit}}^2$ (dengan $Z$ memakai proporsi gabungan).
 
   Chi-square tidak memperlihatkan arah — untuk menyatakan kelompok mana yang proporsinya lebih besar, bandingkan proporsi barisnya sesudah keputusan diambil. Karena $\chi^2$ adalah kuadrat, nilai yang sama bisa lahir dari penyimpangan ke dua arah yang berlawanan.
@@ -146,12 +153,12 @@ $$
 
 <TabelGeser judul="Tabel Keputusan Cepat: Independensi vs Homogenitas vs Kebaikan-Suai Chi-Square">
 
-| Desain Pengambilan Sampel di Soal UAS | Uji yang Dipilih | Rumus Harapan & Derajat Bebas | Hal yang Sering Terjebak |
-| :--- | :--- | :--- | :--- |
-| **1 sampel**, diukur **2 variabel kategorik** (marjin tak ditetapkan) | **Uji Independensi** (10.7) | $E_{ij} = R_i C_j / N$, $\text{db} = (r-1)(c-1)$ | Penolakan $H_0$ berarti berhubungan, **bukan** sebab-akibat |
-| **Beberapa sampel terpisah**, diukur **1 variabel** (ukuran tiap kelompok ditetapkan) | **Uji Homogenitas** (10.7) | $E_{ij} = R_i C_j / N$, $\text{db} = (r-1)(c-1)$ | Hitungan identik, tetapi $H_0$ menyebut distribusi sama di semua populasi |
-| **1 sampel, 1 variabel** ($k$ kategori) vs klaim proporsi | **Kebaikan-Suai** (10.6) | $E_i = n\pi_{i0}$, $\text{db} = k - 1 - m$ | Kurangi $m$ jika ada parameter ditaksir |
-| **Tabel $2\times 2$** dua kelompok independen | **$\chi^2$ ($r=2,c=2$) atau Uji $Z$ 2 proporsi** | $\text{db} = 1$; $\chi^2_{\text{hit}} = Z_{\text{hit}}^2$ | Pakai proporsi baris untuk membaca arah (siapa lebih besar) |
+| Desain Pengambilan Sampel di Soal UAS | Uji yang Dipilih | $H_0$ | Rumus Harapan & Derajat Bebas | Hal yang Sering Terjebak |
+| :--- | :--- | :--- | :--- | :--- |
+| **1 sampel**, diukur **2 variabel kategorik** (marjin tak ditetapkan) | **Uji Independensi** (10.7) | Kedua variabel independen (tidak berhubungan) | $E_{ij} = R_i C_j / N$, $\text{db} = (r-1)(c-1)$ | Penolakan $H_0$ berarti berhubungan, **bukan** sebab-akibat |
+| **Beberapa sampel terpisah**, diukur **1 variabel** (ukuran tiap kelompok ditetapkan) | **Uji Homogenitas** (10.7) | Distribusi variabel sama di semua populasi | $E_{ij} = R_i C_j / N$, $\text{db} = (r-1)(c-1)$ | Rumus, db, dan $E_{ij}$ identik dengan independensi; yang beda desain dan $H_0$-nya |
+| **1 sampel, 1 variabel** ($k$ kategori) vs klaim proporsi | **Kebaikan-Suai** (10.6) | Distribusi mengikuti klaim proporsi | $E_i = n\pi_{i0}$, $\text{db} = k - 1 - m$ | Kurangi $m$ jika ada parameter ditaksir |
+| **Tabel $2\times 2$** dua kelompok independen | **$\chi^2$ ($r=2,c=2$) atau Uji $Z$ 2 proporsi** | $\pi_1 = \pi_2$ (setara independensi/homogenitas) | $\text{db} = 1$; $\chi^2_{\text{hit}} = Z_{\text{hit}}^2$ | Pakai proporsi baris untuk membaca arah (siapa lebih besar) |
 
 </TabelGeser>
 
@@ -206,9 +213,13 @@ Hasilnya: pria memilih A sebanyak $120$ dan B sebanyak $80$; wanita memilih A se
 **Ide Cepat.** Lingkari **"satu sampel acak $400$ konsumen"** yang dicatat dua variabelnya (gender dan merek) serta tabel **$2 \times 2$**. Ini **uji independensi chi-square** dengan $\text{db} = (2-1)(2-1) = 1$ ($\chi^2_{0{,}05;\,1} = 3{,}8415$); hitung $E_{ij} = R_i C_j / N$, pastikan semua $E_{ij} \ge 5$, lalu jumlahkan $(O - E)^2/E$.
 
 </Langkah>
-<Langkah judul="Jawab · Harapan sel, statistik uji, keputusan, & Cek Cepat">
+<Langkah judul="Jawab · Enam langkah: hipotesis sampai kesimpulan">
 
-**Langkah 1 — Frekuensi harapan.** Total barisnya $200$ (pria) dan $200$ (wanita); total kolomnya $210$ (A) dan $190$ (B):
+**Langkah 1 — Hipotesis.** Satu sampel $400$ konsumen dicatat dua variabelnya, jadi ini uji independensi: $H_0$: pilihan merek independen dari gender; $H_1$: pilihan merek berhubungan dengan gender.
+
+**Langkah 2 — Taraf nyata, statistik uji, dan nilai kritis.** Dipakai $\alpha = 0{,}05$ dengan statistik $\chi^2 = \sum (O_{ij} - E_{ij})^2/E_{ij}$ pada tabel $2 \times 2$, sehingga $\text{db} = (2-1)(2-1) = 1$ dan daerah penolakannya ekor kanan: tolak $H_0$ bila $\chi^2_{\text{hit}} > \chi^2_{0{,}05;\,1} = 3{,}8415$.
+
+**Langkah 3 — Frekuensi harapan dan cek syarat.** Total barisnya $200$ (pria) dan $200$ (wanita); total kolomnya $210$ (A) dan $190$ (B):
 
 $$
 \begin{aligned}
@@ -217,9 +228,9 @@ E_{21} &= \frac{200 \times 210}{400} = 105, \qquad E_{22} = \frac{200 \times 190
 \end{aligned}
 $$
 
-Semua $E_{ij} \geq 5$.
+Semua $E_{ij} \geq 5$ (terkecil $95$), jadi syarat pendekatan $\chi^2$ terpenuhi.
 
-**Langkah 2 — Statistik uji.**
+**Langkah 4 — Statistik uji.**
 
 $$
 \begin{aligned}
@@ -229,7 +240,9 @@ $$
 \end{aligned}
 $$
 
-**Langkah 3 — Keputusan.** Nilai kritis $\chi^2_{0{,}05;1} = 3{,}8415$. Karena $9{,}0226 > 3{,}8415$ (*p-value* $\approx 0{,}0027 < 0{,}05$), **tolak $H_0$**: pada taraf nyata $5\%$, terdapat cukup bukti bahwa pilihan merek berhubungan dengan gender (pria memilih A $60\%$, wanita $45\%$).
+**Langkah 5 — Keputusan.** Karena $9{,}0226 > 3{,}8415$ (*p-value* $\approx 0{,}0027 < 0{,}05$), statistik uji jatuh di daerah penolakan: **tolak $H_0$**.
+
+**Langkah 6 — Kesimpulan dan arah hubungan.** Pada taraf nyata $5\%$, terdapat cukup bukti bahwa pilihan merek berhubungan dengan gender. Arahnya dibaca dari proporsi baris: pria memilih A $120/200 = 60\%$, sedangkan wanita $90/200 = 45\%$ — hubungan, bukan bukti gender menyebabkan pilihan merek.
 
 **Cek Cepat / Jebakan.** Sebagai cek silang, uji dua proporsi 10.4 memberi $Z = 3{,}0038$ dan $Z^2 = 9{,}0226$—persis sama! Jebakan: nilai $\chi^2$ tidak punya tanda $+$ atau $-$, jadi arah siapa yang lebih tinggi wajib dibaca dari proporsi baris ($60\%$ vs. $45\%$).
 
@@ -274,11 +287,17 @@ Semua $E_{ij} \geq 5$ (terkecil $27$).
 
 $$
 \begin{aligned}
-\chi^2_{\text{hit}} &= \frac{(40-27)^2}{27} + \frac{(30-30)^2}{30} + \frac{(20-33)^2}{33} + \frac{(30-30)^2}{30} + \frac{(40-33{,}3333)^2}{33{,}3333} + \frac{(30-36{,}6667)^2}{36{,}6667} + \frac{(20-33)^2}{33} + \frac{(30-36{,}6667)^2}{36{,}6667} + \frac{(60-40{,}3333)^2}{40{,}3333} \approx \boxed{29{,}8488}.
+\chi^2_{\text{hit}} &= \frac{(40-27)^2}{27} + \frac{(30-30)^2}{30} + \frac{(20-33)^2}{33}
++ \frac{(30-30)^2}{30} + \frac{(40-33{,}3333)^2}{33{,}3333} + \frac{(30-36{,}6667)^2}{36{,}6667} \\
+&\quad + \frac{(20-33)^2}{33} + \frac{(30-36{,}6667)^2}{36{,}6667} + \frac{(60-40{,}3333)^2}{40{,}3333} \\
+&\approx 6{,}2593 + 0 + 5{,}1212 + 0 + 1{,}3333 + 1{,}2121 + 5{,}1212 + 1{,}2121 + 9{,}5895 \\
+&\approx \boxed{29{,}8488}.
 \end{aligned}
 $$
 
-**Langkah 3 — Keputusan.** Nilai kritis $\chi^2_{0{,}05;4} = 9{,}4877$. Karena $29{,}8488 > 9{,}4877$ (*p-value* $< 0{,}0001$), **tolak $H_0$**: terdapat cukup bukti bahwa kepuasan berhubungan dengan tingkat pendidikan (proporsi "Puas": SMA $22\%$, Sarjana $30\%$, Pascasarjana $55\%$).
+Sumbangan terbesar datang dari sel Pascasarjana–Puas ($9{,}5895$): amatannya $60$ jauh di atas harapan $40{,}3333$.
+
+**Langkah 3 — Keputusan.** Nilai kritis $\chi^2_{0{,}05;4} = 9{,}4877$. Karena $29{,}8488 > 9{,}4877$ (*p-value* $\approx 0{,}0000053 < 0{,}05$), **tolak $H_0$**: terdapat cukup bukti bahwa kepuasan berhubungan dengan tingkat pendidikan (proporsi "Puas": SMA $22\%$, Sarjana $30\%$, Pascasarjana $55\%$).
 
 **Cek Cepat / Jebakan.** Total tiap baris dan tiap kolom pada tabel harapan sama persis dengan tabel amatan ($90, 100, 110$). Jebakan: jangan menulis *"pendidikan tinggi menyebabkan kepuasan lebih tinggi"*, karena uji independensi hanya membuktikan adanya hubungan, bukan sebab-akibat.
 
@@ -300,15 +319,19 @@ Hasilnya: cabang A $80$ puas dan $20$ tidak puas; cabang B $70$ dan $30$; cabang
 **Ide Cepat.** Lingkari frasa **"sampel terpisah $100$ pelanggan dari masing-masing tiga cabang"**. Karena ukuran sampel per cabang ditetapkan di awal, ini **uji homogenitas** ($H_0: \pi_A = \pi_B = \pi_C$) pada tabel $3 \times 2$ dengan $\text{db} = (3-1)(2-1) = 2$ ($\chi^2_{0{,}05;\,2} = 5{,}9915$).
 
 </Langkah>
-<Langkah judul="Jawab · Harapan sel, statistik uji, keputusan, & Cek Cepat">
+<Langkah judul="Jawab · Enam langkah: hipotesis sampai kesimpulan">
 
-**Langkah 1 — Frekuensi harapan.** Total kolom: Puas $210$, Tidak puas $90$; $N = 300$. Untuk tiap cabang ($R_i = 100$):
+**Langkah 1 — Hipotesis.** Tiga sampel terpisah yang ukurannya ditetapkan peneliti, jadi ini uji homogenitas: $H_0$: distribusi kepuasan sama di ketiga cabang (untuk proporsi puas populasi, $\pi_A = \pi_B = \pi_C$); $H_1$: distribusi kepuasan tidak homogen.
+
+**Langkah 2 — Taraf nyata, statistik uji, dan nilai kritis.** Dipakai $\alpha = 0{,}05$ dengan statistik $\chi^2 = \sum (O_{ij} - E_{ij})^2/E_{ij}$ pada tabel $3 \times 2$, sehingga $\text{db} = (3-1)(2-1) = 2$ dan daerah penolakannya ekor kanan: tolak $H_0$ bila $\chi^2_{\text{hit}} > \chi^2_{0{,}05;\,2} = 5{,}9915$.
+
+**Langkah 3 — Frekuensi harapan dan cek syarat.** Total kolom: Puas $210$, Tidak puas $90$; $N = 300$. Untuk tiap cabang ($R_i = 100$):
 
 $$E_{\text{Puas}} = \frac{100 \times 210}{300} = 70, \qquad E_{\text{Tidak}} = \frac{100 \times 90}{300} = 30.$$
 
-Semua $E_{ij} \geq 5$.
+Semua $E_{ij} \geq 5$ (terkecil $30$), jadi syarat pendekatan $\chi^2$ terpenuhi.
 
-**Langkah 2 — Statistik uji.**
+**Langkah 4 — Statistik uji.**
 
 $$
 \begin{aligned}
@@ -318,7 +341,9 @@ $$
 \end{aligned}
 $$
 
-**Langkah 3 — Keputusan.** Nilai kritis $\chi^2_{0{,}05;2} = 5{,}9915$. Karena $9{,}5238 > 5{,}9915$ (*p-value* $\approx 0{,}0085 < 0{,}05$), **tolak $H_0$**: pada taraf nyata $5\%$, terdapat cukup bukti bahwa distribusi kepuasan **tidak homogen** di ketiga cabang ($80\%, 70\%, 60\%$).
+**Langkah 5 — Keputusan.** Karena $9{,}5238 > 5{,}9915$ (*p-value* $\approx 0{,}0085 < 0{,}05$), statistik uji jatuh di daerah penolakan: **tolak $H_0$**.
+
+**Langkah 6 — Kesimpulan dan pola antar-cabang.** Pada taraf nyata $5\%$, terdapat cukup bukti bahwa distribusi kepuasan **tidak homogen** di ketiga cabang. Polanya dari proporsi puas tiap cabang: A $80\%$, B $70\%$, C $60\%$ — cabang C paling tertinggal, bukan sekadar goyangan acak.
 
 **Cek Cepat / Jebakan.** Cabang B menyumbang $0$ karena amatannya kebetulan tepat sama dengan pola gabungan ($70$ dan $30$). Jebakan UAS: jangan menuliskan hipotesis ini sebagai uji independensi dua variabel; sebutkan dengan tegas **uji homogenitas** karena ada $3$ sampel terpisah yang ukurannya ditetapkan peneliti.
 
@@ -408,13 +433,28 @@ $$
 
 </KesalahanUmum>
 
+<TabelGeser judul="Tabel Jebakan Klasik: Gejala, Kenapa Keliru, dan Perbaikannya">
+
+| Jebakan | Kenapa Keliru | Perbaikan |
+| :--- | :--- | :--- |
+| Menamai uji dari bentuk tabel | Tabel yang sama bisa lahir dari dua desain berbeda | Tanya desainnya: 1 sampel 2 variabel = independensi; sampel terpisah 1 variabel = homogenitas |
+| Memasukkan persen ke rumus $\chi^2$ | $\chi^2$ bekerja pada skala cacah; persen mengecilkan statistiknya | Pakai $O_{ij}$, $R_i$, $C_j$, $N$ dalam cacah; persen hanya untuk membaca arah sesudah keputusan |
+| Mengecek $O_{ij} \geq 5$ | Syarat pendekatan $\chi^2$ melekat pada harapan, bukan amatan | Cek semua $E_{ij} = R_i C_j / N \geq 5$; gabungkan kategori berdekatan bila gagal |
+| Memakai $\text{db} = rc - 1$ | Itu pola kebaikan-suai; marjin baris dan kolom sama-sama mengikat tabel | $\text{db} = (r-1)(c-1)$; contoh $3 \times 2$ memberi db $2$, bukan $5$ |
+| Membagi $\alpha$ menjadi dua ekor | $H_1$ memang tak berarah, tetapi penyimpangan ke segala arah membesarkan $\chi^2$ | Daerah penolakan selalu ekor kanan pada taraf $\alpha$ penuh |
+| Membaca arah/kekuatan dari $\chi^2_{\text{hit}}$ | $\chi^2$ selalu positif dan membesar bersama $N$ pada proporsi yang sama | Baca arah dan pola dari proporsi baris; jangan samakan signifikan dengan hubungan kuat |
+| Mengklaim sebab-akibat, atau "terbukti independen" | Uji ini hanya menilai hubungan, dan gagal menolak bukan bukti $H_0$ benar | Tulis "berhubungan" (bukan "menyebabkan") atau "belum cukup bukti adanya hubungan" |
+| Menguji tabel sebelum–sesudah unit yang sama | Sel-selnya tidak bebas karena unitnya berpasangan | Gunakan kerangka uji data berpasangan (10.3), bukan independensi |
+
+</TabelGeser>
+
 ## Ringkasan
 
 - Uji independensi & homogenitas memakai statistik yang sama dengan kebaikan-suai, $\chi^2 = \sum (O_{ij} - E_{ij})^2/E_{ij}$, dengan frekuensi harapan dibangun dari marjin tabel: $E_{ij} = R_i C_j / N$.
 - Derajat bebasnya $\text{db} = (r-1)(c-1)$; daerah penolakan selalu ekor kanan; syarat setiap $E_{ij} \geq 5$ dan data berupa cacah dari sampel acak.
 - **Independensi** = satu sampel, dua variabel, $H_0$: tidak berhubungan. **Homogenitas** = sampel-sampel terpisah dari beberapa populasi, satu variabel, $H_0$: distribusi sama di semua populasi. Bedanya desain dan hipotesis, bukan hitungan.
 - Tabel $2 \times 2$ setara uji dua proporsi 10.4 ($\chi^2 = Z^2$); arah hubungan dibaca dari proporsi baris, dan penolakan $H_0$ bukan bukti sebab-akibat.
-- **Jebakan ujian:** (1) Memutuskan independensi vs homogenitas dari bentuk tabel, bukan dari desain pengambilan sampel. (2) Menghitung frekuensi harapan dari persen alih-alih cacah total baris/kolom. (3) Mengklaim sebab-akibat dari penolakan $H_0$, atau membaca arah hubungan dari besarnya $\chi^2$.
+- **Jebakan ujian:** (1) Memutuskan independensi vs homogenitas dari bentuk tabel, bukan dari desain pengambilan sampel. (2) Menghitung frekuensi harapan dari persen alih-alih cacah total baris/kolom, atau mengecek $O_{ij} \geq 5$ alih-alih $E_{ij} \geq 5$. (3) Memakai $\text{db} = rc - 1$ atau membagi $\alpha$ dua ekor — yang benar $\text{db} = (r-1)(c-1)$ dan ekor kanan penuh. (4) Mengklaim sebab-akibat dari penolakan $H_0$, atau membaca arah/kekuatan hubungan dari besarnya $\chi^2$.
 - **Tag posisi bab: Fokus Utama UAS.**
 
 <CekPaham

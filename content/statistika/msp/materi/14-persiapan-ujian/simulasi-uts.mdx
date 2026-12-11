@@ -31,7 +31,7 @@ Simulasi ini menganggap kamu sudah mempelajari Bab 1–6. Dua subbab penutup cak
 
 Kalau salah satu dari keduanya masih terasa asing, selesaikan dulu sebelum simulasi. Untuk peta rumus satu halaman, buka [Cheat Sheet Rumus Final](cheat-sheet-rumus-final) sebelum mulai. Setelah itu tutup cheat sheet saat mengerjakan, seperti ujian sesungguhnya.
 
-Siap mencoba? Buka [lembar soal simulasi UTS](#lembar-soal-paket-a).
+**Mulai dari sini.** Siap mencoba? Buka [lembar soal simulasi UTS](#lembar-soal-paket-a).
 
 ## Gambaran dan intuisi
 
@@ -70,6 +70,27 @@ Lima rumus di atas menanggung sebagian besar soal hitungan simulasi ini. Soal la
 Peta lengkapnya ada pada [Cheat Sheet Rumus Final](cheat-sheet-rumus-final).
 
 </Rumus>
+
+### Tabel keputusan: sebaran mana yang dipakai?
+
+**Tiga pertanyaan penyaring.** Sebelum menyentuh rumus, jawab tiga hal berikut dari bunyi soal.
+
+1. Yang dihitung itu **cacahan kejadian**, atau **ukuran/waktu tunggu kontinu**?
+2. Banyak percobaannya tetap dan diketahui di muka, atau tidak?
+3. Bila ada pengambilan dari populasi, pengambilannya dengan atau tanpa pengembalian?
+
+| Sebaran | Kata kunci pada soal | Syarat yang wajib dicek | Rumus kunci | Jebakan khasnya |
+|---|---|---|---|---|
+| **Binomial** | "$n$ percobaan", "$n$ unit diperiksa", tiap percobaan sukses/gagal, peluang sukses $p$ sama | $n$ tetap dan diketahui di muka; dua hasil saja; percobaan saling bebas; $p$ (parameter populasi) konstan | $P(X=x)=\binom{n}{x}p^x(1-p)^{n-x}$; $E(X)=np$; $\sigma^2=np(1-p)$ | Lupa koefisien $\binom{n}{x}$, atau tetap dipakai padahal pengambilan tanpa pengembalian membuat $p$ berubah |
+| **Poisson** | "banyaknya panggilan/kedatangan/cacat **per** jam, per halaman, per selang", laju rata-rata $\lambda$ | Yang dihitung cacahan dalam selang waktu/ruang; laju rata-rata konstan; kejadian saling bebas; tidak ada $n$ tetap sebagai batas atas | $P(X=x)=\dfrac{e^{-\lambda}\lambda^x}{x!}$; $E(X)=\sigma^2=\lambda$ untuk selang itu | $\lambda$ tidak diskalakan saat selangnya berubah; $E(X)=\sigma^2$ dibaca sebagai $\sigma=\lambda$ |
+| **Hipergeometrik** | "diambil $n$ dari $N$ **tanpa pengembalian**", "$A$ di antaranya cacat" | Populasi terbatas $N$ dengan $A$ sukses di dalamnya; $n$ diambil tanpa pengembalian, jadi peluang sukses berubah tiap pengambilan | $P(X=x)=\dfrac{\binom{A}{x}\binom{N-A}{n-x}}{\binom{N}{n}}$; $E(X)=nA/N$; $\sigma^2=np(1-p)\dfrac{N-n}{N-1}$ dengan $p=A/N$ | Ragam ditulis $np(1-p)$ saja tanpa faktor koreksi populasi terbatas $\dfrac{N-n}{N-1}$ |
+| **Normal** | Skor, tinggi, berat, umur lampu dengan rataan $\mu$ dan simpangan baku $\sigma$; "persentil", "$5\%$ teratas" | Variabel kontinu yang dinyatakan/dimodelkan normal; $\mu$ dan $\sigma$ adalah parameter populasi, bukan $\bar{x}$ dan $S$ sampel | $Z=\dfrac{X-\mu}{\sigma}$; inversnya $X=\mu+z\sigma$; tabel memberi luas kiri $\Phi(z)$ | $\Phi(z)$ langsung dijadikan jawaban untuk ekor kanan, dan tanda $z$ tertukar pada invers normal |
+| **Seragam kontinu** | "tersebar merata/seragam pada $[a,b]$", waktu tunggu yang sama mungkin di seluruh selang | Densitas konstan pada $[a,b]$ dan nol di luarnya; selang yang ditanya dipotong dulu ke bagian yang berada di dalam $[a,b]$ | $f(x)=\dfrac{1}{b-a}$; $P(c<X<d)=\dfrac{d-c}{b-a}$ untuk $[c,d]$ di dalam $[a,b]$; $E(X)=\dfrac{a+b}{2}$; $\sigma^2=\dfrac{(b-a)^2}{12}$ | Densitas $1/(b-a)$ dijawab sebagai peluang, padahal peluang adalah luas: lebar selang dikali densitas |
+| **Eksponensial** | "**waktu tunggu** sampai kejadian berikutnya", "waktu antar-kedatangan", laju $\lambda$ per satuan waktu | Yang diukur waktu (kontinu), bukan cacahan; $\lambda$ adalah laju per satuan waktu yang sama dengan satuan $x$; tanpa ingatan | $P(X>x)=e^{-\lambda x}$; $P(X<x)=1-e^{-\lambda x}$; $E(X)=1/\lambda$; $\sigma^2=1/\lambda^2$ | Tertukar dengan Poisson (cacahan per selang), atau $\lambda$ dibaca sebagai rataan padahal rataannya $1/\lambda$ |
+
+**Pasangan yang paling sering tertukar.** Poisson dan eksponensial lahir dari proses yang sama tetapi menanyakan hal berbeda: Poisson menghitung *berapa kejadian* dalam satu selang, eksponensial mengukur *berapa lama* menunggu kejadian berikutnya. Binomial dan hipergeometrik sama-sama menghitung sukses dari $n$ pengambilan, dan yang memisahkan keduanya hanya satu kata pada soal, yaitu ada atau tidaknya pengembalian.
+
+**Notasi pada tabel ini.** Semua huruf di atas adalah parameter populasi atau parameter model ($p$, $\lambda$, $N$, $A$, $\mu$, $\sigma$), bukan penduga dari sampel. Penduga sampel tetap ditulis $\bar{x}$ dan $S$, seperti pada koefisien variasi di Paket A.
 
 ## Prosedur langkah demi langkah
 
@@ -796,6 +817,26 @@ Menjawab 0,9332 berarti menjawab luas kiri, jebakan klasik nomor 2 pada cheat sh
 </Benar>
 
 </KesalahanUmum>
+
+### Tabel jebakan klasik UTS
+
+**Cara memakainya.** Baca kolom pertama seperti daftar periksa sebelum simulasi, lalu tutup tabel ini saat mengerjakan. Sesudah menilai jawabanmu, tandai baris mana yang benar-benar menjeratmu, karena baris itulah bahan pengulanganmu.
+
+| Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
+|---|---|---|
+| Median $n$ genap diambil dari satu nilai tengah saja | Untuk $n$ genap tidak ada satu nilai tengah; median adalah rataan dua nilai tengah sesudah data diurutkan | Urutkan dulu, tandai posisi $n/2$ dan $n/2+1$, lalu ratakan keduanya |
+| Pagar pencilan dihitung $Q_3+1{,}5\times Q_3$ | Yang dikalikan $1{,}5$ adalah rentang antarkuartil $IQR=Q_3-Q_1$, bukan kuartilnya | Tulis $IQR$ sebagai baris tersendiri sebelum menghitung pagar bawah dan pagar atas |
+| Simpangan baku dibandingkan langsung antar data berskala berbeda | $S$ masih bersatuan dan mengikuti besar rataannya, jadi perbandingan mentahnya menyesatkan | Pakai koefisien variasi $CV=(S/\bar{x})\times 100\%$ yang tidak bersatuan, dan jaga $\bar{x}$ serta $S$ tetap sebagai ukuran sampel |
+| $P(A \text{ atau } B)$ dijumlahkan tanpa mengurangkan irisan | Irisan $P(A\cap B)$ terhitung dua kali pada $P(A)+P(B)$ | Kurangkan irisannya sekali, kecuali soal menyatakan keduanya saling lepas |
+| Bayes dijawab dengan peluang bersyarat yang terbalik, misalnya $P(D \mid M_2)$ padahal yang ditanya $P(M_2 \mid D)$ | Tingkat cacat mesin bukan pangsa mesin itu di antara unit cacat; pangsa produksi awal ikut menentukan | Tulis dulu penyebutnya, yaitu peluang cacat total dari semua sumber, baru bagi dengan bagian sumber yang ditanyakan |
+| $E(X)$ dihitung sebagai rataan polos nilai-nilai $x$ | Nilai yang lebih mungkin harus berbobot lebih besar | Kalikan tiap $x$ dengan $P(X=x)$ lebih dulu, dan cek peluangnya berjumlah $1$ |
+| "Paling sedikit" atau "paling banyak" dikerjakan sebagai "tepat" | $P(X=x)$ hanya satu titik, sedangkan frasa itu menuntut jumlah beberapa titik atau komplemennya | Lingkari frasa batasnya, daftar nilai $x$ yang termasuk, lalu pilih sisi yang lebih sedikit sukunya |
+| $\lambda$ Poisson dipakai apa adanya padahal selangnya berubah | $\lambda$ selalu menempel pada selangnya, jadi selang yang lebih panjang berarti rataan cacahan yang lebih besar | Skalakan $\lambda$ ke selang yang ditanyakan sebelum masuk pmf, dan ingat $E(X)=\sigma^2=\lambda$ |
+| Pengambilan tanpa pengembalian dikerjakan dengan binomial | Tiap pengambilan mengubah komposisi populasi, sehingga $p$ tidak konstan dan percobaannya tidak bebas | Begitu membaca "tanpa pengembalian" dari $N$ terbatas, pakai hipergeometrik beserta faktor koreksi $\dfrac{N-n}{N-1}$ pada ragamnya |
+| Luas kiri $\Phi(z)$ dijawab untuk $P(X>x)$ | Tabel normal baku hanya memberi luas di kiri $z$, sedangkan yang ditanya ekor kanannya | Gambar dan arsir dulu: ekor kanan $1-\Phi(z)$, luas antara selisih dua kumulatif, lalu cek kewajaran terhadap $0{,}5$ |
+| Invers normal salah tanda, misalnya batas $5\%$ terbawah memakai $z$ positif | $z$ positif menempatkan nilai di atas $\mu$, padahal persentil kecil berada di ekor kiri | Tentukan ekornya dari gambar sebelum membaca tabel terbalik, lalu hitung $X=\mu+z\sigma$ dan cek posisinya terhadap $\mu$ |
+| Densitas seragam atau $e^{-\lambda x}$ dijawab untuk pertanyaan yang berlawanan | Pada seragam peluang adalah luas, bukan tinggi densitas; pada eksponensial $e^{-\lambda x}$ adalah ekor kanan $P(X>x)$, bukan $P(X<x)$ | Tulis peristiwa yang ditanya secara eksplisit, lalu pakai lebar selang dikali $1/(b-a)$ atau komplemen $1-e^{-\lambda x}$ sesuai arahnya |
+| $r=0$ dibaca sebagai "tidak ada hubungan", dan QQ-plot dinilai dari tengahnya saja | Korelasi Pearson hanya membaca kecenderungan linear, sedangkan kemencengan justru terbaca pada ujung-ujung QQ-plot | Sertakan diagram pencar sebelum menyimpulkan, dan pada QQ-plot periksa lengkungan di kedua ujung terhadap garis lurus |
 
 ## Ringkasan
 

@@ -40,6 +40,8 @@ Residual $e_i = Y_i - \hat{y}_i$ yang sebelumnya hanya dicek berjumlah nol, di s
 
 Di UAS, topik ini muncul dalam bentuk soal cerita seperti memecah variasi total menjadi $SST = SSR + SSE$, menghitung koefisien determinasi $R^2$ serta korelasi $r$ dari tabel ANOVA atau output Excel, dan menilai seberapa meleset prediksi lewat galat baku estimasi $S_e$. Kata kunci yang harus langsung kamu lingkari adalah **"berapa persen variasi dijelaskan"**, **"koefisien determinasi / $R^2$"**, **"korelasi $r$ / Multiple R"**, dan **"galat baku estimasi / Standard Error"**.
 
+### Dari garis tebakan ke pertanyaan "seberapa boleh dipercaya?"
+
 Pada subbab sebelumnya, agen real estat mendapat garis $\hat{y} = 98{,}2483 + 0{,}10977x$ dan prediksi 317,7838 ribu dolar untuk luas 2.000 *square feet*. Pertanyaan kritisnya sekarang: seberapa jauh garis tebakan ini boleh dipercaya?
 
 Harga kesepuluh rumah menyebar dari 199 sampai 405 ribu dolar, bahkan dua rumah berluas sama 1.700 *square feet* harganya 279 dan 255 ribu dolar. Halaman ini memberi dua penggaris kecocokan: $r^2$ (skala persen variasi yang dijelaskan) dan $S_e$ (skala jarak meleset khas dalam ribuan dolar).
@@ -48,9 +50,17 @@ Harga kesepuluh rumah menyebar dari 199 sampai 405 ribu dolar, bahkan dua rumah 
 
 Bayangkan variasi harga rumah sebagai satu piza utuh (**$SST$**). Garis regresi memotong piza itu menjadi dua bagian: potongan yang berhasil dijelaskan oleh luas rumah (**$SSR$**) dan potongan sisa tebakan yang masih meleset (**$SSE$**).
 
-**$r^2$** adalah ukuran persen potongan pertama: $r^2 = 0{,}58$ berarti 58% variasi harga ikut gerak bersama luas, sedangkan 42% sisanya datang dari faktor lain. Sementara itu, **$S_e$** adalah rata-rata jarak melesetnya tebakanmu dalam satuan asli uang (ribuan dolar), bukan persen.
+**$r^2$** adalah ukuran persen potongan pertama: $r^2 = 0{,}58$ berarti 58% variasi harga ikut gerak bersama luas, sedangkan 42% sisanya datang dari faktor lain. Sementara itu, **$S_e$** adalah jarak meleset yang khas dalam satuan asli uang (ribuan dolar), bukan persen — tepatnya akar kuadrat tengah residual, bukan rataan $\lvert e_i\rvert$ (pada data rumah rataan $\lvert e_i\rvert = 31{,}0381$, sedangkan $S_e = 41{,}3303$, karena penguadratan memberi bobot lebih besar pada meleset yang besar).
 
 </BahasaGampang>
+
+### Mengapa penguraian $SST = SSR + SSE$ sah — dan kapan penguraian itu gagal
+
+**Titik berangkatnya adalah tebakan paling malas.** Tanpa memakai $X$ sama sekali, tebakan terbaik untuk semua rumah adalah $\bar{y}$, dan $SST$ adalah total kuadrat meleset tebakan malas itu. Garis regresi lalu dinilai dari seberapa banyak meleset tersebut berhasil dipangkas: pangkasan itu $SSR$, sisanya $SSE$.
+
+> **Syarat yang sering dilupakan:** identitas $SST = SSR + SSE$ dan batas $0 \le r^2 \le 1$ berlaku untuk garis **OLS berintercept** yang diduga dari data yang sama. Suku silang $2\sum (\hat{y}_i - \bar{y})e_i$ lenyap karena persamaan normal OLS memaksa $\sum e_i = 0$ dan $\sum x_i e_i = 0$; untuk garis sembarang, garis tanpa intercept, atau garis yang diuji pada data lain, suku silang itu umumnya tidak nol dan "$r^2$" hitungan $1 - SSE/SST$ bahkan bisa negatif.
+
+**Korelasi bukan kausalitas — sejak sebelum rumus.** Nilai $r^2$ hanya mencatat bahwa $X$ dan $Y$ bergerak bersama pada sampel ini. Rumah yang lebih luas cenderung berada di kawasan yang lebih mahal, jadi sebagian dari 58,08% itu bisa saja "dititipkan" oleh lokasi, kualitas bangunan, dan usia rumah; tidak ada angka pada halaman ini yang memisahkan titipan tersebut.
 
 <AlurVisual
   judul="Alur Cepat Menilai Kecocokan Garis Regresi"
@@ -153,6 +163,24 @@ $$S_e = \sqrt{\frac{SSE}{n-2}} = \sqrt{\frac{\sum_{i=1}^{n} (Y_i - \hat{y}_i)^2}
 | Menilai besar kecilnya $S_e$ | Bandingkan $S_e$ dengan rataan $\bar{y}$ dan rentang $Y$ | Jangan menilai $S_e$ tanpa satuan $Y$ atau tanpa skala sampel |
 
 </TabelGeser>
+
+### Kerangka Tabel ANOVA Regresi: Sumber, db, JK, KT, F
+
+Ketiga jumlah kuadrat di atas adalah isi blok ANOVA pada output Excel, hanya disusun sebagai tabel. Derajat bebasnya ikut terurai dengan pola yang sama, dan kuadrat tengah (KT, *mean square*) adalah JK dibagi db barisnya:
+
+<TabelGeser judul="Kerangka tabel ANOVA regresi sederhana dengan angka data rumah">
+
+| Sumber | db | JK | KT | $F$ | Angka data rumah ($n = 10$) |
+| --- | --- | --- | --- | --- | --- |
+| Regresi | $1$ | $SSR = \sum (\hat{y}_i - \bar{y})^2$ | $MSR = SSR/1$ | $F = MSR/MSE$ | $SSR = 18.934{,}9348$; $MSR = 18.934{,}9348$; $F = 11{,}0848$ |
+| Residual (galat) | $n - 2$ | $SSE = \sum e_i^2$ | $MSE = SSE/(n-2) = S_e^2$ | — | $SSE = 13.665{,}5652$; $MSE = 1.708{,}1957$; $S_e = 41{,}3303$ |
+| Total | $n - 1$ | $SST = \sum (Y_i - \bar{y})^2$ | (dikosongkan Excel) | — | $SST = 32.600{,}5000$ |
+
+</TabelGeser>
+
+**Cara membaca kerangkanya di ujian.** Cek dua penjumlahan lebih dulu: JK harus memenuhi $18.934{,}9348 + 13.665{,}5652 = 32.600{,}5000$ dan db harus memenuhi $1 + 8 = 9$; sel kosong mana pun pada soal "lengkapi tabel ANOVA" hampir selalu terisi dari salah satu penjumlahan ini atau dari $KT = JK/db$.
+
+**Di mana $F$ akan dipakai.** Nilai $F = 18.934{,}9348/1.708{,}1957 = 11{,}0848$ membandingkan variasi yang dijelaskan per db melawan variasi sisa per db, dan pada subbab 13.4 nilai ini menguji $H_0: \beta_1 = 0$ (pada regresi sederhana, $F$ sama dengan kuadrat statistik $t$ slope). Di halaman ini cukup kenali asal angkanya; keputusan ujinya belum dibahas.
 
 <KapanDipakai judul="Kapan ukuran kecocokan dipakai, dan kapan bukan">
 
@@ -395,6 +423,22 @@ Namun, garis ini tidak boleh dijual sebagai harga pasti satu rumah tunggal karen
 </Benar>
 
 </KesalahanUmum>
+
+### Tabel Jebakan Klasik Variasi dan Determinasi
+
+<TabelGeser judul="Jebakan klasik r kuadrat, derajat bebas, dan ekstrapolasi">
+
+| Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
+| --- | --- | --- |
+| Menukar $r^2$ dengan $r$, atau mengambil tanda $r$ dari *Multiple R* | $r^2$ pecahan variasi tanpa tanda; *Multiple R* Excel selalu $\lvert r\rvert$ sehingga tanda minus hilang | Tulis $r = \mathrm{tanda}(b_1)\sqrt{r^2}$ dan sebutkan satuan tafsirnya: persen variasi untuk $r^2$, arah dan keeratan linear untuk $r$ |
+| "$r^2$ tinggi, jadi $X$ menyebabkan $Y$ dan modelnya benar" | $r^2$ tidak melihat bentuk hubungan maupun perancu; lengkungan rapi dan titipan variabel ketiga tetap memberi $r^2$ besar | Batasi kalimat pada "sebesar $100r^2\%$ variasi $Y$ sejalan dengan $X$", lalu arahkan cek bentuk ke plot residual |
+| db residual ditulis $n$ atau $n - 1$ | Dua parameter ($b_0$, $b_1$) diduga dari data yang sama, jadi residual hanya menyisakan $n - 2$ gerak bebas | Ingat pola tabel ANOVA $1 + (n-2) = n-1$ sebelum menghitung $S_e$ atau $MSE$ |
+| Memakai garis jauh di luar rentang $X$ teramati (ekstrapolasi) | $r^2$ dan $S_e$ hanya diukur di dalam rentang data (rumah: 1.100–2.450 *square feet*); di luar rentang itu bentuk linear belum pernah diuji | Sebutkan rentang $X$ teramati pada kesimpulan dan tandai dugaan di luarnya sebagai ekstrapolasi yang tidak terjamin |
+| Menyamakan residual $e_i$ dengan galat populasi $\varepsilon_i$ | $e_i$ terhitung dari garis dugaan dan berjumlah nol karena konstruksi OLS; $\varepsilon_i$ menempel pada garis populasi yang tidak diketahui | Tulis "residual menunjukkan …", jangan "galat terbukti …" |
+| Membandingkan $r^2$ antar-dataset atau sesudah rentang $X$ dilebarkan | $r^2$ ikut membesar bila $X$ disebar lebih lebar walaupun $S_e$ tidak berubah, jadi bukan ukuran ketepatan yang mutlak | Sandingkan selalu dengan $S_e$ bersatuan $Y$ dan bandingkan hanya pada $Y$ serta rentang $X$ yang sama |
+| Satu titik jauh dibiarkan menggelembungkan $r^2$ tanpa disebut | Titik ber-$X$ ekstrem dapat menyumbang porsi besar $SSR$ sendirian, sehingga kecocokan tampak milik seluruh data | Periksa plot dan titik berpengaruh di subbab 13.3; laporkan kepekaan hasil, jangan membuang titik diam-diam |
+
+</TabelGeser>
 
 ## Ringkasan
 
