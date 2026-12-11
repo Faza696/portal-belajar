@@ -16,59 +16,75 @@ estimasi_menit: 45
 
 <TujuanBelajar>
 
-- Menghitung kovarians sampel $\text{cov}(X, Y)$ dan mengartikan tandanya.
-- Menghitung koefisien korelasi $r$, lalu menafsirkan kekuatan hubungan linearnya.
+- Menghitung kovarians sampel $\text{cov}(X, Y)$ dan menjelaskan arti tandanya.
+- Menghitung koefisien korelasi $r$ dan menafsirkan kekuatan hubungan linearnya.
 - Membaca diagram pencar dan menghubungkan arah serta kekompakan awan titik dengan $r$.
-- Menjalankan fitur Correlation di Excel dan menafsirkan keluarannya.
+- Menjalankan fitur Correlation di Excel dan membaca keluarannya dengan benar.
 - Menyebutkan jebakan ukuran deskriptif dan etika penyajian ringkasan data.
 
 </TujuanBelajar>
 
 ## Prasyarat
 
-Pelajari [Eksplorasi grafis dan pencilan](../03-ukuran-deskriptif/eksplorasi-grafis-dan-pencilan) terlebih dahulu; kamu perlu mean $\bar{X}$, ragam sampel $S^2 = \frac{\sum (X_i - \bar{X})^2}{n-1}$, simpangan baku $S$, dan diagram pencar. Kovarians dan korelasi hanya terdefinisi untuk data **berpasangan**: setiap $X$ punya pasangan $Y$ dari pengamatan yang sama.
+Pelajari [Eksplorasi grafis dan pencilan](../03-ukuran-deskriptif/eksplorasi-grafis-dan-pencilan) terlebih dahulu. Dari sana kamu perlu mean $\bar{X}$, ragam sampel $S^2 = \frac{\sum (X_i - \bar{X})^2}{n-1}$, simpangan baku $S$, dan diagram pencar.
+
+Satu syarat baru muncul di subbab ini. Kovarians dan korelasi hanya masuk akal untuk data **berpasangan**, artinya setiap nilai $X$ punya pasangan $Y$ dari pengamatan yang sama. Contohnya, suhu siang ini berpasangan dengan jumlah gelas es teh yang terjual siang ini juga, bukan dengan penjualan minggu lalu. Kalau pasangannya diacak, hubungan yang sedang kamu ukur ikut hilang.
 
 ## Gambaran dan intuisi
 
-Lima siswa belajar 2, 4, 6, 8, dan 10 jam, lalu memperoleh nilai 55, 65, 70, 85, dan 90. Tanpa menghitung, polanya terbaca: makin lama belajar, makin tinggi nilai, jadi keduanya **bergerak searah**. Sebaliknya, harga naik dari 10 ribu ke 50 ribu rupiah sementara unit terjual turun dari 90 ke 25 berarti keduanya **bergerak berlawanan arah**.
+Bayangkan lima teman sekelasmu menjelang kuis. Mereka belajar 2, 4, 6, 8, dan 10 jam, lalu memperoleh nilai 55, 65, 70, 85, dan 90. Belum perlu rumus untuk membaca polanya. Teman yang belajar lebih lama cenderung bernilai lebih tinggi, jadi jam belajar dan nilai **bergerak searah**.
 
-**Intuisi 10 detik:** kovarians mencatat arah gerak bersama dua variabel, sedangkan korelasi adalah versi standarnya agar kekompakan gerak itu bisa dibandingkan. Kovarians besar belum tentu berarti hubungan kuat, karena besarnya bergantung pada satuan.
+Pola yang sama terasa di warung es teh dekat kampus. Pada hari yang lebih panas, gelas yang terjual biasanya lebih banyak. Suhu dan penjualan ikut bergerak searah, walaupun tentu ada hari ramai atau sepi karena alasan lain.
+
+Arah sebaliknya juga sering kamu temui. Harga sebuah barang naik dari 10 ribu ke 50 ribu rupiah, sementara unit yang terjual turun dari 90 ke 25. Harga dan penjualan **bergerak berlawanan arah**.
+
+Dari cerita-cerita itu muncul dua pertanyaan yang berbeda. Pertanyaan pertama soal arah, yaitu apakah kedua variabel cenderung naik bersama atau justru saling berlawanan. Pertanyaan kedua soal kekompakan, yaitu seberapa rapat pola gerak bersama itu mengikuti garis lurus. Kovarians menjawab pertanyaan arah, sedangkan korelasi menjawab pertanyaan kekompakan dalam skala yang sudah distandarkan.
 
 <BahasaGampang judul="Kovarians itu arah jalan berdua, korelasi itu kekompakannya">
 
-Bayangkan dua teman berjalan berdua: sama-sama maju berarti searah, satu maju dan satu mundur berarti berlawanan, dan kovarians merangkum pola itu dari semua pengamatan, sehingga kebanyakan searah menghasilkan nilai positif dan kebanyakan berlawanan menghasilkan nilai negatif. Korelasi membagi kovarians dengan penggaris penyebaran masing-masing variabel, $S_X$ dan $S_Y$. Hasilnya selalu berada pada skala $-1$ sampai $1$, tidak bersatuan, dan bisa dibandingkan antar-pasangan variabel.
+Bayangkan dua teman berjalan berdua. Kalau keduanya sama-sama maju, mereka searah. Kalau satu maju dan satu mundur, mereka berlawanan. Kovarians merangkum pola itu dari semua pengamatan, jadi kebanyakan pasangan yang searah menghasilkan nilai positif dan kebanyakan yang berlawanan menghasilkan nilai negatif.
+
+Korelasi melangkah satu tahap lebih jauh. Kovarians dibagi dengan simpangan baku masing-masing variabel, yaitu $S_X$ dan $S_Y$. Hasilnya selalu berada pada skala $-1$ sampai $1$ dan tidak bersatuan, sehingga kekompakan hubungan bisa dibandingkan antar-pasangan variabel.
 
 </BahasaGampang>
 
 ## Definisi formal
 
-### Pilar 1 · Kovarians: rata-rata hasil kali simpangan
+### Kovarians mengukur gerak bersama dari simpangan terhadap mean
+
+Cara paling jujur menilai satu pengamatan adalah membandingkannya dengan rata-ratanya. Siswa yang belajar 10 jam berada di atas mean jam belajar, sedangkan siswa yang belajar 2 jam berada di bawahnya. Hal yang sama berlaku untuk nilainya. Kovarians mengalikan kedua simpangan itu untuk setiap pengamatan, lalu merata-ratakannya. Hasil kali positif muncul bila kedua simpangan searah, misalnya sama-sama di atas mean. Hasil kali negatif muncul bila arahnya berlawanan. Setelah semua pengamatan dijumlahkan, yang tersisa adalah kecenderungan bersihnya.
 
 <Definisi judul="Kovarians sampel (hlm. 56)">
 
-**Kovarians sampel** mengukur kekuatan hubungan linear antara dua variabel numerik $X$ dan $Y$ yang terukur berpasangan pada $n$ pengamatan:
+**Kovarians sampel** mengukur hubungan linear antara dua variabel numerik $X$ dan $Y$ yang terukur berpasangan pada $n$ pengamatan:
 
 $$
 \text{cov}(X, Y) = \frac{\sum_{i=1}^{n} (X_i - \bar{X})(Y_i - \bar{Y})}{n - 1}
 $$
 
-Kovarians hanya mengukur kekuatan hubungan, bukan sebab-akibat. *No causal effect is implied*: kovarians positif tidak membuktikan $X$ menyebabkan $Y$.
+Kovarians hanya mengukur gerak bersama pada data yang teramati, bukan sebab-akibat. *No causal effect is implied*, artinya kovarians positif tidak membuktikan bahwa $X$ menyebabkan $Y$.
 
 </Definisi>
 
-### Pilar 2 · Tanda kovarians: arah gerak bersama
+### Tanda kovarians menunjukkan arah, tetapi besarnya belum menunjukkan kekuatan
+
+Tanda kovarians mudah dibaca karena tanda itu langsung mengikuti arah gerak bersama. Besarnya tidak semudah itu. Kovarians jam belajar dan nilai bersatuan jam kali poin, sedangkan kovarians harga dan penjualan bersatuan ribu rupiah kali unit. Dua angka dengan satuan berbeda tidak bisa dibandingkan begitu saja untuk memutuskan hubungan mana yang lebih kuat.
+
+Satuan bahkan bisa mengubah besar kovarians tanpa mengubah hubungannya sama sekali. Kalau jam belajar ditulis ulang dalam menit, kovariansnya menjadi 60 kali lipat. Datanya sama persis dan polanya sama persis, hanya label satuannya yang berubah. Karena itu besar kovarians tidak pernah boleh dipakai sendirian sebagai ukuran kekuatan hubungan.
 
 <Definisi judul="Tanda kovarians (hlm. 57)">
 
-- $\text{cov}(X, Y) > 0$: $X$ dan $Y$ cenderung **searah**; $X$ besar berpasangan dengan $Y$ besar.
-- $\text{cov}(X, Y) < 0$: $X$ dan $Y$ cenderung **berlawanan arah**; $X$ besar berpasangan dengan $Y$ kecil.
-- $\text{cov}(X, Y) = 0$: tidak ada kecenderungan **linear** antara $X$ dan $Y$.
+- $\text{cov}(X, Y) > 0$ berarti $X$ dan $Y$ cenderung **searah**. Nilai $X$ yang besar berpasangan dengan nilai $Y$ yang besar.
+- $\text{cov}(X, Y) < 0$ berarti $X$ dan $Y$ cenderung **berlawanan arah**. Nilai $X$ yang besar berpasangan dengan nilai $Y$ yang kecil.
+- $\text{cov}(X, Y) = 0$ berarti tidak ada kecenderungan **linear** antara $X$ dan $Y$.
 
-Kovarians nol **tidak** berarti independen. Independen mengakibatkan $\text{Cov}(X, Y) = 0$, tetapi kebalikannya salah: pola U simetris berkovarians tepat 0 padahal $Y$ ditentukan oleh $X$ lewat lengkungan.
+Kovarians nol **tidak** berarti kedua variabel independen. Variabel yang independen memang berkovarians nol, tetapi kebalikannya salah. Pola berbentuk U yang simetris berkovarians tepat 0, padahal $Y$ jelas ditentukan oleh $X$ lewat lengkungannya.
 
 </Definisi>
 
-### Pilar 3 · Korelasi: kovarians yang distandarkan
+### Korelasi menstandarkan kovarians agar kekuatan hubungan bisa dibandingkan
+
+Masalah satuan tadi hilang kalau kovarians dibagi dengan penyebaran kedua variabelnya. Pembilangnya bersatuan hasil kali satuan $X$ dan $Y$. Penyebutnya, yaitu $S_X S_Y$, bersatuan persis sama. Keduanya saling meniadakan, sehingga hasil baginya tidak bersatuan. Pembagian ini juga menormalkan kovarians ke rentang $-1$ sampai $1$. Nilai $1$ dan $-1$ adalah batas maksimumnya, dan batas itu hanya tercapai bila semua titik tepat segaris. Hasil normalisasi inilah yang disebut koefisien korelasi $r$.
 
 <Definisi judul="Koefisien korelasi sampel (hlm. 58–59)">
 
@@ -81,68 +97,87 @@ r &= \frac{\text{cov}(X, Y)}{S_X \, S_Y} \\
 \end{aligned}
 $$
 
-- **Tidak bersatuan** dan selalu berada di antara **$-1$ dan $1$**.
-- Makin dekat ke $1$, makin kuat hubungan linear positif; makin dekat ke $-1$, makin kuat hubungan linear negatif; makin dekat ke $0$, makin lemah hubungan linearnya.
-- $r = 1$ atau $r = -1$ hanya bila semua titik tepat segaris. Bila $S_X = 0$ atau $S_Y = 0$, $r$ **tidak terdefinisi**, bukan nol. Penggantian satuan linear positif tidak mengubah $r$, sedangkan membalik tanda satu variabel membalik tanda $r$.
+- Korelasi **tidak bersatuan** dan selalu berada di antara **$-1$ dan $1$**.
+- Makin dekat ke $1$, makin kuat hubungan linear positifnya. Makin dekat ke $-1$, makin kuat hubungan linear negatifnya. Makin dekat ke $0$, makin lemah hubungan linearnya.
+- Nilai $r = 1$ atau $r = -1$ hanya muncul bila semua titik tepat segaris. Bila $S_X = 0$ atau $S_Y = 0$, nilai $r$ **tidak terdefinisi**, bukan nol. Mengganti satuan dengan pengali positif tidak mengubah $r$, sedangkan membalik tanda satu variabel membalik tanda $r$.
 
 </Definisi>
 
-### Pilar 4 · Jebakan dan etika ukuran deskriptif (hlm. 64–65)
+Lalu kapan memakai kovarians dan kapan memakai korelasi? Pakai kovarians bila besar gerak bersama dalam satuan asli memang dibutuhkan, misalnya pada ragam jumlah $\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y) + 2\,\text{Cov}(X, Y)$. Pakai korelasi untuk menilai dan membandingkan kekuatan hubungan linear, apalagi bila satuannya berbeda-beda. Perhatikan juga penulisannya. Simbol $\text{cov}$ dipakai untuk sampel dengan pembagi $n - 1$, sedangkan $\text{Cov}$ dipakai untuk populasi dengan pembagi $N$.
 
-<Definisi judul="Jebakan dan etika penyajian ringkasan (hlm. 64–65)">
+### Korelasi hanya membaca pola lurus, bukan lengkungan
 
-- **Analisis data bersifat objektif**, tetapi **penafsiran bersifat subjektif**, sehingga penafsiran wajib adil, netral, dan jelas.
-- Laporkan ukuran yang **paling sesuai dengan asumsi datanya** (misalnya median untuk data menceng) dan dokumentasikan hasil **baik dan buruk**, bukan hanya yang menyenangkan.
-- Jangan memakai ringkasan yang tidak tepat untuk **memutarbalikkan fakta**, misalnya melaporkan $r$ tanpa diagram pencar.
+Ada batas penting yang sering dilupakan. Korelasi hanya mengukur seberapa baik titik-titik mengikuti pola **lurus**. Hubungan yang melengkung kuat bisa saja menghasilkan $r$ yang kecil, karena lengkungannya tidak tertangkap oleh ukuran yang hanya mencari garis lurus. Pola U simetris adalah contoh paling ekstrem. Di sana $Y$ sepenuhnya ditentukan oleh $X$, tetapi $r$ tetap 0 karena bagian yang menanjak dan bagian yang menurun saling meniadakan.
 
-</Definisi>
+Sebaliknya, $r$ yang tinggi juga tidak menjamin hubungannya lurus. Hubungan melengkung yang sebagian besar menanjak tetap punya komponen lurus yang besar, sehingga $r$ bisa tinggi walaupun titik-titiknya jelas melengkung. Satu angka $r$ tidak pernah cukup. Diagram pencar selalu harus ikut dilihat agar bentuk hubungannya ketahuan.
 
-Pakai kovarians bila besar gerak bersama dalam satuan asli dibutuhkan, terutama untuk ragam jumlah $\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y) + 2\,\text{Cov}(X, Y)$. Pakai korelasi untuk menilai dan membandingkan kekuatan hubungan linear antar-satuan. Perhatikan $\text{cov}$ untuk sampel (pembagi $n - 1$) melawan $\text{Cov}$ untuk populasi (pembagi $N$).
+### Korelasi bukan bukti sebab-akibat
 
-### Keputusan: apa yang boleh dan tidak boleh disimpulkan dari $r$?
+Ini jebakan yang paling sering menjerat, termasuk di berita dan media sosial. Dua variabel yang bergerak bersama belum tentu saling menyebabkan. Ada tiga penjelasan saingan yang selalu harus dipertimbangkan.
+
+Penjelasan pertama adalah **variabel perancu**, yaitu variabel ketiga yang menggerakkan keduanya. Jam belajar dan nilai sama-sama bisa digerakkan oleh kemampuan dasar atau keseriusan belajar. Penjualan es teh dan suhu sama-sama bisa digerakkan oleh musim, misalnya musim kemarau yang panas sekaligus membuat orang lebih sering keluar rumah.
+
+Penjelasan kedua adalah **arah yang terbalik**. Mungkin bukan $X$ yang menyebabkan $Y$, melainkan $Y$ yang menyebabkan $X$. Nilai yang bagus bisa membuat siswa makin semangat belajar, bukan hanya sebaliknya. Penjualan yang tinggi juga bisa membuat penjual berani menaikkan harga.
+
+Penjelasan ketiga adalah **kebetulan**. Kalau kamu mencoba banyak pasangan variabel, sebagian akan tampak berhubungan kuat hanya karena kebetulan. Semakin banyak pasangan yang dicoba, semakin besar peluang menemukan satu pasangan yang tampak meyakinkan padahal tidak berarti apa-apa.
+
+Korelasi merangkum pola pada data yang teramati. Kausalitas adalah klaim yang jauh lebih berat, yaitu klaim tentang apa yang terjadi bila kamu benar-benar mengintervensi $X$. Klaim seperti itu butuh rancangan penelitian seperti eksperimen atau pengendalian perancu, bukan sekadar nilai $r$ yang besar. Tabel berikut merangkum kesimpulan mana yang boleh ditulis dan mana yang tidak.
 
 | Temuan | Kesimpulan yang sah | Kesimpulan yang **tidak** sah |
 | --- | --- | --- |
-| $r$ dekat $1$ | $X$ besar cenderung berpasangan dengan $Y$ besar; pola lurusnya kompak | $X$ menyebabkan $Y$ naik |
+| $r$ dekat $1$ | $X$ besar cenderung berpasangan dengan $Y$ besar, dan pola lurusnya kompak | $X$ menyebabkan $Y$ naik |
 | $r$ dekat $-1$ | $X$ besar cenderung berpasangan dengan $Y$ kecil | Menaikkan $X$ pasti menurunkan $Y$ |
 | $r$ dekat $0$ | Tidak ada kecenderungan **linear** yang terlihat | $X$ dan $Y$ independen atau tidak berhubungan sama sekali |
 | $\text{cov}(X, Y)$ besar | Gerak bersama dalam satuan asli besar | Hubungannya lebih kuat daripada pasangan lain yang kovariansnya kecil |
-| $r$ tinggi $\mid$ pencar melengkung atau berpencilan | Hanya komponen lurusnya yang besar | Hubungannya lurus dan bebas pencilan |
+| $r$ tinggi tetapi pencar melengkung atau berpencilan | Hanya komponen lurusnya yang besar | Hubungannya lurus dan bebas pencilan |
 
-Korelasi merangkum pola pada data teramati, sedangkan kausalitas adalah klaim tentang hasil **mengintervensi** $X$. Klaim kausal butuh rancangan seperti eksperimen atau pengendalian perancu, bukan sekadar $r$ besar. Variabel ketiga, misalnya kemampuan dasar atau musim, selalu menjadi penjelasan saingan.
+### Etika melaporkan ringkasan data
+
+Angka yang benar pun bisa menyesatkan kalau dilaporkan dengan cara yang tidak jujur. Memotong sumbu grafik adalah contoh klasiknya. Pada grafik batang, sumbu yang dimulai bukan dari nol membuat perbedaan kecil tampak sangat besar. Pembaca melihat batang yang jauh lebih tinggi, padahal selisih aslinya tipis.
+
+**Cherry-picking** adalah contoh berikutnya. Analis mencoba banyak pasangan variabel, lalu hanya melaporkan pasangan yang korelasinya tinggi. Pembaca mengira hubungan kuat itu temuan yang meyakinkan, padahal hubungan itu hasil seleksi dari banyak percobaan. Menyembunyikan pencilan juga sama bermasalahnya. Satu titik jauh bisa menciptakan korelasi yang sebenarnya tidak ada, jadi membuang titik itu diam-diam atau menyembunyikannya dari pembaca mengubah kesimpulan tanpa sepengetahuan pembaca.
+
+<Definisi judul="Jebakan dan etika penyajian ringkasan (hlm. 64–65)">
+
+- **Analisis data bersifat objektif**, tetapi **penafsiran bersifat subjektif**. Karena itu penafsiran wajib adil, netral, dan jelas.
+- Laporkan ukuran yang **paling sesuai dengan asumsi datanya**, misalnya median untuk data yang menceng. Dokumentasikan hasil **baik dan buruk**, bukan hanya yang menyenangkan.
+- Jangan memakai ringkasan yang tidak tepat untuk **memutarbalikkan fakta**, misalnya melaporkan $r$ tanpa diagram pencar.
+
+</Definisi>
 
 ## Rumus
 
 <Rumus latex="\text{cov}(X, Y) = \frac{\sum_{i=1}^{n} (X_i - \bar{X})(Y_i - \bar{Y})}{n - 1}" judul="Kovarians sampel (hlm. 56)">
 
-Bedah suku: $(X_i - \bar{X})$ dan $(Y_i - \bar{Y})$ adalah simpangan tiap pengamatan dari mean masing-masing. Hasil kalinya positif bila kedua simpangan searah dan negatif bila berlawanan, sehingga penjumlahan $\sum$ menyisakan kecenderungan bersihnya. Pembagi $n - 1$ adalah koreksi derajat bebas yang sama dengan ragam sampel; ragam mengkuadratkan simpangan satu variabel, kovarians mengalikan simpangan dua variabel.
+Simbol $(X_i - \bar{X})$ adalah simpangan satu pengamatan $X$ dari mean-nya, dan $(Y_i - \bar{Y})$ adalah simpangan pasangannya dari mean $Y$. Hasil kali keduanya positif bila kedua simpangan searah dan negatif bila berlawanan. Penjumlahan $\sum$ mengumpulkan hasil kali dari semua pengamatan, sehingga yang tersisa adalah kecenderungan bersihnya. Pembagi $n - 1$ adalah koreksi derajat bebas yang sama seperti pada ragam sampel. Bedanya, ragam mengkuadratkan simpangan satu variabel, sedangkan kovarians mengalikan simpangan dua variabel.
 
 </Rumus>
 
 <Rumus latex="r = \frac{\text{cov}(X, Y)}{S_X \, S_Y}" judul="Koefisien korelasi sampel (hlm. 58)">
 
-Bedah suku: pembilang $\text{cov}(X, Y)$ bersatuan hasil kali satuan $X$ dan $Y$. Penyebut $S_X S_Y$ bersatuan persis sama, sehingga $r$ tidak bersatuan dan terpaksa berada di antara $-1$ dan $1$. Tanda $r$ sama dengan tanda kovarians karena $S_X$ dan $S_Y$ tidak pernah negatif.
+Pembilang $\text{cov}(X, Y)$ bersatuan hasil kali satuan $X$ dan $Y$. Penyebut $S_X S_Y$ bersatuan persis sama, sehingga satuannya saling meniadakan dan $r$ menjadi tidak bersatuan. Normalisasi inilah yang memaksa $r$ berada di antara $-1$ dan $1$. Tanda $r$ selalu sama dengan tanda kovarians, karena $S_X$ dan $S_Y$ tidak pernah negatif.
 
 </Rumus>
 
 <Rumus latex="\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y) + 2\,\text{Cov}(X, Y)" judul="Ragam jumlah dua variabel (fondasi portofolio)">
 
-Bedah suku: $\text{Var}(X) + \text{Var}(Y)$ adalah ragam gabungan bila kedua variabel tidak saling memengaruhi. Koreksi $2\,\text{Cov}(X, Y)$ menaikkannya bila kovarians positif dan menurunkannya bila negatif. Inilah dasar diversifikasi: aset yang bergerak berlawanan membuat gabungannya lebih stabil.
+Bagian $\text{Var}(X) + \text{Var}(Y)$ adalah ragam gabungan seandainya kedua variabel tidak saling memengaruhi. Koreksi $2\,\text{Cov}(X, Y)$ menaikkannya bila kovarians positif dan menurunkannya bila negatif. Di sinilah dasar diversifikasi bekerja. Dua aset yang bergerak berlawanan membuat gabungannya lebih stabil daripada masing-masing aset sendirian.
 
 </Rumus>
 
 ## Prosedur langkah demi langkah
 
-1. **Pastikan datanya berpasangan** sebanyak $n$ pasangan, lalu **hitung $\bar{X}$ dan $\bar{Y}$** sebagai acuan simpangan.
-2. **Hitung $X_i - \bar{X}$ dan $Y_i - \bar{Y}$, lalu kalikan**; tanda hasil kali mencatat sejalan atau berlawanan.
-3. **Jumlahkan hasil kali dan bagi dengan $n - 1$** untuk memperoleh $\text{cov}(X, Y)$, lalu baca tandanya menurut hlm. 57.
-4. **Hitung $S_X$ dan $S_Y$, lalu $r = \text{cov}(X, Y) / (S_X S_Y)$**; hanya $r$ yang boleh menilai kekuatan hubungan.
-5. **Gambar diagram pencar** untuk memeriksa kelengkungan dan pencilan yang tidak terlihat dari satu angka.
-6. **Di Excel (hlm. 61–62):** Data Analysis → **Correlation** → masukkan rentang kedua variabel → OK. Fungsi lembar kerja: `CORREL` untuk $r$, `COVARIANCE.S` untuk kovarians sampel, dan `COVARIANCE.P` untuk kovarians populasi.
+1. **Pastikan datanya berpasangan** sebanyak $n$ pasangan. Setelah itu **hitung $\bar{X}$ dan $\bar{Y}$** sebagai acuan simpangan, karena setiap pengamatan dinilai dari jaraknya terhadap mean.
+2. **Hitung $X_i - \bar{X}$ dan $Y_i - \bar{Y}$, lalu kalikan keduanya.** Tanda hasil kali inilah yang mencatat apakah pasangan itu sejalan atau berlawanan.
+3. **Jumlahkan semua hasil kali dan bagi dengan $n - 1$** untuk memperoleh $\text{cov}(X, Y)$. Baca tandanya untuk mengetahui arah gerak bersama menurut hlm. 57.
+4. **Hitung $S_X$ dan $S_Y$, lalu hitung $r = \text{cov}(X, Y) / (S_X S_Y)$.** Hanya $r$ yang boleh dipakai menilai kekuatan hubungan, karena kovarians masih terikat satuan.
+5. **Gambar diagram pencar** sebelum menulis kesimpulan. Kelengkungan dan pencilan tidak terlihat dari satu angka, tetapi langsung ketahuan dari gambar.
+6. **Di Excel (hlm. 61–62),** buka Data Analysis lalu pilih **Correlation**, masukkan rentang kedua variabel, dan klik OK. Fungsi lembar kerjanya adalah `CORREL` untuk $r$, `COVARIANCE.S` untuk kovarians sampel, dan `COVARIANCE.P` untuk kovarians populasi.
 
 ## Contoh soal
 
 <Contoh judul="Contoh 1 (mudah) · Kovarians sampel jam belajar dan nilai kuis" tingkat="mudah" id="ex-msp-03-06-001" hasil="45">
+
 <Langkah judul="Diketahui dan ditanya">
 
 **Diketahui.** Jam belajar ($X$) dan nilai kuis ($Y$) lima siswa: $(2, 55)$, $(4, 65)$, $(6, 70)$, $(8, 85)$, $(10, 90)$.
@@ -150,7 +185,10 @@ Bedah suku: $\text{Var}(X) + \text{Var}(Y)$ adalah ragam gabungan bila kedua var
 **Ditanya.** Kovarians sampel $\text{cov}(X, Y)$ dan arti tandanya.
 
 </Langkah>
+
 <Langkah judul="Jawab · Mean, hasil kali simpangan, lalu bagi n - 1">
+
+Idenya sederhana. Hitung mean kedua variabel, ukur simpangan tiap siswa dari mean itu, lalu kalikan simpangan yang berpasangan.
 
 $$
 \bar{X} = \frac{2 + 4 + 6 + 8 + 10}{5} = \frac{30}{5} = 6, \qquad
@@ -165,18 +203,22 @@ $$
 | 4 | 8 | 85 | $2$ | $12$ | $24$ |
 | 5 | 10 | 90 | $4$ | $17$ | $68$ |
 
-Empat hasil kali positif dan satu nol, karena siswa di bawah mean jam belajar juga di bawah mean nilai, dan sebaliknya.
+Empat hasil kali positif dan satu nol. Siswa yang belajar di bawah mean juga bernilai di bawah mean, dan siswa yang belajar di atas mean juga bernilai di atas mean. Siswa ketiga tepat di mean jam belajar, jadi hasil kalinya nol dan tidak menyumbang apa-apa.
 
 $$
 \text{cov}(X, Y) = \frac{72 + 16 + 0 + 24 + 68}{5 - 1} = \frac{180}{4} = \boxed{45}.
 $$
 
-> **Jawaban akhir (cek tanda positif cocok dengan gerak searah, hlm. 57; besar 45 belum boleh disebut kuat karena bersatuan jam kali poin).** $\text{cov}(X, Y) = \boxed{45}$; siswa yang belajar lebih lama cenderung bernilai lebih tinggi.
+> **Jawaban akhir (cek tanda positif cocok dengan gerak searah, hlm. 57. Besar 45 belum boleh disebut kuat karena bersatuan jam kali poin).** $\text{cov}(X, Y) = \boxed{45}$. Siswa yang belajar lebih lama cenderung bernilai lebih tinggi.
+
+Makna nyatanya, di kelompok kecil ini jam belajar dan nilai memang bergerak searah. Angka 45 sendiri belum memberi tahu seberapa kompak gerak itu, karena besarnya masih bergantung pada satuan jam dan poin.
 
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Contoh 2 (sedang) · Koefisien korelasi dari data yang sama" tingkat="sedang" id="ex-msp-03-06-002" hasil="3.1623, 14.4049, 0.9879">
+
 <Langkah judul="Diketahui dan ditanya">
 
 **Diketahui.** Data Contoh 1, dengan $\bar{X} = 6$, $\bar{Y} = 73$, dan $\text{cov}(X, Y) = 45$.
@@ -184,7 +226,10 @@ $$
 **Ditanya.** $S_X$, $S_Y$, koefisien korelasi $r$, dan tafsirnya.
 
 </Langkah>
+
 <Langkah judul="Jawab · Standarkan kovarians dengan kedua simpangan baku">
+
+Kovarians 45 dari contoh sebelumnya belum bisa dinilai kuat atau lemah. Langkah berikutnya adalah membaginya dengan penyebaran kedua variabel, supaya satuannya hilang dan hasilnya masuk ke skala $-1$ sampai $1$.
 
 Simpangan $X$ adalah $-4, -2, 0, 2, 4$ dengan jumlah kuadrat $16 + 4 + 0 + 4 + 16 = 40$. Simpangan $Y$ adalah $-18, -8, -3, 12, 17$ dengan jumlah kuadrat $324 + 64 + 9 + 144 + 289 = 830$.
 
@@ -197,12 +242,16 @@ $$
 r = \frac{\text{cov}(X, Y)}{S_X \, S_Y} = \frac{45}{3{,}1623 \times 14{,}4049} = \frac{45}{45{,}5522} = \boxed{0{,}9879}.
 $$
 
-> **Jawaban akhir (cek: $r$ di antara $-1$ dan $1$, setanda dengan kovarians, sangat dekat ke $1$; hubungan linear sangat kuat, hlm. 59, tanpa membuktikan sebab-akibat, hlm. 56).** $S_X = \boxed{3{,}1623}$ jam, $S_Y = \boxed{14{,}4049}$ poin, dan $r = \boxed{0{,}9879}$.
+> **Jawaban akhir (cek: $r$ di antara $-1$ dan $1$, setanda dengan kovarians, sangat dekat ke $1$. Hubungan linear sangat kuat, hlm. 59, tanpa membuktikan sebab-akibat, hlm. 56).** $S_X = \boxed{3{,}1623}$ jam, $S_Y = \boxed{14{,}4049}$ poin, dan $r = \boxed{0{,}9879}$.
+
+Makna nyatanya, kelima siswa ini hampir segaris. Siswa yang belajar lebih lama hampir selalu bernilai lebih tinggi dengan pola yang sangat rapat. Itu tetap bukan bukti bahwa menambah jam belajar pasti menaikkan nilai, karena kemampuan dasar bisa ikut menggerakkan keduanya.
 
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Contoh 3 (sedang) · Membaca keluaran Excel dosen: r = 0,733" tingkat="sedang" id="ex-msp-03-06-003" hasil="0.733">
+
 <Langkah judul="Diketahui dan ditanya">
 
 **Diketahui.** Fitur Correlation di Excel untuk nilai tes pertama dan kedua menghasilkan $r = 0{,}733$ beserta diagram pencar bersumbu 70 sampai 100 (hlm. 61–63). Data mentahnya tidak tercetak di sumber.
@@ -210,18 +259,25 @@ $$
 **Ditanya.** Bacaan angka $0{,}733$ dan kesimpulan yang boleh serta tidak boleh ditulis.
 
 </Langkah>
+
 <Langkah judul="Jawab · Baca tanda, jarak ke 1, lalu pisahkan kausalitas">
+
+Baca angkanya dalam tiga langkah. Pertama tandanya, lalu jaraknya ke $1$, dan terakhir pisahkan kesimpulan yang sah dari klaim sebab-akibat.
 
 Tanda $r = \boxed{0{,}733}$ positif, jadi kedua nilai tes bergerak searah. Jaraknya ke $1$ adalah $0{,}267$, jauh lebih dekat ke $1$ daripada ke $0$, sehingga hubungan linearnya **relatif kuat** (hlm. 63). Awan titiknya menanjak ke kanan atas tanpa kelengkungan mencolok.
 
-Kalimat yang sah: "Siswa yang bernilai tinggi pada tes pertama cenderung bernilai tinggi pula pada tes kedua." Kalimat yang tidak sah adalah klaim bahwa nilai tes pertama menyebabkan nilai tes kedua, karena kemampuan dasar atau keseriusan belajar bisa menggerakkan keduanya.
+Kalimat yang sah adalah "Siswa yang bernilai tinggi pada tes pertama cenderung bernilai tinggi pula pada tes kedua." Kalimat yang tidak sah adalah klaim bahwa nilai tes pertama menyebabkan nilai tes kedua. Kemampuan dasar atau keseriusan belajar bisa menggerakkan kedua nilai itu sekaligus.
 
 > **Jawaban akhir.** $r = \boxed{0{,}733}$ berarti hubungan linear positif yang relatif kuat, bukan sebab-akibat.
 
+Makna nyatanya, nilai tes pertama berguna sebagai petunjuk awal untuk menduga nilai tes kedua. Petunjuk itu tidak sama dengan penyebab, jadi menaikkan nilai tes pertama dengan cara apa pun tidak otomatis menaikkan nilai tes kedua.
+
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Contoh 4 (ujian) · Harga melawan unit terjual: kovarians negatif" tingkat="ujian" id="ex-msp-03-06-004" hasil="-400, -0.9981">
+
 <Langkah judul="Diketahui dan ditanya">
 
 **Diketahui.** Harga ($X$, ribu rupiah) dan unit terjual ($Y$) pada lima periode: $(10, 90)$, $(20, 70)$, $(30, 55)$, $(40, 40)$, $(50, 25)$.
@@ -229,7 +285,10 @@ Kalimat yang sah: "Siswa yang bernilai tinggi pada tes pertama cenderung bernila
 **Ditanya:** (a) kovarians sampel; (b) koefisien korelasi; (c) arti bisnis kedua angka itu.
 
 </Langkah>
+
 <Langkah judul="Jawab · Prosedur yang sama, arah datanya berlawanan">
+
+Prosedurnya sama persis dengan Contoh 1 dan 2. Bedanya, kali ini datanya bergerak berlawanan arah, jadi tanda negatif seharusnya muncul sejak hasil kali simpangan.
 
 $$
 \bar{X} = \frac{10 + 20 + 30 + 40 + 50}{5} = \frac{150}{5} = 30, \qquad
@@ -254,12 +313,17 @@ $$
 r = \frac{-400}{15{,}8114 \times 25{,}3476} = \frac{-400}{400{,}78} = \boxed{-0{,}9981}.
 $$
 
-Kovarians negatif berarti harga dan penjualan berlawanan arah (hlm. 57), dan $r$ yang sangat dekat ke $-1$ berarti hubungan linear negatifnya sangat kuat. Ini sinyal awal yang serius untuk keputusan harga, tetapi bukan bukti sebab-akibat karena musim atau promosi pesaing bisa ikut berpengaruh.
+Kovarians negatif berarti harga dan penjualan berlawanan arah (hlm. 57). Nilai $r$ yang sangat dekat ke $-1$ berarti hubungan linear negatifnya sangat kuat. Ini sinyal awal yang serius untuk keputusan harga, tetapi bukan bukti sebab-akibat. Musim atau promosi pesaing bisa ikut berpengaruh pada penjualan.
 
 > **Jawaban akhir.** (a) $\text{cov}(X, Y) = \boxed{-400}$. (b) $r = \boxed{-0{,}9981}$. (c) Harga dan penjualan berhubungan linear negatif yang sangat kuat pada data ini.
 
+Makna nyatanya, pada lima periode ini harga yang lebih tinggi hampir selalu berpasangan dengan penjualan yang lebih rendah, dan polanya sangat rapat. Penjual layak mempertimbangkan sinyal itu sebelum menaikkan harga, sambil tetap memeriksa apakah ada faktor lain seperti musim yang ikut bermain.
+
 </Langkah>
+
 </Contoh>
+
+Dua gambar berikut merangkum cara membaca tanda kovarians dan dua jebakan korelasi yang paling sering menipu. Perhatikan bentuk awan titiknya, bukan hanya angkanya.
 
 <Gambar src="/materi-berbayar/msp/pencar-kovarians-tanda.png" alt="Tiga diagram pencar berdampingan. Panel kiri: lima titik jam belajar melawan nilai yang menanjak ke kanan atas, kovarians 45 dan r 0,9879. Panel tengah: lima titik harga melawan unit terjual yang menurun ke kanan bawah, kovarians -400 dan r -0,9981. Panel kanan: enam titik berpola U simetris dengan kovarians 0 dan r 0." width={1680} height={576} caption="Tanda kovarians terbaca dari arah awan titik: menanjak berarti positif, menurun berarti negatif, dan pola U simetris berkovarians nol karena hasil kali simpangan positif dan negatif saling meniadakan (hlm. 57 dan 60)." />
 
@@ -267,67 +331,17 @@ Kovarians negatif berarti harga dan penjualan berlawanan arah (hlm. 57), dan $r$
 
 ## Kesalahan umum
 
+Lima kesalahan berikut adalah yang paling sering muncul saat mahasiswa pertama kali memakai kovarians dan korelasi. Semuanya berawal dari membaca satu angka tanpa memeriksa satuan, bentuk pola, dan batas kesimpulan yang boleh ditarik.
+
 <KesalahanUmum>
 
-<Salah>
-
-"Hubungannya kuat karena kovariansnya 45, jauh lebih besar dari kovarians pasangan lain yang cuma 3."
-
-</Salah>
-
-<Benar>
-
-Besar kovarians bergantung pada satuan, jadi tidak bisa dibandingkan antar-pasangan variabel. Standarkan dulu menjadi $r = \text{cov}(X, Y)/(S_X S_Y)$ yang selalu berada di antara $-1$ dan $1$ (hlm. 58–59).
-
-</Benar>
-
-<Salah>
-
-"Korelasinya 0,98, jadi terbukti jam belajar menyebabkan nilai naik."
-
-</Salah>
-
-<Benar>
-
-Korelasi tidak membuktikan sebab-akibat; *no causal effect is implied* (hlm. 56). Kesimpulan yang sah hanyalah kecenderungan bersama, karena kemampuan dasar bisa menggerakkan keduanya.
-
-</Benar>
-
-<Salah>
-
-"Kovariansnya nol, jadi kedua variabel pasti tidak berhubungan sama sekali."
-
-</Salah>
-
-<Benar>
-
-Kovarians nol hanya berarti tidak ada kecenderungan **linear**. Pola U simetris berkovarians tepat 0 padahal $Y$ ditentukan oleh $X$ lewat lengkungan, jadi selalu periksa diagram pencar.
-
-</Benar>
-
-<Salah>
-
-"Satu titik jauh tidak akan mengubah kesimpulan, korelasinya tetap 0,89."
-
-</Salah>
-
-<Benar>
-
-Satu titik jauh bisa menciptakan korelasi dari ketiadaan: delapan titik tanpa pola ber-$r$ $0{,}0000$ menjadi $0{,}8935$ setelah ditambah titik $(20, 20)$. Periksa pencilan dan laporkan bila kesimpulan bergantung pada satu titik.
-
-</Benar>
-
-<Salah>
-
-"Di Excel, `COVARIANCE.P` boleh dipakai untuk data sampel, hasilnya sama saja."
-
-</Salah>
-
-<Benar>
-
-Akhiran `.P` membagi dengan $N$ untuk populasi, sedangkan `.S` membagi dengan $n - 1$ untuk sampel. Tentukan status data dulu: sampel memakai `COVARIANCE.S`, populasi memakai `COVARIANCE.P`, dan fitur Correlation menghitung korelasi sampel $r$.
-
-</Benar>
+| Kesalahan | Mengapa keliru | Yang benar |
+| --- | --- | --- |
+| "Hubungannya kuat karena kovariansnya 45, jauh lebih besar dari kovarians pasangan lain yang cuma 3." | Besar kovarians bergantung pada satuan, jadi angka itu tidak bisa dibandingkan antar-pasangan variabel. | Standarkan dulu menjadi $r = \text{cov}(X, Y)/(S_X S_Y)$ yang selalu berada di antara $-1$ dan $1$ (hlm. 58–59). |
+| "Korelasinya 0,98, jadi terbukti jam belajar menyebabkan nilai naik." | Korelasi hanya mencatat gerak bersama pada data teramati, dan kemampuan dasar bisa menggerakkan kedua variabel. | Kesimpulan yang sah hanyalah kecenderungan bersama, karena *no causal effect is implied* (hlm. 56). |
+| "Kovariansnya nol, jadi kedua variabel pasti tidak berhubungan sama sekali." | Kovarians nol hanya meniadakan kecenderungan linear, sedangkan hubungan melengkung tidak tertangkap olehnya. | Pola U simetris berkovarians tepat 0 padahal $Y$ ditentukan oleh $X$ lewat lengkungan, jadi selalu periksa diagram pencar. |
+| "Satu titik jauh tidak akan mengubah kesimpulan, korelasinya tetap 0,89." | Satu titik jauh bisa menciptakan korelasi dari ketiadaan dan membalik kesimpulan seluruh data. | Delapan titik tanpa pola ber-$r$ $0{,}0000$ menjadi $0{,}8935$ setelah ditambah titik $(20, 20)$, jadi periksa pencilan dan laporkan bila kesimpulan bergantung pada satu titik. |
+| "Di Excel, `COVARIANCE.P` boleh dipakai untuk data sampel, hasilnya sama saja." | Akhiran `.P` membagi dengan $N$ untuk populasi, sedangkan `.S` membagi dengan $n - 1$ untuk sampel, sehingga hasilnya berbeda. | Tentukan status data dulu. Sampel memakai `COVARIANCE.S`, populasi memakai `COVARIANCE.P`, dan fitur Correlation menghitung korelasi sampel $r$. |
 
 </KesalahanUmum>
 
@@ -335,12 +349,13 @@ Akhiran `.P` membagi dengan $N$ untuk populasi, sedangkan `.S` membagi dengan $n
 
 <Ringkasan>
 
-- **Kovarians sampel** $\text{cov}(X, Y) = \frac{\sum (X_i - \bar{X})(Y_i - \bar{Y})}{n - 1}$ mengukur hubungan linear dua variabel berpasangan; tandanya memberi arah gerak bersama (hlm. 56–57).
-- $\text{cov} > 0$ berarti searah, $\text{cov} < 0$ berlawanan arah, dan $\text{cov} = 0$ tidak ada kecenderungan linear. Kovarians nol tidak berarti independen.
-- **Koefisien korelasi** $r = \text{cov}(X, Y)/(S_X S_Y)$ tidak bersatuan dan berada di antara $-1$ dan $1$ (hlm. 58–59).
-- **Diagram pencar** wajib menyertai angka untuk memperlihatkan kelengkungan dan pencilan (hlm. 60); **Excel** menghitung $r$ lewat Data Analysis → Correlation, dengan contoh dosen $r = 0{,}733$ (hlm. 61–63).
-- **Jebakan dan etika** (hlm. 64–65): analisis objektif, penafsiran adil dan netral, hasil baik dan buruk didokumentasikan, dan ringkasan tidak dipakai memutarbalikkan fakta.
-- **Kaitannya dengan UAS:** korelasi menjadi pintu masuk regresi Bab 13, tempat $r$ diuji signifikansinya dan menjadi bahan kemiringan garis regresi. Di uji itu pun korelasi bukan kausalitas, jadi kesimpulan sebab-akibat tetap tidak sah tanpa rancangan yang mengendalikan perancu. Ragam jumlah $\text{Var}(X+Y)=\text{Var}(X)+\text{Var}(Y)+2\text{Cov}(X,Y)$ juga dipakai lagi untuk ragam gabungan dan diversifikasi portofolio.
+- **Kovarians sampel** $\text{cov}(X, Y) = \frac{\sum (X_i - \bar{X})(Y_i - \bar{Y})}{n - 1}$ mengukur gerak bersama dua variabel berpasangan. Tandanya memberi arah gerak bersama, tetapi besarnya masih terikat satuan (hlm. 56–57).
+- Nilai $\text{cov} > 0$ berarti searah dan $\text{cov} < 0$ berarti berlawanan arah. Nilai $\text{cov} = 0$ berarti tidak ada kecenderungan linear, dan kovarians nol tidak berarti independen.
+- **Koefisien korelasi** $r = \text{cov}(X, Y)/(S_X S_Y)$ adalah kovarians yang dinormalkan. Nilainya tidak bersatuan dan selalu berada di antara $-1$ dan $1$ (hlm. 58–59).
+- Korelasi hanya membaca pola lurus, jadi hubungan melengkung yang kuat bisa ber-$r$ kecil. Korelasi juga bukan bukti sebab-akibat karena variabel perancu, arah terbalik, dan kebetulan selalu menjadi penjelasan saingan.
+- **Diagram pencar** wajib menyertai angka untuk memperlihatkan kelengkungan dan pencilan (hlm. 60). **Excel** menghitung $r$ lewat Data Analysis lalu Correlation, dengan contoh dosen $r = 0{,}733$ (hlm. 61–63).
+- **Jebakan dan etika** (hlm. 64–65) menuntut analisis yang objektif dan penafsiran yang adil serta netral. Hasil baik dan buruk didokumentasikan, sumbu grafik tidak dipotong untuk membesarkan perbedaan, dan pencilan tidak disembunyikan.
+- Nanti di regresi Bab 13, korelasi diuji signifikansinya dan menjadi bahan kemiringan garis regresi. Di sana pun korelasi bukan kausalitas, jadi kesimpulan sebab-akibat tetap tidak sah tanpa rancangan yang mengendalikan perancu. Ragam jumlah $\text{Var}(X+Y)=\text{Var}(X)+\text{Var}(Y)+2\text{Cov}(X,Y)$ juga dipakai lagi untuk ragam gabungan dan diversifikasi portofolio.
 
 </Ringkasan>
 
@@ -349,6 +364,7 @@ Akhiran `.P` membagi dengan $N$ untuk populasi, sedangkan `.S` membagi dengan $n
 <Latihan bab="03-ukuran-deskriptif" subbab="hubungan-dua-variabel-dan-etika" />
 
 <Contoh judul="Bagian I · Interpretasikan Cov > 0, Cov < 0, dan Cov = 0 pada return investasi" tingkat="ujian" id="ex-msp-03-06-005" hitungan="false">
+
 <Langkah judul="Diketahui dan ditanya">
 
 **Diketahui.** Seorang investor memegang dua saham, $X$ dan $Y$, dan mencatat return keduanya pada periode yang sama.
@@ -356,19 +372,26 @@ Akhiran `.P` membagi dengan $N$ untuk populasi, sedangkan `.S` membagi dengan $n
 **Ditanya.** Makna $\text{Cov}(X, Y) > 0$, $\text{Cov}(X, Y) < 0$, dan $\text{Cov}(X, Y) = 0$, serta tanda yang paling diinginkan untuk menstabilkan hasil gabungan.
 
 </Langkah>
+
 <Langkah judul="Jawab · Tanda kovarians adalah arah gerak bersama return">
 
-$\text{Cov} > 0$ berarti kedua saham cenderung searah: periode baik dan buruk menimpa keduanya. Memegang keduanya tidak banyak menolong karena risiko menumpuk pada arah yang sama.
+Baca tandanya sebagai arah gerak bersama kedua return. Dari arah itulah terlihat apakah memegang kedua saham menumpuk risiko atau justru meredamnya.
 
-$\text{Cov} < 0$ berarti keduanya cenderung berlawanan arah: saat $X$ turun, $Y$ cenderung naik. Tanda inilah yang paling diinginkan untuk stabilitas, karena suku $2\,\text{Cov}(X, Y)$ pada $\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y) + 2\,\text{Cov}(X, Y)$ mengurangi ragam total; inilah diversifikasi.
+$\text{Cov} > 0$ berarti kedua saham cenderung searah. Periode baik dan periode buruk menimpa keduanya sekaligus. Memegang keduanya tidak banyak menolong, karena risiko menumpuk pada arah yang sama.
+
+$\text{Cov} < 0$ berarti keduanya cenderung berlawanan arah. Saat $X$ turun, $Y$ cenderung naik. Tanda inilah yang paling diinginkan untuk stabilitas, karena suku $2\,\text{Cov}(X, Y)$ pada $\text{Var}(X + Y) = \text{Var}(X) + \text{Var}(Y) + 2\,\text{Cov}(X, Y)$ mengurangi ragam total. Inilah gagasan diversifikasi.
 
 - $\text{Cov} = 0$ berarti tidak ada kecenderungan linear bersama, dan ragam gabungan tepat sama dengan jumlah kedua ragam.
-- Tanda kovarians menggambarkan data teramati, bukan jaminan berikutnya, dan tidak membuktikan satu saham menyebabkan gerakan saham lain.
+- Tanda kovarians menggambarkan data yang teramati, bukan jaminan untuk periode berikutnya. Tanda itu juga tidak membuktikan satu saham menyebabkan gerakan saham lain.
+
+Makna nyatanya, investor yang ingin hasil gabungan lebih stabil sebaiknya mencari pasangan saham yang cenderung berlawanan arah. Dua saham yang selalu naik dan turun bersama tidak memberi perlindungan apa-apa saat pasar sedang buruk.
 
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Bagian I · Kenapa korelasi tidak boleh dilaporkan tanpa diagram pencar dan tanpa kejujuran etika?" tingkat="ujian" id="ex-msp-03-06-006" hitungan="false">
+
 <Langkah judul="Diketahui dan ditanya">
 
 **Diketahui.** Seorang analis melaporkan "korelasi kedua variabel ini 0,89, hubungannya kuat" tanpa gambar, dan hanya melaporkan pasangan berkorelasi tinggi dari banyak pasangan yang dicoba.
@@ -376,18 +399,25 @@ $\text{Cov} < 0$ berarti keduanya cenderung berlawanan arah: saat $X$ turun, $Y$
 **Ditanya.** Dua keberatan dosen terhadap laporan itu (hlm. 60 dan 64–65).
 
 </Langkah>
+
 <Langkah judul="Jawab · Angka tanpa gambar tidak bisa diperiksa, seleksi hasil tidak etis">
 
-Keberatan teknis: $r = 0{,}89$ bisa berasal dari awan titik yang menanjak rapat, hubungan melengkung berkomponen lurus besar, atau delapan titik tanpa pola ditambah satu titik jauh. Pada gambar jebakan, satu titik menaikkan $r$ dari $0{,}0000$ menjadi $0{,}8935$, jadi tanpa pencar pembaca tidak bisa membedakan ketiganya.
+Ada dua keberatan yang berbeda. Keberatan pertama bersifat teknis dan menyangkut angka itu sendiri. Keberatan kedua bersifat etika dan menyangkut cara hasil dipilih untuk dilaporkan.
 
-Keberatan etika: penafsiran wajib adil, netral, dan jelas, dengan hasil baik **dan** buruk didokumentasikan (hlm. 64–65). Melaporkan hanya pasangan berkorelasi tinggi menyesatkan pembaca seolah hubungan kuat itu temuan tunggal, padahal hubungan kuat itu hasil seleksi.
+Keberatan teknis: $r = 0{,}89$ bisa berasal dari awan titik yang menanjak rapat, hubungan melengkung dengan komponen lurus yang besar, atau delapan titik tanpa pola ditambah satu titik jauh. Pada gambar jebakan, satu titik menaikkan $r$ dari $0{,}0000$ menjadi $0{,}8935$. Tanpa diagram pencar, pembaca tidak bisa membedakan ketiga kemungkinan itu.
+
+Keberatan etika: penafsiran wajib adil, netral, dan jelas, dengan hasil baik **dan** buruk didokumentasikan (hlm. 64–65). Melaporkan hanya pasangan berkorelasi tinggi menyesatkan pembaca. Hubungan kuat itu tampak seperti temuan tunggal yang meyakinkan, padahal hubungan itu hasil seleksi dari banyak pasangan yang dicoba.
 
 > **Jawaban akhir.** Laporan yang benar menyertakan diagram pencar, menyebut pencilan atau kelengkungan, dan melaporkan seluruh pasangan yang diperiksa.
 
+Makna nyatanya, pembaca berhak memeriksa sendiri apakah angka 0,89 itu didukung pola yang sehat atau hanya ditopang satu titik jauh. Menyembunyikan gambar dan hasil lain merampas kesempatan pembaca untuk menilai dengan jujur.
+
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Bagian II · Studi kasus portofolio dua saham (gaya UTS)" tingkat="ujian" id="ex-msp-03-06-007" hasil="20, 33, 5.7446">
+
 <Langkah judul="Diketahui dan ditanya">
 
 **Diketahui.** Return dua saham mempunyai $E(X) = 8\%$ dengan $\text{Var}(X) = 16$, dan $E(Y) = 12\%$ dengan $\text{Var}(Y) = 25$. Kovarians populasinya $\text{Cov}(X, Y) = -4$.
@@ -395,7 +425,10 @@ Keberatan etika: penafsiran wajib adil, netral, dan jelas, dengan hasil baik **d
 **Ditanya:** (a) $E(X + Y)$; (b) $\text{Var}(X + Y)$; (c) $\sigma_{X+Y}$; (d) arti kovarians negatif bagi risiko gabungan.
 
 </Langkah>
+
 <Langkah judul="Jawab · Nilai harapan dijumlahkan, ragam butuh suku kovarians">
+
+Nilai harapan gabungan cukup dijumlahkan. Ragam gabungan tidak sesederhana itu, karena gerak bersama kedua saham ikut menentukan besar risikonya lewat suku kovarians.
 
 $$
 E(X + Y) = E(X) + E(Y) = 8 + 12 = \boxed{20}.
@@ -409,9 +442,12 @@ $$
 \sigma_{X+Y} = \sqrt{\text{Var}(X + Y)} = \sqrt{33} = \boxed{5{,}7446}.
 $$
 
-Seandainya kovariansnya nol, ragam gabungan menjadi $16 + 25 = 41$. Kovarians $-4$ menurunkannya menjadi $33$ karena kedua saham cenderung berlawanan arah, sehingga kerugian satu saham sebagian teredam keuntungan saham lain. Return yang diharapkan tetap $20\%$, tetapi risikonya lebih kecil.
+Seandainya kovariansnya nol, ragam gabungan menjadi $16 + 25 = 41$. Kovarians $-4$ menurunkannya menjadi $33$, karena kedua saham cenderung berlawanan arah. Kerugian satu saham sebagian teredam keuntungan saham lain. Return yang diharapkan tetap $20\%$, tetapi risikonya lebih kecil.
 
-> **Jawaban akhir (cek: $33 < 41$ sesuai kovarians negatif; $5{,}7446$ melebihi $\sqrt{16} = 4$ dan $\sqrt{25} = 5$ karena yang digabung adalah jumlah, bukan rata-rata).** (a) $E(X + Y) = \boxed{20}\%$. (b) $\text{Var}(X + Y) = \boxed{33}$. (c) $\sigma_{X+Y} = \boxed{5{,}7446}\%$. (d) Kovarians negatif menurunkan ragam gabungan dari $41$ menjadi $33$.
+> **Jawaban akhir (cek: $33 < 41$ sesuai kovarians negatif. Nilai $5{,}7446$ melebihi $\sqrt{16} = 4$ dan $\sqrt{25} = 5$ karena yang digabung adalah jumlah, bukan rata-rata).** (a) $E(X + Y) = \boxed{20}\%$. (b) $\text{Var}(X + Y) = \boxed{33}$. (c) $\sigma_{X+Y} = \boxed{5{,}7446}\%$. (d) Kovarians negatif menurunkan ragam gabungan dari $41$ menjadi $33$.
+
+Makna nyatanya, investor memperoleh return harapan yang sama dengan risiko gabungan yang lebih rendah. Keuntungan itu datang dari pasangan saham yang bergerak berlawanan, bukan dari memilih saham yang return-nya lebih tinggi.
 
 </Langkah>
+
 </Contoh>
