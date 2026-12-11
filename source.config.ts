@@ -21,6 +21,7 @@ export default defineConfig({
   mdxOptions: {
     remarkPlugins: [remarkMath],
     // Render display math before syntax highlighting processes code blocks.
-    rehypePlugins: (defaults) => [rehypeKatex, ...defaults],
+    // output: 'html' membuang duplikasi tree MathML agar beban RAM build & ukuran halaman turun tajam.
+    rehypePlugins: (defaults) => [[rehypeKatex, { output: 'html' }], ...defaults],
   },
 });

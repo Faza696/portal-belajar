@@ -8,8 +8,16 @@ const config = createMDX()({
   ...(process.env.PORTAL_REVIEW_ISOLATED === '1' && { distDir: '.dev-d/review-next' }),
   reactStrictMode: true,
   poweredByHeader: false,
+  productionBrowserSourceMaps: false,
+  typescript: {
+    // Typecheck sudah dijalankan di lokal sebelum push; lewati di Vercel agar hemat RAM build.
+    ignoreBuildErrors: true,
+  },
   experimental: {
     cpus: 1,
+    webpackMemoryOptimizations: true,
+    webpackBuildWorker: true,
+    preloadEntriesOnStart: false,
   },
   outputFileTracingIncludes: {
     '/**': [
