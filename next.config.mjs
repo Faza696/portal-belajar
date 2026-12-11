@@ -16,7 +16,7 @@ const config = createMDX()({
   experimental: {
     cpus: 1,
     webpackMemoryOptimizations: true,
-    webpackBuildWorker: true,
+    webpackBuildWorker: false,
     preloadEntriesOnStart: false,
   },
   outputFileTracingIncludes: {
