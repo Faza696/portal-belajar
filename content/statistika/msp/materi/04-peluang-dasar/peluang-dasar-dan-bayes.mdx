@@ -16,511 +16,322 @@ estimasi_menit: 35
 
 <TujuanBelajar>
 
-Setelah halaman ini kamu bisa melakukan hal-hal berikut.
+- Menjelaskan peran prior, likelihood, dan posterior dalam Teorema Bayes.
+- Menyusun tabel revisi peluang dan memeriksa total revisinya tepat 1.
+- Menghitung posterior untuk dua penyebab maupun tiga penyebab atau lebih.
+- Menjelaskan kenapa posterior bisa jauh dari likelihood bila priornya kecil (efek base rate).
 
-- Menjelaskan peran peluang prior, likelihood, dan peluang posterior dalam Teorema Bayes.
-- Menyusun tabel revisi peluang (prior, bersyarat, gabungan, revisi) dan memeriksa bahwa total peluang revisi tepat 1.
-- Menghitung peluang posterior untuk dua penyebab maupun tiga penyebab atau lebih.
-- Menjelaskan kenapa posterior bisa jauh dari likelihood bila peluang priornya kecil (efek base rate).
+**Pra-UTS** (Chapter 4 hlm. 30–36), subbab terakhir Bab 4: merevisi peluang yang sudah dihitung berdasarkan informasi baru.
 
 </TujuanBelajar>
 
-<Catatan judul="Peta Bab 4 dan posisi bab (Chapter 4 hlm. 30–36)">
-
-Ini subbab terakhir Bab 4. Tiga subbab sebelumnya memberi kamu peluang satu kejadian, peluang gabungan dan marjinal, lalu peluang bersyarat. Halaman ini menggabungkan semuanya untuk menjawab pertanyaan yang paling berguna di bisnis — "saya sudah punya penilaian awal, lalu bukti baru datang, berapa penilaian saya sekarang" — dan dosen memperkenalkan Teorema Bayes tepat untuk merevisi peluang yang sudah dihitung berdasarkan informasi baru (hlm. 30).
-
-**Tag posisi bab: Pra-UTS.** Bab 4 adalah materi pra-UTS. Bayes adalah jembatan dari peluang dasar ke seluruh inferensi: prior yang direvisi bukti adalah pola pikir yang sama dengan pendugaan dan pengujian pada bab-bab UAS.
-
-</Catatan>
-
 ## Prasyarat
 
-Pelajari [Peluang bersyarat dan independensi](../04-peluang-dasar/peluang-bersyarat-dan-independensi) terlebih dahulu.
-
-Ingat: peluang bersyarat adalah gabungan dibagi marjinal syaratnya, dan peluang marjinal bisa ditulis sebagai jumlah $P(B_i) \times P(A \mid B_i)$ untuk $B_i$ yang saling lepas dan lengkap secara kolektif (hlm. 29). Teorema Bayes tidak lain adalah kedua rumus itu digabung: pembilangnya satu gabungan, penyebutnya jumlah semua gabungan.
+Pelajari [Peluang bersyarat dan independensi](../04-peluang-dasar/peluang-bersyarat-dan-independensi) terlebih dahulu. Bayes hanyalah dua rumus lama digabung: bersyarat adalah gabungan dibagi marjinal syarat, dan marjinal itu jumlah $P(B_i) \times P(A \mid B_i)$ (hlm. 29).
 
 ## Gambaran dan intuisi
 
-Bayangkan sebuah perusahaan pengeboran memperkirakan peluang sumur barunya berhasil hanya 40%. Lalu hasil uji rinci keluar, dan sumur ini ternyata mendapat pengujian yang lebih sering muncul pada sumur yang berhasil daripada sumur yang gagal. Masihkah peluang berhasilnya 40%?
+Perusahaan pengeboran memperkirakan peluang sumur barunya berhasil hanya 40%, lalu hasil uji rinci keluar — pengujian yang lebih sering muncul pada sumur berhasil daripada sumur gagal. Masihkah peluang berhasilnya 40%? Tentu tidak; pertanyaannya seberapa jauh penilaian itu bergeser.
 
-Intuisi kamu pasti bilang tidak: informasi baru itu harus mengubah penilaian. Pertanyaannya adalah seberapa jauh. Teorema Bayes memberi kamu alat untuk mengubah penilaian itu dengan angka, bukan perasaan: kalikan penilaian awal dengan seberapa cocok bukti itu untuk tiap kemungkinan, lalu bagi dengan total kecocokan semua kemungkinan.
+**Intuisi 10 detik:** Bayes menimbang ulang dugaan awal dengan bukti baru. Kalikan dugaan tiap penyebab dengan seberapa cocok bukti itu untuknya, lalu bagi dengan total kecocokan semua penyebab — dugaan yang paling cocok dengan bukti yang menang.
 
-<BahasaGampang judul="Bayes itu menimbang ulang dugaan dengan bukti baru">
+| Tahap | Pertanyaan | Sumur minyak | Tes penyakit langka |
+| --- | --- | --- | --- |
+| Prior $P(B_i)$ | Dugaan sebelum bukti? | Berhasil 0,4; gagal 0,6 | Sakit 0,01; sehat 0,99 |
+| Likelihood $P(A \mid B_i)$ | Seberapa cocok bukti tiap penyebab? | Uji rinci 0,6 bila berhasil; 0,2 bila gagal | Positif 0,99 bila sakit; 0,05 bila sehat |
+| Posterior $P(B_i \mid A)$ | Dugaan sesudah bukti? | Berhasil naik menjadi 0,6667 | Sakit hanya menjadi 0,1667 |
 
-Bayangkan ada kabar di grup kelas: "besok libur", dan awalnya dugaanmu 50:50. Lalu dosen wali kelas ikut membalas: "benar, libur." Kabar dari dosen jauh lebih cocok dengan dugaan "betul-betul libur" daripada dugaan "cuma hoaks", jadi dugaanmu langsung bergeser kuat ke arah libur.
+Bukti yang sama-sama "mendukung" menghasilkan revisi sangat berbeda. Likelihood positif memang 19,8 kali lebih besar pada penderita, tetapi prior sakit hanya 0,01 sehingga kelompok sehat yang jauh lebih besar tetap menyumbang lebih banyak hasil positif.
 
-Begitulah Bayes bekerja: dugaan awal ditimbang ulang setiap ada bukti baru. Dugaan yang paling cocok dengan buktinya yang menang.
-
-</BahasaGampang>
-
-**Alur berpikirnya selalu prior → likelihood → posterior:** Prior menjawab "sebelum bukti datang, seberapa besar dugaan awal untuk tiap penyebab?" Likelihood menjawab "kalau penyebab itu yang benar, seberapa sering bukti seperti ini muncul?" Posterior menjawab pertanyaan akhirnya: "sesudah bukti ini benar-benar teramati, seberapa besar dugaan untuk tiap penyebab sekarang?"
-
-<TabelGeser judul="Prior, likelihood, dan posterior pada dua contoh halaman ini">
-
-| Tahap | Pertanyaan yang dijawab | Simbol | Sumur minyak | Tes penyakit langka |
-| --- | --- | --- | --- | --- |
-| Prior | Seberapa besar dugaan sebelum bukti? | $P(B_i)$ | Berhasil 0,4; gagal 0,6 | Sakit 0,01; sehat 0,99 |
-| Likelihood | Seberapa cocok bukti dengan tiap penyebab? | $P(A \mid B_i)$ | Uji rinci 0,6 bila berhasil; 0,2 bila gagal | Positif 0,99 bila sakit; 0,05 bila sehat |
-| Posterior | Seberapa besar dugaan sesudah bukti? | $P(B_i \mid A)$ | Berhasil naik menjadi 0,6667 | Sakit hanya menjadi 0,1667 |
-
-</TabelGeser>
-
-Perhatikan baris terakhir: bukti yang sama-sama "mendukung" dugaan awal menghasilkan revisi yang sangat berbeda. Pada sumur, prior 0,4 cukup besar dan likelihood uji rinci tiga kali lebih besar pada sumur berhasil, jadi posterior naik melewati 0,5. Pada tes penyakit, likelihood positif memang 19,8 kali lebih besar pada penderita, tetapi prior sakit hanya 0,01 sehingga kelompok sehat yang jauh lebih besar tetap menyumbang lebih banyak hasil positif.
-
-**Inilah efek base rate.** Base rate adalah prior atau kelaziman awal penyebabnya di populasi. Mengabaikan base rate berarti membaca likelihood seolah-olah sudah menjadi posterior, padahal posterior selalu menimbang likelihood bersama ukuran awal tiap kelompok penyebab.
-
-<CekPaham pertanyaan="Peluang prior sumur berhasil 0,4 dan uji rinci muncul pada 60% sumur berhasil tetapi hanya 20% sumur gagal. Ke arah mana peluang berhasil bergerak sesudah uji rinci diketahui?" jawaban="Naik. Uji rinci lebih cocok dengan sumur berhasil daripada sumur gagal, jadi bukti itu memperkuat dugaan berhasil. Hitungan lengkapnya memberi posterior 0,6667 (hlm. 34)." judul="Cek cepat sebelum masuk rumus" />
+Itulah **efek base rate**: base rate adalah kelaziman awal penyebabnya di populasi. Mengabaikannya berarti membaca likelihood seolah sudah menjadi posterior.
 
 ## Definisi formal
 
 <Definisi judul="Teorema Bayes dan istilah-istilahnya (hlm. 30–31)">
 
-**Teorema Bayes** dipakai untuk merevisi peluang yang sudah dihitung berdasarkan informasi baru. Teorema ini dikembangkan oleh Thomas Bayes pada abad ke-18 dan merupakan perluasan dari peluang bersyarat (hlm. 30). Istilah yang dipakai pada halaman ini:
+**Teorema Bayes**, dikembangkan Thomas Bayes pada abad ke-18 sebagai perluasan peluang bersyarat, dipakai untuk merevisi peluang berdasarkan informasi baru:
 
-- **Peluang prior** $P(B_i)$: peluang kejadian $B_i$ sebelum bukti baru A diketahui.
+- **Prior** $P(B_i)$: peluang $B_i$ sebelum bukti A diketahui.
 - **Likelihood** $P(A \mid B_i)$: peluang bukti A muncul bila $B_i$ yang benar.
-- **Peluang gabungan** $P(B_i) \times P(A \mid B_i)$: peluang $B_i$ dan bukti A terjadi bersama.
-- **Peluang posterior** $P(B_i \mid A)$: peluang $B_i$ sesudah bukti A diketahui, yaitu prior yang sudah direvisi.
+- **Gabungan** $P(B_i) \times P(A \mid B_i)$: peluang $B_i$ dan bukti A bersama.
+- **Posterior** $P(B_i \mid A)$: peluang $B_i$ sesudah bukti diketahui, yaitu prior yang sudah direvisi.
 
-Di sini $B_1, \ldots, B_k$ adalah $k$ kejadian yang saling lepas dan lengkap secara kolektif, dan A adalah kejadian baru yang dapat memengaruhi $P(B_i)$ (hlm. 31).
+Di sini $B_1, \ldots, B_k$ saling lepas dan lengkap secara kolektif, dan A kejadian baru yang dapat memengaruhi $P(B_i)$ (hlm. 31).
 
 </Definisi>
 
-<KamusSimbol judul="Kamus simbol subbab ini">
+### Partisi dan peluang total
 
-| Simbol | Arti | Contoh pada halaman ini |
-| --- | --- | --- |
-| $P(B_i)$ | Peluang prior kejadian ke-$i$ | $P(S) = 0{,}4$ untuk sumur berhasil |
-| $P(A \mid B_i)$ | Likelihood bukti A bila $B_i$ benar | $P(D \mid S) = 0{,}6$ untuk uji rinci |
-| $P(B_i \mid A)$ | Peluang posterior kejadian ke-$i$ | $P(S \mid D) = 0{,}6667$ |
-| $k$ | Banyaknya kejadian penyebab yang saling lepas dan lengkap | $k = 2$ pada sumur minyak, $k = 3$ pada soal tiga penyebab |
+Daftar penyebab $B_1, \ldots, B_k$ disebut **partisi** bila tepat satu yang benar pada setiap pengamatan: saling lepas (satu pesanan terlambat tidak dihitung dari dua gudang), lengkap secara kolektif (tambahkan "penyebab lain" bila perlu), dan prior berjumlah 1. Tanpa partisi sah, penyebut Bayes tidak mewakili seluruh cara bukti bisa muncul.
 
-</KamusSimbol>
-
-### Pilar 1 · Partisi: daftar penyebab yang habis dan tidak tumpang tindih
-
-Bayes selalu mulai dari daftar penyebab yang mungkin menghasilkan bukti yang sama. Daftar $B_1, \ldots, B_k$ disebut **partisi** bila tepat satu penyebab dari daftar itu yang benar pada setiap kejadian. Tanpa partisi yang sah, penyebut Bayes tidak mewakili seluruh cara bukti bisa muncul.
-
-- **Saling lepas:** dua penyebab tidak terjadi bersamaan untuk satu pengamatan yang sama, misalnya satu pesanan terlambat tidak dihitung berasal dari dua gudang sekaligus.
-- **Lengkap secara kolektif:** tidak ada penyebab di luar daftar, jadi tambahkan kategori "penyebab lain" bila daftar awal belum menghabiskan kemungkinan.
-- **Prior berjumlah 1:** $P(B_1) + \cdots + P(B_k) = 1$, karena salah satu penyebab dalam partisi pasti yang benar.
-
-### Pilar 2 · Peluang total: semua jalan menuju bukti yang sama
-
-Bukti A bisa datang lewat penyebab mana pun dalam partisi. Peluang total bukti menjumlahkan peluang gabungan dari semua jalan itu, bukan hanya jalan dari penyebab yang sedang ditanyakan. Jumlah inilah yang nanti menjadi penyebut Bayes.
+Bukti A bisa datang lewat penyebab mana pun, jadi peluang totalnya menjumlahkan gabungan semua jalan itu — jumlah inilah penyebut Bayes.
 
 $$
 P(A) = \sum_{j=1}^{k} P(B_j) \times P(A \mid B_j) = P(B_1) \times P(A \mid B_1) + \cdots + P(B_k) \times P(A \mid B_k).
 $$
 
-Pada sumur minyak, peluang total uji rinci adalah $0{,}4 \times 0{,}6 + 0{,}6 \times 0{,}2 = 0{,}36$. Pada tes penyakit, peluang total hasil positif adalah $0{,}01 \times 0{,}99 + 0{,}99 \times 0{,}05 = 0{,}0594$. Angka total yang kedua terlihat kecil, tetapi sebagian besar isinya justru positif palsu sebesar 0,0495.
+Pada sumur, peluang total uji rinci $0{,}4 \times 0{,}6 + 0{,}6 \times 0{,}2 = 0{,}36$. Pada tes penyakit, peluang total positif $0{,}01 \times 0{,}99 + 0{,}99 \times 0{,}05 = 0{,}0594$, dan sebagian besar isinya justru positif palsu 0,0495.
 
-### Pilar 3 · Teorema Bayes: membalik arah syarat
+### Membalik arah syarat
 
-Data soal biasanya memberi arah maju, yaitu likelihood $P(A \mid B_i)$: peluang bukti muncul bila penyebabnya diketahui. Pertanyaan Bayes meminta arah balik, yaitu posterior $P(B_i \mid A)$: peluang penyebabnya bila buktinya sudah teramati. Membalik arah tanpa menimbang prior adalah sumber kesalahan base rate yang paling sering terjadi.
+Data soal memberi arah maju $P(A \mid B_i)$; pertanyaan Bayes meminta arah balik $P(B_i \mid A)$. Posterior adalah **bagian** penyebab yang ditanya dari seluruh peluang bukti, sehingga posterior semua penyebab selalu berjumlah 1.
 
-Cara membaca pembalikannya sederhana: ambil gabungan penyebab yang ditanya, lalu bagi dengan peluang total bukti dari Pilar 2. Jadi posterior adalah **bagian** penyebab itu dari seluruh peluang bukti yang teramati. Karena semua bagian itu menghabiskan total bukti, posterior seluruh penyebab dalam partisi selalu berjumlah 1.
-
-<TabelGeser judul="Tiga penyebab: gabungan, peluang total, dan posterior">
-
-| Penyebab | Prior | Likelihood bukti | Gabungan | Posterior |
-| --- | ---: | ---: | ---: | ---: |
+| Penyebab | Prior | Likelihood | Gabungan | Posterior |
+| --- | ---: | ---: | --- | --- |
 | $B_1$ | 0,5 | 0,1 | $0{,}5 \times 0{,}1 = 0{,}05$ | $0{,}05/0{,}19 = 0{,}2632$ |
 | $B_2$ | 0,3 | 0,2 | $0{,}3 \times 0{,}2 = 0{,}06$ | $0{,}06/0{,}19 = 0{,}3158$ |
 | $B_3$ | 0,2 | 0,4 | $0{,}2 \times 0{,}4 = 0{,}08$ | $0{,}08/0{,}19 = 0{,}4211$ |
 | Total | 1,0 |  | 0,19 | 1,0000 sebelum pembulatan |
 
-</TabelGeser>
-
-Penyebab ketiga mempunyai prior terkecil, tetapi likelihoodnya terbesar sehingga gabungannya menang. Contoh kecil ini menunjukkan timbangan Bayes yang sebenarnya: yang dibandingkan bukan prior sendirian dan bukan likelihood sendirian. Yang dibandingkan adalah hasil kali keduanya, yaitu gabungan tiap penyebab.
+Penyebab ketiga priornya terkecil tetapi gabungannya menang. Yang dibandingkan Bayes bukan prior atau likelihood sendirian, melainkan hasil kali keduanya.
 
 ## Rumus
 
 <Rumus judul="Teorema Bayes (hlm. 31)" latex={'P(B_i \\mid A) = \\frac{P(B_i) \\times P(A \\mid B_i)}{\\sum_{j=1}^{k} P(B_j) \\times P(A \\mid B_j)}'}>
 
 $$
-\begin{aligned}
-P(B_i \mid A) &= \frac{P(B_i) \times P(A \mid B_i)}{P(B_1) \times P(A \mid B_1) + P(B_2) \times P(A \mid B_2) + \cdots + P(B_k) \times P(A \mid B_k)}.
-\end{aligned}
+P(B_i \mid A) = \frac{P(B_i) \times P(A \mid B_i)}{P(B_1) \times P(A \mid B_1) + P(B_2) \times P(A \mid B_2) + \cdots + P(B_k) \times P(A \mid B_k)}.
 $$
 
-**Cara membaca rumus ini:** Pembilang adalah peluang gabungan $B_i$ dengan bukti baru A: peluang prior $P(B_i)$ dikali likelihood $P(A \mid B_i)$. Penyebutnya adalah peluang total bukti A dari semua penyebab yang mungkin — persis rumus marjinal dari peluang bersyarat pada subbab sebelumnya (hlm. 29). Hasil baginya adalah peluang posterior: prior yang sudah direvisi oleh bukti.
-
-Dua hal menentukan besar revisi: seberapa besar priornya, dan seberapa lebih cocok bukti itu untuk $B_i$ dibandingkan penyebab lain. Likelihood yang besar sendirian tidak menjamin posterior yang besar bila priornya sangat kecil.
+**Bedah sukunya:** pembilang gabungan penyebab yang ditanya dengan bukti — prior dikali likelihoodnya. Penyebut peluang total bukti dari semua penyebab, persis rumus marjinal subbab sebelumnya. Besar revisi ditentukan dua hal sekaligus: besar priornya, dan seberapa lebih cocok bukti itu untuk $B_i$ dibanding penyebab lain.
 
 </Rumus>
 
-<KapanDipakai judul="Sinyal kata kunci di soal">
+| Situasi soal | Yang ditanya | Alat yang tepat |
+| --- | --- | --- |
+| Gabungan dan peluang syarat sudah jelas | $P(A \mid B)$, A di dalam kelompok B | Bersyarat biasa: gabungan dibagi peluang syarat |
+| Prior dan likelihood semua penyebab diketahui | $P(A)$, bukti muncul dari mana pun | Peluang total: jumlahkan semua gabungan |
+| Bukti teramati, asal penyebabnya ditanyakan ("berasal dari", "direvisi", "setelah diketahui") | $P(B_i \mid A)$ | Bayes: gabungan penyebab ke-$i$ dibagi peluang total |
 
-- Frasa **"direvisi"**, **"setelah diketahui"**, atau bukti baru yang mengubah penilaian awal berarti Teorema Bayes.
-- Soal yang memberi peluang awal (prior) dan peluang bukti untuk tiap penyebab hampir selalu meminta posterior.
-- Kata **"berasal dari"** pada soal cacat, tes positif, atau keterlambatan adalah posterior yang menyamar: yang ditanya adalah peluang penyebabnya bila buktinya sudah teramati.
-
-</KapanDipakai>
-
-<TabelGeser judul="Tabel keputusan: peluang bersyarat biasa, peluang total, atau Bayes?">
-
-| Situasi soal | Yang sudah diketahui | Yang ditanya | Alat yang tepat |
-| --- | --- | --- | --- |
-| Syaratnya sudah menjadi kelompok acuan yang jelas | Peluang gabungan dan peluang syaratnya | $P(A \mid B)$, peluang A di dalam kelompok B | Peluang bersyarat biasa: gabungan dibagi peluang syarat |
-| Bukti bisa datang dari beberapa penyebab | Prior dan likelihood semua penyebab dalam partisi | $P(A)$, peluang bukti muncul dari penyebab mana pun | Peluang total: jumlahkan semua gabungan prior kali likelihood |
-| Bukti sudah teramati dan asal penyebabnya ditanyakan | Prior dan likelihood semua penyebab dalam partisi | $P(B_i \mid A)$, peluang penyebab ke-$i$ sesudah bukti | Teorema Bayes: gabungan penyebab ke-$i$ dibagi peluang total bukti |
-
-</TabelGeser>
-
-**Penanda tercepatnya adalah arah pertanyaan.** Bila soal bertanya "seberapa sering bukti muncul", jawabannya peluang total dan belum ada penyebab yang dipilih. Bila soal bertanya "bukti ini berasal dari penyebab yang mana", jawabannya posterior Bayes dan penyebutnya wajib memuat semua penyebab.
+Penanda tercepatnya arah pertanyaan: "seberapa sering bukti muncul" berarti peluang total, "bukti ini dari penyebab yang mana" berarti posterior dengan penyebut wajib memuat semua penyebab.
 
 ## Prosedur langkah demi langkah
 
-1. **Daftarkan semua penyebabnya.** Pastikan $B_1, \ldots, B_k$ saling lepas dan lengkap secara kolektif, dan peluang priornya berjumlah 1. Kenapa: penyebab yang hilang membuat penyebut Bayes terlalu kecil dan posteriornya terlalu besar.
-2. **Tulis likelihood tiap penyebab.** Untuk setiap $B_i$, tuliskan $P(A \mid B_i)$ dari keterangan soal. Kenapa: likelihood adalah bukti yang membedakan satu penyebab dari penyebab lain.
-3. **Hitung peluang gabungan tiap penyebab.** Kalikan prior dengan likelihoodnya: $P(B_i) \times P(A \mid B_i)$. Kenapa: gabungan inilah yang ditimbang ulang oleh bukti.
-4. **Jumlahkan semua gabungan.** Totalnya adalah peluang total bukti A. Kenapa: penyebut Bayes harus mencakup semua cara bukti itu bisa muncul.
-5. **Bagi gabungan penyebab yang ditanya dengan totalnya.** Hasilnya adalah posterior. Kenapa: posterior adalah bagian penyebab itu dari seluruh peluang bukti.
-6. **Cek dengan tabel revisi.** Susun kolom kejadian, prior, bersyarat, gabungan, dan revisi; total kolom revisi harus tepat 1. Kenapa: total yang tidak 1 selalu berarti ada penyebab yang hilang atau gabungan yang salah hitung.
+1. **Daftarkan semua penyebabnya** — saling lepas, lengkap secara kolektif, prior berjumlah 1. Penyebab yang hilang membuat penyebut terlalu kecil dan posterior terlalu besar.
+2. **Tulis likelihood** $P(A \mid B_i)$ tiap penyebab dari keterangan soal.
+3. **Hitung gabungan** $P(B_i) \times P(A \mid B_i)$ tiap penyebab; gabungan inilah yang ditimbang ulang bukti.
+4. **Jumlahkan semua gabungan** menjadi peluang total bukti, lalu bagi gabungan yang ditanya dengan total itu.
+5. **Cek dengan tabel revisi** (kejadian, prior, bersyarat, gabungan, revisi): total kolom revisi harus tepat 1.
 
 ## Contoh soal
 
 <Contoh judul="Dua mesin sama besar: posterior mesin pertama" tingkat="mudah" id="ex-msp-04-04-001" hasil="0.25">
+
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Dua mesin menghasilkan produk dalam jumlah yang sama besar, jadi peluang prior produk berasal dari mesin pertama adalah $P(A) = 0{,}5$ dan dari mesin kedua $P(B) = 0{,}5$. Peluang cacat dari mesin pertama adalah $P(C \mid A) = 0{,}1$ dan dari mesin kedua $P(C \mid B) = 0{,}3$.
+**Diketahui.** Dua mesin berproduksi sama besar: $P(A) = 0{,}5$, $P(B) = 0{,}5$; peluang cacat $P(C \mid A) = 0{,}1$ dan $P(C \mid B) = 0{,}3$.
 
-**Ditanya.** Peluang satu produk cacat yang teramati berasal dari mesin pertama, $P(A \mid C)$.
-
-</Langkah>
-<Langkah judul="Ide/Strategi Pengerjaan">
-
-Prior kedua mesin sama, jadi yang membedakan hanyalah likelihood cacatnya. Hitung gabungan tiap mesin, lalu bagi gabungan mesin pertama dengan total gabungan cacat.
+**Ditanya.** $P(A \mid C)$ untuk satu produk cacat yang teramati. Prior sama, jadi yang membedakan hanyalah likelihood cacatnya.
 
 </Langkah>
-<Langkah judul="Langkah 1 · Hitung kedua gabungan">
+
+<Langkah judul="Langkah 1 · Gabungan tiap mesin, lalu bagi totalnya">
 
 $$
 \begin{aligned}
-P(A \text{ dan } C) &= 0{,}5 \times 0{,}1 = 0{,}05 &&\text{(prior A kali likelihood cacat A)},\\
-P(B \text{ dan } C) &= 0{,}5 \times 0{,}3 = 0{,}15 &&\text{(prior B kali likelihood cacat B)}.
-\end{aligned}
-$$
-
-</Langkah>
-<Langkah judul="Langkah 2 · Bagi dengan total gabungan cacat">
-
-$$
-\begin{aligned}
-P(A \mid C) &= \frac{0{,}05}{0{,}05 + 0{,}15} &&\text{(Teorema Bayes)}\\
-&= \frac{0{,}05}{0{,}20} &&\text{(peluang total cacat)}\\
+P(A \text{ dan } C) &= 0{,}5 \times 0{,}1 = 0{,}05 &&\text{(prior A kali likelihood A)},\\
+P(B \text{ dan } C) &= 0{,}5 \times 0{,}3 = 0{,}15 &&\text{(prior B kali likelihood B)},\\[4pt]
+P(A \mid C) &= \frac{0{,}05}{0{,}05 + 0{,}15} = \frac{0{,}05}{0{,}20} &&\text{(Bayes; penyebut total cacat)}\\
 &= \boxed{0{,}25} &&\text{(peluang revisi)}.
 \end{aligned}
 $$
 
-</Langkah>
-<Langkah judul="Cek dan jawaban akhir">
-
-**Cek.** Posterior mesin kedua adalah $0{,}15/0{,}20 = 0{,}75$, dan $0{,}25 + 0{,}75 = 1$. Arahnya masuk akal: mesin kedua tiga kali lebih sering cacat, jadi cacat lebih mungkin berasal darinya.
-
-**Jawaban akhir.** $P(A \mid C) = \boxed{0{,}25}$.
+**Cek dan interpretasi.** Posterior mesin kedua $0{,}15/0{,}20 = 0{,}75$, dan $0{,}25 + 0{,}75 = 1$; mesin kedua tiga kali lebih sering cacat, jadi cacat lebih mungkin berasal darinya. **Jawaban akhir:** $P(A \mid C) = \boxed{0{,}25}$.
 
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Revisi Bayes sumur minyak dengan tabel revisi" tingkat="sedang" id="ex-msp-04-04-002" hasil="0.6667">
-<Langkah judul="Langkah 1 · Diketahui">
 
-**Diketahui.** Pada hlm. 32 sampai 35, peluang prior sumur berhasil adalah $P(S) = 0{,}4$ dan gagal $P(U) = 0{,}6$. Peluang uji rinci pada sumur berhasil adalah $P(D \mid S) = 0{,}6$, sedangkan pada sumur gagal $P(D \mid U) = 0{,}2$.
+<Langkah judul="Diketahui dan ditanya">
 
-**Ditanya.** Peluang revisi sumur berhasil sesudah uji rinci teramati, yaitu $P(S \mid D)$.
+**Diketahui.** Prior berhasil $P(S) = 0{,}4$, gagal $P(U) = 0{,}6$; uji rinci $P(D \mid S) = 0{,}6$ dan $P(D \mid U) = 0{,}2$ (hlm. 32–35). Partisinya sah: prior berjumlah $0{,}4 + 0{,}6 = 1$.
 
-</Langkah>
-<Langkah judul="Langkah 2 · Model">
-
-Partisinya adalah dua penyebab yang saling lepas dan lengkap secara kolektif: berhasil ($S$) atau gagal ($U$), dengan prior berjumlah $0{,}4 + 0{,}6 = 1$. Buktinya adalah uji rinci ($D$) yang sudah teramati, jadi pertanyaan meminta arah balik dari likelihood menuju posterior.
-
-**Kenapa modelnya Bayes, bukan peluang bersyarat biasa.** Peluang total bukti $P(D)$ belum diberikan dan harus dibangun dari kedua gabungan penyebab. Tabel revisi dosen menjaga urutannya tetap rapi: prior, likelihood, gabungan, lalu revisi.
+**Ditanya.** $P(S \mid D)$. Peluang total $P(D)$ belum diberikan dan harus dibangun dari kedua gabungan, jadi modelnya Bayes, bukan bersyarat biasa.
 
 </Langkah>
-<Langkah judul="Langkah 3 · Rumus">
 
-$$
-P(S \mid D) = \frac{P(S) \times P(D \mid S)}{P(S) \times P(D \mid S) + P(U) \times P(D \mid U)}.
-$$
-
-Pembilang adalah gabungan sumur berhasil dengan bukti uji rinci. Penyebut adalah peluang total uji rinci dari kedua penyebab dalam partisi.
-
-</Langkah>
-<Langkah judul="Langkah 4 · Substitusi">
-
-<TabelGeser judul="Tabel revisi peluang sumur minyak (hlm. 35)">
+<Langkah judul="Langkah 1 · Tabel revisi, lalu rumusnya">
 
 | Kejadian | Prior | Bersyarat | Gabungan | Revisi |
-| --- | ---: | ---: | ---: | ---: |
+| --- | ---: | ---: | --- | --- |
 | $S$ (berhasil) | 0,4 | 0,6 | $0{,}4 \times 0{,}6 = 0{,}24$ | $0{,}24/0{,}36 = 0{,}667$ |
 | $U$ (gagal) | 0,6 | 0,2 | $0{,}6 \times 0{,}2 = 0{,}12$ | $0{,}12/0{,}36 = 0{,}333$ |
 | Total gabungan |  |  | 0,36 | 1,000 |
 
-</TabelGeser>
-
 $$
 \begin{aligned}
-P(S \mid D) &= \frac{0{,}4 \times 0{,}6}{(0{,}4 \times 0{,}6) + (0{,}6 \times 0{,}2)} &&\text{(substitusi prior dan likelihood)}\\
-&= \frac{0{,}24}{0{,}24 + 0{,}12} &&\text{(hitung kedua gabungan)}\\
-&= \frac{0{,}24}{0{,}36} &&\text{(peluang total uji rinci)}.
+P(S \mid D) &= \frac{P(S) \times P(D \mid S)}{P(S) \times P(D \mid S) + P(U) \times P(D \mid U)} &&\text{(Teorema Bayes)}\\
+&= \frac{0{,}4 \times 0{,}6}{(0{,}4 \times 0{,}6) + (0{,}6 \times 0{,}2)} = \frac{0{,}24}{0{,}24 + 0{,}12} &&\text{(kedua gabungan)}\\
+&= \frac{0{,}24}{0{,}36} = \boxed{0{,}6667} &&\text{(4 angka desimal)}.
 \end{aligned}
 $$
 
-</Langkah>
-<Langkah judul="Langkah 5 · Hasil">
-
-$$
-P(S \mid D) = \frac{0{,}24}{0{,}36} = \boxed{0{,}6667} \quad \text{(peluang revisi, 4 angka desimal)}.
-$$
-
-Pasangannya adalah $P(U \mid D) = 0{,}12/0{,}36 = 0{,}3333$. Keduanya berjumlah $0{,}6667 + 0{,}3333 = 1{,}0000$, jadi cek total posterior lolos.
-
-</Langkah>
-<Langkah judul="Langkah 6 · Interpretasi">
-
-Bukti uji rinci menaikkan peluang berhasil dari prior 0,4 menjadi posterior sekitar 0,667. Kenaikan itu masuk akal karena uji rinci tiga kali lebih sering muncul pada sumur berhasil daripada sumur gagal. Sesudah bukti ini, sumur berhasil menjadi dua kali lebih mungkin daripada sumur gagal, sesuai perbandingan gabungan $0{,}24$ berbanding $0{,}12$.
+**Interpretasi.** Uji rinci menaikkan peluang berhasil dari 0,4 menjadi sekitar 0,667, karena uji itu tiga kali lebih sering muncul pada sumur berhasil. Pasangannya $P(U \mid D) = 0{,}12/0{,}36 = 0{,}3333$, dan keduanya berjumlah $1{,}0000$.
 
 <Gambar src="/materi-berbayar/msp/peluang-bayes-minyak.png" alt="Diagram batang membandingkan peluang prior dan posterior. Berhasil naik dari 0,400 menjadi 0,667, gagal turun dari 0,600 menjadi 0,333." width={1280} height={640} caption="Revisi Bayes sumur minyak hlm. 35: bukti uji rinci menaikkan peluang berhasil dari 0,4 menjadi sekitar 0,667." />
 
 **Jawaban akhir.** $P(S \mid D) = \boxed{0{,}6667}$.
 
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Tes penyakit langka: kenapa hasil positif belum berarti sakit" tingkat="ujian" id="ex-msp-04-04-003" hasil="0.1667">
+
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Prevalensi suatu penyakit adalah $P(S) = 0{,}01$. Tes memberi hasil positif pada $0{,}99$ dari penderita dan pada $0{,}05$ dari bukan penderita, jadi $P(+ \mid S) = 0{,}99$, $P(\text{bukan } S) = 0{,}99$, dan $P(+ \mid \text{bukan } S) = 0{,}05$.
+**Diketahui.** Prevalensi $P(S) = 0{,}01$; $P(+ \mid S) = 0{,}99$, $P(\text{bukan } S) = 0{,}99$, $P(+ \mid \text{bukan } S) = 0{,}05$.
 
-**Ditanya.** Peluang seseorang benar-benar menderita penyakit jika hasil tesnya positif, $P(S \mid +)$.
-
-</Langkah>
-<Langkah judul="Ide/Strategi Pengerjaan">
-
-Ini Bayes dengan prior yang sangat kecil. Hitung kedua gabungan lebih dulu, lalu perhatikan perbandingannya: gabungan positif palsu berasal dari kelompok bukan penderita yang jauh lebih besar, jadi gabungan itu bisa mengalahkan gabungan positif benar walaupun likelihood tesnya tinggi.
-
-**Kenapa rumus ini yang dipakai:** Pertanyaan membalik arah yang diketahui: data memberi $P(+ \mid S)$, sedangkan yang ditanya $P(S \mid +)$, dan pembalikan arah bersyarat seperti itu adalah sinyal Teorema Bayes. Menjawab dengan likelihood 0,99 tidak cocok karena angka itu mengabaikan prior penyakit yang hanya 0,01. Peluang bersyarat tanpa penyebut peluang total juga belum beres karena hasil positif bisa datang dari kelompok penderita maupun bukan penderita.
+**Ditanya.** $P(S \mid +)$. Pertanyaan membalik arah yang diketahui, jadi sinyalnya Bayes — menjawab 0,99 berarti mengabaikan prior 0,01.
 
 </Langkah>
-<Langkah judul="Langkah 1 · Hitung kedua gabungan">
+
+<Langkah judul="Langkah 1 · Kedua gabungan, lalu bagi total positif">
 
 $$
 \begin{aligned}
-P(S \text{ dan } +) &= 0{,}01 \times 0{,}99 = 0{,}0099 &&\text{(prior penderita kali likelihood positif)},\\
-P(\text{bukan } S \text{ dan } +) &= 0{,}99 \times 0{,}05 = 0{,}0495 &&\text{(prior bukan penderita kali likelihood positif palsu)}.
+P(S \text{ dan } +) &= 0{,}01 \times 0{,}99 = 0{,}0099 &&\text{(positif benar)},\\
+P(\text{bukan } S \text{ dan } +) &= 0{,}99 \times 0{,}05 = 0{,}0495 &&\text{(positif palsu)},\\[4pt]
+P(S \mid +) &= \frac{0{,}0099}{0{,}0099 + 0{,}0495} = \frac{0{,}0099}{0{,}0594} &&\text{(Bayes; total positif)}\\
+&= \boxed{0{,}1667} &&\text{(4 angka desimal)}.
 \end{aligned}
 $$
 
-</Langkah>
-<Langkah judul="Langkah 2 · Bagi dengan total gabungan hasil positif">
-
-$$
-\begin{aligned}
-P(S \mid +) &= \frac{0{,}0099}{0{,}0099 + 0{,}0495} &&\text{(Teorema Bayes)}\\
-&= \frac{0{,}0099}{0{,}0594} &&\text{(peluang total hasil positif)}\\
-&= \boxed{0{,}1667} &&\text{(peluang revisi, 4 angka desimal)}.
-\end{aligned}
-$$
+**Interpretasi dan cek.** Positif palsu dari kelompok bukan penderita yang besar ($0{,}0495$) jauh mengalahkan positif benar ($0{,}0099$), jadi hanya sekitar seperenam hasil positif yang benar-benar sakit. Posterior pasangannya $0{,}0495/0{,}0594 = 0{,}8333$, berjumlah 1. **Jawaban akhir:** $P(S \mid +) = \boxed{0{,}1667}$.
 
 </Langkah>
-<Langkah judul="Cek dan jawaban akhir">
 
-**Cek.** Hasilnya kecil karena penyakitnya langka: hasil positif palsu dari kelompok besar bukan penderita ($0{,}0495$) jauh lebih banyak daripada hasil positif benar ($0{,}0099$). Posterior pasangannya adalah $0{,}0495/0{,}0594 = 0{,}8333$, dan keduanya berjumlah 1.
-
-**Jawaban akhir.** $P(S \mid +) = \boxed{0{,}1667}$.
-
-</Langkah>
 </Contoh>
 
 ## Kesalahan umum
+
+| Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
+| --- | --- | --- |
+| Menukar likelihood dengan posterior, mis. menjawab 0,99 untuk sakit bila positif | $P(+ \mid S)$ berarah maju, pertanyaan meminta $P(S \mid +)$ | Tulis arah yang diketahui dan yang ditanya dulu |
+| Mengabaikan base rate yang sangat kecil | Kelompok besar mendominasi penyebut: palsu 0,0495 melawan benar 0,0099 | Hitung gabungan semua penyebab, bukan likelihood sendirian |
+| Lupa satu penyebab di penyebut peluang total | Total bukti terlalu kecil, posterior tersisa membengkak | Periksa partisi: saling lepas, lengkap, prior berjumlah 1 |
+| Memakai peluang total sebagai posterior | $P(A)$ menjawab peluang bukti, bukan asal penyebabnya | Bagi gabungan yang ditanya dengan peluang total |
+| Memakai prior sebagai jawaban akhir | Bukti ber-likelihood beda antarpenyebab wajib menggeser dugaan | Penyebab yang lebih cocok dengan bukti harus naik |
+| Tidak memeriksa total posterior | Gabungan salah atau penyebab hilang tidak terlihat dari satu angka | Jumlahkan semua posterior, pastikan 1 sebelum pembulatan |
 
 <KesalahanUmum>
 
 <Salah>
 
-**Memakai prior sebagai jawaban akhir Bayes.** Melaporkan peluang sumur berhasil tetap 0,4 setelah hasil uji rinci diketahui.
+**Tes "99% akurat", jadi peluang sakit bila positif 0,99.**
 
 </Salah>
+
 <Benar>
 
-**Bukti baru wajib merevisi prior.** Likelihood uji rinci lebih besar pada sumur berhasil, jadi posteriornya naik menjadi $P(S \mid D) = 0{,}6667$ (hlm. 34 dan 35).
+**Posterior juga bergantung prior:** dengan prevalensi 0,01 hasilnya hanya $0{,}1667$, karena positif palsu mendominasi penyebut.
 
 </Benar>
 
 <Salah>
 
-**Menukar likelihood dengan posterior.** Menyimpulkan peluang sakit bila tes positif adalah 0,99 karena tesnya "99% akurat" pada penderita.
+**Peluang sumur berhasil tetap 0,4 sesudah uji rinci diketahui.**
 
 </Salah>
+
 <Benar>
 
-**Posterior juga bergantung pada prior.** Dengan prevalensi 0,01, posteriornya hanya $0{,}1667$ karena positif palsu dari kelompok bukan penderita yang besar mendominasi penyebut.
-
-</Benar>
-
-<Salah>
-
-**Melupakan satu penyebab pada penyebut.** Menghitung posterior hanya dari dua penyebab padahal ada penyebab ketiga yang juga bisa menghasilkan bukti yang sama.
-
-</Salah>
-<Benar>
-
-**Penyebut harus memuat semua penyebab.** $B_1, \ldots, B_k$ wajib saling lepas dan lengkap secara kolektif (hlm. 31); penyebab yang hilang membuat posterior terlalu besar.
-
-</Benar>
-
-<Salah>
-
-**Tidak memeriksa total kolom revisi.** Menerima hasil Bayes apa adanya tanpa menjumlahkan posterior semua penyebab.
-
-</Salah>
-<Benar>
-
-**Total posterior selalu 1.** Pada tabel revisi sumur minyak, $0{,}667 + 0{,}333 = 1{,}000$ (hlm. 35); total yang menyimpang dari 1 menandakan gabungan yang salah hitung.
+**Bukti baru wajib merevisi prior:** likelihood uji rinci lebih besar pada sumur berhasil, jadi $P(S \mid D) = 0{,}6667$ (hlm. 34–35).
 
 </Benar>
 
 </KesalahanUmum>
 
-<TabelGeser judul="Jebakan klasik Teorema Bayes">
-
-| Jebakan Klasik | Mengapa Keliru | Cara Aman |
-| --- | --- | --- |
-| Menukar likelihood dengan posterior, misalnya menjawab 0,99 untuk peluang sakit bila tes positif | Likelihood $P(+ \mid S)$ berarah maju, sedangkan pertanyaan meminta arah balik $P(S \mid +)$ | Tulis arah syarat yang diketahui dan yang ditanya sebelum memilih rumus |
-| Mengabaikan base rate atau prior yang sangat kecil | Kelompok penyebab yang besar bisa mendominasi penyebut walaupun likelihoodnya kecil, seperti positif palsu 0,0495 melawan positif benar 0,0099 | Selalu hitung gabungan prior kali likelihood untuk semua penyebab, bukan likelihood sendirian |
-| Melupakan satu penyebab pada penyebut | Peluang total bukti menjadi terlalu kecil sehingga posterior penyebab yang tersisa membengkak | Periksa partisi: saling lepas, lengkap secara kolektif, dan prior berjumlah 1 |
-| Memakai peluang total sebagai jawaban posterior | Peluang total $P(A)$ menjawab peluang bukti muncul, bukan peluang asal penyebabnya | Bagi gabungan penyebab yang ditanya dengan peluang total bukti |
-| Memakai prior sebagai jawaban akhir sesudah bukti teramati | Bukti dengan likelihood yang berbeda antarpenyebab wajib menggeser dugaan awal | Bandingkan arah revisi dengan likelihoodnya: penyebab yang lebih cocok dengan bukti harus naik |
-| Tidak memeriksa total posterior | Gabungan yang salah hitung atau penyebab yang hilang tidak akan terlihat dari satu posterior saja | Jumlahkan posterior semua penyebab dan pastikan hasilnya 1 sebelum pembulatan |
-
-</TabelGeser>
-
 ## Ringkasan
 
 <Ringkasan>
 
-- **Tag posisi bab: Pra-UTS.** Bab 4 adalah materi pra-UTS menurut blueprint; Bayes di sini menutup bab dengan pola prior yang direvisi bukti.
-- **Teorema Bayes** merevisi prior menjadi posterior: gabungan prior kali likelihood dibagi dengan peluang total buktinya (hlm. 31).
-- **Tabel revisi** (prior, bersyarat, gabungan, revisi) adalah cara kerja yang aman. Total kolom revisi harus tepat 1 (hlm. 35).
-- **Efek base rate**: prior yang sangat kecil bisa membuat posterior tetap kecil, walaupun likelihoodnya besar.
-- **Alur prior → likelihood → posterior**: yang dibandingkan antarpenyebab adalah gabungan prior kali likelihood, lalu tiap gabungan dibagi peluang total bukti.
-- **Pilih alat dari arah pertanyaan**: peluang bukti muncul berarti peluang total, sedangkan asal penyebab sesudah bukti teramati berarti Bayes.
-- Syarat penyebab: saling lepas dan lengkap secara kolektif, dengan prior berjumlah 1.
+- **Bayes** merevisi prior menjadi posterior: gabungan prior kali likelihood dibagi peluang total bukti (hlm. 31).
+- **Syarat penyebab:** partisi saling lepas dan lengkap secara kolektif, prior berjumlah 1; total kolom revisi tepat 1 (hlm. 35).
+- **Base rate:** prior sangat kecil bisa membuat posterior tetap kecil walaupun likelihoodnya besar.
+- **Pilih alat dari arah pertanyaan:** peluang bukti muncul berarti peluang total, asal penyebab sesudah bukti berarti Bayes.
 
 </Ringkasan>
 
-**Kenapa bab ini fondasi wajib UAS:** Pola prior yang direvisi bukti menjadi posterior melatih arah baca peluang bersyarat yang benar. Perbedaan $P(\text{data} \mid H_0)$ dan $P(H_0 \mid \text{data})$ adalah jantung salah tafsir nilai-p pada uji hipotesis, jadi ketelitian arah syarat di subbab ini menentukan ketepatan tafsir pada UAS.
-
-**Jebakan Ujian yang Sering Bikin Keliru:**
-
-- Menukar likelihood dengan posterior, misalnya menyimpulkan peluang sakit bila tes positif adalah 0,99 hanya karena tes memberi hasil positif pada 0,99 dari penderita.
-- Memakai prior sebagai jawaban akhir setelah bukti baru muncul, padahal bukti dengan likelihood yang berbeda antarpenyebab wajib merevisi prior itu.
-- Melupakan satu penyebab pada penyebut peluang total, atau mengabaikan prior yang sangat kecil, sehingga posterior terlihat jauh lebih besar daripada seharusnya.
+**Kaitannya dengan UAS:** tafsir uji diagnostik persis soal Bayes ini — sensitivitas $P(+ \mid \text{sakit})$ bukan peluang sakit sesudah hasil positif, karena prevalensi sebagai base rate menentukan posteriornya. Arah yang sama menjaga tafsir nilai-p tetap benar pada uji hipotesis: nilai-p adalah $P(\text{data} \mid H_0)$, bukan $P(H_0 \mid \text{data})$.
 
 ## Latihan
 
 <Latihan bab="04-peluang-dasar" subbab="peluang-dasar-dan-bayes" />
 
-Latihan berikut mengikuti gaya soal dosen: **Bagian I** menguji alasan dan interpretasi bisnis (esai), **Bagian II** adalah studi kasus hitungan bertahap. Kerjakan dulu sendiri, lalu buka kunci pembahasannya.
+Gaya soal dosen: **Bagian I** alasan dan interpretasi bisnis, **Bagian II** studi kasus hitungan. Kerjakan dulu sendiri, lalu buka kuncinya.
 
 <Contoh judul="Bagian I · Kenapa posterior bisa jauh dari likelihood pada penyakit langka?" tingkat="ujian" id="ex-msp-04-04-004" hitungan="false">
+
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Sebuah tes mendeteksi penyakit langka dengan $P(+ \mid S) = 0{,}99$, tetapi prevalensinya hanya $0{,}01$ dan peluang positif palsunya $0{,}05$. Posteriornya ternyata hanya $0{,}1667$.
+**Diketahui.** $P(+ \mid S) = 0{,}99$, prevalensi $0{,}01$, positif palsu $0{,}05$, dan posteriornya hanya $0{,}1667$.
 
-**Ditanya.** Jelaskan dengan bahasa bisnis kenapa hasil positif pada tes yang "hampir selalu benar" tetap lebih mungkin berasal dari orang sehat.
-
-</Langkah>
-<Langkah judul="Ide/Strategi Pengerjaan">
-
-Bandingkan ukuran kedua kelompok sebelum membandingkan likelihoodnya. Kelompok bukan penderita 99 kali lebih besar daripada kelompok penderita, jadi walaupun tingkat positif palsunya kecil, jumlah positif palsunya bisa mengalahkan jumlah positif benar.
+**Ditanya.** Kenapa hasil positif tes yang "hampir selalu benar" tetap lebih mungkin berasal dari orang sehat?
 
 </Langkah>
-<Langkah judul="Jawab · Base rate menentukan siapa yang mendominasi penyebut">
 
-Bayangkan 10.000 orang dites. Hanya 100 yang sakit, dan tes menangkap sekitar 99 di antaranya.
+<Langkah judul="Jawab · Base rate menentukan penyebutnya">
 
-Sisanya 9.900 orang sehat, dan 5% dari mereka — sekitar 495 orang — ikut positif palsu. Jadi dari sekitar 594 hasil positif, hanya 99 yang benar-benar sakit: kira-kira seperenam, persis posterior $0{,}1667$ pada contoh.
-
-<TabelGeser judul="Frekuensi harapan dari 10.000 orang yang dites">
+Kelompok bukan penderita 99 kali lebih besar, jadi tingkat positif palsu yang kecil pun menghasilkan jumlah yang besar. Dari 10.000 orang: hanya 100 sakit dan sekitar 99 tertangkap tes, sedangkan 5% dari 9.900 orang sehat — sekitar 495 orang — ikut positif palsu.
 
 | Kelompok | Banyak orang | Hasil positif |
 | --- | ---: | ---: |
 | Sakit | 100 | 99 positif benar |
 | Sehat | 9.900 | 495 positif palsu |
-| Total hasil positif |  | 594, dengan $99/594 = 0{,}1667$ benar-benar sakit |
+| Total positif |  | 594, dengan $99/594 = 0{,}1667$ benar-benar sakit |
 
-</TabelGeser>
-
-Pelajaran bisnisnya: akurasi tes tidak bisa dibaca dari likelihood saja. Keputusan sesudah hasil positif — misalnya tes lanjutan yang mahal — harus didasarkan pada posterior, yang menimbang seberapa langka penyakitnya di populasi yang dites. Mengabaikan base rate adalah kesalahan yang sama dengan mengabaikan prior pada rumus Bayes.
+Keputusan sesudah hasil positif, misalnya tes lanjutan yang mahal, harus didasarkan pada posterior, bukan akurasi tes saja. Mengabaikan base rate sama dengan mengabaikan prior pada rumus Bayes.
 
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Bagian I · Kapan Teorema Bayes tidak boleh dipakai?" tingkat="ujian" id="ex-msp-04-04-005" hitungan="false">
+
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Sebuah tim ingin memakai Bayes untuk menebak penyebab keterlambatan pengiriman, tetapi daftar penyebabnya hanya memuat dua kurir, padahal sebagian keterlambatan berasal dari gudang. Peluang prior kedua kurir juga dijumlahkan menjadi 1.
+**Diketahui.** Tim menebak penyebab keterlambatan hanya dari dua kurir, padahal sebagian keterlambatan berasal dari gudang; prior kedua kurir dijumlahkan menjadi 1.
 
-**Ditanya.** Syarat Bayes apa yang dilanggar, dan apa akibatnya pada posterior yang dihitung?
-
-</Langkah>
-<Langkah judul="Ide/Strategi Pengerjaan">
-
-Periksa syarat pada hlm. 31 satu per satu: penyebab harus saling lepas dan lengkap secara kolektif, dengan prior berjumlah 1 atas seluruh penyebab yang mungkin. Tanyakan apakah daftar dua kurir itu menghabiskan seluruh kemungkinan penyebab keterlambatan.
+**Ditanya.** Syarat Bayes apa yang dilanggar, dan apa akibatnya pada posterior?
 
 </Langkah>
-<Langkah judul="Jawab · Penyebab yang hilang membuat posterior terlalu besar">
 
-Syarat yang dilanggar adalah kelengkapan secara kolektif: penyebab gudang tidak masuk daftar, jadi $B_1, \ldots, B_k$ tidak menghabiskan ruang sampel penyebab. Akibatnya penyebut Bayes — peluang total bukti keterlambatan — terlalu kecil, karena gabungan penyebab gudang tidak ikut dijumlahkan. Kedua posterior kurir pun membengkak dan berjumlah 1 di antara mereka sendiri, seolah-olah gudang tidak pernah menjadi penyebab.
+<Langkah judul="Jawab · Penyebab hilang membuat posterior terlalu besar">
 
-Perbaikannya bukan mengganti rumusnya, melainkan melengkapi daftar penyebabnya (termasuk kategori "penyebab lain" bila perlu) dan membagi ulang priornya agar berjumlah 1 atas daftar yang lengkap. Bayes hanya sah bila setiap cara bukti itu bisa muncul sudah terwakili di penyebut.
+Syarat yang dilanggar kelengkapan secara kolektif (hlm. 31): penyebab gudang tidak masuk daftar, jadi penyebut peluang total keterlambatan terlalu kecil. Kedua posterior kurir membengkak dan berjumlah 1 di antara mereka sendiri, seolah gudang tidak pernah menjadi penyebab.
+
+Perbaikannya melengkapi daftar penyebabnya, termasuk kategori "penyebab lain" bila perlu, lalu membagi ulang prior agar berjumlah 1 atas daftar lengkap. Bayes hanya sah bila setiap cara bukti bisa muncul terwakili di penyebut.
 
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Bagian II · Studi kasus QC e-commerce: keterlambatan dari gudang mana?" tingkat="ujian" id="ex-msp-04-04-006" hasil="0.6667, 0.3333">
+
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui:** Sebuah marketplace mengirim pesanan dari dua gudang. Gudang 1 menangani 60% pesanan dan Gudang 2 menangani 40% pesanan. Peluang terlambat dari Gudang 1 adalah $0{,}05$ dan dari Gudang 2 adalah $0{,}15$.
+**Diketahui.** Gudang 1 menangani 60% pesanan dengan peluang terlambat $0{,}05$; Gudang 2 menangani 40% dengan peluang terlambat $0{,}15$.
 
-**Ditanya.** Satu pesanan teramati terlambat, dan asal gudangnya belum diketahui.
-
-- (a) Berapa peluang pesanan itu berasal dari Gudang 2?
-- (b) Berapa peluangnya berasal dari Gudang 1?
-- (c) Gudang mana yang harus diprioritaskan untuk perbaikan?
+**Ditanya.** Satu pesanan terlambat: (a) peluang berasal dari Gudang 2; (b) peluang dari Gudang 1; (c) gudang mana yang diprioritaskan untuk perbaikan?
 
 </Langkah>
-<Langkah judul="Ide/Strategi Pengerjaan">
 
-Ini Bayes dua penyebab dengan prior $0{,}6$ dan $0{,}4$ serta likelihood terlambat $0{,}05$ dan $0{,}15$. Hitung gabungan tiap gudang, bagi dengan total gabungan terlambat, lalu baca posterior terbesar sebagai prioritas perbaikan.
-
-</Langkah>
-<Langkah judul="Langkah 1 · Hitung gabungan dan posteriornya">
+<Langkah judul="Langkah 1 · Gabungan dan posterior kedua gudang">
 
 $$
 \begin{aligned}
-P(G_1 \text{ dan terlambat}) &= 0{,}6 \times 0{,}05 = 0{,}03 &&\text{(prior Gudang 1 kali likelihood terlambat)},\\
-P(G_2 \text{ dan terlambat}) &= 0{,}4 \times 0{,}15 = 0{,}06 &&\text{(prior Gudang 2 kali likelihood terlambat)},\\[4pt]
-P(G_2 \mid \text{terlambat}) &= \frac{0{,}06}{0{,}03 + 0{,}06} &&\text{(Teorema Bayes)}\\
-&= \boxed{0{,}6667} &&\text{(peluang revisi Gudang 2)},\\[4pt]
+P(G_1 \text{ dan terlambat}) &= 0{,}6 \times 0{,}05 = 0{,}03 &&\text{(prior kali likelihood Gudang 1)},\\
+P(G_2 \text{ dan terlambat}) &= 0{,}4 \times 0{,}15 = 0{,}06 &&\text{(prior kali likelihood Gudang 2)},\\[4pt]
+P(G_2 \mid \text{terlambat}) &= \frac{0{,}06}{0{,}03 + 0{,}06} = \boxed{0{,}6667} &&\text{(Teorema Bayes)},\\[4pt]
 P(G_1 \mid \text{terlambat}) &= \frac{0{,}03}{0{,}09} = \boxed{0{,}3333} &&\text{(peluang revisi Gudang 1)}.
 \end{aligned}
 $$
 
-</Langkah>
-<Langkah judul="Langkah 2 · Baca keputusan bisnisnya">
-
-Walaupun Gudang 2 menangani pesanan lebih sedikit, tingkat keterlambatannya tiga kali lipat, sehingga dua dari tiga pesanan terlambat berasal darinya. Perbaikan proses pengiriman sebaiknya diprioritaskan ke Gudang 2.
+**Keputusan dan cek.** Gudang 2 menangani pesanan lebih sedikit, tetapi tingkat keterlambatannya tiga kali lipat sehingga dua dari tiga pesanan terlambat berasal darinya — prioritaskan Gudang 2. Total posterior $0{,}6667 + 0{,}3333 = 1{,}0000$. **Jawaban akhir:** $P(G_2 \mid \text{terlambat}) = \boxed{0{,}6667}$, $P(G_1 \mid \text{terlambat}) = \boxed{0{,}3333}$.
 
 </Langkah>
-<Langkah judul="Cek dan jawaban akhir">
 
-**Cek.** $0{,}6667 + 0{,}3333 = 1{,}0000$, dan arahnya masuk akal: likelihood terlambat Gudang 2 tiga kali Gudang 1, cukup untuk membalik keunggulan prior Gudang 1.
-
-**Jawaban akhir.** $P(G_2 \mid \text{terlambat}) = \boxed{0{,}6667}$ dan $P(G_1 \mid \text{terlambat}) = \boxed{0{,}3333}$; prioritaskan Gudang 2.
-
-</Langkah>
 </Contoh>

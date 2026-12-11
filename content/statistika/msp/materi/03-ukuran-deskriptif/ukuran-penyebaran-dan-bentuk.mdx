@@ -11,244 +11,136 @@ sumber:
 prasyarat: ["ukuran-pemusatan", "ukuran-letak"]
 estimasi_menit: 35
 ---
-
 ## Tujuan belajar
 
 <TujuanBelajar>
 
-Setelah halaman ini kamu bisa melakukan hal-hal berikut.
-
-- Menghitung jangkauan dan jangkauan antarkuartil (IQR), serta menjelaskan kelemahan jangkauan terhadap pencilan.
-- Menghitung ragam dan simpangan baku sampel langkah demi langkah dengan penyebut $n-1$.
-- Membandingkan penyebaran dua kumpulan data, termasuk yang satuannya berbeda, memakai koefisien variasi.
-- Menghitung z-score, memakai ambang $\pm 3$ untuk menandai pencilan ekstrem, dan membaca kemencengan dari hubungan mean dan median.
+- Menghitung jangkauan, IQR, ragam dan simpangan baku sampel (penyebut $n-1$).
+- Membandingkan penyebaran antarskala dengan koefisien variasi (CV).
+- Menghitung z-score, menandai pencilan ekstrem $\pm 3$, dan membaca kemencengan.
 
 </TujuanBelajar>
 
-<Catatan judul="Peta Bab 3 dan posisi bab (Chapter 3 hlm. 21–40)">
-
-Bab 3 membahas ukuran deskriptif numerik dengan enam sasaran: pemusatan, letak, penyebaran dan bentuk, statistik Excel dan ukuran populasi, eksplorasi grafis dan pencilan, serta hubungan dua variabel dan etika. Halaman ini membahas sasaran ketiga. IQR dan z-score di sini adalah alat yang akan dipakai untuk ringkasan lima angka dan deteksi pencilan pada subbab 3.5.
-
-**Tag posisi bab: Pra-UTS.** Bab 3 adalah materi pra-UTS. Perbandingan antarmetode (jangkauan vs IQR, simpangan baku vs CV) adalah bahan khas soal Bagian I, sedangkan hitungan lima langkah ragam adalah bahan khas Bagian II — kuasai keduanya.
-
-</Catatan>
-
 ## Prasyarat
 
-Pelajari [Ukuran pemusatan](ukuran-pemusatan) dan [Ukuran letak](ukuran-letak) terlebih dahulu.
-
-Ingat: mean dan median memberi tahu kamu di mana data berkumpul, tetapi dua kumpulan data bisa memiliki mean yang sama persis sambil menyebar dengan cara yang sangat berbeda. Halaman ini menjawab pertanyaan lanjutannya: seberapa jauh nilai-nilai itu menyebar dari pusatnya, dan ke arah mana sebarannya condong?
+Pelajari [Ukuran pemusatan](ukuran-pemusatan) dan [Ukuran letak](ukuran-letak) terlebih dahulu. Mean sama bisa menyembunyikan penyebaran sangat berbeda; halaman ini mengukur seberapa jauh nilai menyebar dari pusat dan ke mana ekornya condong.
 
 ## Gambaran dan intuisi
 
-Bayangkan dua kelas sama-sama memiliki mean nilai ujian 75. Di kelas pertama, semua nilai berada di antara 70 dan 80.
+**Intuisi 10 detik:** dua kelas ber-mean 75 — satu nilainya 70–80, satu lagi 30–100. Pusat sama, cerita berbeda. **Penyebaran** (*variation*, hlm. 21) mengukur keterpencaran itu; pusat tanpa penyebaran menyesatkan.
 
-Di kelas kedua, nilainya tersebar dari 30 sampai 100. Mean keduanya sama, tetapi ceritanya jauh berbeda: kelas pertama konsisten, kelas kedua campur aduk antara yang sangat siap dan yang tertinggal jauh.
-
-### Empat pertanyaan penyebaran dan bentuk
-
-**Penyebaran** (*variation*, hlm. 21) adalah ukuran seberapa terpencar nilai-nilai dalam satu kumpulan data. Pusat tanpa penyebaran menyesatkan: mean yang sama bisa berarti proses yang stabil atau proses yang liar.
-
-- **Seberapa lebar ujung ke ujung?** Jangkauan — cepat, tetapi ditentukan dua nilai paling ekstrem.
-- **Seberapa lebar separuh data yang lazim?** IQR — membaca $Q_1$ sampai $Q_3$, tahan pencilan.
-- **Lazimnya seberapa jauh nilai menyimpang dari mean?** Simpangan baku $S$ — pasangan alami mean, bersatuan data.
-- **Penyebaran itu besar atau kecil relatif terhadap pusatnya, dan condong ke mana?** Koefisien variasi untuk perbandingan antarskala, lalu bentuk (simetris atau menceng, hlm. 38) untuk arah ekornya.
-
-<BahasaGampang judul="Simpangan baku itu sebaran tembakan di papan target">
-
-Anggap mean itu titik tengah papan target panahan. Simpangan baku mengukur seberapa jauh anak panah biasanya meleset dari titik tengah itu.
-
-Simpangan baku kecil berarti semua anak panah menancap rapat di sekitar tengah. Simpangan baku besar berarti anak panahnya berpencar ke mana-mana, walaupun titik tengahnya sama.
-
-</BahasaGampang>
-
-<CekPaham pertanyaan="Dua data memiliki mean sama, 15,5. Data pertama nilainya rapat, data kedua menyebar jauh. Ukuran apa yang pasti berbeda?" jawaban="Simpangan bakunya. Data yang menyebar jauh memiliki simpangan baku lebih besar, persis seperti perbandingan Data A, B, dan C di hlm. 30." judul="Cek cepat sebelum masuk rumus" />
+- **Lebar ujung ke ujung?** Jangkauan — cepat, ditentukan dua nilai ekstrem.
+- **Lebar separuh lazim?** IQR dari $Q_1$ ke $Q_3$ — tahan pencilan.
+- **Jarak lazim dari mean?** Simpangan baku $S$ — pasangan mean, bersatuan data.
+- **Relatif terhadap pusat, condong ke mana?** CV untuk antarskala; bentuk untuk arah ekor.
 
 ## Definisi formal
 
-### Lebar ujung dan lebar tengah: jangkauan dan IQR
-
 <Definisi judul="Jangkauan dan IQR (hlm. 22 dan 24)">
 
-- **Jangkauan** (*range*) adalah ukuran penyebaran paling sederhana: selisih nilai terbesar dan nilai terkecil.
-- **Jangkauan antarkuartil** (*interquartile range*, IQR) adalah selisih kuartil ketiga dan kuartil pertama. IQR dipakai untuk menghilangkan masalah yang ditimbulkan pencilan, karena nilai-nilai ekstrem di ujung tidak ikut menentukan $Q_1$ dan $Q_3$.
+- **Jangkauan** (*range*): nilai terbesar dikurangi terkecil.
+- **IQR** (*interquartile range*): $Q_3 - Q_1$; menghilangkan masalah pencilan karena ujung ekstrem tidak menentukan kuartil.
 
 </Definisi>
-
-### Jarak lazim dari mean: ragam dan simpangan baku
 
 <Definisi judul="Ragam dan simpangan baku (hlm. 26 dan 27)">
 
-- **Ragam** (*variance*) adalah rata-rata (kurang lebih) dari kuadrat simpangan nilai terhadap mean.
-- **Simpangan baku** (*standard deviation*) adalah akar kuadrat ragam. Ini ukuran penyebaran yang paling umum dipakai, menunjukkan penyebaran di sekitar mean, dan satuannya sama dengan satuan data asal.
+- **Ragam** (*variance*): rata-rata (kurang lebih) kuadrat simpangan terhadap mean.
+- **Simpangan baku** (*standard deviation*): akar ragam; paling umum, bersatuan sama dengan data.
 
 </Definisi>
-
-### Penyebaran relatif, posisi relatif, dan bentuk
 
 <Definisi judul="Koefisien variasi, z-score, dan bentuk (hlm. 33, 35, dan 38)">
 
-- **Koefisien variasi** (*coefficient of variation*, CV) adalah simpangan baku dibagi mean, dikali 100%. CV selalu dinyatakan dalam persen dan menunjukkan penyebaran relatif terhadap mean, sehingga bisa membandingkan data bersatuan berbeda.
-- **Z-score** adalah banyaknya simpangan baku jarak suatu nilai dari mean. Nilai dengan z-score kurang dari $-3{,}0$ atau lebih dari $+3{,}0$ dianggap pencilan ekstrem. Di sini z-score baru dipakai sebagai alat baca posisi; di Bab 6 (Normal dan standardisasi) alat yang sama berubah menjadi alat hitung peluang pada kurva normal, dan di Bab 7–10 z-score menjadi statistik uji $Z$.
-- **Bentuk** (*shape*) menggambarkan pola sebaran, terutama arah ekornya. Pada pola lazim hlm. 38, sebaran simetris memiliki mean sama dengan median, menceng kanan memiliki median lebih kecil dari mean, dan menceng kiri memiliki mean lebih kecil dari median. Urutan mean–median ini petunjuk cepat, bukan hukum mutlak: nilai kembar dan gugus data bisa melanggarnya, jadi tetap lihat grafiknya.
+- **CV**: $S$ dibagi mean kali 100%; persen penyebaran relatif, bisa membandingkan satuan berbeda.
+- **Z-score**: banyak simpangan baku jarak nilai dari mean; di luar $\pm 3{,}0$ ditandai pencilan ekstrem.
+- **Bentuk** (*shape*): simetris mean $\approx$ median; menceng kanan median $<$ mean; menceng kiri mean $<$ median. Urutan ini petunjuk cepat, bukan hukum mutlak — tetap lihat grafik.
+- Simbol populasi: $\mu, \sigma^2, \sigma$; penduga sampelnya $\bar{X}, S^2, S$.
 
 </Definisi>
 
-<KamusSimbol judul="Kamus simbol subbab ini">
-
-| Simbol | Arti | Contoh pada halaman ini |
-| --- | --- | --- |
-| $X_{\text{terbesar}}, X_{\text{terkecil}}$ | Nilai maksimum dan minimum | Jangkauan $= 13 - 1 = 12$ |
-| $IQR$ | $Q_3 - Q_1$ | $57 - 30 = 27$ pada contoh hlm. 25 |
-| $S^2$ | Ragam sampel | $18{,}5714$ pada contoh data hlm. 29 |
-| $S$ | Simpangan baku sampel | $4{,}3095$ pada contoh yang sama |
-| $CV$ | Koefisien variasi, dalam persen | Saham A $10\%$, saham B $5\%$ |
-| $Z$ | Z-score suatu nilai | Skor SAT 620 memberi $Z = 1{,}3$ |
-| $\mu$, $\sigma^2$, $\sigma$ | Mean, ragam, dan simpangan baku **populasi** (parameter) | $\bar{X}$ dan $S$ adalah penduga sampelnya |
-| $x_i$ | Realisasi teramati pengamatan ke-$i$ | $x_1 = 10$ pada data hlm. 29 |
-
-</KamusSimbol>
-
 ## Rumus
-
-### Jangkauan membaca ujung, IQR membaca tengah
 
 <Rumus judul="Jangkauan dan IQR" latex={'\\text{Range} = X_{\\text{largest}} - X_{\\text{smallest}}, \\qquad IQR = Q_3 - Q_1'}>
 
-$$
-\begin{aligned}
-\text{Jangkauan} &= X_{\text{terbesar}} - X_{\text{terkecil}},\\[4pt]
-IQR &= Q_3 - Q_1.
-\end{aligned}
-$$
+$$\text{Jangkauan} = X_{\text{terbesar}} - X_{\text{terkecil}}, \qquad IQR = Q_3 - Q_1.$$
 
-**Cara membaca rumus ini.** Jangkauan hanya melihat dua nilai ujung, jadi jangkauan buta terhadap cara data tersebar di tengah dan sangat peka terhadap pencilan (hlm. 23). IQR hanya melihat 50% data di tengah, dari $Q_1$ sampai $Q_3$, jadi ujung-ujung ekstrem tidak bisa menggelembungkannya.
+**Bedah suku:** jangkauan hanya membaca dua ujung (buta tengah, peka pencilan, hlm. 23); IQR membaca 50% tengah sehingga ujung ekstrem tidak menggelembungkannya.
 
 </Rumus>
-
-### Ragam mengkuadratkan jarak, simpangan baku mengembalikan satuan
 
 <Rumus judul="Ragam dan simpangan baku sampel" latex={'S^2 = \\frac{\\sum_{i=1}^{n}(X_i - \\bar{X})^2}{n-1}, \\qquad S = \\sqrt{S^2}'}>
 
-$$
-\begin{aligned}
-S^2 &= \frac{\sum_{i=1}^{n}(X_i - \bar{X})^2}{n-1},\\[4pt]
-S &= \sqrt{S^2} = \sqrt{\frac{\sum_{i=1}^{n}(X_i - \bar{X})^2}{n-1}}.
-\end{aligned}
-$$
+$$S^2 = \frac{\sum_{i=1}^{n}(X_i - \bar{X})^2}{n-1}, \qquad S = \sqrt{S^2}.$$
 
-**Cara membaca rumus ini.** Pembilang menjumlahkan kuadrat jarak tiap nilai dari mean. Mengkuadratkan membuat jarak negatif dan positif sama-sama berkontribusi dan memberi hukuman lebih besar untuk nilai yang sangat jauh.
-
-Penyebutnya $n-1$, bukan $n$, karena ini ragam **sampel**: simpangan diukur dari $\bar{X}$ yang diduga dari data yang sama, dan jumlah simpangan $\sum (X_i - \bar{X})$ selalu nol sehingga hanya $n-1$ simpangan yang bebas. Membagi dengan $n$ akan meremehkan ragam populasi $\sigma^2$ secara sistematis. Akar kuadrat di akhir mengembalikan satuan kuadrat (misalnya cm kuadrat) menjadi satuan asal (cm). Karena itu $S^2$ dilaporkan dalam satuan kuadrat, sedangkan $S$ yang dibandingkan dengan data.
+**Bedah suku:** pembilang menjumlahkan kuadrat jarak ke mean — kuadrat membuat tanda hilang dan menghukum nilai sangat jauh. Penyebut $n-1$ karena simpangan diukur dari $\bar{X}$ dugaan data yang sama ($\sum (X_i-\bar{X}) = 0$, hanya $n-1$ bebas); membagi $n$ meremehkan $\sigma^2$. Akar mengembalikan satuan kuadrat ke satuan asal.
 
 </Rumus>
-
-### Membandingkan antarskala dan menandai nilai ekstrem
 
 <Rumus judul="Koefisien variasi dan z-score" latex={'CV = \\left(\\frac{S}{\\bar{X}}\\right) \\times 100\\%, \\qquad Z = \\frac{X - \\bar{X}}{S}'}>
 
-$$
-\begin{aligned}
-CV &= \left(\frac{S}{\bar{X}}\right) \times 100\%,\\[4pt]
-Z &= \frac{X - \bar{X}}{S}.
-\end{aligned}
-$$
+$$CV = \left(\frac{S}{\bar{X}}\right) \times 100\%, \qquad Z = \frac{X - \bar{X}}{S}.$$
 
-**Cara membaca rumus ini.** CV membagi penyebaran dengan besarnya pusat data, jadi CV menjawab "penyebarannya berapa persen dari meannya?". CV hanya bermakna untuk data berskala rasio dengan mean positif yang tidak mendekati nol; mean nol atau negatif membuat persennya meledak atau berbalik tanda.
-
-Z-score membagi jarak suatu nilai dari mean dengan simpangan baku, jadi satuannya hilang dan hasilnya berbunyi "nilai ini sekian simpangan baku di atas atau di bawah mean". Ambang $\lvert Z \rvert > 3$ adalah penanda pemeriksaan, bukan vonis pencilan — dan pada sampel kecil ambang itu bahkan mustahil tercapai: untuk $n = 8$, $\lvert Z \rvert$ terbesar yang mungkin hanya sekitar $2{,}47$, jadi ketiadaan $\lvert Z \rvert > 3$ pada data kecil bukan bukti data bersih.
+**Bedah suku:** CV menjawab "penyebaran berapa persen dari mean" — hanya bermakna untuk skala rasio, mean positif jauh dari nol. Z-score tanpa satuan: "sekian simpangan baku dari mean". Ambang $\lvert Z \rvert > 3$ penanda periksa, bukan vonis; pada $n = 8$ nilai $\lvert Z \rvert$ maksimum hanya sekitar $2{,}47$.
 
 </Rumus>
 
-<KapanDipakai judul="Pilih ukuran penyebaran yang tepat">
+| Kata kunci / struktur soal | Ukuran | Syarat kritis / jebakan |
+| --- | --- | --- |
+| "Selisih terbesar–terkecil" | Jangkauan | Satu pencilan menggelembungkan |
+| "Separuh tengah", data menceng | IQR, pasangan median | Mengabaikan ekor luar kuartil |
+| "Jarak lazim dari mean", data simetris | $S$, pasangan mean | Tetap tertarik pencilan (mean + kuadrat) |
+| "Bandingkan beda satuan/skala" | CV (persen) | Gagal bila mean nol/negatif/dekat nol |
+| "Seberapa ekstrem nilai ini" | Z-score, ambang $\pm 3$ | $n$ kecil: ambang 3 mustahil tercapai |
 
-| Ukuran | Membaca bagian data apa | Satuan | Pakai bila | Kelemahan utama |
-| --- | --- | --- | --- | --- |
-| **Jangkauan** | Dua nilai ujung saja | Satuan data | Gambaran tercepat; ujungnya memang informasi | Satu pencilan menggelembungkannya; buta terhadap tengah |
-| **IQR** $= Q_3 - Q_1$ | 50% data di tengah | Satuan data | Data menceng atau berpencilan; pasangan median | Mengabaikan perilaku ekor di luar kuartil |
-| **Ragam** $S^2$ | Semua nilai, lewat kuadrat jarak ke mean | Satuan kuadrat | Bahan hitung dan teori (ragam bisa dijumlahkan pada variabel bebas) | Tidak bisa dibandingkan langsung dengan data |
-| **Simpangan baku** $S$ | Semua nilai, jarak lazim ke mean | Satuan data | Ukuran utama bersama mean pada data cukup simetris | Tetap tertarik pencilan karena memakai mean dan kuadrat |
-| **CV** $= S/\bar{X} \times 100\%$ | Penyebaran relatif terhadap mean | Persen, tanpa satuan | Membandingkan data beda satuan atau beda skala mean | Gagal bila mean nol, negatif, atau dekat nol |
-
-Pasangan yang koheren: **median dengan IQR** untuk data menceng, **mean dengan simpangan baku** untuk data cukup simetris. Melaporkan mean sendirian tanpa ukuran penyebaran adalah ringkasan yang belum selesai.
-
-</KapanDipakai>
-
-### Membaca bentuk dari ekor dan urutan mean–median
-
-| Bentuk | Ekor panjang ke | Urutan lazim | Contoh cerita |
+| Bentuk | Ekor panjang ke | Urutan lazim | Contoh |
 | --- | --- | --- | --- |
-| Simetris | Kedua sisi seimbang | Mean $\approx$ median | Tinggi badan orang dewasa |
-| Menceng kanan (*right-skewed*) | Kanan (nilai besar langka) | Median $<$ mean | Harga rumah, waktu pengiriman |
-| Menceng kiri (*left-skewed*) | Kiri (nilai kecil langka) | Mean $<$ median | Nilai ujian yang kebanyakan tinggi |
+| Simetris | Seimbang | Mean $\approx$ median | Tinggi badan |
+| Menceng kanan | Kanan | Median $<$ mean | Harga rumah |
+| Menceng kiri | Kiri | Mean $<$ median | Nilai ujian kebanyakan tinggi |
 
-Ekor menarik mean ke arahnya, sedangkan median bertahan di tengah antrean — itulah mekanisme di balik tabel ini. Di luar kemencengan, **kurtosis** (*kurtosis*) menggambarkan berat ekor dan keruncingan puncak; subbab ini hanya menuntut pembacaan kemencengan, jadi jangan mencampur keduanya di jawaban ujian.
+Ekor menarik mean ke arahnya, median bertahan — itulah mekanisme tabel ini. **Kurtosis** (berat ekor/keruncingan) berbeda dari kemencengan; jangan dicampur.
 
 ## Prosedur langkah demi langkah
 
-1. **Hitung jangkauan.** Ambil nilai terbesar kurangi nilai terkecil. Catat bahwa hasil ini hanya memakai dua nilai.
-2. **Hitung IQR.** Tentukan $Q_1$ dan $Q_3$ dengan aturan posisi subbab sebelumnya, lalu hitung $Q_3 - Q_1$.
-3. **Hitung ragam dan simpangan baku sampel dengan lima langkah dosen (hlm. 28).** Langkah 1: hitung selisih tiap nilai terhadap mean. Langkah 2: kuadratkan tiap selisih.
-
-   Langkah 3: jumlahkan semua kuadrat selisih. Langkah 4: bagi jumlah itu dengan $n-1$ untuk memperoleh ragam sampel. Langkah 5: ambil akar kuadrat ragam untuk memperoleh simpangan baku sampel.
-4. **Hitung CV bila perlu membandingkan antarskala.** Bagi $S$ dengan $\bar{X}$, lalu kalikan 100%.
-5. **Hitung z-score untuk nilai yang mencurigakan.** Kurangkan mean dari nilai itu, lalu bagi dengan $S$. Tandai sebagai pencilan ekstrem hanya kalau $Z < -3$ atau $Z > 3$.
-6. **Baca bentuk sebarannya.** Bandingkan mean dan median: sama berarti simetris, mean lebih besar berarti menceng kanan, mean lebih kecil berarti menceng kiri (hlm. 38).
-7. **Cek kewajaran hasil.** Semua ukuran penyebaran tidak pernah negatif.
-
-   Kalau semua nilai sama, semua ukuran penyebaran bernilai nol (hlm. 32). Di Excel, rangkaian ukuran ini bisa diperoleh lewat Tools, Data Analysis, Descriptive Statistics, lalu centang Summary Statistics (hlm. 39 dan 40).
+1. **Jangkauan:** terbesar kurang terkecil.
+2. **IQR:** tentukan $Q_1, Q_3$ (aturan posisi 3.2), hitung $Q_3 - Q_1$.
+3. **Ragam/$S$ lima langkah (hlm. 28):** selisih ke mean → kuadratkan → jumlahkan → bagi $n-1$ → akar kuadrat.
+4. **CV:** $S/\bar{X} \times 100\%$ bila membandingkan antarskala.
+5. **Z-score:** $(X-\bar{X})/S$; tandai ekstrem hanya bila $Z < -3$ atau $Z > 3$.
+6. **Bentuk:** bandingkan mean–median (hlm. 38). **Cek:** ukuran penyebaran tidak pernah negatif; semua nilai sama berarti semua nol (hlm. 32).
 
 ## Contoh soal
 
 <Contoh judul="Jangkauan dan IQR dari contoh dosen" tingkat="mudah" id="ex-msp-03-03-001" hasil="12, 27">
+
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Contoh jangkauan di hlm. 22 memakai nilai terkecil 1 dan terbesar 13. Contoh IQR di hlm. 25 memakai ringkasan dengan nilai minimum 12, $Q_1 = 30$, median 45, $Q_3 = 57$, dan nilai maksimum 70.
-
-**Ditanya.** Jangkauan contoh pertama dan IQR contoh kedua.
+**Diketahui.** Contoh hlm. 22: terkecil 1, terbesar 13. Contoh hlm. 25: minimum 12, $Q_1 = 30$, median 45, $Q_3 = 57$, maksimum 70. **Ditanya.** Jangkauan dan IQR.
 
 </Langkah>
-<Langkah judul="Langkah 1 · Hitung jangkauan">
 
-$$
-\begin{aligned}
-\text{Jangkauan} &= 13 - 1 &&\text{(nilai terbesar kurangi nilai terkecil)}\\
-&= \boxed{12} &&\text{(jangkauan)}.
-\end{aligned}
-$$
+<Langkah judul="Jawab · Hitung bertahap">
 
-</Langkah>
-<Langkah judul="Langkah 2 · Hitung IQR">
-
-$$
-\begin{aligned}
-IQR &= Q_3 - Q_1 &&\text{(rumus jangkauan antarkuartil)}\\
-&= 57 - 30 &&\text{(substitusi } Q_3=57 \text{ dan } Q_1=30\text{)}\\
-&= \boxed{27} &&\text{(IQR)}.
-\end{aligned}
-$$
+$$\text{Jangkauan} = 13 - 1 = \boxed{12}, \qquad IQR = 57 - 30 = \boxed{27}.$$
 
 <Gambar src="/materi-berbayar/msp/penyebaran-iqr-boxplot.png" alt="Boxplot ringkasan lima angka dengan minimum 12, Q1 30, median 45, Q3 57, dan maksimum 70." width={1280} height={512} caption="Ringkasan lima angka contoh hlm. 25. Lebar kotak dari Q1 ke Q3 adalah IQR, yaitu 27." />
 
-</Langkah>
-<Langkah judul="Cek dan jawaban akhir">
-
-**Cek.** IQR (27) lebih kecil dari jangkauan penuh data yang sama ($70 - 12 = 58$), karena IQR membuang seperempat data di tiap ujung. Itulah alasan IQR tahan terhadap pencilan.
-
-**Jawaban akhir.** Jangkauan $\boxed{12}$ dan IQR $\boxed{27}$.
+**Cek.** IQR 27 lebih kecil dari jangkauan penuh $70-12 = 58$ karena membuang seperempat data di tiap ujung.
 
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Ragam dan simpangan baku sampel data delapan nilai" tingkat="sedang" id="ex-msp-03-03-002" hasil="130, 18.5714, 4.3095">
+
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Data sampel di hlm. 29: 10, 12, 14, 15, 17, 18, 18, 24, dengan $n = 8$ dan mean $\bar{X} = 16$.
-
-**Ditanya.** Jumlah kuadrat simpangan, ragam sampel $S^2$, dan simpangan baku sampel $S$.
+**Diketahui.** Data hlm. 29: 10, 12, 14, 15, 17, 18, 18, 24; $n = 8$, $\bar{X} = 16$. **Ditanya.** Jumlah kuadrat simpangan, $S^2$, $S$.
 
 </Langkah>
-<Langkah judul="Langkah 1 · Hitung simpangan dan kuadratnya satu per satu">
+
+<Langkah judul="Jawab · Hitung bertahap">
 
 <TabelGeser judul="Tabel simpangan data hlm. 29 terhadap mean 16">
 
@@ -265,71 +157,34 @@ $$
 
 </TabelGeser>
 
-Jumlahkan kolom terakhir satu per satu: $36 + 16 = 52$, lalu $52 + 4 = 56$, lalu $56 + 1 = 57$, lalu $57 + 1 = 58$, lalu $58 + 4 = 62$, lalu $62 + 4 = 66$, lalu $66 + 64 = \boxed{130}$.
+Jumlah kuadrat: $36+16+4+1+1+4+4+64 = \boxed{130}$.
+
+$$S^2 = \frac{130}{7} = \boxed{18{,}5714}, \qquad S = \sqrt{18{,}5714} = \boxed{4{,}3095}.$$
+
+**Cek.** $S$ di antara jarak terkecil (1) dan terbesar (8), bersatuan data: nilai lazim menyimpang sekitar 4,31 dari mean 16.
 
 </Langkah>
-<Langkah judul="Langkah 2 · Bagi dengan n-1, lalu ambil akar kuadratnya">
 
-$$
-\begin{aligned}
-S^2 &= \frac{130}{8-1} &&\text{(jumlah kuadrat simpangan dibagi } n-1\text{)}\\
-&= \frac{130}{7} &&\text{(penyebut sampel)}\\
-&= \boxed{18{,}5714} &&\text{(ragam sampel, 4 angka desimal)},\\[4pt]
-S &= \sqrt{18{,}5714} &&\text{(akar kuadrat ragam)}\\
-&= \boxed{4{,}3095} &&\text{(simpangan baku sampel, 4 angka desimal)}.
-\end{aligned}
-$$
-
-</Langkah>
-<Langkah judul="Cek dan jawaban akhir">
-
-**Cek.** Simpangan baku 4,3095 berada di antara jarak simpangan terkecil (1) dan terbesar (8), dan satuannya sama dengan satuan data. Perhitungan ulang menghasilkan jumlah kuadrat simpangan yang sama, yaitu 130.
-
-**Jawaban akhir.** Jumlah kuadrat simpangan $\boxed{130}$, ragam sampel $\boxed{18{,}5714}$, dan simpangan baku sampel $\boxed{4{,}3095}$. Artinya, nilai-nilai data ini lazimnya menyimpang sekitar 4,31 satuan dari mean 16.
-
-</Langkah>
 </Contoh>
 
 <Contoh judul="Koefisien variasi dua saham dan z-score skor SAT" tingkat="ujian" id="ex-msp-03-03-003" hasil="10, 5, 1.3">
+
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Pada hlm. 34, saham A memiliki harga rata-rata \$50 dengan simpangan baku \$5, sedangkan saham B memiliki harga rata-rata \$100 dengan simpangan baku \$5. Pada hlm. 37, skor SAT matematika memiliki mean 490 dan simpangan baku 100, dan ada skor 620 yang diperiksa.
-
-**Ditanya.** CV kedua saham, saham mana yang lebih bervariasi secara relatif, dan z-score skor 620 beserta kesimpulan pencilannya.
+**Diketahui.** Saham A mean USD 50, $S$ USD 5; saham B mean USD 100, $S$ USD 5 (hlm. 34). Skor SAT mean 490, $S$ 100, skor diperiksa 620 (hlm. 37). **Ditanya.** CV kedua saham dan z-score 620.
 
 </Langkah>
-<Langkah judul="Langkah 1 · Hitung CV kedua saham">
 
-$$
-\begin{aligned}
-CV_A &= \left(\frac{5}{50}\right) \times 100\% &&\text{(simpangan baku dibagi mean saham A)}\\
-&= \boxed{10\%} &&\text{(koefisien variasi saham A)},\\[4pt]
-CV_B &= \left(\frac{5}{100}\right) \times 100\% &&\text{(simpangan baku dibagi mean saham B)}\\
-&= \boxed{5\%} &&\text{(koefisien variasi saham B)}.
-\end{aligned}
-$$
+<Langkah judul="Jawab · Hitung bertahap">
 
-Kedua saham memiliki simpangan baku yang sama, tetapi saham B kurang bervariasi relatif terhadap harganya, persis kesimpulan dosen di hlm. 34.
+$$CV_A = \frac{5}{50} \times 100\% = \boxed{10\%}, \qquad CV_B = \frac{5}{100} \times 100\% = \boxed{5\%}.$$
+
+$$Z = \frac{620 - 490}{100} = \boxed{1{,}3}.$$
+
+**Cek.** $S$ sama tetapi B kurang bervariasi relatif terhadap harga. Skor 620 berada 1,3 simpangan baku di atas mean, di bawah ambang 3: bukan pencilan ekstrem.
 
 </Langkah>
-<Langkah judul="Langkah 2 · Hitung z-score skor SAT 620">
 
-$$
-\begin{aligned}
-Z &= \frac{620 - 490}{100} &&\text{(nilai kurangi mean, bagi simpangan baku)}\\
-&= \frac{130}{100} &&\text{(jaraknya 130 poin)}\\
-&= \boxed{1{,}3} &&\text{(z-score)}.
-\end{aligned}
-$$
-
-</Langkah>
-<Langkah judul="Cek dan jawaban akhir">
-
-**Cek.** Z-score 1,3 berarti skor 620 berada 1,3 simpangan baku di atas mean. Karena $1{,}3 < 3$, skor ini bukan pencilan ekstrem menurut ambang hlm. 35.
-
-**Jawaban akhir.** $CV_A = \boxed{10\%}$, $CV_B = \boxed{5\%}$, dan $Z = \boxed{1{,}3}$. Saham B lebih stabil secara relatif, dan skor SAT 620 bukan pencilan ekstrem.
-
-</Langkah>
 </Contoh>
 
 <Gambar src="/materi-berbayar/msp/penyebaran-banding-sd.png" alt="Tiga diagram titik dengan mean yang sama. Kumpulan pertama rapat dengan simpangan baku kecil, kumpulan ketiga menyebar dengan simpangan baku besar." width={1440} height={544} caption="Ilustrasi perbandingan hlm. 30 dan 31: mean yang sama bisa menyembunyikan penyebaran yang sangat berbeda." />
@@ -340,56 +195,37 @@ $$
 
 <Salah>
 
-**Membagi ragam sampel dengan n.** Memakai penyebut $n$ untuk data sampel sehingga ragam dan simpangan baku selalu terlalu kecil.
+**Membagi ragam sampel dengan $n$, atau menyebut $S$ bersatuan kuadrat.**
 
 </Salah>
+
 <Benar>
 
-**Pakai penyebut n-1 untuk sampel.** Rumus dosen di hlm. 26 dan 27 memakai $n-1$. Penyebut $n$ hanya untuk ragam populasi, yang dibahas bersama statistik populasi pada bagian lanjutan bab ini.
+**Sampel memakai $n-1$** (hlm. 26–27); satuan kuadrat milik $S^2$, sedangkan $S$ bersatuan data.
 
 </Benar>
 
 <Salah>
 
-**Menyebut simpangan baku dalam satuan kuadrat.** Menulis $S = 4{,}3095$ satuan kuadrat karena lupa bahwa ragam memang bersatuan kuadrat.
+**Membandingkan $S$ mentah antarskala, atau menandai pencilan dari perasaan.**
 
 </Salah>
+
 <Benar>
 
-**Akar kuadrat mengembalikan satuan asal.** Ragam $S^2$ bersatuan kuadrat, tetapi $S = \sqrt{S^2}$ bersatuan sama dengan data asal (hlm. 27). Itulah keunggulan simpangan baku untuk dilaporkan.
+**Bandingkan CV** ($10\%$ vs $5\%$); **ukur ekstrem dengan z-score** terhadap ambang $\pm 3$.
 
 </Benar>
 
 <Salah>
 
-**Membandingkan simpangan baku mentah untuk data beda skala.** Menyimpulkan saham A dan B sama berisikonya karena simpangan bakunya sama-sama \$5.
+**Membaca kemencengan terbalik:** ekor kanan disimpulkan mean $<$ median.
 
 </Salah>
+
 <Benar>
 
-**Bandingkan dengan CV.** $CV_A = 10\%$ sedangkan $CV_B = 5\%$, jadi relatif terhadap harganya, saham A dua kali lebih bervariasi (hlm. 34).
-
-</Benar>
-
-<Salah>
-
-**Menandai pencilan hanya karena nilainya terlihat besar.** Menyebut skor SAT 620 sebagai pencilan karena jauh di atas mean 490 menurut perasaan.
-
-</Salah>
-<Benar>
-
-**Ukur jaraknya dengan z-score.** $Z = 1{,}3$, jauh di bawah ambang 3, jadi skor itu tidak ekstrem. Pencilan ekstrem mensyaratkan $\lvert Z \rvert > 3$ (hlm. 35).
-
-</Benar>
-
-<Salah>
-
-**Membaca kemencengan terbalik.** Melihat ekor panjang ke kanan lalu menyimpulkan mean lebih kecil dari median.
-
-</Salah>
-<Benar>
-
-**Ekor kanan menarik mean ke kanan.** Pada sebaran menceng kanan, mean tertarik mengikuti ekor sehingga median lebih kecil dari mean. Pada sebaran menceng kiri berlaku sebaliknya (hlm. 38).
+**Ekor kanan menarik mean ke kanan:** menceng kanan berarti median $<$ mean (hlm. 38).
 
 </Benar>
 
@@ -397,26 +233,22 @@ $$
 
 | Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
 | --- | --- | --- |
-| Membagi ragam sampel dengan $n$ | Meremehkan $\sigma^2$; penyebut $n$ untuk populasi | Sampel memakai $n-1$; sebutkan $S^2$ vs $\sigma^2$ secara eksplisit |
-| Menyebut $S$ dalam satuan kuadrat | Satuan kuadrat milik $S^2$ | $S = \sqrt{S^2}$ bersatuan sama dengan data |
-| Membandingkan $S$ mentah antarskala | Ayunan dolar yang sama berarti persen berbeda | Bandingkan CV, dan periksa mean positif jauh dari nol |
-| Memakai CV saat mean dekat nol atau negatif | Persennya meledak atau berbalik tanda | Laporkan $S$ dan mean terpisah; CV tidak bermakna di situ |
-| Menganggap $\lvert Z \rvert \leq 3$ membuktikan tidak ada pencilan | Pada $n$ kecil ambang 3 mustahil tercapai | Perlakukan $\lvert Z \rvert > 3$ sebagai penanda periksa, lalu lihat grafik dan konteks |
-| Membaca kemencengan dari urutan mean–median secara mutlak | Itu petunjuk lazim, bukan teorema | Konfirmasi dengan histogram atau boxplot dan arah ekornya |
+| Ragam sampel dibagi $n$ | Meremehkan $\sigma^2$ | Sampel $n-1$; bedakan $S^2$ vs $\sigma^2$ |
+| $S$ disebut satuan kuadrat | Itu satuan $S^2$ | $S$ bersatuan sama dengan data |
+| $S$ mentah dibandingkan antarskala | Ayunan sama, persen berbeda | Bandingkan CV; cek mean jauh dari nol |
+| CV saat mean dekat nol/negatif | Persen meledak/berbalik tanda | Laporkan $S$ dan mean terpisah |
+| $\lvert Z \rvert \leq 3$ dianggap bukti bersih | $n$ kecil ambang 3 mustahil | Penanda periksa saja; lihat grafik/konteks |
+| Kemencengan dari urutan mean–median mutlak | Petunjuk lazim, bukan teorema | Konfirmasi histogram/boxplot dan arah ekor |
 
 ## Ringkasan
 
 <Ringkasan>
 
-- **Jangkauan** $= X_{\text{terbesar}} - X_{\text{terkecil}}$ adalah ukuran paling sederhana. Tetapi jangkauan mengabaikan sebaran di tengah dan peka terhadap pencilan.
-- **IQR** $= Q_3 - Q_1$ membaca 50% data tengah dan tahan terhadap pencilan.
-- **Ragam sampel** $S^2 = \frac{\sum (X_i - \bar{X})^2}{n-1}$ dan **simpangan baku sampel** $S = \sqrt{S^2}$ adalah pasangan ukuran utama. $S$ bersatuan sama dengan data.
-- **CV** $= \frac{S}{\bar{X}} \times 100\%$ membandingkan penyebaran relatif antarskala.
-- **Z-score** $Z = \frac{X - \bar{X}}{S}$ menandai pencilan ekstrem pada $\lvert Z \rvert > 3$.
-- **Bentuk**: mean sama dengan median berarti simetris, mean lebih besar dari median berarti menceng kanan, mean lebih kecil dari median berarti menceng kiri.
-- Semakin menyebar data, semakin besar jangkauan, IQR, ragam, dan simpangan bakunya. Semua ukuran ini tidak pernah negatif (hlm. 32).
-- **Kenapa ini penting buat UAS nanti?** Simpangan baku dari halaman ini menjadi bahan galat baku $\sigma/\sqrt n$ di Bab 7, lebar selang kepercayaan di Bab 8, dan penyebut statistik uji di Bab 9–10. Z-score yang di sini menandai pencilan berubah menjadi alat hitung peluang kurva normal di Bab 6 dan statistik uji $Z$ di Bab 9, jadi beda $S$ sampel melawan $\sigma$ populasi harus sudah kokoh sejak halaman ini.
-- **Tag posisi bab: Pra-UTS** — penyebaran dan bentuk melengkapi gambaran data setelah pemusatan dan letak.
+- **Jangkauan**: sederhana, buta tengah, peka pencilan. **IQR** $= Q_3-Q_1$: 50% tengah, tahan pencilan.
+- **$S^2 = \frac{\sum (X_i-\bar{X})^2}{n-1}$**, **$S = \sqrt{S^2}$** bersatuan data: pasangan utama mean.
+- **CV** membandingkan penyebaran relatif; **z-score** menandai ekstrem pada $\lvert Z \rvert > 3$.
+- **Bentuk:** mean $\approx$ median simetris; mean $>$ median menceng kanan; mean $<$ median menceng kiri.
+- **Kaitannya dengan UAS:** $S$ menjadi galat baku $S/\sqrt{n}$ dan penyebut statistik uji $t$/$Z$ Bab 8–10, IQR menjadi pagar boxplot pemeriksa pencilan, dan kemencengan adalah sinyal asumsi normalitas uji rataan/ANOVA mungkin dilanggar.
 
 </Ringkasan>
 
@@ -424,90 +256,55 @@ $$
 
 <Latihan bab="03-ukuran-deskriptif" subbab="ukuran-penyebaran-dan-bentuk" />
 
-Latihan berikut mengikuti gaya soal dosen: **Bagian I** menguji alasan dan interpretasi bisnis (esai), **Bagian II** adalah studi kasus hitungan bertahap. Kerjakan dulu sendiri, lalu buka kunci pembahasannya.
+Bagian I menguji alasan dan interpretasi, Bagian II hitungan bertahap.
 
 <Contoh judul="Bagian I · Kenapa IQR lebih tahan pencilan daripada jangkauan?" tingkat="ujian" id="ex-msp-03-03-004" hitungan="false">
+
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Jangkauan adalah nilai terbesar dikurangi nilai terkecil. IQR adalah $Q_3 - Q_1$, selisih kuartil ketiga dan pertama.
-
-**Ditanya.** Kenapa satu nilai ekstrem bisa menggelembungkan jangkauan tetapi hampir tidak mengubah IQR, dan kapan jangkauan tetap layak dilaporkan?
+**Diketahui.** Jangkauan membaca dua nilai ujung; IQR $= Q_3 - Q_1$ membaca titik potong tengah. **Ditanya.** Kenapa nilai ekstrem menggelembungkan jangkauan tetapi hampir tidak mengubah IQR?
 
 </Langkah>
-<Langkah judul="Ide/Strategi Pengerjaan">
 
-Perhatikan data mana saja yang benar-benar dibaca oleh tiap ukuran. Jangkauan hanya membaca dua nilai: yang paling ujung.
+<Langkah judul="Jawab · Membaca ujung vs membaca tengah">
 
-IQR membaca dua titik potong yang membatasi 50% data di tengah. Nilai ekstrem yang makin ekstrem menggerakkan ujung, tetapi tidak menggerakkan titik potong tengah.
+Nilai terbesar naik 70 ke 700 membuat jangkauan naik sepuluh kali lipat padahal 99% data tetap (hlm. 23). $Q_1$ dan $Q_3$ tidak bergerak karena urutan seperempat terbawah/teratas tidak berubah, jadi IQR tetap mengukur 50% data paling lazim.
 
-</Langkah>
-<Langkah judul="Jawab · Ukuran yang membaca ujung vs yang membaca tengah">
-
-Jangkauan ditentukan sepenuhnya oleh dua nilai paling ekstrem. Kalau nilai terbesar naik dari 70 menjadi 700 karena satu kesalahan catat, jangkauan ikut naik sepuluh kali lipat, padahal 99% data tidak berubah sama sekali. Itulah kelemahan yang ditunjukkan dosen di hlm. 23.
-
-IQR kebal terhadap kejadian itu karena $Q_1$ dan $Q_3$ adalah titik potong di antara data, bukan nilai ujungnya. Mengganti nilai terbesar dengan nilai yang lebih ekstrem lagi tidak mengubah urutan seperempat terbawah dan seperempat teratas, jadi $Q_1$, $Q_3$, dan IQR tetap. IQR mengukur penyebaran 50% data yang paling lazim, persis bagian data yang ingin digambarkan.
-
-> **Batasnya:** jangkauan tetap layak dilaporkan bila pertanyaannya memang tentang ujung: misalnya rentang suhu kerja alat yang aman, atau selisih gaji tertinggi dan terendah untuk laporan transparansi. Di situ nilai ekstremnya bukan gangguan, melainkan justru informasinya.
+Jangkauan tetap layak bila pertanyaannya memang ujung, misalnya rentang suhu aman alat atau selisih gaji tertinggi–terendah.
 
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Bagian I · Kenapa CV, bukan simpangan baku mentah, untuk membandingkan risiko dua saham beda harga?" tingkat="ujian" id="ex-msp-03-03-005" hitungan="false">
+
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Saham A berharga rata-rata \$50 dengan simpangan baku \$5, sedangkan saham B berharga rata-rata \$100 dengan simpangan baku \$5; CV-nya berturut-turut $10\%$ dan $5\%$.
-
-**Ditanya.** Kenapa menyimpulkan "kedua saham sama berisikonya" dari simpangan baku yang sama adalah kesimpulan yang keliru untuk investor?
+**Diketahui.** Saham A mean USD 50, $S$ USD 5, CV $10\%$; saham B mean USD 100, $S$ USD 5, CV $5\%$. **Ditanya.** Kenapa "sama berisiko" keliru?
 
 </Langkah>
-<Langkah judul="Ide/Strategi Pengerjaan">
 
-Risiko bagi investor bukan soal berapa dolar harga berayun, melainkan berapa persen dari uang yang ditanam ayunan itu. Simpangan baku mentah mengukur ayunan dalam dolar tanpa peduli berapa modal yang dipertaruhkan. CV membagi ayunan itu dengan harga rata-rata, sehingga ayunannya terukur relatif terhadap modal.
+<Langkah judul="Jawab · Ayunan sama, modal berbeda">
 
-</Langkah>
-<Langkah judul="Jawab · Ayunan yang sama, modal yang berbeda">
+Ayunan USD 5 pada saham USD 50 adalah gerakan $10\%$; pada saham USD 100 hanya $5\%$. Investor menanam uang yang sama merasakan saham A bergerak dua kali lebih liar dalam persen, dan persen menentukan untung-rugi.
 
-Ayunan \$5 pada saham \$50 berarti harga lazimnya bergerak $10\%$ dari nilainya. Ayunan \$5 yang sama pada saham \$100 hanya berarti gerakan $5\%$. Bagi investor yang menanam jumlah uang yang sama di kedua saham, saham A menggerakkan uangnya dua kali lebih liar dalam persentase — dan persentase itulah yang menentukan untung-rugi portofolio.
-
-Inilah alasan dosen memperkenalkan CV di hlm. 33–34: simpangan baku mentah hanya bisa dibandingkan bila skala atau satuannya sama. Begitu mean atau satuannya berbeda, perbandingan harus dibuat relatif dengan membagi $S$ oleh $\bar{X}$. Kesimpulan yang benar: saham B lebih stabil secara relatif, walaupun simpangan baku mentahnya sama persis.
+$S$ mentah hanya sebanding bila skala sama; beda mean/satuan harus dibuat relatif dengan CV (hlm. 33–34). Saham B lebih stabil secara relatif.
 
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Bagian II · Studi kasus QC e-commerce: penyebaran waktu penyelesaian delapan pesanan" tingkat="ujian" id="ex-msp-03-03-006" hasil="21, 10, 45.1429, 6.7188, 1.9349">
+
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Tim QC mencatat waktu penyelesaian delapan pesanan (dalam menit), sudah terurut: $12$, $15$, $15$, $18$, $20$, $22$, $25$, $33$, dengan $n = 8$. Mean-nya $\bar{X} = 20$ menit.
-
-**Ditanya.** (a) Hitung jangkauan dan IQR. (b) Hitung ragam sampel $S^2$ dan simpangan baku sampel $S$. (c) Hitung z-score pesanan 33 menit dan putuskan apakah pesanan itu pencilan ekstrem.
+**Diketahui.** Waktu penyelesaian delapan pesanan terurut (menit): $12, 15, 15, 18, 20, 22, 25, 33$; $n = 8$, $\bar{X} = 20$. **Ditanya.** (a) Jangkauan dan IQR. (b) $S^2$ dan $S$. (c) Z-score 33 menit.
 
 </Langkah>
-<Langkah judul="Ide/Strategi Pengerjaan">
 
-Bagian (a) memakai dua nilai ujung untuk jangkauan dan aturan posisi subbab 3.2 untuk $Q_1$ dan $Q_3$. Bagian (b) memakai lima langkah dosen: simpangan terhadap mean, kuadratkan, jumlahkan, bagi $n-1$, lalu akar kuadrat. Bagian (c) mengukur jarak 33 dari mean dalam satuan simpangan baku, lalu membandingkannya dengan ambang $\pm 3$.
+<Langkah judul="Jawab · Hitung bertahap">
 
-</Langkah>
-<Langkah judul="Langkah 1 · Hitung jangkauan dan IQR">
-
-$$
-\begin{aligned}
-\text{Jangkauan} &= 33 - 12 &&\text{(nilai terbesar kurangi nilai terkecil)}\\
-&= \boxed{21} &&\text{(jangkauan, dalam menit)}.
-\end{aligned}
-$$
-
-Posisi $Q_1$ adalah $\frac{1(8+1)}{4} = 2{,}25$, bukan bulat dan bukan setengah, jadi dibulatkan ke urutan ke-2, yaitu $15$. Posisi $Q_3$ adalah $\frac{3(8+1)}{4} = 6{,}75$, dibulatkan ke urutan ke-7, yaitu $25$.
-
-$$
-\begin{aligned}
-IQR &= Q_3 - Q_1 &&\text{(rumus jangkauan antarkuartil)}\\
-&= 25 - 15 &&\text{(substitusi } Q_3=25 \text{ dan } Q_1=15\text{)}\\
-&= \boxed{10} &&\text{(IQR, dalam menit)}.
-\end{aligned}
-$$
-
-</Langkah>
-<Langkah judul="Langkah 2 · Hitung ragam dan simpangan baku sampel">
+Jangkauan $= 33 - 12 = \boxed{21}$. Posisi $Q_1 = 9/4 = 2{,}25 \to$ urutan 2, yaitu $15$; posisi $Q_3 = 27/4 = 6{,}75 \to$ urutan 7, yaitu $25$. Jadi $IQR = 25 - 15 = \boxed{10}$.
 
 <TabelGeser judul="Tabel simpangan waktu penyelesaian terhadap mean 20">
 
@@ -524,34 +321,12 @@ $$
 
 </TabelGeser>
 
-Jumlahkan kolom terakhir satu per satu: $64 + 25 = 89$, lalu $89 + 25 = 114$, lalu $114 + 4 = 118$, lalu $118 + 0 = 118$, lalu $118 + 4 = 122$, lalu $122 + 25 = 147$, lalu $147 + 169 = 316$.
+Jumlah kuadrat $= 316$, jadi $S^2 = 316/7 = \boxed{45{,}1429}$ dan $S = \sqrt{45{,}1429} = \boxed{6{,}7188}$ menit.
 
-$$
-\begin{aligned}
-S^2 &= \frac{316}{8-1} &&\text{(jumlah kuadrat simpangan dibagi } n-1\text{)}\\
-&= \frac{316}{7} &&\text{(penyebut sampel)}\\
-&= \boxed{45{,}1429} &&\text{(ragam sampel, 4 angka desimal)},\\[4pt]
-S &= \sqrt{45{,}1429} &&\text{(akar kuadrat ragam)}\\
-&= \boxed{6{,}7188} &&\text{(simpangan baku sampel, 4 angka desimal)}.
-\end{aligned}
-$$
+$$Z = \frac{33 - 20}{6{,}7188} = \boxed{1{,}9349}.$$
+
+Pesanan 33 menit lambat (1,93 simpangan baku di atas mean) tetapi di bawah ambang 3: bukan pencilan ekstrem, tetap layak dipantau.
 
 </Langkah>
-<Langkah judul="Langkah 3 · Hitung z-score pesanan 33 menit dan cek kewajaran">
 
-$$
-\begin{aligned}
-Z &= \frac{33 - 20}{6{,}7188} &&\text{(nilai kurangi mean, bagi simpangan baku)}\\
-&= \frac{13}{6{,}7188} &&\text{(jaraknya 13 menit)}\\
-&= \boxed{1{,}9349} &&\text{(z-score, 4 angka desimal)}.
-\end{aligned}
-$$
-
-> **Cek:** IQR (10) lebih kecil dari jangkauan (21) karena IQR membuang seperempat data di tiap ujung.
-
-Simpangan baku 6,7188 berada di antara jarak simpangan terkecil (0) dan terbesar (13). Z-score 1,9349 berarti pesanan 33 menit berada sekitar 1,93 simpangan baku di atas mean — lambat, tetapi masih di bawah ambang 3.
-
-**Jawaban akhir.** (a) Jangkauan $\boxed{21}$ menit dan IQR $\boxed{10}$ menit. (b) $S^2 = \boxed{45{,}1429}$ dan $S = \boxed{6{,}7188}$ menit. (c) $Z = \boxed{1{,}9349}$, jadi pesanan 33 menit bukan pencilan ekstrem menurut ambang $\pm 3$, walaupun pesanan itu terlambat dan layak dipantau.
-
-</Langkah>
 </Contoh>
