@@ -18,79 +18,82 @@ estimasi_menit: 60
 
 Setelah mempelajari halaman ini, kamu dapat:
 
-- Menghitung **galat baku slope** $S_{b_1} = S_e/\sqrt{S_{xx}}$ dan menjelaskan kenapa sebaran $X$ yang lebar membuat slope lebih pasti.
-- Melakukan **uji $t$ slope** $H_0: \beta_1 = 0$ melawan $H_1: \beta_1 \ne 0$ dengan 7 langkah MSP, lengkap dengan daerah kritis, nilai-$p$, dan kesimpulan kontekstual.
-- Melakukan **uji $F$ signifikansi regresi** ($F = MSR/MSE$, db $1$ dan $n-2$), membuktikan $F = t^2$ pada regresi sederhana, dan membaca *F* serta *Significance F* output Excel.
-- Membentuk **selang kepercayaan slope** $b_1 \pm t_{\alpha/2} S_{b_1}$ dan melakukan **uji $t$ korelasi** $H_0: \rho = 0$ yang setara dengan uji slope.
+- Menghitung **galat baku slope** $S_{b_1} = S_e/\sqrt{S_{xx}}$, dan menjelaskan mengapa sebaran $X$ yang lebar membuat slope lebih pasti.
+- Melakukan **uji $t$ slope** untuk $H_0: \beta_1 = 0$ melawan $H_1: \beta_1 \ne 0$ dengan 7 langkah MSP. Di dalamnya termasuk daerah kritis, nilai-$p$, dan kesimpulan yang ditulis dalam konteks soalnya.
+- Melakukan **uji $F$ signifikansi regresi**, yaitu $F = MSR/MSE$ dengan db $1$ dan $n-2$. Kamu juga akan melihat mengapa $F = t^2$ pada regresi sederhana, serta belajar membaca *F* dan *Significance F* pada output Excel.
+- Membentuk **selang kepercayaan slope** $b_1 \pm t_{\alpha/2} S_{b_1}$, lalu melakukan **uji $t$ korelasi** untuk $H_0: \rho = 0$, yang ternyata setara dengan uji slope.
 
 </TujuanBelajar>
 
 ## Prasyarat
 
-Halaman ini melanjutkan data rumah yang sama dari [Model dan estimasi OLS (regresi linear sederhana)](model-dan-estimasi-ols), [Variasi dan ukuran kecocokan (r kuadrat dan galat baku estimasi)](variasi-determinasi-dan-diagnostik), dan [Diagnostik regresi (asumsi LINE dan Durbin-Watson)](diagnostik-regresi): $n = 10$, $\hat{y} = 98{,}2483 + 0{,}10977x$, $R^2 = 0{,}5808$, $S_e = 41{,}3303$. Bahan yang dibawa: $b_1$, $S_e$, $S_{xx}$, $SSR$, $SSE$, plus cara membaca tabel $t$ dan $F$.
+Kita masih melanjutkan data rumah yang sama. Garisnya sudah diperoleh pada [Model dan estimasi OLS (regresi linear sederhana)](model-dan-estimasi-ols), kecocokannya dinilai pada [Variasi dan ukuran kecocokan (r kuadrat dan galat baku estimasi)](variasi-determinasi-dan-diagnostik), dan asumsi-asumsinya diperiksa pada [Diagnostik regresi (asumsi LINE dan Durbin-Watson)](diagnostik-regresi).
+
+Angka yang kita bawa dari sana adalah $n = 10$, garis $\hat{y} = 98{,}2483 + 0{,}10977x$, $R^2 = 0{,}5808$, dan $S_e = 41{,}3303$, dengan luas diukur dalam *square feet*. Bahan lain yang akan sering dipakai adalah $b_1$, $S_e$, $S_{xx}$, $SSR$, dan $SSE$. Cara membaca tabel $t$ dan tabel $F$ juga dianggap sudah kamu kuasai.
 
 ## Gambaran dan intuisi
 
-<Catatan judul="Peta bab">
+Sampai di sini, semua yang kita kerjakan masih bercerita tentang sepuluh rumah yang ada di tangan kita. Garisnya ada, kecocokannya terukur, dan residualnya tidak menunjukkan pelanggaran yang kasar. Sekarang pertanyaannya naik satu tingkat. Apakah luas rumah benar-benar berhubungan dengan harga jual di populasi, ataukah kemiringan yang kita lihat hanya kebetulan dari sepuluh rumah ini?
 
-**Tag posisi bab: Fokus Utama UAS** — subbab ini menutup Bab 13 dengan inferensi slope dan korelasi data rumah (**square feet**), bertumpu pada kecocokan 13.2 dan diagnostik residual 13.3.
+Pertanyaan seperti itu muncul dalam banyak rupa. Kadang yang diminta adalah uji apakah biaya iklan berhubungan dengan penjualan. Kadang yang diminta selang kepercayaan 95% untuk $\beta_1$. Kadang pula soalnya menyodorkan output Excel dan meminta kita membaca *t Stat*, *F*, serta *Significance F* yang tercetak di sana. Di balik rupa yang berbeda-beda itu, persoalannya selalu sama, yaitu seberapa meyakinkan kemiringan garis sampel kita.
 
-</Catatan>
+### Kapan kemiringan garis cukup meyakinkan?
 
-Di UAS topik ini muncul sebagai uji apakah luas rumah atau biaya iklan benar-benar berhubungan dengan harga atau penjualan, selang kepercayaan 95% untuk $\beta_1$, atau bacaan *t Stat*, *F*, dan *Significance F*. Lingkari **"$H_0: \beta_1 = 0$"**, **"selang kepercayaan slope"**, **"uji korelasi $\rho = 0$"**, dan **"*t Stat* / *Significance F* / *P-value*"**.
+Slope sampel rumah kita adalah $b_1 = 0{,}10977$, atau \$109,77 per *square foot*. Bayangkan sekarang keadaan yang sebaliknya. Andaikan di populasi sebenarnya $\beta_1 = 0$, artinya luas dan harga tidak berhubungan linear sama sekali. Mungkinkah sampel sepuluh rumah tetap menghasilkan slope sebesar itu hanya karena kebetulan?
 
-### Dari garis sampel ke pertanyaan populasi
+Tiga alat yang saling mengunci akan menjawab pertanyaan tersebut. Alat pertama adalah uji $t$ slope. Alat kedua adalah uji $F$, yang pada regresi sederhana memenuhi $F = t^2$. Alat ketiga adalah selang kepercayaan slope. Di samping ketiganya ada uji $t$ korelasi, yang statistiknya ternyata persis sama dengan statistik uji slope.
 
-Slope sampel rumah $b_1 = 0{,}10977$ (\$109,77 per *square foot*). Jika di populasi sebenarnya $\beta_1 = 0$, mungkinkah slope sebesar itu muncul hanya karena kebetulan? Tiga alat yang saling mengunci menjawabnya: uji $t$ slope, uji $F$ ($F = t^2$), dan selang kepercayaan slope — ditambah uji $t$ korelasi berstatistik persis sama.
+> **Bedakan targetnya sejak awal.** Nilai $b_1$ dan $r$ sudah diketahui dari sampel, jadi keduanya tidak perlu diuji. Hipotesis selalu berbicara tentang parameter populasi, yaitu $H_0: \beta_1 = 0$ atau $H_0: \rho = 0$.
 
-> **Bedakan targetnya:** $b_1$ dan $r$ sudah diketahui dari sampel, jadi tidak diuji. Hipotesis selalu tentang parameter: $H_0: \beta_1 = 0$ atau $H_0: \rho = 0$.
+<BahasaGampang judul="Analogi 10 detik: seberapa jauh kemiringan garis dari nol">
 
-<BahasaGampang judul="Analogi 10 detik: seberapa jauh garis miring dari nol dalam satuan penggaris">
+Slope $b_1$ yang kita hitung berasal dari satu sampel, jadi sampel rumah yang lain hampir pasti memberi slope yang sedikit berbeda. **Galat baku slope $S_{b_1}$** mengukur besar perbedaan alami itu, yaitu seberapa jauh slope sampel biasanya berubah dari sampel ke sampel. Statistik $t = b_1 / S_{b_1}$ lalu menanyakan hal yang sangat sederhana: kemiringan yang kita lihat ini berapa kali galat bakunya jauhnya dari nol?
 
-Slope $b_1$ adalah sinyal kemiringan jalan, **galat baku slope $S_{b_1}$** panjang satu langkah penggaris goyangan acak. Statistik $t = b_1 / S_{b_1}$ menghitung: *"kemiringan ini sudah berapa langkah penggaris dari jalan datar (nol)?"*
-
-Pada rumah: $0{,}10977$ dengan penggaris $0{,}03297$, yaitu **$3{,}33$ penggaris** dari nol. Jarak sejauh itu hampir mustahil muncul kebetulan saat jalan aslinya datar, jadi hubungan linearnya nyata.
+Pada data rumah, kemiringannya $0{,}10977$ dan galat bakunya $0{,}03297$. Hasil baginya **$3{,}33$ galat baku** dari nol. Jarak sejauh itu sukar muncul hanya karena kebetulan apabila di populasi luas dan harga sebenarnya tidak berhubungan linear. Karena itulah hubungan linearnya kita nyatakan nyata.
 
 </BahasaGampang>
 
-### Asumsi galat: syarat nilai-$p$ dan selang dapat dipercaya
+### Syarat agar nilai-p dan selang dapat dipercaya
 
-Hitungan OLS sendiri belum membuktikan apa-apa tentang populasi. Uji dan selang halaman ini sah bila galat $\varepsilon$ memenuhi asumsi berikut, yang diperiksa lewat diagnostik residual 13.3.
+Hitungan kuadrat terkecil itu sendiri belum membuktikan apa-apa tentang populasi. Garis selalu dapat dihitung, tetapi uji dan selang pada halaman ini hanya sah bila galat $\varepsilon$ memenuhi asumsi-asumsi berikut. Asumsi-asumsi inilah yang sudah kita periksa lewat diagnostik residual.
 
 | Asumsi galat $\varepsilon$ | Peran pada inferensi | Akibat pelanggaran |
 | --- | --- | --- |
 | **Linearitas rataan** | $\beta_1$ merangkum perubahan rataan $Y$ | Pola melengkung membuat satu slope menyesatkan |
 | **$E(\varepsilon \mid X) = 0$** | $b_1$ berpusat pada $\beta_1$ | Perancu yang bergerak bersama $X$ membiaskan slope |
-| **Ragam konstan** | Menopang satu $S_e$ dan $S_{b_1} = S_e/\sqrt{S_{xx}}$ | Corong residual membuat galat baku, nilai-$p$, lebar selang keliru |
-| **Galat saling bebas** | $n$ observasi = $n$ potong informasi | Uji tampak lebih pasti daripada seharusnya |
+| **Ragam konstan** | Menopang satu $S_e$ dan $S_{b_1} = S_e/\sqrt{S_{xx}}$ | Corong residual membuat galat baku, nilai-$p$, dan lebar selang keliru |
+| **Galat saling bebas** | $n$ observasi berarti $n$ potong informasi | Uji tampak lebih pasti daripada seharusnya |
 | **Normalitas galat** | Distribusi $t$ dan $F$ eksak, terutama sampel kecil | Pencilan berat mengacaukan nilai-$p$ sampel kecil |
 
-- **Signifikan bukan kausal:** menolak $H_0: \beta_1 = 0$ pada data pengamatan hanya menyatakan asosiasinya sukar dijelaskan kebetulan saja.
-- **Signifikan bukan besar:** nilai-$p$ kecil dapat menyertai slope kecil secara praktis, jadi selang slope wajib dibaca beserta satuannya.
+Dua peringatan lagi perlu dibawa sepanjang halaman ini. **Signifikan bukanlah kausal.** Menolak $H_0: \beta_1 = 0$ pada data pengamatan hanya menyatakan bahwa asosiasinya sukar dijelaskan oleh kebetulan saja. Perancu yang tidak kita amati tetap mungkin bekerja di belakangnya.
+
+**Signifikan juga bukanlah besar.** Nilai-$p$ yang kecil dapat menyertai slope yang secara praktis kecil, apalagi pada sampel yang besar. Itulah sebabnya selang slope wajib dibaca beserta satuannya, bukan hanya dinyatakan tidak memuat nol.
 
 ## Definisi formal
 
 <Definisi judul="Galat baku slope dan uji t untuk slope populasi">
 
-**Uji $t$ untuk slope populasi** (slide 48) menguji ada-tidaknya hubungan linear $X$ dan $Y$: $H_0: \beta_1 = 0$ melawan $H_1: \beta_1 \ne 0$. Statistiknya membagi selisih slope sampel dan hipotesis dengan **galat baku slope** $S_{b_1}$:
+**Uji $t$ untuk slope populasi** (slide 48) menguji ada tidaknya hubungan linear antara $X$ dan $Y$. Hipotesisnya adalah $H_0: \beta_1 = 0$ melawan $H_1: \beta_1 \ne 0$. Statistik ujinya membagi selisih antara slope sampel dan nilai yang dihipotesiskan dengan **galat baku slope** $S_{b_1}$:
 
 $$t = \frac{b_1 - \beta_1}{S_{b_1}}, \qquad S_{b_1} = \frac{S_e}{\sqrt{S_{xx}}} = \frac{S_e}{\sqrt{\sum_{i=1}^{n} (x_i - \bar{x})^2}}, \qquad \text{db} = n - 2.$$
 
-Dua derajat bebas hilang karena $b_0$ dan $b_1$ diduga dari data. Pada rumah $S_{b_1} = 41{,}3303/\sqrt{1.571.500} = 0{,}03297$, sama dengan *Standard Error* baris *Square Feet* slide 50. Bentuk satu sisi ($H_1: \beta_1 > 0$ atau $< 0$) memakai statistik sama, daerah kritis satu ekor, bila arah ditetapkan sebelum melihat data.
+Derajat bebasnya $n - 2$ karena dua derajat bebas sudah terpakai. Keduanya hilang ketika $b_0$ dan $b_1$ diduga dari data yang sama. Pada data rumah, galat baku slopenya $S_{b_1} = 41{,}3303/\sqrt{1.571.500} = 0{,}03297$. Angka ini sama dengan *Standard Error* pada baris *Square Feet* di slide 50.
+
+Ada pula bentuk satu sisinya, yaitu $H_1: \beta_1 > 0$ atau $H_1: \beta_1 < 0$. Statistiknya tetap sama, hanya daerah kritisnya berada pada satu ekor. Bentuk ini hanya boleh dipakai bila arah hubungannya sudah ditetapkan sebelum data dilihat.
 
 </Definisi>
 
 <Definisi judul="Uji F signifikansi, selang kepercayaan slope, dan uji t korelasi">
 
-**Uji $F$ signifikansi** (slide 52) menguji hipotesis yang sama secara ekor kanan lewat tabel ANOVA regresi:
+**Uji $F$ signifikansi** (slide 52) menguji hipotesis yang sama, tetapi lewat jalan yang berbeda. Uji ini bersifat ekor kanan dan berangkat dari tabel ANOVA regresi:
 
 $$F = \frac{MSR}{MSE} = \frac{SSR/k}{SSE/(n-k-1)}, \qquad \text{db} = (k,\ n-k-1); \quad k = 1 \Rightarrow (1,\ n-2).$$
 
-**Selang kepercayaan slope** (slide 55) membalik uji $t$ menjadi rentang $\beta_1$ yang sejalan dengan data, dan **uji $t$ korelasi** (slide 57) menguji $H_0: \rho = 0$ melawan $H_1: \rho \ne 0$:
+**Selang kepercayaan slope** (slide 55) dapat dipandang sebagai uji $t$ yang dibalik. Alih-alih menanyakan satu nilai tertentu, selang ini memberikan seluruh rentang $\beta_1$ yang masih sejalan dengan data. Adapun **uji $t$ korelasi** (slide 57) menguji $H_0: \rho = 0$ melawan $H_1: \rho \ne 0$:
 
 $$b_1 - t_{\alpha/2} S_{b_1} \;\le\; \beta_1 \;\le\; b_1 + t_{\alpha/2} S_{b_1}, \qquad t = \frac{r\sqrt{n-2}}{\sqrt{1 - r^2}}, \qquad \text{db} = n - 2.$$
 
-Pada regresi sederhana $t$ korelasi dan $t$ slope **identik**, karena $\rho = 0 \iff \beta_1 = 0$.
+Pada regresi sederhana, statistik $t$ korelasi dan statistik $t$ slope **identik**. Hal itu wajar, karena $\rho = 0 \iff \beta_1 = 0$. Korelasi populasi nol dan slope populasi nol adalah dua cara mengatakan hal yang sama.
 
 </Definisi>
 
@@ -100,9 +103,12 @@ Pada regresi sederhana $t$ korelasi dan $t$ slope **identik**, karena $\rho = 0 
 
 $$S_{b_1} = \frac{S_e}{\sqrt{S_{xx}}} = \frac{\sqrt{SSE/(n-2)}}{\sqrt{\sum (x_i - \bar{x})^2}}, \qquad t = \frac{b_1 - \beta_1}{S_{b_1}}, \qquad \text{db} = n - 2$$
 
-- **$S_e$:** kerapatan residual — residual rapat mengecilkan $S_{b_1}$, slope lebih pasti.
-- **$\sqrt{S_{xx}}$:** sebaran $X$ — rentang lebar memberi tuas panjang, slope lebih stabil dan uji lebih berdaya.
-- Pada $H_0: \beta_1 = 0$, $t = b_1 / S_{b_1}$. Rumah: $t = 0{,}10977/0{,}03297 = 3{,}3294$, db $8$, $p = 0{,}01039$, kritis dua sisi $\pm 2{,}3060$ (slide 48–51).
+Rumus galat baku slope ini memperlihatkan dua hal yang menentukan kepastian kita.
+
+- **Pembilangnya, $S_e$, mengukur kerapatan residual.** Residual yang rapat di sekitar garis mengecilkan $S_{b_1}$. Garis yang titik-titiknya menempel memang lebih sulit berubah ketika sampelnya diganti, sehingga slopenya lebih pasti.
+- **Penyebutnya, $\sqrt{S_{xx}}$, mengukur sebaran $X$.** Rentang $X$ yang lebar memberi tuas yang panjang, sama seperti papan yang ditopang pada dua titik yang berjauhan. Slope menjadi lebih stabil, dan ujinya pun lebih berdaya.
+
+Pada $H_0: \beta_1 = 0$, statistik ujinya menyederhana menjadi $t = b_1 / S_{b_1}$. Untuk data rumah diperoleh $t = 0{,}10977/0{,}03297 = 3{,}3294$ dengan db $8$ dan $p = 0{,}01039$. Nilai kritis dua sisinya $\pm 2{,}3060$ (slide 48–51), sehingga statistik hitung sudah berada di daerah penolakan.
 
 </Rumus>
 
@@ -110,9 +116,11 @@ $$S_{b_1} = \frac{S_e}{\sqrt{S_{xx}}} = \frac{\sqrt{SSE/(n-2)}}{\sqrt{\sum (x_i 
 
 $$F = \frac{MSR}{MSE} = \frac{SSR/k}{SSE/(n-k-1)}, \qquad k = 1, \qquad \text{db} = (1,\ n-2), \qquad F = t^2 \text{ pada regresi sederhana}$$
 
-- **$MSR = SSR/1$, $MSE = SSE/(n-2) = S_e^2$:** variasi terjelaskan per db dibagi variasi sisa per db. Rumah: $F = 18.934{,}9348 / 1.708{,}1957 = 11{,}0848$ (kritis slide 54: $5{,}32$; eksak $5{,}3177$).
-- Untuk uji dua sisi $H_0: \beta_1 = 0$ berlaku tepat $F = t^2$ dan *Significance F* = *P-value* slope ($0{,}01039$).
-- **Batasnya:** $F$ selalu positif, jadi arah hubungan tetap dilihat dari $b_1$ atau $t$.
+Di sini $MSR = SSR/1$ adalah variasi yang terjelaskan per derajat bebas. Pasangannya, $MSE = SSE/(n-2) = S_e^2$, adalah variasi sisa per derajat bebas. Statistik $F$ dengan demikian menanyakan apakah yang terjelaskan cukup besar dibandingkan dengan yang tersisa. Pada data rumah, $F = 18.934{,}9348 / 1.708{,}1957 = 11{,}0848$, sedangkan nilai kritis pada slide 54 adalah $5{,}32$, atau $5{,}3177$ bila ditulis lebih eksak.
+
+Untuk uji dua sisi $H_0: \beta_1 = 0$ berlaku tepat $F = t^2$. Akibatnya, *Significance F* sama dengan *P-value* slope, yaitu $0{,}01039$ pada data rumah. Keduanya bukan dua bukti yang berdiri sendiri, melainkan bukti yang sama dalam dua pakaian.
+
+**Batasnya perlu diingat juga.** Statistik $F$ selalu positif, karena ia adalah kuadrat. Arah hubungannya, naik atau turun, tetap harus dilihat dari tanda $b_1$ atau tanda $t$.
 
 </Rumus>
 
@@ -120,43 +128,49 @@ $$F = \frac{MSR}{MSE} = \frac{SSR/k}{SSE/(n-k-1)}, \qquad k = 1, \qquad \text{db
 
 $$b_1 - t_{\alpha/2} S_{b_1} \;\le\; \beta_1 \;\le\; b_1 + t_{\alpha/2} S_{b_1}, \qquad t = \frac{r\sqrt{n-2}}{\sqrt{1 - r^2}}, \qquad \text{db} = n - 2$$
 
-- Rumah: $0{,}10977 \pm 2{,}3060(0{,}03297)$ memberi $(0{,}03374;\ 0{,}18580)$ ribu dolar per *square foot*, dibaca **\$33,74 sampai \$185,80 per *square foot*** (slide 56).
-- Selang 95% tidak memuat 0 tepat ketika uji $t$ dua sisi ($\alpha = 0{,}05$) menolak $H_0$.
-- Uji korelasi memakai $r$, bukan $r^2$, pada pembilang. Rumah: $r = 0{,}76211$ menghasilkan $t = 3{,}329$, sama dengan $t$ slope (slide 59).
+Pada data rumah, selangnya adalah $0{,}10977 \pm 2{,}3060(0{,}03297)$, yang memberikan $(0{,}03374;\ 0{,}18580)$ ribu dolar per *square foot*. Dalam dolar penuh, selang itu dibaca **\$33,74 sampai \$185,80 per *square foot*** (slide 56). Rentangnya memang lebar, dan kelebaran itu jujur mencerminkan sedikitnya rumah yang kita amati.
+
+Hubungan selang ini dengan uji $t$ sangat rapi. Selang 95% tidak memuat 0 tepat ketika uji $t$ dua sisi pada $\alpha = 0{,}05$ menolak $H_0$. Jadi, bila keduanya sampai memberi keputusan yang berbeda, hampir pasti ada hitungan yang keliru.
+
+Terakhir, uji korelasi memakai $r$ pada pembilangnya, bukan $r^2$. Pada data rumah, $r = 0{,}76211$ menghasilkan $t = 3{,}329$. Angka itu sama dengan $t$ slope, sebagaimana memang seharusnya (slide 59).
 
 </Rumus>
 
-### Tabel Keputusan Cepat: Uji $t$ Slope, Uji $F$, Selang Slope, dan Uji Korelasi
+### Empat alat untuk satu pertanyaan
 
-<TabelGeser judul="Keputusan cepat inferensi regresi sederhana (semua ber-db n - 2)">
+Uji $t$ slope, uji $F$, selang slope, dan uji korelasi sebenarnya menatap persoalan yang sama dari empat sisi. Tabel berikut menyandingkan rumusnya, derajat bebasnya, dan kekeliruan yang paling sering menyertai masing-masing.
 
-| Jenis Inferensi | Rumus | Db & Keputusan | Jebakan |
+<TabelGeser judul="Uji t slope, uji F, selang slope, dan uji korelasi secara berdampingan">
+
+| Jenis Inferensi | Rumus | Db & Keputusan | Kekeliruan yang Sering Terjadi |
 | --- | --- | --- | --- |
-| **Uji $t$ slope** ($\beta_1 = 0$) | $t = b_1 / S_{b_1}$, $S_{b_1} = S_e/\sqrt{S_{xx}}$ | $n - 2$; tolak jika $\lvert t\rvert > t_{\alpha/2;\,n-2}$ | Patokan $1{,}96$ pada sampel kecil; db $n - 1$ |
-| **Uji $F$ signifikansi** | $F = (SSR/1)/(SSE/(n-2))$ | $(1, n-2)$, ekor kanan; $F = t^2$, $p$ sama | Tertukar $F$ ragam atau $F$ ANOVA kelompok |
-| **Selang slope** | $b_1 \pm t_{\alpha/2;\,n-2} S_{b_1}$ | $n - 2$; tak memuat $0 \iff$ tolak $H_0$ dua sisi | Lupa konversi satuan $Y$; memuat $0 \ne$ terbukti nol |
-| **Uji $t$ korelasi** ($\rho = 0$) | $t = r\sqrt{n-2}/\sqrt{1 - r^2}$ | $n - 2$; identik dengan $t$ slope | Memasukkan $r^2$ alih-alih $r$ bertanda $b_1$ |
+| **Uji $t$ slope** ($\beta_1 = 0$) | $t = b_1 / S_{b_1}$, $S_{b_1} = S_e/\sqrt{S_{xx}}$ | $n - 2$. Tolak $H_0$ jika $\lvert t\rvert > t_{\alpha/2;\,n-2}$ | Patokan $1{,}96$ pada sampel kecil, atau db $n - 1$ |
+| **Uji $F$ signifikansi** | $F = (SSR/1)/(SSE/(n-2))$ | $(1, n-2)$, ekor kanan. Berlaku $F = t^2$ dan $p$ yang sama | Tertukar $F$ ragam atau $F$ ANOVA kelompok |
+| **Selang slope** | $b_1 \pm t_{\alpha/2;\,n-2} S_{b_1}$ | $n - 2$. Tidak memuat $0$ berarti Tolak $H_0$ dua sisi | Lupa konversi satuan $Y$, atau menganggap memuat $0$ sebagai terbukti nol |
+| **Uji $t$ korelasi** ($\rho = 0$) | $t = r\sqrt{n-2}/\sqrt{1 - r^2}$ | $n - 2$. Identik dengan $t$ slope | Memasukkan $r^2$ alih-alih $r$ yang bertanda $b_1$ |
 
 </TabelGeser>
 
-### Peta hubungan: target soal, rumus, dan tabel output
+### Pertanyaan yang berbeda meminta alat yang berbeda
 
-Empat pertanyaan berangkat dari garis yang sama, tetapi target dan alatnya berbeda:
+Kekeliruan yang lebih halus terjadi ketika rumusnya benar, tetapi pertanyaannya lain. Empat pertanyaan berikut berangkat dari garis yang sama, namun target dan alatnya berbeda-beda.
 
 | Bunyi pertanyaan | Target | Alat / kolom output Excel |
 | --- | --- | --- |
-| "Apakah $X$ berhubungan linear dengan $Y$? Berapa perubahan rataan $Y$ per satuan $X$?" | Slope $\beta_1$ | Uji $t$ slope / uji $F$ (*t Stat*, *P-value*, *F*, *Significance F*), lalu selang $\beta_1$ (*Lower/Upper 95%*) |
-| "Seberapa rekat hubungan linearnya, tanpa arah prediksi?" | Korelasi $\rho$ | Uji $t$ korelasi dari $r$ (*Multiple R* bertanda $b_1$); statistiknya identik dengan $t$ slope |
+| "Apakah $X$ berhubungan linear dengan $Y$? Berapa perubahan rataan $Y$ per satuan $X$?" | Slope $\beta_1$ | Uji $t$ slope atau uji $F$ (*t Stat*, *P-value*, *F*, *Significance F*), lalu selang $\beta_1$ (*Lower/Upper 95%*) |
+| "Seberapa rekat hubungan linearnya, tanpa arah prediksi?" | Korelasi $\rho$ | Uji $t$ korelasi dari $r$ (*Multiple R* bertanda $b_1$). Statistiknya identik dengan $t$ slope |
 | "Berapa **rataan** $Y$ bagi semua unit ber-$X$ sebesar $x_0$?" | Rataan respons pada $x_0$ | Selang kepercayaan respons rata-rata di sekitar $\hat{y}(x_0)$, bukan selang slope |
-| "Berapa $Y$ **satu unit baru** ber-$X$ sebesar $x_0$?" | Satu observasi baru | Selang prediksi di sekitar $\hat{y}(x_0)$; selalu lebih lebar karena menampung galat individu |
+| "Berapa $Y$ **satu unit baru** ber-$X$ sebesar $x_0$?" | Satu observasi baru | Selang prediksi di sekitar $\hat{y}(x_0)$. Selang ini selalu lebih lebar karena menampung galat individu |
 
-> **Batas halaman ini:** dua baris pertama dihitung tuntas. Dua baris terakhir dicantumkan agar selang slope tidak disalahgunakan sebagai selang harga satu rumah.
+> **Batas halaman ini perlu ditegaskan.** Dua baris pertama kita hitung tuntas di sini. Dua baris terakhir dicantumkan supaya selang slope tidak disalahgunakan sebagai selang harga satu rumah.
+
+Mengapa selang prediksi selalu lebih lebar daripada selang rataan? Selang rataan hanya menampung satu ketidakpastian, yaitu garis sampel kita mungkin sedikit meleset dari garis populasi. Selang untuk satu rumah tertentu menampung ketidakpastian itu **ditambah** perbedaan alami rumah tersebut dari rataannya, karena dua rumah seluas sama pun harganya berbeda. Rataan banyak rumah relatif tenang; satu rumah tidak, sehingga selangnya harus lebih longgar.
 
 <KapanDipakai judul="Kapan inferensi slope dan korelasi dipakai, dan kapan bukan">
 
-Pakai saat soal menanyakan **apakah hubungan linearnya nyata di populasi** atau meminta **interval dugaan $\beta_1$**: "uji signifikansi slope", "selang kepercayaan kemiringan", *t Stat*, *P-value*, *Significance F*.
+Pakailah alat-alat ini ketika soal menanyakan **apakah hubungan linearnya nyata di populasi**, atau ketika soal meminta **interval dugaan $\beta_1$**. Bunyi yang khas antara lain "uji signifikansi slope" dan "selang kepercayaan kemiringan". Pada output Excel, penandanya adalah *t Stat*, *P-value*, dan *Significance F*.
 
-Jangan sebelum asumsi LINE diperiksa (13.3), dan jangan pernah membaca penolakan $H_0$ pada data observasional sebagai bukti sebab-akibat.
+Sebaliknya, jangan memakainya sebelum asumsi LINE diperiksa. Dan jangan pernah membaca penolakan $H_0$ pada data observasional sebagai bukti sebab-akibat.
 
 </KapanDipakai>
 
@@ -170,13 +184,13 @@ Jangan sebelum asumsi LINE diperiksa (13.3), dan jangan pernah membaca penolakan
 
 ## Prosedur langkah demi langkah
 
-1. **Hipotesis:** $H_0: \beta_1 = 0$ vs $H_1: \beta_1 \ne 0$ (atau $\rho$ untuk korelasi).
-2. **Taraf nyata** $\alpha$ dari soal, misalnya $0{,}05$.
-3. **Statistik dan db:** $t = (b_1 - \beta_1)/S_{b_1}$ db $n - 2$, atau $F = MSR/MSE$ db $(1, n-2)$, atau $t = r\sqrt{n-2}/\sqrt{1-r^2}$ db $n - 2$.
-4. **Daerah kritis** dari tabel $t$ atau $F$ pada db yang tepat.
-5. **Substitusi lengkap:** $S_e$, lalu $S_{b_1} = S_e/\sqrt{S_{xx}}$, lalu $t$ (atau $F$).
-6. **Putuskan** lawan nilai kritis atau nilai-$p$, lalu cek $F = t^2$.
-7. **Kesimpulan kontekstual** bersatuan benar, tanpa klaim sebab-akibat pada data observasional.
+1. **Tulis hipotesisnya lebih dulu.** Untuk slope, hipotesisnya $H_0: \beta_1 = 0$ melawan $H_1: \beta_1 \ne 0$. Untuk korelasi, gantilah $\beta_1$ dengan $\rho$.
+2. **Catat taraf nyatanya.** Nilai $\alpha$ diambil dari soal, misalnya $0{,}05$. Taraf inilah yang nanti menentukan nilai kritisnya.
+3. **Pilih statistik uji beserta derajat bebasnya.** Pilihannya adalah $t = (b_1 - \beta_1)/S_{b_1}$ dengan db $n - 2$, atau $F = MSR/MSE$ dengan db $(1, n-2)$, atau $t = r\sqrt{n-2}/\sqrt{1-r^2}$ dengan db $n - 2$.
+4. **Tentukan daerah kritisnya.** Ambil nilai kritis dari tabel $t$ atau tabel $F$ pada derajat bebas yang tepat. Langkah ini sengaja dilakukan sebelum menghitung, supaya keputusannya tidak disesuaikan belakangan.
+5. **Lakukan substitusi secara lengkap.** Mulailah dari $S_e$, lanjutkan ke $S_{b_1} = S_e/\sqrt{S_{xx}}$, barulah hitung $t$ atau $F$. Menuliskan tahap antaranya membuat kekeliruan mudah dilacak.
+6. **Ambil keputusan.** Bandingkan statistik hitung dengan nilai kritisnya, atau nilai-$p$ dengan $\alpha$. Bila kedua uji dikerjakan, periksa pula bahwa $F = t^2$.
+7. **Tutup dengan kesimpulan kontekstual.** Sebutkan satuannya dengan benar dan bicarakan variabel soalnya, bukan sekadar simbol. Pada data observasional, hindari klaim sebab-akibat.
 
 ## Contoh soal
 
@@ -191,18 +205,22 @@ Jangan sebelum asumsi LINE diperiksa (13.3), dan jangan pernah membaca penolakan
 <Contoh judul="Enam titik: galat baku slope dan uji t slope langkah demi langkah" tingkat="mudah" id="ex-msp-13-04-001" hasil="6.0000" hitungan={true}>
 <Langkah judul="Diketahui dan ditanya">
 
-*Sumber: Adaptasi (enam titik Contoh 1 subbab 13.2, dilanjutkan ke inferensi slope).*
+*Sumber: Adaptasi. Enam titik yang sama seperti pada pembahasan kecocokan garis, kini dilanjutkan ke inferensi slope.*
 
-**Diketahui.** $(x, y)$: $(1, 3)$, $(2, 5)$, $(3, 4)$, $(4, 7)$, $(5, 8)$, $(6, 9)$; $n = 6$, $\hat{y} = 1{,}8 + 1{,}2x$, $S_{xx} = 17{,}5$, $SSE = 2{,}8$, $S_e = 0{,}8367$, $\alpha = 0{,}05$ dua sisi.
+Bayangkan enam mahasiswa yang mencatat jam latihan soal dalam seminggu. Jam latihan itu adalah $X$, hal yang sudah kita ketahui, sedangkan skor kuis singkat dari 10 poin adalah $Y$, hal yang ingin kita duga. Angkanya sengaja dibuat kecil supaya hitungannya dapat diikuti dengan tangan.
 
-**Ditanya.** Uji apakah slope populasi berbeda dari nol: $S_{b_1}$, statistik $t$, daerah kritis, keputusannya!
+**Diketahui.** Pasangan $(x, y)$ yang diamati adalah $(1, 3)$, $(2, 5)$, $(3, 4)$, $(4, 7)$, $(5, 8)$, dan $(6, 9)$. Dengan $n = 6$, garisnya $\hat{y} = 1{,}8 + 1{,}2x$, sedangkan $S_{xx} = 17{,}5$, $SSE = 2{,}8$, dan $S_e = 0{,}8367$. Taraf nyatanya $\alpha = 0{,}05$ dua sisi.
 
-> **Ide Cepat.** Penggaris $S_{b_1} = S_e/\sqrt{S_{xx}}$, lalu ukur jauhnya $b_1 = 1{,}2$ dari nol pada $\text{db} = 4$.
+**Ditanya.** Uji apakah slope populasi berbeda dari nol. Tentukan $S_{b_1}$, statistik $t$, daerah kritis, dan keputusannya!
+
+Gagasan awalnya sederhana. Kita hitung dulu galat baku slopenya, yaitu $S_{b_1} = S_e/\sqrt{S_{xx}}$. Sesudah itu kita ukur seberapa jauh $b_1 = 1{,}2$ berada dari nol, dengan $\text{db} = 4$.
 
 </Langkah>
 <Langkah judul="Langkah 1 · Tujuh langkah: hipotesis sampai keputusan">
 
-$H_0: \beta_1 = 0$ melawan $H_1: \beta_1 \ne 0$, $\alpha = 0{,}05$ dua sisi, uji $t$ slope berdb $n - 2 = 4$. Nilai kritis $t_{0{,}025} = 2{,}7764$: tolak $H_0$ bila $t < -2{,}7764$ atau $t > 2{,}7764$.
+Hipotesisnya adalah $H_0: \beta_1 = 0$ melawan $H_1: \beta_1 \ne 0$, dengan $\alpha = 0{,}05$ dua sisi. Statistik ujinya adalah uji $t$ slope berderajat bebas $n - 2 = 4$, karena intercept dan slope sama-sama diduga dari enam titik itu.
+
+Nilai kritisnya $t_{0{,}025} = 2{,}7764$. Dengan demikian, kita akan menyatakan Tolak $H_0$ bila $t < -2{,}7764$ atau $t > 2{,}7764$. Sekarang hitunglah galat baku slope dan statistik ujinya:
 
 $$
 \begin{aligned}
@@ -211,11 +229,11 @@ t &= \frac{b_1 - \beta_1}{S_{b_1}} = \frac{1{,}2 - 0}{0{,}2000} = \boxed{6{,}000
 \end{aligned}
 $$
 
-Nilai-$p$ dua sisinya $p = 0{,}0039 < 0{,}05$.
+Slope sampel ternyata berada enam galat baku jauhnya dari nol. Nilai-$p$ dua sisinya $p = 0{,}0039$, yang lebih kecil daripada $0{,}05$.
 
-**Langkah 6–7 (keputusan).** Karena $t = 6{,}0000 > 2{,}7764$, **tolak $H_0$**: pada taraf 5% cukup bukti slope populasi tidak nol dan $X$ berhubungan linear positif dengan $Y$.
+**Keputusan dan kesimpulan.** Karena statistik uji $t = 6{,}0000$ melampaui nilai kritis $2{,}7764$ pada db $4$, keputusannya adalah **Tolak $H_0$**. Pada taraf 5% terdapat cukup bukti bahwa slope populasi tidak nol. Dengan kata lain, mahasiswa yang berlatih lebih lama cenderung memperoleh skor kuis yang lebih tinggi, dan kecenderungan itu terlalu rapi untuk dijelaskan oleh kebetulan saja pada enam titik ini.
 
-> **Cek Cepat / Jebakan.** $F = 25{,}2/0{,}7 = 36{,}0000 = 6^2$ dan selang 95% $1{,}2 \pm 2{,}7764(0{,}2) = (0{,}6447;\ 1{,}7553)$ tidak memuat nol — konsisten. Jebakan: db $n - 1 = 5$ alih-alih $n - 2 = 4$.
+**Periksa kembali.** Dua jalan lain memberi cerita yang sama. Statistik $F = 25{,}2/0{,}7 = 36{,}0000$, yang memang sama dengan $6^2$. Selang 95% slopenya $1{,}2 \pm 2{,}7764(0{,}2) = (0{,}6447;\ 1{,}7553)$, dan selang itu tidak memuat nol. Kesalahan yang paling sering terjadi di sini adalah memakai db $n - 1 = 5$, padahal yang benar $n - 2 = 4$.
 
 </Langkah>
 </Contoh>
@@ -223,18 +241,22 @@ Nilai-$p$ dua sisinya $p = 0{,}0039 < 0{,}05$.
 <Contoh judul="Data rumah: uji t slope penuh dengan 7 langkah" tingkat="sedang" id="ex-msp-13-04-002" hasil="3.3294" hitungan={true}>
 <Langkah judul="Diketahui dan ditanya">
 
-*Sumber: Chapter13 fix.ppt slide 48–51 (uji t slope, contoh harga rumah).*
+*Sumber: Chapter13 fix.ppt slide 48–51, yaitu uji t slope pada contoh harga rumah.*
 
-**Diketahui.** Sepuluh rumah ($Y$ ribuan dolar, $X$ *square feet*): $\hat{y} = 98{,}2483 + 0{,}10977x$, $S_{xx} = 1.571.500$, $SSE = 13.665{,}5652$, $S_e = 41{,}3303$. Output slide 50: *Standard Error* $0{,}03297$, *t Stat* $3{,}32938$, *P-value* $0{,}01039$.
+Seorang agen sudah mempunyai garis dari sepuluh rumah yang terjual, tetapi garis dari sampel sekecil itu bisa saja miring karena kebetulan. Di sini luas rumah adalah $X$ yang diketahui dan harga jual adalah $Y$ yang ingin diduga; pertanyaannya adalah apakah kemiringan garisnya cukup meyakinkan.
 
-**Ditanya.** Apakah luas berhubungan dengan harga jual? Uji $H_0: \beta_1 = 0$ melawan $H_1: \beta_1 \ne 0$ pada $\alpha = 0{,}05$, 7 langkah lengkap!
+**Diketahui.** Sepuluh rumah diamati, dengan $Y$ dalam ribuan dolar dan $X$ dalam *square feet*. Garisnya $\hat{y} = 98{,}2483 + 0{,}10977x$, sedangkan $S_{xx} = 1.571.500$, $SSE = 13.665{,}5652$, dan $S_e = 41{,}3303$. Output pada slide 50 mencetak *Standard Error* sebesar $0{,}03297$, *t Stat* sebesar $3{,}32938$, dan *P-value* sebesar $0{,}01039$.
 
-> **Ide Cepat.** $S_{b_1} = S_e/\sqrt{S_{xx}}$, bagi $b_1$ dengannya, bandingkan dengan $t_{0{,}025;\,8} = 2{,}3060$; hasil tangan harus cocok dengan output Excel.
+**Ditanya.** Apakah luas berhubungan dengan harga jual? Uji $H_0: \beta_1 = 0$ melawan $H_1: \beta_1 \ne 0$ pada $\alpha = 0{,}05$, dengan 7 langkah lengkap!
+
+Gagasan awalnya tetap sama. Bentuk $S_{b_1} = S_e/\sqrt{S_{xx}}$, bagi $b_1$ dengannya, lalu bandingkan hasilnya dengan $t_{0{,}025;\,8} = 2{,}3060$. Hitungan tangan kita pada akhirnya harus cocok dengan output Excel.
 
 </Langkah>
 <Langkah judul="Langkah 1 · Tujuh langkah: hipotesis sampai keputusan">
 
-$H_0: \beta_1 = 0$ melawan $H_1: \beta_1 \ne 0$ (slide 50), $\alpha = 0{,}05$ dua sisi, db $n - 2 = 8$ (slide 51), bertumpu pada asumsi LINE 13.3. Kritis $t_{0{,}025} = 2{,}3060$: tolak $H_0$ jika $t < -2{,}3060$ atau $t > 2{,}3060$.
+Hipotesisnya $H_0: \beta_1 = 0$ melawan $H_1: \beta_1 \ne 0$ (slide 50), dengan $\alpha = 0{,}05$ dua sisi. Derajat bebasnya $n - 2 = 8$ (slide 51). Seluruh uji ini bertumpu pada asumsi LINE yang sudah diperiksa lewat residual, dan di sanalah alasan mengapa diagnostik dikerjakan lebih dulu.
+
+Nilai kritisnya $t_{0{,}025} = 2{,}3060$. Kita akan menyatakan Tolak $H_0$ jika $t < -2{,}3060$ atau $t > 2{,}3060$. Statistik ujinya dihitung sebagai berikut:
 
 $$
 \begin{aligned}
@@ -243,11 +265,11 @@ t &= \frac{0{,}10977 - 0}{0{,}03297} = \boxed{3{,}3294}.
 \end{aligned}
 $$
 
-Cocok dengan output slide 50; nilai-$p$ dua sisi $0{,}01039$.
+Hasil ini cocok dengan output slide 50, dan nilai-$p$ dua sisinya $0{,}01039$. Artinya, apabila luas sebenarnya tidak berhubungan dengan harga, slope sejauh ini hanya akan muncul kira-kira satu kali dalam seratus sampel.
 
-**Langkah 6–7 (keputusan).** Karena $t = 3{,}3294 > 2{,}3060$ dan $p = 0{,}01039 < 0{,}05$, **tolak $H_0$** (slide 51): pada taraf 5% cukup bukti luas bangunan berhubungan linear positif dengan harga jual.
+**Keputusan dan kesimpulan.** Karena statistik uji $t = 3{,}3294$ melampaui nilai kritis $2{,}3060$ pada db $8$, dan $p = 0{,}01039 < 0{,}05$, keputusannya adalah **Tolak $H_0$** (slide 51). Pada taraf 5% terdapat cukup bukti bahwa luas bangunan berhubungan linear positif dengan harga jual.
 
-> **Cek Cepat / Jebakan.** Jebakan: membandingkan $t$ dengan patokan normal $1{,}96$, atau menulis "luas terbukti menyebabkan harga naik" pada data observasional.
+**Periksa kembali.** Jangan membandingkan $t$ ini dengan patokan normal $1{,}96$, karena sampelnya kecil dan derajat bebasnya hanya $8$. Jangan pula menulis bahwa luas terbukti menyebabkan harga naik. Data rumah ini data observasional, sehingga lokasi dan kualitas bangunan bisa ikut bergerak bersama luas.
 
 </Langkah>
 </Contoh>
@@ -255,25 +277,31 @@ Cocok dengan output slide 50; nilai-$p$ dua sisi $0{,}01039$.
 <Contoh judul="Data rumah: uji F signifikansi dan selang kepercayaan slope" tingkat="sedang" id="ex-msp-13-04-003" hasil="11.0848" hitungan={true}>
 <Langkah judul="Diketahui dan ditanya">
 
-*Sumber: Chapter13 fix.ppt slide 52–56 (uji F, ANOVA Excel, selang slope).*
+*Sumber: Chapter13 fix.ppt slide 52–56, yang memuat uji F, tabel ANOVA Excel, dan selang slope.*
 
-**Diketahui.** Rumah ($n = 10$, $k = 1$): $SSR = 18.934{,}9348$, $SSE = 13.665{,}5652$, $b_1 = 0{,}10977$, $S_{b_1} = 0{,}03297$ ribu dolar per *square foot*.
+Masih dengan sepuluh rumah yang sama, luas sebagai $X$ dan harga sebagai $Y$, sekarang kita periksa kemiringan garisnya lewat dua jalan lain. Uji $F$ menanyakan apakah hubungannya nyata, sedangkan selang slope menanyakan berapa dolar kira-kira perbedaan rataan harga untuk tiap *square foot*.
 
-**Ditanya.** (a) Uji signifikansi dengan $F$ pada $\alpha = 0{,}05$! (b) Selang kepercayaan 95% $\beta_1$ beserta tafsir satuannya!
+**Diketahui.** Data rumah mempunyai $n = 10$ dan $k = 1$, dengan $SSR = 18.934{,}9348$ dan $SSE = 13.665{,}5652$. Slope sampelnya $b_1 = 0{,}10977$ dan galat baku slopenya $S_{b_1} = 0{,}03297$ ribu dolar per *square foot*.
 
-> **Ide Cepat.** $F = MSR/MSE$ harus persis $3{,}3294^2$; selang $b_1 \pm t_{0{,}025;\,8} S_{b_1}$, lalu kalikan $1.000$ untuk dolar penuh.
+**Ditanya.** (a) Uji signifikansi regresinya dengan $F$ pada $\alpha = 0{,}05$! (b) Bentuk selang kepercayaan 95% untuk $\beta_1$, beserta tafsir satuannya!
+
+Gagasan awalnya dapat dipakai sekaligus sebagai alat periksa. Statistik $F = MSR/MSE$ harus persis sama dengan $3{,}3294^2$. Adapun selangnya berbentuk $b_1 \pm t_{0{,}025;\,8} S_{b_1}$, dan batas-batasnya kemudian dikalikan $1.000$ untuk memperoleh dolar penuh.
 
 </Langkah>
 <Langkah judul="Langkah 1 · Uji F sampai keputusan">
 
-$H_0: \beta_1 = 0$ melawan $H_1: \beta_1 \ne 0$, $\alpha = 0{,}05$, $\text{db} = (1, 8)$, kritis tabel $F_{0{,}05;1;8} = 5{,}32$ (slide 54; eksak $5{,}3177$). Dengan $MSR = 18.934{,}9348/1$ dan $MSE = 13.665{,}5652/8 = 1.708{,}1957$:
+Hipotesisnya tidak berubah, yaitu $H_0: \beta_1 = 0$ melawan $H_1: \beta_1 \ne 0$, dengan $\alpha = 0{,}05$. Yang berubah adalah statistik ujinya. Kali ini $\text{db} = (1, 8)$ dan nilai kritis tabelnya $F_{0{,}05;1;8} = 5{,}32$ (slide 54), atau $5{,}3177$ bila ditulis lebih eksak.
+
+Variasi terjelaskan per derajat bebasnya adalah $MSR = 18.934{,}9348/1$. Variasi sisanya $MSE = 13.665{,}5652/8 = 1.708{,}1957$. Dengan demikian:
 
 $$F = \frac{MSR}{MSE} = \frac{18.934{,}9348}{1.708{,}1957} = \boxed{11{,}0848}.$$
 
-Karena $F = 11{,}0848 > 5{,}32$ dan *Significance F* $= 0{,}01039 < 0{,}05$, **tolak $H_0$** (slide 54): ada bukti hubungan luas dan harga jual.
+Variasi yang terjelaskan ternyata lebih dari sebelas kali variasi sisanya. Karena statistik uji $F = 11{,}0848$ melampaui nilai kritis $5{,}32$ pada db $(1, 8)$, dan *Significance F* sebesar $0{,}01039$ lebih kecil daripada $0{,}05$, keputusannya adalah **Tolak $H_0$** (slide 54). Ada bukti hubungan antara luas dan harga jual, persis seperti kesimpulan uji $t$ sebelumnya.
 
 </Langkah>
 <Langkah judul="Langkah 2 · Selang 95% slope dan satuannya">
+
+Uji tadi hanya menjawab ada tidaknya hubungan. Selang kepercayaan menjawab pertanyaan berikutnya, yaitu seberapa besar kemiringannya.
 
 $$
 \begin{aligned}
@@ -282,9 +310,11 @@ $$
 \end{aligned}
 $$
 
-Cocok dengan *Lower/Upper 95%* slide 55. Dalam dolar penuh (slide 56): kita 95% yakin perubahan rataan harga per tambahan 1 *square foot* antara **\$33,74 dan \$185,80**.
+Batas-batas ini cocok dengan *Lower/Upper 95%* pada slide 55. Sekarang perhatikan satuannya baik-baik. Karena $Y$ dicatat dalam ribuan dolar, batas tersebut masih dalam ribu dolar per *square foot*.
 
-> **Cek Cepat / Jebakan.** $F = 11{,}0848 = (3{,}3294)^2$ dan selang seluruhnya di atas nol, konsisten menolak $H_0$. Jebakan: "\$0,03374 sampai \$0,18580" karena lupa $Y$ **ribuan** dolar.
+Dalam dolar penuh (slide 56), kesimpulannya berbunyi begini. Kita 95% yakin bahwa perubahan rataan harga untuk tiap tambahan 1 *square foot* berada di antara **\$33,74 dan \$185,80**. Selangnya lebar, tetapi seluruhnya positif.
+
+**Periksa kembali.** Ketiga alat berbicara dengan suara yang sama. Statistik $F = 11{,}0848$ sama dengan $(3{,}3294)^2$, dan selangnya seluruhnya berada di atas nol. Keduanya konsisten dengan keputusan Tolak $H_0$. Kesalahan yang paling sering terjadi adalah menulis "\$0,03374 sampai \$0,18580", karena lupa bahwa $Y$ dicatat dalam **ribuan** dolar.
 
 </Langkah>
 </Contoh>
@@ -292,105 +322,115 @@ Cocok dengan *Lower/Upper 95%* slide 55. Dalam dolar penuh (slide 56): kita 95% 
 <Contoh judul="Delapan titik: uji korelasi dan gabungan keputusan t, F, dan selang" tingkat="ujian" id="ex-msp-13-04-004" hasil="9.0536" hitungan={true}>
 <Langkah judul="Diketahui dan ditanya">
 
-*Sumber: Adaptasi (angka buatan; bentuk uji korelasi mengikuti slide 57–59).*
+*Sumber: Adaptasi dengan angka buatan. Bentuk uji korelasinya mengikuti slide 57–59.*
 
-**Diketahui.** Delapan pasangan $(x, y)$: $(1, 2)$, $(2, 4)$, $(3, 5)$, $(4, 4)$, $(5, 6)$, $(6, 7)$, $(7, 8)$, $(8, 9)$; $n = 8$, $\alpha = 0{,}05$ dua sisi.
+Anggap delapan mahasiswa selesai membaca jumlah bab yang berbeda-beda sebelum kuis singkat. Banyaknya bab yang selesai dibaca adalah $X$ yang diketahui, dan skor kuis dari 10 poin adalah $Y$ yang ingin diduga; angkanya buatan dan sengaja kecil.
 
-**Ditanya.** (a) Garis OLS, $r$, $r^2$, (b) uji $H_0: \rho = 0$ melawan $H_1: \rho \ne 0$, (c) tunjukkan $t$ slope, $F$, dan selang slope berkeputusan sama!
+**Diketahui.** Delapan pasangan $(x, y)$ yang diamati adalah $(1, 2)$, $(2, 4)$, $(3, 5)$, $(4, 4)$, $(5, 6)$, $(6, 7)$, $(7, 8)$, dan $(8, 9)$. Jadi $n = 8$, dan taraf nyatanya $\alpha = 0{,}05$ dua sisi.
 
-> **Ide Cepat.** Pada regresi sederhana $t$ korelasi wajib sama persis dengan $t$ slope pada $\text{db} = 6$; hitung $r$ dulu, uji, lalu cek silang.
+**Ditanya.** (a) Tentukan garis OLS, $r$, dan $r^2$! (b) Uji $H_0: \rho = 0$ melawan $H_1: \rho \ne 0$! (c) Tunjukkan bahwa $t$ slope, $F$, dan selang slope memberikan keputusan yang sama!
+
+Gagasan awalnya adalah memanfaatkan kesetaraan yang sudah kita ketahui. Pada regresi sederhana, $t$ korelasi wajib sama persis dengan $t$ slope pada $\text{db} = 6$. Kita hitung $r$ lebih dulu, kita uji, lalu kita cek silang dengan alat yang lain.
 
 </Langkah>
 <Langkah judul="Langkah 1 · Garis OLS, korelasi, partisi variasi">
 
-$\bar{x} = 4{,}5$, $\bar{y} = 5{,}625$, $S_{xx} = 42$, $S_{xy} = 38{,}5$, sehingga $b_1 = 38{,}5/42 = 0{,}9167$ dan $b_0 = 5{,}625 - 0{,}9167 \times 4{,}5 = 1{,}5$.
+Rataan kedua variabelnya adalah $\bar{x} = 4{,}5$ dan $\bar{y} = 5{,}625$, dengan $S_{xx} = 42$ dan $S_{xy} = 38{,}5$. Dari sana diperoleh slope $b_1 = 38{,}5/42 = 0{,}9167$. Interceptnya menyusul, yaitu $b_0 = 5{,}625 - 0{,}9167 \times 4{,}5 = 1{,}5$.
 
-Garisnya $\hat{y} = 1{,}5 + 0{,}9167x$, dengan $SST = 37{,}875$, $SSR = b_1^2 S_{xx} = 35{,}2917$, $SSE = 2{,}5833$. Maka $r^2 = 35{,}2917/37{,}875 = 0{,}9318$, $r = +\sqrt{0{,}9318} = 0{,}9653$, $S_e = \sqrt{2{,}5833/6} = 0{,}6562$.
+Garisnya dengan demikian $\hat{y} = 1{,}5 + 0{,}9167x$. Partisi variasinya adalah $SST = 37{,}875$, $SSR = b_1^2 S_{xx} = 35{,}2917$, dan $SSE = 2{,}5833$. Hampir seluruh variasi $Y$ ternyata terjelaskan oleh garisnya.
+
+Dari partisi itu, $r^2 = 35{,}2917/37{,}875 = 0{,}9318$. Korelasinya bertanda positif mengikuti slope, yaitu $r = +\sqrt{0{,}9318} = 0{,}9653$. Galat baku estimasinya $S_e = \sqrt{2{,}5833/6} = 0{,}6562$.
 
 </Langkah>
 <Langkah judul="Langkah 2 · Uji t korelasi dan cek gabungan">
 
-$H_0: \rho = 0$ melawan $H_1: \rho \ne 0$, $\alpha = 0{,}05$, $\text{db} = 6$, tolak bila $t < -2{,}4469$ atau $t > 2{,}4469$. Substitusi $r = 0{,}9653$ (bukan $r^2$):
+Hipotesisnya $H_0: \rho = 0$ melawan $H_1: \rho \ne 0$, dengan $\alpha = 0{,}05$ dan $\text{db} = 6$. Nilai kritis dua sisinya $2{,}4469$, sehingga kita menyatakan Tolak $H_0$ bila $t < -2{,}4469$ atau $t > 2{,}4469$.
+
+Yang dimasukkan ke pembilang adalah $r = 0{,}9653$, bukan $r^2$. Statistik ujinya menjadi:
 
 $$t = \frac{r\sqrt{n-2}}{\sqrt{1 - r^2}} = \frac{0{,}965294 \times \sqrt{6}}{\sqrt{1 - 0{,}931793}} = \frac{2{,}364479}{0{,}261164} = \boxed{9{,}0536}.$$
 
-Karena $t = 9{,}0536 > 2{,}4469$ ($p = 0{,}00010$), **tolak $H_0$**: bukti hubungan linear positif yang kuat. Cek gabungan: $S_{b_1} = 0{,}656167/\sqrt{42} = 0{,}101249$ memberi $t$ slope $0{,}916667/0{,}101249 = 9{,}0536$, $F = 35{,}291667/0{,}430556 = 81{,}9677 = (9{,}0536)^2 > 5{,}9874$, dan selang 95% slope $(0{,}6689;\ 1{,}1644)$ tidak memuat nol.
+Karena statistik uji $t = 9{,}0536$ jauh melampaui nilai kritis $2{,}4469$ pada db $6$, dengan $p = 0{,}00010$, keputusannya adalah **Tolak $H_0$**. Terdapat bukti hubungan linear positif yang kuat antara kedua variabel itu: mahasiswa yang menyelesaikan lebih banyak bab cenderung mendapat skor kuis lebih tinggi, walaupun data pengamatan seperti ini belum membuktikan bahwa membaca bab tambahanlah penyebabnya.
 
-> **Cek Cepat / Jebakan.** Keempat jalur seragam menolak $H_0$. Jebakan: memasukkan $r^2 = 0{,}9318$ sebagai $r$, atau membaca signifikansi observasional sebagai sebab-akibat.
+Sekarang kita cek silang dengan tiga alat lainnya. Galat baku slope $S_{b_1} = 0{,}656167/\sqrt{42} = 0{,}101249$ memberikan $t$ slope sebesar $0{,}916667/0{,}101249 = 9{,}0536$, persis sama dengan $t$ korelasi. Statistik $F = 35{,}291667/0{,}430556 = 81{,}9677$, yang sama dengan $(9{,}0536)^2$ dan melampaui nilai kritis $5{,}9874$. Terakhir, selang 95% slopenya $(0{,}6689;\ 1{,}1644)$, dan selang itu tidak memuat nol.
+
+**Periksa kembali.** Keempat jalur seragam memberikan keputusan Tolak $H_0$, sebagaimana memang harus terjadi. Dua kesalahan yang perlu dihindari adalah memasukkan $r^2 = 0{,}9318$ seolah-olah itu $r$, dan membaca signifikansi pada data observasional sebagai sebab-akibat.
 
 </Langkah>
 </Contoh>
 
 ## Kesalahan umum
 
+Inferensi regresi mempunyai beberapa kekeliruan yang berulang dari tahun ke tahun. Sebagian menyangkut derajat bebas, sebagian lagi menyangkut apa yang sebenarnya sedang diuji. Enam di antaranya dirangkum berikut ini.
+
+| Kesalahan yang Sering Terjadi | Mengapa Keliru | Cara Menghindarinya |
+| --- | --- | --- |
+| **Db $n - 1$** | Intercept $b_0$ dan slope $b_1$ sama-sama diduga dari data. Karena itu db uji, db selang, dan db penyebut $F$ semuanya $n - 2$ | Tulis $\text{db} = n - 2$ sebelum membuka tabel |
+| **$R^2$ dipakai sebagai $r$** | Kekeliruan ini mengecilkan statistik uji sekaligus menghilangkan tanda arahnya | Pakai *Multiple R* yang bertanda $b_1$, atau hitung $r = \pm\sqrt{R^2}$ |
+| **Signifikan dianggap kausalitas** | Nilai-$p$ yang kecil menyingkirkan kebetulan, tetapi tidak menyingkirkan perancu | Tulis "cukup bukti hubungan linear", bukan "menyebabkan" |
+| **Slope disamakan dengan korelasi** | Slope $\beta_1$ bersatuan $Y$ per $X$. Korelasi $\rho$ tidak bersatuan dan hanya bergerak dari $-1$ sampai $1$ | Ujinya boleh setara, tetapi tafsir besarannya wajib dibedakan |
+| **Selang slope dipakai meramal individu** | Selang $\beta_1$ mengukur ketidakpastian kemiringan, bukan penyebaran alami satu observasi di sekitar garis | Cocokkan dulu target pertanyaannya dengan alatnya |
+| **$H_0$ memakai penduga sampel** | Nilai $b_1$ dan $r$ sudah teramati, jadi tidak ada yang perlu diuji dari keduanya | Selalu tulis $H_0: \beta_1 = 0$ atau $H_0: \rho = 0$ |
+
+Empat kekeliruan berikutnya layak dibahas sedikit lebih panjang. Keempatnya menyangkut cara membaca hasil yang hitungannya sendiri sebenarnya sudah benar.
+
 <KesalahanUmum>
 
 <Salah>
 
-**Statistik $t$ tanpa derajat bebas** — "$t = 3{,}33$ besar, jadi signifikan", atau dibandingkan dengan $1{,}96$.
+**Menyebut statistik $t$ tanpa derajat bebasnya.** Misalnya menulis "$t = 3{,}33$ besar, jadi signifikan", atau membandingkan statistik itu dengan $1{,}96$.
 
 </Salah>
 <Benar>
 
-**Kritis $t$ selalu pada $\text{db} = n - 2$.** Rumah: db $8$, kritis dua sisi 5% adalah $2{,}3060$. Laporkan bertiga: statistik, db, nilai kritis atau nilai-$p$ (slide 51).
+**Nilai kritis $t$ selalu dibaca pada $\text{db} = n - 2$.** Pada data rumah derajat bebasnya $8$, sehingga nilai kritis dua sisi 5% adalah $2{,}3060$, bukan $1{,}96$. Biasakan melaporkan ketiganya sekaligus, yaitu statistik uji, derajat bebas, dan nilai kritis atau nilai-$p$ (slide 51). Tanpa derajat bebas, sebuah statistik $t$ belum berarti apa-apa.
 
 </Benar>
 
 <Salah>
 
-**Selang memuat 0 dibaca slope terbukti nol.**
+**Selang yang memuat 0 dibaca sebagai slope yang terbukti nol.**
 
 </Salah>
 <Benar>
 
-**Memuat 0 berarti gagal tolak $H_0$, bukan membuktikan nol.** Nol hanya salah satu nilai $\beta_1$ yang konsisten dengan data pada uji dua sisi $\alpha = 0{,}05$; uji satu sisi memakai kritis lebih kecil.
+**Memuat 0 berarti Gagal tolak $H_0$, bukan membuktikan nol.** Nol hanyalah salah satu nilai $\beta_1$ yang masih konsisten dengan data pada uji dua sisi $\alpha = 0{,}05$. Nilai-nilai lain di dalam selang itu sama konsistennya. Perlu diingat pula bahwa uji satu sisi memakai nilai kritis yang lebih kecil, sehingga kesetaraan dengan selang dua sisi tidak lagi berlaku begitu saja.
 
 </Benar>
 
 <Salah>
 
-**Tertukar uji $F$ regresi, $F$ ragam, dan $F$ ANOVA kelompok.**
+**Tertukar antara uji $F$ regresi, uji $F$ ragam, dan uji $F$ ANOVA kelompok.**
 
 </Salah>
 <Benar>
 
-**Distribusi sama, pertanyaan berbeda.** $F$ ragam membandingkan $s_1^2/s_2^2$, ANOVA rataan antar-kelompok, regresi $MSR/MSE$ untuk $H_0: \beta_1 = 0$ (dengan $F = t^2$ di sini).
+**Distribusinya sama, tetapi pertanyaannya berbeda.** Uji $F$ ragam membandingkan $s_1^2/s_2^2$. ANOVA membandingkan rataan antar-kelompok. Adapun uji $F$ regresi membandingkan $MSR/MSE$ untuk menguji $H_0: \beta_1 = 0$, dan pada regresi sederhana berlaku $F = t^2$. Melihat apa yang berada di pembilang dan penyebutnya biasanya cukup untuk membedakan ketiganya.
 
 </Benar>
 
 <Salah>
 
-**Satuan selang slope tertukar** — "\$0,03374 sampai \$0,18580 per *square foot*".
+**Satuan selang slope tertukar.** Misalnya menulis "\$0,03374 sampai \$0,18580 per *square foot*" untuk data rumah.
 
 </Salah>
 <Benar>
 
-**Batas mewarisi satuan $Y$ per $X$, lalu $\times 1.000$ untuk dolar.** $(0{,}03374;\ 0{,}18580)$ ribuan dolar per *square foot* = \$33,74 sampai \$185,80 (slide 56).
+**Batas selang mewarisi satuan $Y$ per $X$, lalu dikalikan $1.000$ untuk memperoleh dolar.** Selang $(0{,}03374;\ 0{,}18580)$ masih dalam ribuan dolar per *square foot*. Dalam dolar penuh, selang itu adalah \$33,74 sampai \$185,80 (slide 56). Selang yang tampak mustahil kecil hampir selalu menandakan satuan yang tertinggal.
 
 </Benar>
 
 </KesalahanUmum>
 
-### Tabel jebakan klasik inferensi slope dan korelasi
-
-| Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
-| --- | --- | --- |
-| **Db $n - 1$** | $b_0, b_1$ sama-sama diduga, jadi db uji, selang, penyebut $F$ adalah $n - 2$ | Tulis $\text{db} = n - 2$ sebelum membuka tabel |
-| **$R^2$ sebagai $r$** | Mengecilkan statistik dan menghilangkan tanda | *Multiple R* bertanda $b_1$, atau $r = \pm\sqrt{R^2}$ |
-| **Signifikan = kausalitas** | Nilai-$p$ kecil menyingkirkan kebetulan, bukan perancu | "Cukup bukti hubungan linear", bukan "menyebabkan" |
-| **Slope = korelasi** | $\beta_1$ bersatuan $Y$ per $X$; $\rho$ tak bersatuan, $-1$ sampai $1$ | Uji boleh setara, tafsir besaran wajib dibedakan |
-| **Selang slope meramal individu** | Selang $\beta_1$ mengukur kemiringan, bukan goyangan satu observasi | Cocokkan target dengan peta alat di atas |
-| **$H_0$ memakai penduga sampel** | $b_1$ dan $r$ sudah teramati | Selalu $H_0: \beta_1 = 0$ atau $H_0: \rho = 0$ |
-
 ## Ringkasan
 
 <Ringkasan>
 
-- **Galat baku slope:** $S_{b_1} = S_e/\sqrt{S_{xx}}$ (rumah $0{,}03297$); mengecil bila residual rapat atau sebaran $X$ lebar.
-- **Uji $t$ dan $F$:** $t = b_1/S_{b_1}$ db $n-2$ dan $F = MSR/MSE$ db $(1, n-2)$ menguji $H_0: \beta_1 = 0$ dua sisi dengan $p$ sama karena $F = t^2$ (rumah $t = 3{,}3294$, $F = 11{,}0848$, $p = 0{,}01039$, tolak $H_0$).
-- **Selang slope:** $b_1 \pm t_{\alpha/2} S_{b_1}$ db $n - 2$ (rumah 95%: \$33,74–\$185,80 per *square foot*); tak memuat 0 setara menolak $H_0$ dua sisi, memuat 0 berarti gagal tolak $H_0$.
-- **Uji korelasi:** $t = r\sqrt{n-2}/\sqrt{1-r^2}$ db $n - 2$, nilainya sama persis dengan $t$ slope.
-- **Jebakan H-1:** db $n-2$, tiga jenis $F$, signifikansi bukan kausalitas, satuan selang, $r^2$ ke rumus korelasi. **Tag posisi bab: Fokus Utama UAS.**
+- **Galat baku slope mengukur ketidakpastian kemiringan.** Rumusnya $S_{b_1} = S_e/\sqrt{S_{xx}}$, yang pada data rumah bernilai $0{,}03297$. Ukuran ini mengecil bila residual rapat, dan juga mengecil bila sebaran $X$ lebar.
+- **Uji $t$ dan uji $F$ adalah bukti yang sama.** Statistik $t = b_1/S_{b_1}$ berderajat bebas $n-2$ dan $F = MSR/MSE$ berderajat bebas $(1, n-2)$ menguji $H_0: \beta_1 = 0$ dua sisi dengan nilai-$p$ yang sama, karena $F = t^2$. Pada data rumah, $t = 3{,}3294$, $F = 11{,}0848$, dan $p = 0{,}01039$, sehingga keputusannya Tolak $H_0$.
+- **Selang slope menjawab seberapa besar.** Bentuknya $b_1 \pm t_{\alpha/2} S_{b_1}$ dengan db $n - 2$. Selang 95% data rumah adalah \$33,74–\$185,80 per *square foot*. Selang yang tidak memuat 0 setara dengan Tolak $H_0$ dua sisi, sedangkan selang yang memuat 0 berarti Gagal tolak $H_0$.
+- **Uji korelasi tidak menambah bukti baru.** Statistik $t = r\sqrt{n-2}/\sqrt{1-r^2}$ berderajat bebas $n - 2$, dan nilainya sama persis dengan $t$ slope.
+- **Yang perlu dijaga sampai akhir** adalah derajat bebas $n-2$, perbedaan tiga jenis uji $F$, dan satuan selang slope. Ingat pula bahwa signifikansi bukanlah kausalitas, dan jangan memasukkan $r^2$ ke rumus uji korelasi.
 
 </Ringkasan>
 
@@ -407,20 +447,22 @@ Karena $t = 9{,}0536 > 2{,}4469$ ($p = 0{,}00010$), **tolak $H_0$**: bukti hubun
 <Contoh judul="Bagian I · F signifikan bukan bukti pengaruh: menilai dua bacaan output Excel" tingkat="ujian" id="ex-msp-13-04-005" hitungan="false">
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Output Excel rumah: *Significance F* $0{,}01039$ dan *P-value* slope $0{,}01039$. Manajer pertama: "uji $F$ signifikan, jadi luas terbukti berpengaruh menaikkan harga"; manajer kedua: "uji $t$ slope saja cukup; uji $F$ tidak menambah apa-apa".
+**Diketahui.** Output Excel data rumah mencetak *Significance F* sebesar $0{,}01039$ dan *P-value* slope sebesar $0{,}01039$. Manajer pertama berkomentar, "uji $F$ signifikan, jadi luas terbukti berpengaruh menaikkan harga". Manajer kedua menimpali, "uji $t$ slope saja cukup, uji $F$ tidak menambah apa-apa".
 
-**Ditanya.** Nilai kedua pernyataan itu: apa yang benar dan apa yang keliru!
+**Ditanya.** Nilai kedua pernyataan itu. Apa yang benar, dan apa yang keliru?
 
-> **Ide Cepat.** Pisahkan (1) $F = t^2$ pada regresi sederhana dan (2) batas tafsir data observasional.
+Ada dua hal yang perlu dipisahkan sebelum menilai. Hal pertama adalah hubungan $F = t^2$ pada regresi sederhana. Hal kedua adalah batas tafsir data observasional.
 
 </Langkah>
 <Langkah judul="Langkah 1 · Evaluasi kedua manajer">
 
-Manajer kedua tepat untuk regresi sederhana: $F = t^2$, jadi nilai-$p$ dan keputusan uji $F$ dan $t$ dua sisi identik ($0{,}01039$). Uji $F$ baru tersendiri pada regresi berganda saat beberapa slope diuji sekaligus; uji $t$ unggul karena menyimpan tanda arah.
+Manajer kedua tepat, setidaknya untuk regresi sederhana. Karena $F = t^2$, nilai-$p$ dan keputusan uji $F$ serta uji $t$ dua sisi selalu identik, di sini sama-sama $0{,}01039$. Uji $F$ yang signifikan bukanlah penguat tambahan bagi uji $t$ yang signifikan.
 
-Manajer pertama keliru: penolakan $H_0: \beta_1 = 0$ hanya membuktikan asosiasi linear nyata, bukan sebab-akibat, karena lokasi dan kualitas bangunan ikut bergerak bersama.
+Uji $F$ baru berdiri sendiri pada regresi berganda, ketika beberapa slope diuji sekaligus dalam satu hipotesis. Pada regresi sederhana, uji $t$ justru sedikit lebih unggul. Statistik $t$ masih menyimpan tanda arah hubungan, sedangkan tanda itu hilang ketika dikuadratkan.
 
-> **Cek Cepat / Jebakan.** Kalimat aman: "terdapat bukti hubungan linear antara luas dan harga", bukan "luas menyebabkan harga naik". Nilai-$p$ kecil pada survei tidak otomatis kausal.
+Manajer pertama keliru pada soal yang berbeda. Penolakan $H_0: \beta_1 = 0$ hanya menunjukkan bahwa asosiasi linearnya nyata, dalam arti sukar dijelaskan oleh kebetulan. Penolakan itu tidak membuktikan sebab-akibat. Rumah yang luas cenderung berada di lokasi yang lebih baik dan dibangun dengan kualitas yang lebih tinggi, dan kedua hal itu ikut bergerak bersama luas.
+
+**Periksa kembali.** Kalimat yang aman adalah "terdapat bukti hubungan linear antara luas dan harga", bukan "luas menyebabkan harga naik". Nilai-$p$ yang kecil pada sebuah survei tidak otomatis berubah menjadi hubungan kausal.
 
 </Langkah>
 </Contoh>
@@ -428,16 +470,18 @@ Manajer pertama keliru: penolakan $H_0: \beta_1 = 0$ hanya membuktikan asosiasi 
 <Contoh judul="Bagian II · Studi kasus biaya iklan dan penjualan: uji t slope dan selang slope" tingkat="ujian" id="ex-msp-13-04-006" hasil="29.3939">
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Lima bulan subbab 13.1: iklan $X$ (juta rupiah) $2, 4, 6, 8, 10$, penjualan $Y$ (juta rupiah) $14, 19, 23, 29, 33$, garis $\hat{y} = 9{,}2 + 2{,}4x$, $S_{xx} = 40$, $\alpha = 0{,}05$ dua sisi.
+Pemilik sebuah toko ingin tahu apakah kenaikan penjualan selama lima bulan terakhir cukup rapi mengikuti biaya iklannya, ataukah masih mungkin sekadar kebetulan. Biaya iklan bulanan adalah $X$ yang ia tentukan sendiri, dan penjualan bulan itu adalah $Y$ yang ingin ia duga.
 
-**Ditanya.** Uji $H_0: \beta_1 = 0$ melawan $H_1: \beta_1 \ne 0$, lalu selang kepercayaan 95% $\beta_1$ beserta satuannya!
+**Diketahui.** Kita kembali ke lima bulan data iklan yang pernah dipakai sebelumnya. Biaya iklan $X$ dalam juta rupiah adalah $2, 4, 6, 8, 10$, sedangkan penjualan $Y$ dalam juta rupiah adalah $14, 19, 23, 29, 33$. Garisnya $\hat{y} = 9{,}2 + 2{,}4x$ dengan $S_{xx} = 40$, dan taraf nyatanya $\alpha = 0{,}05$ dua sisi.
 
-> **Ide Cepat.** Residual → $SSE$, $S_e$ → $S_{b_1}$ → $t$ pada $\text{db} = 3$ dan selang $b_1 \pm t_{0{,}025;\,3} S_{b_1}$.
+**Ditanya.** Uji $H_0: \beta_1 = 0$ melawan $H_1: \beta_1 \ne 0$, lalu bentuk selang kepercayaan 95% untuk $\beta_1$ beserta satuannya!
+
+Jalan hitungnya berurutan. Dari residual kita memperoleh $SSE$, dari sana $S_e$, lalu $S_{b_1}$, dan akhirnya statistik $t$ pada $\text{db} = 3$. Selangnya kemudian berbentuk $b_1 \pm t_{0{,}025;\,3} S_{b_1}$.
 
 </Langkah>
 <Langkah judul="Langkah 1 · Residual, uji t, dan selang 95%">
 
-Dugaannya $14{,}0$; $18{,}8$; $23{,}6$; $28{,}4$; $33{,}2$, residualnya $0$; $0{,}2$; $-0{,}6$; $0{,}6$; $-0{,}2$:
+Nilai dugaannya berturut-turut $14{,}0$; $18{,}8$; $23{,}6$; $28{,}4$; $33{,}2$. Dengan begitu, residualnya $0$; $0{,}2$; $-0{,}6$; $0{,}6$; $-0{,}2$. Residual yang sekecil itu sudah memberi firasat bahwa slopenya akan sangat meyakinkan.
 
 $$
 \begin{aligned}
@@ -448,15 +492,17 @@ t &= \frac{2{,}4 - 0}{0{,}0816497} = \boxed{29{,}3939}.
 \end{aligned}
 $$
 
-Kritis dua sisi db $3$ adalah $t_{0{,}025} = 3{,}1824$ ($p = 0{,}000086$). Karena $29{,}3939 > 3{,}1824$, **tolak $H_0$**: ada bukti hubungan linear biaya iklan dan penjualan.
+Nilai kritis dua sisi pada db $3$ adalah $t_{0{,}025} = 3{,}1824$, dengan $p = 0{,}000086$. Perhatikan bahwa nilai kritis ini jauh lebih besar daripada $1{,}96$, karena derajat bebasnya hanya $3$.
 
-**Selang 95% slope:**
+Meski begitu, statistik uji $t = 29{,}3939$ tetap jauh melampaui $3{,}1824$. Keputusannya adalah **Tolak $H_0$**. Ada bukti yang sangat kuat mengenai hubungan linear antara biaya iklan dan penjualan pada data ini.
+
+**Selang 95% slope** kemudian memberi tahu kita seberapa besar kemiringan itu:
 
 $$2{,}4 \pm 3{,}182446 \times 0{,}0816497 = 2{,}4 \pm 0{,}259846 = (2{,}1402;\ 2{,}6598) \text{ juta rupiah penjualan per juta rupiah iklan}.$$
 
-Kita 95% yakin perubahan rataan penjualan per tambahan 1 juta rupiah iklan antara 2,14 dan 2,66 juta rupiah pada data ini.
+Kita 95% yakin bahwa perubahan rataan penjualan untuk tiap tambahan 1 juta rupiah iklan berada di antara 2,14 dan 2,66 juta rupiah pada data ini. Selangnya sempit karena titik-titiknya menempel rapat pada garis, walaupun bulannya hanya lima.
 
-> **Cek Cepat / Jebakan.** Selang tidak memuat nol dan $F = t^2 = 864{,}0000$, konsisten menolak $H_0$. Jebakan: db $4$ ($n-1$) atau kritis $1{,}96$ pada $n = 5$.
+**Periksa kembali.** Selang itu tidak memuat nol, dan $F = t^2 = 864{,}0000$. Keduanya konsisten dengan keputusan Tolak $H_0$. Kesalahan yang perlu dihindari adalah memakai db $4$ dari $n-1$, atau memakai nilai kritis $1{,}96$ pada $n = 5$.
 
 </Langkah>
 </Contoh>

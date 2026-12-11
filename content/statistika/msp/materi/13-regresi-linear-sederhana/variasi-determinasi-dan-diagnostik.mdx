@@ -16,67 +16,87 @@ estimasi_menit: 60
 
 <TujuanBelajar>
 
-- Memecah variasi total $Y$ menjadi $SST = SSR + SSE$ dan memeriksa penjumlahannya.
-- Menghitung serta menafsirkan $r^2 = SSR/SST = 1 - SSE/SST$ sebagai proporsi variasi $Y$ yang dijelaskan $X$, membedakannya dari korelasi $r$, dan menyebut batas tafsirnya.
-- Menghitung $S_e = \sqrt{SSE/(n-2)}$ dalam satuan $Y$, menilainya relatif terhadap skala $Y$, serta membaca *R Square* dan *Standard Error* pada output Excel *Regression*.
+- Memecah variasi total $Y$ menjadi $SST = SSR + SSE$, lalu memeriksa bahwa kedua bagiannya benar-benar berjumlah utuh. Kamu akan memahami mengapa tebakan rataan menjadi titik berangkat pemecahan itu.
+- Menghitung dan menafsirkan $r^2 = SSR/SST = 1 - SSE/SST$ sebagai proporsi variasi $Y$ yang dijelaskan $X$. Kamu juga akan membedakannya dari korelasi $r$ dan menyebut batas tafsirnya dengan jujur.
+- Menghitung $S_e = \sqrt{SSE/(n-2)}$ dalam satuan asli $Y$, lalu menilai besarnya relatif terhadap skala $Y$. Angka yang sama akan kamu kenali sebagai *R Square* dan *Standard Error* pada keluaran Excel *Regression*.
 
 </TujuanBelajar>
 
 ## Prasyarat
 
-Halaman ini melanjutkan [Model dan estimasi OLS (regresi linear sederhana)](model-dan-estimasi-ols) pada data rumah yang sama: $Y$ harga dalam ribuan dolar, $X$ luas dalam *square feet*, dan $\hat{y} = 98{,}2483 + 0{,}10977x$. Residual $e_i = Y_i - \hat{y}_i$ kini dikuadratkan dan dijumlahkan untuk mengukur kecocokan garis, dan $S_{yy}$ dari subbab itu adalah $SST$ di sini.
+Kita melanjutkan [Model dan estimasi OLS (regresi linear sederhana)](model-dan-estimasi-ols) dengan data rumah yang sama. Peubah $Y$ adalah harga dalam ribuan dolar. Peubah $X$ adalah luas dalam *square feet*, mengikuti tabel data pada slide 15 dan prediksi pada slide 22. Garis yang telah kita bangun adalah $\hat{y} = 98{,}2483 + 0{,}10977x$.
+
+Sampai di sini garis itu baru sekadar ada. Kita belum menanyakan apakah garis itu bagus. Residual $e_i = Y_i - \hat{y}_i$, yang sebelumnya hanya kita periksa jumlahnya, kini dikuadratkan dan dijumlahkan untuk mengukur kecocokannya. Besaran $S_{yy}$ yang sempat kita sisihkan juga kembali dengan nama baru. Di sini ia disebut $SST$, yaitu seluruh variasi yang hendak kita jelaskan.
 
 ## Gambaran dan intuisi
 
-<Catatan judul="Peta bab">
+Garis rumah kita menduga harga 317,7838 ribu dolar untuk rumah seluas 2.000 *square feet*. Angka itu terdengar meyakinkan karena mempunyai empat angka di belakang koma. Namun ketelitian penulisan tidak sama dengan ketelitian tebakan.
 
-**Tag posisi bab: Fokus Utama UAS** — subbab ini menilai kecocokan garis OLS subbab 13.1 (satuan luas **square feet**, slide 15 dan 22). Residualnya diperiksa di subbab 13.3 dan inferensinya di subbab 13.4.
+Harga kesepuluh rumah yang diamati menyebar dari 199 sampai 405 ribu dolar. Dua rumah yang sama-sama seluas 1.700 *square feet* bahkan berharga 279 dan 255 ribu dolar. Jadi pertanyaan yang wajar segera muncul. Seberapa jauh tebakan garis ini biasanya meleset? Dan berapa bagian dari perbedaan harga rumah yang memang sejalan dengan luasnya?
 
-</Catatan>
+Dua pertanyaan itu membutuhkan dua ukuran yang berbeda. Koefisien determinasi $r^2$ menjawabnya dalam persen variasi yang terjelaskan. Galat baku estimasi $S_e$ menjawabnya dalam satuan uang, yaitu ribuan dolar. Keduanya akan sering kita jumpai bersama, baik pada tabel ANOVA maupun pada keluaran Excel, dengan nama *R Square*, *Multiple R*, dan *Standard Error*.
 
-Kata kunci UAS: **"berapa persen variasi dijelaskan"**, **"koefisien determinasi / $R^2$"**, **"korelasi $r$ / Multiple R"**, dan **"galat baku estimasi / Standard Error"** — biasanya dari tabel ANOVA atau output Excel. Garis rumah menduga 317,7838 ribu dolar untuk luas 2.000 *square feet*, padahal harga kesepuluh rumah menyebar 199–405 ribu dolar dan dua rumah berluas sama 1.700 *square feet* harganya 279 dan 255 ribu dolar. Dua penggaris menjawabnya: $r^2$ (persen variasi terjelaskan) dan $S_e$ (jarak meleset khas dalam ribuan dolar).
+<BahasaGampang judul="Dua ukuran untuk garis yang sama: persen variasi dan jarak meleset">
 
-<BahasaGampang judul="Analogi 10 detik: dua penggaris — persen kue dan meleset rupiah">
+Bayangkan variasi harga rumah sebagai satu piza utuh. Piza itu adalah **$SST$**. Garis regresi memotongnya menjadi dua bagian. Bagian pertama adalah variasi yang dijelaskan oleh luas rumah, yaitu **$SSR$**. Bagian kedua adalah sisa yang tidak terjelaskan, yaitu **$SSE$**.
 
-Variasi harga rumah adalah satu piza utuh (**$SST$**), yang dipotong garis menjadi bagian terjelaskan oleh luas (**$SSR$**) dan sisa tebakan yang meleset (**$SSE$**). **$r^2$** adalah persen potongan pertama: $r^2 = 0{,}58$ berarti 58% variasi harga bergerak bersama luas, 42% sisanya dari faktor lain.
+**$r^2$** adalah besar potongan pertama dibandingkan dengan piza utuhnya. Nilai $r^2 = 0{,}58$ berarti 58% variasi harga bergerak bersama luas rumah. Sebanyak 42% sisanya berasal dari hal-hal lain, seperti lokasi dan keadaan bangunan.
 
-**$S_e$** justru jarak meleset khas dalam satuan uang, bukan persen — tepatnya akar kuadrat tengah residual, bukan rataan $\lvert e_i\rvert$. Pada data rumah rataan $\lvert e_i\rvert = 31{,}0381$, sedangkan $S_e = 41{,}3303$, karena penguadratan memberi bobot lebih besar pada meleset yang besar.
+**$S_e$** mengukur hal yang sama sekali berbeda. Ia adalah jarak meleset yang khas dalam satuan uang, bukan dalam persen. Tepatnya, $S_e$ adalah akar kuadrat tengah residual. Ia bukan rataan $\lvert e_i\rvert$.
+
+Perbedaan itu terlihat pada data rumah. Rataan $\lvert e_i\rvert$ adalah $31{,}0381$, sedangkan $S_e = 41{,}3303$. Nilai $S_e$ lebih besar karena penguadratan memberi bobot yang lebih berat pada meleset yang besar. Satu rumah yang sangat jauh dari garis tidak dibiarkan tenggelam di antara rumah-rumah yang dekat.
 
 </BahasaGampang>
 
-### Mengapa $SST = SSR + SSE$ sah — dan kapan gagal
+### Mengapa tebakan rataan menjadi titik berangkatnya?
 
-Tanpa $X$, tebakan terbaik untuk semua rumah adalah $\bar{y}$, dan $SST$ adalah total kuadrat meleset tebakan malas itu. Garis dinilai dari pangkasan meleset tersebut ($SSR$) dan sisanya ($SSE$).
+Untuk menilai sebuah garis, kita memerlukan pembanding yang adil. Pembanding paling sederhana adalah tebakan yang sama sekali tidak memakai $X$. Bila luas rumah tidak diketahui, tebakan terbaik untuk semua rumah adalah harga rataannya, $\bar{y}$.
 
-> **Syarat yang sering dilupakan:** identitas $SST = SSR + SSE$ dan batas $0 \le r^2 \le 1$ berlaku untuk garis **OLS berintercept** dari data yang sama. Suku silang $2\sum (\hat{y}_i - \bar{y})e_i$ lenyap karena persamaan normal memaksa $\sum e_i = 0$ dan $\sum x_i e_i = 0$; untuk garis sembarang, tanpa intercept, atau diuji pada data lain, "$r^2$" hitungan $1 - SSE/SST$ bahkan bisa negatif.
+Tebakan malas itu tentu meleset untuk hampir setiap rumah. Total kuadrat melesetnya adalah $SST$. Garis regresi kemudian dinilai dari keberhasilannya memangkas meleset tersebut. Pangkasan yang berhasil dilakukan garis adalah $SSR$. Meleset yang masih tersisa adalah $SSE$.
 
-**Korelasi bukan kausalitas.** Rumah yang lebih luas cenderung di kawasan lebih mahal, jadi sebagian 58,08% itu bisa "dititipkan" lokasi, kualitas bangunan, dan usia rumah. Tidak ada angka di halaman ini yang memisahkan titipan tersebut.
+Cara memandang ini membuat $r^2$ terasa wajar. Kita tidak menanyakan apakah garisnya sempurna. Kita menanyakan berapa bagian dari kesulitan awal yang berhasil diselesaikan oleh $X$.
+
+### Kapan pemecahan variasi total berlaku, dan kapan ia gagal?
+
+> **Ada syarat yang sering dilupakan.** Identitas $SST = SSR + SSE$ dan batas $0 \le r^2 \le 1$ berlaku untuk garis **OLS yang mempunyai intercept**, yang diduga dari data yang sama. Suku silang $2\sum (\hat{y}_i - \bar{y})e_i$ lenyap karena persamaan normal memaksa $\sum e_i = 0$ dan $\sum x_i e_i = 0$. Untuk garis sembarang, garis tanpa intercept, atau garis yang diuji pada data lain, hitungan $1 - SSE/SST$ bahkan dapat menjadi negatif.
+
+Satu peringatan lama juga tetap berlaku. **Korelasi bukan kausalitas.** Rumah yang lebih luas cenderung berada di kawasan yang lebih mahal. Karena itu, sebagian dari 58,08% variasi yang terjelaskan mungkin sebenarnya dititipkan oleh lokasi, kualitas bangunan, dan usia rumah. Tidak ada angka dalam pembahasan ini yang dapat memisahkan titipan tersebut.
 
 ## Definisi formal
 
 <Definisi judul="Ukuran variasi, koefisien determinasi, dan galat baku estimasi">
 
-Merujuk pada *Chapter13 fix.ppt* slide 24–26, simpangan tiap observasi dipecah menjadi pergeseran dugaan garis dari $\bar{y}$ ditambah residual; menguadratkan dan menjumlahkannya menghasilkan tiga **jumlah kuadrat** (*sum of squares*):
+Merujuk pada *Chapter13 fix.ppt* slide 24–26, simpangan setiap observasi dari rataan dapat dipecah menjadi dua langkah. Langkah pertama adalah pergeseran dugaan garis dari $\bar{y}$. Langkah kedua adalah residual yang masih tersisa. Secara simbolis:
 
 $$(Y_i - \bar{y}) = (\hat{y}_i - \bar{y}) + (Y_i - \hat{y}_i).$$
 
-- **Total**: $SST = \sum_{i=1}^{n} (Y_i - \bar{y})^2 = S_{yy}$, variasi total $Y$ di sekitar rataannya.
-- **Regresi**: $SSR = \sum_{i=1}^{n} (\hat{y}_i - \bar{y})^2$, variasi yang dijelaskan hubungan linear $X$–$Y$.
-- **Galat**: $SSE = \sum_{i=1}^{n} (Y_i - \hat{y}_i)^2 = \sum e_i^2$, variasi sisa dari faktor selain $X$.
+Bacalah persamaan itu sebagai sebuah perjalanan. Kita berangkat dari rataan, lalu garis membawa kita sejauh yang dapat dijelaskan oleh $X$. Sisa perjalanan menuju titik yang sebenarnya adalah residual. Ketika ketiga ruas itu dikuadratkan dan dijumlahkan untuk seluruh observasi, kita memperoleh tiga **jumlah kuadrat** (*sum of squares*).
 
-Ketiganya memenuhi $SST = SSR + SSE$ karena suku silangnya lenyap pada garis OLS (slide 26). **Koefisien determinasi** $r^2$ mengukur proporsi variasi $Y$ yang dijelaskan $X$ (slide 27), dengan $0 \le r^2 \le 1$ untuk regresi berintercept: $r^2 = 1$ berarti semua titik tepat pada garis, $r^2 = 0$ berarti garis mendatar $\hat{y} = \bar{y}$ (slide 28–30).
+- **Variasi total** adalah $SST = \sum_{i=1}^{n} (Y_i - \bar{y})^2 = S_{yy}$. Inilah seluruh variasi $Y$ di sekitar rataannya, sebelum $X$ diberi kesempatan menjelaskan apa pun.
+- **Variasi regresi** adalah $SSR = \sum_{i=1}^{n} (\hat{y}_i - \bar{y})^2$. Inilah bagian variasi yang dijelaskan oleh hubungan linear antara $X$ dan $Y$.
+- **Variasi galat** adalah $SSE = \sum_{i=1}^{n} (Y_i - \hat{y}_i)^2 = \sum e_i^2$. Inilah variasi yang tersisa karena faktor-faktor selain $X$.
 
-Catatan sumber: slide 28 keliru menulis "$r^2 = -1$" untuk hubungan menurun sempurna; yang bernilai $-1$ adalah **korelasi** $r$, dan $r = -1$ memberi $r^2 = 1$. **Galat baku estimasi** $S_e$ (atau $S_{YX}$, slide 34) adalah simpangan baku residual di sekitar garis dalam satuan asli $Y$ (slide 32), dan besarnya selalu dinilai **relatif** terhadap skala $Y$.
+Ketiganya memenuhi $SST = SSR + SSE$. Suku silangnya lenyap pada garis OLS (slide 26), sehingga pemecahan itu bersih dan tidak menyisakan bagian yang tak terhitung.
+
+**Koefisien determinasi** $r^2$ mengukur proporsi variasi $Y$ yang dijelaskan $X$ (slide 27). Untuk regresi yang mempunyai intercept, berlaku $0 \le r^2 \le 1$. Nilai $r^2 = 1$ berarti semua titik tepat berada pada garis. Nilai $r^2 = 0$ berarti garisnya mendatar pada $\hat{y} = \bar{y}$, sehingga $X$ tidak membantu sama sekali (slide 28–30).
+
+Ada catatan kecil tentang sumbernya. Slide 28 keliru menulis "$r^2 = -1$" untuk hubungan menurun yang sempurna. Yang bernilai $-1$ adalah **korelasi** $r$. Hubungan $r = -1$ justru memberikan $r^2 = 1$, karena garis menurun yang sempurna tetap menjelaskan seluruh variasi.
+
+**Galat baku estimasi** $S_e$, yang pada slide 34 juga ditulis $S_{YX}$, adalah simpangan baku residual di sekitar garis. Satuannya adalah satuan asli $Y$ (slide 32). Karena bersatuan, besarnya selalu harus dinilai **relatif** terhadap skala $Y$. Meleset sebesar empat puluh ribu dolar berarti sangat berbeda untuk rumah dan untuk sepeda.
 
 </Definisi>
 
 ## Rumus
 
+Ketiga rumus berikut sebaiknya dibaca sebagai satu rangkaian cerita. Pertama kita memecah variasinya. Kemudian kita menyatakan hasil pemecahan itu sebagai proporsi. Terakhir, kita mengembalikan sisa variasinya ke satuan asli data agar besarnya dapat dirasakan.
+
 <Rumus judul="Partisi variasi: SST = SSR + SSE" latex={'SST = \\sum (Y_i - \\bar{y})^2, \\quad SSR = \\sum (\\hat{y}_i - \\bar{y})^2, \\quad SSE = \\sum (Y_i - \\hat{y}_i)^2'}>
 
 $$SST = \sum (Y_i - \bar{y})^2, \qquad SSR = \sum (\hat{y}_i - \bar{y})^2, \qquad SSE = \sum (Y_i - \hat{y}_i)^2, \qquad SST = SSR + SSE$$
 
-**Terjemahan lisan** (slide 24–26): $SST$ kue utuh bila semua rumah ditebak $\bar{y}$; $SSR$ potongan terjelaskan, nol bila garis mendatar ($b_1 = 0$); $SSE$ potongan sisa yang diminimalkan OLS. **Cek cepat:** $SSR = b_1^2 S_{xx} = S_{xy}^2/S_{xx}$, dan $SST = SSR + SSE$ wajib cocok sebelum melangkah ke $r^2$.
+Dalam bahasa sehari-hari (slide 24–26), $SST$ adalah kue utuhnya. Itulah meleset yang kita tanggung bila semua rumah ditebak dengan $\bar{y}$. Besaran $SSR$ adalah potongan yang berhasil dijelaskan garis. Potongan ini bernilai nol bila garisnya mendatar, yaitu ketika $b_1 = 0$. Besaran $SSE$ adalah potongan yang tersisa, dan justru jumlah inilah yang diperkecil oleh metode OLS.
+
+Ada jalan pintas yang berguna untuk memeriksa hitungan. Berlaku $SSR = b_1^2 S_{xx} = S_{xy}^2/S_{xx}$, sehingga $SSR$ dapat dihitung tanpa menjumlahkan dugaan setiap observasi. Apa pun jalannya, periksalah bahwa $SST = SSR + SSE$ sebelum melangkah ke $r^2$. Bila identitas itu tidak cocok, ada yang salah di hulu dan tidak ada gunanya meneruskan ke hilir.
 
 </Rumus>
 
@@ -84,9 +104,9 @@ $$SST = \sum (Y_i - \bar{y})^2, \qquad SSR = \sum (\hat{y}_i - \bar{y})^2, \qqua
 
 $$r^2 = \frac{SSR}{SST} = 1 - \frac{SSE}{SST}, \qquad r = \mathrm{tanda}(b_1)\sqrt{r^2} = \frac{S_{xy}}{\sqrt{S_{xx} S_{yy}}}$$
 
-- **$r^2$ pecahan (slide 27–31), variasi, bukan korelasi atau jarak:** data rumah $r^2 = 18.934{,}9348 / 32.600{,}5000 = 0{,}5808$, artinya 58,08% variasi harga dijelaskan luas (slide 31).
-- **$r$ akar bertanda:** tanda $r$ mengikuti tanda slope $b_1$, sehingga $-1 \le r \le 1$; data rumah $r = +\sqrt{0{,}5808} = 0{,}7621$ (*Multiple R* Excel).
-- **Batas tafsir:** $r^2$ besar tidak membuktikan sebab-akibat maupun linearitas; pola melengkung tetap bisa ber-$r^2$ tinggi.
+- **$r^2$ adalah pecahan variasi, bukan korelasi dan bukan jarak** (slide 27–31). Pada data rumah, $r^2 = 18.934{,}9348 / 32.600{,}5000 = 0{,}5808$. Artinya, 58,08% variasi harga dijelaskan oleh luas rumah (slide 31). Kalimat itu berbicara tentang variasi sekumpulan rumah. Ia tidak mengatakan bahwa 58,08% rumah berada tepat pada garis.
+- **Korelasi $r$ adalah akar $r^2$ yang diberi tanda kembali.** Penguadratan telah menghapus arah hubungan, jadi tanda itu harus dipinjam dari slope $b_1$. Dengan cara itu $-1 \le r \le 1$. Pada data rumah, $r = +\sqrt{0{,}5808} = 0{,}7621$, dan angka inilah yang dicetak Excel sebagai *Multiple R*.
+- **$r^2$ yang besar tidak membuktikan segalanya.** Ia tidak membuktikan sebab dan akibat. Ia juga tidak membuktikan bahwa hubungannya benar-benar lurus, karena pola yang melengkung tetap dapat mempunyai $r^2$ yang tinggi. Bentuk hubungan harus dilihat pada datanya, bukan ditebak dari satu angka ringkasan.
 
 </Rumus>
 
@@ -94,64 +114,86 @@ $$r^2 = \frac{SSR}{SST} = 1 - \frac{SSE}{SST}, \qquad r = \mathrm{tanda}(b_1)\sq
 
 $$S_e = \sqrt{\frac{SSE}{n-2}} = \sqrt{\frac{\sum (Y_i - \hat{y}_i)^2}{n-2}}$$
 
-**Terjemahan lisan** (slide 32–34): akar mengembalikan $SSE$ ke **satuan asli $Y$**, sedangkan penyebut $n - 2$ adalah derajat bebas residual karena $b_0$ dan $b_1$ sudah diduga dari data — membagi dengan $n$ atau $n-1$ salah. Data rumah: $S_e = \sqrt{13.665{,}5652/8} = 41{,}3303$ ribu dolar, sekitar 14,4% dari rataan 286,5 ribu dolar. Laporkan selalu $r^2$ (berapa persen) bersama $S_e$ (berapa satuan $Y$).
+Rumus ini dapat dibaca dari dalam ke luar (slide 32–34). Besaran $SSE$ masih dinyatakan dalam satuan kuadrat, sehingga sulit dirasakan besarnya. Akar kuadrat mengembalikannya ke **satuan asli $Y$**.
+
+Penyebutnya juga mempunyai alasan. Kita membagi dengan $n - 2$, bukan $n$, karena $b_0$ dan $b_1$ telah diduga dari data yang sama. Dua derajat bebas telah terpakai untuk menempatkan garis. Membagi dengan $n$ atau $n-1$ akan membuat garis tampak lebih teliti daripada yang sebenarnya dibenarkan data.
+
+Pada data rumah, $S_e = \sqrt{13.665{,}5652/8} = 41{,}3303$ ribu dolar. Jumlah itu sekitar 14,4% dari harga rataan sebesar 286,5 ribu dolar. Karena itu, biasakan melaporkan $r^2$ dan $S_e$ bersama-sama. Yang pertama mengatakan berapa persen variasi terjelaskan. Yang kedua mengatakan berapa satuan $Y$ tebakan kita masih biasanya meleset.
 
 </Rumus>
 
-### Tabel Keputusan Cepat: $SST = SSR + SSE$, $R^2$ vs $r$, dan $S_e$
+### Membedakan korelasi dengan koefisien determinasi
 
-<TabelGeser judul="Keputusan cepat variasi, R2 vs r, Se, dan output Excel">
+Dua simbol ini hanya berbeda satu pangkat, tetapi keduanya sering tertukar karena Excel mencetaknya berdekatan. Korelasi $r$ mempunyai arah. Ia dapat negatif, dan ia mengukur kerekatan pola lurusnya. Koefisien determinasi $r^2$ tidak mempunyai arah. Ia mengukur proporsi variasi yang terjelaskan.
 
-| Kebutuhan di Soal | Rumus / Aturan Cepat | Jebakan Klasik |
+Perbedaan itu menjadi penting ketika slope-nya negatif. Excel selalu mencetak *Multiple R* sebagai nilai positif. Tanda minus korelasinya harus kita kembalikan sendiri dengan melihat tanda $b_1$. Tabel berikut merangkum cara membaca angka-angka kecocokan itu tanpa mencampurkannya.
+
+<TabelGeser judul="Membaca variasi, korelasi, koefisien determinasi, dan galat baku estimasi">
+
+| Yang Sedang Dicari | Cara Memperolehnya | Hal yang Perlu Diwaspadai |
 | --- | --- | --- |
-| Jumlah kuadrat yang hilang | Identitas $SST = SSR + SSE$; cek $SSR = b_1^2 S_{xx}$ | Tidak memeriksa $SSR + SSE = SST$ |
-| Tafsir *R Square* ($r^2$) | "$100 r^2\%$ variasi $Y$ dijelaskan $X$" ($0 \le r^2 \le 1$) | Menyebutnya korelasi, atau menulis $r^2 < 0$ |
-| Korelasi $r$ dari $r^2$ | $r = \text{tanda}(b_1)\sqrt{r^2}$ | *Multiple R* Excel selalu $\lvert r\rvert$; bila $b_1 < 0$, beri tanda minus sendiri |
-| $S_e$ dari $SSE$ atau ANOVA | $S_e = \sqrt{SSE/(n-2)} = \sqrt{MSE}$ (*Standard Error* blok atas) | Membagi dengan $n$/$n-1$, atau tertukar *Standard Error* koefisien $b_1$ |
-| Menilai besar $S_e$ | Bandingkan dengan $\bar{y}$ dan rentang $Y$ | Menilainya tanpa satuan dan skala sampel |
+| Jumlah kuadrat yang hilang | Gunakan identitas $SST = SSR + SSE$. Hasilnya dapat diperiksa dengan $SSR = b_1^2 S_{xx}$ | Jangan melangkah sebelum memeriksa bahwa $SSR + SSE = SST$ |
+| Tafsir *R Square*, yaitu $r^2$ | Tulislah bahwa $100 r^2\%$ variasi $Y$ dijelaskan $X$, dengan $0 \le r^2 \le 1$ | Jangan menyebutnya korelasi. Jangan pula menulis $r^2 < 0$ untuk garis OLS berintercept |
+| Korelasi $r$ dari $r^2$ | Hitung $r = \text{tanda}(b_1)\sqrt{r^2}$ | *Multiple R* pada Excel selalu $\lvert r\rvert$. Bila $b_1 < 0$, tanda minusnya harus diberikan sendiri |
+| $S_e$ dari $SSE$ atau tabel ANOVA | Hitung $S_e = \sqrt{SSE/(n-2)} = \sqrt{MSE}$. Inilah *Standard Error* pada blok atas keluaran Excel | Jangan membagi dengan $n$ atau $n-1$. Jangan pula tertukar dengan *Standard Error* milik koefisien $b_1$ |
+| Penilaian besar $S_e$ | Bandingkan $S_e$ dengan $\bar{y}$ dan rentang $Y$ | Angka $S_e$ tidak berarti apa-apa tanpa satuan dan skala sampelnya |
 
 </TabelGeser>
 
-### Kerangka Tabel ANOVA Regresi: Sumber, db, JK, KT, F
+### Membaca tabel ANOVA regresi untuk mengisi bagian yang kosong
 
-Ketiga jumlah kuadrat itu adalah blok ANOVA Excel; derajat bebasnya ikut terurai, dan kuadrat tengah (KT) adalah JK dibagi db barisnya:
+Ketiga jumlah kuadrat tadi sebenarnya sudah kita kenal tempat tinggalnya. Ketiganya adalah blok ANOVA pada keluaran Excel. Derajat bebasnya ikut terurai dengan cara yang sama. Kuadrat tengah, yang disingkat KT, diperoleh dengan membagi jumlah kuadrat pada suatu baris dengan derajat bebas baris itu.
+
+Dengan memahami susunan ini, tabel ANOVA berhenti menjadi deretan angka yang harus dihafal. Ia menjadi satu pemecahan variasi yang ditulis dalam bentuk tabel:
 
 <TabelGeser judul="Kerangka tabel ANOVA regresi sederhana dengan angka data rumah">
 
 | Sumber | db | JK | KT | $F$ | Data rumah ($n = 10$) |
 | --- | --- | --- | --- | --- | --- |
-| Regresi | $1$ | $SSR = \sum (\hat{y}_i - \bar{y})^2$ | $MSR = SSR/1$ | $F = MSR/MSE$ | $SSR = 18.934{,}9348$; $MSR = 18.934{,}9348$; $F = 11{,}0848$ |
-| Residual | $n - 2$ | $SSE = \sum e_i^2$ | $MSE = SSE/(n-2) = S_e^2$ | — | $SSE = 13.665{,}5652$; $MSE = 1.708{,}1957$; $S_e = 41{,}3303$ |
-| Total | $n - 1$ | $SST = \sum (Y_i - \bar{y})^2$ | (dikosongkan Excel) | — | $SST = 32.600{,}5000$ |
+| Regresi | $1$ | $SSR = \sum (\hat{y}_i - \bar{y})^2$ | $MSR = SSR/1$ | $F = MSR/MSE$ | $SSR = 18.934{,}9348$, $MSR = 18.934{,}9348$, dan $F = 11{,}0848$ |
+| Residual | $n - 2$ | $SSE = \sum e_i^2$ | $MSE = SSE/(n-2) = S_e^2$ | (tidak ada) | $SSE = 13.665{,}5652$, $MSE = 1.708{,}1957$, dan $S_e = 41{,}3303$ |
+| Total | $n - 1$ | $SST = \sum (Y_i - \bar{y})^2$ | (dikosongkan Excel) | (tidak ada) | $SST = 32.600{,}5000$ |
 
 </TabelGeser>
 
-**Membacanya di ujian.** Cek dua penjumlahan: $18.934{,}9348 + 13.665{,}5652 = 32.600{,}5000$ dan db $1 + 8 = 9$; sel kosong soal "lengkapi tabel ANOVA" hampir selalu terisi dari salah satunya atau $KT = JK/db$. Nilai $F = 18.934{,}9348/1.708{,}1957 = 11{,}0848$ membandingkan variasi terjelaskan per db melawan variasi sisa per db, dan di subbab 13.4 menguji $H_0: \beta_1 = 0$ (pada regresi sederhana $F$ sama dengan kuadrat statistik $t$ slope).
+**Mengisi sel yang kosong.** Mulailah selalu dari dua penjumlahan. Pada data rumah, $18.934{,}9348 + 13.665{,}5652 = 32.600{,}5000$ dan derajat bebasnya memenuhi $1 + 8 = 9$. Hampir setiap sel kosong pada soal "lengkapi tabel ANOVA" dapat diisi dari salah satu penjumlahan itu. Sisanya biasanya diperoleh dari hubungan $KT = JK/db$.
 
-<Catatan judul="Tentang Excel pada subbab ini: Regression Statistics dan ANOVA">
+Kolom terakhir menyimpan nilai $F = 18.934{,}9348/1.708{,}1957 = 11{,}0848$. Angka ini membandingkan variasi terjelaskan per derajat bebas dengan variasi sisa per derajat bebas. Semakin besar nilainya, semakin banyak yang berhasil dijelaskan garis dibandingkan dengan keributan yang tersisa. Kelak, ketika kita menguji $H_0: \beta_1 = 0$, nilai inilah yang menjadi statistik ujinya. Pada regresi sederhana, $F$ bahkan sama dengan kuadrat statistik $t$ untuk slope.
 
-Blok *Regression Statistics* data rumah (slide 31 dan 33): *Multiple R* $0{,}76211$ ($\lvert r\rvert$), *R Square* $0{,}58082$, *Adjusted R Square* $0{,}52842$, *Standard Error* $41{,}33032$ ($S_e$), *Observations* $10$. Blok ANOVA-nya persis tabel di atas, dan $\sqrt{MS_{\text{Residual}}} = \sqrt{1.708{,}1957} = 41{,}3303 = S_e$. Pakai ukuran ini setiap selesai menduga garis, tetapi jangan membuktikan sebab-akibat atau linearitas dari $r^2$ tanpa plot residual (subbab 13.3), dan jangan membandingkan $S_e$ antar-dataset yang satuan atau skala $Y$-nya beda.
+<Catatan judul="Menemukan angka yang sama pada keluaran Excel">
+
+Blok *Regression Statistics* untuk data rumah (slide 31 dan 33) memuat *Multiple R* $0{,}76211$, yaitu $\lvert r\rvert$. Blok yang sama memuat *R Square* $0{,}58082$, *Adjusted R Square* $0{,}52842$, *Standard Error* $41{,}33032$ yang tidak lain adalah $S_e$, serta *Observations* $10$.
+
+Blok ANOVA-nya persis tabel di atas. Keduanya bahkan dapat saling memeriksa, karena $\sqrt{MS_{\text{Residual}}} = \sqrt{1.708{,}1957} = 41{,}3303 = S_e$.
+
+Ukuran-ukuran ini layak dibaca setiap kali selesai menduga sebuah garis. Namun, jangan membuktikan sebab dan akibat atau linearitas hanya dari $r^2$. Bentuk sisa hubungan harus diperiksa melalui plot residual. Jangan pula membandingkan $S_e$ antar-kumpulan data yang satuan atau skala $Y$-nya berbeda.
 
 </Catatan>
 
 ## Prosedur langkah demi langkah
 
-1. **Nilai dugaan dan residual.** Hitung $\hat{y}_i = b_0 + b_1 x_i$ dan $e_i = Y_i - \hat{y}_i$, lalu cek $\sum e_i = 0$.
-2. **Partisi variasi.** Hitung $SST$, $SSR$, dan $SSE$ dari definisinya, lalu periksa $SST = SSR + SSE$.
-3. **Tiga ukuran.** $r^2 = SSR/SST$ (cek $1 - SSE/SST$), $r = \mathrm{tanda}(b_1)\sqrt{r^2}$, dan $S_e = \sqrt{SSE/(n-2)}$.
-4. **Kesimpulan beserta batasnya.** Laporkan $r^2$ dalam persen variasi dan $S_e$ dalam satuan $Y$ relatif terhadap skala; kecocokan tinggi belum membuktikan sebab-akibat atau linearitas.
+Urutan berikut bergerak dari garis yang sudah ada menuju penilaian yang dapat dipertanggungjawabkan. Pemeriksaan identitas variasinya sengaja diletakkan di tengah, sebelum angka ringkasan apa pun dihitung.
+
+1. **Hitunglah nilai dugaan dan residualnya.** Untuk setiap observasi, tentukan $\hat{y}_i = b_0 + b_1 x_i$ dan $e_i = Y_i - \hat{y}_i$. Periksalah bahwa $\sum e_i = 0$.
+2. **Pecahlah variasinya.** Hitung $SST$, $SSR$, dan $SSE$ dari definisinya. Sesudah itu periksa identitas $SST = SSR + SSE$. Bila identitas ini gagal, berhentilah dan cari kesalahan hitungnya.
+3. **Hitunglah ketiga ukuran kecocokannya.** Koefisien determinasinya adalah $r^2 = SSR/SST$, yang dapat diperiksa melalui $1 - SSE/SST$. Korelasinya adalah $r = \mathrm{tanda}(b_1)\sqrt{r^2}$. Galat baku estimasinya adalah $S_e = \sqrt{SSE/(n-2)}$.
+4. **Tulislah kesimpulannya beserta batasnya.** Laporkan $r^2$ sebagai persen variasi dan $S_e$ dalam satuan $Y$, dinilai relatif terhadap skala data. Kecocokan yang tinggi belum membuktikan sebab dan akibat, dan belum pula membuktikan linearitas.
 
 ## Contoh soal
 
 <Contoh judul="Enam titik: memecah SST menjadi SSR dan SSE lalu membaca r kuadrat" tingkat="mudah" id="ex-msp-13-02-001" hasil="0.9000" hitungan={true}>
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** *(Adaptasi, angka buatan kecil.)* Enam pasangan $(x, y)$: $(1, 3)$, $(2, 5)$, $(3, 4)$, $(4, 7)$, $(5, 8)$, $(6, 9)$, dengan $n = 6$. **Ditanya.** Hitung $SST$, $SSR$, dan $SSE$, periksa $SST = SSR + SSE$, lalu tentukan $r^2$ dan tafsirkan!
+Bayangkan enam mahasiswa yang mencatat jam latihan soal dalam seminggu, lalu mengikuti kuis singkat. Jam latihan adalah $X$, hal yang sudah diketahui, dan skor kuis dari 10 poin adalah $Y$, hal yang ingin kita duga; kita ingin tahu berapa bagian perbedaan skor mereka yang sejalan dengan jam latihannya.
+
+**Diketahui.** *(Adaptasi, angka buatan kecil.)* Enam pasangan $(x, y)$ adalah $(1, 3)$, $(2, 5)$, $(3, 4)$, $(4, 7)$, $(5, 8)$, dan $(6, 9)$, dengan $n = 6$.
+
+**Ditanya.** Hitunglah $SST$, $SSR$, dan $SSE$. Periksalah identitas $SST = SSR + SSE$, lalu tentukan $r^2$ dan tafsirkan artinya.
 
 </Langkah>
 <Langkah judul="Langkah 1 · Garis OLS dulu, baru partisi variasinya">
 
-Partisi butuh $\hat{y}_i$ dan $e_i$, jadi duga garisnya lebih dulu. Rataannya $\bar{x} = 3{,}5$ dan $\bar{y} = 6$, dengan:
+Pemecahan variasi membutuhkan nilai dugaan $\hat{y}_i$ dan residual $e_i$. Karena itu, garisnya harus diduga terlebih dahulu. Rataannya adalah $\bar{x} = 3{,}5$ dan $\bar{y} = 6$. Selisih setiap observasi terhadap rataan itu memberikan:
 
 $$
 \begin{aligned}
@@ -160,7 +202,9 @@ S_{xy} &= 7{,}5 + 1{,}5 + 1 + 0{,}5 + 3 + 7{,}5 = 21.
 \end{aligned}
 $$
 
-Maka $b_1 = 21/17{,}5 = 1{,}2$, $b_0 = 6 - 1{,}2 \times 3{,}5 = 1{,}8$, dan $\hat{y} = 1{,}8 + 1{,}2x$. Residualnya $0$; $0{,}8$; $-1{,}4$; $0{,}4$; $0{,}2$; $0$ ($\sum e_i = 0$).
+Maka $b_1 = 21/17{,}5 = 1{,}2$ dan $b_0 = 6 - 1{,}2 \times 3{,}5 = 1{,}8$. Persamaan garisnya adalah $\hat{y} = 1{,}8 + 1{,}2x$. Residual keenam titiknya berturut-turut $0$, $0{,}8$, $-1{,}4$, $0{,}4$, $0{,}2$, dan $0$, yang memang memenuhi $\sum e_i = 0$.
+
+Sekarang setiap observasi dapat menyumbangkan tiga kuadrat. Kuadrat pertama adalah jaraknya dari rataan. Kuadrat kedua adalah bagian yang ditempuh garis. Kuadrat ketiga adalah sisa yang tidak terjelaskan.
 
 | $i$ | $Y_i$ | $\hat{y}_i$ | $(Y_i - \bar{y})^2$ | $(\hat{y}_i - \bar{y})^2$ | $e_i^2$ |
 | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -172,7 +216,7 @@ Maka $b_1 = 21/17{,}5 = 1{,}2$, $b_0 = 6 - 1{,}2 \times 3{,}5 = 1{,}8$, dan $\ha
 | $6$ | $9$ | $9{,}0$ | $9$ | $9$ | $0$ |
 | **Jumlah** |  |  | $SST = 28$ | $SSR = 25{,}2$ | $SSE = 2{,}8$ |
 
-Identitasnya cocok: $25{,}2 + 2{,}8 = 28$. Titik $(3, 4)$ beresidual $-1{,}4$ menyumbang $1{,}96$, bagian terbesar $SSE$.
+Identitasnya cocok, karena $25{,}2 + 2{,}8 = 28$. Perhatikan titik $(3, 4)$ yang residualnya $-1{,}4$. Titik itu sendirian menyumbang $1{,}96$, bagian terbesar dari seluruh $SSE$. Inilah akibat penguadratan yang tadi kita bicarakan. Satu titik yang paling jauh dari garis memikul sebagian besar sisa variasi.
 
 </Langkah>
 <Langkah judul="Langkah 2 · r kuadrat dan tafsirnya">
@@ -184,15 +228,19 @@ r^2 &= \frac{SSR}{SST} = \frac{25{,}2}{28} = \boxed{0{,}9000}, \\
 \end{aligned}
 $$
 
-Korelasinya $r = +\sqrt{0{,}9} = 0{,}9487$ (positif mengikuti $b_1$) dan $S_e = \sqrt{2{,}8/4} = 0{,}8367$. Artinya **90% variasi $Y$** dijelaskan $X$ melalui garis ini, 10% sisanya tidak.
+Korelasinya adalah $r = +\sqrt{0{,}9} = 0{,}9487$. Tandanya positif karena mengikuti tanda $b_1$. Galat baku estimasinya $S_e = \sqrt{2{,}8/4} = 0{,}8367$.
 
-**Cek Cepat / Jebakan.** Rumus cepat $SSR = b_1^2 S_{xx} = 1{,}2^2 \times 17{,}5 = 25{,}2$ cocok. Jebakan UAS: membaca $0{,}9000$ sebagai korelasi $r$, atau mengira 90% berarti $X$ pasti menyebabkan $Y$.
+Artinya, **90% variasi $Y$** dijelaskan oleh $X$ melalui garis ini: hampir seluruh perbedaan skor keenam mahasiswa sejalan dengan perbedaan jam latihannya. Sebanyak 10% sisanya tidak terjelaskan, misalnya oleh tidur semalam atau soal yang kebetulan sudah pernah dilihat. Angka $S_e$ melengkapi cerita itu dengan mengatakan bahwa meleset yang khas hanya sekitar $0{,}8367$ satuan $Y$.
+
+**Periksa kembali.** Jalan pintas $SSR = b_1^2 S_{xx} = 1{,}2^2 \times 17{,}5 = 25{,}2$ memberi hasil yang sama. Jangan membaca $0{,}9000$ sebagai korelasi $r$, karena korelasinya adalah $0{,}9487$. Jangan pula mengira angka 90% berarti $X$ pasti menyebabkan $Y$.
 
 </Langkah>
 </Contoh>
 
 <Contoh judul="Data rumah: partisi variasi penuh dan r kuadrat 58,08 persen" tingkat="sedang" id="ex-msp-13-02-002" hasil="0.5808" hitungan={true}>
 <Langkah judul="Diketahui dan ditanya">
+
+Harga sepuluh rumah berbeda-beda, dan sebagian perbedaan itu tampak mengikuti luasnya. Luas rumah adalah $X$ yang diketahui dan harga jual adalah $Y$ yang diduga; sekarang kita hitung persisnya berapa bagian perbedaan harga yang berhasil ditangkap garis.
 
 **Diketahui.** *(Chapter13 fix.ppt slide 24–27 dan 31.)* Sepuluh rumah, $Y$ harga ribuan dolar, $X$ luas *square feet*, $\bar{y} = 286{,}5$, garis $\hat{y} = 98{,}2483 + 0{,}10977x$:
 
@@ -209,10 +257,12 @@ Korelasinya $r = +\sqrt{0{,}9} = 0{,}9487$ (positif mengikuti $b_1$) dan $S_e = 
 | $9$ | $319$ | $254{,}6674$ | $64{,}3326$ |
 | $10$ | $255$ | $284{,}8535$ | $-29{,}8535$ |
 
-**Ditanya.** Hitung $SST$, $SSR$, dan $SSE$, cocokkan dengan Excel, lalu tentukan $r^2$ dan $r$ beserta tafsirnya!
+**Ditanya.** Hitunglah $SST$, $SSR$, dan $SSE$, lalu cocokkan hasilnya dengan keluaran Excel. Sesudah itu tentukan $r^2$ dan $r$ beserta tafsirnya.
 
 </Langkah>
 <Langkah judul="Langkah 1 · Jumlahkan kuadrat selisihnya, cek identitasnya">
+
+Kita jumlahkan kuadrat selisihnya menurut definisi masing-masing. Untuk $SSR$, jalan pintas $b_1^2 S_{xx}$ memberi hasil yang sama tanpa menjumlahkan dugaan kesepuluh rumah satu per satu.
 
 $$
 \begin{aligned}
@@ -222,7 +272,7 @@ SSE &= \sum e_i^2 = 13.665{,}5652.
 \end{aligned}
 $$
 
-Cek: $18.934{,}9348 + 13.665{,}5652 = 32.600{,}5000 = SST$, persis ANOVA slide 31, dengan db $1$, $n-2 = 8$, dan $n-1 = 9$.
+Pemeriksaannya langsung terlihat. Jumlah $18.934{,}9348 + 13.665{,}5652 = 32.600{,}5000 = SST$, persis seperti blok ANOVA pada slide 31. Derajat bebasnya adalah $1$ untuk regresi, $n-2 = 8$ untuk residual, dan $n-1 = 9$ untuk total. Variasi dan derajat bebasnya terurai dengan pola yang sama.
 
 </Langkah>
 <Langkah judul="Langkah 2 · r kuadrat, korelasi, dan tafsirnya">
@@ -234,9 +284,11 @@ r^2 &= \frac{SSR}{SST} = \frac{18.934{,}9348}{32.600{,}5000} = \boxed{0{,}5808},
 \end{aligned}
 $$
 
-Korelasinya $r = +\sqrt{0{,}5808} = 0{,}7621$, cocok dengan *Multiple R* $0{,}76211$. Artinya **58,08% variasi harga rumah dijelaskan variasi luasnya**, 41,92% sisanya dari faktor lain (slide 31).
+Korelasinya adalah $r = +\sqrt{0{,}5808} = 0{,}7621$. Angka ini cocok dengan *Multiple R* sebesar $0{,}76211$ pada keluaran Excel.
 
-**Cek Cepat / Jebakan.** Angka $0{,}5808$ adalah *R Square* $0{,}58082$ Excel. Jebakan UAS: "58,08% rumah tepat di garis" atau "luas menyebabkan 58,08% harga" — keduanya salah tafsir.
+Artinya, **58,08% variasi harga rumah dijelaskan oleh variasi luasnya**. Sebanyak 41,92% sisanya berasal dari faktor lain (slide 31). Luas rumah jelas membantu, tetapi ia jauh dari satu-satunya penentu harga.
+
+**Periksa kembali.** Angka $0{,}5808$ adalah *R Square* $0{,}58082$ pada Excel. Dua tafsir perlu dihindari. Kalimat "58,08% rumah tepat berada di garis" adalah keliru, karena yang dibagi adalah variasi, bukan banyaknya rumah. Kalimat "luas menyebabkan 58,08% harga" juga keliru, karena datanya adalah data pengamatan.
 
 </Langkah>
 </Contoh>
@@ -244,91 +296,99 @@ Korelasinya $r = +\sqrt{0{,}5808} = 0{,}7621$, cocok dengan *Multiple R* $0{,}76
 <Contoh judul="Data rumah: galat baku estimasi Se dan penilaian relatifnya" tingkat="ujian" id="ex-msp-13-02-003" hasil="41.3303" hitungan={true}>
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** *(Chapter13 fix.ppt slide 32–34.)* Residual Contoh 2 memberi $SSE = 13.665{,}5652$ dengan $n = 10$ dan $\bar{y} = 286{,}5$ ribu dolar. **Ditanya.** Hitung $S_e$ dan tafsirkan relatif terhadap skala harga rumah!
+Persen variasi belum menjawab pertanyaan yang paling terasa bagi pembeli: kalau luas rumah ($X$) diketahui, tebakan harganya ($Y$) biasanya meleset berapa ribu dolar? Itulah yang diukur contoh ini.
+
+**Diketahui.** *(Chapter13 fix.ppt slide 32–34.)* Residual pada contoh rumah sebelumnya memberikan $SSE = 13.665{,}5652$, dengan $n = 10$ dan $\bar{y} = 286{,}5$ ribu dolar.
+
+**Ditanya.** Hitunglah $S_e$, lalu tafsirkan besarnya relatif terhadap skala harga rumah.
 
 </Langkah>
 <Langkah judul="Langkah 1 · Akar MSE, lalu nilai secara relatif">
 
-$S_e$ adalah akar kuadrat tengah residual, jadi penyebutnya db $n - 2 = 8$, bukan $n$:
+Besaran $S_e$ adalah akar kuadrat tengah residual. Penyebutnya karena itu adalah derajat bebas residual, yaitu $n - 2 = 8$. Penyebut itu bukan $n$, sebab dua koefisien garis telah diduga dari data yang sama:
 
 $$
 S_e = \sqrt{\frac{SSE}{n-2}} = \sqrt{\frac{13.665{,}5652}{8}} = \sqrt{1.708{,}1957} = \boxed{41{,}3303} \text{ (ribuan dolar)}.
 $$
 
-Jarak khas harga nyata dari garis sekitar \$41.330, yaitu $41{,}3303/286{,}5 \approx 14{,}4\%$ dari harga rataan. Pita $\pm S_e$ mencakup 6 dari 10 rumah dan $\pm 2S_e$ seluruhnya; simpangan terbesar rumah 9 ($+64{,}3326$) dan rumah 6 ($-49{,}3883$).
+Jarak yang khas antara harga nyata dan garis adalah sekitar \$41.330. Jumlah itu setara dengan $41{,}3303/286{,}5 \approx 14{,}4\%$ dari harga rataan. Untuk sebuah taksiran awal, meleset sebesar itu mungkin masih berguna. Untuk menentukan harga jual yang pasti, meleset itu jelas terlalu besar.
+
+Gambaran yang sama terlihat dari rumah-rumahnya sendiri. Pita $\pm S_e$ di sekitar garis mencakup 6 dari 10 rumah. Pita $\pm 2S_e$ mencakup seluruhnya. Simpangan terbesar datang dari rumah 9 sebesar $+64{,}3326$ dan rumah 6 sebesar $-49{,}3883$.
 
 </Langkah>
 <Langkah judul="Langkah 2 · Kapan garis ini layak dipakai agen">
 
-Dengan $r^2 = 0{,}5808$ dan $S_e = 41{,}3303$ ribu dolar, garis ini layak sebagai taksiran awal harga **rataan** di dalam rentang luas teramati. Garis ini tidak boleh dijual sebagai harga pasti satu rumah, karena meleset khasnya sekitar \$41.330 dan faktor seperti lokasi mengisi 41,92% variasi sisa.
+Dengan $r^2 = 0{,}5808$ dan $S_e = 41{,}3303$ ribu dolar, garis ini layak dipakai sebagai taksiran awal harga **rataan** di dalam rentang luas yang diamati. Seorang agen dapat memakainya untuk membuka percakapan tentang harga.
 
-**Cek Cepat / Jebakan.** Cocokkan dengan *Standard Error* $41{,}33032$ slide 33. Jebakan UAS: membagi $SSE$ dengan $n = 10$ (hasil $36{,}97$) atau $n - 1$, atau menganggap $r^2$ dan $S_e$ membuktikan linearitas sebelum cek residual.
+Garis ini tidak boleh dijual sebagai harga pasti satu rumah. Meleset yang khasnya sekitar \$41.330. Faktor seperti lokasi pun masih mengisi 41,92% variasi yang tersisa.
+
+**Periksa kembali.** Hasil ini cocok dengan *Standard Error* sebesar $41{,}33032$ pada slide 33. Kesalahan yang sering terjadi adalah membagi $SSE$ dengan $n = 10$, yang menghasilkan $36{,}97$ dan membuat garis tampak lebih teliti daripada sebenarnya. Membagi dengan $n - 1$ juga keliru. Terakhir, $r^2$ dan $S_e$ bersama-sama pun belum membuktikan linearitas sebelum residualnya diperiksa.
 
 </Langkah>
 </Contoh>
 
 ## Kesalahan umum
 
+Ukuran kecocokan mudah disalahgunakan justru karena angkanya tampak ringkas dan meyakinkan. Satu angka persen terasa seperti vonis akhir tentang sebuah model. Padahal $r^2$ tidak melihat bentuk data, tidak mengenal peubah perancu, dan bahkan dapat membesar hanya karena rentang $X$ diperlebar.
+
+Tabel berikut mengumpulkan kesalahan yang paling sering muncul ketika variasi, $r^2$, dan $S_e$ dibaca.
+
+| Kesalahan yang Sering Terjadi | Mengapa Keliru | Cara Menghindarinya |
+| --- | --- | --- |
+| Mengambil tanda $r$ dari *Multiple R* | Excel selalu mencetak $\lvert r\rvert$, sehingga tanda minusnya hilang | Tulislah $r = \mathrm{tanda}(b_1)\sqrt{r^2}$ dan pinjamlah tandanya dari slope |
+| Memakai derajat bebas residual $n$ atau $n - 1$ | Koefisien $b_0$ dan $b_1$ diduga dari data yang sama, sehingga dua derajat bebas telah terpakai | Ingatlah pola ANOVA $1 + (n-2) = n-1$ sebelum menghitung $S_e$ |
+| Melakukan ekstrapolasi jauh di luar rentang $X$ | Nilai $r^2$ dan $S_e$ hanya diukur di dalam data. Pada contoh rumah, rentangnya 1.100–2.450 *square feet* | Sebutkan rentang $X$ yang diamati pada kesimpulan |
+| Menyamakan residual $e_i$ dengan galat $\varepsilon_i$ | Residual $e_i$ berjumlah nol karena konstruksi OLS. Galat $\varepsilon_i$ menempel pada garis populasi yang tidak diketahui | Tulislah "residual menunjukkan …", bukan "galat terbukti …" |
+| Membandingkan $r^2$ antar-kumpulan data | Nilai $r^2$ membesar bila $X$ disebar lebih lebar, walaupun $S_e$ tetap sama | Sandingkan $S_e$ yang bersatuan $Y$. Bandingkan hanya data dengan $Y$ dan rentang $X$ yang sama |
+| Membiarkan satu titik jauh menggelembungkan $r^2$ | Titik dengan $X$ yang ekstrem dapat menyumbang porsi besar $SSR$ sendirian | Periksalah titik yang berpengaruh melalui diagnostik residual. Laporkan kepekaannya, dan jangan membuang titik itu diam-diam |
+
+Tiga kesalahan di antara semuanya layak dilihat lebih dekat, karena ketiganya mengubah kesimpulan, bukan sekadar mengubah angka di belakang koma.
+
 <KesalahanUmum>
 
 <Salah>
 
-**Membaca $r^2$ sebagai korelasi.** "Korelasi luas dan harga 0,58" dari *R Square* $0{,}58082$, atau $r^2 = -1$ untuk hubungan menurun sempurna.
+**Membaca $r^2$ sebagai korelasi.** Contohnya, "korelasi luas dan harga adalah 0,58", yang diambil dari *R Square* $0{,}58082$. Bentuk lainnya adalah menulis $r^2 = -1$ untuk hubungan menurun yang sempurna.
 
 </Salah>
 <Benar>
 
-**$r^2$ pecahan variasi, $r$ akar bertandanya.** Data rumah: $r^2 = 0{,}5808$ (58,08% variasi), sedangkan $r = +\sqrt{0{,}5808} = 0{,}7621$. Hasil kuadrat tidak pernah negatif; menurun sempurna memberi $r = -1$, $r^2 = 1$.
+**$r^2$ adalah pecahan variasi, sedangkan $r$ adalah akarnya yang diberi tanda.** Pada data rumah, $r^2 = 0{,}5808$ berarti 58,08% variasi harga terjelaskan. Korelasinya adalah $r = +\sqrt{0{,}5808} = 0{,}7621$. Hasil penguadratan tidak pernah negatif. Hubungan menurun yang sempurna memberikan $r = -1$ dan $r^2 = 1$.
 
 </Benar>
 
 <Salah>
 
-**Menganggap $r^2$ tinggi membuktikan model benar.** "Karena $r^2 = 0{,}90$, hubungan terbukti linear dan $X$ menyebabkan $Y$."
+**Menganggap $r^2$ yang tinggi membuktikan modelnya benar.** Contohnya, "karena $r^2 = 0{,}90$, hubungan terbukti linear dan $X$ menyebabkan $Y$".
 
 </Salah>
 <Benar>
 
-**$r^2$ tidak melihat bentuk maupun perancu.** Lengkungan rapi tetap ber-$r^2$ besar dan data observasional tidak membuktikan kausalitas. Periksa plot residual di samping $r^2$.
+**$r^2$ tidak melihat bentuk hubungan maupun peubah perancu.** Lengkungan yang rapi tetap dapat mempunyai $r^2$ yang besar. Data observasional juga tidak membuktikan kausalitas. Karena itu, periksalah plot residual di samping $r^2$, bukan sebagai penggantinya.
 
 </Benar>
 
 <Salah>
 
-**$S_e$ dibagi $n$, lalu dinilai tanpa skala.** $S_e = \sqrt{13.665{,}5652/10} = 36{,}97$, disusul "41,33 itu besar, modelnya buruk" tanpa satuan.
+**$S_e$ dibagi $n$, lalu dinilai tanpa skala.** Hitungannya menjadi $S_e = \sqrt{13.665{,}5652/10} = 36{,}97$. Sesudah itu muncul kesimpulan seperti "41,33 itu besar, jadi modelnya buruk", tanpa menyebut satuannya sama sekali.
 
 </Salah>
 <Benar>
 
-**Penyebut $n - 2$, satuan $Y$, dinilai relatif.** Dua parameter diduga dari data, jadi $S_e = 41{,}3303$ ribu dolar, sekitar 14,4% dari rataan 286,5 ribu dolar (slide 34). Jangan bandingkan $S_e$ mentah antar-data berskala beda.
+**Penyebutnya $n - 2$, satuannya satuan $Y$, dan besarnya dinilai secara relatif.** Dua parameter telah diduga dari data, sehingga $S_e = 41{,}3303$ ribu dolar. Jumlah itu sekitar 14,4% dari rataan 286,5 ribu dolar (slide 34). Jangan membandingkan $S_e$ mentah antar-kumpulan data yang skalanya berbeda.
 
 </Benar>
 
 </KesalahanUmum>
 
-### Tabel Jebakan Klasik Variasi dan Determinasi
-
-<TabelGeser judul="Jebakan klasik r kuadrat, derajat bebas, dan ekstrapolasi">
-
-| Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
-| --- | --- | --- |
-| Tanda $r$ diambil dari *Multiple R* | Excel selalu mencetak $\lvert r\rvert$, tanda minus hilang | Tulis $r = \mathrm{tanda}(b_1)\sqrt{r^2}$ |
-| db residual $n$ atau $n - 1$ | $b_0$ dan $b_1$ diduga dari data yang sama | Ingat pola ANOVA $1 + (n-2) = n-1$ sebelum menghitung $S_e$ |
-| Ekstrapolasi jauh di luar rentang $X$ | $r^2$ dan $S_e$ hanya diukur di dalam data (rumah: 1.100–2.450 *square feet*) | Sebutkan rentang $X$ teramati pada kesimpulan |
-| Residual $e_i$ disamakan galat $\varepsilon_i$ | $e_i$ berjumlah nol karena konstruksi OLS; $\varepsilon_i$ menempel pada garis populasi yang tak diketahui | Tulis "residual menunjukkan …", bukan "galat terbukti …" |
-| Membandingkan $r^2$ antar-dataset | $r^2$ membesar bila $X$ disebar lebih lebar walau $S_e$ tetap | Sandingkan $S_e$ bersatuan $Y$; bandingkan hanya $Y$ dan rentang $X$ yang sama |
-| Satu titik jauh menggelembungkan $r^2$ | Titik ber-$X$ ekstrem dapat menyumbang porsi besar $SSR$ sendirian | Periksa titik berpengaruh (subbab 13.3); laporkan kepekaannya, jangan membuang diam-diam |
-
-</TabelGeser>
-
 ## Ringkasan
 
 <Ringkasan>
 
-- **Partisi:** $SST = SSR + SSE$; data rumah $32.600{,}5000 = 18.934{,}9348 + 13.665{,}5652$, dengan db $1 + 8 = 9$ dan $F = 11{,}0848$.
-- **Determinasi dan korelasi:** $r^2 = SSR/SST \in [0, 1]$ proporsi variasi $Y$ yang dijelaskan $X$; $r$ akarnya bertanda $b_1$ (rumah: $0{,}5808$ dan $0{,}7621$).
-- **Galat baku estimasi:** $S_e = \sqrt{SSE/(n-2)} = \sqrt{MSE}$, jarak khas bersatuan $Y$ yang dinilai relatif (rumah: $41{,}3303$ ribu dolar, 14,4% rataan).
-- **Jebakan H-1 UAS:** tertukar $r$ dan $r^2$, lupa tanda minus $r$ bila $b_1 < 0$, $r^2$ tinggi dianggap sebab-akibat, $SSE$ dibagi $n$. **Tag posisi bab: Fokus Utama UAS.**
+- **Variasi total terurai menjadi dua bagian yang bersih.** Identitasnya adalah $SST = SSR + SSE$. Pada data rumah, $32.600{,}5000 = 18.934{,}9348 + 13.665{,}5652$, dengan derajat bebas $1 + 8 = 9$ dan $F = 11{,}0848$.
+- **Koefisien determinasi dan korelasi tidak boleh tertukar.** Besaran $r^2 = SSR/SST \in [0, 1]$ adalah proporsi variasi $Y$ yang dijelaskan $X$. Korelasi $r$ adalah akarnya yang diberi tanda $b_1$. Pada data rumah keduanya adalah $0{,}5808$ dan $0{,}7621$.
+- **Galat baku estimasi mengembalikan sisa variasi ke satuan data.** Rumusnya $S_e = \sqrt{SSE/(n-2)} = \sqrt{MSE}$. Ia adalah jarak meleset yang khas dalam satuan $Y$ dan harus dinilai secara relatif. Pada data rumah nilainya $41{,}3303$ ribu dolar, atau 14,4% dari rataan.
+- **Yang paling perlu dijaga adalah tafsirnya.** Jangan menukar $r$ dengan $r^2$. Jangan melupakan tanda minus $r$ bila $b_1 < 0$. Jangan menganggap $r^2$ yang tinggi sebagai bukti sebab dan akibat. Dan jangan membagi $SSE$ dengan $n$.
 
 </Ringkasan>
 
@@ -340,14 +400,22 @@ Dengan $r^2 = 0{,}5808$ dan $S_e = 41{,}3303$ ribu dolar, garis ini layak sebaga
 <Contoh judul="Bagian I · Dua penggaris kecocokan: kenapa r kuadrat dan Se harus dilaporkan bersama" tingkat="ujian" id="ex-msp-13-02-004" hitungan="false">
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Garis harga rumah memberi $r^2 = 0{,}5808$ dan $S_e = 41{,}3303$ ribu dolar. **Ditanya.** Kenapa kedua angka itu mengukur sisi yang berbeda, dan apa yang hilang bila hanya satu yang dilaporkan!
+Seorang agen melaporkan garis harga rumahnya, dengan luas sebagai $X$ dan harga sebagai $Y$, hanya dengan satu angka kecocokan. Contoh ini menimbang apa yang hilang dari laporan seperti itu.
+
+**Diketahui.** Garis harga rumah memberikan $r^2 = 0{,}5808$ dan $S_e = 41{,}3303$ ribu dolar.
+
+**Ditanya.** Mengapa kedua angka itu mengukur sisi yang berbeda? Apa yang hilang bila hanya satu di antaranya yang dilaporkan?
 
 </Langkah>
 <Langkah judul="Langkah 1 · Penggaris persen melawan penggaris jarak">
 
-$r^2$ ukuran **relatif tanpa satuan**: 58,08% variasi harga sejalan dengan luas, kebal skala satuan, tetapi diam soal berapa dolar tebakan masih meleset. $S_e$ ukuran **mutlak bersatuan $Y$**: meleset khas 41,3303 ribu dolar (14,4% rataan), tetapi tanpa $r^2$ pembaca tidak tahu sumbangan garis dibanding sekadar menebak $\bar{y}$.
+Koefisien $r^2$ adalah ukuran **relatif yang tidak bersatuan**. Ia mengatakan bahwa 58,08% variasi harga sejalan dengan luas rumah. Ukuran ini kebal terhadap skala satuan, sehingga mudah dibandingkan secara kasar. Namun ia diam tentang berapa dolar tebakan kita masih meleset.
 
-**Cek Cepat / Jebakan.** Excel mencetak *R Square* dan *Standard Error* berdampingan karena alasan ini. Jebakan UAS: $r^2$ tinggi dianggap menjamin galat prediksi kecil, atau $S_e$ besar dianggap model gagal tanpa mengecek skala $\bar{y}$.
+Sebaliknya, $S_e$ adalah ukuran **mutlak yang bersatuan $Y$**. Ia mengatakan bahwa meleset yang khas adalah 41,3303 ribu dolar, atau 14,4% dari rataan. Tanpa $r^2$, pembaca tidak tahu seberapa besar sumbangan garis itu dibandingkan dengan sekadar menebak $\bar{y}$ untuk semua rumah.
+
+Keduanya karena itu saling melengkapi. Yang satu menilai garis terhadap kesulitan awalnya. Yang lain menilai garis terhadap kebutuhan nyata orang yang akan memakai tebakannya.
+
+**Periksa kembali.** Excel mencetak *R Square* dan *Standard Error* berdampingan karena alasan ini. Nilai $r^2$ yang tinggi tidak menjamin galat prediksinya kecil dalam satuan uang. Nilai $S_e$ yang tampak besar juga tidak berarti modelnya gagal sebelum skala $\bar{y}$ diperiksa.
 
 </Langkah>
 </Contoh>
@@ -355,18 +423,22 @@ $r^2$ ukuran **relatif tanpa satuan**: 58,08% variasi harga sejalan dengan luas,
 <Contoh judul="Bagian II · Studi kasus pelatihan karyawan: partisi variasi, r kuadrat, dan Se" tingkat="ujian" id="ex-msp-13-02-005" hasil="0.9670">
 <Langkah judul="Diketahui dan ditanya">
 
-**Diketahui.** Jam pelatihan $X$ dan skor produktivitas $Y$ untuk 6 karyawan: $X$: $2, 4, 6, 8, 10, 12$; $Y$: $10, 15, 16, 22, 23, 29$. **Ditanya.** Hitung garis OLS-nya, pecah $SST = SSR + SSE$, lalu tentukan $r^2$ dan $S_e$ beserta tafsirnya!
+Bagian sumber daya manusia ingin menilai apakah skor produktivitas karyawan memang mengikuti lama pelatihannya. Jam pelatihan adalah $X$ yang sudah tercatat, dan skor produktivitas adalah $Y$ yang ingin diduga dari jam tersebut.
+
+**Diketahui.** Jam pelatihan $X$ dan skor produktivitas $Y$ untuk 6 karyawan adalah sebagai berikut. Nilai $X$ adalah $2, 4, 6, 8, 10, 12$. Nilai $Y$ yang berpasangan dengannya adalah $10, 15, 16, 22, 23, 29$.
+
+**Ditanya.** Hitunglah garis OLS-nya dan pecahlah $SST = SSR + SSE$. Sesudah itu tentukan $r^2$ dan $S_e$ beserta tafsirnya.
 
 </Langkah>
 <Langkah judul="Langkah 1 · Garis OLS dan partisi variasi">
 
-Rataannya $\bar{x} = 7$ dan $\bar{y} = 115/6 = 19{,}1667$, dengan $S_{xx} = 70$ dan $S_{xy} = 125$:
+Rataannya adalah $\bar{x} = 7$ dan $\bar{y} = 115/6 = 19{,}1667$. Jumlah selisihnya memberikan $S_{xx} = 70$ dan $S_{xy} = 125$. Dari kedua jumlah itu koefisien garisnya diperoleh seperti biasa:
 
 $$
 b_1 = \frac{125}{70} = 1{,}7857, \qquad b_0 = 19{,}1667 - 1{,}7857 \times 7 = 6{,}6667.
 $$
 
-Dari $\hat{y} = 6{,}6667 + 1{,}7857x$, residualnya $-0{,}2381$; $1{,}1905$; $-1{,}3810$; $1{,}0476$; $-1{,}5238$; $0{,}9048$, sehingga:
+Dari persamaan $\hat{y} = 6{,}6667 + 1{,}7857x$, residual keenam karyawan berturut-turut adalah $-0{,}2381$, $1{,}1905$, $-1{,}3810$, $1{,}0476$, $-1{,}5238$, dan $0{,}9048$. Menguadratkan dan menjumlahkan selisih-selisih yang bersangkutan memberikan pemecahan variasinya:
 
 $$
 SST = 230{,}8333, \qquad SSR = 223{,}2143, \qquad SSE = 7{,}6190.
@@ -382,9 +454,9 @@ S_e &= \sqrt{\frac{7{,}6190}{4}} = \sqrt{1{,}9048} = 1{,}3801 \text{ poin}.
 \end{aligned}
 $$
 
-Sebanyak 96,70% variasi skor sejalan dengan jam pelatihan, dengan meleset khas sekitar 1,38 poin — kecil terhadap rentang skor 10–29 poin.
+Sebanyak 96,70% variasi skor sejalan dengan jam pelatihan. Meleset yang khasnya hanya sekitar 1,38 poin. Jumlah itu kecil terhadap rentang skor 10–29 poin, sehingga kedua ukuran kali ini bercerita ke arah yang sama. Garisnya menjelaskan hampir seluruh variasi, dan sisa melesetnya pun kecil dalam satuan skor.
 
-**Cek Cepat / Jebakan.** Identitas $223{,}2143 + 7{,}6190 = 230{,}8333$ cocok. Jebakan UAS: menganggap $r^2 = 0{,}9670$ pada data observasional membuktikan pelatihan pasti menyebabkan skor naik.
+**Periksa kembali.** Identitas $223{,}2143 + 7{,}6190 = 230{,}8333$ cocok, sehingga pemecahan variasinya utuh. Namun $r^2 = 0{,}9670$ pada data observasional tetap tidak membuktikan bahwa pelatihan pasti menyebabkan skor naik. Karyawan yang lebih termotivasi, misalnya, mungkin memang memilih pelatihan yang lebih lama.
 
 </Langkah>
 </Contoh>

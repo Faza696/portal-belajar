@@ -16,42 +16,63 @@ estimasi_menit: 60
 
 <TujuanBelajar>
 
-- Menjelaskan **desain dua faktor berulangan** ($A$: $r$ taraf, $B$: $c$ taraf, $rc$ sel, $n'$ ulangan per sel) dan tiga hipotesisnya: efek utama $A$, efek utama $B$, interaksi $AB$.
-- Mempartisi variasi total: $SST = SSA + SSB + SSAB + SSE$, lengkap dengan db $r-1$, $c-1$, $(r-1)(c-1)$, $rc(n'-1)$, $n-1$.
-- Melengkapi **tabel ANOVA dua arah bolong** dari data mentah atau ringkasan; ketiga $F$ berpenyebut sama, $MSE$.
-- Membaca hasil dengan urutan wajib: **interaksi dulu**, baru efek utama (plot sejajar vs menyilang).
+- Menjelaskan desain dua faktor yang berulangan. Faktor $A$ mempunyai $r$ taraf dan faktor $B$ mempunyai $c$ taraf. Keduanya membentuk $rc$ sel, dan setiap sel diamati $n'$ kali.
+- Menyebutkan tiga pertanyaan yang diuji. Pertanyaan itu adalah efek utama $A$, efek utama $B$, dan interaksi $AB$.
+- Memecah variasi total menjadi $SST = SSA + SSB + SSAB + SSE$. Derajat bebasnya berturut-turut adalah $r-1$, $c-1$, $(r-1)(c-1)$, dan $rc(n'-1)$, dengan total $n-1$.
+- Melengkapi tabel ANOVA dua arah yang sebagian selnya kosong. Ketiga nilai $F$ memakai penyebut yang sama, yaitu $MSE$.
+- Membaca hasil dengan urutan yang benar. Interaksi dibaca lebih dulu, baru efek utama ditafsirkan.
 
 </TujuanBelajar>
 
 ## Prasyarat
 
-Kamu perlu lancar [ANOVA satu arah (uji F dan tabel ANOVA)](anova-satu-arah): di sini partisi dua bagian berkembang jadi empat, dan satu uji $F$ jadi tiga uji $F$ dalam satu tabel.
+Kamu perlu lancar [ANOVA satu arah (uji F dan tabel ANOVA)](anova-satu-arah) sebelum masuk ke subbab ini. Di sana variasi total dipecah menjadi dua bagian. Di sini pecahannya menjadi empat bagian karena ada dua faktor dan interaksinya.
 
-Ingat juga [Uji lanjut Tukey dan asumsi ANOVA](uji-lanjut-tukey-dan-asumsi): asumsi yang sama berlaku per sel, dan uji $F$ menyeluruh tidak menunjuk pasangan taraf mana yang berbeda. Kerangka 7 langkah Bab 9 dipakai untuk tiga hipotesis sekaligus.
+Ingat juga [Uji lanjut Tukey dan asumsi ANOVA](uji-lanjut-tukey-dan-asumsi). Asumsi yang sama berlaku di setiap sel. Uji $F$ yang menyeluruh juga tetap tidak menunjuk pasangan taraf mana yang berbeda.
 
-<Catatan judul="Peta bab">
+<Catatan judul="Hal yang paling penting di subbab ini">
 
-**Tag posisi bab: Fokus Utama UAS** — dua efek utama dan interaksi diuji dalam satu tabel, dan interaksi selalu dibaca sebelum efek utama ditafsirkan.
+Dua efek utama dan interaksi diuji dalam satu tabel yang sama. Interaksi selalu dibaca sebelum efek utama ditafsirkan. Urutan ini menentukan apakah kesimpulan boleh dibuat secara umum atau harus dibuat per kombinasi.
 
 </Catatan>
 
 ## Gambaran dan intuisi
 
-Soal UAS topik ini berbentuk eksperimen dua faktor — dosis pupuk $\times$ varietas, suhu $\times$ katalis, kemasan $\times$ promo — plus **tabel bolong** atau plot interaksi. Lingkari kata kunci: **"dua faktor sekaligus"**, **"ulangan per sel ($n' \ge 2$)"**, **"interaksi"**, **"sejajar vs menyilang"**, **"rataan sel vs marginal"**.
+### Dua hal yang diubah sekaligus
 
-Bayangkan pabrik minuman bersoda menguji persentase karbonasi dan kecepatan lini sekaligus (*Chapter 11.pdf* hlm. 35). Tiap kombinasi dijalankan beberapa kali, lalu mutu botol diukur.
+Bayangkan sebuah pabrik minuman bersoda ingin memperbaiki mutu botolnya. Pabrik itu mengubah persentase karbonasi. Pada saat yang sama, pabrik itu juga mengubah kecepatan lini produksinya.
 
-Ada tiga pertanyaan: apakah karbonasi berpengaruh, apakah kecepatan berpengaruh, dan apakah pengaruh karbonasi **bergantung** pada kecepatan? Pertanyaan ketiga tidak bisa dijawab dua ANOVA satu arah terpisah.
+Setiap kombinasi karbonasi dan kecepatan dijalankan beberapa kali. Mutu botol dari setiap ulangan kemudian diukur. Rancangan seperti ini disebut desain dua faktor berulangan.
 
-**Efek utama vs interaksi.** Efek utama adalah pengaruh rata-rata satu faktor setelah dirata-ratakan atas faktor lain (rataan marginal). Interaksi berarti selisih antar taraf satu faktor **berubah** mengikuti taraf faktor lain — efeknya tidak bisa diringkas satu angka marginal.
+Contoh lain mudah ditemukan di sekitar kita. Dosis pupuk dapat dipadukan dengan varietas tanaman. Suhu dapat dipadukan dengan jenis katalis, dan kemasan dapat dipadukan dengan promo.
 
-**Antar vs dalam sel.** Sinyal diukur dari sebaran rataan antar sel (efek $A$, $B$, $AB$); derau diukur dari goyangan ulangan di dalam sel yang sama ($MSE$). Tiga sinyal berbeda, satu derau pembanding.
+### Tiga pertanyaan dari satu percobaan
+
+Dari percobaan minuman bersoda tadi muncul tiga pertanyaan. Apakah persentase karbonasi berpengaruh terhadap mutu? Apakah kecepatan lini berpengaruh terhadap mutu?
+
+Pertanyaan ketiga adalah yang paling khas. Apakah pengaruh karbonasi bergantung pada kecepatan lini? Pertanyaan ini tidak bisa dijawab oleh dua ANOVA satu arah yang dijalankan terpisah.
+
+Pengaruh rata-rata satu faktor disebut efek utama. Efek utama faktor $A$ dibaca dari rataan marginalnya. Rataan marginal adalah rata-rata satu taraf $A$ setelah semua taraf $B$ digabungkan.
+
+Interaksi berarti pengaruh satu faktor berubah mengikuti faktor lain. Misalnya selisih antar taraf $A$ besar pada satu taraf $B$. Selisih yang sama bisa kecil, hilang, atau bahkan berbalik arah pada taraf $B$ yang lain.
+
+Kalau interaksi ada, efek satu faktor tidak cukup diringkas dengan satu angka umum. Kesimpulan harus menyebut pasangannya. Inilah alasan interaksi dibaca lebih dulu daripada efek utama.
+
+### Sinyal antar sel dan variasi dalam sel
+
+Setiap sel berisi ulangan dengan kombinasi faktor yang sama. Ulangan dalam satu sel tetap tidak menghasilkan angka yang persis sama. Perbedaan kecil itu adalah variasi acak yang tidak dijelaskan oleh kedua faktor.
+
+Variasi acak dalam sel menjadi pembanding bagi semua efek. Pembanding ini diringkas oleh $MSE$. Efek yang jauh lebih besar daripada variasi acak ini lebih meyakinkan sebagai pengaruh yang nyata.
+
+Sebaliknya, rataan antar sel menunjukkan sinyal dari faktor dan interaksinya. Sinyal itu dipecah menjadi bagian faktor $A$, bagian faktor $B$, dan bagian interaksi $AB$. Tiga sinyal berbeda lalu dibandingkan dengan satu pembanding yang sama.
 
 <BahasaGampang judul="Promo diskon kemasan lama vs baru: interaksi berarti efek tergantung pasangan">
 
-Promo menaikkan penjualan $+6$ unit di kemasan lama tetapi $+14$ unit di kemasan baru? Berarti ada **interaksi**: efek promo bergantung pada kemasannya.
+Promo menaikkan penjualan sebesar $+6$ unit pada kemasan lama. Pada kemasan baru, promo yang sama menaikkan penjualan sebesar $+14$ unit. Berarti ada interaksi karena efek promo bergantung pada kemasannya.
 
-Grafik garis rataan sel **sejajar** berarti tanpa interaksi, jadi efek promo dan kemasan boleh disimpulkan terpisah. Garis **tidak sejajar/menyilang** berarti interaksi kuat: laporkan keputusan **per kombinasi sel**, jangan pakai satu rata-rata umum.
+Grafik garis rataan sel yang sejajar menunjukkan tidak ada interaksi. Efek promo dan efek kemasan boleh disimpulkan terpisah. Garis yang tidak sejajar atau menyilang menunjukkan interaksi yang kuat.
+
+Kalau garisnya menyilang, laporkan keputusan per kombinasi sel. Jangan memakai satu rata-rata umum untuk semua kombinasi. Rata-rata umum bisa menyembunyikan kombinasi yang justru paling menguntungkan.
 
 </BahasaGampang>
 
@@ -66,17 +87,29 @@ Grafik garis rataan sel **sejajar** berarti tanpa interaksi, jadi efek promo dan
 
 ## Definisi formal
 
+### Sel, ulangan, dan rataan yang dipakai
+
 <Definisi judul="Dua faktor, sel, ulangan, dan tiga hipotesis">
 
-Peneliti mengendalikan **dua faktor**: $A$ dengan $r$ taraf dan $B$ dengan $c$ taraf, membentuk $rc$ **sel** (*Chapter 11.pdf* hlm. 35–37). Tiap sel diamati $n'$ kali (**ulangan**), total $n = rcn'$, observasi ditulis $X_{ijk}$.
+Peneliti mengendalikan dua faktor dalam satu percobaan. Faktor $A$ mempunyai $r$ taraf. Faktor $B$ mempunyai $c$ taraf.
 
-Rataan yang dipakai: **sel** $\bar{x}_{ij.}$, **baris/marginal $A$** $\bar{x}_{i..}$, **kolom/marginal $B$** $\bar{x}_{.j.}$, dan **grand mean** $\bar{x}$. Tiga hipotesisnya (hlm. 44):
+Pasangan satu taraf $A$ dan satu taraf $B$ membentuk satu sel. Seluruhnya ada $rc$ sel. Setiap sel diamati $n'$ kali, dan pengamatan berulang ini disebut ulangan.
+
+Total datanya adalah $n = rcn'$. Satu observasi ditulis $X_{ijk}$. Huruf $i$ menunjuk taraf $A$, huruf $j$ menunjuk taraf $B$, dan huruf $k$ menunjuk ulangan di dalam sel.
+
+Ada empat jenis rataan yang perlu dibedakan. Rataan sel ditulis $\bar{x}_{ij.}$ dan hanya merata-ratakan ulangan dalam satu sel. Rataan baris atau marginal $A$ ditulis $\bar{x}_{i..}$, sedangkan rataan kolom atau marginal $B$ ditulis $\bar{x}_{.j.}$.
+
+Rataan keseluruhan dari semua data disebut grand mean. Simbolnya adalah $\bar{x}$. Grand mean menjadi titik acuan ketika variasi total dipecah menjadi empat bagian.
+
+Tiga hipotesis yang diuji adalah sebagai berikut.
 
 $$H_{0A}: \mu_{1..} = \dots = \mu_{r..} \ \text{vs.}\ H_{1A}: \text{tidak semua } \mu_{i..} \text{ sama}, \qquad H_{0B}: \mu_{.1.} = \dots = \mu_{.c.} \ \text{vs.}\ H_{1B}: \text{tidak semua } \mu_{.j.} \text{ sama},$$
 
 $$H_{0AB}: \text{interaksi } AB = 0 \qquad \text{vs.} \qquad H_{1AB}: \text{interaksi } AB \neq 0.$$
 
-Menolak $H_{0A}$ hanya berarti paling sedikit satu rataan marginal $A$ berbeda, bukan semuanya. Asumsi (hlm. 36): tiap sel **normal**, **ragam sama** antar sel, sampel **acak dan saling bebas**.
+Menolak $H_{0A}$ hanya berarti paling sedikit satu rataan marginal $A$ berbeda. Penolakan itu tidak berarti semua taraf $A$ saling berbeda. Hal yang sama berlaku ketika $H_{0B}$ ditolak.
+
+Asumsinya berlaku di setiap sel. Data dalam setiap sel dianggap menyebar normal. Ragam antar sel dianggap sama, dan semua sampel diambil secara acak serta saling bebas.
 
 </Definisi>
 
@@ -98,7 +131,14 @@ Menolak $H_{0A}$ hanya berarti paling sedikit satu rataan marginal $A$ berbeda, 
 
 </KamusSimbol>
 
+
 ## Rumus
+
+### Variasi total dipecah menjadi empat bagian
+
+Semua data menyebar di sekitar grand mean. Sebaran keseluruhan itu diukur oleh $SST$. ANOVA dua arah bertanya dari mana sebaran itu berasal.
+
+Sebagian sebaran berasal dari perbedaan antar taraf $A$. Sebagian lain berasal dari perbedaan antar taraf $B$. Sebagian lagi berasal dari interaksi keduanya, dan sisanya adalah variasi acak dalam sel.
 
 <Rumus judul="Partisi jumlah kuadrat: SST = SSA + SSB + SSAB + SSE (rumus definisi)" latex={'SSA = cn\\prime\\sum_i (\\bar{x}_{i..} - \\bar{x})^2, \\qquad SSB = rn\\prime\\sum_j (\\bar{x}_{.j.} - \\bar{x})^2, \\qquad SSAB = n\\prime\\sum_i \\sum_j (\\bar{x}_{ij.} - \\bar{x}_{i..} - \\bar{x}_{.j.} + \\bar{x})^2'}>
 
@@ -106,35 +146,69 @@ $$SST = \sum_i\sum_j\sum_k (X_{ijk} - \bar{x})^2, \qquad SSA = cn'\sum_i (\bar{x
 
 $$SSAB = n'\sum_i\sum_j (\bar{x}_{ij.} - \bar{x}_{i..} - \bar{x}_{.j.} + \bar{x})^2, \qquad SSE = \sum_i\sum_j\sum_k (X_{ijk} - \bar{x}_{ij.})^2$$
 
-**Bedah suku** (hlm. 38–42). $SST$: sebaran semua data dari grand mean. $SSA/SSB$: jarak rataan marginal baris ($cn'$ data/baris) dan kolom ($rn'$ data/kolom) dari grand mean — pengali adalah banyak data di balik tiap marginal.
+$SST$ mengukur jarak semua data dari grand mean. Jarak itu dikuadratkan lalu dijumlahkan. Semakin menyebar datanya, semakin besar nilai $SST$.
 
-$SSAB$: sisa $\bar{x}_{ij.} - \bar{x}_{i..} - \bar{x}_{.j.} + \bar{x}$, bagian rataan sel yang tidak dijelaskan pola aditif "baris + kolom"; garis sejajar sempurna membuat semua sisa nol. $SSE$: goyangan murni dalam sel; tanpa ulangan ($n'=1$) galat dan interaksi tidak terpisah.
+$SSA$ mengukur jarak rataan marginal baris dari grand mean. Setiap baris berisi $cn'$ data. Karena itu jumlah kuadrat jarak marginalnya dikalikan $cn'$.
 
-**Partisi wajib:** $SST = SSA + SSB + SSAB + SSE$ (hlm. 38, 46). Jadikan cek di setiap soal hitungan.
+$SSB$ bekerja dengan cara yang sama untuk kolom. Setiap kolom berisi $rn'$ data. Karena itu pengalinya adalah $rn'$, bukan $cn'$.
+
+Pengali ini sering tertukar ketika $r$ dan $c$ tidak sama. Cara mengingatnya sederhana. Pengali selalu sama dengan banyak data yang berada di balik rataan marginal tersebut.
+
+$SSAB$ mengukur sisa yang tidak dijelaskan oleh pola baris ditambah kolom. Sisa satu sel adalah $\bar{x}_{ij.} - \bar{x}_{i..} - \bar{x}_{.j.} + \bar{x}$. Kalau garis rataan sel sejajar sempurna, semua sisa ini bernilai nol.
+
+$SSE$ mengukur jarak setiap observasi dari rataan selnya sendiri. Jarak ini murni variasi dalam sel. Variasi ini tidak bisa dijelaskan oleh faktor $A$, faktor $B$, maupun interaksinya.
+
+Ulangan membuat $SSE$ bisa dipisahkan dari interaksi. Tanpa ulangan, yaitu $n'=1$, setiap sel hanya berisi satu angka. Pada keadaan itu galat dan interaksi tidak bisa dipisahkan.
+
+Keempat bagian harus menjumlah tepat ke variasi total. Hubungannya adalah $SST = SSA + SSB + SSAB + SSE$. Pakai hubungan ini sebagai pemeriksaan pada setiap soal hitungan.
 
 </Rumus>
 
+### Cara hitung dengan total baris, kolom, dan sel
+
+Rumus definisi menjelaskan arti setiap bagian. Untuk menghitung dari data mentah, rumus yang memakai total biasanya lebih cepat. Hasil kedua cara ini sama persis.
+
 <Rumus judul="Rumus hitung jumlah kuadrat (setara dengan definisi)" latex={'SST = \\sum X_{ijk}^2 - \\frac{(\\sum X_{ijk})^2}{n}, \\qquad SSAB = \\sum_{ij} \\frac{T_{ij.}^2}{n\\prime} - \\frac{(\\sum X_{ijk})^2}{n} - SSA - SSB'}>
 
-Dengan $T_{i..}$, $T_{.j.}$, $T_{ij.}$ total baris, kolom, dan sel, serta faktor koreksi $FK = (\sum X_{ijk})^2/n$:
+Simbol $T_{i..}$ adalah total satu baris. Simbol $T_{.j.}$ adalah total satu kolom. Simbol $T_{ij.}$ adalah total satu sel.
+
+Faktor koreksinya adalah $FK = (\sum X_{ijk})^2/n$. Faktor ini mengoreksi perhitungan karena jarak diukur dari grand mean, bukan dari nol. Rumus hitungnya adalah sebagai berikut.
 
 $$SST = \sum X_{ijk}^2 - FK, \qquad SSA = \sum_i \frac{T_{i..}^2}{cn'} - FK, \qquad SSB = \sum_j \frac{T_{.j.}^2}{rn'} - FK$$
 
 $$SSAB = \sum_{ij} \frac{T_{ij.}^2}{n'} - FK - SSA - SSB, \qquad SSE = \sum X_{ijk}^2 - \sum_{ij} \frac{T_{ij.}^2}{n'}$$
 
-Suku antar-sel $\sum_{ij} T_{ij.}^2/n' - FK$ memuat gabungan $A+B+AB$; kurangi $SSA$ dan $SSB$, tersisa $SSAB$. Bila soal hanya memberi **rataan sel** dan $SSE$ (Contoh 3), rumus definisi tetap cukup karena hanya memakai rataan.
+Suku $\sum_{ij} T_{ij.}^2/n' - FK$ memuat gabungan efek $A$, efek $B$, dan interaksi. Kurangi suku itu dengan $SSA$ dan $SSB$. Sisanya adalah $SSAB$.
+
+Kadang soal hanya memberi rataan sel dan nilai $SSE$. Data mentahnya tidak diberikan lengkap. Rumus definisi tetap cukup karena $SSA$, $SSB$, dan $SSAB$ hanya memakai rataan.
 
 </Rumus>
+
+### Dari jumlah kuadrat ke tiga nilai F
+
+Jumlah kuadrat belum bisa langsung dibandingkan antar sumber. Sumber yang derajat bebasnya lebih besar wajar mempunyai jumlah kuadrat yang lebih besar. Karena itu setiap jumlah kuadrat dibagi derajat bebasnya menjadi kuadrat tengah.
 
 <Rumus judul="Kuadrat tengah, tiga statistik F, dan derajat bebas" latex={'MSA = \\frac{SSA}{r - 1}, \\qquad MSB = \\frac{SSB}{c - 1}, \\qquad MSAB = \\frac{SSAB}{(r - 1)(c - 1)}, \\qquad MSE = \\frac{SSE}{rc(n\\prime - 1)}'}>
 
 $$MSA = \frac{SSA}{r-1}, \quad MSB = \frac{SSB}{c-1}, \quad MSAB = \frac{SSAB}{(r-1)(c-1)}, \quad MSE = \frac{SSE}{rc(n'-1)}, \qquad F_A = \frac{MSA}{MSE}, \ F_B = \frac{MSB}{MSE}, \ F_{AB} = \frac{MSAB}{MSE}$$
 
-**Bedah db** (hlm. 43–46). Tiap db adalah "taraf bebas": baris $r-1$, kolom $c-1$, interaksi hasil kali keduanya $(r-1)(c-1)$, galat $rc(n'-1)$ karena tiap dari $rc$ sel menyumbang $n'-1$. Cek: $(r-1)+(c-1)+(r-1)(c-1)+rc(n'-1) = n-1$.
+Derajat bebas baris adalah $r-1$. Ada $r$ rataan marginal baris, tetapi selisihnya terhadap grand mean selalu berjumlah nol. Karena itu hanya $r-1$ selisih yang bebas berubah.
 
-Ketiga $F$ berpenyebut $MSE$ sama, pembilang berbeda: $F_A$ db $(r-1,\, rc(n'-1))$, $F_B$ db $(c-1,\, rc(n'-1))$, $F_{AB}$ db $((r-1)(c-1),\, rc(n'-1))$. Selalu **ekor kanan**: tolak $H_0$ efek terkait bila $F_{\text{hit}} > F_U$ miliknya.
+Alasan yang sama memberi derajat bebas kolom sebesar $c-1$. Derajat bebas interaksi adalah hasil kali keduanya, yaitu $(r-1)(c-1)$. Interaksi adalah sisa pola sel setelah pola baris dan kolom dikeluarkan.
 
-**Urutan membaca:** $F_{AB}$ dulu. Interaksi gagal ditolak $\to$ tafsirkan efek utama dari marginal; interaksi ditolak $\to$ simpulkan **per sel** (Contoh 4).
+Derajat bebas galat adalah $rc(n'-1)$. Setiap sel menyumbang $n'-1$ karena ulangan dalam sel dibandingkan dengan rataan selnya sendiri. Ada $rc$ sel, jadi sumbangan itu dikalikan $rc$.
+
+Jumlah keempat derajat bebas harus sama dengan $n-1$. Pemeriksaannya adalah $(r-1)+(c-1)+(r-1)(c-1)+rc(n'-1) = n-1$. Kalau jumlahnya tidak cocok, ada derajat bebas yang salah sejak awal.
+
+Ketiga nilai $F$ memakai penyebut yang sama, yaitu $MSE$. Yang berbeda adalah pembilangnya. Nilai $F_A$ memakai derajat bebas $(r-1,\, rc(n'-1))$, nilai $F_B$ memakai $(c-1,\, rc(n'-1))$, dan nilai $F_{AB}$ memakai $((r-1)(c-1),\, rc(n'-1))$.
+
+Nilai $F$ yang besar berarti kuadrat tengah efek jauh melampaui variasi acak dalam sel. Kalau hipotesis nol benar, pembilang dan penyebut sama-sama mengukur variasi acak. Rasio keduanya karena itu berada di sekitar satu.
+
+Sebaliknya, rasio yang jauh di atas satu sulit dijelaskan oleh kebetulan saja. Itulah sebabnya ketiga uji ini selalu memakai ekor kanan. Hipotesis nol untuk efek terkait ditolak bila $F_{\text{hit}} > F_U$ miliknya.
+
+Urutan membacanya tidak boleh dibalik. Nilai $F_{AB}$ dibaca lebih dulu. Kalau interaksi gagal ditolak, efek utama boleh ditafsirkan dari rataan marginal.
+
+Kalau interaksi ditolak, kesimpulan dibuat per sel. Rataan marginal tidak lagi mewakili semua kombinasi. Contoh 4 menunjukkan betapa menyesatkannya rataan marginal pada keadaan seperti ini.
 
 <TabelGeser judul="Bentuk baku tabel ANOVA dua arah (berulangan)">
 
@@ -148,29 +222,41 @@ Ketiga $F$ berpenyebut $MSE$ sama, pembilang berbeda: $F_A$ db $(r-1,\, rc(n'-1)
 
 </TabelGeser>
 
+Tabel ini juga dipakai ketika sebagian selnya kosong. Jumlah kuadrat yang kosong dicari dari hubungan $SST = SSA + SSB + SSAB + SSE$. Derajat bebas yang kosong dicari dari jumlah total $n-1$.
+
+Setelah JK dan db lengkap, setiap KT dihitung dengan membagi JK oleh db pada barisnya. Nilai $F$ lalu dihitung dengan membagi KT efek oleh $MSE$. Isi tabel dari hubungan antarbaris ini, bukan dengan menebak angka yang tampak masuk akal.
+
 </Rumus>
 
-<TabelGeser judul="Tabel Keputusan Cepat ANOVA & Trik Mengisi Tabel 2 Arah Bolong">
+### Memilih uji yang sesuai dengan desainnya
 
-| Kasus | Uji yang Dipilih & Kenapa | Trik Tabel Bolong | Urutan Baca & Kesimpulan |
+<TabelGeser judul="Memilih uji yang sesuai dengan desainnya">
+
+| Keadaan | Uji yang dipilih | Alasannya | Cara membaca hasil |
 | :--- | :--- | :--- | :--- |
-| **2 kelompok**, 1 faktor | **Uji $t$ dua rataan** (Bab 10) | Cukup 1 uji $t$ | Sebut kelompok lebih tinggi/rendah bila signifikan |
-| **$\ge 3$ kelompok**, 1 faktor | **ANOVA 1 arah** (hindari inflasi Tipe I $1-(1-\alpha)^m$) | $SST=SSA+SSW$; $F=MSA/MSW$ | Tolak $H_0 \to$ minimal 1 rataan beda; lanjut **Tukey–Kramer** |
-| **2 faktor** + ulangan $n'\ge2$ | **ANOVA 2 arah** (uji terpisah buta interaksi, galat membengkak) | $SST=SSA+SSB+SSAB+SSE$; $F=MS/MSE$; $F(df_1,df_2)$ ekor kanan, $df_2=rc(n'-1)$ | **$F_{AB}$ dulu!** Signifikan $\to$ per sel; gagal tolak $\to$ efek utama |
+| Dua kelompok dari satu faktor | Uji $t$ dua rataan | Hanya ada satu perbandingan rataan | Sebut kelompok yang lebih tinggi atau lebih rendah bila hasilnya signifikan |
+| Tiga kelompok atau lebih dari satu faktor | ANOVA satu arah | Uji $t$ yang berulang menaikkan peluang alarm palsu menjadi $1-(1-\alpha)^m$ | Penolakan berarti paling sedikit satu rataan berbeda, lalu pasangan yang berbeda dicari dengan uji lanjut |
+| Dua faktor dengan ulangan $n'\ge2$ di setiap sel | ANOVA dua arah | Uji terpisah tidak bisa melihat interaksi dan membiarkan variasi faktor lain masuk ke galat | Baca $F_{AB}$ lebih dulu, lalu simpulkan per sel bila interaksi signifikan atau dari efek utama bila interaksi gagal ditolak |
 
 </TabelGeser>
 
 <KapanDipakai judul="Kapan ANOVA dua arah dipakai, dan kapan bukan">
 
-Pakai bila **dua** faktor masing-masing $\ge 2$ taraf, **setiap sel** berulangan ($n' \ge 2$), sampel bebas, hasil numerik. Kata kunci: *"pengaruh faktor pertama dan kedua beserta interaksinya"*, *"apakah efek bergantung pada faktor lain"*, tabel baris-kolom berisi beberapa angka per sel.
+Pakai ANOVA dua arah bila ada dua faktor yang masing-masing mempunyai paling sedikit dua taraf. Setiap sel juga harus mempunyai ulangan, yaitu $n' \ge 2$. Sampelnya harus saling bebas dan hasil yang diukur harus berupa angka.
 
-Jangan pakai untuk satu faktor (11.1–11.2), tanpa ulangan ($n'=1$), atau data berpasangan (10.3). Uji $F$ bersifat menyeluruh, tidak menunjuk pasangan taraf yang berbeda.
+Tanda yang perlu kamu kenali adalah pengaruh faktor pertama dan kedua beserta interaksinya. Tanda lain adalah pertanyaan apakah efek satu faktor bergantung pada faktor lain. Tabel baris dan kolom yang berisi beberapa angka pada setiap sel juga menunjukkan desain ini.
+
+Jangan memakai cara ini untuk satu faktor saja. Jangan pula memakainya bila setiap sel hanya berisi satu observasi. Data berpasangan juga memerlukan cara yang berbeda.
+
+Uji $F$ di sini bersifat menyeluruh. Penolakan hanya menyatakan ada perbedaan di suatu tempat. Uji ini tidak menunjuk pasangan taraf atau pasangan sel mana yang berbeda.
 
 </KapanDipakai>
 
 <Catatan judul="Tentang Excel pada subbab ini: batas sumber yang perlu kamu tahu">
 
-Sumber ANOVA dua arah (hlm. 35–48) **tidak memuat output Excel** dan tidak menyebut menu perangkat lunak. Nilai kritis dan *p-value* bisa dicek via `=F.INV.RT(alpha, db_pembilang, db_penyebut)` dan `=F.DIST.RT(Fhit, db_pembilang, db_penyebut)`.
+Sumber materi subbab ini tidak memuat output Excel. Sumber itu juga tidak menyebut menu perangkat lunak. Nilai kritis dan *p-value* tetap bisa dicek dengan rumus Excel.
+
+Nilai kritis dicek melalui `=F.INV.RT(alpha, db_pembilang, db_penyebut)`. Nilai *p-value* dicek melalui `=F.DIST.RT(Fhit, db_pembilang, db_penyebut)`. Pastikan urutan derajat bebas pembilang dan penyebutnya tidak tertukar.
 
 </Catatan>
 
@@ -184,13 +270,14 @@ Sumber ANOVA dua arah (hlm. 35–48) **tidak memuat output Excel** dan tidak men
 
 ## Prosedur langkah demi langkah
 
-1. **Rumuskan tiga pasangan $H_0/H_1$**: marginal $A$, marginal $B$, interaksi $AB$ nol vs tidak nol, sebut nama faktor dan peubah hasil.
-2. **Tetapkan $\alpha$**, $r$, $c$, $n'$, $n=rcn'$ (pastikan seimbang).
-3. **Pilih ANOVA dua arah berulangan** karena dua faktor plus interaksinya diuji sekaligus dari sel berulangan bebas; sebut db $A$, $B$, $AB$ terhadap $rc(n'-1)$.
-4. **Daerah kritis ekor kanan**: baca tiga $F_U$ dari tabel $F$ (kolom $df_1$ efek, baris $df_2=rc(n'-1)$); tolak $H_0$ bila $F_{\text{hit}} > F_U$.
-5. **Hitung dengan substitusi lengkap**: rataan sel/marginal/grand mean, $SSA, SSB, SSAB, SSE, SST$, lengkapi tabel, cek partisi dan $n-1$.
-6. **Keputusan, interaksi dulu**: putuskan $H_{0AB}$, baru $H_{0A}$ dan $H_{0B}$.
-7. **Kesimpulan konteks**: interaksi gagal ditolak $\to$ efek utama marginal; ditolak $\to$ per sel, larang penyamarataan marginal.
+1. **Rumuskan tiga pasangan hipotesis.** Tulis hipotesis untuk marginal $A$, marginal $B$, dan interaksi $AB$. Sebut nama kedua faktor dan peubah hasil yang diukur.
+2. **Tetapkan taraf nyata dan ukuran desain.** Tulis nilai $\alpha$, $r$, $c$, dan $n'$. Hitung total data $n=rcn'$ dan pastikan setiap sel mempunyai ulangan yang sama banyak.
+3. **Pilih ANOVA dua arah berulangan.** Alasannya adalah dua faktor beserta interaksinya diuji sekaligus dari sel yang berulangan dan saling bebas. Sebut derajat bebas $A$, $B$, dan $AB$ terhadap derajat bebas galat $rc(n'-1)$.
+4. **Tentukan daerah kritis ekor kanan.** Baca tiga nilai $F_U$ dari tabel $F$. Kolomnya adalah derajat bebas pembilang milik setiap efek, sedangkan barisnya adalah $rc(n'-1)$.
+5. **Hitung dengan substitusi yang lengkap.** Hitung rataan sel, rataan marginal, dan grand mean lebih dulu. Lanjutkan dengan $SSA$, $SSB$, $SSAB$, $SSE$, dan $SST$, lalu lengkapi tabelnya.
+6. **Periksa dua jumlah sebelum mengambil keputusan.** Jumlah keempat JK harus sama dengan $SST$. Jumlah keempat derajat bebas harus sama dengan $n-1$.
+7. **Ambil keputusan dari interaksi lebih dulu.** Putuskan $H_{0AB}$ sebelum $H_{0A}$ dan $H_{0B}$. Kalau interaksi gagal ditolak, tafsirkan efek utama dari marginal, dan kalau interaksi ditolak, simpulkan per sel.
+
 
 ## Contoh soal
 
@@ -222,20 +309,26 @@ Sumber ANOVA dua arah (hlm. 35–48) **tidak memuat output Excel** dan tidak men
 **Jawab.**
 <Langkah judul="Ide Cepat · Hipotesis dan wilayah kritik">
 
-**Ide Cepat.** Selisih $A_2-A_1$ sama di kedua media ($7-5=2$, $11-9=2$), jadi perkirakan $SSAB=0$; tetap baca $F_{AB}$ dulu.
+**Ide Cepat.** Selisih $A_2-A_1$ sama di kedua media. Selisih itu adalah $7-5=2$ pada media pertama dan $11-9=2$ pada media kedua. Karena itu $SSAB$ diperkirakan bernilai nol, tetapi $F_{AB}$ tetap dibaca lebih dulu.
 
 $$H_{0A}: \mu_{1..}=\mu_{2..} \text{ vs. } H_{1A}: \mu_{1..}\neq\mu_{2..}, \quad H_{0B}: \mu_{.1.}=\mu_{.2.} \text{ vs. } H_{1B}: \mu_{.1.}\neq\mu_{.2.}, \quad H_{0AB}: \text{interaksi nol vs. tidak nol}.$$
 
-Db $A/B/AB$ masing-masing $1$, galat $rc(n'-1)=4$. Tolak $H_0$ efek terkait bila $F > 7{,}7086$.
+Derajat bebas $A$, $B$, dan $AB$ masing-masing adalah $1$. Derajat bebas galatnya adalah $rc(n'-1)=4$. Hipotesis nol untuk efek terkait ditolak bila $F > 7{,}7086$.
 
 </Langkah>
 <Langkah judul="Hitung rataan, JK, KT, dan tabel ANOVA">
 
+Rataan marginal dan grand mean dihitung lebih dulu. Nilai-nilai ini menjadi bahan untuk $SSA$ dan $SSB$.
+
 $$\bar{x}_{1..}=7,\ \bar{x}_{2..}=9,\qquad \bar{x}_{.1.}=6,\ \bar{x}_{.2.}=10,\qquad \bar{x}=\tfrac{64}{8}=8.$$
+
+Setiap baris dan setiap kolom berisi empat data. Karena itu pengali $SSA$ dan $SSB$ sama-sama empat.
 
 $$SSA = 4[(7-8)^2+(9-8)^2] = 8, \qquad SSB = 4[(6-8)^2+(10-8)^2] = 32.$$
 
-Sisa interaksi tiap sel nol (misal $5-7-6+8=0$) sehingga $SSAB=0$; tiap sel menyumbang $1^2+1^2=2$ ke galat, $SSE=8$, cek $SST=8+32+0+8=48$.
+Sisa interaksi setiap sel bernilai nol. Sebagai contoh, sisa sel pertama adalah $5-7-6+8=0$. Karena itu $SSAB=0$.
+
+Setiap sel menyumbang $1^2+1^2=2$ kepada galat. Ada empat sel, jadi $SSE=8$. Pemeriksaan partisinya adalah $SST=8+32+0+8=48$.
 
 $$MSA=8,\ MSB=32,\ MSAB=0,\ MSE=\tfrac{8}{4}=2; \qquad F_A=4{,}0000,\ F_B=\boxed{16{,}0000},\ F_{AB}=0{,}0000.$$
 
@@ -250,9 +343,13 @@ $$MSA=8,\ MSB=32,\ MSAB=0,\ MSE=\tfrac{8}{4}=2; \qquad F_A=4{,}0000,\ F_B=\boxed
 </Langkah>
 <Langkah judul="Keputusan dan cek">
 
-**Jawaban akhir.** $F_{AB}=0{,}0000 < 7{,}7086$: **gagal menolak $H_{0AB}$**. Efek utama sah dibaca: $F_A=4{,}0000$ **gagal menolak $H_{0A}$**; $F_B=\mathbf{16{,}0000} > 7{,}7086$ **tolak $H_{0B}$** (media berbeda, $B_2=10$ vs $B_1=6$).
+**Jawaban akhir.** Nilai $F_{AB}=0{,}0000$ lebih kecil daripada $7{,}7086$. Karena itu kita **gagal menolak $H_{0AB}$**. Efek utama sekarang sah dibaca dari rataan marginal.
 
-**Cek/Jebakan.** Db $1+1+1+4=7$; rumus hitung $SST=560-64^2/8=48$. Hati-hati menukar pengali $cn'/rn'$ saat $r\neq c$.
+Nilai $F_A=4{,}0000$ juga lebih kecil daripada $7{,}7086$, jadi kita **gagal menolak $H_{0A}$**. Nilai $F_B=\mathbf{16{,}0000}$ lebih besar daripada $7{,}7086$, jadi kita **menolak $H_{0B}$**. Rataan media kedua adalah $10$, sedangkan rataan media pertama adalah $6$.
+
+**Makna nyata.** Pilihan media tampak jauh lebih menentukan skor daripada pilihan metode pada data kecil ini. Bukti untuk perbedaan metode belum cukup kuat. Hasil itu belum membuktikan kedua metode sama baiknya.
+
+**Cek.** Jumlah derajat bebasnya adalah $1+1+1+4=7$. Rumus hitung juga memberi $SST=560-64^2/8=48$. Hati-hati menukar pengali $cn'$ dan $rn'$ ketika $r\neq c$.
 
 </Langkah>
 </Contoh>
@@ -279,20 +376,26 @@ $$MSA=8,\ MSB=32,\ MSAB=0,\ MSE=\tfrac{8}{4}=2; \qquad F_A=4{,}0000,\ F_B=\boxed
 **Jawab.**
 <Langkah judul="Ide Cepat · Hipotesis dan wilayah kritik">
 
-**Ide Cepat.** $r\neq c$: $SSA$ dikali $cn'=6$, $SSB$ dikali $rn'=4$; $F_A$ memakai kolom db $1$, $F_B/F_{AB}$ kolom $2$. Selisih Tinggi$-$Rendah konstan $+4$, jadi $SSAB=0$.
+**Ide Cepat.** Di sini $r\neq c$, jadi pengalinya tidak sama. Nilai $SSA$ dikalikan $cn'=6$, sedangkan $SSB$ dikalikan $rn'=4$. Nilai $F_A$ memakai kolom derajat bebas $1$, sedangkan $F_B$ dan $F_{AB}$ memakai kolom $2$.
+
+Selisih Tinggi dikurangi Rendah selalu $+4$ pada ketiga varietas. Pola yang tetap ini menunjukkan tidak ada interaksi. Karena itu $SSAB$ diperkirakan bernilai nol.
 
 $$H_{0A}: \mu_{1..}=\mu_{2..} \text{ vs. } \neq, \quad H_{0B}: \mu_{.1.}=\mu_{.2.}=\mu_{.3.} \text{ vs. tidak semua sama}, \quad H_{0AB}: \text{interaksi nol vs. tidak nol}.$$
 
-Db $A=1$, $B=2$, $AB=2$, galat $6$. Tolak $H_{0A}$ bila $F_A>5{,}9874$; $H_{0B}/H_{0AB}$ bila $F>5{,}1433$.
+Derajat bebasnya adalah $A=1$, $B=2$, $AB=2$, dan galat $6$. Hipotesis $H_{0A}$ ditolak bila $F_A>5{,}9874$. Hipotesis $H_{0B}$ dan $H_{0AB}$ ditolak bila nilai $F$ masing-masing lebih besar daripada $5{,}1433$.
 
 </Langkah>
 <Langkah judul="Hitung rataan, JK, KT, dan tabel ANOVA">
+
+Rataan marginal pupuk dan varietas dihitung dari rataan selnya. Grand mean menjadi titik acuan untuk kedua efek utama.
 
 $$\bar{x}_{1..}=18,\ \bar{x}_{2..}=22,\qquad \bar{x}_{.1.}=17,\ \bar{x}_{.2.}=20,\ \bar{x}_{.3.}=23,\qquad \bar{x}=\tfrac{240}{12}=20.$$
 
 $$SSA = 6[(18-20)^2+(22-20)^2] = 48, \qquad SSB = 4[(17-20)^2+0+(23-20)^2] = 72.$$
 
-Keenam sisa interaksi nol (misal $15-18-17+20=0$), $SSAB=0$; tiap sel menyumbang $2$, $SSE=12$, $SST=48+72+0+12=132$.
+Keenam sisa interaksi bernilai nol. Sebagai contoh, sisa sel pertama adalah $15-18-17+20=0$. Karena itu $SSAB=0$.
+
+Setiap sel menyumbang $2$ kepada galat. Ada enam sel, jadi $SSE=12$. Pemeriksaan partisinya adalah $SST=48+72+0+12=132$.
 
 $$MSA=48,\ MSB=36,\ MSAB=0,\ MSE=2; \qquad F_A=\boxed{24{,}0000},\ F_B=18{,}0000,\ F_{AB}=0{,}0000.$$
 
@@ -307,9 +410,15 @@ $$MSA=48,\ MSB=36,\ MSAB=0,\ MSE=2; \qquad F_A=\boxed{24{,}0000},\ F_B=18{,}0000
 </Langkah>
 <Langkah judul="Keputusan dan cek">
 
-**Jawaban akhir.** $F_{AB}=0{,}0000<5{,}1433$: **gagal menolak $H_{0AB}$** (garis sejajar). Efek utama: $F_A=\mathbf{24{,}0000}>5{,}9874$ **tolak $H_{0A}$** (Tinggi $22$ vs Rendah $18$); $F_B=18{,}0000>5{,}1433$ **tolak $H_{0B}$** (minimal satu varietas berbeda, pasangan belum ditunjuk).
+**Jawaban akhir.** Nilai $F_{AB}=0{,}0000$ lebih kecil daripada $5{,}1433$. Karena itu kita **gagal menolak $H_{0AB}$**. Garis rataan selnya sejajar, jadi efek utama boleh dibaca secara terpisah.
 
-**Cek/Jebakan.** Db $1+2+2+6=11$. Jangan klaim V3 terbukti unggul tanpa uji lanjut.
+Nilai $F_A=\mathbf{24{,}0000}$ lebih besar daripada $5{,}9874$, jadi kita **menolak $H_{0A}$**. Rataan dosis Tinggi adalah $22$, sedangkan rataan dosis Rendah adalah $18$. Nilai $F_B=18{,}0000$ juga lebih besar daripada $5{,}1433$, jadi kita **menolak $H_{0B}$**.
+
+Penolakan $H_{0B}$ hanya berarti paling sedikit satu varietas berbeda. Pasangan varietas yang berbeda belum ditunjuk oleh uji ini. Uji lanjut masih diperlukan untuk menyebut pasangan tersebut.
+
+**Makna nyata.** Dosis pupuk yang tinggi menaikkan hasil dengan pola yang sama pada ketiga varietas. Petani tidak perlu memilih dosis yang berbeda untuk setiap varietas berdasarkan data ini. Pilihan varietas tetap penting karena rataan antar varietas terbukti tidak semuanya sama.
+
+**Cek.** Jumlah derajat bebasnya adalah $1+2+2+6=11$. Jangan menyatakan V3 terbukti unggul dari varietas lain tanpa uji lanjut.
 
 </Langkah>
 </Contoh>
@@ -333,21 +442,27 @@ $$MSA=48,\ MSB=36,\ MSAB=0,\ MSE=2; \qquad F_A=\boxed{24{,}0000},\ F_B=18{,}0000
 **Jawab.**
 <Langkah judul="Ide Cepat · Hipotesis dan wilayah kritik">
 
-**Ide Cepat.** Tanpa data mentah pun $SSA/SSB/SSAB$ terhitung dari rataan sel dan $n'=3$; $SSE$ sudah diberi. Pengali $SSA$: $cn'=6$; $SSB$: $rn'=9$.
+**Ide Cepat.** Data mentahnya memang tidak diberikan lengkap. Namun $SSA$, $SSB$, dan $SSAB$ tetap bisa dihitung dari rataan sel dan $n'=3$. Nilai $SSE$ sudah diberikan, jadi bagian galat tidak perlu dicari lagi.
+
+Pengali $SSA$ adalah $cn'=6$ karena setiap baris berisi enam benda uji. Pengali $SSB$ adalah $rn'=9$ karena setiap kolom berisi sembilan benda uji. Perbedaan pengali ini muncul karena $r\neq c$.
 
 $$H_{0A}: \mu_{1..}=\mu_{2..}=\mu_{3..} \text{ vs. tidak semua sama}, \quad H_{0B}: \mu_{.1.}=\mu_{.2.} \text{ vs. } \neq, \quad H_{0AB}: \text{interaksi nol vs. tidak nol}.$$
 
-Db $A=2$, $B=1$, $AB=2$, galat $12$. Tolak $H_{0A}/H_{0AB}$ bila $F>3{,}8853$; $H_{0B}$ bila $F_B>4{,}7472$.
+Derajat bebasnya adalah $A=2$, $B=1$, $AB=2$, dan galat $12$. Hipotesis $H_{0A}$ dan $H_{0AB}$ ditolak bila nilai $F$ masing-masing lebih besar daripada $3{,}8853$. Hipotesis $H_{0B}$ ditolak bila $F_B>4{,}7472$.
 
 </Langkah>
 <Langkah judul="Hitung rataan, JK, KT, dan tabel ANOVA">
+
+Rataan baris menunjukkan pola suhu. Rataan kolom menunjukkan pola tekanan. Grand mean dihitung dari keenam rataan sel karena setiap sel mempunyai ulangan yang sama banyak.
 
 $$\bar{x}_{1..}=10,\ \bar{x}_{2..}=12,\ \bar{x}_{3..}=14{,}5,\qquad \bar{x}_{.1.}=10,\ \bar{x}_{.2.}=\tfrac{43}{3}\approx14{,}3333,\qquad \bar{x}=\tfrac{73}{6}\approx12{,}1667.$$
 
 $$SSA = 6\left[(10-12{,}1667)^2+(12-12{,}1667)^2+(14{,}5-12{,}1667)^2\right] = 61,$$
 $$SSB = 9\left[(10-12{,}1667)^2+(14{,}3333-12{,}1667)^2\right] = 84{,}5.$$
 
-Sisa interaksi: $+0{,}1667, -0{,}1667, +0{,}1667, -0{,}1667, -0{,}3333, +0{,}3333$, jadi $SSAB = 3[4(0{,}1667)^2+2(0{,}3333)^2] = 1$. Cek $SST=61+84{,}5+1+36=182{,}5$.
+Sisa interaksinya adalah $+0{,}1667$, $-0{,}1667$, $+0{,}1667$, $-0{,}1667$, $-0{,}3333$, dan $+0{,}3333$. Sisa yang kecil ini menunjukkan pola sel hampir mengikuti pola baris ditambah kolom. Jumlah kuadrat interaksinya adalah $SSAB = 3[4(0{,}1667)^2+2(0{,}3333)^2] = 1$.
+
+Pemeriksaan partisinya adalah $SST=61+84{,}5+1+36=182{,}5$. Kuadrat tengah dan nilai $F$ kemudian dihitung dari tabel yang sudah lengkap.
 
 $$MSA=30{,}5,\ MSB=84{,}5,\ MSAB=0{,}5,\ MSE=3; \qquad F_A\approx10{,}1667,\ F_B\approx28{,}1667,\ F_{AB}\approx\boxed{0{,}1667}.$$
 
@@ -362,9 +477,15 @@ $$MSA=30{,}5,\ MSB=84{,}5,\ MSAB=0{,}5,\ MSE=3; \qquad F_A\approx10{,}1667,\ F_B
 </Langkah>
 <Langkah judul="Keputusan dan cek">
 
-**Jawaban akhir.** $F_{AB}=0{,}1667<3{,}8853$ (*p-value* $\approx0{,}8484$): **gagal menolak $H_{0AB}$**. Efek utama: **tolak $H_{0A}$** ($10{,}1667>3{,}8853$) dan **tolak $H_{0B}$** ($28{,}1667>4{,}7472$; $B_2=14{,}3333$ vs $B_1=10$).
+**Jawaban akhir.** Nilai $F_{AB}=0{,}1667$ lebih kecil daripada $3{,}8853$. Nilai *p-value* interaksinya kira-kira $0{,}8484$. Karena itu kita **gagal menolak $H_{0AB}$**.
 
-**Cek/Jebakan.** Db $2+1+2+12=17$. Lupa mengalikan $SSAB$ dengan $n'=3$ menghasilkan $0{,}3333$, bukan $1$.
+Efek utama sekarang boleh dibaca dari marginal. Nilai $F_A=10{,}1667$ lebih besar daripada $3{,}8853$, jadi kita **menolak $H_{0A}$**. Nilai $F_B=28{,}1667$ juga lebih besar daripada $4{,}7472$, jadi kita **menolak $H_{0B}$**.
+
+Rataan tekanan $B_2$ adalah $14{,}3333$. Rataan tekanan $B_1$ adalah $10$. Perbedaan tekanan ini tampak pada semua suhu dengan pola yang hampir sama.
+
+**Makna nyata.** Suhu dan tekanan sama-sama berkaitan dengan kekuatan bahan. Pengaruh tekanan tidak tampak berubah secara meyakinkan mengikuti suhu. Karena itu kedua pengaturan dapat dipertimbangkan secara terpisah berdasarkan data ini.
+
+**Cek.** Jumlah derajat bebasnya adalah $2+1+2+12=17$. Kalau pengali $n'=3$ pada $SSAB$ dilupakan, hasilnya menjadi $0{,}3333$, bukan $1$.
 
 </Langkah>
 </Contoh>
@@ -391,18 +512,24 @@ $$MSA=30{,}5,\ MSB=84{,}5,\ MSAB=0{,}5,\ MSE=3; \qquad F_A\approx10{,}1667,\ F_B
 **Jawab.**
 <Langkah judul="Ide Cepat · Hipotesis dan wilayah kritik">
 
-**Ide Cepat.** Semua marginal sama ($14$) sehingga $SSA=SSB=0$ — jangan tertipu: rataan sel berbalik arah ($10\to18$ vs $18\to10$), pasti meledak di $F_{AB}$.
+**Ide Cepat.** Semua rataan marginal bernilai sama, yaitu $14$. Karena itu $SSA$ dan $SSB$ akan bernilai nol. Jangan berhenti pada pengamatan ini.
+
+Rataan selnya justru berbalik arah. Pada K1, rataan naik dari $10$ menjadi $18$ ketika suhu dinaikkan. Pada K3, rataan turun dari $18$ menjadi $10$ ketika suhu dinaikkan.
+
+Pembalikan arah ini adalah tanda interaksi yang kuat. Nilai $F_{AB}$ karena itu diperkirakan besar. Nilai inilah yang harus dibaca lebih dulu.
 
 $$H_{0A}: \mu_{1..}=\mu_{2..} \text{ vs. } \neq, \quad H_{0B}: \mu_{.1.}=\mu_{.2.}=\mu_{.3.} \text{ vs. tidak semua sama}, \quad H_{0AB}: \text{interaksi nol vs. tidak nol}.$$
 
-Db $A=1$, $B=2$, $AB=2$, galat $12$. Tolak $H_{0A}$ bila $F_A>4{,}7472$; $H_{0B}/H_{0AB}$ bila $F>3{,}8853$.
+Derajat bebasnya adalah $A=1$, $B=2$, $AB=2$, dan galat $12$. Hipotesis $H_{0A}$ ditolak bila $F_A>4{,}7472$. Hipotesis $H_{0B}$ dan $H_{0AB}$ ditolak bila nilai $F$ masing-masing lebih besar daripada $3{,}8853$.
 
 </Langkah>
 <Langkah judul="Hitung rataan, JK, KT, dan tabel ANOVA">
 
+Rataan marginal kedua suhu sama dengan grand mean. Rataan marginal ketiga katalis juga sama dengan grand mean. Karena itu kedua efek utama mempunyai jumlah kuadrat nol.
+
 $$\bar{x}_{1..}=\bar{x}_{2..}=14,\qquad \bar{x}_{.1.}=\bar{x}_{.2.}=\bar{x}_{.3.}=14,\qquad \bar{x}=\tfrac{252}{18}=14 \ \Rightarrow\ SSA=SSB=0.$$
 
-Sisa interaksi $\bar{x}_{ij.}-14$: $-4,0,+4,+4,0,-4$; tiap sel menyumbang $1^2+0+1^2=2$ ke galat.
+Sisa interaksi setiap sel adalah $\bar{x}_{ij.}-14$. Nilainya berturut-turut adalah $-4$, $0$, $+4$, $+4$, $0$, dan $-4$. Setiap sel menyumbang $1^2+0+1^2=2$ kepada galat.
 
 $$SSAB = 3(16+0+16+16+0+16) = 192, \qquad SSE = 12, \qquad SST = 0+0+192+12 = 204.$$
 
@@ -419,9 +546,15 @@ $$MSA=0,\ MSB=0,\ MSAB=96,\ MSE=1; \qquad F_A=0{,}0000,\ F_B=0{,}0000,\ F_{AB}=\
 </Langkah>
 <Langkah judul="Keputusan dan cek">
 
-**Jawaban akhir.** $F_{AB}=\mathbf{96{,}0000}>3{,}8853$ (*p-value* $\approx4{,}14\times10^{-8}$): **tolak $H_{0AB}$**. Meski $F_A=F_B=0$, suhu dan katalis **tidak boleh** disimpulkan tak berpengaruh.
+**Jawaban akhir.** Nilai $F_{AB}=\mathbf{96{,}0000}$ lebih besar daripada $3{,}8853$. Nilai *p-value* interaksinya kira-kira $4{,}14\times10^{-8}$. Karena itu kita **menolak $H_{0AB}$**.
 
-Keputusan **per sel**: suhu Tinggi untuk K1 ($18$ vs $10$), suhu Rendah untuk K3 ($18$ vs $10$); satu suhu seragam mengorbankan separuh kombinasi. **Cek:** db $1+2+2+12=17$.
+Nilai $F_A$ dan $F_B$ memang sama-sama nol. Namun suhu dan katalis tidak boleh disimpulkan tidak berpengaruh. Rataan marginal yang sama menyembunyikan pembalikan arah antar sel.
+
+Keputusan harus dibuat per sel. Suhu Tinggi lebih baik untuk K1 karena rataannya $18$ melawan $10$. Suhu Rendah lebih baik untuk K3 karena rataannya juga $18$ melawan $10$.
+
+**Makna nyata.** Satu suhu yang dipakai untuk semua katalis akan mengorbankan sebagian kombinasi. Pengaturan suhu harus mengikuti katalis yang dipakai. Inilah keputusan nyata yang hilang kalau hanya rataan marginal yang dibaca.
+
+**Cek.** Jumlah derajat bebasnya adalah $1+2+2+12=17$. Jumlah kuadratnya juga memenuhi $0+0+192+12=204$.
 
 </Langkah>
 </Contoh>
@@ -436,21 +569,25 @@ Keputusan **per sel**: suhu Tinggi untuk K1 ($18$ vs $10$), suhu Rendah untuk K3
 </Langkah>
 <Langkah judul="Ide Cepat · Strategi Pengerjaan">
 
-**Ide Cepat.** Dua kerugian fatal: pertanyaan **interaksi** hilang, dan variasi faktor kedua terserap ke $SSW$ sehingga derau membengkak dan kuasa uji melemah.
+**Ide Cepat.** Cara terpisah itu menimbulkan dua kerugian. Pertanyaan tentang interaksi hilang sama sekali. Variasi faktor kedua juga masuk ke galat, sehingga pembanding uji menjadi lebih besar dan pengaruh nyata lebih sulit terlihat.
 
 </Langkah>
 <Langkah judul="Jawab · Yang hilang adalah ketergantungan antar faktor">
 
-**Langkah 1 — interaksi hilang.** Uji terpisah hanya bertanya efek marginal: promo $+6$ di kemasan lama tetapi $+14$ di kemasan baru tersembunyi di rata-rata umum, padahal keputusan promo bergantung pada kemasan.
+**Langkah 1 — interaksi hilang.** Uji terpisah hanya bertanya tentang efek marginal. Promo yang menaikkan penjualan sebesar $+6$ pada kemasan lama dan $+14$ pada kemasan baru akan tersembunyi di rata-rata umum. Padahal keputusan promo yang tepat bergantung pada kemasan yang dipakai.
 
-**Langkah 2 — galat membengkak.** ANOVA satu arah untuk kemasan saja menyedot variasi promo dan interaksinya ke $SSW$, membesarkan penyebut $F$ hingga efek nyata bisa tampak tak signifikan. ANOVA dua arah memisahkan $SSA, SSB, SSAB$ dari $SSE$ murni.
+**Langkah 2 — galat membengkak.** ANOVA satu arah untuk kemasan saja tidak memisahkan variasi promo dari galat. Variasi promo dan interaksinya ikut masuk ke $SSW$. Penyebut nilai $F$ menjadi lebih besar, sehingga efek yang nyata bisa tampak tidak signifikan.
+
+ANOVA dua arah memisahkan keempat sumber variasi itu. Bagian $SSA$, $SSB$, dan $SSAB$ dikeluarkan dari galat. Sisanya adalah $SSE$ yang murni berasal dari variasi dalam sel.
 
 </Langkah>
 <Langkah judul="Kesimpulan dan cek">
 
-**Kesimpulan bisnis.** Hanya ANOVA dua arah memberi sinyal kapan strategi disesuaikan per segmen/kombinasi, bukan dipukul rata.
+**Kesimpulan bisnis.** Hanya ANOVA dua arah yang memberi tahu kapan strategi perlu disesuaikan per kombinasi. Tanpa uji interaksi, toko bisa memakai satu strategi promo untuk semua kemasan. Strategi tunggal itu bisa membuang anggaran pada kombinasi yang kurang menguntungkan.
 
-**Cek/Jebakan.** Jawaban esai bukan "butuh dua kali hitung", melainkan **hilangnya uji $AB$** dan **membengkaknya $SSW$**.
+**Makna nyata.** Pertanyaan bisnisnya bukan hanya apakah promo bekerja. Pertanyaan yang lebih berguna adalah pada kemasan mana promo bekerja paling baik. ANOVA dua arah menjawab pertanyaan kedua ini, sedangkan dua uji terpisah tidak.
+
+**Cek.** Jawaban yang tepat bukan sekadar cara terpisah memerlukan dua kali hitung. Inti jawabannya adalah hilangnya uji $AB$ dan membengkaknya $SSW$. Kedua hal itu harus disebut.
 
 </Langkah>
 </Contoh>
@@ -466,18 +603,22 @@ Keputusan **per sel**: suhu Tinggi untuk K1 ($18$ vs $10$), suhu Rendah untuk K3
 **Jawab.**
 <Langkah judul="Ide Cepat · Hipotesis dan wilayah kritik">
 
-**Ide Cepat.** Rataan sel $20, 26, 24, 38$; baris $23, 31$; kolom $22, 32$; grand mean $27$. Promo naik $+6$ (Lama) vs $+14$ (Baru): interaksi kuat, baca $F_{AB}$ dulu ($df=(1,8)$, $F_U=5{,}3177$).
+**Ide Cepat.** Rataan selnya adalah $20$, $26$, $24$, dan $38$. Rataan barisnya adalah $23$ dan $31$, sedangkan rataan kolomnya adalah $22$ dan $32$. Grand mean-nya adalah $27$.
+
+Promo menaikkan penjualan sebesar $+6$ pada kemasan Lama. Pada kemasan Baru, kenaikan yang sama adalah $+14$. Selisih kenaikan ini menunjukkan interaksi yang kuat, jadi $F_{AB}$ dibaca lebih dulu dengan derajat bebas $(1,8)$ dan $F_U=5{,}3177$.
 
 $$H_{0A}: \mu_{1..}=\mu_{2..}, \qquad H_{0B}: \mu_{.1.}=\mu_{.2.}, \qquad H_{0AB}: \text{interaksi nol}, \quad \text{melawan negasinya masing-masing}.$$
 
 </Langkah>
 <Langkah judul="Hitung JK, KT, dan tabel ANOVA">
 
+Setiap baris dan setiap kolom berisi enam hari pengamatan. Karena itu pengali $SSA$ dan $SSB$ sama-sama enam.
+
 $$SSA = 6\left[(23-27)^2+(31-27)^2\right] = 192, \qquad SSB = 6\left[(22-27)^2+(32-27)^2\right] = 300.$$
 
-Sisa interaksi $+2,-2,-2,+2$: $SSAB = 3(4+4+4+4) = 48$. Tiap sel menyumbang $2$ ke galat: $SSE=8$, cek $SST=192+300+48+8=548$.
+Sisa interaksinya adalah $+2$, $-2$, $-2$, dan $+2$. Karena itu $SSAB = 3(4+4+4+4) = 48$. Setiap sel menyumbang $2$ kepada galat, jadi $SSE=8$.
 
-Db $1,1,1,8$, $MSE=1$: $F_A=192$, $F_B=300$, $F_{AB}=\boxed{48{,}0000}$.
+Pemeriksaan partisinya adalah $SST=192+300+48+8=548$. Derajat bebasnya adalah $1$, $1$, $1$, dan $8$, dengan $MSE=1$. Nilai ujinya adalah $F_A=192$, $F_B=300$, dan $F_{AB}=\boxed{48{,}0000}$.
 
 | Sumber | JK | db | KT | $F$ |
 | :--- | :---: | :---: | :---: | :---: |
@@ -490,9 +631,13 @@ Db $1,1,1,8$, $MSE=1$: $F_A=192$, $F_B=300$, $F_{AB}=\boxed{48{,}0000}$.
 </Langkah>
 <Langkah judul="Keputusan dan cek">
 
-Ketiga $F$ melampaui $F_U=5{,}3177$: **tolak $H_{0AB}$, $H_{0A}$, $H_{0B}$** — putuskan interaksi lebih dulu sebelum menafsirkan efek utama.
+Ketiga nilai $F$ melampaui $F_U=5{,}3177$. Karena itu kita **menolak $H_{0AB}$, $H_{0A}$, dan $H_{0B}$**. Interaksi tetap diputuskan lebih dulu sebelum efek utama ditafsirkan.
 
-**Kesimpulan bisnis.** Interaksi signifikan, keputusan tidak dipukul rata: promo jauh lebih ampuh di Kemasan Baru ($24\to38$, $+14$) daripada Lama ($20\to26$, $+6$), prioritaskan anggaran promo ke Kemasan Baru. **Cek:** db $1+1+1+8=11$.
+**Kesimpulan bisnis.** Interaksi yang signifikan berarti keputusan tidak boleh disamaratakan. Promo jauh lebih ampuh pada Kemasan Baru karena penjualan naik dari $24$ menjadi $38$, yaitu sebesar $+14$. Pada Kemasan Lama, penjualan hanya naik dari $20$ menjadi $26$, yaitu sebesar $+6$.
+
+**Makna nyata.** Anggaran promo sebaiknya diprioritaskan untuk Kemasan Baru. Promo pada kemasan itu memberi tambahan penjualan yang lebih besar untuk usaha yang sama. Kemasan Lama tetap terbantu oleh promo, tetapi hasilnya tidak sebesar Kemasan Baru.
+
+**Cek.** Jumlah derajat bebasnya adalah $1+1+1+8=11$. Jumlah kuadratnya juga memenuhi $192+300+48+8=548$.
 
 </Langkah>
 </Contoh>
@@ -501,77 +646,18 @@ Ketiga $F$ melampaui $F_U=5{,}3177$: **tolak $H_{0AB}$, $H_{0A}$, $H_{0B}$** —
 
 <KesalahanUmum>
 
-<Salah>
+Kesalahan pada topik ini biasanya bukan kesalahan berhitung. Kesalahan yang lebih sering terjadi adalah membaca tabel dengan urutan yang keliru. Tabel berikut merangkum kesalahan yang paling perlu kamu hindari.
 
-**Membaca efek utama dulu lalu berhenti**: $F_A, F_B$ tak signifikan, langsung simpulkan kedua faktor tak berpengaruh.
+| Kesalahan | Mengapa keliru | Yang tepat |
+| :--- | :--- | :--- |
+| Membaca efek utama lebih dulu lalu berhenti | Nilai $F_A$ dan $F_B$ yang tidak signifikan bisa menyembunyikan pengaruh yang berbalik antar sel | Cek interaksi lebih dulu, seperti pada Contoh 4 dengan $F_A=F_B=0{,}0000$ tetapi $F_{AB}=96{,}0000$ yang menolak $H_{0AB}$ |
+| Menafsirkan rataan marginal padahal interaksi signifikan | Satu kalimat umum bisa bertentangan dengan sebagian taraf, seperti suhu Tinggi yang unggul pada K1, seri pada K2, dan kalah pada K3 | Simpulkan per sel dan sebut kombinasi yang menjadi dasar keputusan |
+| Menukar $r$ dan $c$ | Derajat bebas dan pengali jumlah kuadrat menjadi tertukar ketika kedua faktor mempunyai banyak taraf yang berbeda | Pasangkan hurufnya dengan benar, yaitu $A$ ber-$r$ taraf dengan db $r-1$ dan pengali $cn'$, sedangkan $B$ ber-$c$ taraf dengan db $c-1$ dan pengali $rn'$ |
+| Memakai derajat bebas galat yang salah | Nilai $F_U$ dibaca dari baris tabel yang keliru sehingga keputusan bisa berubah | Pakai db galat $rc(n'-1)$ karena setiap sel menyumbang $n'-1$, dan ingat bahwa $n'=1$ membuat $MSE$ tidak terhitung |
+| Menunjuk pasangan yang berbeda hanya dari nilai $F$ yang signifikan | Uji $F$ bersifat menyeluruh dan tidak menunjukkan pasangan taraf atau sel mana yang berbeda | Tulis bahwa paling sedikit satu rataan berbeda, lalu gunakan uji lanjut yang sesuai dengan ada atau tidaknya interaksi |
+| Menganggap gagal menolak sebagai bukti tidak ada efek | Bukti yang belum cukup tidak sama dengan ketiadaan efek yang terbukti | Tulis bahwa bukti interaksi belum cukup, seperti pada Contoh 3 dengan $F_{AB}=0{,}1667$ dan *p-value* kira-kira $0{,}8484$ |
 
-</Salah>
-
-<Benar>
-
-**Cek interaksi dulu.** Contoh 4: $F_A=F_B=0{,}0000$ tetapi $F_{AB}=96{,}0000$ menolak $H_{0AB}$; marginal sama menyembunyikan pembalikan arah antar sel.
-
-</Benar>
-
-<Salah>
-
-**Menafsirkan marginal padahal interaksi signifikan**: tetap menulis "suhu Tinggi lebih baik" dari rataan marginal.
-
-</Salah>
-
-<Benar>
-
-**Simpulkan per sel.** Contoh 4: Tinggi unggul di K1, seri K2, kalah K3 — satu kalimat marginal bertentangan dengan sebagian taraf.
-
-</Benar>
-
-<Salah>
-
-**Menukar $r$ dan $c$**: db $SSA$ ditulis $c-1$, atau selisih baris dikali $rn'$.
-
-</Salah>
-
-<Benar>
-
-**Pasangkan hurufnya**: $A$ ber-$r$ taraf (db $r-1$, pengali $cn'$), $B$ ber-$c$ taraf (db $c-1$, pengali $rn'$), $AB$ db $(r-1)(c-1)$, galat $rc(n'-1)$. Cek partisi $SST$ dan db $=n-1$.
-
-</Benar>
-
-<Salah>
-
-**Db galat salah**: memakai $rc-1$ atau $n-1$, lalu membaca $F_U$ dari baris tabel keliru.
-
-</Salah>
-
-<Benar>
-
-**Db galat $= rc(n'-1)$** (tiap sel $n'-1$). Bila $n'=1$, db galat nol: $MSE$ tak terhitung, interaksi tak terpisah dari galat.
-
-</Benar>
-
-<Salah>
-
-**Menunjuk pasangan berbeda dari $F$ signifikan saja**, misal "V3 terbukti lebih baik dari V1".
-
-</Salah>
-
-<Benar>
-
-**$F$ adalah uji menyeluruh.** Tolak $H_{0B}$ hanya berarti minimal satu marginal $B$ berbeda; pasangan taraf/sel perlu uji lanjut sesuai ada tidaknya interaksi.
-
-</Benar>
-
-<Salah>
-
-**Menganggap gagal menolak sebagai bukti ketiadaan efek**: "terbukti tidak ada interaksi" dari $F_{AB}<F_U$.
-
-</Salah>
-
-<Benar>
-
-**Bukti belum cukup, bukan ketiadaan terbukti.** Contoh 3 ($F_{AB}=0{,}1667$, *p-value* $\approx0{,}8484$): tulis "belum cukup bukti interaksi".
-
-</Benar>
+Dua pemeriksaan sederhana dapat menangkap banyak kesalahan hitung. Jumlah keempat JK harus sama dengan $SST$. Jumlah keempat derajat bebas juga harus sama dengan $n-1$.
 
 </KesalahanUmum>
 
@@ -579,13 +665,15 @@ Ketiga $F$ melampaui $F_U=5{,}3177$: **tolak $H_{0AB}$, $H_{0A}$, $H_{0B}$** —
 
 <Ringkasan>
 
-- **Desain:** $r \times c$ taraf $\to rc$ sel, $n'$ ulangan/sel, $n=rcn'$; hipotesis efek $A$, efek $B$, interaksi $AB$ (asumsi normal, ragam sel sama, bebas).
-- **Partisi:** $SST = SSA + SSB + SSAB + SSE$; cek juga db $(r-1)+(c-1)+(r-1)(c-1)+rc(n'-1)=n-1$.
-- **Uji:** $F_A=MSA/MSE$, $F_B=MSB/MSE$, $F_{AB}=MSAB/MSE$ — ekor kanan, penyebut $MSE$ sama, db pembilang berbeda.
-- **Urutan:** $F_{AB}$ **dulu**. Signifikan (garis tak sejajar/menyilang) $\to$ per sel; gagal ditolak (sejajar) $\to$ efek utama marginal.
-- **Jebakan:** berhenti di efek utama; marginal nol padahal efek berbalik; menukar $r/c$; dua ANOVA satu arah terpisah.
+- **Desainnya** terdiri atas $r$ taraf faktor $A$ dan $c$ taraf faktor $B$. Keduanya membentuk $rc$ sel dengan $n'$ ulangan pada setiap sel, sehingga total datanya adalah $n=rcn'$.
+- **Tiga pertanyaannya** adalah efek utama $A$, efek utama $B$, dan interaksi $AB$. Asumsinya adalah data setiap sel menyebar normal, ragam antar sel sama, dan semua sampel saling bebas.
+- **Variasi total dipecah** menjadi $SST = SSA + SSB + SSAB + SSE$. Derajat bebasnya juga harus berjumlah $n-1$ melalui $(r-1)+(c-1)+(r-1)(c-1)+rc(n'-1)$.
+- **Ketiga uji memakai penyebut yang sama.** Nilainya adalah $F_A=MSA/MSE$, $F_B=MSB/MSE$, dan $F_{AB}=MSAB/MSE$. Ketiganya memakai ekor kanan, tetapi derajat bebas pembilangnya berbeda.
+- **Nilai $F$ yang besar** berarti kuadrat tengah efek jauh melampaui variasi acak dalam sel. Rasio seperti itu sulit dijelaskan oleh kebetulan saja. Karena itu hipotesis nol untuk efek terkait ditolak.
+- **Interaksi dibaca lebih dulu.** Interaksi yang signifikan berarti kesimpulan dibuat per sel. Interaksi yang gagal ditolak berarti efek utama boleh dibaca dari rataan marginal.
+- **Garis sejajar** pada plot rataan sel menunjukkan pola tanpa interaksi. Garis yang tidak sejajar atau menyilang menunjukkan interaksi. Keputusan resminya tetap berasal dari uji $F_{AB}$, bukan dari bentuk garis saja.
 
-**Ringkasan Bab 11.** Empat pilar (hlm. 48): desain & bahaya uji-$t$ berulang (11.1), ANOVA satu arah (11.2), Tukey–Kramer & Levene (11.3), ANOVA dua arah berinteraksi (11.4).
+Pesan terpentingnya sederhana. Dua faktor yang bekerja bersama tidak selalu bisa dinilai satu per satu. Periksa dulu apakah pengaruh satu faktor bergantung pada faktor lainnya, baru buat kesimpulan umumnya.
 
 </Ringkasan>
 

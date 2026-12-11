@@ -31,21 +31,35 @@ estimasi_menit: 45
 
 Kamu perlu terbiasa membaca tabel $t$ di [Uji t satu rataan](../09-uji-hipotesis-satu-sampel/uji-t-satu-rataan) dan logika dua populasi independen di [Uji Z dua rataan (ragam diketahui)](./dua-rataan-ragam-diketahui). Halaman ini menangani kondisi paling sering di UAS: **$\sigma_1$ dan $\sigma_2$ tidak diketahui**.
 
-<Catatan judul="Peta bab">
+<Catatan judul="Kenapa subbab ini sering muncul di ujian">
 
-**Fokus Utama UAS** — pooled vs Welch adalah uji dua populasi yang paling sering keluar karena $\sigma_1,\sigma_2$ hampir tak pernah diketahui. Pola data mentah dua kelompok dengan keputusan perbatasan muncul persis pada UAS MSP 2025 No. 1d.
+Di soal ujian, simpangan baku populasi $\sigma_1$ dan $\sigma_2$ hampir tidak pernah diberikan. Yang kamu punya biasanya hanya data sampel dari dua kelompok. Karena itu, memilih antara jalur gabungan (*pooled*) dan jalur Welch adalah keterampilan yang sangat sering diuji. Pola data mentah dua kelompok dengan keputusan yang tipis juga muncul pada UAS MSP 2025 No. 1d di halaman ini.
 
 </Catatan>
 
 ## Gambaran dan intuisi
 
-Lingkari tiga kata kunci di soal: **dua kelompok terpisah/independen**, **simpangan baku/ragam sampel ($S$ atau $S^2$, bukan $\sigma$)**, dan petunjuk **ragam sama (*pooled*)** atau **berbeda (Welch)**.
+### Dua kelompok berbeda, lalu kita bandingkan rata-ratanya
 
-Contohnya, analis membandingkan $21$ saham **NYSE** ($\bar{X}_1=3{,}27\%$, $S_1=1{,}30\%$) dengan $25$ saham **NASDAQ** ($\bar{X}_2=2{,}53\%$, $S_2=1{,}16\%$). Karena $\sigma_1,\sigma_2$ tak diketahui, penyebut ditaksir dari $S_1,S_2$ sehingga kurvanya distribusi $t$ yang ekornya lebih tebal.
+Bayangkan kamu membandingkan rata-rata nilai dua kelas yang berisi mahasiswa berbeda. Atau kamu membandingkan rata-rata kadar kafein dua merek minuman dari kemasan yang berbeda. Kelompok pertama tidak berisi orang atau benda yang sama dengan kelompok kedua. Desain seperti ini disebut dua sampel saling bebas.
+
+Pertanyaannya selalu sama. Selisih rata-rata yang terlihat di sampel ini cukup besar untuk dipercaya, atau masih bisa muncul hanya karena kebetulan saat mengambil sampel?
+
+Sebelum menghitung, periksa tiga hal dari bunyi soal. Pertama, apakah memang ada **dua kelompok terpisah**? Kedua, apakah yang diketahui adalah **simpangan baku atau ragam sampel** ($S$ atau $S^2$), bukan $\sigma$ populasi? Ketiga, apakah soal menyatakan **ragamnya sama** atau **ragamnya berbeda**? Jawaban untuk hal ketiga inilah yang menentukan jalur hitungmu.
+
+Contohnya, seorang analis membandingkan $21$ saham **NYSE** ($\bar{X}_1=3{,}27\%$, $S_1=1{,}30\%$) dengan $25$ saham **NASDAQ** ($\bar{X}_2=2{,}53\%$, $S_2=1{,}16\%$). Rata-rata sampelnya memang berbeda sebesar $0{,}74$ poin persen. Namun selisih itu belum tentu berarti rata-rata populasinya berbeda. Kita masih harus menimbang selisih tersebut terhadap keragaman datanya.
+
+### Kenapa memakai distribusi t, bukan Z
+
+Pada subbab sebelumnya, $\sigma_1$ dan $\sigma_2$ diketahui, sehingga galat bakunya pasti dan kurvanya memakai distribusi $Z$. Di sini $\sigma_1$ dan $\sigma_2$ tidak diketahui. Galat baku harus ditaksir dari $S_1$ dan $S_2$, dan taksiran itu sendiri ikut berubah dari sampel ke sampel.
+
+Ketidakpastian tambahan ini membuat kurvanya memakai distribusi $t$ yang ekornya lebih tebal. Artinya, batas kritisnya sedikit lebih jauh. Kamu butuh bukti yang sedikit lebih kuat sebelum berani menolak $H_0$.
 
 <BahasaGampang judul="Intuisi 10 detik: gabung atau pisah?">
 
-Kalau $\sigma_1=\sigma_2$, $S_1^2$ dan $S_2^2$ menaksir **satu** ragam yang sama, jadi $S_p^2$ adalah **rataan ragam tertimbang** $(n_1-1)$ dan $(n_2-1)$ — seperti menggabung catatan dua mesin pengemas sejenis agar taksiran goyangannya lebih mantap. Kalau ragamnya tak sama, mencampurnya mengaburkan kenyataan, jadi $S_1^2/n_1$ dan $S_2^2/n_2$ dibiarkan terpisah (**Welch**).
+Kalau ragam kedua populasi dianggap sama, $S_1^2$ dan $S_2^2$ sebenarnya menaksir **satu** ragam yang sama. Keduanya lalu digabung menjadi $S_p^2$, yaitu rata-rata terbobot dengan bobot $(n_1-1)$ dan $(n_2-1)$. Ibaratnya, dua catatan dari dua mesin pengemas sejenis digabung agar taksiran keragamannya lebih mantap.
+
+Kalau ragamnya tidak sama, menggabungkannya justru mengaburkan kenyataan. Kelompok yang datanya menyebar lebar akan terlihat lebih rapi daripada sebenarnya. Karena itu $S_1^2/n_1$ dan $S_2^2/n_2$ dibiarkan terpisah. Jalur inilah yang disebut **Welch**.
 
 </BahasaGampang>
 
@@ -59,6 +73,10 @@ Kalau $\sigma_1=\sigma_2$, $S_1^2$ dan $S_2^2$ menaksir **satu** ragam yang sama
 />
 
 ## Definisi formal
+
+### Simbol yang perlu dibedakan sejak awal
+
+Huruf Yunani seperti $\mu$ dan $\sigma$ menyatakan besaran populasi yang tidak kita ketahui. Huruf Latin seperti $\bar{X}$ dan $S$ menyatakan besaran sampel yang bisa kita hitung. Perhatikan juga beda $S$ dan $S^2$. Simbol $S$ adalah simpangan baku, sedangkan $S^2$ adalah ragam, yaitu kuadratnya.
 
 <KamusSimbol judul="Simbol-simbol kunci pada Uji t dua rataan (ragam tidak diketahui)">
 
@@ -80,28 +98,44 @@ Kalau $\sigma_1=\sigma_2$, $S_1^2$ dan $S_2^2$ menaksir **satu** ragam yang sama
 
 </KamusSimbol>
 
+### Syarat yang sama, perlakuan ragam yang berbeda
+
 <Definisi judul="Asumsi dan dua cabang Uji t dua rataan independen (σ₁, σ₂ tidak diketahui)">
 
-Kedua jalur mensyaratkan sampel **acak, saling bebas**, dari populasi **normal** (uji $t$ cukup tangguh bila sampel memadai dan tidak sangat miring). Bedanya hanya pada ragam (*Chapter 10.pdf* hlm. 12–13 & 19; *Pengujian Hipotesis.pptx* slide 20):
+Kedua jalur mensyaratkan sampel yang **acak** dan **saling bebas**. Populasinya diasumsikan **normal**. Uji $t$ masih cukup tangguh bila ukuran sampel memadai dan datanya tidak sangat miring (*Chapter 10.pdf* hlm. 12–13 & 19, serta *Pengujian Hipotesis.pptx* slide 20).
 
-1. **Pooled ($\sigma_1^2=\sigma_2^2$):** $S_1^2,S_2^2$ digabung menjadi $S_p^2$, $\text{db}=n_1+n_2-2$ tepat.
-2. **Welch ($\sigma_1^2\neq\sigma_2^2$):** ragam tidak digabung; distribusi $t$ didekati dengan $\text{db}_{\text{eff}}$ Welch–Satterthwaite. Dipakai bila kesamaan ragam tak terpenuhi atau ditolak Uji $F$ (Subbab 10.5); Excel: *t-Test: Two-Sample Assuming Unequal Variances*.
+Perbedaan kedua jalur hanya terletak pada cara memperlakukan ragam:
+
+1. **Jalur gabungan atau *pooled* ($\sigma_1^2=\sigma_2^2$).** Ragam sampel $S_1^2$ dan $S_2^2$ digabung menjadi satu taksiran bersama, yaitu $S_p^2$. Derajat bebasnya tepat $\text{db}=n_1+n_2-2$.
+2. **Jalur Welch ($\sigma_1^2\neq\sigma_2^2$).** Ragam kedua kelompok tidak digabung. Masing-masing kelompok menyumbang keragamannya sendiri ke galat baku. Karena gabungan dua sumber keragaman yang tidak sama ini tidak mengikuti distribusi $t$ secara persis, derajat bebasnya didekati dengan $\text{db}_{\text{eff}}$ Welch–Satterthwaite.
+
+Jalur Welch dipakai bila kesamaan ragam tidak dapat diasumsikan. Jalur ini juga dipakai bila Uji $F$ pada Subbab 10.5 menolak kesamaan ragam. Di Excel, pilihan ini bernama *t-Test: Two-Sample Assuming Unequal Variances*.
 
 </Definisi>
 
 <Catatan judul="Jembatan notasi">
 
-$S_p^2$ (buku) = $s_{\text{gab}}^2$ (slide UNPAD); $\text{d.f.}$ = $\text{db}$ = $\nu$. $\text{db}_{\text{eff}}$ desimal (mis. $17{,}10$) **dibulatkan ke bawah** ($17$) untuk tabel $t$ agar konservatif.
+Simbol $S_p^2$ pada buku sama artinya dengan $s_{\text{gab}}^2$ pada slide kuliah. Keduanya berarti ragam gabungan. Simbol $\text{d.f.}$, $\text{db}$, dan $\nu$ juga sama artinya, yaitu derajat bebas.
+
+Nilai $\text{db}_{\text{eff}}$ pada jalur Welch biasanya berupa bilangan desimal, misalnya $17{,}10$. Untuk membaca tabel $t$, nilai itu **dibulatkan ke bawah** menjadi $17$. Pembulatan ke bawah membuat batas kritis sedikit lebih besar, sehingga keputusanmu lebih hati-hati.
 
 </Catatan>
 
 ## Rumus
 
+### Jalur gabungan saat ragam populasi dianggap sama
+
+Pakai jalur ini bila soal menyatakan ragam kedua populasi sama. Jalur ini juga dipakai bila Uji $F$ tidak menolak kesamaan ragam. Karena hanya ada satu ragam bersama yang ditaksir, data dari kedua kelompok boleh digabung untuk menaksirnya.
+
 <Rumus judul="Jalur 1: Uji t ragam gabungan (asumsi σ₁² = σ₂²)" latex={'S_p^2 = \\frac{(n_1 - 1)S_1^2 + (n_2 - 1)S_2^2}{n_1 + n_2 - 2}, \\qquad t_{\\text{hit}} = \\frac{(\\bar{X}_1 - \\bar{X}_2) - (\\mu_1 - \\mu_2)_0}{\\sqrt{S_p^2\\left(\\dfrac{1}{n_1} + \\dfrac{1}{n_2}\\right)}}'}>
 
 $$S_p^2 = \frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{(n_1-1)+(n_2-1)}, \qquad t_{\text{hit}} = \frac{(\bar{X}_1-\bar{X}_2)-(\mu_1-\mu_2)_0}{\sqrt{S_p^2\left(\dfrac{1}{n_1}+\dfrac{1}{n_2}\right)}}, \qquad \text{db}=n_1+n_2-2$$
 
-**Bedah suku:** $S_p^2$ rataan terbobot $S_1^2,S_2^2$ dengan bobot $(n_1-1),(n_2-1)$ — sampel besar berbobot lebih karena taksirannya lebih stabil. Penyebut $\text{SE}_{\text{gab}}=\sqrt{S_p^2(1/n_1+1/n_2)}$ adalah galat baku selisih saat satu ragam dipakai bersama; pembilang selisih sampel dikurangi klaim $H_0$ (biasanya $0$); $\text{db}=n_1+n_2-2$ karena dua rataan sampel ditaksir.
+**Membaca rumus ini pelan-pelan.** Simbol $S_p^2$ adalah rata-rata terbobot dari $S_1^2$ dan $S_2^2$. Bobotnya adalah $(n_1-1)$ dan $(n_2-1)$. Kelompok yang sampelnya lebih besar mendapat bobot lebih besar karena taksiran ragamnya lebih stabil. Jadi $S_p^2$ bukan rata-rata biasa, kecuali bila $n_1=n_2$.
+
+Pembilang statistik uji adalah selisih rata-rata sampel dikurangi selisih yang diklaim $H_0$. Klaim itu biasanya $0$, yang berarti kedua rata-rata populasi dianggap sama. Penyebutnya adalah galat baku selisih, yaitu $\text{SE}_{\text{gab}}=\sqrt{S_p^2(1/n_1+1/n_2)}$. Galat baku ini menggambarkan seberapa besar selisih rata-rata sampel wajar berubah hanya karena kebetulan pengambilan sampel.
+
+Derajat bebasnya adalah $\text{db}=n_1+n_2-2$. Alasannya sederhana. Kelompok pertama menyumbang $n_1-1$ derajat bebas karena satu derajat dipakai untuk menaksir $\bar{X}_1$. Kelompok kedua menyumbang $n_2-1$ derajat bebas karena alasan yang sama untuk $\bar{X}_2$. Jumlah keduanya adalah $(n_1-1)+(n_2-1)=n_1+n_2-2$. Angka $-2$ itu bukan hafalan kosong. Angka itu muncul karena ada dua rata-rata sampel yang ditaksir.
 
 **Selang kepercayaan $(1-\alpha)100\%$ pooled** (*Chapter 10.pdf* hlm. 21):
 
@@ -109,17 +143,27 @@ $$(\bar{X}_1-\bar{X}_2) \pm t_{\alpha/2;\,\text{db}}\sqrt{S_p^2\left(\frac{1}{n_
 
 </Rumus>
 
+### Jalur Welch saat ragam populasi berbeda
+
+Pakai jalur ini bila soal menyatakan keragaman kedua kelompok berbeda. Jalur ini juga dipakai bila Uji $F$ menolak kesamaan ragam. Di sini tidak ada satu ragam bersama, jadi tidak ada yang boleh digabung. Setiap kelompok membawa keragamannya sendiri.
+
 <Rumus judul="Jalur 2: Uji t ragam terpisah / Welch–Satterthwaite (asumsi σ₁² ≠ σ₂²)" latex={'t_{\\text{hit}} = \\frac{(\\bar{X}_1 - \\bar{X}_2) - (\\mu_1 - \\mu_2)_0}{\\sqrt{\\dfrac{S_1^2}{n_1} + \\dfrac{S_2^2}{n_2}}}, \\qquad \\text{db}_{\\text{eff}} = \\frac{\\left(\\dfrac{S_1^2}{n_1} + \\dfrac{S_2^2}{n_2}\\right)^2}{\\dfrac{(S_1^2/n_1)^2}{n_1 - 1} + \\dfrac{(S_2^2/n_2)^2}{n_2 - 1}}'}>
 
 $$t_{\text{hit}} = \frac{(\bar{X}_1-\bar{X}_2)-(\mu_1-\mu_2)_0}{\sqrt{\dfrac{S_1^2}{n_1}+\dfrac{S_2^2}{n_2}}}, \qquad \text{db}_{\text{eff}} = \frac{\left(\dfrac{S_1^2}{n_1}+\dfrac{S_2^2}{n_2}\right)^2}{\dfrac{(S_1^2/n_1)^2}{n_1-1}+\dfrac{(S_2^2/n_2)^2}{n_2-1}}$$
 
-**Bedah suku:** $\text{SE}_{\text{Welch}}=\sqrt{S_1^2/n_1+S_2^2/n_2}$ berbentuk seperti Uji $Z$, hanya $\sigma^2$ diganti $S^2$ tanpa digabung. $\text{db}_{\text{eff}}$ selalu di antara $\min(n_1-1,n_2-1)$ dan $n_1+n_2-2$; penyumbang ragam terbesar menariknya mendekati db sampel itu, lalu bulatkan ke bawah.
+**Membaca rumus ini pelan-pelan.** Galat baku Welch adalah $\text{SE}_{\text{Welch}}=\sqrt{S_1^2/n_1+S_2^2/n_2}$. Bentuknya mirip galat baku pada Uji $Z$. Bedanya, $\sigma^2$ diganti $S^2$ dan kedua ragam sampel tidak digabung.
+
+Lalu kenapa derajat bebasnya tidak lagi $n_1+n_2-2$? Pada jalur gabungan, satu ragam bersama ditaksir dari seluruh data, sehingga seluruh derajat bebas kedua kelompok benar-benar terpakai. Pada jalur Welch, galat baku adalah gabungan dua taksiran ragam yang besarnya bisa sangat berbeda. Gabungan seperti itu tidak persis mengikuti distribusi $t$ dengan derajat bebas penuh.
+
+Rumus Welch–Satterthwaite menghitung derajat bebas efektif, yaitu $\text{db}_{\text{eff}}$. Nilai ini selalu berada di antara $\min(n_1-1,n_2-1)$ dan $n_1+n_2-2$. Kelompok yang menyumbang keragaman paling besar akan menarik $\text{db}_{\text{eff}}$ mendekati derajat bebas kelompok itu. Artinya, informasi efektifnya lebih sedikit daripada yang disiratkan jumlah sampel. Itulah sebabnya $\text{db}_{\text{eff}}$ hampir selalu lebih kecil daripada $n_1+n_2-2$, dan batas kritis Welch biasanya sedikit lebih besar. Terakhir, bulatkan $\text{db}_{\text{eff}}$ ke bawah sebelum membaca tabel $t$.
 
 **Selang kepercayaan $(1-\alpha)100\%$ Welch:**
 
 $$(\bar{X}_1-\bar{X}_2) \pm t_{\alpha/2;\,\text{db}_{\text{eff}}}\sqrt{\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}} \quad\text{memuat}\quad \mu_1-\mu_2$$
 
 </Rumus>
+
+### Aturan menolak hipotesis nol
 
 <KapanDipakai judul="Aturan wilayah kritik untuk ketiga arah hipotesis (PPT slide 20)">
 
@@ -131,7 +175,9 @@ Berlaku untuk $\text{db}=n_1+n_2-2$ (pooled) maupun $\text{db}_{\text{eff}}$ (We
 
 </KapanDipakai>
 
-<TabelGeser judul="Tabel Keputusan Cepat: Pooled vs Welch vs Berpasangan vs Z">
+### Memilih uji yang sesuai dengan desain dan ragamnya
+
+<TabelGeser judul="Memilih uji yang sesuai dengan desain dan ragamnya">
 
 | Kondisi soal | Jalur | Galat baku & db | Jebakan |
 | :--- | :--- | :--- | :--- |
@@ -144,7 +190,9 @@ Berlaku untuk $\text{db}=n_1+n_2-2$ (pooled) maupun $\text{db}_{\text{eff}}$ (We
 
 <Catatan judul="Pooled atau Welch bila soal tidak menyebut ragam?">
 
-Jangan menebak dari $S_1$ yang terlihat lebih besar; periksa dengan Uji $F$ (10.5). Kasus khusus $n_1=n_2$: $t_{\text{hit}}$ pooled dan Welch kebetulan sama, tetapi db-nya berbeda sehingga batas kritis tidak boleh dipertukarkan.
+Jangan menebak hanya karena $S_1$ terlihat lebih besar daripada $S_2$. Perbedaan ragam sampel bisa saja muncul karena kebetulan. Periksalah dengan Uji $F$ pada Subbab 10.5, lalu pilih jalur berdasarkan hasilnya.
+
+Ada satu kasus khusus yang sering membingungkan. Bila $n_1=n_2$, nilai $t_{\text{hit}}$ jalur gabungan dan jalur Welch kebetulan sama. Namun derajat bebasnya tetap berbeda. Karena itu batas kritisnya juga berbeda dan tidak boleh dipertukarkan.
 
 </Catatan>
 
@@ -181,17 +229,21 @@ Sebut **(1) taraf nyata $\alpha$**, **(2) bukti cukup/belum cukup** (bukan "terb
 />
 
 <Contoh judul="NYSE vs. NASDAQ: Uji t ragam gabungan (dua sisi)" tingkat="mudah" id="ex-msp-10-02-001" hasil="2.040" hitungan={true}>
+
 <Langkah judul="1 · Diketahui & asumsi">
 
 *Sumber: Chapter 10.pdf hlm. 16–18.* Dua sampel acak saling bebas: **NYSE (1)** $n_1=21$, $\bar{X}_1=3{,}27$, $S_1=1{,}30$; **NASDAQ (2)** $n_2=25$, $\bar{X}_2=2{,}53$, $S_2=1{,}16$ (*dividend yield*, %). Populasi mendekati normal, $\sigma_1,\sigma_2$ tak diketahui, **ragam dinyatakan sama** → jalur **pooled**. Ditanya: adakah perbedaan rataan pada $\alpha=0{,}05$?
 
 </Langkah>
+
 **Jawab.**
+
 <Langkah judul="2 · Hipotesis parameter & df">
 
 "Apakah berbeda" tanpa arah berarti dua sisi: $H_0:\mu_1-\mu_2=0$ vs $H_1:\mu_1-\mu_2\neq0$. $\text{db}=21+25-2=44$, batas $\pm t_{0{,}025;\,44}=\pm2{,}0154$; tolak $H_0$ bila $\vert t_{\text{hit}}\vert>2{,}0154$.
 
 </Langkah>
+
 <Langkah judul="3 · Hitung bertahap: Sₚ², SE, t">
 
 $$
@@ -203,25 +255,33 @@ t_{\text{hit}} &= \frac{3{,}27-2{,}53}{0{,}362790}=\frac{0{,}74}{0{,}362790}\app
 $$
 
 </Langkah>
+
 <Langkah judul="4 · Tolak/Gagal tolak H0 + interpretasi">
 
-**Tolak $H_0$:** $2{,}040>2{,}0154$, *p-value* $=0{,}0474<0{,}05$. Pada taraf nyata $5\%$, cukup bukti rata-rata *dividend yield* NYSE berbeda dari NASDAQ; SK $95\%$ $0{,}74\pm2{,}0154(0{,}362790)=(0{,}0088;\,1{,}4712)$ tipis tak memuat $0$. Jebakan: $n_1\neq n_2$, jadi $S_p^2$ bukan rata-rata biasa $(1{,}69+1{,}3456)/2$.
+**Tolak $H_0$:** $2{,}040>2{,}0154$, dengan *p-value* $=0{,}0474<0{,}05$. Pada taraf nyata $5\%$, cukup bukti rata-rata *dividend yield* NYSE berbeda dari NASDAQ. Selang kepercayaan $95\%$ sebesar $0{,}74\pm2{,}0154(0{,}362790)=(0{,}0088;\,1{,}4712)$ juga tidak memuat $0$, walaupun ujung bawahnya sangat dekat dengan $0$.
+
+Perhatikan bahwa $n_1\neq n_2$ pada contoh ini. Karena itu $S_p^2$ tidak boleh dihitung sebagai rata-rata biasa $(1{,}69+1{,}3456)/2$. Artinya bagi investor, data mendukung adanya perbedaan *dividend yield* antara kedua bursa, tetapi buktinya tipis sehingga selisih sebenarnya bisa saja sangat kecil.
 
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Contoh Kasus 2 UNPAD: Kafein Kratingdaeng vs. Extra Joss (ekor kanan)" tingkat="sedang" id="ex-msp-10-02-002" hasil="2.9715" hitungan={true}>
+
 <Langkah judul="1 · Diketahui & asumsi">
 
 *Sumber: Pengujian Hipotesis.pptx slide 24.* **Kratingdaeng (1):** $n_1=12$, $\bar{x}_1=44$ mg, **ragam** $s_1^2=16$; **Extra Joss (2):** $n_2=15$, $\bar{x}_2=40$ mg, **ragam** $s_2^2=9$ — sudah $s^2$, jangan dikuadratkan lagi. $F=16/9\approx1{,}7778<F_{0{,}025;\,11,\,14}\approx3{,}0946$, jadi ragam sama wajar → **pooled**. Ditanya pada $\alpha=5\%$: kafein Kratingdaeng **lebih banyak**?
 
 </Langkah>
+
 **Jawab.**
+
 <Langkah judul="2 · Hipotesis parameter & df">
 
 Label 1 = Kratingdaeng membuat klaim "lebih banyak" jadi ekor kanan: $H_0:\mu_1\le\mu_2$ vs $H_1:\mu_1>\mu_2$. $\text{db}=12+15-2=25$, batas $t_{0{,}05;\,25}=1{,}7081$.
 
 </Langkah>
+
 <Langkah judul="3 · Hitung bertahap: s²_gab, SE, t">
 
 $$
@@ -233,25 +293,33 @@ t_{\text{hit}} &= \frac{44-40}{1{,}346105}\approx\boxed{2{,}9715}.
 $$
 
 </Langkah>
+
 <Langkah judul="4 · Tolak/Gagal tolak H0 + interpretasi">
 
-**Tolak $H_0$:** $2{,}9715>1{,}7081$, *p-value* $=0{,}0032<0{,}05$. Pada taraf nyata $5\%$, bukti kuat rata-rata kafein per botol Kratingdaeng lebih tinggi daripada per sachet Extra Joss. Cek Welch: $\text{SE}\approx1{,}3904$, $t\approx2{,}8768$, $\text{db}_{\text{eff}}\approx19{,}95\to19$ (batas $1{,}7291$) — keputusan sama; jebakan utamanya menguadratkan $16,9$ menjadi $256,81$.
+**Tolak $H_0$:** $2{,}9715>1{,}7081$, dengan *p-value* $=0{,}0032<0{,}05$. Pada taraf nyata $5\%$, bukti kuat rata-rata kafein per botol Kratingdaeng lebih tinggi daripada per sachet Extra Joss.
+
+Sebagai pemeriksaan, jalur Welch memberikan $\text{SE}\approx1{,}3904$ dan $t\approx2{,}8768$ dengan $\text{db}_{\text{eff}}\approx19{,}95\to19$ (batas $1{,}7291$). Keputusannya tetap sama. Kesalahan yang paling sering terjadi di soal ini adalah menguadratkan $16$ dan $9$ menjadi $256$ dan $81$, padahal keduanya sudah berupa ragam. Artinya, kalau kamu memilih minuman berdasarkan kadar kafein per kemasan, data memang mendukung Kratingdaeng sebagai yang lebih tinggi, bukan sekadar kebetulan pada sampel ini.
 
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Contoh 3 UNPAD: Kekuatan kertas karton A vs. B (ragam berbeda / Welch)" tingkat="sedang" id="ex-msp-10-02-003" hasil="3.3573" hitungan={true}>
+
 <Langkah judul="1 · Diketahui & asumsi">
 
 *Sumber: Pendugaan parameter.ppt slide 21–22.* Beban maksimum $10$ lembar karton tiap perusahaan, acak dan saling bebas — **A:** $30,35,50,45,60,25,45,45,50,40$; **B:** $50,60,55,40,65,60,65,65,50,55$. Soal menyatakan **keragaman berbeda** ($\sigma_A^2\neq\sigma_B^2$) → **Welch**, jangan hitung $S_p^2$. Ditanya: titik duga $\mu_B-\mu_A$, SE, SK $95\%$, dan $t$ Welch pada $\alpha=0{,}05$.
 
 </Langkah>
+
 **Jawab.**
+
 <Langkah judul="2 · Hipotesis parameter & df">
 
 $H_0:\mu_B-\mu_A=0$ vs $H_1:\mu_B-\mu_A\neq0$ (dua sisi). $\text{db}_{\text{eff}}$ dari rumus Welch dibulatkan **ke bawah**, bukan $n_A+n_B-2=18$.
 
 </Langkah>
+
 <Langkah judul="3 · Hitung bertahap: rataan, ragam, SE, db_eff, t">
 
 $$
@@ -273,14 +341,19 @@ t_{\text{hit}}&=\frac{56{,}5-42{,}5}{4{,}1700}=\frac{14{,}0}{4{,}1700}\approx\bo
 $$
 
 </Langkah>
+
 <Langkah judul="4 · Tolak/Gagal tolak H0 + interpretasi">
 
-**Tolak $H_0$:** $3{,}3573>2{,}1098$ (slide: $2{,}11$), *p-value* $=0{,}0037<0{,}05$, dan SK $95\%$ $(5{,}20;\,22{,}80)$ tak memuat $0$ — cocok dengan slide (`5,2 ; 22,8`). Kita yakin $95\%$ karton B menahan beban lebih kuat $5{,}20$–$22{,}80$ satuan dibanding A. Jebakan: jangan bulatkan $\text{db}_{\text{eff}}$ ke atas; suku Welch memakai $s^2/n$, bukan $s^2$ mentah.
+**Tolak $H_0$:** $3{,}3573>2{,}1098$ (pada slide tertulis $2{,}11$), dengan *p-value* $=0{,}0037<0{,}05$. Selang kepercayaan $95\%$ sebesar $(5{,}20;\,22{,}80)$ juga tidak memuat $0$. Hasil ini cocok dengan slide (`5,2 ; 22,8`).
+
+Kita yakin $95\%$ bahwa karton B menahan beban lebih kuat sebesar $5{,}20$ sampai $22{,}80$ satuan dibanding karton A. Ingat, $\text{db}_{\text{eff}}$ dibulatkan ke bawah, bukan ke atas. Suku Welch juga memakai $s^2/n$, bukan $s^2$ mentah. Artinya, untuk kebutuhan menahan beban, karton B adalah pilihan yang didukung data, dengan keunggulan yang diperkirakan paling kecil sekitar $5$ satuan.
 
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Arsip UAS MSP 2025 Soal 1d: Peningkatan BMI perokok berat vs. bukan perokok" tingkat="ujian" id="ex-msp-10-02-004" hasil="1.7041" hitungan={true}>
+
 <Langkah judul="1 · Diketahui & asumsi">
 
 *Sumber: UAS MSP 2025.xlsx Sheet Soal 1 (Soal 1d).* $10$ wanita **perokok berat (1)** dan $10$ **bukan perokok (2)** diukur BMI-nya Awal dan Akhir ($6$ tahun); $\Delta\text{BMI}=\text{Akhir}-\text{Awal}$ normal di kedua kelompok. Yang dibandingkan adalah $\Delta$ **antar dua kelompok orang berbeda** → uji dua sampel **independen**, bukan berpasangan. Ditanya pada $\alpha=0{,}05$: peningkatan BMI perokok berat **lebih tinggi**?
@@ -289,12 +362,15 @@ $$
 - Bukan perokok — Awal: $26{,}5;33{,}8;27{,}6;24{,}4;25{,}6;32{,}3;31{,}9;27{,}0;31{,}2;36{,}3$; Akhir: $29{,}3;32{,}9;25{,}5;28{,}3;27{,}3;37{,}1;35{,}4;28{,}8;30{,}4;37{,}1$
 
 </Langkah>
+
 **Jawab.**
+
 <Langkah judul="2 · Hipotesis parameter & df">
 
 $H_0:\mu_{\Delta1}\le\mu_{\Delta2}$ vs $H_1:\mu_{\Delta1}>\mu_{\Delta2}$ (ekor kanan). $\Delta_1:5{,}5;3{,}2;5{,}6;0{,}4;0{,}9;1{,}6;5{,}3;7{,}5;2{,}6;1{,}0$ dan $\Delta_2:2{,}8;-0{,}9;-2{,}1;3{,}9;1{,}7;4{,}8;3{,}5;1{,}8;-0{,}8;0{,}8$, sehingga $\bar{d}_1=33{,}6/10=3{,}36$, $s_1^2=54{,}584/9\approx6{,}0649$ ($s_1\approx2{,}4627$), $\bar{d}_2=15{,}5/10=1{,}55$, $s_2^2=46{,}945/9\approx5{,}2161$ ($s_2\approx2{,}2839$). $F=6{,}0649/5{,}2161\approx1{,}1627<F_{0{,}025;\,9,\,9}=4{,}0260$ → ragam sama, **pooled**, $\text{db}=18$, batas $t_{0{,}05;\,18}=1{,}7341$.
 
 </Langkah>
+
 <Langkah judul="3 · Hitung bertahap: Sₚ², SE, t">
 
 $$
@@ -306,41 +382,48 @@ t_{\text{hit}}&=\frac{3{,}36-1{,}55}{1{,}062121}=\frac{1{,}81}{1{,}062121}\appro
 $$
 
 </Langkah>
+
 <Langkah judul="4 · Tolak/Gagal tolak H0 + interpretasi">
 
-**Gagal menolak $H_0$:** $1{,}7041\le1{,}7341$, *p-value* $=0{,}0528>0{,}05$ — keputusan perbatasan. Pada taraf $5\%$, belum cukup bukti peningkatan BMI $6$ tahun perokok berat yang berhenti merokok lebih tinggi daripada bukan perokok. Jebakan: batas $Z_{0{,}05}=1{,}645$ akan membalik keputusan; Welch memberi $t$ sama $1{,}7041$ dengan $\text{db}_{\text{eff}}\approx17{,}90\to17$ (batas $1{,}7396$), tetap gagal menolak $H_0$.
+**Gagal menolak $H_0$:** $1{,}7041\le1{,}7341$, dengan *p-value* $=0{,}0528>0{,}05$. Keputusan ini berada tepat di perbatasan. Pada taraf $5\%$, belum cukup bukti bahwa peningkatan BMI selama $6$ tahun pada perokok berat yang berhenti merokok lebih tinggi daripada bukan perokok.
+
+Hati-hati, memakai batas $Z_{0{,}05}=1{,}645$ akan membalik keputusan ini menjadi tolak $H_0$. Padahal $\sigma$ tidak diketahui, jadi batas yang benar berasal dari tabel $t$. Jalur Welch memberi nilai $t$ yang sama, yaitu $1{,}7041$, dengan $\text{db}_{\text{eff}}\approx17{,}90\to17$ (batas $1{,}7396$). Keputusannya tetap gagal menolak $H_0$. Artinya, selisih yang terlihat pada $20$ wanita ini belum cukup kuat untuk menyatakan kelompok perokok berat mengalami kenaikan BMI yang lebih besar, sehingga kesimpulan seperti itu membutuhkan sampel yang lebih besar.
 
 </Langkah>
+
 </Contoh>
 
 ## Kesalahan umum
 
 <KesalahanUmum>
 
-<TabelGeser judul="Jebakan Klasik Uji t Dua Rataan">
+Enam kesalahan berikut paling sering mengubah keputusan akhir, jadi periksa satu per satu sebelum kamu menyimpulkan.
 
-| Jebakan | Mengapa keliru | Cara aman |
+<TabelGeser judul="Kesalahan yang sering terjadi pada uji t dua rataan">
+
+| Kesalahan | Mengapa keliru | Cara yang benar |
 | :--- | :--- | :--- |
-| Menguadratkan angka yang sudah ragam $S^2$ | SE membengkak, $t_{\text{hit}}$ menyusut ($16,9\to256,81$ di Contoh 2) | $S$ dikuadratkan; $S^2$ langsung dipakai |
-| $S_p^2=(S_1^2+S_2^2)/2$ saat $n_1\neq n_2$ | Bobot sama padahal ketelitian taksiran berbeda | Bobot $(n_1-1),(n_2-1)$; rata-rata biasa hanya bila $n_1=n_2$ |
+| Menguadratkan angka yang sudah ragam $S^2$ | Galat baku membengkak dan $t_{\text{hit}}$ menyusut ($16,9\to256,81$ di Contoh 2) | Kuadratkan hanya $S$. Nilai $S^2$ langsung dipakai |
+| $S_p^2=(S_1^2+S_2^2)/2$ saat $n_1\neq n_2$ | Bobotnya sama padahal ketelitian taksiran berbeda | Pakai bobot $(n_1-1)$ dan $(n_2-1)$. Rata-rata biasa hanya benar bila $n_1=n_2$ |
 | Batas kritis $Z$ padahal $\sigma$ tak diketahui | Ekor $Z$ lebih tipis, $H_0$ terlalu mudah ditolak (UAS 1d terbalik) | Tabel $t$: $\text{db}=n_1+n_2-2$ atau $\text{db}_{\text{eff}}$ |
 | $\text{db}_{\text{eff}}$ dibulatkan ke atas / pakai db pooled di Welch | db terlalu besar → batas kritis terlalu kecil | Bulatkan $\text{db}_{\text{eff}}$ ke bawah |
-| Semua data Awal–Akhir dianggap berpasangan | $\Delta$ antar dua kelompok berbeda adalah independen | Orang sama = berpasangan; dua kelompok = independen |
+| Semua data Awal–Akhir dianggap berpasangan | Nilai $\Delta$ antar dua kelompok berbeda adalah saling bebas | Orang yang sama berarti berpasangan. Dua kelompok berbeda berarti saling bebas |
 | Label Populasi 1/2 ditukar di tengah hitungan | Tanda $t_{\text{hit}}$ dan kesimpulan ekor berbalik | Tetapkan label sejak Diketahui, jaga $\bar{X}_1-\bar{X}_2$ |
 
 </TabelGeser>
 
 </KesalahanUmum>
+
 ## Ringkasan
 
 <Ringkasan>
 
-- **Ide inti:** seperti Uji $Z$, tetapi $\sigma_1,\sigma_2$ ditaksir dari sampel sehingga kurvanya $t$; satu pertanyaan menentukan jalur — ragam sama atau berbeda?
-- **Syarat:** dua sampel acak saling bebas, populasi normal, $\sigma_1,\sigma_2$ tak diketahui (hanya $S_1,S_2$).
+- **Ide inti:** caranya seperti Uji $Z$, tetapi $\sigma_1$ dan $\sigma_2$ ditaksir dari sampel sehingga kurvanya memakai distribusi $t$. Satu pertanyaan menentukan jalur hitungmu. Apakah ragam kedua populasi sama atau berbeda?
+- **Syarat:** dua sampel acak yang saling bebas dari populasi normal. Nilai $\sigma_1$ dan $\sigma_2$ tidak diketahui, yang diketahui hanya $S_1$ dan $S_2$.
 - **Pooled ($\sigma_1^2=\sigma_2^2$):** $S_p^2=\big((n_1-1)S_1^2+(n_2-1)S_2^2\big)/(n_1+n_2-2)$, $\text{SE}=\sqrt{S_p^2(1/n_1+1/n_2)}$, $\text{db}=n_1+n_2-2$.
 - **Welch ($\sigma_1^2\neq\sigma_2^2$):** $\text{SE}=\sqrt{S_1^2/n_1+S_2^2/n_2}$, $\text{db}_{\text{eff}}$ dibulatkan ke bawah.
 - **Selang:** uji dua sisi taraf $\alpha$ menolak $H_0:\mu_1-\mu_2=0$ tepat bila $0$ di luar SK $(1-\alpha)100\%$.
-- **Jebakan:** menguadratkan $S^2$; $S_p^2$ rata-rata biasa saat $n_1\neq n_2$; batas $Z$; $\text{db}_{\text{eff}}$ ke atas.
+- **Yang perlu dicek ulang:** jangan menguadratkan $S^2$. Jangan menghitung $S_p^2$ sebagai rata-rata biasa saat $n_1\neq n_2$. Jangan memakai batas $Z$. Jangan membulatkan $\text{db}_{\text{eff}}$ ke atas.
 
 </Ringkasan>
 
@@ -355,41 +438,55 @@ $$
 <Latihan bab="10-uji-dua-sampel" subbab="dua-rataan-ragam-tidak-diketahui" />
 
 <Contoh judul="Bagian I · Pooled melawan Welch: kapan ragam boleh digabung dan kapan tidak" tingkat="ujian" id="ex-msp-10-02-005" hitungan="false">
+
 <Langkah judul="1 · Diketahui & asumsi">
 
-Pooled mengasumsikan $\sigma_1^2=\sigma_2^2$ dengan $\text{db}=n_1+n_2-2$; Welch membiarkan $S_1^2,S_2^2$ terpisah dengan $\text{db}_{\text{eff}}$. Ditanya: (a) kenapa penggabungan lebih stabil bila asumsi benar, (b) risiko menggabung padahal ragam berbeda jauh, (c) cara memilih jalur di ujian.
+Jalur gabungan mengasumsikan $\sigma_1^2=\sigma_2^2$ dengan $\text{db}=n_1+n_2-2$. Jalur Welch membiarkan $S_1^2$ dan $S_2^2$ terpisah dengan $\text{db}_{\text{eff}}$. Ditanya: (a) kenapa penggabungan lebih stabil bila asumsi benar, (b) risiko menggabung padahal ragam berbeda jauh, (c) cara memilih jalur di ujian.
 
 </Langkah>
+
 **Jawab.**
+
 <Langkah judul="2 · Hipotesis parameter & df">
 
-Tidak ada uji numerik; yang dibandingkan adalah satu ragam bersama $\sigma^2$ (pooled, $n_1+n_2-2$ db informasi) melawan dua ragam terpisah (Welch, $\text{db}_{\text{eff}}$ di antara $\min(n_1-1,n_2-1)$ dan $n_1+n_2-2$).
+Tidak ada uji numerik di bagian ini. Yang dibandingkan adalah satu ragam bersama $\sigma^2$ (pooled, $n_1+n_2-2$ db informasi) melawan dua ragam terpisah (Welch, $\text{db}_{\text{eff}}$ di antara $\min(n_1-1,n_2-1)$ dan $n_1+n_2-2$).
 
 </Langkah>
+
 <Langkah judul="3 · Hitung bertahap: alasan pooled vs Welch">
 
-(a) Bila $\sigma_1^2=\sigma_2^2=\sigma^2$, $S_1^2$ dan $S_2^2$ menaksir satu besaran, jadi $S_p^2$ terbobot memakai seluruh $n_1+n_2-2$ db — lebih stabil, daya uji lebih tinggi. (b) Bila ragam sebenarnya berbeda jauh, $S_p^2$ jadi angka kompromi yang merusak SE dan mengklaim db berlebih; Welch menghindari keduanya dengan $S_1^2/n_1+S_2^2/n_2$ terpisah.
+(a) Bila $\sigma_1^2=\sigma_2^2=\sigma^2$, nilai $S_1^2$ dan $S_2^2$ menaksir satu besaran yang sama. Karena itu $S_p^2$ terbobot memakai seluruh $n_1+n_2-2$ derajat bebas. Taksirannya lebih stabil dan daya ujinya lebih tinggi.
+
+(b) Bila ragam sebenarnya berbeda jauh, $S_p^2$ menjadi angka kompromi yang tidak mewakili kelompok mana pun. Galat bakunya ikut rusak dan derajat bebas yang diklaim terlalu besar. Jalur Welch menghindari kedua masalah itu dengan membiarkan $S_1^2/n_1$ dan $S_2^2/n_2$ terpisah, lalu menyesuaikan derajat bebasnya menjadi $\text{db}_{\text{eff}}$.
 
 </Langkah>
+
 <Langkah judul="4 · Tolak/Gagal tolak H0 + interpretasi">
 
-(c) Baca pernyataan soal dulu ("ragam diasumsikan sama" → pooled; "keragaman berbeda" → Welch); bila diam, cek $F=S_{\text{besar}}^2/S_{\text{kecil}}^2$ (10.5). Di UAS 2025 No. 1d rasio $1{,}1627<4{,}0260$ sehingga pooled sah, dan karena $n_1=n_2$ Welch memberi $t_{\text{hit}}$ identik dengan $\text{db}_{\text{eff}}$ sedikit lebih kecil.
+(c) Baca pernyataan soal terlebih dahulu. Bunyi "ragam diasumsikan sama" berarti jalur gabungan, sedangkan "keragaman berbeda" berarti jalur Welch. Bila soal tidak menyebutkannya, periksa dengan $F=S_{\text{besar}}^2/S_{\text{kecil}}^2$ pada Subbab 10.5.
+
+Pada UAS 2025 No. 1d, rasionya $1{,}1627<4{,}0260$ sehingga jalur gabungan sah dipakai. Karena $n_1=n_2$, jalur Welch memberi $t_{\text{hit}}$ yang identik dengan $\text{db}_{\text{eff}}$ sedikit lebih kecil. Dalam praktiknya, pilihan jalur ini menentukan apakah galat baku dan batas kritismu benar-benar menggambarkan keragaman kedua kelompok yang sedang dibandingkan.
 
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Bagian II · Studi kasus dua kelas: uji t pooled dua sisi dari ringkasan sampel" tingkat="ujian" id="ex-msp-10-02-006" hasil="1.4142">
+
 <Langkah judul="1 · Diketahui & asumsi">
 
 Kelas Reguler (1): $n_1=16$, $\bar{X}_1=74$, $S_1=8$; Kelas Intensif (2): $n_2=16$, $\bar{X}_2=70$, $S_2=8$; sampel acak saling bebas, $\sigma$ tak diketahui, ragam diasumsikan sama (didukung $F=8^2/8^2=1$) → **pooled**, bukan Welch/berpasangan/$Z$. $\alpha=0{,}05$, $t_{0{,}025;\,30}=2{,}0423$. Ditanya: rataan kedua kelas berbeda?
 
 </Langkah>
+
 **Jawab.**
+
 <Langkah judul="2 · Hipotesis parameter & df">
 
-"Apakah berbeda" berarti dua sisi: $H_0:\mu_1-\mu_2=0$ vs $H_1:\mu_1-\mu_2\neq0$, risiko salah klaim berbeda $5\%$. $\text{db}=16+16-2=30$; tolak $H_0$ bila $\vert t_{\text{hit}}\vert>2{,}0423$.
+"Apakah berbeda" berarti dua sisi: $H_0:\mu_1-\mu_2=0$ vs $H_1:\mu_1-\mu_2\neq0$, risiko salah klaim berbeda $5\%$. $\text{db}=16+16-2=30$. Tolak $H_0$ bila $\vert t_{\text{hit}}\vert>2{,}0423$.
 
 </Langkah>
+
 <Langkah judul="3 · Hitung bertahap: Sₚ², SE, t">
 
 $$
@@ -401,9 +498,13 @@ t_{\text{hit}}&=\frac{74-70}{2{,}8284}\approx\boxed{1{,}4142}.
 $$
 
 </Langkah>
+
 <Langkah judul="4 · Tolak/Gagal tolak H0 + interpretasi">
 
-**Gagal menolak $H_0$:** $1{,}4142\le2{,}0423$; *p-value* dua sisi $\approx0{,}1676>0{,}05$ (di tabel, $1{,}4142$ di antara $t_{0{,}10}=1{,}3104$ dan $t_{0{,}05}=1{,}6973$ pada db $30$). Pada taraf $5\%$ belum cukup bukti rataan kedua kelas berbeda — selisih $4$ poin hanya $1{,}41$ SE, dan SK $95\%$ $4\pm2{,}0423(2{,}8284)=[-1{,}7764;\,9{,}7764]$ memuat $0$; lembaga belum layak mengklaim satu format unggul sebelum menambah sampel. Jebakan: kuadratkan $S=8$ menjadi $64$, dan bagi dengan $\text{db}=30$, bukan $n_1+n_2=32$.
+**Gagal menolak $H_0$:** $1{,}4142\le2{,}0423$, dengan *p-value* dua sisi $\approx0{,}1676>0{,}05$. Pada tabel, nilai $1{,}4142$ berada di antara $t_{0{,}10}=1{,}3104$ dan $t_{0{,}05}=1{,}6973$ pada derajat bebas $30$.
+
+Pada taraf $5\%$, belum cukup bukti bahwa rata-rata kedua kelas berbeda. Selisih $4$ poin itu hanya sebesar $1{,}41$ kali galat baku. Selang kepercayaan $95\%$ sebesar $4\pm2{,}0423(2{,}8284)=[-1{,}7764;\,9{,}7764]$ juga memuat $0$. Perhatikan, $S=8$ harus dikuadratkan menjadi $64$ dan pembaginya adalah $\text{db}=30$, bukan $n_1+n_2=32$. Artinya, selisih $4$ poin pada sampel ini belum cukup alasan bagi lembaga untuk mengklaim satu format kelas lebih unggul, sehingga keputusan seperti itu sebaiknya menunggu sampel yang lebih besar.
 
 </Langkah>
+
 </Contoh>

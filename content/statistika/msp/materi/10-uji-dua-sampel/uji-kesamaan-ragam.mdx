@@ -33,17 +33,18 @@ Kamu perlu lancar [Uji t dua rataan (ragam tidak diketahui)](./dua-rataan-ragam-
 
 Kamu juga perlu kerangka 7 langkah dari [Konsep dan prosedur pengujian hipotesis](../09-uji-hipotesis-satu-sampel/konsep-dan-prosedur-pengujian). Urutannya: hipotesis, $\alpha$, statistik uji dan alasannya, daerah kritis, hitungan, keputusan, lalu kesimpulan konteks.
 
-<Catatan judul="Peta bab">
-
-**Tag posisi bab: Fokus Utama UAS** — uji ini menutup Bab 10 sebagai cek awal penentu jalur uji $t$ dua rataan di 10.2 (*pooled* atau Welch).
-
-</Catatan>
 
 ## Gambaran dan intuisi
 
-Di UAS, soal biasanya membandingkan konsistensi dua mesin, kestabilan dua investasi, atau menjadi **cek awal** *pooled* vs. Welch. Lingkari kata **kesamaan ragam / konsistensi / keragaman**, arah **lebih konsisten ($<$)** atau **lebih menyebar ($>$)**, dan perintah **kuadratkan $s$ menjadi $s^2$**.
+Bayangkan kamu membeli dua merek baterai dan rata-rata daya tahannya ternyata sama. Merek yang satu hampir selalu habis di jam yang mirip, sedangkan merek lain kadang awet sekali dan kadang cepat mati. Untuk pemakaian sehari-hari, merek kedua terasa jauh lebih merepotkan walaupun rata-ratanya tidak kalah.
 
-Bayangkan dua lini pengisian sama-sama rata-rata $500$ mL, tetapi hasil Lini A menyebar jauh dan Lini B rapat di sekitar $500$ mL. Rata-ratanya sama, **konsistensinya** berbeda. Keragaman dibandingkan dengan **rasio** $F = s_1^2/s_2^2$: bila ragam populasi sama, rasio berkumpul di sekitar $1$; makin jauh dari $1$, makin kuat bukti keragamannya berbeda.
+Pertanyaan seperti itulah yang dijawab halaman ini. Kita tidak sedang membandingkan rata-rata dua kelompok. Kita membandingkan seberapa konsisten hasil di dalam masing-masing kelompok.
+
+### Rata-ratanya Sama, tetapi Konsistensinya Belum Tentu Sama
+
+Dalam soal, cerita seperti ini biasanya muncul sebagai dua mesin yang dibandingkan konsistensinya atau dua investasi yang dibandingkan kestabilannya. Perhatikan baik-baik arah pertanyaannya. Kata **lebih konsisten** berarti ragamnya lebih kecil, sedangkan **lebih menyebar** berarti ragamnya lebih besar.
+
+Bayangkan dua lini pengisian sama-sama rata-rata $500$ mL, tetapi hasil Lini A menyebar jauh dan Lini B rapat di sekitar $500$ mL. Rata-ratanya sama, **konsistensinya** berbeda. Keragaman dibandingkan dengan **rasio** $F = s_1^2/s_2^2$: bila ragam populasi sama, rasio berkumpul di sekitar $1$. Makin jauh dari $1$, makin kuat bukti keragamannya berbeda.
 
 <BahasaGampang judul="F adalah rasio kelipatan sebaran, dengan angka 1 sebagai titik impas">
 
@@ -53,13 +54,15 @@ Karena $F$ selalu positif dan kurvanya miring ke kanan, uji dua sisi memakai dua
 
 </BahasaGampang>
 
-**Intuisi 10 detik:** $F$ dekat $1$ berarti sebaran mirip, $F$ jauh di atas $1$ berarti sampel 1 jauh lebih menyebar, dan $F$ jauh di bawah $1$ berarti sampel 1 jauh lebih rapat. Yang menentukan "cukup jauh" bukan kesan, melainkan batas tabel $F$ pada pasangan derajat bebasnya.
+Cara membacanya sederhana. $F$ dekat $1$ berarti sebaran mirip, $F$ jauh di atas $1$ berarti sampel 1 jauh lebih menyebar, dan $F$ jauh di bawah $1$ berarti sampel 1 jauh lebih rapat. Yang menentukan "cukup jauh" bukan kesan, melainkan batas tabel $F$ pada pasangan derajat bebasnya.
 
 Satu asumsi bukan formalitas: **normalitas kedua populasi**. Ragam adalah rata-rata kuadrat simpangan, sehingga pencilan dan ekor berat menggelembungkan $s^2$ tidak proporsional. Berbeda dengan uji rataan yang terbantu teorema limit pusat, uji $F$ dua ragam tetap **sensitif terhadap pelanggaran normalitas** bahkan pada sampel cukup besar.
 
 Untuk pertanyaan "apakah ragamnya berbeda" tanpa arah, uji bersifat **dua sisi**: $\alpha/2$ di ekor kiri dan $\alpha/2$ di ekor kanan. Kesetaraan perkalian membuat $F = 2$ (dua kali) setara $F = 0{,}5$ (separuh), bukan berjarak sama dari $1$. Karena itu batasnya $F_L$ dan $F_U$, bukan satu batas $\pm$ seperti uji $Z$ atau $t$.
 
 ## Definisi formal
+
+### Apa Sebenarnya yang Sedang Kita Bandingkan?
 
 <Definisi judul="Ragam populasi, ragam sampel, dan statistik uji F">
 
@@ -79,7 +82,7 @@ Asumsi yang dipakai sumber:
 
 - Kedua sampel diambil **acak dan saling bebas** dari dua populasi berbeda, bukan unit sama yang diukur dua kali.
 - Kedua populasi **berdistribusi normal**. Syarat ini lebih menentukan daripada pada uji rataan, jadi kesimpulan pada data sangat miring atau penuh pencilan harus dibaca hati-hati.
-- Prosedur $F$ klasik adalah jawaban resmi ujian sesuai sumber. Alternatif yang lebih tahan terhadap pelanggaran normalitas, Levene dan Brown–Forsythe, adalah pengayaan praktik, bukan pengganti jawaban UAS.
+- Prosedur $F$ klasik adalah jawaban resmi ujian sesuai sumber. Alternatif yang lebih tahan terhadap pelanggaran normalitas, Levene dan Brown–Forsythe, adalah pengayaan praktik, bukan pengganti jawaban ujian.
 
 </Definisi>
 
@@ -95,11 +98,15 @@ Kedua konvensi memberi keputusan sama bila benar (dicek pada Contoh 2). Yang dil
 
 ## Rumus
 
+### Mengapa Ragam Dibagi, Bukan Dikurangkan?
+
+Ragam selalu bernilai positif, jadi membandingkannya dengan pembagian terasa alami. Hasil bagi sebesar dua berarti kelompok pertama dua kali lebih menyebar. Hasil bagi sebesar setengah berarti kelompok pertama hanya setengah kali menyebar. Angka satu menjadi titik tengah yang adil karena pada titik itu kedua kelompok sama menyebarnya.
+
 <Rumus judul="Statistik uji F dan cara membaca tabel F" latex={'F_{\\text{hit}} = \\frac{s_1^2}{s_2^2}, \\qquad \\text{db}_{\\text{pembilang}} = n_1 - 1, \\qquad \\text{db}_{\\text{penyebut}} = n_2 - 1'}>
 
 $$F_{\text{hit}} = \frac{s_1^2}{s_2^2}, \qquad \text{db}_{\text{pembilang}} = n_1 - 1, \qquad \text{db}_{\text{penyebut}} = n_2 - 1$$
 
-**Bedah suku demi suku** (*Chapter 10.pdf* hlm. 44–45):
+**Arti tiap bagian rumus** (*Chapter 10.pdf* hlm. 44–45):
 
 - **Pembilang $s_1^2$:** ragam sampel populasi 1. Statistik $F$ membandingkan **ragam**, bukan simpangan baku, jadi langkah pertama selalu menguadratkan $s$ menjadi $s^2$ — kecuali soal sudah memberi $s^2$.
 - **Penyebut $s_2^2$:** ragam sampel populasi 2. Rasio bernilai $1$ bila ragam sampel sama, di atas $1$ bila sampel 1 lebih menyebar, dan di bawah $1$ bila sampel 1 lebih rapat.
@@ -112,7 +119,7 @@ $$F_{\text{hit}} = \frac{s_1^2}{s_2^2}, \qquad \text{db}_{\text{pembilang}} = n_
 
 $$F_U = F_{\alpha/2;\, n_1 - 1,\, n_2 - 1}, \qquad F_L = \frac{1}{F_U^{*}}, \qquad F_U^{*} = F_{\alpha/2;\, n_2 - 1,\, n_1 - 1}$$
 
-**Bedah suku demi suku** (*Chapter 10.pdf* hlm. 48):
+**Arti tiap bagian rumus** (*Chapter 10.pdf* hlm. 48):
 
 - **Batas atas $F_U$:** dibaca pada ekor kanan $\alpha/2$ (dua sisi) dengan derajat bebas $(n_1 - 1, n_2 - 1)$, persis mengikuti urutan $F_{\text{hit}} = s_1^2/s_2^2$.
 - **Batas bawah $F_L$:** baca dulu $F_U^{*}$ dengan derajat bebas **ditukar** $(n_2 - 1, n_1 - 1)$, lalu ambil kebalikannya. Penukaran masuk akal karena $1/F$ berderajat bebas tertukar juga berdistribusi $F$: membalik rasio sama dengan menukar peran kedua populasi.
@@ -126,21 +133,21 @@ Nilai tabel di halaman ini dihitung eksak lalu dicocokkan dengan tabel. Bila ber
 
 Tulis hipotesis dalam $\sigma_1^2$ dan $\sigma_2^2$ setelah label populasi ditetapkan:
 
-- **Ekor kiri:** $H_0: \sigma_1^2 \ge \sigma_2^2$ vs. $H_1: \sigma_1^2 < \sigma_2^2$; **tolak $H_0$** bila $F_{\text{hit}} < F_L$ (seluruh $\alpha$ di kiri). Kata kunci: "lebih konsisten", "lebih rapat", "ragamnya lebih kecil" untuk populasi 1.
-- **Ekor kanan:** $H_0: \sigma_1^2 \le \sigma_2^2$ vs. $H_1: \sigma_1^2 > \sigma_2^2$; **tolak $H_0$** bila $F_{\text{hit}} > F_U$ (seluruh $\alpha$ di kanan). Kata kunci: "lebih menyebar", "lebih bervariasi", "ragamnya lebih besar" untuk populasi 1.
-- **Dua sisi:** $H_0: \sigma_1^2 = \sigma_2^2$ vs. $H_1: \sigma_1^2 \neq \sigma_2^2$; **tolak $H_0$** bila $F_{\text{hit}} < F_L$ atau $F_{\text{hit}} > F_U$ (masing-masing $\alpha/2$). Kata kunci: "apakah berbeda/sama" tanpa arah.
+- **Ekor kiri:** $H_0: \sigma_1^2 \ge \sigma_2^2$ vs. $H_1: \sigma_1^2 < \sigma_2^2$. **tolak $H_0$** bila $F_{\text{hit}} < F_L$ (seluruh $\alpha$ di kiri). Kata kunci: "lebih konsisten", "lebih rapat", "ragamnya lebih kecil" untuk populasi 1.
+- **Ekor kanan:** $H_0: \sigma_1^2 \le \sigma_2^2$ vs. $H_1: \sigma_1^2 > \sigma_2^2$. **tolak $H_0$** bila $F_{\text{hit}} > F_U$ (seluruh $\alpha$ di kanan). Kata kunci: "lebih menyebar", "lebih bervariasi", "ragamnya lebih besar" untuk populasi 1.
+- **Dua sisi:** $H_0: \sigma_1^2 = \sigma_2^2$ vs. $H_1: \sigma_1^2 \neq \sigma_2^2$. **tolak $H_0$** bila $F_{\text{hit}} < F_L$ atau $F_{\text{hit}} > F_U$ (masing-masing $\alpha/2$). Kata kunci: "apakah berbeda/sama" tanpa arah.
 
 *P-value*: ekor kanan $P(F > F_{\text{hit}})$, ekor kiri $P(F < F_{\text{hit}})$, dan dua sisi $2 \times \min\{P(F < F_{\text{hit}}), P(F > F_{\text{hit}})\}$ karena kurva $F$ tidak simetris. Tolak $H_0$ bila *p-value* $< \alpha$.
 
 </KapanDipakai>
 
-<TabelGeser judul="Tabel keputusan: konvensi uji F dan implikasi ke jalur uji t (10.2)">
+<TabelGeser judul="Memilih cara hitung dan langkah sesudahnya">
 
 | Situasi | Statistik dan batas | Keputusan / jalur berikutnya |
 | :--- | :--- | :--- |
 | Label tetap, dua sisi | $F_{\text{hit}} = s_1^2/s_2^2$, db $(n_1-1, n_2-1)$, $F_L = 1/F_{\alpha/2;\, n_2-1,\, n_1-1}$ | Tolak $H_0$ bila $F_{\text{hit}} < F_L$ atau $F_{\text{hit}} > F_U$ |
 | Label tetap, satu sisi | Batas tunggal pada ekor $\alpha$ penuh | Wajib untuk arah "lebih konsisten" atau "lebih menyebar" |
-| $S_{\text{besar}}^2$ di pembilang, dua sisi | $F_{\text{hit}} \ge 1$, db mengikuti kelompok berragam besar | Tolak $H_0$ bila $F_{\text{hit}} > F_{\alpha/2}$; tidak perlu $F_L$ |
+| $S_{\text{besar}}^2$ di pembilang, dua sisi | $F_{\text{hit}} \ge 1$, db mengikuti kelompok berragam besar | Tolak $H_0$ bila $F_{\text{hit}} > F_{\alpha/2}$. Tidak perlu $F_L$ |
 | Hasil uji $F$: gagal menolak $H_0$ | $F_L < F_{\text{hit}} < F_U$ | Lanjut uji $t$ *pooled*, db $= n_1 + n_2 - 2$ |
 | Hasil uji $F$: tolak $H_0$ | $F_{\text{hit}}$ di luar batas | Lanjut uji $t$ Welch, db efektif Satterthwaite |
 
@@ -148,7 +155,7 @@ Tulis hipotesis dalam $\sigma_1^2$ dan $\sigma_2^2$ setelah label populasi ditet
 
 <Catatan judul="Catatan praktik: saringan pooled vs Welch, dan alternatif tidak normal">
 
-Di UAS ikuti alur sumber: uji $F$ dulu, lalu *pooled* atau Welch berdasarkan hasilnya. Di praktik sadari harganya: uji $F$ berkuasa rendah pada sampel kecil, sehingga gagal menolak $H_0$ adalah bukti kesamaan yang lemah, dan pemilihan jalur dari hasil saringan membuat taraf nyata gabungan uji $t$ berikutnya tidak lagi persis $\alpha$.
+Untuk jawaban ujian, ikuti alur yang diajarkan: uji $F$ dulu, lalu *pooled* atau Welch berdasarkan hasilnya. Di praktik sadari harganya: uji $F$ berkuasa rendah pada sampel kecil, sehingga gagal menolak $H_0$ adalah bukti kesamaan yang lemah, dan pemilihan jalur dari hasil saringan membuat taraf nyata gabungan uji $t$ berikutnya tidak lagi persis $\alpha$.
 
 Karena itu pedoman modern sering langsung memakai Welch sebagai bawaan. Bila kesamaan ragam sendiri yang diteliti pada data mentah tidak normal, Levene (simpangan mutlak dari rata-rata kelompok) dan Brown–Forsythe (dari median kelompok, paling tahan) jauh lebih tahan daripada uji $F$ klasik.
 
@@ -160,15 +167,15 @@ Karena itu pedoman modern sering langsung memakai Welch sebagai bawaan. Bila kes
 
 Ikuti **7 langkah baku MSP** untuk setiap soal uji kesamaan ragam:
 
-1. **Rumuskan $H_0$ dan $H_1$ dalam $\sigma_1^2$ dan $\sigma_2^2$.** Tetapkan label populasi 1 dan 2 tertulis, lalu terjemahkan kata kunci menjadi arah uji.
+1. **Rumuskan $H_0$ dan $H_1$ dalam $\sigma_1^2$ dan $\sigma_2^2$.** Tetapkan label populasi 1 dan 2 tertulis, lalu terjemahkan arah pertanyaan menjadi arah uji.
 2. **Tetapkan $\alpha$**, bersama $n_1$, $n_2$, dan $s_1$, $s_2$ (atau $s_1^2$, $s_2^2$ bila soal sudah memberi ragam).
 3. **Pilih statistik uji dan alasannya.** Nyatakan uji $F$ dua ragam karena dua sampel independen dan yang diuji kesamaan ragam, dengan db pembilang $n_1 - 1$ dan penyebut $n_2 - 1$.
 4. **Tentukan daerah kritis.** Sketsa kurva $F$ miring kanan, arsir $\alpha$ (satu sisi) atau $\alpha/2$ tiap ekor (dua sisi), baca $F_U$ dari tabel dan $F_L$ sebagai kebalikan ber-db tertukar.
-5. **Hitung dengan substitusi lengkap.** Kuadratkan $s$ menjadi $s^2$ dulu, lalu bagi; satu transformasi per baris dan presisi penuh sampai akhir.
+5. **Hitung dengan substitusi lengkap.** Kuadratkan $s$ menjadi $s^2$ dulu, lalu bagi. Satu transformasi per baris dan presisi penuh sampai akhir.
 6. **Ambil keputusan statistik.** Bandingkan $F_{\text{hit}}$ dengan batasnya, atau *p-value* dengan $\alpha$.
-7. **Simpulkan dalam konteks.** Sebut kedua populasi, arah perbandingan ragam, dan $\alpha$; bila cek awal uji rataan, sebut jalur *pooled*/Welch beserta alasannya.
+7. **Simpulkan dalam konteks.** Sebut kedua populasi, arah perbandingan ragam, dan $\alpha$. Bila cek awal uji rataan, sebut jalur *pooled*/Welch beserta alasannya.
 
-<Tips judul="Template kesimpulan konteks di UAS">
+<Tips judul="Contoh kalimat kesimpulan untuk jawaban ujian">
 
 Sebutkan **$\alpha$**, **arah konsistensi/keragaman**, dan **implikasi prosedural**. Contoh: *"Pada taraf nyata $5\%$, terdapat cukup bukti bahwa ragam mesin baru lebih kecil daripada mesin lama (lebih konsisten), sehingga uji rataan berikutnya memakai jalur Welch."*
 
@@ -187,14 +194,14 @@ Sebutkan **$\alpha$**, **arah konsistensi/keragaman**, dan **implikasi prosedura
 
 **Diketahui.** Lini A (populasi 1): $n_1 = 11$ botol, $s_1 = 2{,}00$ mL, $s_1^2 = 4{,}00$, db pembilang $10$. Lini B (populasi 2): $n_2 = 11$ botol, $s_2 = 1{,}00$ mL, $s_2^2 = 1{,}00$, db penyebut $10$.
 
-**Asumsi.** Botol dua lini adalah unit berbeda, jadi sampel saling bebas dan bukan berpasangan. Soal hanya memberi ringkasan $n$ dan $s$, sehingga normalitas isi tiap lini dinyatakan sebagai asumsi; uji $F$ ragam sensitif terhadap pelanggarannya.
+**Asumsi.** Botol dua lini adalah unit berbeda, jadi sampel saling bebas dan bukan berpasangan. Soal hanya memberi ringkasan $n$ dan $s$, sehingga normalitas isi tiap lini dinyatakan sebagai asumsi. Uji $F$ ragam sensitif terhadap pelanggarannya.
 
 **Ditanya.** Pada $\alpha = 0{,}05$, apakah ragam isi kedua lini berbeda?
 
 </Langkah>
 <Langkah judul="Langkah 2 · Hipotesis parameter dan derajat bebas">
 
-**Ide Cepat.** Lingkari **$s_1 = 2{,}00$ dan $s_2 = 1{,}00$** (wajib dikuadratkan) dan *"apakah ragam berbeda"* (**uji $F$ dua sisi**).
+**Cara memulainya.** Lingkari **$s_1 = 2{,}00$ dan $s_2 = 1{,}00$** (wajib dikuadratkan) dan *"apakah ragam berbeda"* (**uji $F$ dua sisi**).
 
 Hipotesis ditulis dalam parameter populasi, bukan angka sampel:
 
@@ -215,7 +222,7 @@ F_{\text{hit}} &= \frac{s_1^2}{s_2^2} = \frac{4{,}00}{1{,}00} = \boxed{4{,}0000}
 \end{aligned}
 $$
 
-Rasio $4{,}0000$ berarti ragam sampel Lini A empat kali Lini B. Uji dua sisi $\alpha = 0{,}05$ memakai $\alpha/2 = 0{,}025$ tiap ekor; kedua db sama, jadi penukaran untuk $F_L$ tidak mengubah nilai tabel:
+Rasio $4{,}0000$ berarti ragam sampel Lini A empat kali Lini B. Uji dua sisi $\alpha = 0{,}05$ memakai $\alpha/2 = 0{,}025$ tiap ekor. Kedua db sama, jadi penukaran untuk $F_L$ tidak mengubah nilai tabel:
 
 $$F_U = F_{0{,}025;\, 10,\, 10} = 3{,}7168, \qquad F_L = \frac{1}{3{,}7168} \approx 0{,}2690.$$
 
@@ -226,7 +233,10 @@ Aturan keputusan: **tolak $H_0$** jika $F_{\text{hit}} < 0{,}2690$ atau $F_{\tex
 
 **Jawaban akhir.** Karena $F_{\text{hit}} = \mathbf{4{,}0000} > F_U = 3{,}7168$ (*p-value* $\approx 0{,}0392 < 0{,}05$), **tolak $H_0$** pada $\alpha = 0{,}05$. Terdapat cukup bukti ragam isi kedua lini berbeda, Lini A lebih menyebar, sehingga perbandingan rataan berikutnya memakai Welch, bukan *pooled*.
 
-**Cek Cepat / Jebakan.** Membagi langsung $s_1/s_2 = 2{,}00$ tanpa dikuadratkan menghasilkan angka di antara kedua batas dan membalik keputusan. Statistik $F$ selalu membandingkan **ragam ($s^2$)**, bukan simpangan baku ($s$).
+**Hati-hati di bagian ini.** Membagi langsung $s_1/s_2 = 2{,}00$ tanpa dikuadratkan menghasilkan angka di antara kedua batas dan membalik keputusan. Statistik $F$ selalu membandingkan **ragam ($s^2$)**, bukan simpangan baku ($s$).
+
+
+**Makna nyatanya:** isi botol dari Lini A memang jauh lebih tidak menentu daripada Lini B. Kalau kamu mengejar isi yang konsisten, Lini B adalah pilihan yang lebih aman.
 
 </Langkah>
 </Contoh>
@@ -247,7 +257,7 @@ Aturan keputusan: **tolak $H_0$** jika $F_{\text{hit}} < 0{,}2690$ atau $F_{\tex
 </Langkah>
 <Langkah judul="Langkah 2 · Hipotesis parameter dan derajat bebas">
 
-**Ide Cepat.** Lingkari **$n_1 = 21, s_1 = 1{,}30$**, **$n_2 = 25, s_2 = 1{,}16$**, dan **"perbedaan ragam"** (**uji $F$ dua sisi**).
+**Cara memulainya.** Lingkari **$n_1 = 21, s_1 = 1{,}30$**, **$n_2 = 25, s_2 = 1{,}16$**, dan **"perbedaan ragam"** (**uji $F$ dua sisi**).
 
 Buku teks menulis hipotesis sebagai selisih, setara bentuk kesamaan:
 
@@ -268,7 +278,7 @@ F_{\text{hit}} &= \frac{1{,}6900}{1{,}3456} \approx \boxed{1{,}2559}.
 \end{aligned}
 $$
 
-Rasio $1{,}2559$ berarti ragam sampel NYSE kira-kira $1{,}26$ kali NASDAQ. Uji dua sisi memakai $\alpha/2 = 0{,}025$ tiap ekor; batas bawah adalah kebalikan nilai tabel ber-db **ditukar $(24, 20)$**:
+Rasio $1{,}2559$ berarti ragam sampel NYSE kira-kira $1{,}26$ kali NASDAQ. Uji dua sisi memakai $\alpha/2 = 0{,}025$ tiap ekor. Batas bawah adalah kebalikan nilai tabel ber-db **ditukar $(24, 20)$**:
 
 $$
 \begin{aligned}
@@ -287,7 +297,10 @@ Aturan keputusan: **tolak $H_0$** jika $F_{\text{hit}} < 0{,}4154$ atau $F_{\tex
 
 Gagal tolak bukan bukti ragam sama: selang kepercayaan $95\%$ rasio ragam populasi masih lebar, $0{,}54 \lesssim \sigma_1^2/\sigma_2^2 \lesssim 3{,}02$. Data sejalan dengan ragam NYSE separuh maupun tiga kali NASDAQ.
 
-**Cek Cepat / Jebakan.** Konvensi $S_{\text{besar}}^2$ di pembilang memberi rasio sama $1{,}2559$ dan batas atas tetap ekor $\alpha/2 = 0{,}025$, yaitu $2{,}3273$, jadi keputusan sama. Memakai batas ekor $\alpha = 0{,}05$ penuh ($2{,}0267$) adalah jebakan yang menggandakan taraf nyata efektif menjadi $0{,}10$; jangan pula lupa menukar $(20, 24) \to (24, 20)$ untuk $F_L$.
+**Hati-hati di bagian ini.** Konvensi $S_{\text{besar}}^2$ di pembilang memberi rasio sama $1{,}2559$ dan batas atas tetap ekor $\alpha/2 = 0{,}025$, yaitu $2{,}3273$, jadi keputusan sama. Memakai batas ekor $\alpha = 0{,}05$ penuh ($2{,}0267$) adalah jebakan yang menggandakan taraf nyata efektif menjadi $0{,}10$. Jangan pula lupa menukar $(20, 24) \to (24, 20)$ untuk $F_L$.
+
+
+**Makna nyatanya:** data saham ini belum cukup kuat untuk mengatakan kestabilan hasil kedua bursa berbeda. Perbedaan yang terlihat masih bisa muncul hanya karena saham yang kebetulan terpilih.
 
 </Langkah>
 </Contoh>
@@ -306,7 +319,7 @@ Gagal tolak bukan bukti ragam sama: selang kepercayaan $95\%$ rasio ragam popula
 </Langkah>
 <Langkah judul="Langkah 2 · Hipotesis parameter dan derajat bebas">
 
-**Ide Cepat.** "Lebih konsisten" untuk populasi 1 berarti $\sigma_1^2 < \sigma_2^2$: **uji $F$ ekor kiri**, $\alpha = 0{,}05$ penuh di kiri.
+**Cara memulainya.** "Lebih konsisten" untuk populasi 1 berarti $\sigma_1^2 < \sigma_2^2$: **uji $F$ ekor kiri**, $\alpha = 0{,}05$ penuh di kiri.
 
 $$H_0: \sigma_1^2 \ge \sigma_2^2 \qquad \text{vs.} \qquad H_1: \sigma_1^2 < \sigma_2^2.$$
 
@@ -332,7 +345,10 @@ $$
 
 **Jawaban akhir.** Karena $F_{\text{hit}} = \mathbf{0{,}3600} < F_L = 0{,}4708$ (*p-value* $\approx 0{,}0135 < 0{,}05$), **tolak $H_0$** pada $\alpha = 0{,}05$. Terdapat cukup bukti ragam mesin baru lebih kecil, jadi mesin baru terbukti lebih konsisten.
 
-**Cek Cepat / Jebakan.** $F_{\text{hit}} < 1$ bukan salah hitung: label tetap menaruh ragam lebih kecil di pembilang. Jangan membalik menjadi $4{,}00/1{,}44 = 2{,}7778$ sambil mempertahankan hipotesis ekor kiri, dan uji satu sisi memakai $\alpha$ penuh, bukan $\alpha/2$.
+**Hati-hati di bagian ini.** $F_{\text{hit}} < 1$ bukan salah hitung: label tetap menaruh ragam lebih kecil di pembilang. Jangan membalik menjadi $4{,}00/1{,}44 = 2{,}7778$ sambil mempertahankan hipotesis ekor kiri, dan uji satu sisi memakai $\alpha$ penuh, bukan $\alpha/2$.
+
+
+**Makna nyatanya:** mesin baru bukan hanya terlihat lebih rapi pada sampel ini. Bukti statistiknya cukup kuat untuk menyatakan hasil mesin baru memang lebih konsisten daripada mesin lama.
 
 </Langkah>
 </Contoh>
@@ -351,7 +367,7 @@ $$
 </Langkah>
 <Langkah judul="Langkah 2 · Hipotesis parameter dan derajat bebas">
 
-**Ide Cepat.** Pola kombo klasik: Bagian (a) uji $F$ dua sisi db $(19, 19)$ menentukan boleh tidaknya ragam dianggap sama. Bila gagal menolak $H_0$, Bagian (b) lanjut uji $t$ *pooled* db $= 20 + 20 - 2 = 38$.
+**Cara memulainya.** Pola kombo klasik: Bagian (a) uji $F$ dua sisi db $(19, 19)$ menentukan boleh tidaknya ragam dianggap sama. Bila gagal menolak $H_0$, Bagian (b) lanjut uji $t$ *pooled* db $= 20 + 20 - 2 = 38$.
 
 Bagian (a): $H_0: \sigma_1^2 = \sigma_2^2$ vs. $H_1: \sigma_1^2 \neq \sigma_2^2$. Bagian (b): $H_0: \mu_1 - \mu_2 = 0$ vs. $H_1: \mu_1 - \mu_2 \neq 0$, dengan jalur dipilih dari hasil Bagian (a).
 
@@ -384,27 +400,34 @@ Db $t$ adalah $38$, batas dua sisi $\alpha = 0{,}05$ adalah $t_{0{,}025;\, 38} =
 </Langkah>
 <Langkah judul="Langkah 4 · Keputusan dan interpretasi">
 
-**Jawaban akhir.** $F_{\text{hit}} = \mathbf{1{,}4400}$; Bagian (a) **gagal menolak $H_0$** kesamaan ragam, Bagian (b) **tolak $H_0$** kesamaan rataan karena $|t_{\text{hit}}| = 2{,}2904 > 2{,}0244$. Rata-rata skor Metode A terbukti lebih tinggi daripada Metode B pada $\alpha = 0{,}05$.
+**Jawaban akhir.** $F_{\text{hit}} = \mathbf{1{,}4400}$. Bagian (a) **gagal menolak $H_0$** kesamaan ragam, Bagian (b) **tolak $H_0$** kesamaan rataan karena $|t_{\text{hit}}| = 2{,}2904 > 2{,}0244$. Rata-rata skor Metode A terbukti lebih tinggi daripada Metode B pada $\alpha = 0{,}05$.
 
-**Cek Cepat / Jebakan.** Jalur Welch memberi $t_{\text{Welch}} \approx 2{,}2904$, $\text{db}_{\text{eff}} \approx 36{,}80 \to 36$, $t_{0{,}025;\, 36} = 2{,}0281$, tetap menolak $H_0$. Gagal menolak $H_0$ di Bagian (a) bukan bukti $\sigma_1^2$ sama dengan $\sigma_2^2$, dan jangan berhenti di uji $F$ tanpa menjawab pertanyaan rataan.
+**Hati-hati di bagian ini.** Jalur Welch memberi $t_{\text{Welch}} \approx 2{,}2904$, $\text{db}_{\text{eff}} \approx 36{,}80 \to 36$, $t_{0{,}025;\, 36} = 2{,}0281$, tetap menolak $H_0$. Gagal menolak $H_0$ di Bagian (a) bukan bukti $\sigma_1^2$ sama dengan $\sigma_2^2$, dan jangan berhenti di uji $F$ tanpa menjawab pertanyaan rataan.
+
+
+**Makna nyatanya:** sebaran skor kedua metode masih dianggap cukup mirip untuk dibandingkan dengan cara gabungan. Dengan cara itu, peserta Metode A terbukti memperoleh skor rata-rata yang lebih tinggi.
 
 </Langkah>
 </Contoh>
 
 ## Kesalahan umum
 
+### Kesalahan yang Paling Sering Mengubah Kesimpulan
+
+Kesalahan pada uji ini biasanya bukan kesalahan berhitung yang rumit. Kesalahan itu muncul karena simpangan baku lupa dikuadratkan, batas bawah dibaca tanpa menukar derajat bebas, atau taraf nyata dibagi pada tempat yang salah.
+
 <KesalahanUmum>
 
-<TabelGeser judul="Jebakan klasik uji kesamaan ragam">
+<TabelGeser judul="Kesalahan yang paling sering terjadi">
 
-| Jebakan | Mengapa keliru | Cara aman |
+| Kesalahan yang Sering Terjadi | Mengapa Keliru | Cara Menghindarinya |
 | :--- | :--- | :--- |
-| Menghitung $F = s_1/s_2$ | Tabel $F$ untuk rasio ragam; rasio simpangan baku lebih dekat ke $1$ dan keputusan bisa terbalik (Contoh 1) | Kuadratkan dulu: $F_{\text{hit}} = s_1^2/s_2^2$ |
+| Menghitung $F = s_1/s_2$ | Tabel $F$ untuk rasio ragam. Rasio simpangan baku lebih dekat ke $1$ dan keputusan bisa terbalik (Contoh 1) | Kuadratkan dulu: $F_{\text{hit}} = s_1^2/s_2^2$ |
 | Menguadratkan angka yang sudah ragam | Soal memberi $s_1^2, s_2^2$ akan menghasilkan rasio jauh terlalu besar | Cek label soal: $s$ dikuadratkan, $s^2$ langsung dibagi |
-| Menghitung $F_L = 1/F_U$ / membalik $F$ tanpa menukar db dan batas | Membalik rasio menukar peran populasi, jadi nilai terbalik hidup pada distribusi $F$ ber-db tertukar | $F_L = 1/F_{\alpha/2;\, n_2-1,\, n_1-1}$; pilih satu konvensi sampai kesimpulan |
+| Menghitung $F_L = 1/F_U$ / membalik $F$ tanpa menukar db dan batas | Membalik rasio menukar peran populasi, jadi nilai terbalik hidup pada distribusi $F$ ber-db tertukar | $F_L = 1/F_{\alpha/2;\, n_2-1,\, n_1-1}$. Pilih satu konvensi sampai kesimpulan |
 | Memakai $\alpha$ penuh tiap ekor dua sisi | Taraf nyata efektif menjadi $2\alpha$, termasuk konvensi $S_{\text{besar}}^2$ di atas | Dua sisi $\alpha/2$ per ekor; $\alpha$ penuh hanya satu sisi |
-| Membaca gagal tolak $H_0$ sebagai ragam terbukti sama | Uji $F$ berkuasa rendah; data masih sejalan dengan rasio jauh dari $1$ (Contoh 2) | Tulis "belum cukup bukti berbeda"; *pooled* adalah keputusan praktis |
-| Memakai uji $F$ pada data berpasangan / sangat tidak normal | Rumus mensyaratkan sampel independen dari populasi normal | Cek desain dan bentuk data; praktik: Levene/Brown–Forsythe |
+| Membaca gagal tolak $H_0$ sebagai ragam terbukti sama | Uji $F$ berkuasa rendah. Data masih sejalan dengan rasio jauh dari $1$ (Contoh 2) | Tulis "belum cukup bukti berbeda"; *pooled* adalah keputusan praktis |
+| Memakai uji $F$ pada data berpasangan / sangat tidak normal | Rumus mensyaratkan sampel independen dari populasi normal | Cek desain dan bentuk data. Praktik: Levene/Brown–Forsythe |
 
 </TabelGeser>
 
@@ -414,12 +437,12 @@ Db $t$ adalah $38$, batas dua sisi $\alpha = 0{,}05$ adalah $t_{0{,}025;\, 38} =
 <Ringkasan>
 
 - **Ide inti:** keragaman dibandingkan secara perkalian lewat rasio ragam sampel, titik netral $1$. Rasio terlalu jauh dari $1$ ke arah mana pun adalah bukti ragam populasi berbeda.
-- **Syarat:** dua sampel acak **independen** dari populasi berbeda yang berdistribusi normal; uji $F$ ragam peka terhadap pelanggaran normalitas. Label populasi 1 dan 2 tidak ditukar di tengah jalan.
+- **Syarat:** dua sampel acak **independen** dari populasi berbeda yang berdistribusi normal. Uji $F$ ragam peka terhadap pelanggaran normalitas. Label populasi 1 dan 2 tidak ditukar di tengah jalan.
 - **Statistik:** $F_{\text{hit}} = s_1^2/s_2^2$, db pembilang $n_1 - 1$ (kolom tabel) dan penyebut $n_2 - 1$ (baris tabel).
-- **Nilai kritis:** $F_U$ dibaca langsung; $F_L = 1/F_U^{*}$ dengan db **ditukar**. Tolak $H_0$ bila $F_{\text{hit}} < F_L$, $F_{\text{hit}} > F_U$, atau salah satunya pada uji dua sisi $\alpha/2$ per ekor.
+- **Nilai kritis:** $F_U$ dibaca langsung. $F_L = 1/F_U^{*}$ dengan db **ditukar**. Tolak $H_0$ bila $F_{\text{hit}} < F_L$, $F_{\text{hit}} > F_U$, atau salah satunya pada uji dua sisi $\alpha/2$ per ekor.
 - **Kaitan 10.2:** gagal menolak $H_0$ mengarah ke *pooled* ($s_p^2$, db $n_1 + n_2 - 2$), tolak $H_0$ mengarah ke Welch (db efektif). Gagal menolak bukan bukti ragam sama.
-- **Praktik:** data mentah tidak normal lebih aman diuji Levene/Brown–Forsythe, dan Welch sering jadi bawaan tanpa saringan; di UAS ikuti alur sumber.
-- **Jebakan:** membagi $s_1/s_2$, menghitung $F_L$ tanpa menukar db, dan memakai $\alpha$ penuh tiap ekor dua sisi.
+- **Praktik:** data mentah tidak normal lebih aman diuji Levene/Brown–Forsythe, dan Welch sering jadi bawaan tanpa saringan. Di ujian ikuti alur yang diajarkan.
+- **Kesalahan yang perlu dihindari:** membagi $s_1/s_2$, menghitung $F_L$ tanpa menukar db, dan memakai $\alpha$ penuh tiap ekor dua sisi.
 
 </Ringkasan>
 
@@ -439,7 +462,7 @@ Db $t$ adalah $38$, batas dua sisi $\alpha = 0{,}05$ adalah $t_{0{,}025;\, 38} =
 </Langkah>
 <Langkah judul="Ide/Strategi Pengerjaan">
 
-**Ide Cepat.** Bagian (a) dari sifat $F$ yang hanya hidup di $(0, \infty)$ dan menceng kanan. Bagian (b) dari sifat kebalikan: $1/F$ berdistribusi $F$ dengan db **ditukar** $(\text{db}_2, \text{db}_1)$.
+**Cara memulainya.** Bagian (a) dari sifat $F$ yang hanya hidup di $(0, \infty)$ dan menceng kanan. Bagian (b) dari sifat kebalikan: $1/F$ berdistribusi $F$ dengan db **ditukar** $(\text{db}_2, \text{db}_1)$.
 
 </Langkah>
 <Langkah judul="Jawab · Rasio positif yang menceng kanan tidak punya cermin di titik 1">
@@ -448,7 +471,10 @@ Db $t$ adalah $38$, batas dua sisi $\alpha = 0{,}05$ adalah $t_{0{,}025;\, 38} =
 
 **Langkah 2 — Bagian (b).** Tabel $F$ baku hanya mencetak ekor kanan. Karena $F \sim F_{\text{db}_1, \text{db}_2}$ mengakibatkan $1/F \sim F_{\text{db}_2, \text{db}_1}$, kejadian $F < F_L$ setara $1/F > 1/F_L$, yang memberi $F_L = 1/F_U^{*}$ ber-db tertukar.
 
-**Cek Cepat / Jebakan.** Mengambil $1/F_U$ tanpa menukar db memberi batas bawah keliru saat $n_1 \neq n_2$.
+**Hati-hati di bagian ini.** Mengambil $1/F_U$ tanpa menukar db memberi batas bawah keliru saat $n_1 \neq n_2$.
+
+
+**Makna nyatanya:** batas bawah dan batas atas uji ini memang tidak berjarak sama dari angka satu. Hal itu wajar karena yang dibandingkan adalah kelipatan keragaman, bukan selisih biasa.
 
 </Langkah>
 </Contoh>
@@ -465,11 +491,11 @@ Db $t$ adalah $38$, batas dua sisi $\alpha = 0{,}05$ adalah $t_{0{,}025;\, 38} =
 </Langkah>
 <Langkah judul="Langkah 2 · Hipotesis parameter dan derajat bebas">
 
-**Ide Cepat.** Lingkari **$s_1^2 = 4{,}0$ dan $s_2^2 = 1{,}0$** (sudah ragam, jangan dikuadratkan) dan kata **"berbeda"** (**uji $F$ dua sisi**, db $(12, 10)$).
+**Cara memulainya.** Lingkari **$s_1^2 = 4{,}0$ dan $s_2^2 = 1{,}0$** (sudah ragam, jangan dikuadratkan) dan kata **"berbeda"** (**uji $F$ dua sisi**, db $(12, 10)$).
 
 $$H_0: \sigma_1^2 = \sigma_2^2 \qquad \text{melawan} \qquad H_1: \sigma_1^2 \neq \sigma_2^2.$$
 
-Taraf $\alpha = 0{,}05$ terbagi $\alpha/2 = 0{,}025$ tiap ekor. Batas atas $F_U = F_{0{,}025;\, 12,\, 10} = 3{,}6209$ dan batas bawah $F_L = 1/F_{0{,}025;\, 10,\, 12} = 1/3{,}3736 \approx 0{,}2964$; **tolak $H_0$** bila $F_{\text{hit}} < 0{,}2964$ atau $F_{\text{hit}} > 3{,}6209$.
+Taraf $\alpha = 0{,}05$ terbagi $\alpha/2 = 0{,}025$ tiap ekor. Batas atas $F_U = F_{0{,}025;\, 12,\, 10} = 3{,}6209$ dan batas bawah $F_L = 1/F_{0{,}025;\, 10,\, 12} = 1/3{,}3736 \approx 0{,}2964$. **tolak $H_0$** bila $F_{\text{hit}} < 0{,}2964$ atau $F_{\text{hit}} > 3{,}6209$.
 
 </Langkah>
 <Langkah judul="Langkah 3 · Hitung bertahap">
@@ -485,7 +511,10 @@ $$F_{\text{hit}} = \frac{s_1^2}{s_2^2} = \frac{4{,}0}{1{,}0} = \boxed{4{,}0000}.
 
 **Jawaban akhir.** Karena $F_{\text{hit}} = 4{,}0000 > F_U = 3{,}6209$ (*p-value* $\approx 0{,}0357 < 0{,}05$), **tolak $H_0$** pada $\alpha = 0{,}05$. Ragam mesin lama kira-kira empat kali mesin baru, jadi mesin baru lebih konsisten.
 
-Konsekuensinya, perbandingan rataan **tidak** boleh memakai *pooled*; jalur sah adalah Welch–Satterthwaite. **Cek Cepat / Jebakan:** konvensi $S_{\text{besar}}^2$ di atas memberi $F$ sama $4{,}0000 > 3{,}6209$, dan jangan menguadratkan $4{,}0$ dan $1{,}0$ karena keduanya sudah $s^2$.
+Konsekuensinya, perbandingan rataan **tidak** boleh memakai *pooled*. Jalur sah adalah Welch–Satterthwaite. **Hati-hati di bagian ini:** konvensi $S_{\text{besar}}^2$ di atas memberi $F$ sama $4{,}0000 > 3{,}6209$, dan jangan menguadratkan $4{,}0$ dan $1{,}0$ karena keduanya sudah $s^2$.
+
+
+**Makna nyatanya:** berat kemasan dari mesin baru jauh lebih menentu daripada mesin lama. Karena sebarannya berbeda nyata, perbandingan rata-rata berikutnya harus memakai cara yang tidak menganggap kedua sebaran sama.
 
 </Langkah>
 </Contoh>

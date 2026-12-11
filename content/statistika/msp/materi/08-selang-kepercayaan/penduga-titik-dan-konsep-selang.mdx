@@ -20,89 +20,106 @@ estimasi_menit: 45
 <TujuanBelajar>
 
 - Membedakan **penduga titik** dan **penduga selang**, lalu menulis rumus umum: penduga titik $\pm$ (nilai kritis $\times$ galat baku).
-- Menafsirkan tingkat kepercayaan sebagai sifat jangka panjang prosedurnya, bukan peluang parameter berada di satu selang terhitung.
-- Menjelaskan pengaruh tingkat kepercayaan dan $n$ pada lebar selang, termasuk hukum $1/\sqrt{n}$.
+- Menafsirkan tingkat kepercayaan sebagai sifat jangka panjang prosedurnya, bukan peluang parameter berada di satu selang yang sudah dihitung.
+- Menjelaskan pengaruh tingkat kepercayaan dan ukuran sampel pada lebar selang, termasuk pola $1/\sqrt{n}$.
 - Menghitung margin galat dan kedua batas selang, lalu menulis kesimpulan dalam konteks soal.
 
 </TujuanBelajar>
 
-**Peta Bab 8 (Chapter 7 hlm. 38–45).** Bab 7 menunjukkan $\bar{x}$ bergoyang di sekitar $\mu$ dengan galat baku $\sigma/\sqrt{n}$; Bab 8 membalik goyangan itu menjadi rentang nilai $\mu$ yang masih masuk akal. Halaman ini fondasinya sebelum penggaris $Z$ (8.2), $t$ (8.3), dan proporsi $\pi$ (8.4) — **Fokus Utama UAS**, dan fondasi uji hipotesis Bab 9–10.
+Bayangkan kamu bekerja sebagai staf pengecekan mutu di sebuah pabrik elektronik. Dari ribuan komponen yang diproduksi hari itu, kamu mengambil acak 11 unit untuk diukur hambatannya, lalu mendapat rata-rata $2{,}20\text{ ohm}$. Angka ini memang tebakan tunggal terbaikmu untuk rata-rata seluruh produksi pabrik ($\mu$). Masalahnya, jika kamu mengambil 11 unit lain yang berbeda, rata-ratanya hampir pasti sedikit bergeser. Karena itu, melaporkan satu angka saja terlalu berani—kamu perlu memberi rentang batas wajar agar jelas seberapa jauh tebakan itu bisa meleset.
 
 ## Prasyarat
 
-Pelajari [Teorema Limit Pusat](../07-penarikan-sampel/teorema-limit-pusat) terlebih dahulu — tiga bekal dari 7.3 yang arah pakainya dibalik di halaman ini, dari menggambarkan goyangan $\bar{X}$ menjadi membatasi nilai $\mu$ yang masih masuk akal:
+Materi ini memakai kembali [Teorema Limit Pusat](../07-penarikan-sampel/teorema-limit-pusat), tetapi arah pakainya dibalik. Dulu kamu menggambarkan bagaimana rata-rata sampel berubah dari satu sampel ke sampel lain bila rata-rata populasi diketahui. Sekarang rata-rata populasinya justru tidak diketahui, dan perubahan antar-sampel itulah yang dipakai untuk membatasi nilai rata-rata populasi yang masih masuk akal.
 
-- **Pusat dan goyangan:** $\bar{X}$ berpusat di $\mu$ dengan galat baku $\sigma/\sqrt{n}$.
-- **Bentuk sebaran:** normal bila populasi normal, mendekati normal bila $n$ besar.
-- **Luas ekor normal baku:** simetri dan komplemen luas.
+- **Pusat dan sebaran rata-rata sampel:** rata-rata sampel berpusat di $\mu$ dengan galat baku $\sigma/\sqrt{n}$.
+- **Bentuk sebaran:** normal bila populasi normal, dan mendekati normal bila ukuran sampel besar.
+- **Luas ekor kurva normal baku:** simetri kurva dan cara membaca luas komplemennya.
 
 ## Gambaran dan intuisi
 
-### Pilar 1 · Satu angka yang belum jujur
+### Mengapa satu angka saja belum cukup?
 
-Resistansi 11 sirkuit memberi rataan 2,20 ohm — tebakan tunggal tentang rataan lini, tetapi tanpa ukuran seberapa jauh ia bisa meleset. Sampel 11 sirkuit lain hampir pasti memberi rataan sedikit berbeda, jadi yang dibutuhkan adalah rentang nilai $\mu$ yang masih layak dipercaya beserta tingkat keyakinannya; kata kunci UAS: **penduga titik vs selang**, **margin galat**, **tingkat kepercayaan**, **posisi target terhadap selang**. Alat sebelumnya hanya menggambarkan goyangan $\bar{X}$ bila $\mu$ diketahui; di sini goyangan itu dibalik menjadi rentang calon $\mu$.
+Rata-rata 2,20 ohm dari 11 unit tadi adalah tebakan tunggal tentang rata-rata seluruh produksi. Tebakan itu berguna, tetapi ia tidak memberi tahu seberapa jauh tebakan tersebut bisa meleset. Sampel lain yang berisi 11 unit berbeda hampir pasti memberi rata-rata yang sedikit berbeda pula.
 
-### Pilar 2 · Selang = titik ± margin
+Karena itu kita membutuhkan rentang nilai yang masih layak dipercaya, lengkap dengan tingkat keyakinan kita terhadap rentang tersebut. Rentang inilah yang disebut selang kepercayaan, dan materi ini menjelaskan cara membentuk serta menafsirkannya dengan benar.
 
-**Selang kepercayaan** (*confidence interval*) adalah penduga titik ditambah-dikurangi **margin galat** (*margin of error*). Bedah sukunya:
+### Apa isi sebuah selang kepercayaan?
 
-- **Penduga titik** ($\bar{x}$): pusat selang, tebakan tunggal terbaik bagi $\mu$.
-- **Nilai kritis:** seberapa jauh menjangkau pada kurva baku; naik bila tingkat kepercayaan $1-\alpha$ naik (1,645 → 1,96 → 2,58), sehingga selang **melebar**.
-- **Galat baku** ($\sigma/\sqrt{n}$, atau dugaannya $S/\sqrt{n}$): goyangan wajar penduga; membesar bila $\sigma$/$s$ besar, mengecil sebanding $1/\sqrt{n}$, sehingga $n$ lebih besar membuat selang **menyempit**.
+**Selang kepercayaan** (*confidence interval*) dibentuk dari penduga titik yang ditambah dan dikurangi **margin galat** (*margin of error*). Margin galat adalah jarak dari pusat selang ke masing-masing batasnya. Semakin besar margin galat, semakin lebar selangnya.
 
-<BahasaGampang judul="Tiba tepat 12.17 vs rentang 12.15–12.20">
+Tiga bagian pembentuknya mempunyai peran yang berbeda:
 
-Janji "driver tiba tepat 12.17" terdengar pasti padahal gampang meleset; rentang "12.15–12.20" jujur mengakui variasi jalan. Begitu pula penduga titik vs selang: lebar diatur dua tuas — kepercayaan lebih tinggi melebarkan jaring, $n$ lebih besar mempersempitnya tanpa mengorbankan keyakinan.
+- **Penduga titik** ($\bar{x}$) adalah pusat selang sekaligus tebakan tunggal terbaik bagi $\mu$.
+- **Nilai kritis** menentukan seberapa jauh kita menjangkau pada kurva baku. Nilai ini naik bila tingkat kepercayaan naik, dari 1,645 pada 90% menjadi 1,96 pada 95% dan 2,58 pada 99%, sehingga selang menjadi lebih lebar.
+- **Galat baku** ($\sigma/\sqrt{n}$, atau dugaannya $s/\sqrt{n}$) menggambarkan seberapa besar rata-rata sampel wajar berubah antar-sampel. Galat baku membesar bila simpangan baku populasi besar. Sebaliknya, galat baku mengecil mengikuti pola $1/\sqrt{n}$, sehingga sampel yang lebih besar membuat selang lebih sempit.
+
+<BahasaGampang judul="Tiba tepat pukul 12.17 atau tiba antara 12.15 dan 12.20?">
+
+Janji "pengemudi tiba tepat pukul 12.17" terdengar pasti, padahal janji seperti itu mudah meleset karena keadaan jalan berubah-ubah. Rentang "tiba antara 12.15 dan 12.20" lebih masuk akal karena mengakui adanya variasi. Begitu pula penduga titik dibandingkan dengan selang kepercayaan.
+
+Lebar rentang itu diatur oleh dua hal. Kepercayaan yang lebih tinggi membuat rentangnya lebih lebar, sedangkan sampel yang lebih besar membuatnya lebih sempit tanpa mengorbankan keyakinan.
 
 </BahasaGampang>
 
-### Pilar 3 · Asumsi (cek sebelum menghitung)
+### Apa saja yang harus diperiksa sebelum menghitung?
 
-- **Sampel acak dan saling bebas** dari populasi yang sama, agar goyangan antarsampel benar-benar menggambarkan ketidakpastian penduga.
-- **Sebaran penduga (mendekati) normal:** populasi normal, atau $n$ besar (teorema limit pusat); tanpa ini luas ekor kurva baku tidak menggambarkan goyangannya.
-- **Status $\sigma$ jelas:** diketahui → penggaris $Z$ (8.2); diduga dengan $S$ → penggaris $t$ (8.3). Mencampurnya kesalahan prosedur.
-- **Parameter tetap, selang acak:** $\mu$ bilangan tetap; pusat dan batas selang yang bergoyang antarsampel.
+- **Sampel diambil secara acak dan saling bebas** dari populasi yang sama. Syarat ini memastikan perubahan antar-sampel benar-benar menggambarkan ketidakpastian penduga kita.
+- **Sebaran penduga berbentuk normal atau mendekati normal.** Keadaan ini terjadi bila populasinya normal, atau bila ukuran sampelnya besar sehingga teorema limit pusat bekerja. Tanpa syarat ini, luas ekor kurva baku tidak menggambarkan perubahan penduga dengan benar.
+- **Status simpangan baku populasi harus jelas.** Bila $\sigma$ diketahui, kita memakai kurva normal baku dengan nilai kritis $Z$. Bila $\sigma$ diduga dari sampel, kita memakai kurva $t$. Mencampur keduanya adalah kesalahan prosedur.
+- **Parameter bersifat tetap, sedangkan selang bersifat acak.** Nilai $\mu$ adalah bilangan tetap, walaupun tidak kita ketahui. Pusat dan batas selanglah yang berubah dari satu sampel ke sampel berikutnya.
 
-> **Cek 10 detik:** lingkari status $\sigma$, bentuk populasi/$n$, dan tingkat kepercayaan — ketiganya menentukan penggaris, nilai kritis, dan sah tidaknya selang.
+> **Periksa dulu dalam sepuluh detik:** tentukan status $\sigma$, bentuk populasi atau besarnya sampel, dan tingkat kepercayaan yang diminta. Ketiga hal itu menentukan kurva yang dipakai, nilai kritisnya, dan sah atau tidaknya selang yang akan dibentuk.
 
 ## Definisi formal
 
-### Pilar 1 · Penduga titik, penduga selang, notasi
+### Apa beda penduga titik dan penduga selang?
 
 <Definisi judul="Penduga titik, penduga selang, dan rumus umum">
 
-**Penduga titik** (*point estimate*, hlm. 41–43) adalah satu angka penduga parameter: $\bar{x}$ bagi $\mu$, $s$ bagi $\sigma$. Kelemahannya: tidak memuat ukuran ketepatannya sendiri — dua penduga titik yang sama persis dapat berasal dari sampel kecil yang goyangannya besar atau sampel raksasa yang hampir pasti, dan satu angka itu tidak membedakannya.
+**Penduga titik** (*point estimate*) adalah satu angka yang dipakai untuk menduga parameter. Contohnya, $\bar{x}$ menduga $\mu$ dan $s$ menduga $\sigma$. Kelemahan penduga titik adalah ia tidak memuat ukuran ketepatannya sendiri.
 
-**Notasi.** Parameter populasi ($\mu$, $\sigma$, $\pi$) bilangan tetap tak diketahui. Statistik sampel ditulis kapital sebagai peubah acak sebelum sampel diambil ($\bar{X}$, $S$) dan kecil sebagai realisasi teramati ($\bar{x}$, $s$): "$\bar{x} = 2{,}20$ ohm" satu realisasi, "$\bar{X}$ bergoyang di sekitar $\mu$" prosedurnya.
+Dua penduga titik yang sama persis dapat berasal dari keadaan yang sangat berbeda. Angka 2,20 ohm bisa datang dari sampel kecil yang rata-ratanya mudah berubah. Angka yang sama juga bisa datang dari sampel yang sangat besar sehingga rata-ratanya hampir tidak berubah lagi. Satu angka itu saja tidak dapat membedakan kedua keadaan tersebut.
 
-**Penduga selang** (*interval estimate*) memberi rentang nilai yang memperhitungkan variasi antarsampel, pada tingkat kepercayaan tertentu (misalnya 95%); kepercayaan 100% tak tercapai dengan selang berhingga. **Rumus umumnya** (hlm. 43):
+**Notasi yang dipakai.** Parameter populasi seperti $\mu$, $\sigma$, dan $\pi$ adalah bilangan tetap yang tidak diketahui. Statistik sampel ditulis dengan huruf kapital sebagai peubah acak sebelum sampel diambil, misalnya $\bar{X}$ dan $S$. Setelah sampel teramati, statistik yang sama ditulis dengan huruf kecil, misalnya $\bar{x}$ dan $s$.
+
+Jadi, pernyataan "$\bar{x} = 2{,}20$ ohm" membicarakan satu hasil pengamatan. Sebaliknya, pernyataan "$\bar{X}$ berubah di sekitar $\mu$" membicarakan prosedurnya sebelum sampel tertentu diambil. Perbedaan huruf kapital dan huruf kecil ini penting untuk memahami tafsir tingkat kepercayaan nanti.
+
+**Penduga selang** (*interval estimate*) memberikan rentang nilai yang sudah memperhitungkan variasi antar-sampel. Rentang itu disertai tingkat kepercayaan tertentu, misalnya 95%. Kepercayaan 100% tidak dapat dicapai dengan selang yang lebarnya berhingga, karena selalu ada kemungkinan sampel yang sangat tidak biasa.
+
+**Rumus umumnya** adalah:
 
 $$\text{Penduga Titik} \;\pm\; (\text{Nilai Kritis})(\text{Galat Baku}).$$
 
-Suku kedua adalah margin galat (setengah lebar selang); batas bawah/atas adalah penduga titik dikurangi/ditambah margin, lebar selang dua kali margin.
+Bagian kedua, yaitu nilai kritis dikali galat baku, adalah margin galat. Margin galat merupakan setengah dari lebar selang. Batas bawah diperoleh dengan mengurangkan margin dari penduga titik, sedangkan batas atas diperoleh dengan menambahkannya.
 
-Dua penduga bab ini **tak bias** (*unbiased*): $E(\bar{X}) = \mu$ dan $E(S^2) = \sigma^2$. Perhatikan pasangannya $S^2$ bagi $\sigma^2$; $S$ penduga lazim bagi $\sigma$ tetapi tidak persis tak bias karena akar kuadrat adalah fungsi taklinear, sehingga $E(S)$ sedikit di bawah $\sigma$. Ketakbiasan berarti pusat goyangan penduga tepat di parameter, bukan bahwa satu realisasi pasti sama dengan parameter.
+Dua penduga yang dibahas dalam materi ini bersifat **tak bias** (*unbiased*), yaitu $E(\bar{X}) = \mu$ dan $E(S^2) = \sigma^2$. Perhatikan pasangannya dengan saksama. Pasangan tak bias bagi $\sigma^2$ adalah $S^2$, bukan $S$ bagi $\sigma$.
+
+**Catatan tentang simpangan baku sampel.** Memang $S$ adalah penduga yang lazim bagi $\sigma$. Namun, $S$ tidak persis tak bias karena akar kuadrat adalah fungsi taklinear, sehingga $E(S)$ sedikit berada di bawah $\sigma$. Ketakbiasan berarti pusat sebaran penduga tepat berada di parameter. Ketakbiasan tidak berarti satu hasil pengamatan pasti sama dengan parameternya.
 
 </Definisi>
 
 | Simbol | Arti | Contoh |
 | --- | --- | --- |
-| $\mu$, $\sigma$, $\pi$ | Parameter tetap yang diduga | Rataan resistansi lini |
-| $\bar{X}$ / $\bar{x}$ | Rataan sampel: peubah acak / realisasi, penduga titik $\mu$ | $\bar{x} = 2{,}20$ ohm |
-| $S$ / $s$ | Simpangan baku sampel: peubah acak / realisasi | Dipakai 8.3 bila $\sigma$ tak diketahui |
+| $\mu$, $\sigma$, $\pi$ | Parameter tetap yang diduga | Rataan hambatan seluruh produksi |
+| $\bar{X}$ / $\bar{x}$ | Rataan sampel sebagai peubah acak / hasil pengamatan, penduga titik bagi $\mu$ | $\bar{x} = 2{,}20$ ohm |
+| $S$ / $s$ | Simpangan baku sampel sebagai peubah acak / hasil pengamatan | Dipakai bila $\sigma$ tidak diketahui |
 | $n$ | Ukuran sampel | $11$, $44$ |
-| Galat baku | Simpangan baku sebaran penduga titik | $\sigma/\sqrt{n} = 0{,}10553$ ohm |
+| Galat baku | Simpangan baku dari sebaran penduga titik | $\sigma/\sqrt{n} = 0{,}10553$ ohm |
 | $1-\alpha$ / $\alpha/2$ | Tingkat kepercayaan / luas tiap ekor | $0{,}95$ / $0{,}025$ |
-| Nilai kritis / margin | Pengali kurva baku / nilai kritis $\times$ galat baku | $1{,}96$ (95%) / $0{,}2068$ ohm |
+| Nilai kritis / margin | Pengali dari kurva baku / nilai kritis dikali galat baku | $1{,}96$ untuk 95% / $0{,}2068$ ohm |
 
+### Apa arti tingkat kepercayaan 95 persen?
 
-### Pilar 2 · Tingkat kepercayaan dan tafsirnya
+<Definisi judul="Tingkat kepercayaan sebagai sifat jangka panjang prosedur">
 
-<Definisi judul="Tingkat kepercayaan: tafsir frekuensi jangka panjang">
+**Tingkat kepercayaan** $1-\alpha$ menyatakan keyakinan bahwa prosedur pembentukan selang akan memuat parameter yang sebenarnya. Bayangkan prosedur yang sama diulang pada banyak sampel yang berbeda. Dalam jangka panjang, sekitar $(1-\alpha)\times100\%$ dari selang yang terbentuk akan memuat parameter, sedangkan $\alpha\times100\%$ sisanya tidak memuatnya.
 
-**Tingkat kepercayaan** $1-\alpha$ (hlm. 44–45) menyatakan keyakinan bahwa prosedur selang menangkap parameter sebenarnya. Diulang pada banyak sampel, dalam jangka panjang $(1-\alpha)\times100\%$ selang terbentuk memuat parameter dan $\alpha\times100\%$ sisanya tidak (hlm. 49);
+Untuk satu selang yang sudah selesai dihitung, keadaannya berbeda. Parameternya tetap, sehingga selang khusus itu hanya mempunyai dua kemungkinan. Selang tersebut memuat parameter, atau selang tersebut tidak memuatnya.
 
-Untuk satu selang yang sudah terhitung, parameternya tetap: selang itu **memuat atau tidak memuat** parameter. Maka "peluang $\mu$ berada di selang ini 95%" keliru; yang benar "kita 95% yakin $\mu$ berada antara batas bawah dan batas atas", keyakinan melekat pada prosedur. Gambar berikut memperlihatkan bedanya: yang acak adalah selangnya (pusat dan batasnya berpindah antarsampel), sedangkan garis $\mu$ tidak pernah bergerak.
+Karena itu, kalimat "peluang $\mu$ berada di selang ini adalah 95%" adalah kalimat yang keliru. Kalimat yang benar adalah "kita 95% yakin $\mu$ berada antara batas bawah dan batas atas". Keyakinan itu melekat pada keandalan prosedurnya dalam jangka panjang, bukan pada peluang berpindahnya $\mu$.
+
+**Melihatnya pada gambar.** Gambar berikut memperlihatkan perbedaan tersebut. Yang berubah dari satu pengulangan ke pengulangan berikutnya adalah selangnya, karena pusat dan batasnya mengikuti sampel yang diambil. Garis $\mu$ sendiri tidak pernah bergerak.
 
 </Definisi>
 
@@ -111,72 +128,85 @@ Untuk satu selang yang sudah terhitung, parameternya tetap: selang itu **memuat 
   alt="Dua puluh lima selang kepercayaan 95 persen dari sampel berbeda terhadap garis rataan populasi sebenarnya, sebagian besar memuat garis itu dan sebagian kecil meleset"
   width={1680}
   height={736}
-  caption="Simulasi 25 selang 95% dari sampel berbeda pada populasi yang sama (μ = 50). Selang hijau memuat μ, selang merah meleset. Dalam jangka panjang sekitar 95% selang yang dibentuk dengan prosedur ini memuat μ; satu selang khusus memuat atau tidak memuatnya."
+  caption="Simulasi 25 selang 95% dari sampel berbeda pada populasi yang sama (μ = 50). Selang hijau memuat μ, sedangkan selang merah tidak memuatnya. Dalam jangka panjang, sekitar 95% selang yang dibentuk dengan prosedur ini memuat μ, sedangkan satu selang khusus hanya memuat atau tidak memuatnya."
 />
 
 ## Rumus
 
-### Pilar 1 · Anatomi rumus umum
+### Mengapa rumus selang berbentuk penduga titik ditambah dan dikurangi margin?
 
 <Rumus judul="Rumus umum selang kepercayaan" latex={'\\text{Penduga Titik} \\pm (\\text{Nilai Kritis})(\\text{Galat Baku})'}>
 
-- **Penduga titik:** pusat selang; untuk rataan, $\bar{x}$.
-- **Galat baku:** penggaris goyangan penduga, $\sigma/\sqrt{n}$ (atau $S/\sqrt{n}$); $n$ empat kali lipat hanya memangkasnya separuh. Inilah suku yang membayar ketidakpastian sampel: $\sigma$ besar berarti populasi sendiri menyebar lebar, $n$ besar berarti rataan makin stabil karena goyangan pengamatan saling meniadakan sebagian.
-- **Nilai kritis:** berapa penggaris dibentangkan tiap arah; kepercayaan 95% menyisakan $\alpha = 0{,}05$, terbagi $0{,}025$ per ekor, pengalinya $1{,}96$. Karena selang simetris, titik tengahnya selalu penduga titik — cek aritmetika termurah sebelum menulis kesimpulan.
+- **Penduga titik** adalah pusat selang. Untuk rata-rata populasi, penduga titiknya adalah $\bar{x}$. Karena selang dibentuk simetris ke kiri dan ke kanan, titik tengah selang selalu sama dengan penduga titiknya.
+- **Galat baku** menggambarkan seberapa besar penduga titik wajar berubah antar-sampel, yaitu $\sigma/\sqrt{n}$ atau dugaannya $s/\sqrt{n}$. Inilah bagian yang membayar ketidakpastian akibat pengambilan sampel. Bila $\sigma$ besar, pengamatan dalam populasi memang menyebar lebar, sehingga rata-rata sampel pun lebih mudah berubah.
+- **Nilai kritis** menentukan berapa kali galat baku kita bentangkan ke tiap arah. Pada kepercayaan 95%, tersisa $\alpha = 0{,}05$ yang terbagi menjadi $0{,}025$ di tiap ekor, dan pengalinya adalah $1{,}96$. Semakin tinggi kepercayaan yang diminta, semakin kecil $\alpha$, dan semakin besar nilai kritisnya.
 
-Turunan yang sering ditanyakan terpisah:
+Pengaruh ukuran sampel perlu diperhatikan dengan saksama. Galat baku mengecil mengikuti pola $1/\sqrt{n}$, bukan $1/n$. Akibatnya, sampel yang diperbesar empat kali lipat hanya membuat galat baku dan lebar selang menjadi separuhnya.
+
+Alasannya, rata-rata dari banyak pengamatan menjadi lebih stabil karena penyimpangan pengamatan yang satu sebagian meniadakan penyimpangan pengamatan yang lain. Namun, peniadaan itu tidak berlangsung secepat pertambahan jumlah pengamatan. Inilah sebabnya ketepatan tambahan menjadi semakin mahal bila sampel sudah besar.
+
+**Tiga turunan yang sering ditanyakan.** Dari rumus umum itu kita juga memperoleh tiga turunan yang sering ditanyakan secara terpisah:
 
 $$\text{margin} = (\text{nilai kritis})(\text{galat baku}), \quad \text{lebar} = 2\times\text{margin}, \quad \text{batas} = \text{penduga titik} \mp \text{margin}.$$
 
+Pemeriksaan titik tengah adalah pemeriksaan aritmetika termurah sebelum menulis kesimpulan. Bila titik tengah kedua batas tidak sama dengan penduga titik, hampir pasti ada kesalahan hitung. Pemeriksaan lebar yang sama dengan dua kali margin juga membantu menangkap kesalahan yang sama.
 
 </Rumus>
 
-### Pilar 2 · Tabel keputusan cepat
+### Rumus apa yang dipakai pada tiap keadaan soal?
 
-<TabelGeser judul="Tabel Keputusan Cepat: Kondisi, Rumus, df, Catatan Kritis">
+<TabelGeser judul="Memilih rumus sesuai keadaan soal">
 
-| Kondisi Soal / Asumsi | Rumus / Statistik | df | Catatan Kritis |
+| Keadaan soal | Rumus yang dipakai | Derajat bebas | Hal yang perlu diperhatikan |
 | --- | --- | --- | --- |
-| $\sigma$ diketahui; populasi normal atau $n$ besar | $\bar{x} \pm Z_{\alpha/2}\,\sigma/\sqrt{n}$ | — | Sah walau $n$ kecil bila populasi normal (8.2) |
-| $\sigma$ tak diketahui, diduga $s$ | $\bar{x} \pm t_{\alpha/2}\,s/\sqrt{n}$ | $n-1$ | Jangan pakai $Z$ (8.3) |
-| Parameter proporsi $\pi$ | $\hat{p} \pm Z_{\alpha/2}\sqrt{\hat{p}(1-\hat{p})/n}$ | — | Penduga titik $\hat{p}$, bukan $\bar{x}$ (8.4) |
-| Kepercayaan naik 90% → 95% → 99% | Nilai kritis $1{,}645 \to 1{,}96 \to 2{,}58$ | — | Selang melebar: lebih yakin, kurang tajam |
-| $n$ naik $4\times$ | Galat baku $\sigma/\sqrt{n}$ jadi separuh | — | Selang menyempit separuh, kepercayaan sama |
-| Target/klaim vs selang | Posisi target di dalam/di luar selang | — | Di dalam: belum cukup bukti menyangkal; di luar: bukti kuat menyimpang |
+| $\sigma$ diketahui dan populasi normal atau sampel besar | $\bar{x} \pm Z_{\alpha/2}\,\sigma/\sqrt{n}$ | — | Tetap sah walaupun sampel kecil, asalkan populasinya normal |
+| $\sigma$ tidak diketahui dan diduga dengan $s$ | $\bar{x} \pm t_{\alpha/2}\,s/\sqrt{n}$ | $n-1$ | Jangan memakai nilai kritis $Z$ |
+| Parameternya proporsi $\pi$ | $\hat{p} \pm Z_{\alpha/2}\sqrt{\hat{p}(1-\hat{p})/n}$ | — | Penduga titiknya $\hat{p}$, bukan $\bar{x}$ |
+| Kepercayaan naik dari 90% ke 95% lalu 99% | Nilai kritis $1{,}645 \to 1{,}96 \to 2{,}58$ | — | Selang melebar karena keyakinan yang lebih tinggi dibayar dengan ketajaman yang lebih rendah |
+| Ukuran sampel naik empat kali lipat | Galat baku $\sigma/\sqrt{n}$ menjadi separuh | — | Selang menyempit menjadi separuh pada tingkat kepercayaan yang sama |
+| Ada nilai target atau klaim yang dibandingkan | Periksa posisi target terhadap selang | — | Target di dalam selang berarti data belum cukup untuk menyangkalnya, sedangkan target di luar selang adalah bukti kuat bahwa keadaan sebenarnya menyimpang |
 
 </TabelGeser>
 
-**Kapan selang menggantikan satu angka:** penentunya **pertanyaan tentang ketepatan**. Penduga titik cukup untuk tebakan tunggal terbaik; selang wajib bila keputusan bergantung pada seberapa jauh tebakan bisa meleset (target produksi, klaim pemasok, beda dua lini). Selang membawa batas bawah, batas atas, dan tingkat kepercayaan — tanpa itu, 2,20 ohm dari 11 pengamatan tak terbedakan dari 2,20 ohm dari 11.000 pengamatan, padahal bukti keduanya tentang $\mu$ jauh berbeda kekuatannya.
+**Kapan selang menggantikan satu angka?** Penentunya adalah pertanyaan tentang ketepatan. Penduga titik cukup bila yang diminta hanya tebakan tunggal terbaik. Selang menjadi wajib bila keputusan bergantung pada seberapa jauh tebakan itu bisa meleset, misalnya ketika menilai target produksi atau klaim pemasok.
 
-**Nilai kritis umum dan Excel:** pasangan tabel hlm. 48: 80%–$1{,}28$, 90%–$1{,}645$, 95%–$1{,}96$, 98%–$2{,}33$, 99%–$2{,}58$, 99,8%–$3{,}08$, 99,9%–$3{,}27$. Eksaknya $1{,}6449$, $1{,}9600$, $2{,}5758$ untuk tiga lazim; dua terakhir grid tabel kasar (eksak $3{,}0902$ dan $3{,}2905$) — pakai angka tabel bila soal mengacu tabel dosen. Di Excel: `NORM.S.INV(1-alfa/2)`, misalnya `NORM.S.INV(0.975)` $= 1{,}96$.
+Selang membawa tiga keterangan sekaligus, yaitu batas bawah, batas atas, dan tingkat kepercayaan. Tanpa keterangan itu, rata-rata 2,20 ohm dari 11 pengamatan tampak sama kuatnya dengan rata-rata 2,20 ohm dari 11.000 pengamatan. Padahal, kekuatan bukti keduanya tentang $\mu$ sangat berbeda.
+
+**Nilai kritis yang sering dipakai.** Pasangan yang lazim adalah 80% dengan $1{,}28$, 90% dengan $1{,}645$, 95% dengan $1{,}96$, 98% dengan $2{,}33$, dan 99% dengan $2{,}58$. Untuk kepercayaan yang sangat tinggi, pasangan tabel yang lazim adalah 99,8% dengan $3{,}08$ dan 99,9% dengan $3{,}27$. Nilai yang lebih teliti untuk tiga tingkat yang paling sering dipakai adalah $1{,}6449$, $1{,}9600$, dan $2{,}5758$.
+
+Dua nilai terakhir pada daftar di atas berasal dari kisi tabel yang kasar. Nilai telitinya adalah $3{,}0902$ untuk 99,8% dan $3{,}2905$ untuk 99,9%. Bila soal mengacu pada tabel yang diberikan pengajar, pakailah angka dari tabel tersebut.
+
+Di Excel, nilai kritis normal baku dapat diperoleh dengan fungsi `NORM.S.INV(1-alfa/2)`. Sebagai contoh, `NORM.S.INV(0.975)` menghasilkan $1{,}96$. Fungsi ini membaca kurva dari arah sebaliknya, yaitu dari luas ekor menuju nilai kritisnya.
 
 ## Prosedur langkah demi langkah
 
-Tujuh langkah untuk semua selang satu populasi bab ini; yang berganti hanya penduga titik, galat baku, dan penggarisnya. Urutannya disengaja: syarat dan penggaris diputuskan sebelum angka apa pun dikalikan, karena margin yang dihitung rapi dari penggaris yang salah tetap jawaban yang salah.
+Tujuh langkah berikut berlaku untuk semua selang satu populasi dalam materi ini. Yang berganti dari satu soal ke soal lain hanyalah penduga titiknya, galat bakunya, dan kurva yang dipakai untuk nilai kritis. Urutannya disengaja seperti ini karena syarat dan pilihan kurva harus diputuskan sebelum angka apa pun dikalikan.
 
-1. **Identifikasi:** parameter, penduga titik, $n$, tingkat kepercayaan $1-\alpha$.
-2. **Syarat dan penggaris:** populasi normal atau $n$ besar; $Z$ bila $\sigma$ diketahui (8.2), $t$ berdb $n-1$ bila diduga $S$ (8.3), $Z$ untuk proporsi (8.4).
-3. **Alfa tiap ekor:** $\alpha = 1 - \text{kepercayaan}$, lalu $\alpha/2$ per ekor (selang dua sisi).
-4. **Nilai kritis:** baca tabel/Excel; gambar kurva, arsir kedua ekor.
-5. **Galat baku dan margin:** margin $=$ nilai kritis $\times$ galat baku, substitusi lengkap.
-6. **Batas selang:** penduga titik $\mp$ margin; cek titik tengah $=$ penduga titik, lebar $= 2\times$ margin.
-7. **Tafsirkan:** "kita $(1-\alpha)\times100\%$ yakin [parameter konteks] antara [bawah] dan [atas] [satuan]" — sifat prosedur, bukan peluang $\mu$ berpindah.
+Margin yang dihitung dengan rapi dari kurva yang salah tetap merupakan jawaban yang salah. Karena itu, jangan terburu-buru mengalikan angka sebelum dua langkah pertama selesai. Kesalahan memilih kurva tidak dapat diperbaiki oleh ketelitian aritmetika sesudahnya.
+
+1. **Kenali unsur soalnya:** parameter yang diduga, penduga titiknya, ukuran sampel $n$, dan tingkat kepercayaan $1-\alpha$.
+2. **Periksa syarat dan tentukan kurvanya:** populasi normal atau sampel besar, lalu nilai kritis $Z$ bila $\sigma$ diketahui, nilai kritis $t$ berderajat bebas $n-1$ bila $\sigma$ diduga dengan $s$, dan nilai kritis $Z$ untuk proporsi.
+3. **Hitung alfa tiap ekor:** $\alpha = 1 - \text{kepercayaan}$, kemudian bagi dua menjadi $\alpha/2$ untuk tiap ekor karena selangnya dua sisi.
+4. **Tentukan nilai kritis:** baca dari tabel atau Excel, dan gambar kurvanya dengan kedua ekor yang diarsir agar tidak tertukar.
+5. **Hitung galat baku dan margin:** margin sama dengan nilai kritis dikali galat baku, dengan substitusi angka yang ditulis lengkap.
+6. **Hitung kedua batas selang:** penduga titik dikurangi dan ditambah margin, lalu periksa bahwa titik tengahnya sama dengan penduga titik dan lebarnya dua kali margin.
+7. **Tafsirkan dalam konteks soal:** tulis "kita $(1-\alpha)\times100\%$ yakin [parameter dalam konteks soal] berada antara [batas bawah] dan [batas atas] [satuan]". Ingat bahwa keyakinan ini adalah sifat prosedurnya dalam jangka panjang, bukan peluang $\mu$ berpindah tempat.
 
 ## Contoh soal
 
 <Contoh judul="Margin galat sirkuit pada kepercayaan 90 persen" tingkat="mudah" id="ex-msp-08-01-001" hasil="0.1736" hitungan={true}>
 <Langkah judul="Tahap 1 · Diketahui & Cek Asumsi">
 
-*Sumber: Adaptasi data sirkuit hlm. 50–51 pada kepercayaan 90%.* **Diketahui.** Sampel 11 sirkuit dari populasi normal besar: $\bar{x} = 2{,}20$ ohm, $\sigma = 0{,}35$ ohm diketahui dari pengujian terdahulu.
+**Diketahui.** Sampel berisi 11 sirkuit diambil dari populasi normal yang besar. Rata-rata sampelnya $\bar{x} = 2{,}20$ ohm, sedangkan $\sigma = 0{,}35$ ohm diketahui dari pengujian terdahulu.
 
 **Ditanya.** Margin galat selang 90% untuk $\mu$, lalu bentuk selangnya.
 
-**Cek asumsi.** Sampel acak, populasi normal, $\sigma$ diketahui — syarat selang $Z$ terpenuhi; $n = 11$ kecil bukan penghalang.
+**Cek asumsi.** Sampel diambil secara acak, populasinya normal, dan $\sigma$ diketahui, sehingga syarat selang dengan nilai kritis $Z$ terpenuhi. Ukuran sampel $n = 11$ yang kecil bukan penghalang karena kenormalan rata-rata sampel datang dari populasinya.
 
 </Langkah>
 <Langkah judul="Tahap 2 · Model, Rumus, dan Nilai Kritis">
 
-**Langkah 1.** Model $\bar{x} \pm Z_{\alpha/2}(\sigma/\sqrt{n})$ karena $\sigma$ diketahui dan populasi normal (rincian 8.2). Kepercayaan 90%: $\alpha = 0{,}10$, $\alpha/2 = 0{,}05$, $Z_{0{,}05} = 1{,}645$ (eksak $1{,}6449$, tabel hlm. 48).
+**Langkah 1.** Model yang dipakai adalah $\bar{x} \pm Z_{\alpha/2}(\sigma/\sqrt{n})$ karena $\sigma$ diketahui dan populasinya normal. Pada kepercayaan 90%, kita mempunyai $\alpha = 0{,}10$ dan $\alpha/2 = 0{,}05$, sehingga $Z_{0{,}05} = 1{,}645$ dengan nilai yang lebih teliti $1{,}6449$.
 
 </Langkah>
 <Langkah judul="Tahap 3 · Hitung Bertahap">
@@ -193,9 +223,11 @@ $$
 </Langkah>
 <Langkah judul="Tahap 4 · Keputusan & Interpretasi">
 
-**Cek cepat.** Titik tengah $(2{,}0264 + 2{,}3736)/2 = 2{,}20 = \bar{x}$; lebar $0{,}3472 = 2 \times 0{,}1736$. Jebakan: pengali $1{,}28$ (selang 80%) atau lupa membagi $0{,}35$ dengan $\sqrt{11}$ sehingga margin membengkak $\sqrt{11}$ kali lipat.
+**Cek cepat.** Titik tengahnya adalah $(2{,}0264 + 2{,}3736)/2 = 2{,}20$, sama dengan $\bar{x}$, dan lebarnya $0{,}3472 = 2 \times 0{,}1736$. Kesalahan yang sering terjadi adalah memakai pengali $1{,}28$ yang sebenarnya untuk selang 80%. Kesalahan lain adalah lupa membagi $0{,}35$ dengan $\sqrt{11}$, sehingga margin membengkak $\sqrt{11}$ kali lipat.
 
-**Keputusan.** Margin $\mathbf{0{,}1736}$ ohm; selang 90% $(2{,}0264;\ 2{,}3736)$ ohm. Kita 90% yakin rataan resistansi sebenarnya di antara keduanya: diulang berkali-kali, sekitar 90% selang cara ini memuat $\mu$ lini.
+**Keputusan.** Margin galatnya adalah $\mathbf{0{,}1736}$ ohm dan selang 90% adalah $(2{,}0264;\ 2{,}3736)$ ohm. Kita 90% yakin rataan hambatan sebenarnya berada di antara kedua batas itu. Artinya, bila cara yang sama diulang berkali-kali, sekitar 90% selang yang terbentuk akan memuat $\mu$.
+
+Dalam bahasa sehari-hari, rata-rata produksi yang sebenarnya masih wajar berada kira-kira antara 2,03 dan 2,37 ohm. Jadi, angka 2,20 ohm sebaiknya dibaca sebagai pusat rentang yang wajar, bukan sebagai kepastian.
 
 </Langkah>
 </Contoh>
@@ -203,16 +235,16 @@ $$
 <Contoh judul="Sirkuit: lebar selang pada kepercayaan 90, 95, dan 99 persen" tingkat="sedang" id="ex-msp-08-01-002" hasil="0.3472, 0.4137, 0.5436" hitungan={true}>
 <Langkah judul="Tahap 1 · Diketahui & Cek Asumsi">
 
-*Sumber: hlm. 49–51, pengaruh tingkat kepercayaan pada lebar selang sirkuit.* **Diketahui.** Data sama dengan Contoh 1: $n = 11$, $\bar{x} = 2{,}20$ ohm, $\sigma = 0{,}35$ ohm diketahui, populasi normal.
+**Diketahui.** Data yang dipakai sama dengan contoh sebelumnya, yaitu $n = 11$, $\bar{x} = 2{,}20$ ohm, dan $\sigma = 0{,}35$ ohm diketahui dari populasi yang normal.
 
-**Ditanya.** Bandingkan lebar selang 90%, 95%, 99%; mengapa pusatnya tak bergeser?
+**Ditanya.** Bandingkan lebar selang pada kepercayaan 90%, 95%, dan 99%, lalu jelaskan mengapa pusatnya tidak bergeser.
 
-**Cek asumsi.** Sama seperti Contoh 1; yang divariasikan hanya tingkat kepercayaan.
+**Cek asumsi.** Syaratnya sama seperti contoh sebelumnya. Satu-satunya hal yang diubah adalah tingkat kepercayaannya, sehingga pengaruhnya dapat dilihat dengan bersih.
 
 </Langkah>
 <Langkah judul="Tahap 2 · Model, Rumus, dan Nilai Kritis">
 
-**Langkah 1.** Data tetap, jadi $\bar{x} = 2{,}20$ dan galat baku $0{,}35/\sqrt{11} = 0{,}10553$ ohm tetap. Lebar $= 2 \times Z_{\alpha/2} \times$ galat baku, pengalinya $1{,}6449$ (90%), $1{,}9600$ (95%), $2{,}5758$ (99%).
+**Langkah 1.** Karena datanya tetap, pusatnya tetap $\bar{x} = 2{,}20$ ohm dan galat bakunya tetap $0{,}35/\sqrt{11} = 0{,}10553$ ohm. Lebar selang sama dengan $2 \times Z_{\alpha/2} \times$ galat baku. Pengalinya adalah $1{,}6449$ untuk 90%, $1{,}9600$ untuk 95%, dan $2{,}5758$ untuk 99%.
 
 </Langkah>
 <Langkah judul="Tahap 3 · Hitung Bertahap">
@@ -231,14 +263,16 @@ $$
 | 95% | $1{,}9600$ | $0{,}2068$ | $0{,}4137$ | $(1{,}9932;\ 2{,}4068)$ |
 | 99% | $2{,}5758$ | $0{,}2718$ | $0{,}5436$ | $(1{,}9282;\ 2{,}4718)$ |
 
-Lebar dari margin tak terbulatkan; selisih batas terbulatkan dapat berbeda $0{,}0001$ ohm.
+Lebar dihitung dari margin yang belum dibulatkan. Karena itu, selisih kedua batas yang sudah dibulatkan dapat berbeda sebesar $0{,}0001$ ohm.
 
 </Langkah>
 <Langkah judul="Tahap 4 · Keputusan & Interpretasi">
 
-**Cek cepat.** Lebar membesar $0{,}3472 \to 0{,}4137 \to 0{,}5436$ ohm, pusat tetap $2{,}20$. Jebakan: lupa $\times 2$ saat ditanya **lebar**, bukan margin.
+**Cek cepat.** Lebarnya membesar dari $0{,}3472$ menjadi $0{,}4137$ lalu $0{,}5436$ ohm, sedangkan pusatnya tetap $2{,}20$ ohm. Kesalahan yang sering terjadi adalah lupa mengalikan dengan dua ketika yang ditanyakan adalah lebar, bukan margin.
 
-**Keputusan.** Lebar $\mathbf{0{,}3472}$, $\mathbf{0{,}4137}$, $\mathbf{0{,}5436}$ ohm pada 90/95/99%, semua berpusat $2{,}20$ karena penduga titiknya sama. Keyakinan lebih tinggi dibeli dengan ketepatan lebih rendah — pilihan tingkat kepercayaan keputusan bisnis, bukan lomba angka terbesar. Perhatikan pusat ketiga selang identik: menaikkan kepercayaan tidak menambah informasi dari data, ia hanya membentangkan jaring lebih lebar di sekitar pusat yang sama.
+**Keputusan.** Lebar selangnya adalah $\mathbf{0{,}3472}$, $\mathbf{0{,}4137}$, dan $\mathbf{0{,}5436}$ ohm pada kepercayaan 90%, 95%, dan 99%. Ketiganya berpusat di $2{,}20$ ohm karena penduga titiknya sama. Menaikkan kepercayaan tidak menambah informasi dari data, melainkan hanya membentangkan rentangnya lebih lebar di sekitar pusat yang sama.
+
+Dalam bahasa sehari-hari, semakin yakin kita ingin merasa, semakin kabur pula letak rata-rata sebenarnya yang dapat kita sebutkan. Pilihan tingkat kepercayaan adalah keputusan tentang keseimbangan itu, bukan perlombaan mencari angka terbesar.
 
 </Langkah>
 </Contoh>
@@ -246,20 +280,20 @@ Lebar dari margin tak terbulatkan; selisih batas terbulatkan dapat berbeda $0{,}
 <Contoh judul="Empat kali sampel, separuh lebar: hukum akar-n pada sirkuit" tingkat="ujian" id="ex-msp-08-01-003" hasil="0.2068" hitungan={true}>
 <Langkah judul="Tahap 1 · Diketahui & Cek Asumsi">
 
-*Sumber: Adaptasi data sirkuit hlm. 50–51, $n$ diperbesar empat kali lipat.* **Diketahui.** Lini sama, $n = 44$ sirkuit, $\bar{x} = 2{,}20$ ohm, $\sigma = 0{,}35$ ohm diketahui, populasi normal.
+**Diketahui.** Produksi yang sama kini diperiksa dengan sampel yang lebih besar, yaitu $n = 44$ sirkuit. Rata-rata sampelnya $\bar{x} = 2{,}20$ ohm, $\sigma = 0{,}35$ ohm diketahui, dan populasinya normal.
 
-**Ditanya.** Selang 95% sampel besar ini; bandingkan lebarnya dengan $n = 11$ (Contoh 2).
+**Ditanya.** Selang 95% dari sampel yang besar ini, lalu bandingkan lebarnya dengan lebar pada $n = 11$ dari contoh sebelumnya.
 
-**Cek asumsi.** Populasi normal, $\sigma$ diketahui; satu-satunya perubahan $n$ naik $4\times$, murni menguji hukum $1/\sqrt{n}$.
+**Cek asumsi.** Populasinya normal dan $\sigma$ diketahui, sehingga selang dengan nilai kritis $Z$ tetap yang dipakai. Satu-satunya perubahan adalah ukuran sampel yang naik empat kali lipat.
 
 </Langkah>
 <Langkah judul="Tahap 2 · Model, Rumus, dan Nilai Kritis">
 
-**Langkah 1.** Tetap selang $Z$, $Z_{0{,}025} = 1{,}96$: $\sigma$ diketahui dan populasi normal; $t$ hanya bila $\sigma$ diduga $S$ (8.3). Galat baku baru:
+**Langkah 1.** Nilai kritisnya tetap $Z_{0{,}025} = 1{,}96$ karena $\sigma$ diketahui dan populasinya normal. Kurva $t$ hanya dipakai bila $\sigma$ diduga dengan $s$. Galat baku yang baru adalah:
 
 $$\text{galat baku} = \frac{0{,}35}{\sqrt{44}} = \frac{0{,}35}{6{,}6332} = 0{,}05276 \text{ ohm},$$
 
-tepat separuh $0{,}10553$ pada $n = 11$ (sebelum pembulatan), karena $\sqrt{44} = 2\sqrt{11}$.
+yaitu tepat separuh dari $0{,}10553$ ohm pada $n = 11$ sebelum pembulatan, karena $\sqrt{44} = 2\sqrt{11}$.
 
 </Langkah>
 <Langkah judul="Tahap 3 · Hitung Bertahap">
@@ -273,132 +307,141 @@ $$
 \end{aligned}
 $$
 
-**Cek cepat.** Lebar $0{,}2068$ separuh $0{,}4137$ ohm pada $n = 11$, titik tengah tetap $2{,}20$. Jebakan: mengira lebar turun seperempat karena $n$ naik empat kali.
+**Cek cepat.** Lebar $0{,}2068$ ohm adalah separuh dari $0{,}4137$ ohm pada $n = 11$, dan titik tengahnya tetap $2{,}20$ ohm. Kesalahan yang sering terjadi adalah mengira lebarnya turun menjadi seperempat hanya karena ukuran sampel naik empat kali lipat.
 
 </Langkah>
 <Langkah judul="Tahap 4 · Keputusan & Interpretasi">
 
-**Keputusan.** Selang 95% $(2{,}0966;\ 2{,}3034)$ ohm, lebar $\mathbf{0{,}2068}$ ohm. Kita 95% yakin rataan resistansi sebenarnya di antara keduanya; biaya ukur 44 sirkuit hanya layak bila keputusan menuntut ketajaman ini — ketepatan dibeli sampel, harganya naik kuadratik. Separuh lebar berikutnya menuntut $n = 176$, bukan $88$, dan pola inilah yang nanti dibalik menjadi rumus ukuran sampel.
+**Keputusan.** Selang 95% adalah $(2{,}0966;\ 2{,}3034)$ ohm dengan lebar $\mathbf{0{,}2068}$ ohm. Kita 95% yakin rataan hambatan sebenarnya berada di antara kedua batas tersebut. Biaya mengukur 44 sirkuit hanya layak dikeluarkan bila keputusan yang akan diambil memang menuntut ketajaman sebesar ini.
+
+Dalam bahasa sehari-hari, ketepatan dibeli dengan sampel yang lebih besar, tetapi harganya naik dengan cepat. Untuk membuat lebarnya separuh lagi, ukuran sampel harus menjadi $n = 176$, bukan $n = 88$.
 
 </Langkah>
 </Contoh>
 
 ## Kesalahan umum
 
+Lima kesalahan berikut adalah yang paling sering membuat jawaban selang kepercayaan kehilangan nilainya, walaupun hitungannya tampak rapi.
+
 <KesalahanUmum>
 
 <Salah>
 
-**"Peluang $\mu$ di dalam selang ini 95%."** Menulis peluang rataan populasi antara 1,9932 dan 2,4068 ohm adalah 95%.
+**"Peluang $\mu$ berada di dalam selang ini adalah 95%."** Kalimat ini menuliskan peluang bahwa rataan populasi berada antara 1,9932 dan 2,4068 ohm sebesar 95%.
 
 </Salah>
 <Benar>
 
-**Kepercayaan sifat prosedur jangka panjang.** $\mu$ tetap; selang terhitung memuat atau tidak memuatnya (hlm. 45). Tulis "kita 95% yakin $\mu$ antara 1,9932 dan 2,4068 ohm": diulang pada banyak sampel, sekitar 95% selang cara ini memuat $\mu$.
+**Kepercayaan adalah sifat prosedur dalam jangka panjang.** Nilai $\mu$ bersifat tetap, sehingga selang yang sudah dihitung hanya memuat atau tidak memuatnya. Tuliskan "kita 95% yakin $\mu$ berada antara 1,9932 dan 2,4068 ohm", karena sekitar 95% selang yang dibentuk dengan cara yang sama dari sampel berulang akan memuat $\mu$.
 
 </Benar>
 
 <Salah>
 
-**Lupa membagi $\alpha$ dua ekor.** Selang 95% memakai $Z_{0{,}05} = 1{,}645$.
+**Lupa membagi $\alpha$ ke dua ekor.** Selang 95% dikerjakan dengan pengali $Z_{0{,}05} = 1{,}645$.
 
 </Salah>
 <Benar>
 
-**Selang dua sisi membagi $\alpha$ rata:** $\alpha = 0{,}05$ menjadi $0{,}025$ per ekor (hlm. 47), pengalinya $1{,}96$. Nilai $1{,}645$ pengali selang 90% dua sisi. Tulis $\alpha$ dan $\alpha/2$ eksplisit sebelum membaca tabel.
+**Selang dua sisi membagi $\alpha$ sama rata ke kedua ekor.** Pada kepercayaan 95%, nilai $\alpha = 0{,}05$ terbagi menjadi $0{,}025$ di tiap ekor, sehingga pengalinya adalah $1{,}96$. Nilai $1{,}645$ adalah pengali untuk selang 90% dua sisi, jadi tuliskan $\alpha$ dan $\alpha/2$ secara eksplisit sebelum membaca tabel.
 
 </Benar>
 
 <Salah>
 
-**Selang lebih lebar / 99% selalu lebih baik.** Memilih kepercayaan tertinggi agar "pasti benar".
+**Menganggap selang yang lebih lebar selalu lebih baik.** Tingkat kepercayaan tertinggi dipilih agar jawabannya terasa pasti benar.
 
 </Salah>
 <Benar>
 
-**Lebar dan kepercayaan tukar-menukar:** sirkuit 99% lebarnya $0{,}5436$ vs $0{,}4137$ ohm pada 95% — lebih sering menangkap $\mu$, tetapi letaknya lebih kabur (hlm. 49). Persempit tanpa menurunkan kepercayaan lewat $n$ lebih besar ($1/\sqrt{n}$). Selang yang terlalu lebar dapat tak berguna untuk keputusan, sama seperti selang terlalu sempit dapat menyesatkan karena keyakinannya tidak jujur.
+**Lebar selang dan tingkat kepercayaan saling bertukar.** Pada contoh sirkuit, lebar selang 99% adalah $0{,}5436$ ohm, sedangkan lebar selang 95% adalah $0{,}4137$ ohm. Selang 99% memang lebih sering memuat $\mu$, tetapi letak $\mu$ menjadi lebih kabur.
+
+Selang yang terlalu lebar dapat menjadi tidak berguna untuk mengambil keputusan. Sebaliknya, selang yang terlalu sempit dapat menyesatkan karena keyakinannya tidak sebanding dengan bukti dari datanya. Bila selang ingin dipersempit tanpa menurunkan kepercayaan, perbesarlah ukuran sampelnya mengikuti pola $1/\sqrt{n}$.
 
 </Benar>
 
 <Salah>
 
-**Menganggap $\bar{x}$ sama dengan $\mu$ karena selang sempit,** lalu memakai 2,20 sebagai kepastian populasi.
+**Menganggap $\bar{x}$ sama dengan $\mu$ karena selangnya sempit,** lalu memakai 2,20 ohm sebagai kepastian tentang seluruh produksi.
 
 </Salah>
 <Benar>
 
-**$\bar{x}$ tetap penduga bergoyang.** Selang sempit berarti goyangan kecil, bukan nol; sampel berikutnya memberi pusat sedikit berbeda. Pakai seluruh rentang selang, atau $\bar{x}$ beserta galat bakunya.
+**Nilai $\bar{x}$ tetap merupakan penduga yang berubah antar-sampel.** Selang yang sempit hanya berarti perubahannya kecil, bukan berarti perubahannya nol. Sampel berikutnya tetap akan memberi pusat selang yang sedikit berbeda, jadi pakailah seluruh rentang selangnya atau sebutkan $\bar{x}$ beserta galat bakunya.
 
 </Benar>
 
 <Salah>
 
-**Menggandakan $n$ berharap lebar separuh** (11 → 22).
+**Menggandakan ukuran sampel dengan harapan lebar selang menjadi separuh,** misalnya dari 11 menjadi 22 pengamatan.
 
 </Salah>
 <Benar>
 
-**Galat baku sebanding $1/\sqrt{n}$, bukan $1/n$.** $n$ dua kali hanya memangkas faktor $1/\sqrt{2} \approx 0{,}707$; separuh lebar menuntut $n$ **empat kali lipat** (Contoh 3: $0{,}4137 \to 0{,}2068$ ohm).
+**Galat baku sebanding dengan $1/\sqrt{n}$, bukan dengan $1/n$.** Ukuran sampel yang digandakan hanya memangkas galat baku dengan faktor $1/\sqrt{2} \approx 0{,}707$. Agar lebar selang menjadi separuh, ukuran sampel harus diperbesar **empat kali lipat**, seperti terlihat dari perubahan lebar $0{,}4137$ menjadi $0{,}2068$ ohm pada contoh sebelumnya.
 
 </Benar>
 
 </KesalahanUmum>
 
-### Tabel jebakan konsep selang
+### Kesalahan mana yang paling sering muncul saat ujian?
 
-| Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
+| Kesalahan yang Sering Terjadi | Mengapa Keliru | Cara Menghindarinya |
 | --- | --- | --- |
-| "Peluang $\mu$ di selang ini 95%" | $\mu$ tetap; satu selang memuat atau tidak | "Kita 95% yakin", tafsir prosedur jangka panjang |
-| Selang 95% memakai $Z_{0{,}05} = 1{,}645$ | Dua sisi: $\alpha/2 = 0{,}025$ per ekor | Tulis $\alpha$, $\alpha/2$ sebelum baca tabel |
-| Kepercayaan 99% agar "pasti benar" | Lebar $0{,}5436$ vs $0{,}4137$ ohm, makin kabur | Laporkan batas + kepercayaan + lebar; persempit lewat $n$ |
-| $\bar{x}$ dianggap sama dengan $\mu$ | Realisasi satu sampel, berikutnya bergoyang | Pakai rentang selang atau $\bar{x}$ + galat baku |
-| $n$ digandakan, lebar diharapkan separuh | Galat baku $1/\sqrt{n}$, bukan $1/n$ | Separuh lebar = $n$ empat kali lipat |
+| Menulis "peluang $\mu$ berada di selang ini adalah 95%" | Nilai $\mu$ tetap, sehingga satu selang hanya memuat atau tidak memuatnya | Tulis "kita 95% yakin" dan tafsirkan sebagai sifat prosedur dalam jangka panjang |
+| Selang 95% memakai $Z_{0{,}05} = 1{,}645$ | Selang dua sisi menyisakan $\alpha/2 = 0{,}025$ di tiap ekor | Tuliskan $\alpha$ dan $\alpha/2$ sebelum membaca tabel |
+| Memilih kepercayaan 99% agar terasa pasti benar | Lebarnya $0{,}5436$ ohm dibandingkan dengan $0{,}4137$ ohm pada 95%, sehingga letak $\mu$ makin kabur | Laporkan batas, tingkat kepercayaan, dan lebarnya, lalu persempit selang dengan memperbesar sampel |
+| Menganggap $\bar{x}$ sama dengan $\mu$ | Nilai $\bar{x}$ hanyalah hasil dari satu sampel dan akan berubah pada sampel berikutnya | Pakai rentang selangnya, atau sebutkan $\bar{x}$ beserta galat bakunya |
+| Menggandakan $n$ lalu mengharapkan lebar selang menjadi separuh | Galat baku mengikuti pola $1/\sqrt{n}$, bukan $1/n$ | Ingat bahwa lebar separuh menuntut ukuran sampel empat kali lipat |
 
 ## Ringkasan
 
-- **Rumus umum:** penduga titik $\pm$ (nilai kritis $\times$ galat baku); lebar $= 2\times$ margin, titik tengah $=$ penduga titik.
-- **Tafsir:** $1-\alpha$ sifat jangka panjang prosedur — $(1-\alpha)\times100\%$ selang cara sama memuat $\mu$ — bukan peluang $\mu$ di satu selang terhitung.
-- **Lebar:** naik bersama kepercayaan (sirkuit $0{,}3472$/$0{,}4137$/$0{,}5436$ ohm pada 90/95/99%), turun bersama $n$ via $1/\sqrt{n}$. Laporkan batas, kepercayaan, penggaris.
-- **Tak bias:** $\bar{x}$ bagi $\mu$, $s^2$ bagi $\sigma^2$; margin membayar goyangan penduga antarsampel, dan status $\sigma$ (diketahui vs diduga $s$) menentukan penggaris $Z$ atau $t$ berdb $n-1$.
-- **Fokus Utama UAS:** fondasi selang $Z$/$t$ (8.2–8.3), proporsi (8.4), uji hipotesis Bab 9–10.
+- **Rumus umum:** selang kepercayaan berbentuk penduga titik $\pm$ (nilai kritis $\times$ galat baku). Lebar selang sama dengan dua kali margin galat, dan titik tengahnya selalu sama dengan penduga titik.
+- **Tafsir tingkat kepercayaan:** nilai $1-\alpha$ adalah sifat jangka panjang prosedurnya. Sekitar $(1-\alpha)\times100\%$ selang yang dibentuk dengan cara yang sama akan memuat $\mu$, dan ini bukan peluang $\mu$ berada di satu selang yang sudah dihitung.
+- **Pengaruh kepercayaan dan ukuran sampel:** lebar selang membesar bila tingkat kepercayaan dinaikkan, seperti terlihat pada lebar $0{,}3472$, $0{,}4137$, dan $0{,}5436$ ohm untuk kepercayaan 90%, 95%, dan 99%. Sebaliknya, lebar selang mengecil bila $n$ diperbesar, mengikuti pola $1/\sqrt{n}$. Simpangan baku yang lebih besar juga membuat selang lebih lebar karena galat bakunya membesar.
+- **Sifat tak bias:** $\bar{x}$ adalah penduga tak bias bagi $\mu$, sedangkan $s^2$ adalah penduga tak bias bagi $\sigma^2$. Margin galat membayar ketidakpastian penduga antar-sampel, dan status $\sigma$ menentukan apakah nilai kritis diambil dari kurva $Z$ atau kurva $t$ berderajat bebas $n-1$.
+
+Selang yang baik selalu dilaporkan lengkap dengan kedua batasnya, tingkat kepercayaannya, dan kurva yang dipakai untuk nilai kritisnya. Ketiga keterangan itu membuat pembaca dapat menilai sendiri seberapa tajam dan seberapa dapat dipercaya kesimpulan kita. Tanpa keterangan tersebut, sebuah rentang angka belum menjadi kesimpulan statistik yang utuh.
 
 <CekPaham
   judul="Cek cepat: kenapa selang 99% tidak selalu menang?"
-  pertanyaan="Pada data sirkuit yang sama, selang 99% adalah (1,9282; 2,4718) ohm dan selang 95% adalah (1,9932; 2,4068) ohm. Seorang mahasiswa berkata selang 99% selalu lebih baik karena lebih yakin. Di mana kelirunya, dan apa cara mempersempit selang tanpa menurunkan tingkat kepercayaan?"
-  jawaban="Ia mengabaikan harga keyakinan: selang 99% lebih lebar (0,5436 vs 0,4137 ohm) sehingga letak rataan populasi lebih kabur dan bisa tak berguna untuk keputusan. Persempit pada kepercayaan sama dengan memperbesar n, karena galat baku sigma per akar n mengecil; separuh lebar menuntut empat kali sampel, bukan dua kali."
+  pertanyaan="Pada data sirkuit yang sama, selang 99% membentang dari 1,9282 sampai 2,4718 ohm dan selang 95% membentang dari 1,9932 sampai 2,4068 ohm. Seorang mahasiswa berkata selang 99% selalu lebih baik karena lebih yakin. Di mana kelirunya, dan apa cara mempersempit selang tanpa menurunkan tingkat kepercayaan?"
+  jawaban="Ia mengabaikan harga dari keyakinan itu. Selang 99% lebih lebar, yaitu 0,5436 ohm dibandingkan dengan 0,4137 ohm, sehingga letak rataan populasi menjadi lebih kabur dan dapat tidak berguna untuk keputusan. Selang dapat dipersempit pada tingkat kepercayaan yang sama dengan memperbesar ukuran sampel, karena galat baku sigma per akar n akan mengecil. Agar lebarnya menjadi separuh, sampel harus diperbesar empat kali lipat, bukan dua kali lipat."
 />
 
 ## Latihan
 
 <Latihan bab="08-selang-kepercayaan" subbab="penduga-titik-dan-konsep-selang" />
 
-Gaya soal dosen: **Bagian I** alasan dan interpretasi (esai), **Bagian II** studi kasus hitungan bertahap. Kerjakan dulu sendiri dengan tujuh langkah prosedur di atas, lalu buka pembahasannya dan cocokkan terutama tafsir tingkat kepercayaannya.
+Soal latihan biasanya terbagi menjadi dua bagian. **Bagian I** meminta alasan dan penafsiran dalam bentuk esai, sedangkan **Bagian II** berupa studi kasus dengan hitungan bertahap. Kerjakan dahulu sendiri dengan tujuh langkah prosedur di atas, lalu buka pembahasannya dan cocokkan terutama tafsir tingkat kepercayaannya.
 
 <Contoh judul="Bagian I · Kenapa satu angka tidak cukup, dan apa arti 95% yakin" tingkat="ujian" id="ex-msp-08-01-004" hitungan="false">
 <Langkah judul="Tahap 1 · Diketahui & Cek Asumsi">
 
-**Diketahui.** Laporan QC: "rataan berat kemasan 502 gram" dari satu sampel; manajer ingin memutuskan penyetelan lini terhadap target 500 gram.
+**Diketahui.** Sebuah laporan pengecekan mutu berbunyi "rataan berat kemasan 502 gram" berdasarkan satu sampel. Manajer ingin memutuskan apakah proses pengemasan perlu disetel ulang terhadap target 500 gram.
 
-**Ditanya.** (a) Mengapa penduga titik saja tak cukup? (b) Arti "kita 95% yakin rataan sebenarnya di dalam selang ini" bagi manajer?
+**Ditanya.** (a) Mengapa penduga titik saja tidak cukup? (b) Apa arti kalimat "kita 95% yakin rataan sebenarnya berada di dalam selang ini" bagi manajer?
 
-**Cek asumsi.** Tanpa $n$ dan galat baku, laporan belum memuat goyangan antarsampel.
+**Cek asumsi.** Laporan itu belum menyebutkan ukuran sampel dan galat bakunya. Tanpa kedua keterangan tersebut, perubahan rata-rata antar-sampel belum dapat dinilai.
 
 </Langkah>
 <Langkah judul="Tahap 2 · Model dan Rumus">
 
-**Langkah 1.** (a) dari sifat penduga titik tanpa ukuran goyangan; (b) dari tafsir frekuensi jangka panjang prosedur.
+**Langkah 1.** Bagian (a) dijawab dari sifat penduga titik yang tidak memuat ukuran ketepatannya sendiri. Bagian (b) dijawab dari tafsir tingkat kepercayaan sebagai sifat prosedur dalam jangka panjang.
 
 </Langkah>
 <Langkah judul="Tahap 3 · Jawab">
 
-**Jawab.** (a) 502 gram rataan **sampel**, bukan lini. Tanpa galat baku tak terbedakan 502 dari 10 kemasan (selisih 2 gram wajar) dan 502 dari 10.000 kemasan (bukti kuat bergeser); selang menuliskan goyangan itu sebagai margin.
+**Jawab.** (a) Angka 502 gram adalah rataan **sampel**, bukan rataan seluruh kemasan yang diproduksi. Tanpa galat baku, kita tidak dapat membedakan 502 gram dari 10 kemasan dan 502 gram dari 10.000 kemasan. Pada keadaan pertama, selisih 2 gram dari target masih wajar terjadi, sedangkan pada keadaan kedua selisih yang sama adalah bukti kuat bahwa prosesnya bergeser. Selang kepercayaan menuliskan ketidakpastian itu secara terbuka dalam bentuk margin galat.
 
-(b) Bukan peluang rataan sebenarnya di selang khusus ini 95% — rataan tetap, selang memuatnya atau tidak. Artinya: prosedur diulang pada banyak sampel, sekitar 95% selang terbentuk memuat rataan sebenarnya, dan sekitar 5% sisanya meleset; selang kita salah satu dari keduanya, tanpa kita tahu yang mana.
+(b) Kalimat itu bukan berarti peluang rataan sebenarnya berada di selang khusus ini adalah 95%. Rataan sebenarnya bersifat tetap, sehingga selang kita hanya memuat atau tidak memuatnya. Artinya adalah prosedur yang sama, bila diulang pada banyak sampel, akan menghasilkan sekitar 95% selang yang memuat rataan sebenarnya dan sekitar 5% selang yang tidak memuatnya. Selang kita adalah salah satu dari keduanya, tanpa kita mengetahui yang mana.
 
 </Langkah>
 <Langkah judul="Tahap 4 · Keputusan & Interpretasi">
 
-**Keputusan.** Bila selang 95% masih memuat 500 gram, data belum cukup menyalahkan lini; penyetelan belum dibenarkan angka 502 saja. Jebakan: menulis *"peluang $\mu$ dalam selang ini 95%"*.
+**Keputusan.** Bila selang 95% masih memuat 500 gram, data yang ada belum cukup untuk menyalahkan proses pengemasannya. Penyetelan ulang belum dibenarkan hanya oleh angka 502 gram. Kesalahan yang harus dihindari adalah menuliskan bahwa peluang $\mu$ berada di dalam selang ini adalah 95%.
+
+Dalam bahasa sehari-hari, selisih dua gram belum tentu berarti mesinnya salah setel. Selisih itu bisa saja hanya kebetulan dari kemasan yang kebetulan terambil.
 
 </Langkah>
 </Contoh>
@@ -406,16 +449,16 @@ Gaya soal dosen: **Bagian I** alasan dan interpretasi (esai), **Bagian II** stud
 <Contoh judul="Bagian II · Studi kasus QC berat kemasan botol" tingkat="ujian" id="ex-msp-08-01-005" hasil="2.94, 499.06, 504.94">
 <Langkah judul="Tahap 1 · Diketahui & Cek Asumsi">
 
-**Diketahui.** Lini pengisi target 500 mL; sampel acak $\bar{x} = 502$ mL, galat baku rataan $1{,}5$ mL, kepercayaan 95%, nilai kritis $1{,}96$.
+**Diketahui.** Sebuah proses pengisian botol mempunyai target 500 mL. Sampel acak memberikan $\bar{x} = 502$ mL dengan galat baku rataan $1{,}5$ mL, tingkat kepercayaan 95%, dan nilai kritis $1{,}96$.
 
-**Ditanya.** (a) Margin galat 95%. (b) Kedua batas selang. (c) Target 500 mL masih masuk akal?
+**Ditanya.** (a) Margin galat pada kepercayaan 95%. (b) Kedua batas selangnya. (c) Apakah target 500 mL masih masuk akal?
 
-**Cek asumsi.** Sampel acak, galat baku diberikan langsung; sebaran penduga dianggap (mendekati) normal, rumus umum berlaku.
+**Cek asumsi.** Sampel diambil secara acak dan galat bakunya diberikan langsung. Sebaran penduganya dianggap normal atau mendekati normal, sehingga rumus umum selang kepercayaan berlaku.
 
 </Langkah>
 <Langkah judul="Tahap 2 · Model, Rumus, dan Nilai Kritis">
 
-**Langkah 1.** Margin $=$ nilai kritis $\times$ galat baku; batas $= \bar{x} \pm$ margin; (c) dari posisi 500 mL terhadap selang.
+**Langkah 1.** Margin galat sama dengan nilai kritis dikali galat baku, dan kedua batasnya adalah $\bar{x}$ dikurangi serta ditambah margin tersebut. Bagian (c) dijawab dengan memeriksa posisi 500 mL terhadap selang yang terbentuk.
 
 </Langkah>
 <Langkah judul="Tahap 3 · Hitung Bertahap">
@@ -431,9 +474,11 @@ $$
 </Langkah>
 <Langkah judul="Tahap 4 · Keputusan & Interpretasi">
 
-**Cek cepat.** Titik tengah $502 = \bar{x}$, lebar $5{,}88 = 2 \times 2{,}94$. Jebakan: menuduh berlebih hanya karena $\bar{x} = 502 > 500$, padahal 500 **di dalam** selang.
+**Cek cepat.** Titik tengahnya adalah $502$ mL, sama dengan $\bar{x}$, dan lebarnya $5{,}88 = 2 \times 2{,}94$ mL. Kesalahan yang sering terjadi adalah menuduh proses mengisi berlebih hanya karena $\bar{x} = 502$ mL berada di atas 500 mL, padahal 500 mL masih berada **di dalam** selangnya.
 
-**Keputusan.** Margin $\mathbf{2{,}94}$ mL, selang 95% $(\mathbf{499{,}06};\ \mathbf{504{,}94})$ mL memuat target. Kita 95% yakin rataan sebenarnya di antara keduanya; data belum cukup menuduh lini meleset, tunda penyetelan. Bukti yang lebih tajam menuntut sampel lebih besar, bukan kesimpulan yang lebih berani dari data yang sama.
+**Keputusan.** Margin galatnya adalah $\mathbf{2{,}94}$ mL dan selang 95% adalah $(\mathbf{499{,}06};\ \mathbf{504{,}94})$ mL, yang masih memuat target. Kita 95% yakin rataan isi sebenarnya berada di antara kedua batas tersebut. Data ini belum cukup untuk menuduh prosesnya meleset, sehingga penyetelan sebaiknya ditunda.
+
+Dalam bahasa sehari-hari, botolnya mungkin memang terisi sedikit berlebih, tetapi buktinya belum cukup kuat untuk menyimpulkan demikian. Bukti yang lebih tajam menuntut sampel yang lebih besar, bukan kesimpulan yang lebih berani dari data yang sama.
 
 </Langkah>
 </Contoh>

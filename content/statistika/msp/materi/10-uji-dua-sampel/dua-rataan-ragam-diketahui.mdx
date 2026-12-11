@@ -20,28 +20,53 @@ estimasi_menit: 35
 <TujuanBelajar>
 
 Setelah mempelajari halaman ini, kamu dapat:
-- Membedakan dua populasi **saling bebas (*independen*)** dari data berpasangan dalam peta uji dua sampel.
-- Memeriksa asumsi dan memilih **Uji $Z$ dua rataan** ketika $\sigma_1$ dan $\sigma_2$ diketahui.
-- Menghitung **galat baku selisih dua rataan** $\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$ dan menjelaskan kenapa ragamnya **dijumlahkan**.
-- Memutuskan lewat **wilayah kritik**, ***p-value***, dan **selang kepercayaan** bagi $\mu_1 - \mu_2$, termasuk selisih tak-nol ($d_0 \neq 0$).
+
+- Membedakan dua populasi **saling bebas (*independen*)** dari data berpasangan.
+- Memeriksa asumsi sebelum memilih **Uji $Z$ dua rataan**.
+- Menghitung **galat baku selisih dua rataan** $\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$.
+- Menjelaskan kenapa ragam kedua sampel **dijumlahkan** di dalam akar.
+- Memutuskan lewat **wilayah kritik**, ***p-value***, dan **selang kepercayaan** bagi $\mu_1 - \mu_2$.
+- Menangani klaim selisih tak-nol ($d_0 \neq 0$) tanpa lupa mengurangkan patokannya.
 
 </TujuanBelajar>
 
 ## Prasyarat
 
-Pastikan kamu lancar menjalankan prosedur di [Konsep dan prosedur pengujian hipotesis](../09-uji-hipotesis-satu-sampel/konsep-dan-prosedur-pengujian) dan membaca batas kritis serta *p-value* tabel $Z$ di [Uji Z satu rataan](../09-uji-hipotesis-satu-sampel/uji-z-satu-rataan). Di Bab 10 kita naik kelas: dari satu sampel melawan angka patokan menjadi **dua populasi sekaligus**.
+Di Bab 9, kamu membandingkan satu sampel dengan satu angka patokan. Di Bab 10, lawannya berubah. Sekarang ada dua kelompok sekaligus. Keduanya sama-sama hanya kita lihat lewat sampel.
 
-<Catatan judul="Peta bab">**Fokus Utama UAS** — kasus paling bersih Bab 10 ($\sigma_1, \sigma_2$ diketahui), sebelum ragam tidak diketahui (10.2), berpasangan (10.3), dua proporsi (10.4), dan uji ragam (10.5).</Catatan>
+Karena itu, pastikan dulu kamu lancar menjalankan prosedur di [Konsep dan prosedur pengujian hipotesis](../09-uji-hipotesis-satu-sampel/konsep-dan-prosedur-pengujian). Kamu juga perlu nyaman membaca batas kritis dan *p-value* pada tabel $Z$ di [Uji Z satu rataan](../09-uji-hipotesis-satu-sampel/uji-z-satu-rataan). Dua bekal itu akan dipakai lagi di halaman ini. Bedanya hanya pada selisih yang diuji dan pada galat bakunya.
+
+<Catatan judul="Posisi halaman ini di Bab 10">
+
+Halaman ini mulai dari keadaan yang paling sederhana. Simpangan baku kedua populasi sudah diketahui sejak awal. Setelah itu, barulah Bab 10 membahas ragam yang tidak diketahui pada 10.2. Lalu ada data berpasangan pada 10.3. Berikutnya ada dua proporsi pada 10.4. Terakhir ada uji ragam pada 10.5.
+
+</Catatan>
 
 ## Gambaran dan intuisi
 
-Dua lini pengisian botol berjalan terpisah, lalu rata-rata isian Lini A ternyata sedikit lebih tinggi daripada Lini B — selisih itu bukti nyata kedua lini berbeda, atau cuma goyangan acak sampel? Itulah masalah halaman ini: menguji selisih **dua** rataan populasi, bukan lagi satu rataan melawan patokan seperti Bab 9. Contohnya kasus kelas ($n_1 = 35$, $\bar{X}_1 = 81$ vs. $n_2 = 36$, $\bar{X}_2 = 76$): apakah selisih $5$ poin cukup kuat menyimpulkan $\mu_1 \neq \mu_2$?
+### Selisih lima poin itu nyata atau cuma kebetulan sampel?
 
-Di soal UAS lingkari: **dua sampel acak terpisah/independen**; **$\sigma_1, \sigma_2$ populasi diketahui** (historis); arah klaim **berbeda ($\neq$)**, **lebih singkat ($<$)**, atau **lebih lama lebih dari $d_0$ ($> d_0$)**.
+Bayangkan dua kelas mengerjakan kuis yang sama. Kelas pertama berisi $35$ mahasiswa. Rata-rata nilai mereka $81$. Kelas kedua berisi $36$ mahasiswa. Rata-rata nilai mereka $76$.
 
-<BahasaGampang judul="Kenapa ragam di penyebut DIJUMLAHKAN? Bayangkan dua koper di dua timbangan">
+Selisihnya $5$ poin. Kedengarannya cukup besar. Tapi tunggu dulu. Kalau kita mengambil mahasiswa lain dari kedua kelas itu, rata-ratanya hampir pasti berubah sedikit. Jadi pertanyaan aslinya bukan sekadar siapa yang lebih tinggi. Pertanyaannya adalah apakah selisih $5$ poin ini cukup kuat untuk menyimpulkan $\mu_1 \neq \mu_2$. Atau jangan-jangan selisih sebesar itu masih wajar muncul hanya karena kebetulan sampel.
 
-Menimbang dua koper di dua timbangan yang sama-sama goyang: goyangan A dan B tidak saling menghapus, keduanya menumpuk pada selisihnya. Begitu pula $\bar{X}_1 - \bar{X}_2$ — ketidakpastian kedua sampel bertumpuk di dalam akar, dan tanda minus menjadi plus karena dikuadratkan:
+Di sinilah Uji $Z$ dua rataan masuk. Uji ini menimbang selisih sampel terhadap besarnya ketidakpastian dari kedua sampel. Selisih yang sama bisa terasa meyakinkan pada satu soal. Selisih yang sama juga bisa terasa lemah pada soal lain. Penentunya adalah seberapa besar ketidakpastian itu.
+
+Saat membaca soal, lingkari tiga hal. Pertama, ada dua sampel acak yang terpisah. Kedua, $\sigma_1$ dan $\sigma_2$ populasi diketahui, biasanya dari catatan historis. Ketiga, arah klaimnya jelas. Klaim itu bisa berbunyi berbeda ($\neq$). Klaim itu bisa berbunyi lebih singkat ($<$). Klaim itu juga bisa berbunyi lebih lama lebih dari $d_0$ ($> d_0$).
+
+### Kenapa ketidakpastian dua kelompok justru ditambahkan?
+
+Ini bagian yang paling sering membuat mahasiswa berhenti dan mengernyit. Yang diuji adalah selisih. Kenapa di dalam akar tandanya malah tambah?
+
+Coba bayangkan kamu menimbang dua koper. Masing-masing koper ditaruh di timbangan yang berbeda. Angka pada timbangan pertama berubah-ubah sedikit. Angka pada timbangan kedua juga berubah-ubah sedikit. Lalu kamu mengurangkan kedua angka itu untuk mencari selisih beratnya.
+
+Apakah perubahan acak dari kedua timbangan saling menghapus? Tidak. Selisihnya ikut berubah karena timbangan pertama. Selisihnya juga ikut berubah karena timbangan kedua. Jadi ketidakpastiannya menumpuk. Itulah sebabnya ragamnya dijumlahkan, bukan dikurangkan.
+
+<BahasaGampang judul="Kenapa ragam di penyebut dijumlahkan? Bayangkan dua koper di dua timbangan">
+
+Rataan sampel pertama punya ketidakpastiannya sendiri. Rataan sampel kedua juga punya ketidakpastiannya sendiri. Saat keduanya dikurangkan, kedua ketidakpastian itu tetap ikut terbawa.
+
+Secara rumus, tanda minus ikut dikuadratkan saat kita menghitung ragam. Hasilnya $(-1)^2 = +1$. Karena itu tanda di dalam akar berubah menjadi tambah.
 
 $$\operatorname{Var}(\bar{X}_1 - \bar{X}_2) = \operatorname{Var}(\bar{X}_1) + (-1)^2\operatorname{Var}(\bar{X}_2) = \frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}.$$
 
@@ -51,90 +76,128 @@ $$\operatorname{Var}(\bar{X}_1 - \bar{X}_2) = \operatorname{Var}(\bar{X}_1) + (-
 
 ## Definisi formal
 
+### Simbolnya banyak, tapi masing-masing punya peran yang jelas
+
+Jangan hafalkan tabel berikut sebagai daftar huruf. Baca pelan-pelan per baris. Setiap simbol menjawab satu pertanyaan sederhana. Simbol mana yang menggambarkan populasi? Simbol mana yang berasal dari sampel? Simbol mana yang mengukur ketidakpastian?
+
 <KamusSimbol judul="Simbol-simbol kunci pada Uji Z dua rataan (ragam diketahui)">
 
 <TabelGeser judul="Daftar simbol Uji Z dua rataan">
 
 | Simbol | Arti | Contoh kasus kelas |
 | --- | --- | --- |
-| $\mu_1, \mu_2$; $\mu_1 - \mu_2$ | Rataan populasi (parameter); selisih yang diuji | Diuji melawan $0$ |
-| $d_0 = (\mu_1 - \mu_2)_0$ | Patokan selisih di $H_0$ (biasanya $0$) | $0$ |
-| $\bar{X}_1, \bar{X}_2$ | Rataan sampel (statistik) | $81$ dan $76$ |
-| $\sigma_1, \sigma_2$ | Simpangan baku populasi (**diketahui**) | $5{,}2$ dan $3{,}4$ |
-| $n_1, n_2$ | Ukuran sampel | $35$ dan $36$ |
-| $\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$ | Galat baku (SE) selisih dua rataan | $1{,}045793$ |
+| $\mu_1$ dan $\mu_2$ | Rataan kedua populasi | Belum diketahui |
+| $\mu_1 - \mu_2$ | Selisih rataan populasi yang diuji | Diuji melawan $0$ |
+| $d_0 = (\mu_1 - \mu_2)_0$ | Patokan selisih pada $H_0$ | $0$ |
+| $\bar{X}_1$ dan $\bar{X}_2$ | Rataan kedua sampel | $81$ dan $76$ |
+| $\sigma_1$ dan $\sigma_2$ | Simpangan baku populasi yang **diketahui** | $5{,}2$ dan $3{,}4$ |
+| $n_1$ dan $n_2$ | Ukuran kedua sampel | $35$ dan $36$ |
+| $\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$ | Galat baku atau SE selisih dua rataan | $1{,}045793$ |
 | $Z_{\text{hit}}$ | Statistik uji $Z$ dua rataan | $4{,}7811$ |
-| $Z_{\alpha}$ / $Z_{\alpha/2}$; *p-value* | Nilai kritis satu/dua sisi; peluang $Z$ seekstrem ini jika $H_0$ benar | $\pm 1{,}96$; $\approx 0{,}0000017$ |
+| $Z_{\alpha}$ dan $Z_{\alpha/2}$ | Nilai kritis satu sisi dan dua sisi | $\pm 1{,}96$ untuk dua sisi |
+| *p-value* | Peluang hasil seekstrem ini jika $H_0$ benar | $\approx 0{,}0000017$ |
 
 </TabelGeser>
 
 </KamusSimbol>
 
-<Definisi judul="Peta besar uji dua sampel dan asumsi uji Z dua rataan independen">
+### Dua kelompok ini benar-benar terpisah atau orang yang sama diukur dua kali?
 
-Uji dua sampel punya **empat cabang** (*Chapter 10.pdf* hlm. 2–5):
+Pertanyaan itu harus kamu jawab sebelum memilih rumus apa pun. Kalau orangnya sama dan diukur dua kali, ceritanya berbeda. Kalau kelompoknya benar-benar terpisah, halaman ini yang kamu pakai.
 
-1. **Rataan independen** ($\mu_1 - \mu_2$, halaman ini + 10.2) dan **rataan berpasangan** ($\mu_D$, kelompok sama sebelum–sesudah, 10.3).
-2. **Proporsi independen** ($\pi_1 - \pi_2$, 10.4) dan **ragam independen** ($\sigma_1^2$ vs. $\sigma_2^2$, 10.5).
+<Definisi judul="Empat cabang uji dua sampel dan asumsi uji Z dua rataan independen">
 
-Dua populasi **saling bebas** bila pemilihan sampel Populasi 1 tidak memengaruhi dan tidak dipasangkan dengan Populasi 2. **Penduga titik** bagi $\mu_1 - \mu_2$ adalah $\bar{X}_1 - \bar{X}_2$; distribusinya dipilih dari informasi $\sigma$: diketahui $\implies$ **Uji $Z$** (halaman ini), tidak diketahui $\implies$ taksir dengan $S_1, S_2$ lalu **Uji $t$** (10.2).
+Uji dua sampel punya **empat cabang** (*Chapter 10.pdf* hlm. 2–5).
 
-**Asumsi Uji $Z$ dua rataan** (*Chapter 10.pdf* hlm. 7) — satu saja gugur, pindah jalur lewat Tabel Keputusan:
+1. **Rataan independen** membahas $\mu_1 - \mu_2$. Cabang ini ada di halaman ini dan di 10.2.
+2. **Rataan berpasangan** membahas $\mu_D$. Kelompok yang sama diukur sebelum dan sesudah perlakuan. Cabang ini ada di 10.3.
+3. **Proporsi independen** membahas $\pi_1 - \pi_2$. Cabang ini ada di 10.4.
+4. **Ragam independen** membandingkan $\sigma_1^2$ dengan $\sigma_2^2$. Cabang ini ada di 10.5.
 
-- Sampel **acak dan saling bebas**; populasi **normal** atau $n_1, n_2 \ge 30$ (Teorema Limit Pusat); **$\sigma_1, \sigma_2$ diketahui**.
+Dua populasi disebut **saling bebas** bila pemilihan sampel pertama tidak memengaruhi sampel kedua. Anggota kedua sampel juga tidak dipasangkan satu per satu. Contohnya dua kelas yang berbeda. Contoh lainnya dua rute pengiriman yang berbeda.
+
+**Penduga titik** bagi $\mu_1 - \mu_2$ adalah $\bar{X}_1 - \bar{X}_2$. Artinya sederhana. Selisih yang kita lihat di sampel dipakai untuk menduga selisih di populasi.
+
+Lalu uji mana yang dipilih? Lihat informasi tentang $\sigma$. Kalau $\sigma_1$ dan $\sigma_2$ diketahui, pakai **Uji $Z$** di halaman ini. Kalau keduanya tidak diketahui, taksir dulu dengan $S_1$ dan $S_2$. Setelah itu pakai **Uji $t$** pada 10.2.
 
 </Definisi>
 
-<Catatan judul="Jembatan notasi buku teks vs. slide UNPAD (termasuk koreksi salah ketik slide)">
+### Syarat apa yang harus beres sebelum memakai uji ini?
 
-- Pembilang umum $(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)_0$ berlaku juga untuk klaim selisih tak-nol (mis. $\mu_1 - \mu_2 = 5$); slide kelas menulis bentuk ringkas $\bar{X}_1 - \bar{X}_2$ untuk kasus $H_0: \mu_1 = \mu_2$.
-- Koreksi salah ketik `Pendugaan parameter.ppt` slide 18: suku kedua dalam akar tercetak $\sigma_1^2/n_1 + \sigma_1^2/n_1$; yang benar **$\sigma_1^2/n_1 + \sigma_2^2/n_2$** — tiap populasi memakai ragam dan $n$-nya sendiri.
+Ada tiga syarat yang perlu kamu periksa. Pertama, kedua sampel diambil secara acak. Kedua sampel itu juga harus saling bebas. Kedua, populasinya normal. Syarat normal ini bisa digantikan oleh $n_1 \ge 30$ dan $n_2 \ge 30$ berkat Teorema Limit Pusat. Ketiga, $\sigma_1$ dan $\sigma_2$ benar-benar diketahui.
+
+Asumsi ini berasal dari *Chapter 10.pdf* hlm. 7. Kalau satu saja tidak terpenuhi, jangan memaksakan Uji $Z$. Pindah ke jalur uji yang sesuai dengan desain datamu.
+
+<Catatan judul="Notasi buku teks dan slide kelas, termasuk koreksi salah ketik pada slide">
+
+Pembilang umum $(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)_0$ berlaku juga untuk klaim selisih tak-nol. Contohnya klaim $\mu_1 - \mu_2 = 5$. Slide kelas menulis bentuk yang lebih ringkas, yaitu $\bar{X}_1 - \bar{X}_2$. Bentuk ringkas itu hanya untuk kasus $H_0: \mu_1 = \mu_2$.
+
+Ada juga salah ketik pada `Pendugaan parameter.ppt` slide 18. Suku kedua di dalam akar tercetak sebagai $\sigma_1^2/n_1 + \sigma_1^2/n_1$. Yang benar adalah **$\sigma_1^2/n_1 + \sigma_2^2/n_2$**. Setiap populasi memakai ragamnya sendiri. Setiap populasi juga memakai ukuran sampelnya sendiri.
 
 </Catatan>
 
 ## Rumus
 
+### Pembilang mengukur jarak dari klaim, penyebut mengukur seberapa wajar jarak itu
+
+Sebelum menghitung, baca rumus ini seperti satu kalimat. Di bagian atas ada jarak antara selisih sampel dan klaim awal. Di bagian bawah ada ukuran ketidakpastian yang wajar untuk selisih itu. Hasil baginya memberi tahu kita jarak tersebut setara berapa kali ketidakpastiannya.
+
 <Rumus judul="Galat baku dan statistik uji Z dua rataan (ragam diketahui)" latex={'Z_{\\text{hit}} = \\frac{(\\bar{X}_1 - \\bar{X}_2) - (\\mu_1 - \\mu_2)_0}{\\sqrt{\\dfrac{\\sigma_1^2}{n_1} + \\dfrac{\\sigma_2^2}{n_2}}}'}>
 
 $$\sigma_{\bar{X}_1 - \bar{X}_2} = \sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}, \qquad Z_{\text{hit}} = \frac{(\bar{X}_1 - \bar{X}_2) - (\mu_1 - \mu_2)_0}{\sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}}$$
 
-**Bedah suku** (*Chapter 10.pdf* hlm. 8–9; *Pengujian Hipotesis.pptx* slide 19):
+Mari kita baca rumusnya bagian demi bagian (*Chapter 10.pdf* hlm. 8–9 dan *Pengujian Hipotesis.pptx* slide 19).
 
-- **Pembilang** $(\bar{X}_1 - \bar{X}_2) - d_0$: jarak selisih sampel dari klaim $H_0$ ($d_0 = 0$ bila menguji $\mu_1 = \mu_2$) — yang dinilai jaraknya dari klaim, bukan selisih mentahnya.
-- **Penyebut (SE)** $\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$: "penggaris" variasi acak wajar selisih dua rataan. Tiap suku $\sigma_i^2/n_i$ adalah ragam $\bar{X}_i$; keduanya **dijumlahkan** karena sampel saling bebas dan $(-1)^2 = +1$. Makin besar $n_1, n_2$, SE mengecil dan selisih yang sama jadi bukti makin kuat.
-- **df: tidak ada.** Karena $\sigma_1, \sigma_2$ diketahui, rujukannya Normal baku dan batasnya dari tabel $Z$ — bukan tabel $t$.
+- **Pembilang** adalah $(\bar{X}_1 - \bar{X}_2) - d_0$. Bagian ini mengukur jarak selisih sampel dari klaim $H_0$. Nilai $d_0$ sama dengan $0$ bila kita menguji $\mu_1 = \mu_2$. Jadi yang dinilai bukan selisih mentahnya. Yang dinilai adalah jarak selisih itu dari klaim awal.
+- **Penyebut** adalah galat baku atau SE. Rumusnya $\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$. Bagian ini mengukur variasi acak yang masih wajar pada selisih dua rataan. Suku $\sigma_1^2/n_1$ adalah ragam dari $\bar{X}_1$. Suku $\sigma_2^2/n_2$ adalah ragam dari $\bar{X}_2$. Keduanya **dijumlahkan** karena kedua sampel saling bebas. Keduanya juga dijumlahkan karena $(-1)^2 = +1$.
+- **SE yang lebih kecil membuat bukti terasa lebih kuat.** Sampel yang lebih besar membuat SE mengecil. Karena itu selisih yang sama bisa menjadi bukti yang lebih kuat. Alasannya, selisih itu sekarang dibandingkan dengan ketidakpastian yang lebih kecil.
+- **Tidak ada derajat bebas pada uji ini.** Nilai $\sigma_1$ dan $\sigma_2$ sudah diketahui. Karena itu rujukannya adalah Normal baku. Batasnya diambil dari tabel $Z$, bukan tabel $t$.
 
 </Rumus>
+
+### Selang kepercayaan menjawab pertanyaan yang sama dari arah berlawanan
+
+Uji hipotesis bertanya apakah klaim awal masih masuk akal. Selang kepercayaan bertanya nilai selisih apa saja yang masih masuk akal. Keduanya saling melengkapi. Selang juga memberi gambaran seberapa besar selisihnya, bukan hanya lolos atau tidak lolos uji.
 
 <Rumus judul="Selang kepercayaan (1 − α)100% bagi selisih dua rataan (σ₁, σ₂ diketahui)" latex={'(\\bar{X}_1 - \\bar{X}_2) - Z_{\\alpha/2}\\sqrt{\\frac{\\sigma_1^2}{n_1} + \\frac{\\sigma_2^2}{n_2}} < \\mu_1 - \\mu_2 < (\\bar{X}_1 - \\bar{X}_2) + Z_{\\alpha/2}\\sqrt{\\frac{\\sigma_1^2}{n_1} + \\frac{\\sigma_2^2}{n_2}}'}>
 
 $$(\bar{X}_1 - \bar{X}_2) - Z_{\alpha/2}\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}} < \mu_1 - \mu_2 < (\bar{X}_1 - \bar{X}_2) + Z_{\alpha/2}\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}$$
 
-Kaitan dengan uji dua sisi (*Pendugaan parameter.ppt* slide 17–18), dengan $Z_{\alpha/2} = 1{,}96$ untuk kepercayaan $95\%$:
+Selang ini terhubung langsung dengan uji dua sisi (*Pendugaan parameter.ppt* slide 17–18). Untuk kepercayaan $95\%$, nilai $Z_{\alpha/2}$ adalah $1{,}96$.
 
-- $d_0$ (biasanya $0$) **di dalam** selang $\implies$ **gagal tolak $H_0$** pada taraf $\alpha$.
-- $d_0$ **di luar** selang (seluruhnya positif/negatif) $\implies$ **tolak $H_0$**.
+- Kalau $d_0$ berada **di dalam** selang, kita **gagal menolak $H_0$** pada taraf $\alpha$. Nilai $d_0$ biasanya $0$.
+- Kalau $d_0$ berada **di luar** selang, kita **menolak $H_0$**. Keadaan ini terjadi bila seluruh selang positif. Keadaan ini juga terjadi bila seluruh selang negatif.
 
 </Rumus>
 
-<KapanDipakai judul="Tiga arah hipotesis dan wilayah kritik (Chapter 10.pdf hlm. 10–11; PPT slide 19)">
+### Arah kalimat soal menentukan ekor yang dipakai
 
-- **Ekor kiri:** $H_1: \mu_1 - \mu_2 < 0$ $\implies$ tolak $H_0$ bila $Z_{\text{hit}} < -Z_{\alpha}$.
-- **Ekor kanan:** $H_1: \mu_1 - \mu_2 > 0$ $\implies$ tolak $H_0$ bila $Z_{\text{hit}} > Z_{\alpha}$.
-- **Dua sisi:** $H_1: \mu_1 - \mu_2 \neq 0$ $\implies$ tolak $H_0$ bila $|Z_{\text{hit}}| > Z_{\alpha/2}$.
+Jangan memilih ekor dari tanda hasil hitunganmu. Pilih ekor dari kalimat klaim pada soal. Kata berbeda mengarah ke dua sisi. Kata lebih kecil mengarah ke ekor kiri. Kata lebih besar mengarah ke ekor kanan.
+
+<KapanDipakai judul="Tiga arah hipotesis dan wilayah kritik (Chapter 10.pdf hlm. 10–11 dan PPT slide 19)">
+
+- **Ekor kiri** dipakai untuk $H_1: \mu_1 - \mu_2 < 0$. Tolak $H_0$ bila $Z_{\text{hit}} < -Z_{\alpha}$.
+- **Ekor kanan** dipakai untuk $H_1: \mu_1 - \mu_2 > 0$. Tolak $H_0$ bila $Z_{\text{hit}} > Z_{\alpha}$.
+- **Dua sisi** dipakai untuk $H_1: \mu_1 - \mu_2 \neq 0$. Tolak $H_0$ bila $\lvert Z_{\text{hit}}\rvert > Z_{\alpha/2}$.
 
 </KapanDipakai>
 
-<TabelGeser judul="Tabel Keputusan Cepat: Uji Z Dua Rataan vs Jalur Uji Dua Sampel Lainnya">
+### Jalur mana yang cocok dengan desain datamu?
 
-| Kondisi | Statistik uji | SE & df | Syarat |
+Tabel berikut membantu saat kamu ragu di tengah soal. Mulai dari desain datanya. Lalu lihat informasi ragam yang tersedia. Jangan mulai dari rumus yang paling kamu hafal.
+
+<TabelGeser judul="Memilih jalur uji yang cocok dengan desain datamu">
+
+| Kondisi | Statistik uji | SE dan df | Syarat |
 | :--- | :--- | :--- | :--- |
-| 2 kelompok terpisah, $\sigma_1, \sigma_2$ **diketahui** | **Uji $Z$ dua rataan** (halaman ini) | $\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$, tanpa df | Normal atau $n_1, n_2 \ge 30$; ada kata *"simpangan baku populasi/historis"* |
-| 2 kelompok terpisah, hanya $S_1, S_2$, ragam sama | **Uji $t$-pooled** (10.2) | SE pooled, $\text{db} = n_1 + n_2 - 2$ | *"Ragam populasi sama"* atau lolos Uji $F$ |
-| 2 kelompok terpisah, hanya $S_1, S_2$, ragam beda | **Uji $t$-Welch** (10.2) | SE terpisah, $\text{db}_{\text{eff}}$ dibulatkan ke bawah | Ragam tidak diasumsikan sama |
-| 1 kelompok diukur 2 kali (sebelum–sesudah) | **Uji $t$ berpasangan** (10.3) | $d = X_1 - X_2$, $\text{db} = n - 1$ | Subjek/lokasi sama diukur dua kali |
+| Dua kelompok terpisah dan $\sigma_1$ serta $\sigma_2$ **diketahui** | **Uji $Z$ dua rataan** di halaman ini | $\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$ tanpa df | Populasi normal atau $n_1 \ge 30$ dan $n_2 \ge 30$ |
+| Dua kelompok terpisah dan hanya $S_1$ serta $S_2$ yang ada | **Uji $t$-pooled** pada 10.2 | SE pooled dengan $\text{db} = n_1 + n_2 - 2$ | Ragam populasi diasumsikan sama |
+| Dua kelompok terpisah dan hanya $S_1$ serta $S_2$ yang ada | **Uji $t$-Welch** pada 10.2 | SE terpisah dengan $\text{db}_{\text{eff}}$ dibulatkan ke bawah | Ragam populasi tidak diasumsikan sama |
+| Satu kelompok diukur dua kali | **Uji $t$ berpasangan** pada 10.3 | Selisih $d = X_1 - X_2$ dengan $\text{db} = n - 1$ | Subjek atau lokasi yang sama diukur dua kali |
 
 </TabelGeser>
+
+Perhatikan baris pertama sekali lagi. Soal yang cocok biasanya menyebut simpangan baku populasi. Soal itu juga bisa menyebut nilai historis. Dua petunjuk itu menandakan $\sigma$ diketahui.
 
 <Gambar
   src="/materi-berbayar/msp/uji-z-dua-rataan-tiga-arah.png"
@@ -146,15 +209,31 @@ Kaitan dengan uji dua sisi (*Pendugaan parameter.ppt* slide 17–18), dengan $Z_
 
 ## Prosedur langkah demi langkah
 
-1. **Kunci label Populasi 1 dan 2**, pastikan sampel saling bebas dan $\sigma_1, \sigma_2$ diketahui.
-2. **Susun $H_0$ dan $H_1$ sebagai selisih** $\mu_1 - \mu_2$ melawan $0$ atau $d_0$, sesuai arah soal.
-3. **Tentukan $\alpha$ dan batas kritik** dari tabel $Z$ ($-Z_{\alpha}$, $+Z_{\alpha}$, atau $\pm Z_{\alpha/2}$).
-4. **Hitung SE** (kuadratkan $\sigma$, bagi $n$ masing-masing, **jumlahkan**, tarik akar), lalu $Z_{\text{hit}}$.
-5. **Putuskan** (batas kritik, *p-value*, atau selang) dan tulis kesimpulan konteksnya.
+### Urutan aman supaya kamu tidak tertukar di tengah hitungan
 
-<Tips judul="Cara Menulis Kesimpulan Bisnis/Konteks yang Benar di UAS">Jangan berhenti di "tolak/gagal tolak $H_0$": pakai **(1) taraf nyata $\alpha$**, **(2) bukti cukup/belum cukup**, **(3) konteks + arah/satuan** — mis. *"Pada taraf $5\%$, cukup bukti Gudang A lebih lambat daripada Gudang B, sehingga alur kerjanya perlu diaudit."*</Tips>
+Ikuti urutan ini dari atas ke bawah. Jangan melompat langsung ke kalkulator. Kesalahan pada uji ini biasanya bukan kesalahan menekan tombol. Kesalahan biasanya terjadi saat menentukan label, arah ekor, atau patokan $d_0$.
+
+1. **Kunci label Populasi 1 dan Populasi 2.** Tulis sejak awal kelompok mana yang menjadi Populasi 1. Pastikan kedua sampel saling bebas. Pastikan juga $\sigma_1$ dan $\sigma_2$ diketahui.
+2. **Susun $H_0$ dan $H_1$ sebagai selisih.** Tulis hipotesisnya dalam bentuk $\mu_1 - \mu_2$. Bandingkan selisih itu dengan $0$ atau dengan $d_0$. Sesuaikan arahnya dengan kalimat soal.
+3. **Tentukan $\alpha$ dan batas kritiknya.** Ambil batas itu dari tabel $Z$. Gunakan $-Z_{\alpha}$ untuk ekor kiri. Gunakan $+Z_{\alpha}$ untuk ekor kanan. Gunakan $\pm Z_{\alpha/2}$ untuk dua sisi.
+4. **Hitung SE lebih dulu.** Kuadratkan setiap $\sigma$. Bagi hasilnya dengan $n$ masing-masing. **Jumlahkan** kedua suku itu. Baru setelah itu tarik akarnya.
+5. **Hitung $Z_{\text{hit}}$.** Kurangkan patokan $d_0$ pada pembilang. Lalu bagi hasilnya dengan SE.
+6. **Ambil keputusan.** Kamu bisa memakai batas kritik. Kamu bisa memakai *p-value*. Kamu juga bisa memakai selang kepercayaan untuk uji dua sisi.
+7. **Tulis kesimpulan dengan konteks soalnya.** Sebutkan kelompoknya. Sebutkan arah perbedaannya. Sebutkan juga satuannya bila soal memakainya.
+
+<Tips judul="Cara menulis kesimpulan yang lengkap">
+
+Jangan berhenti pada kalimat tolak $H_0$ atau gagal tolak $H_0$. Kesimpulan yang lengkap memuat tiga hal. Pertama, sebutkan taraf nyata $\alpha$. Kedua, katakan apakah buktinya cukup atau belum cukup. Ketiga, sebutkan konteks beserta arah dan satuannya.
+
+Contohnya seperti ini. *"Pada taraf $5\%$, cukup bukti Gudang A lebih lambat daripada Gudang B, sehingga alur kerjanya perlu diaudit."*
+
+</Tips>
 
 ## Contoh soal
+
+### Tiga cerita, satu pola hitungan yang sama
+
+Contoh pertama memakai uji dua sisi. Contoh kedua memakai ekor kiri. Contoh ketiga memakai patokan selisih yang tidak sama dengan nol. Ceritanya berbeda-beda. Pola berpikirnya tetap sama.
 
 <Gambar
   src="/materi-berbayar/msp/uji-z-dua-rataan-kasus.png"
@@ -165,20 +244,31 @@ Kaitan dengan uji dua sisi (*Pendugaan parameter.ppt* slide 17–18), dengan $Z_
 />
 
 <Contoh judul="Contoh Kasus 1 UNPAD: Perbandingan dua populasi normal (dua sisi)" tingkat="mudah" id="ex-msp-10-01-001" hasil="4.7811" hitungan={true}>
+
 **Jawab.**
 
 **Ditanya.**
 
 <Langkah judul="Langkah 1 · Diketahui & cek asumsi">
 
-*Sumber: Pengujian Hipotesis.pptx slide 23.* Sampel 1: $n_1 = 35$, $\bar{X}_1 = 81$, $\sigma_1 = 5{,}2$; Sampel 2: $n_2 = 36$, $\bar{X}_2 = 76$, $\sigma_2 = 3{,}4$. Ujilah $\mu_1 = \mu_2$ vs. $\mu_1 \neq \mu_2$ pada $\alpha = 5\%$ dan cek selang kepercayaan $95\%$. Asumsi terpenuhi: sampel saling bebas, populasi normal, $\sigma_1, \sigma_2$ diketahui $\implies$ Uji $Z$.
+*Sumber: Pengujian Hipotesis.pptx slide 23.* Sampel 1 mempunyai $n_1 = 35$. Rataan sampelnya $\bar{X}_1 = 81$. Simpangan baku populasinya $\sigma_1 = 5{,}2$.
+
+Sampel 2 mempunyai $n_2 = 36$. Rataan sampelnya $\bar{X}_2 = 76$. Simpangan baku populasinya $\sigma_2 = 3{,}4$.
+
+Ujilah $\mu_1 = \mu_2$ melawan $\mu_1 \neq \mu_2$ pada $\alpha = 5\%$. Periksa juga selang kepercayaan $95\%$.
+
+Asumsinya terpenuhi. Kedua sampel saling bebas. Kedua populasi normal. Nilai $\sigma_1$ dan $\sigma_2$ diketahui. Karena itu kita memakai Uji $Z$.
 
 </Langkah>
+
 <Langkah judul="Langkah 2 · Hipotesis parameter populasi & df">
 
-Dua sisi, $d_0 = 0$: $H_0: \mu_1 - \mu_2 = 0$ vs. $H_1: \mu_1 - \mu_2 \neq 0$. Statistik $Z_{\text{hit}} = ((\bar{X}_1 - \bar{X}_2) - d_0)/\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$, rujukan Normal baku, **tanpa df**.
+Uji ini dua sisi. Patokannya $d_0 = 0$. Hipotesisnya adalah $H_0: \mu_1 - \mu_2 = 0$ melawan $H_1: \mu_1 - \mu_2 \neq 0$.
+
+Statistik ujinya $Z_{\text{hit}} = ((\bar{X}_1 - \bar{X}_2) - d_0)/\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$. Rujukannya Normal baku. Uji ini **tanpa df**.
 
 </Langkah>
+
 <Langkah judul="Langkah 3 · Hitung bertahap">
 
 $$
@@ -190,31 +280,52 @@ Z_{\text{hit}} &= \frac{(81 - 76) - 0}{1{,}045793} = \frac{5}{1{,}045793} \appro
 \end{aligned}
 $$
 
-Selang $95\%$: margin $= 1{,}96 \times 1{,}045793 \approx 2{,}0498$, jadi $5 \pm 2{,}0498 \implies 2{,}9502 < \mu_1 - \mu_2 < 7{,}0498$.
+Perhatikan tanda tambah di dalam akar. Suku pertama berasal dari sampel pertama. Suku kedua berasal dari sampel kedua. Keduanya dijumlahkan karena ketidakpastian kedua sampel sama-sama terbawa ke selisihnya.
+
+Sekarang hitung selang $95\%$. Marginnya adalah $1{,}96 \times 1{,}045793 \approx 2{,}0498$. Jadi selangnya $5 \pm 2{,}0498$. Hasilnya $2{,}9502 < \mu_1 - \mu_2 < 7{,}0498$.
 
 </Langkah>
+
 <Langkah judul="Langkah 4 · Keputusan Tolak/Gagal tolak H0 + interpretasi">
 
-Batas dua sisi $\pm Z_{0{,}025} = \pm 1{,}96$; karena $Z_{\text{hit}} = \mathbf{4{,}7811} > 1{,}96$ (*p-value* $\approx 0{,}0000017 < 0{,}05$), **tolak $H_0$**. Pada taraf $5\%$ bukti sangat kuat kedua rataan populasi berbeda, dan $0$ di luar selang $[2{,}9502;\; 7{,}0498]$ mengonfirmasinya. Jebakan: jangan kurangkan ragam di dalam akar, jangan pakai batas $t$.
+Batas dua sisinya adalah $\pm Z_{0{,}025} = \pm 1{,}96$. Nilai $Z_{\text{hit}} = \mathbf{4{,}7811}$ lebih besar daripada $1{,}96$. Nilai *p-value* juga sangat kecil, yaitu $\approx 0{,}0000017$. Nilai itu lebih kecil daripada $0{,}05$. Karena itu kita **menolak $H_0$**.
+
+Pada taraf $5\%$, buktinya sangat kuat bahwa kedua rataan populasi berbeda. Nilai $0$ juga berada di luar selang dari $2{,}9502$ sampai $7{,}0498$. Selang itu menguatkan keputusan yang sama.
+
+Hati-hati pada dua hal. Jangan mengurangkan ragam di dalam akar. Jangan pula memakai batas dari tabel $t$.
+
+Makna sehari-harinya, selisih nilai kedua kelas ini terlalu besar untuk dijelaskan sebagai kebetulan sampel semata. Kalau kamu menjadi dosennya, perbedaan cara belajar atau cara mengajar kedua kelas layak ditelusuri lebih lanjut.
 
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Perbandingan waktu tempuh dua rute pengiriman (ekor kiri)" tingkat="sedang" id="ex-msp-10-01-002" hasil="-1.90" hitungan={true}>
+
 **Jawab.**
 
 **Ditanya.**
 
 <Langkah judul="Langkah 1 · Diketahui & cek asumsi">
 
-*Adaptasi ekor kiri Chapter 10.pdf hlm. 10–11.* Rute tol baru (Populasi 1): $n_1 = 36$, $\bar{X}_1 = 42{,}5$ menit, $\sigma_1 = 3{,}6$; rute arteri lama (Populasi 2): $n_2 = 64$, $\bar{X}_2 = 44{,}4$ menit, $\sigma_2 = 6{,}4$ (historis). Ujilah rute baru lebih singkat pada $\alpha = 0{,}05$, dengan $A(1{,}90) = 0{,}4713$. Asumsi: saling bebas, $n_1, n_2 \ge 30$, $\sigma$ diketahui $\implies$ Uji $Z$; kata *"lebih singkat"* menandai ekor kiri.
+*Adaptasi ekor kiri Chapter 10.pdf hlm. 10–11.* Rute tol baru menjadi Populasi 1. Ukuran sampelnya $n_1 = 36$. Rataan waktunya $\bar{X}_1 = 42{,}5$ menit. Simpangan baku populasinya $\sigma_1 = 3{,}6$.
+
+Rute arteri lama menjadi Populasi 2. Ukuran sampelnya $n_2 = 64$. Rataan waktunya $\bar{X}_2 = 44{,}4$ menit. Simpangan baku populasinya $\sigma_2 = 6{,}4$ dari data historis.
+
+Ujilah apakah rute baru lebih singkat pada $\alpha = 0{,}05$. Diketahui juga $A(1{,}90) = 0{,}4713$.
+
+Kedua sampel saling bebas. Ukuran sampelnya memenuhi $n_1 \ge 30$ dan $n_2 \ge 30$. Nilai $\sigma$ kedua populasi diketahui. Karena itu kita memakai Uji $Z$. Kata lebih singkat menandai ekor kiri.
 
 </Langkah>
+
 <Langkah judul="Langkah 2 · Hipotesis parameter populasi & df">
 
-Ekor kiri, $d_0 = 0$: $H_0: \mu_1 - \mu_2 \ge 0$ vs. $H_1: \mu_1 - \mu_2 < 0$. Statistik $Z_{\text{hit}}$ dua rataan, Normal baku, **tanpa df**.
+Uji ini memakai ekor kiri. Patokannya $d_0 = 0$. Hipotesisnya adalah $H_0: \mu_1 - \mu_2 \ge 0$ melawan $H_1: \mu_1 - \mu_2 < 0$.
+
+Statistiknya adalah $Z_{\text{hit}}$ dua rataan. Rujukannya Normal baku. Uji ini **tanpa df**.
 
 </Langkah>
+
 <Langkah judul="Langkah 3 · Hitung bertahap">
 
 $$
@@ -226,31 +337,52 @@ Z_{\text{hit}} = \frac{(42{,}5 - 44{,}4) - 0}{1{,}00} = \boxed{-1{,}90}.
 \end{aligned}
 $$
 
-*p-value* ekor kiri: $P(Z \le -1{,}90) = 0{,}5000 - A(1{,}90) = 0{,}5000 - 0{,}4713 = 0{,}0287$.
+Kedua ragam rataan tetap dijumlahkan di dalam akar. Rute tol menyumbang ketidakpastiannya sendiri. Rute arteri juga menyumbang ketidakpastiannya sendiri. Tanda negatif pada hasil akhir datang dari pembilangnya, bukan dari penyebutnya.
+
+*p-value* ekor kirinya adalah $P(Z \le -1{,}90) = 0{,}5000 - A(1{,}90) = 0{,}5000 - 0{,}4713 = 0{,}0287$.
 
 </Langkah>
+
 <Langkah judul="Langkah 4 · Keputusan Tolak/Gagal tolak H0 + interpretasi">
 
-Batas ekor kiri $-Z_{0{,}05} = -1{,}645$; karena $Z_{\text{hit}} = \mathbf{-1{,}90} < -1{,}645$ (*p-value* $0{,}0287 < 0{,}05$), **tolak $H_0$**. Pada taraf $5\%$ cukup bukti rute tol baru lebih singkat rata-ratanya. Jebakan: jaga tanda $\bar{X}_1 - \bar{X}_2$; pada $\alpha = 0{,}01$ keputusan berbalik menjadi gagal tolak $H_0$ karena $0{,}0287 > 0{,}01$.
+Batas ekor kirinya adalah $-Z_{0{,}05} = -1{,}645$. Nilai $Z_{\text{hit}} = \mathbf{-1{,}90}$ lebih kecil daripada $-1{,}645$. Nilai *p-value* sebesar $0{,}0287$ juga lebih kecil daripada $0{,}05$. Karena itu kita **menolak $H_0$**.
+
+Pada taraf $5\%$, cukup bukti bahwa rute tol baru lebih singkat rata-ratanya. Jaga urutan $\bar{X}_1 - \bar{X}_2$ sejak awal. Urutan yang tertukar akan membalik tanda hasilnya.
+
+Perhatikan juga peran $\alpha$. Pada $\alpha = 0{,}01$, keputusannya berbalik menjadi gagal menolak $H_0$. Alasannya, $0{,}0287 > 0{,}01$.
+
+Makna sehari-harinya, pengemudi punya alasan yang cukup kuat untuk mencoba rute tol baru. Penghematan waktunya bukan sekadar kesan dari beberapa perjalanan yang kebetulan lancar.
 
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Klaim selisih tak-nol (d₀ = 5 jam): Daya tahan dua merek baterai" tingkat="ujian" id="ex-msp-10-01-003" hasil="2.0062" hitungan={true}>
+
 **Jawab.**
 
 **Ditanya.**
 
 <Langkah judul="Langkah 1 · Diketahui & cek asumsi">
 
-*Adaptasi rumus selisih umum Chapter 10.pdf hlm. 9.* Merek A (Populasi 1): $n_1 = 40$, $\bar{X}_1 = 58{,}4$ jam, $\sigma_1 = 4{,}0$; Merek B (Populasi 2): $n_2 = 50$, $\bar{X}_2 = 51{,}6$ jam, $\sigma_2 = 4{,}5$; kedua populasi normal. Klaim produsen: A **lebih lama lebih dari $5$ jam** — patokannya $d_0 = 5$, bukan $0$. Asumsi terpenuhi $\implies$ Uji $Z$ ekor kanan pada $\alpha = 0{,}01$.
+*Adaptasi rumus selisih umum Chapter 10.pdf hlm. 9.* Merek A menjadi Populasi 1. Ukuran sampelnya $n_1 = 40$. Rataan daya tahannya $\bar{X}_1 = 58{,}4$ jam. Simpangan baku populasinya $\sigma_1 = 4{,}0$.
+
+Merek B menjadi Populasi 2. Ukuran sampelnya $n_2 = 50$. Rataan daya tahannya $\bar{X}_2 = 51{,}6$ jam. Simpangan baku populasinya $\sigma_2 = 4{,}5$.
+
+Kedua populasi normal. Klaim produsennya berbunyi A **lebih lama lebih dari $5$ jam**. Karena itu patokannya $d_0 = 5$. Patokannya bukan $0$.
+
+Asumsinya terpenuhi. Kita memakai Uji $Z$ ekor kanan pada $\alpha = 0{,}01$.
 
 </Langkah>
+
 <Langkah judul="Langkah 2 · Hipotesis parameter populasi & df">
 
-Ekor kanan, $d_0 = 5$: $H_0: \mu_1 - \mu_2 \le 5$ vs. $H_1: \mu_1 - \mu_2 > 5$. Statistik $Z_{\text{hit}} = ((\bar{X}_1 - \bar{X}_2) - 5)/\text{SE}$, Normal baku, **tanpa df**; batas $Z_{0{,}01} = 2{,}3263 \approx 2{,}33$.
+Uji ini memakai ekor kanan. Patokannya $d_0 = 5$. Hipotesisnya adalah $H_0: \mu_1 - \mu_2 \le 5$ melawan $H_1: \mu_1 - \mu_2 > 5$.
+
+Statistiknya adalah $Z_{\text{hit}} = ((\bar{X}_1 - \bar{X}_2) - 5)/\text{SE}$. Rujukannya Normal baku. Uji ini **tanpa df**. Batasnya $Z_{0{,}01} = 2{,}3263 \approx 2{,}33$.
 
 </Langkah>
+
 <Langkah judul="Langkah 3 · Hitung bertahap">
 
 $$
@@ -262,97 +394,58 @@ Z_{\text{hit}} &= \frac{(58{,}4 - 51{,}6) - 5}{0{,}897218} = \frac{1{,}8}{0{,}89
 \end{aligned}
 $$
 
+Pembilangnya perlu dibaca pelan-pelan. Selisih sampelnya memang lebih besar daripada patokan klaim. Tetapi kelebihan dari patokan itu hanya $1{,}8$ jam. Kelebihan sebesar itulah yang dibandingkan dengan SE pada penyebut.
+
+Penyebutnya tetap menjumlahkan kedua ragam rataan. Baterai merek A menyumbang ketidakpastiannya sendiri. Baterai merek B juga menyumbang ketidakpastiannya sendiri.
+
 </Langkah>
+
 <Langkah judul="Langkah 4 · Keputusan Tolak/Gagal tolak H0 + interpretasi">
 
-Karena $Z_{\text{hit}} = \mathbf{2{,}0062} \le 2{,}3263$ (*p-value* $= P(Z \ge 2{,}0062) \approx 0{,}0224 > 0{,}01$), **gagal tolak $H_0$**. Pada taraf $1\%$ belum cukup bukti A melampaui B lebih dari $5$ jam — kelebihan dari patokan hanya $1{,}8$ jam $= 2{,}01$ SE. Jebakan klasik: lupa mengurangkan $d_0 = 5$ memberi $6{,}8/0{,}8972 = 7{,}58$ dan kesimpulan yang salah.
+Nilai $Z_{\text{hit}} = \mathbf{2{,}0062}$ tidak melewati $2{,}3263$. Nilai *p-value* juga mendukung keputusan yang sama. Nilai $P(Z \ge 2{,}0062) \approx 0{,}0224$ lebih besar daripada $0{,}01$. Karena itu kita **gagal menolak $H_0$**.
+
+Pada taraf $1\%$, belum cukup bukti bahwa A melampaui B lebih dari $5$ jam. Kelebihan dari patokannya hanya $1{,}8$ jam. Kelebihan itu setara $2{,}01$ kali SE.
+
+Kesalahan yang paling berbahaya di soal ini adalah lupa mengurangkan $d_0 = 5$. Kesalahan itu memberi hasil $6{,}8/0{,}8972 = 7{,}58$. Kesimpulannya pun menjadi salah.
+
+Makna sehari-harinya, baterai A memang tampak lebih awet pada sampel ini. Namun keunggulan sebesar yang diiklankan belum terbukti cukup kuat untuk dipercaya begitu saja.
 
 </Langkah>
+
 </Contoh>
 
 ## Kesalahan umum
 
+Kesalahan berikut paling sering mengubah hitungan yang hampir benar menjadi kesimpulan yang salah.
+
 <KesalahanUmum>
 
-<Salah>
-
-**Mengurangkan ragam di dalam akar:** $\sqrt{\sigma_1^2/n_1 - \sigma_2^2/n_2}$, meniru tanda selisih $\bar{X}_1 - \bar{X}_2$ — bahkan bisa jadi akar bilangan negatif.
-
-</Salah>
-<Benar>
-
-**Selalu jumlahkan:** $\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$, karena variasi acak kedua sampel saling menambah ketidakpastian.
-
-</Benar>
-
-<Salah>
-
-**Lupa mengurangkan patokan $d_0 \neq 0$**, langsung menghitung $(\bar{X}_1 - \bar{X}_2)/\text{SE}$ padahal klaimnya $\mu_1 - \mu_2 > 5$.
-
-</Salah>
-<Benar>
-
-**Periksa ruas kanan $H_0$** dan tulis $Z_{\text{hit}} = ((\bar{X}_1 - \bar{X}_2) - d_0)/\text{SE}$; $d_0$ hanya hilang bila $H_0: \mu_1 = \mu_2$.
-
-</Benar>
-
-<Salah>
-
-**Memakai Uji $Z$ independen untuk data sebelum–sesudah**, atau saat hanya $S_1, S_2$ yang diketahui.
-
-</Salah>
-<Benar>
-
-**Cocokkan desain dulu:** subjek sama dua kali $\implies$ uji berpasangan (10.3); hanya $S_1, S_2$ $\implies$ Uji $t$ (10.2).
-
-</Benar>
-
-<Salah>
-
-**Menyimpulkan "terbukti $\mu_1 = \mu_2$" saat gagal tolak $H_0$.**
-
-</Salah>
-<Benar>
-
-**Gagal tolak = bukti belum cukup**, bukan terbukti sama — selisih nyata bisa luput karena sampel kecil atau SE besar. Tulis "belum ada cukup bukti kedua rataan berbeda", seperti Contoh baterai.
-
-</Benar>
-
-<Salah>
-
-**Tertukar label Populasi 1 dan 2** di tengah hitungan uji satu sisi, sehingga tanda $Z_{\text{hit}}$ dan ekornya terbalik.
-
-</Salah>
-<Benar>
-
-**Kunci urutan $\mu_1 - \mu_2$ sejak hipotesis.** Pada ekor kanan, $Z_{\text{hit}}$ negatif adalah alarm urutanmu terbalik — periksa label sebelum memutuskan.
-
-</Benar>
+| Kesalahan yang Sering Terjadi | Mengapa Keliru | Cara Menghindarinya |
+| :--- | :--- | :--- |
+| Mengurangkan ragam di dalam akar menjadi $\sqrt{\sigma_1^2/n_1 - \sigma_2^2/n_2}$ | Tanda minus pada selisih ikut dikuadratkan dalam ragam dan ketidakpastian kedua sampel justru menumpuk | Selalu jumlahkan menjadi $\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$ |
+| Lupa mengurangkan patokan $d_0$ yang tidak sama dengan nol | Yang diuji adalah jarak selisih sampel dari klaim $H_0$, bukan selisih mentahnya | Tulis $(\bar{X}_1 - \bar{X}_2) - d_0$ pada pembilang sebelum memasukkan angka |
+| Memakai Uji $Z$ untuk data sebelum dan sesudah pada subjek yang sama | Data seperti itu berpasangan dan kedua pengukurannya tidak saling bebas | Kenali desainnya lebih dulu lalu pakai uji berpasangan pada 10.3 |
+| Memakai Uji $Z$ padahal hanya $S_1$ dan $S_2$ yang diketahui | Syarat $\sigma_1$ dan $\sigma_2$ diketahui tidak terpenuhi | Pindah ke Uji $t$ pada 10.2 |
+| Tertukar urutan Populasi 1 dan Populasi 2 pada uji satu sisi | Tanda $Z_{\text{hit}}$ ikut terbalik dan ekor yang dibaca menjadi salah | Kunci urutan $\mu_1 - \mu_2$ sejak menulis hipotesis |
+| Memakai batas satu sisi untuk uji dua sisi atau menyimpulkan kedua rataan terbukti sama saat gagal menolak $H_0$ | Taraf $\alpha$ pada uji dua sisi dibagi ke dua ekor dan gagal menolak hanya berarti bukti belum cukup | Pakai $\pm Z_{\alpha/2}$ untuk dua sisi dan tulis belum cukup bukti berbeda beserta konteksnya |
 
 </KesalahanUmum>
 
-<TabelGeser judul="Jebakan Klasik Uji Z Dua Rataan">
-
-| Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
-| :--- | :--- | :--- |
-| Mengurangkan ragam: $\sqrt{\sigma_1^2/n_1 - \sigma_2^2/n_2}$ | Minus pada $\bar{X}_1 - \bar{X}_2$ dikuadratkan dalam ragam; ketidakpastian bertumpuk | Selalu jumlahkan: $\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$ |
-| Lupa patokan $d_0 \neq 0$ di pembilang | Yang diuji jarak selisih sampel dari klaim $H_0$ | Tulis $(\bar{X}_1 - \bar{X}_2) - d_0$ sebelum memasukkan angka |
-| Pakai $Z$ padahal hanya $S_1, S_2$ / data berpasangan | Syarat $\sigma$ diketahui dan saling bebas gugur | Cek Tabel Keputusan: $S$ saja $\implies$ $t$; subjek sama $\implies$ berpasangan |
-| Tertukar urutan Populasi 1 dan 2 (satu sisi) | Tanda $Z_{\text{hit}}$ dan ekor terbalik | Kunci $\mu_1 - \mu_2$ sejak hipotesis |
-| Dua sisi memakai batas satu sisi ($1{,}645$ pada $\alpha = 0{,}05$) | $\alpha$ dua sisi dibagi ke dua ekor, masing-masing $\alpha/2$ | Tolak $H_0$ bila $\lvert Z_{\text{hit}}\rvert > Z_{\alpha/2} = 1{,}96$ |
-| Simpulkan terbukti $\mu_1 = \mu_2$ saat gagal tolak $H_0$ | Gagal tolak hanya berarti bukti belum cukup | Tulis belum cukup bukti berbeda, plus $\alpha$ dan konteks |
-
-</TabelGeser>
-
 ## Ringkasan
+
+### Kalau hanya sempat mengingat tiga hal sebelum tidur
+
+Ingat selisihnya. Ingat ketidakpastiannya. Lalu ingat patokan klaimnya. Tiga hal itu sudah merangkum hampir seluruh halaman ini.
 
 <Ringkasan>
 
-- **Ide inti:** $\bar{X}_1 - \bar{X}_2$ menduga $\mu_1 - \mu_2$, lalu diukur dalam satuan SE gabungan — makin besar $|Z_{\text{hit}}|$, makin sulit dijelaskan goyangan acak.
-- **Kapan dipakai:** dua sampel acak saling bebas, normal (atau $n_1, n_2 \ge 30$), **$\sigma_1, \sigma_2$ diketahui**.
-- **SE:** $\sigma_{\bar{X}_1 - \bar{X}_2} = \sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$ (tanda di dalam akar wajib **tambah**); **statistik:** $Z_{\text{hit}} = ((\bar{X}_1 - \bar{X}_2) - d_0)/\text{SE}$, tanpa df.
-- **Keputusan:** bandingkan dengan $-Z_{\alpha}$ (kiri), $+Z_{\alpha}$ (kanan), atau $\pm Z_{\alpha/2}$ (dua sisi); dua sisi menolak $H_0$ tepat bila $d_0$ di luar selang $(1 - \alpha)100\%$.
-- **Jebakan:** kurangkan ragam; lupa $d_0$; pakai untuk berpasangan/$\sigma$ tak diketahui; simpulkan terbukti sama saat gagal tolak; tertukar urutan populasi.
+- **Ide intinya sederhana.** Nilai $\bar{X}_1 - \bar{X}_2$ menduga $\mu_1 - \mu_2$. Selisih itu lalu diukur dalam satuan SE gabungan. Semakin besar $\lvert Z_{\text{hit}}\rvert$, semakin sulit selisih itu dijelaskan sebagai kebetulan sampel.
+- **Uji ini dipakai pada dua sampel acak yang saling bebas.** Populasinya normal atau ukuran sampelnya memenuhi $n_1 \ge 30$ dan $n_2 \ge 30$. Nilai **$\sigma_1$ dan $\sigma_2$ harus diketahui**.
+- **SE-nya adalah** $\sigma_{\bar{X}_1 - \bar{X}_2} = \sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$. Tanda di dalam akar wajib **tambah**. Ketidakpastian kedua sampel menumpuk pada selisihnya.
+- **Statistik ujinya adalah** $Z_{\text{hit}} = ((\bar{X}_1 - \bar{X}_2) - d_0)/\text{SE}$. Pembilangnya mengukur jarak dari klaim. Penyebutnya mengukur ketidakpastian yang wajar. Uji ini tanpa df.
+- **Keputusannya mengikuti arah hipotesis.** Bandingkan hasilnya dengan $-Z_{\alpha}$ untuk ekor kiri. Bandingkan dengan $+Z_{\alpha}$ untuk ekor kanan. Bandingkan dengan $\pm Z_{\alpha/2}$ untuk dua sisi.
+- **Selang dan uji dua sisi memberi keputusan yang sama.** Uji dua sisi menolak $H_0$ tepat bila $d_0$ berada di luar selang $(1 - \alpha)100\%$.
+- **Hindari kesalahan yang paling sering muncul.** Jangan mengurangkan ragam. Jangan lupa patokan $d_0$. Jangan memakai uji ini untuk data berpasangan. Jangan memakainya saat $\sigma$ tidak diketahui. Jangan menyimpulkan kedua rataan terbukti sama saat gagal menolak $H_0$. Jangan tertukar urutan populasinya.
 
 </Ringkasan>
 
@@ -364,50 +457,90 @@ Karena $Z_{\text{hit}} = \mathbf{2{,}0062} \le 2{,}3263$ (*p-value* $= P(Z \ge 2
 
 ## Latihan
 
+Kerjakan latihan berikut setelah kamu bisa menjelaskan dengan kata-katamu sendiri kenapa ragamnya dijumlahkan. Kalau penjelasan itu masih terasa kabur, baca lagi bagian dua koper di awal halaman. Bagian itu adalah kunci untuk memahami penyebut rumusnya.
+
 <Latihan bab="10-uji-dua-sampel" subbab="dua-rataan-ragam-diketahui" />
 
+### Dua soal penutup untuk mengecek pemahamanmu
+
+Soal pertama memeriksa pemahaman konsepnya. Soal kedua memeriksa hitungan dan kesimpulan konteksnya. Kerjakan keduanya tanpa melihat pembahasan terlebih dahulu.
+
 <Contoh judul="Bagian I · Kenapa galat baku selisih dua rataan selalu menjumlahkan kedua ragam" tingkat="ujian" id="ex-msp-10-01-004" hitungan="false">
+
 **Jawab.**
 
 **Ditanya.**
 
 <Langkah judul="Langkah 1 · Diketahui & cek asumsi">
 
-SE selisih dua rataan saling bebas adalah $\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$ — ragam **dijumlahkan** padahal yang diuji *selisih* $\bar{X}_1 - \bar{X}_2$. Jelaskan (a) kenapa dijumlahkan, dan (b) apakah selisih dua rataan lebih atau kurang bervariasi daripada satu rataan saja. Asumsi kuncinya: kedua sampel saling bebas.
+SE selisih dua rataan yang saling bebas adalah $\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$. Ragamnya **dijumlahkan** padahal yang diuji adalah *selisih* $\bar{X}_1 - \bar{X}_2$.
+
+Jelaskan dua hal. Pertama, kenapa ragamnya dijumlahkan? Kedua, apakah selisih dua rataan lebih bervariasi atau kurang bervariasi daripada satu rataan saja?
+
+Asumsi kuncinya adalah kedua sampel saling bebas.
 
 </Langkah>
+
 <Langkah judul="Langkah 2 · Hipotesis parameter populasi & df">
 
-Tidak ada hipotesis/df di soal konsep ini; alatnya sifat ragam peubah bebas: $\operatorname{Var}(A - B) = \operatorname{Var}(A) + (-1)^2\operatorname{Var}(B)$. Bagian (b) dijawab dengan membandingkan SE selisih vs. SE satu rataan.
+Soal konsep ini tidak mempunyai hipotesis. Soal ini juga tidak mempunyai df. Alat yang dipakai adalah sifat ragam untuk peubah yang saling bebas.
+
+Sifat itu berbunyi $\operatorname{Var}(A - B) = \operatorname{Var}(A) + (-1)^2\operatorname{Var}(B)$. Bagian kedua dijawab dengan membandingkan SE selisih dan SE satu rataan.
 
 </Langkah>
+
 <Langkah judul="Langkah 3 · Hitung bertahap">
 
-(a) $\operatorname{Var}(\bar{X}_1 - \bar{X}_2) = \operatorname{Var}(\bar{X}_1) + (-1)^2\operatorname{Var}(\bar{X}_2) = \sigma_1^2/n_1 + \sigma_2^2/n_2$: ragam mengukur sebaran kuadrat, jadi minus dikuadratkan menjadi $+1$ dan goyangan kedua sampel bertumpuk. Mengurangkan ragam meremehkan ketidakpastian dan bisa memberi akar negatif saat $\sigma_2^2/n_2 > \sigma_1^2/n_1$. (b) Selisih dua rataan **selalu lebih bervariasi** daripada satu rataan, karena SE-nya menampung dua sumber goyangan.
+Untuk bagian pertama, tuliskan $\operatorname{Var}(\bar{X}_1 - \bar{X}_2) = \operatorname{Var}(\bar{X}_1) + (-1)^2\operatorname{Var}(\bar{X}_2) = \sigma_1^2/n_1 + \sigma_2^2/n_2$.
+
+Ragam mengukur sebaran dalam bentuk kuadrat. Karena itu tanda minus ikut dikuadratkan menjadi $+1$. Ketidakpastian dari kedua sampel pun menumpuk pada selisihnya.
+
+Mengurangkan ragam akan meremehkan ketidakpastian itu. Cara yang keliru itu bahkan bisa menghasilkan akar bilangan negatif. Keadaan itu terjadi saat $\sigma_2^2/n_2 > \sigma_1^2/n_1$.
+
+Untuk bagian kedua, selisih dua rataan **selalu lebih bervariasi** daripada satu rataan. Alasannya, SE selisih menampung dua sumber ketidakpastian. SE satu rataan hanya menampung satu sumber ketidakpastian.
 
 </Langkah>
+
 <Langkah judul="Langkah 4 · Keputusan Tolak/Gagal tolak H0 + interpretasi">
 
-Akibatnya selisih yang sama menghasilkan $Z_{\text{hit}}$ lebih kecil pada uji dua sampel, sehingga butuh $n$ lebih besar untuk bukti yang sama kuat. Cek kasus kelas: selisih $5$ dengan SE gabungan $1{,}0458$ memberi $Z = 4{,}78$; memakai satu sampel saja ($\sqrt{0{,}7726} \approx 0{,}879$) membuat $Z$ membengkak semu.
+Akibatnya, selisih yang sama menghasilkan $Z_{\text{hit}}$ yang lebih kecil pada uji dua sampel. Karena itu kita membutuhkan $n$ yang lebih besar untuk bukti yang sama kuat.
+
+Lihat lagi kasus kelas. Selisihnya $5$. SE gabungannya $1{,}0458$. Hasilnya $Z = 4{,}78$.
+
+Bandingkan dengan memakai satu sampel saja. Nilai $\sqrt{0{,}7726} \approx 0{,}879$ akan membuat $Z$ tampak membesar. Pembesaran itu semu karena ketidakpastian sampel kedua dibuang begitu saja.
+
+Makna sehari-harinya, membandingkan dua kelompok selalu lebih tidak pasti daripada menilai satu kelompok saja. Setiap kelompok membawa keraguannya sendiri ke dalam perbandingan.
 
 </Langkah>
+
 </Contoh>
 
 <Contoh judul="Bagian II · Studi kasus dua gudang: uji Z dua rataan dua sisi" tingkat="ujian" id="ex-msp-10-01-005" hasil="3.5355">
+
 **Jawab.**
 
 **Ditanya.**
 
 <Langkah judul="Langkah 1 · Diketahui & cek asumsi">
 
-Gudang A (Populasi 1): $n_1 = 100$, $\bar{X}_1 = 205$ menit; Gudang B (Populasi 2): $n_2 = 100$, $\bar{X}_2 = 200$ menit; $\sigma_1 = \sigma_2 = 10$ menit dari catatan historis, $\alpha = 0{,}05$. Pesanan di kedua gudang berbeda-beda (saling bebas, bukan berpasangan) dan $\sigma$ diketahui $\implies$ Uji $Z$ dua rataan.
+Gudang A menjadi Populasi 1. Ukuran sampelnya $n_1 = 100$. Rataan waktu prosesnya $\bar{X}_1 = 205$ menit.
+
+Gudang B menjadi Populasi 2. Ukuran sampelnya $n_2 = 100$. Rataan waktu prosesnya $\bar{X}_2 = 200$ menit.
+
+Nilai $\sigma_1 = \sigma_2 = 10$ menit berasal dari catatan historis. Taraf ujinya $\alpha = 0{,}05$.
+
+Pesanan di kedua gudang berbeda-beda. Karena itu kedua sampel saling bebas dan tidak berpasangan. Nilai $\sigma$ juga diketahui. Jadi kita memakai Uji $Z$ dua rataan.
 
 </Langkah>
+
 <Langkah judul="Langkah 2 · Hipotesis parameter populasi & df">
 
-"Apakah berbeda" $\implies$ dua sisi, $d_0 = 0$: $H_0: \mu_1 - \mu_2 = 0$ vs. $H_1: \mu_1 - \mu_2 \neq 0$. Statistik $Z_{\text{hit}} = ((\bar{X}_1 - \bar{X}_2) - d_0)/\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$, Normal baku, **tanpa df**; batas $\pm Z_{0{,}025} = \pm 1{,}96$.
+Pertanyaan apakah berbeda mengarah ke uji dua sisi. Patokannya $d_0 = 0$. Hipotesisnya adalah $H_0: \mu_1 - \mu_2 = 0$ melawan $H_1: \mu_1 - \mu_2 \neq 0$.
+
+Statistiknya adalah $Z_{\text{hit}} = ((\bar{X}_1 - \bar{X}_2) - d_0)/\sqrt{\sigma_1^2/n_1 + \sigma_2^2/n_2}$. Rujukannya Normal baku. Uji ini **tanpa df**. Batasnya $\pm Z_{0{,}025} = \pm 1{,}96$.
 
 </Langkah>
+
 <Langkah judul="Langkah 3 · Hitung bertahap">
 
 $$
@@ -419,12 +552,24 @@ Z_{\text{hit}} = \frac{(205 - 200) - 0}{1{,}4142} = \boxed{3{,}5355}.
 \end{aligned}
 $$
 
-Cek *p-value*: $A(3{,}54) = 0{,}4998$, satu ekor $= 0{,}0002$, dua sisi $= 0{,}0004 < 0{,}05$. Selang $95\%$: $5 \pm 1{,}96 \times 1{,}4142 = 5 \pm 2{,}7719$, yakni $[2{,}2281;\; 7{,}7719]$ menit.
+Kedua suku di dalam akar sama besar. Keduanya tetap dijumlahkan. Gudang A menyumbang ketidakpastiannya sendiri. Gudang B juga menyumbang ketidakpastiannya sendiri.
+
+Periksa juga *p-value* sebagai penguat. Nilai $A(3{,}54) = 0{,}4998$. Peluang satu ekornya $0{,}0002$. Peluang dua sisinya $0{,}0004$. Nilai itu lebih kecil daripada $0{,}05$.
+
+Selang $95\%$ memberi gambaran besarnya selisih. Hitungannya $5 \pm 1{,}96 \times 1{,}4142 = 5 \pm 2{,}7719$. Jadi selangnya dari $2{,}2281$ sampai $7{,}7719$ menit.
 
 </Langkah>
+
 <Langkah judul="Langkah 4 · Keputusan Tolak/Gagal tolak H0 + interpretasi">
 
-Karena $|Z_{\text{hit}}| = 3{,}5355 > 1{,}96$ dan selang tidak memuat $0$, **tolak $H_0$**. Pada taraf $5\%$ bukti kuat rataan waktu proses berbeda, Gudang A rata-rata $5$ menit ($3{,}54$ SE) lebih lambat per pesanan — audit alur kerja Gudang A sebelum menyamakan target kedua gudang. Jebakan: $\sigma = 10$ harus dikuadratkan menjadi $100$ sebelum dibagi $n = 100$.
+Nilai $\lvert Z_{\text{hit}}\rvert = 3{,}5355$ lebih besar daripada $1{,}96$. Selangnya juga tidak memuat $0$. Karena itu kita **menolak $H_0$**.
+
+Pada taraf $5\%$, buktinya kuat bahwa rataan waktu proses kedua gudang berbeda. Gudang A rata-rata $5$ menit lebih lambat per pesanan. Selisih itu setara $3{,}54$ kali SE.
+
+Audit alur kerja Gudang A sebelum menyamakan target kedua gudang. Hati-hati juga pada hitungan awalnya. Nilai $\sigma = 10$ harus dikuadratkan menjadi $100$ sebelum dibagi $n = 100$.
+
+Makna sehari-harinya, pelanggan yang pesanannya diproses di Gudang A memang cenderung menunggu lebih lama. Perbedaan ini cukup nyata untuk ditindaklanjuti, bukan hanya dianggap nasib buruk pada hari tertentu.
 
 </Langkah>
+
 </Contoh>
