@@ -40,15 +40,19 @@ Ingat: median adalah nilai tengah data terurut pada posisi $(n+1)/2$, dan posisi
 
 ## Gambaran dan intuisi
 
-Median membelah antrean terurut menjadi dua. Sekarang bayangkan kamu ingin membelah antrean yang sama menjadi empat ruas sama besar, seperti membagi kue menjadi empat potong sama banyak.
+Median membelah antrean terurut menjadi dua. Ukuran letak meneruskan gagasan yang sama: belah antrean menjadi lebih banyak ruas sama besar, lalu baca nilai pada titik potongnya.
 
-Tiga titik potongnya disebut **kuartil**: $Q_1$, $Q_2$, dan $Q_3$ (hlm. 11). Titik potong tengahnya, $Q_2$, persis median yang sudah kamu kenal.
+### Satu resep, tiga kehalusan belahan
 
-Kalau antreannya dibelah menjadi sepuluh ruas, titik potongnya disebut **desil**. Kalau dibelah menjadi seratus ruas, titik potongnya disebut **persentil** (hlm. 16). Semuanya memakai satu resep yang sama: hitung **posisinya** dulu, lalu baca **nilai** pada urutan itu.
+| Ukuran | Antrean dibelah menjadi | Titik potong | Kesetaraan yang wajib hafal |
+| --- | ---: | --- | --- |
+| **Kuartil** $Q_1, Q_2, Q_3$ | 4 ruas | 3 titik | $Q_1 = P_{25}$, $Q_2 = P_{50} = D_5 =$ median, $Q_3 = P_{75}$ |
+| **Desil** $D_1, \ldots, D_9$ | 10 ruas | 9 titik | $D_i = P_{10i}$, misalnya $D_3 = P_{30}$ |
+| **Persentil** $P_1, \ldots, P_{99}$ | 100 ruas | 99 titik | $P_i$ membatasi sekitar $i\%$ data terbawah |
 
-Kenapa ini berguna untuk bisnis? Karena persentil berbicara dalam bahasa jaminan layanan: "80% pesanan tiba dalam 8 hari atau kurang" adalah pernyataan tentang persentil ke-80.
+Semuanya memakai resep yang sama: hitung **posisinya** dulu, lalu baca **nilai** pada urutan itu (hlm. 11 dan 16).
 
-Mean tidak bisa memberi jaminan seperti itu. Mean tidak memberi tahu berapa persen data berada di bawah suatu nilai.
+Persentil berguna karena berbicara dalam bahasa jaminan layanan: "80% pesanan tiba dalam 8 hari atau kurang" adalah pernyataan tentang $P_{80}$. Mean tidak bisa memberi jaminan seperti itu, karena mean tidak memberi tahu berapa persen data berada di bawah suatu nilai.
 
 <BahasaGampang judul="Posisi itu nomor rumah, nilai itu penghuninya">
 
@@ -59,6 +63,8 @@ Rumus $i(n+1)$ hanya memberi tahu nomor rumah tempat kuartil tinggal di jalan ya
 <CekPaham pertanyaan="Posisi Q1 untuk n = 9 adalah 2,5. Apa arti posisi 2,5 itu?" jawaban="Q1 duduk di antara nilai urutan ke-2 dan ke-3, jadi Q1 adalah rata-rata kedua nilai itu. Posisi 2,5 bukan nilai Q1." judul="Cek cepat sebelum masuk rumus" />
 
 ## Definisi formal
+
+### Titik potong antrean terurut
 
 <Definisi judul="Kuartil, desil, dan persentil">
 
@@ -77,10 +83,13 @@ Rumus $i(n+1)$ hanya memberi tahu nomor rumah tempat kuartil tinggal di jalan ya
 | $P_i$ | Persentil ke-$i$ | $P_{80} = 21$ untuk data hlm. 14 |
 | $n$ | Banyaknya nilai dalam sampel | $n = 9$ pada contoh kuartil dosen |
 | $i$ | Indeks kuartil, desil, atau persentil | $i = 1, 2, 3$ untuk kuartil |
+| $x_{(k)}$ | Nilai urutan ke-$k$ setelah data diurutkan | $x_{(2)} = 12$ pada data hlm. 14 |
 
 </KamusSimbol>
 
 ## Rumus
+
+### Posisi dulu, nilai kemudian
 
 <Rumus judul="Posisi kuartil, desil, dan persentil" latex={'Q_i = \\text{nilai pada posisi } \\frac{i(n+1)}{4}, \\qquad D_i = \\text{nilai pada posisi } \\frac{i(n+1)}{10}, \\qquad P_i = \\text{nilai pada posisi } \\frac{i(n+1)}{100}'}>
 
@@ -94,11 +103,15 @@ $$
 
 **Cara membaca rumus ini dengan kata-kata.** Ketiganya adalah satu pola yang sama: indeks $i$ dikali $(n+1)$, lalu dibagi banyaknya ruas (4 untuk kuartil, 10 untuk desil, 100 untuk persentil).
 
-Hasilnya adalah **posisi**, bukan nilai. Nilai kuartilnya adalah data yang duduk pada posisi itu.
+Hasilnya adalah **posisi**, bukan nilai. Nilai kuartilnya adalah data yang duduk pada posisi itu. **Tiga aturan membaca posisi (hlm. 13):**
 
-**Tiga aturan membaca posisi (hlm. 13).** (1) Kalau posisinya bilangan bulat, nilainya adalah data pada urutan itu.
+| Bentuk posisi | Tindakan | Contoh |
+| --- | --- | --- |
+| Bilangan bulat, misalnya $5$ | Ambil $x_{(5)}$ apa adanya | Posisi $Q_2 = 5$ pada data hlm. 14 memberi $Q_2 = 16$ |
+| Setengah, misalnya $2{,}5$ | Rata-ratakan dua nilai di sisinya | $(x_{(2)} + x_{(3)})/2 = (12 + 13)/2 = 12{,}5$ |
+| Bukan keduanya, misalnya $9{,}1$ atau $3{,}9$ | Bulatkan posisi ke bilangan bulat terdekat, lalu ambil nilai urutan itu | $9{,}1 \to 9$ dan $3{,}9 \to 4$; jangan menginterpolasi |
 
-(2) Kalau posisinya setengah (seperti 2,5), nilainya adalah rata-rata dua nilai di kedua sisinya. (3) Kalau posisinya bukan bulat dan bukan setengah (seperti 9,1), bulatkan posisi itu ke bilangan bulat terdekat, lalu ambil nilai pada urutan hasil pembulatan.
+Konvensi ini adalah konvensi kelas ini. Perangkat lunak lain bisa menginterpolasi secara berbeda, jadi jawaban ujian mengikuti tiga aturan di atas, bukan keluaran fungsi persentil bawaan yang belum tentu sama.
 
 </Rumus>
 
@@ -116,7 +129,7 @@ Posisi dihitung dari $n+1$ karena titik potong membagi $n$ nilai menjadi ruas-ru
 
    Posisi setengah: rata-ratakan dua nilai di sisinya. Posisi lain: bulatkan ke bilangan bulat terdekat, lalu ambil nilai pada urutan hasil pembulatan.
 4. **Baca nilainya dari data terurut.** Nilai inilah jawabannya, bukan posisinya.
-5. **Cek kewajaran hasil.** Harus berlaku $Q_1 \leq Q_2 \leq Q_3$, dan semua ukuran letak harus berada di antara nilai minimum dan maksimum data.
+5. **Cek kewajaran hasil.** Harus berlaku $Q_1 \leq Q_2 \leq Q_3$, dan semua ukuran letak harus berada di antara nilai minimum dan maksimum data. Persentil sangat ekstrem pada $n$ kecil (misalnya $P_{95}$ dari sembilan nilai, posisinya $9{,}5$) menuntut nilai di luar data yang ada; tandai keadaan itu dan jangan mengarang nilai urutan yang tidak ada — persentil ekor memang tidak stabil pada sampel kecil.
 
 ## Contoh soal
 
@@ -195,9 +208,7 @@ Posisi $3{,}9$ dibulatkan ke bilangan bulat terdekat, yaitu $4$. Nilai urutan ke
 </Langkah>
 <Langkah judul="Cek dan jawaban akhir">
 
-**Cek.** $P_{70} = 27$ berarti sekitar 70% data berada di bawah 27: delapan dari dua belas nilai memang di bawah 27.
-
-$D_3 = 13$ berarti sekitar 30% data berada di bawah 13: tiga dari dua belas nilai di bawahnya. Keduanya berada di rentang data.
+**Cek.** $P_{70} = 27$ berarti sekitar 70% data berada di bawah 27: delapan dari dua belas nilai memang di bawah 27. $D_3 = 13$ berarti sekitar 30% data berada di bawah 13: tiga dari dua belas nilai di bawahnya. Keduanya berada di rentang data.
 
 **Jawaban akhir.** $P_{70} = \boxed{27}$ dan $D_3 = \boxed{13}$.
 
@@ -225,11 +236,9 @@ $$
 </Langkah>
 <Langkah judul="Langkah 2 · Baca nilai dengan aturan yang sesuai">
 
-Posisi $Q_1$ adalah 2,5, jadi $Q_1$ adalah rata-rata nilai urutan ke-2 (12) dan ke-3 (13): $(12+13)/2 = \boxed{12{,}5}$.
-
-Posisi $Q_2$ adalah 5, jadi $Q_2$ adalah nilai urutan ke-5, yaitu $\boxed{16}$.
-
-Posisi $Q_3$ adalah 7,5, jadi $Q_3$ adalah rata-rata nilai urutan ke-7 (18) dan ke-8 (21): $(18+21)/2 = \boxed{19{,}5}$.
+- **$Q_1$:** posisi 2,5, jadi rata-rata nilai urutan ke-2 (12) dan ke-3 (13): $(12+13)/2 = \boxed{12{,}5}$.
+- **$Q_2$:** posisi 5, jadi nilai urutan ke-5, yaitu $\boxed{16}$.
+- **$Q_3$:** posisi 7,5, jadi rata-rata nilai urutan ke-7 (18) dan ke-8 (21): $(18+21)/2 = \boxed{19{,}5}$.
 
 <Gambar src="/materi-berbayar/msp/letak-posisi-kuartil.png" alt="Diagram titik data 11, 12, 13, 16, 16, 17, 18, 21, 22 dengan garis putus-putus Q1 12,5, Q2 16, dan Q3 19,5." width={1360} height={544} caption="Kuartil data hlm. 14. Q1 dan Q3 jatuh di antara dua nilai, jadi keduanya dirata-ratakan; Q2 jatuh tepat pada satu nilai." />
 
@@ -281,6 +290,14 @@ Posisi $Q_3$ adalah 7,5, jadi $Q_3$ adalah rata-rata nilai urutan ke-7 (18) dan 
 </Benar>
 
 </KesalahanUmum>
+
+| Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
+| --- | --- | --- |
+| Melaporkan posisi sebagai nilai, misalnya $Q_1 = 2{,}5$ | Posisi adalah nomor urut tanpa satuan data | Baca atau rata-ratakan nilai pada urutan itu, misalnya $Q_1 = 12{,}5$ |
+| Menginterpolasi posisi $9{,}1$ | Itu konvensi lain, bukan aturan dosen hlm. 13 | Bulatkan ke urutan ke-9, lalu ambil nilainya apa adanya |
+| Membaca urutan dari data mentah | Posisi hanya bermakna setelah pengurutan | Urutkan dulu, beri nomor urut, baru hitung posisi |
+| Menafsirkan $P_{80}$ sebagai "80% data di atasnya" | Persentil membatasi bagian terbawah | Tulis: sekitar 80% data berada pada atau di bawah $P_{80}$ |
+| Memakai $n$ menggantikan $n+1$ | Menggeser semua posisi dan bisa mengubah nilai yang terbaca | Tulis rumus posisi $i(n+1)$ secara eksplisit sebelum substitusi |
 
 ## Ringkasan
 
@@ -352,9 +369,7 @@ Mean tidak bisa membuktikan janji itu. Mean 2,5 hari bisa terjadi bersamaan deng
 
 **Diketahui.** Tim QC mencatat waktu pengiriman sembilan pesanan (dalam hari), sudah terurut: $1$, $2$, $2$, $3$, $4$, $5$, $6$, $8$, $12$, dengan $n = 9$.
 
-**Ditanya.** (a) Hitung $P_{80}$.
-
-(b) Hitung $Q_3$. (c) Tuliskan interpretasi $P_{80}$ sebagai pernyataan jaminan layanan.
+**Ditanya.** (a) Hitung $P_{80}$. (b) Hitung $Q_3$. (c) Tuliskan interpretasi $P_{80}$ sebagai pernyataan jaminan layanan.
 
 </Langkah>
 <Langkah judul="Ide/Strategi Pengerjaan">
@@ -392,11 +407,9 @@ $Q_3$ adalah rata-rata nilai urutan ke-7 ($6$) dan ke-8 ($8$): $(6+8)/2 = \boxed
 
 **Interpretasi.** $P_{80} = 8$ hari berarti 80% pesanan tiba dalam 8 hari atau kurang, dan 20% sisanya lebih lambat dari itu. Perusahaan bisa menjanjikan "80% pesanan tiba dalam 8 hari" berdasarkan angka ini.
 
-**Cek.** Tujuh dari sembilan nilai berada di bawah atau sama dengan 8, yaitu sekitar 78%, dekat dengan 80% yang dijanjikan definisi. Berlaku pula $Q_3 = 7 \leq P_{80} = 8$, sesuai karena $Q_3$ adalah persentil ke-75.
+> **Cek:** Tujuh dari sembilan nilai berada di bawah atau sama dengan 8, yaitu sekitar 78%, dekat dengan 80% yang dijanjikan definisi. Berlaku pula $Q_3 = 7 \leq P_{80} = 8$, sesuai karena $Q_3$ adalah persentil ke-75.
 
-**Jawaban akhir.** (a) $P_{80} = \boxed{8}$ hari.
-
-(b) $Q_3 = \boxed{7}$ hari. (c) 80% pesanan tiba dalam 8 hari atau kurang.
+**Jawaban akhir.** (a) $P_{80} = \boxed{8}$ hari. (b) $Q_3 = \boxed{7}$ hari. (c) 80% pesanan tiba dalam 8 hari atau kurang.
 
 </Langkah>
 </Contoh>

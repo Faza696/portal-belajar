@@ -50,13 +50,39 @@ Sebaran eksponensial yang menjawab pertanyaan itu — dengan satu parameter yang
 
 Bayangkan kamu berdiri di halte memperhatikan bus yang lewat. Ada dua pertanyaan yang bisa kamu ajukan tentang arus bus yang sama.
 
-Pertanyaan pertama: "Dalam satu jam, ada berapa bus yang lewat?" Itu pertanyaan menghitung — wilayahnya Poisson, dan jawabannya bilangan cacah. Pertanyaan kedua: "Sudah berdiri di sini, berapa lama lagi sampai bus berikutnya datang?" Itu pertanyaan menunggu — wilayahnya eksponensial, dan jawabannya waktu kontinu.
+- **Pertanyaan menghitung:** "Dalam satu jam, ada berapa bus yang lewat?" Wilayahnya Poisson, dan jawabannya bilangan cacah.
+- **Pertanyaan menunggu:** "Sudah berdiri di sini, berapa lama lagi sampai bus berikutnya datang?" Wilayahnya eksponensial, dan jawabannya waktu kontinu.
 
 Dua-duanya memakai $\lambda$ yang sama. Rata-rata waktu antar-kejadian adalah $1/\lambda$, kebalikan dari laju kejadiannya: bus makin sering lewat, makin singkat kamu menunggu.
 
 </BahasaGampang>
 
 <CekPaham pertanyaan="Server mengalami gangguan rata-rata 0,02 kali per hari. Rata-rata berapa hari jarak antar-gangguan?" jawaban="1/λ = 1/0,02 = 50 hari. λ adalah laju per hari, jadi waktu tunggu rata-ratanya adalah kebalikannya." judul="Cek cepat sebelum masuk rumus" />
+
+### Kurva yang selalu menurun: luas, titik nol, dan densitas di atas 1
+
+Gambar densitas eksponensial mulai dari titik tertingginya di nol lalu menurun terus, dengan ekor kanan yang panjang dan tipis. Bentuk itu bercerita jujur: waktu tunggu pendek adalah yang paling lazim per satuan waktu, tetapi waktu tunggu yang sangat panjang tetap mungkin, hanya makin jarang.
+
+- **Luas adalah peluang.** $P(X > x)$ adalah luas ekor di kanan ambang $x$, dan $P(X < x)$ luas di kirinya; keduanya selalu berjumlah 1. Rumus $e^{-\lambda x}$ nanti tidak lain adalah luas ekor itu yang sudah dihitungkan untuk kita.
+- **Satu titik berpeluang nol.** $P(X = c) = 0$ untuk waktu $c$ mana pun, termasuk $c = 0$, walau kurvanya paling tinggi di sana. Karena itu $P(X \le x)$ dan $P(X < x)$ bernilai sama, dan "tepat 30 hari" bukan pertanyaan yang bermakna pada sebaran ini.
+- **Densitas boleh melebihi 1.** Densitas eksponensial di nol adalah $\lambda$ itu sendiri, jadi loket dengan $\lambda = 15$ per jam mempunyai densitas awal 15 per jam. Angka 15 itu tinggi kurva per satuan jam, bukan peluang; peluangnya baru muncul setelah luas di bawah kurva dihitung.
+- **Rata-rata bukan titik tengah peluang.** Ekor kanan yang panjang menarik rata-rata ke kanan, sehingga $P(X < 1/\lambda) = 1 - e^{-1} \approx 0{,}6321$: sekitar 63% waktu tunggu berada di bawah rata-ratanya. Mediannya $\frac{\ln 2}{\lambda}$, untuk server $\lambda = 0{,}02$ per hari berarti $34{,}66$ hari, jauh di bawah rata-rata 50 hari.
+- **$X$ besar melawan $x$ kecil.** $X$ adalah peubah acaknya, yaitu waktu tunggu yang belum diamati, sedangkan $x$ adalah ambang tertentu yang ditanyakan soal. $\lambda$ bukan waktu sama sekali: $\lambda$ adalah laju kejadian per satuan waktu.
+
+### Sifat tanpa ingatan: server yang tidak merasa sudah lama aman
+
+Ini sifat paling mengejutkan di bab ini, dan sifat khas eksponensial di antara sebaran kontinu. Kalau sebuah kejadian belum juga datang setelah kita menunggu selama $s$, peluang menunggu sekurang-kurangnya $t$ lagi persis sama seperti peluang menunggu $t$ sejak awal.
+
+$$
+P(X > s+t \mid X > s) = P(X > t) = e^{-\lambda t}
+$$
+
+Ambil server $\lambda = 0{,}02$ per hari yang sudah 30 hari tanpa gangguan. Peluang server itu bertahan sekurang-kurangnya 10 hari lagi adalah $P(X > 40 \mid X > 30) = e^{-(0{,}02)(10)} = 0{,}8187$ — sama persis dengan peluang server yang baru saja diperbaiki bertahan 10 hari.
+
+- **Jangan tertukar dengan peluang tanpa syarat.** $P(X > 40) = e^{-0{,}8} = 0{,}4493$ menjawab pertanyaan lain, yaitu peluang sejak awal bertahan 40 hari penuh. Begitu kita *tahu* 30 hari pertama sudah terlewati dengan aman, 30 hari itu berhenti dihitung.
+- **Tidak ada utang keberuntungan.** Gangguan tidak menjadi "sudah waktunya" hanya karena server lama aman, dan tidak pula menjadi lebih jarang. Perasaan bahwa yang lama aman pasti segera rusak adalah intuisi manusia, bukan isi model ini.
+- **Sifat ini asumsi model, bukan hukum alam.** Mesin yang aus, baterai yang menua, atau lampu yang meredup memang makin rawan seiring umur, dan waktu tunggunya tidak lagi eksponensial. Pakai sifat tanpa ingatan hanya bila soal menyatakan prosesnya Poisson atau waktu tunggunya eksponensial.
+- **Jangan pinjamkan ke tetangganya.** Sebaran seragam jelas beringatan — kalau $X$ seragam 10–50 dan sudah diketahui melampaui 40, sisanya tinggal 40–50 — dan cacahan Poisson juga bukan tempat sifat ini dipakai. Sifat tanpa ingatan melekat pada waktu tunggu eksponensialnya.
 
 ## Definisi formal
 
@@ -77,6 +103,22 @@ Dua-duanya memakai $\lambda$ yang sama. Rata-rata waktu antar-kejadian adalah $1
 
 </KamusSimbol>
 
+> **Hati-hati pada kata "rata-rata" di definisi deck.** $\lambda$ adalah rata-rata *banyaknya kejadian* per satuan waktu, bukan rata-rata *lamanya menunggu*. Rata-rata menunggu adalah kebalikannya, $1/\lambda$ — tertukar keduanya adalah kesalahan termahal di subbab ini.
+
+### Satu proses, dua sebaran: Poisson melawan eksponensial
+
+| Aspek | Poisson (5.4) | Eksponensial (halaman ini) |
+| --- | --- | --- |
+| Yang diukur $X$ | Banyak kejadian dalam satu bentangan waktu | Lama menunggu sampai kejadian berikutnya |
+| Jenis peubah | Diskret: $0, 1, 2, \ldots$ | Kontinu: $x \ge 0$ |
+| Bunyi pertanyaan | "Berapa kali", "berapa banyak", "tepat 2 gangguan" | "Berapa lama sampai", "jarak antar-kejadian", "bertahan lebih dari" |
+| Peluang satu nilai | Positif, dan memang itu yang ditanyakan | Selalu nol; yang bermakna peluang interval atau ekor |
+| Peran $\lambda$ | Diskalakan ke bentangan soal, mis. $0{,}02 \times 100 = 2$ per 100 hari | Dikalikan ambang waktu $x$ dalam satuan yang sama, mis. $0{,}02 \times 30 = 0{,}6$ |
+| Rataan $X$ | $\lambda$ pada bentangan itu | $1/\lambda$ |
+| Rumus andalan | $\frac{e^{-\lambda} \lambda^X}{X!}$ | $P(X > x) = e^{-\lambda x}$ |
+
+Keduanya dikunci oleh $\lambda$ yang sama, jadi soal gabungan sering memberi laju satu kali lalu menanyakan cacahan dan waktu tunggu bergantian. Tugas pertamamu pada tiap anak soal bukan menghitung, melainkan memutuskan $X$ sedang menghitung kejadian atau mengukur waktu.
+
 ## Rumus
 
 <Rumus judul="Peluang waktu antar-kedatangan (hlm. 39)" latex={'P(X < x) = 1 - e^{-\\lambda x}, \\quad P(X > x) = e^{-\\lambda x}'}>
@@ -93,6 +135,28 @@ Rata-rata waktu tunggunya adalah $1/\lambda$: laju 15 per jam berarti rata-rata 
 
 </Rumus>
 
+### Densitas, ragam, dan median di balik rumus ekor itu
+
+Deck langsung memberi peluang ekornya karena itulah yang ditanyakan di ujian. Kurva yang luas ekornya $e^{-\lambda x}$ adalah densitas berikut, dan dari kurva yang sama turun rataan, ragam, serta mediannya.
+
+$$
+f(x) = \lambda e^{-\lambda x} \quad \text{untuk } x \ge 0, \qquad \mu = \frac{1}{\lambda}, \qquad \sigma^2 = \frac{1}{\lambda^2}, \qquad \text{median} = \frac{\ln 2}{\lambda}.
+$$
+
+- **Simpangan baku sama dengan rata-ratanya.** $\sigma = 1/\lambda$, jadi server dengan rata-rata jarak antar-gangguan 50 hari juga mempunyai simpangan baku 50 hari dan ragam $2500$ hari kuadrat. Penyebaran sebesar rata-ratanya sendiri adalah tanda sebaran yang sangat lebar dan menjulur ke kanan.
+- **Satu parameter mengunci segalanya.** Begitu $\lambda$ diketahui, rataan, simpangan baku, dan median tidak bisa dipilih bebas lagi. Kalau data nyata simpangan bakunya jauh lebih kecil dari rata-ratanya, model eksponensial patut dicurigai.
+- **Median di bawah rata-rata.** $\ln 2 \approx 0{,}6931$, jadi median selalu sekitar 69% dari rata-rata. Inilah patokan yang benar untuk menebak apakah satu peluang ekor berada di atas atau di bawah separuh — bukan rata-ratanya.
+
+### Interval di tengah: kurangkan dua ekor
+
+Soal "antara $c$ dan $d$" tidak butuh rumus baru. Luas di antara kedua ambang adalah luas ekor sejak $c$ dikurangi luas ekor sejak $d$ yang tidak ikut diminta.
+
+$$
+P(c < X < d) = e^{-\lambda c} - e^{-\lambda d}, \qquad c < d.
+$$
+
+Untuk server yang sama, peluang gangguan berikutnya datang antara 10 dan 30 hari adalah $e^{-0{,}2} - e^{-0{,}6} = 0{,}8187 - 0{,}5488 = 0{,}2699$. Urutannya tidak boleh dibalik: ekor dari ambang yang lebih kecil selalu lebih luas, jadi pengurangan yang benar tidak pernah menghasilkan angka negatif.
+
 <KapanDipakai judul="Sinyal kata kunci di soal">
 
 - Frasa **"waktu antara dua kejadian"**, **"waktu sampai kejadian berikutnya"**, atau **"jarak antar-kedatangan"** menunjuk eksponensial, bukan Poisson.
@@ -108,6 +172,21 @@ Rata-rata waktu tunggunya adalah $1/\lambda$: laju 15 per jam berarti rata-rata 
 3. **Pilih arah peluangnya:** $P(X < x) = 1 - e^{-\lambda x}$ atau $P(X > x) = e^{-\lambda x}$. Kenapa: keduanya adalah komplemen satu sama lain; memilih yang salah membalik jawaban.
 4. **Substitusikan dan hitung $e^{-\lambda x}$**, lalu komplemenkan bila perlu. Kenapa: satu-satunya hitungan adalah satu pangkat eksponensial.
 5. **Tafsirkan dengan satuan waktunya** dan, bila ditanyakan, sebutkan rata-rata $1/\lambda$. Kenapa: angka peluang tanpa satuan waktu tidak bermakna pada sebaran ini.
+
+### Peta tipe pertanyaan
+
+| Yang ditanyakan | Gerak pertama | Rumus yang dipakai | Cek kewarasan |
+| --- | --- | --- | --- |
+| Menunggu kurang dari $x$ | Samakan satuan $\lambda$ dan $x$ | $1 - e^{-\lambda x}$ | Naik mendekati 1 bila $x$ membesar |
+| Bertahan lebih dari $x$ | Kenali ini ekor kanan | $e^{-\lambda x}$ | Bernilai 1 pada $x = 0$, menyusut bila $x$ membesar |
+| Kejadian antara $c$ dan $d$ | Gambar dua ekornya | $e^{-\lambda c} - e^{-\lambda d}$ | Hasilnya positif dan tidak melebihi ekor ambang kecilnya |
+| Tepat pada waktu $c$ | Berhenti menghitung | $P(X = c) = 0$ | Densitas $\lambda e^{-\lambda c}$ adalah tinggi, bukan jawaban |
+| Sudah menunggu $s$, berapa peluang $t$ lagi | Buang $s$ yang sudah terlewati | $e^{-\lambda t}$ (tanpa ingatan) | Jawabannya sama seperti menunggu $t$ sejak awal |
+| Rata-rata dan simpangan baku tunggu | Balik lajunya | $\mu = \sigma = 1/\lambda$ | Satuannya waktu, bukan kejadian per waktu |
+| Ambang yang dicapai $p$ bagian peluang | Balik rumus kumulatifnya dengan $\ln$ | $x = \frac{-\ln(1-p)}{\lambda}$ | $p = 0{,}5$ harus mengembalikan median $\frac{\ln 2}{\lambda}$ |
+| Berapa banyak kejadian dalam satu bentangan | Pindah sebaran | Poisson 5.4, $\lambda$ diskalakan ke bentangan itu | Jawabannya peluang cacahan, bukan waktu |
+
+Baris ambang itu berguna untuk perencanaan: dengan $\lambda = 0{,}02$ per hari, $p = 0{,}90$ memberi $x = \frac{-\ln(0{,}10)}{0{,}02} \approx 115{,}13$ hari. Artinya 90% gangguan berikutnya datang dalam 115,13 hari — jauh melampaui rata-rata 50 hari, karena ekor kanannya memang panjang.
 
 <Gambar src="/materi-berbayar/msp/eksponensial-densitas-dan-ekor.png" alt="Kurva densitas eksponensial λ=0,02 per hari dengan arsiran ekor X lebih dari 30 hari seluas 0,5488." width={1280} height={640} caption="Densitas eksponensial menurun sejak nol; luas ekor di kanan 30 hari adalah P(X > 30) = 0,5488 untuk λ = 0,02 per hari (hlm. 39)." />
 
@@ -141,7 +220,7 @@ $$
 </Langkah>
 <Langkah judul="Cek dan jawaban akhir">
 
-**Cek.** Rata-rata waktu antar-kedatangan adalah $1/15$ jam = 4 menit; tiga menit berada di bawah rata-rata itu, jadi peluang menunggu kurang dari tiga menit sedikit di atas separuh — 0,5276 masuk akal.
+**Cek.** Rata-rata waktu antar-kedatangan adalah $1/15$ jam = 4 menit, tetapi patokan separuh peluang adalah mediannya, $\frac{\ln 2}{15}$ jam $\approx 2{,}77$ menit. Tiga menit sedikit di atas median itu, jadi peluang menunggu kurang dari tiga menit sedikit di atas separuh — 0,5276 masuk akal.
 
 **Jawaban akhir.** $P(X < 3 \text{ menit}) = \boxed{0{,}5276}$.
 
@@ -207,7 +286,7 @@ $$
 </Langkah>
 <Langkah judul="Cek dan jawaban akhir">
 
-**Cek.** Komplemennya $P(X < 30) = 1 - 0{,}5488 = 0{,}4512$; karena 30 hari di bawah rata-rata 50 hari, peluang menunggu lebih lama dari 30 hari memang sedikit di atas separuh.
+**Cek.** Komplemennya $P(X < 30) = 1 - 0{,}5488 = 0{,}4512$. Patokan separuhnya bukan rata-rata 50 hari melainkan median $\frac{\ln 2}{0{,}02} \approx 34{,}66$ hari; karena 30 hari di bawah median itu, peluang menunggu lebih lama dari 30 hari memang sedikit di atas separuh.
 
 **Jawaban akhir.** $P(X > 30) = \boxed{0{,}5488}$.
 
@@ -264,6 +343,20 @@ $$
 
 </KesalahanUmum>
 
+### Tabel jebakan klasik untuk dibawa ke ujian
+
+| Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
+| --- | --- | --- |
+| Memasukkan $\lambda = 15$ per jam dan $x = 3$ menit apa adanya | Pangkatnya menjadi $45$ dan $1 - e^{-45}$ praktis 1, seolah pelanggan pasti datang | Tulis satuan di samping $\lambda$ dan $x$, lalu samakan: $3$ menit $= 0{,}05$ jam, atau $\lambda = 0{,}25$ per menit; keduanya memberi pangkat $0{,}75$ |
+| Menukar $\lambda$ dengan $1/\lambda$ | $\lambda$ adalah laju kejadian per satuan waktu, $1/\lambda$ lama menunggu; $\lambda = 0{,}02$ per hari berarti rata-rata 50 hari, bukan $0{,}02$ hari | Uji satuannya: kalau jawabannya disebut hari atau menit, angkanya harus lahir dari $1/\lambda$ |
+| Menskalakan $\lambda$ seperti Poisson lalu tetap mengalikannya dengan $x$ | Bentangan waktunya terhitung dua kali; pada eksponensial perkalian $\lambda x$ sudah merupakan penskalaan itu | Pilih satu jalan: $\lambda$ per satuan waktu dikali ambang $x$ dalam satuan yang sama, selesai |
+| Menjawab $P(X > 30) = 1 - e^{-0{,}6}$ | Bentuk komplemen adalah arah "kurang dari"; ekor kanan adalah $e^{-\lambda x}$ itu sendiri | Uji $x = 0$: peluang menunggu lebih dari nol harus 1, dan hanya $e^{-\lambda x}$ yang memenuhinya |
+| Menghitung interval sebagai $e^{-\lambda d} - e^{-\lambda c}$ | Ekor dari ambang yang lebih besar lebih sempit, jadi hasilnya negatif | Ekor ambang kecil dikurangi ekor ambang besar; peluang negatif berarti urutannya terbalik |
+| Menganggap densitas awal 15 per jam sebagai peluang, atau $P(X = c)$ positif | Densitas adalah tinggi kurva per satuan waktu dan boleh melebihi 1; satu titik tidak punya luas | Peluang selalu luas ekor atau interval, dan tidak pernah melebihi 1 |
+| Menyimpulkan peluang di atas atau di bawah separuh dari rata-rata | Sekitar 63% waktu tunggu berada di bawah rata-rata $1/\lambda$, jadi rata-rata bukan titik separuh | Bandingkan ambangnya dengan median $\frac{\ln 2}{\lambda}$ |
+| Memakai sifat tanpa ingatan untuk mesin yang aus, sebaran seragam, atau cacahan Poisson | Sifat itu isi asumsi eksponensial, bukan sifat semua waktu tunggu; keausan justru membuat masa lalu penting | Pakai hanya bila soal menyatakan proses Poisson atau waktu tunggu eksponensial, dan buang waktu yang sudah terlewati dari hitungan |
+| Mengira server yang lama aman "sudah waktunya" rusak | Pada model ini peluang $t$ hari berikutnya tidak berubah oleh $s$ hari aman yang sudah lewat | Tulis $P(X > s+t \mid X > s) = e^{-\lambda t}$ sebelum memasukkan angka |
+
 ## Ringkasan
 
 <Ringkasan>
@@ -305,7 +398,10 @@ Ambil satu proses (gangguan server, $\lambda = 0{,}02$ per hari), lalu rumuskan 
 </Langkah>
 <Langkah judul="Jawab · Berapa banyak melawan berapa lama">
 
-Ambil gangguan server dengan $\lambda = 0{,}02$ per hari. Pertanyaan **Poisson** menanyakan cacahan: "berapa peluang tepat 2 gangguan terjadi dalam 100 hari?" Variabelnya diskret (0, 1, 2, ...), dijawab dengan $P(X) = \frac{e^{-\lambda} \lambda^X}{X!}$ setelah $\lambda$ diskalakan ke 100 hari. Pertanyaan **eksponensial** menanyakan waktu tunggu: "berapa peluang gangguan berikutnya baru terjadi setelah lebih dari 30 hari?" Variabelnya kontinu (waktu), dijawab dengan $P(X > 30) = e^{-(0{,}02)(30)}$.
+Ambil gangguan server dengan $\lambda = 0{,}02$ per hari, lalu ajukan dua pertanyaan pada proses yang sama itu.
+
+- **Poisson menanyakan cacahan:** "berapa peluang tepat 2 gangguan terjadi dalam 100 hari?" Variabelnya diskret (0, 1, 2, ...), dijawab dengan $P(X) = \frac{e^{-\lambda} \lambda^X}{X!}$ setelah $\lambda$ diskalakan ke 100 hari menjadi $0{,}02 \times 100 = 2$.
+- **Eksponensial menanyakan waktu tunggu:** "berapa peluang gangguan berikutnya baru terjadi setelah lebih dari 30 hari?" Variabelnya kontinu (waktu), dijawab dengan $P(X > 30) = e^{-(0{,}02)(30)}$.
 
 Keduanya adalah dua sisi proses yang sama: laju $\lambda$ yang besar berarti banyak kejadian per satuan waktu (Poisson) sekaligus waktu tunggu yang pendek (eksponensial, rata-rata $1/\lambda$). Uji cepatnya adalah melihat variabel pada soal: bila yang ditanyakan "berapa kali/berapa banyak", itu Poisson; bila yang ditanyakan "berapa lama sampai", itu eksponensial. Menukar keduanya berarti menjawab pertanyaan yang tidak ditanyakan.
 
@@ -329,7 +425,10 @@ Hitung $1/\lambda$, lalu tafsirkan sebagai jarak khas antar-gangguan — dan ing
 
 Dengan $\lambda = 0{,}02$ per hari, rata-rata jarak antar-gangguan adalah $1/0{,}02 = 50$ hari. Bagi tim pemeliharaan, angka ini adalah patokan perencanaan: dalam jangka panjang gangguan datang kira-kira sekali per 50 hari, sehingga jadwal inspeksi dan anggaran perbaikan bisa disusun mengikuti ritme itu.
 
-Tetapi rata-rata bukan janji. Sebaran eksponensial menyebar lebar: peluang gangguan berikutnya datang dalam 10 hari saja adalah $1 - e^{-0{,}2} = 0{,}1813$, dan peluang server bertahan lebih dari 30 hari hanya $e^{-0{,}6} = 0{,}5488$.
+Tetapi rata-rata bukan janji, karena sebaran eksponensial menyebar lebar dan mediannya saja hanya $\frac{\ln 2}{0{,}02} \approx 34{,}66$ hari.
+
+- **Gangguan cepat:** peluang gangguan berikutnya datang dalam 10 hari saja adalah $1 - e^{-0{,}2} = 0{,}1813$.
+- **Bertahan sebulan:** peluang server bertahan lebih dari 30 hari hanya $e^{-0{,}6} = 0{,}5488$.
 
 Artinya, hampir separuh gangguan datang lebih cepat dari 30 hari meskipun rata-ratanya 50 hari. Perencanaan yang hanya berpatokan pada rata-rata akan sering kecolongan; yang benar adalah memakai seluruh sebarannya — misalnya menyiapkan prosedur darurat untuk gangguan yang datang dalam hitungan hari, karena peluangnya hampir satu dari lima.
 
@@ -371,7 +470,7 @@ $$
 </Langkah>
 <Langkah judul="Cek dan jawaban akhir">
 
-**Cek.** Rata-rata jarak antar-gangguan $1/0{,}02 = 50$ hari. Ambang 30 hari di bawah rata-rata memberi peluang bertahan sedikit di atas separuh (0,5488), dan ambang 10 hari yang jauh lebih pendek memberi peluang gangguan yang kecil (0,1813) — keduanya sejalan.
+**Cek.** Rata-rata jarak antar-gangguan $1/0{,}02 = 50$ hari dan mediannya $\frac{\ln 2}{0{,}02} \approx 34{,}66$ hari. Ambang 30 hari di bawah median memberi peluang bertahan sedikit di atas separuh (0,5488), dan ambang 10 hari yang jauh lebih pendek memberi peluang gangguan yang kecil (0,1813) — keduanya sejalan.
 
 **Jawaban akhir.** $P(X > 30) = \boxed{0{,}5488}$ dan $P(X < 10) = \boxed{0{,}1813}$.
 

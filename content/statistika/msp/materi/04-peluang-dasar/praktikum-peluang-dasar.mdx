@@ -32,7 +32,7 @@ Empat subbab sebelumnya membahas teori peluang dasar dari Chapter 4 hlm. 1–36.
 
 **Tag posisi bab: Pra-UTS.** Bab 4 adalah materi pra-UTS. Keterampilan yang dilatih di sini — membaca tabel kontingensi, membedakan peluang gabungan, marjinal, dan bersyarat, serta merevisi peluang dengan Bayes — adalah fondasi langsung distribusi peluang Bab 5 dan inferensi Bab 8–10.
 
-Angka empiris pada halaman ini dihitung dari 100 percobaan yang tersimpan, bukan dari menjalankan ulang `RAND`/`RANDBETWEEN` — hasil kedua fungsi itu memang berubah tiap perhitungan.
+- Angka empiris pada halaman ini dihitung dari 100 percobaan yang tersimpan, bukan dari menjalankan ulang `RAND`/`RANDBETWEEN` — hasil kedua fungsi itu memang berubah tiap perhitungan.
 
 </Catatan>
 
@@ -44,13 +44,32 @@ Ingat: empat subbab sebelumnya memberi kamu seluruh rumus yang dipakai di lembar
 
 ## Gambaran dan intuisi
 
+### Pilar 1 — Satu run adalah satu realisasi, bukan hukumnya
+
 Bayangkan kamu melempar satu koin 100 kali. Kamu tidak akan terkejut bila sisi angka muncul 47 kali, bukan tepat 50 kali.
 
 Peluang teoritisnya tetap $0{,}5$, tetapi hasil 100 lemparan adalah *satu* realisasi acak yang boleh menyimpang. Lempar 10.000 kali, dan proporsi sisi angka hampir pasti sangat dekat ke $0{,}5$.
 
+### Pilar 2 — Dua simulasi, dua struktur peluang
+
 Lembar praktikum ini melakukan persis hal itu di Excel, tetapi dengan dua percobaan yang lebih kaya. Simulasi A memilih 1 dari 439 mahasiswa secara acak sebanyak 100 kali, lalu mencatat kategori jenis kelamin dan pilihan mata kuliah tiap mahasiswa yang terpilih.
 
-Simulasi B mengarang 100 sumur minyak: tiap sumur berhasil dengan peluang $0{,}4$, lalu dites dengan peluang yang bergantung pada hasil sumurnya. Dari 100 baris itu kamu menghitung peluang empiris — frekuensi teramati dibagi 100 — dan membandingkannya dengan peluang teoritis dari tabel dan rumus Bayes.
+Nomor yang sama boleh muncul lagi pada baris lain karena tiap baris memanggil `RANDBETWEEN` sendiri. Modelnya adalah pemilihan **dengan pengembalian**, sehingga peluang kategori tetap sama pada setiap percobaan. Simulasi B mengarang 100 sumur minyak: tiap sumur berhasil dengan peluang $0{,}4$, lalu dites dengan peluang yang bergantung pada hasil sumurnya.
+
+| Aspek | Simulasi A | Simulasi B |
+| --- | --- | --- |
+| Satu percobaan | Memilih 1 nomor mahasiswa | Mengarang 1 sumur lalu status tesnya |
+| Pembangkit | `RANDBETWEEN(1,439)` | Dua kolom `RAND()` |
+| Struktur yang dilatih | Gabungan, marjinal, bersyarat dari tabel | Prior, likelihood, dan revisi Bayes |
+| Kunci pembanding | Tabel 439 mahasiswa | $P(S)=0{,}4$, $P(D\mid S)=0{,}6$, $P(D\mid U)=0{,}2$ |
+
+Dari 100 baris tiap simulasi, kamu menghitung peluang empiris sebagai frekuensi teramati dibagi 100. Angka empiris itu lalu dibandingkan dengan peluang teoritis dari tabel dan rumus Bayes.
+
+### Pilar 3 — Seberapa jauh selisih yang masih wajar?
+
+Untuk kejadian "Laki-laki atau Statistik", peluang teoritisnya $305/439 \approx 0{,}6948$. Pada $n=100$, skala fluktuasi proporsi empirisnya kira-kira $\sqrt{p(1-p)/n} \approx 0{,}0461$. Selisih teramati $0{,}0352$ lebih kecil daripada satu skala fluktuasi tersebut, dan angka $0{,}0461$ adalah hitungan deterministik dari $p$ dan $n$, bukan hasil menjalankan simulasi baru.
+
+Pada $n=10.000$, skala yang sama menyusut menjadi kira-kira $0{,}0046$. Penyusutan sebanding $1/\sqrt{n}$ inilah inti intuisi hukum bilangan besar pada praktikum ini.
 
 <BahasaGampang judul="Teoritis itu peta, empiris itu hasil jalan-jalanmu">
 
@@ -58,13 +77,15 @@ Peta bilang jarak dari kampus ke pantai itu 10 km. Angka di peta itu rapi dan pa
 
 Lalu kamu benar-benar berangkat sambil menyalakan odometer, dan hasil perjalananmu tercatat 10,4 km karena sempat mampir dan berputar sedikit. Peluang teoritis adalah angka di peta; peluang empiris adalah angka hasil jalanmu sendiri.
 
-Selisih kecil di antara keduanya pada 100 percobaan itu wajar. Selisih kecil itu bukan tanda petanya salah.
+- Selisih kecil di antara keduanya pada 100 percobaan itu wajar, dan selisih kecil itu bukan tanda petanya salah.
 
 </BahasaGampang>
 
 <CekPaham pertanyaan="Simulasi 100 percobaan menghasilkan peluang empiris 0,73, sedangkan peluang teoritisnya 0,6948. Apakah rumus teoritisnya salah?" jawaban="Tidak. Selisih 0,0352 pada 100 percobaan adalah penyimpangan acak yang wajar. Peluang empiris baru mendekati peluang teoritis bila banyaknya percobaan diperbesar." judul="Cek cepat sebelum membuka Excel" />
 
 ## Definisi formal
+
+### Pilar 1 — Peluang empiris sebagai frekuensi relatif
 
 <Definisi judul="Peluang empiris dari simulasi">
 
@@ -78,11 +99,24 @@ Di lembar praktikum, pembilangnya dihitung dengan `COUNTIF` (atau `COUNTIFS` unt
 
 </Definisi>
 
+### Pilar 2 — Pembangkit acak dan sifat volatil
+
 <Definisi judul="Dua pembangkit bilangan acak Excel yang dipakai">
 
 `RANDBETWEEN(bawah, atas)` menghasilkan satu bilangan bulat acak yang seragam di antara `bawah` dan `atas` (keduanya termasuk). `RAND()` menghasilkan satu bilangan desimal acak yang seragam pada interval $[0, 1)$. Keduanya **volatil**: nilainya diganti baru setiap kali Excel menghitung ulang lembar, sehingga hasil simulasi tidak pernah sama persis dari satu perhitungan ke perhitungan berikutnya.
 
 </Definisi>
+
+### Pilar 3 — Asumsi agar simulasi mewakili modelnya
+
+Simulasi hanya memeriksa rumus bila aturan acak pada lembar sama dengan asumsi rumus tersebut. Tabel berikut adalah daftar periksa sebelum angka empiris dibandingkan dengan angka teoritis.
+
+| Asumsi | Wujud pada lembar | Akibat bila dilanggar |
+| --- | --- | --- |
+| Percobaan saling bebas | Tiap baris memanggil fungsi acak sendiri | Frekuensi antarbaris saling memengaruhi |
+| Peluang tetap tiap percobaan | Batas kategori dan potongan peluang tidak berubah | Empiris mengukur campuran beberapa model |
+| Kategori saling lepas dan lengkap | Setiap nomor atau bilangan acak masuk tepat satu kategori | Total frekuensi tidak sama dengan $n$ |
+| Syarat diterapkan pada tahap kedua | Potongan dites bergantung pada hasil S atau U | Struktur Bayes berubah menjadi peluang tak bersyarat |
 
 <KamusSimbol judul="Kamus simbol dan fungsi subbab ini">
 
@@ -98,6 +132,8 @@ Di lembar praktikum, pembilangnya dihitung dengan `COUNTIF` (atau `COUNTIFS` unt
 </KamusSimbol>
 
 ## Rumus
+
+### Pilar 1 — Rumus teoritis sebagai kunci pembanding
 
 <Rumus judul="Blok teori lembar praktikum" latex={'P(A) = \\frac{X}{T}, \\qquad P(A \\mid B) = \\frac{P(A \\text{ dan } B)}{P(B)}, \\qquad P(S \\mid D) = \\frac{P(D \\mid S) P(S)}{P(D \\mid S) P(S) + P(D \\mid U) P(U)}'}>
 
@@ -115,6 +151,8 @@ $$
 Peluang bersyarat membagi gabungan dengan marjinal syaratnya. Bayes membagi gabungan sumur berhasil-dites dengan total peluang dites. Di Excel, setiap rumus itu menjadi satu sel yang menunjuk sel-sel tabel di atasnya, persis seperti pada lembar praktikum (misalnya `=B110/B109` untuk peluang kartu wajah).
 
 </Rumus>
+
+### Pilar 2 — Memetakan bilangan acak menjadi kejadian
 
 <Rumus judul="Mengubah bilangan acak menjadi kategori" latex={'\\text{kategori} = \\text{IF}(u < p, \\text{kejadian}, \\text{bukan kejadian})'}>
 
@@ -137,13 +175,44 @@ $$
 
 </KapanDipakai>
 
+### Pilar 3 — Memilih enumerasi, simulasi, atau analitik
+
+Ketiga metode menjawab pertanyaan peluang, tetapi kepastian dan biaya hitungnya berbeda. Pilih metode dari struktur soal, bukan dari kebiasaan membuka Excel.
+
+| Metode | Dipakai bila | Hasil yang diperoleh | Batas utama |
+| --- | --- | --- | --- |
+| Enumerasi | Ruang sampel kecil dan semua hasil dapat didaftar | Hitungan eksak hasil yang menguntungkan | Ledakan kombinasi pada ruang sampel besar |
+| Analitik | Struktur tabel, aturan peluang, atau Bayes tersedia | Peluang teoritis eksak dari rumus | Rumus sulit diturunkan pada proses bertahap yang rumit |
+| Simulasi | Proses mudah ditiru per percobaan, tetapi rumus eksaknya rumit | Peluang empiris sebagai pendekatan | Ada galat acak dan hasil berubah tiap run |
+
+Pada praktikum ini, blok teori memakai metode analitik dan enumerasi tabel. Blok simulasi sengaja meniru proses yang sama untuk memeriksa apakah frekuensi jangka panjangnya bergerak menuju hasil analitik.
+
 ## Prosedur langkah demi langkah
+
+### Pilar 1 — Alur membangun lembar
 
 1. **Bangun blok teori dulu.** Isi tabel frekuensi 439 mahasiswa dan hitung peluang gabungan, marjinal, penjumlahan, bersyarat, perkalian, dan Bayes dengan rumus sel yang menunjuk tabel itu. Kenapa: blok ini adalah "kunci jawaban" teoritis yang nanti dibandingkan dengan simulasi.
 2. **Buat kolom bilangan acak.** Simulasi A memakai `=RANDBETWEEN(1,439)`; Simulasi B memakai dua kolom `=RAND()`. Kenapa: bilangan acak adalah bahan mentah percobaan; tanpa kolom ini tidak ada yang disimulasikan.
 3. **Ubah bilangan acak menjadi kategori.** Pakai `IF` dengan batas kumulatif (Simulasi A) atau potongan peluang (Simulasi B). Kenapa: kategori inilah hasil percobaan yang frekuensinya akan dihitung.
 4. **Hitung frekuensi dan peluang empiris.** `COUNTIF` untuk satu kategori, `COUNTIFS` untuk gabungan dua kategori, dibagi `COUNT` nomor percobaan. Kenapa: peluang empiris selalu frekuensi teramati dibagi total percobaan.
 5. **Bandingkan dengan teoritis.** Kurangkan peluang empiris dari peluang teoritis pada blok perbandingan. Kenapa: selisih inilah yang menunjukkan seberapa jauh 100 percobaan menyimpang dari prediksi rumus, dan selisih itu menyusut bila percobaan diperbanyak.
+
+### Pilar 2 — Audit sebelum menyimpulkan
+
+Periksa total frekuensi kategori, total peluang gabungan eksak, dan penyebut setiap peluang bersyarat. Ketiga pemeriksaan itu menangkap kesalahan rumus yang jauh lebih sering daripada kesalahan konsep Bayes.
+
+| Pemeriksaan | Nilai yang wajib diperoleh | Makna bila gagal |
+| --- | --- | --- |
+| Total frekuensi Simulasi A | $22+35+16+27=100$ | Ada kategori tumpang tindih atau terlewat |
+| Total frekuensi Simulasi B | $44+56=100$ dan $28+15=43$ | Status hasil atau status dites tidak konsisten |
+| Total peluang gabungan eksak | $84/439+145/439+76/439+134/439=1$ | Tabel asal atau rumus gabungan keliru |
+| Penyebut bersyarat empiris | 57 laki-laki pada Simulasi A dan 43 sumur dites pada Simulasi B | Syarat belum menyusutkan kelompok pembanding |
+
+### Pilar 3 — Menyimpan satu run agar dapat diaudit
+
+Salin kolom hasil simulasi lalu tempel sebagai nilai pada salinan laporan bila satu run perlu dibekukan. Tanpa pembekuan nilai, perhitungan ulang Excel mengganti bilangan acak dan seluruh frekuensi ikut berubah.
+
+Catat juga $n$, rumus pembangkit, dan batas kategorinya di samping hasil beku tersebut. Catatan itu membuat pembaca dapat membedakan angka empiris satu run dari peluang teoritis yang tetap.
 
 ## Contoh soal
 
@@ -188,10 +257,16 @@ Rumus Excel pada sel B111 adalah `=B110/B109`.
 
 **Diketahui.** Tabel 439 mahasiswa: Laki-laki & Statistik 84, Laki-laki & Non-Statistik 145, Perempuan & Statistik 76, Perempuan & Non-Statistik 134. Hasil 100 percobaan Simulasi A menghasilkan frekuensi kategori 22, 35, 16, dan 27 untuk keempat kategori yang sama.
 
-**Ditanya.** Peluang teoritis $P(\text{Laki-laki atau Statistik})$, peluang empirisnya dari 100 percobaan, dan selisihnya.
+**Ditanya.** Peluang teoritis $P(\text{Laki-laki atau Statistik})$, peluang empirisnya dari 100 percobaan, dan selisihnya. **Alur kerja:** Diketahui $\rightarrow$ Model $\rightarrow$ Rumus $\rightarrow$ Substitusi $\rightarrow$ Hasil $\rightarrow$ Interpretasi.
 
 </Langkah>
-<Langkah judul="Ide/Strategi Pengerjaan">
+<Langkah judul="Model dan rumus">
+
+| Tahap | Versi teoritis | Versi empiris |
+| --- | --- | --- |
+| Model | Gabungan tiga sel tabel 439 | Gabungan tiga frekuensi cache 100 |
+| Rumus | $(84+145+76)/439$ | $(22+35+16)/100$ |
+| Makna | Peluang jangka panjang dari struktur tabel | Frekuensi relatif satu run tersimpan |
 
 Teoritisnya memakai aturan penjumlahan dari tabel: jumlahkan tiga sel yang memenuhi "Laki-laki atau Statistik" lalu bagi 439. Empirisnya memakai frekuensi cache ketiga kategori yang sama, dibagi 100. Keduanya mengukur kejadian yang sama dari dua arah.
 
@@ -219,14 +294,16 @@ P_{\text{empiris}}(L \text{ atau } S) &= \frac{22 + 35 + 16}{100} &&\text{(freku
 \end{aligned}
 $$
 
-Selisihnya adalah $0{,}73 - 0{,}6948 = \boxed{0{,}0352}$: pada 100 percobaan ini, kejadian "Laki-laki atau Statistik" muncul sedikit lebih sering daripada prediksi teoritisnya.
+**Substitusi dan hasil.** Selisihnya adalah $0{,}73 - 0{,}6948 = \boxed{0{,}0352}$. Pada 100 percobaan ini, kejadian "Laki-laki atau Statistik" muncul sedikit lebih sering daripada prediksi teoritisnya.
+
+**Interpretasi.** Frekuensi harapan deterministiknya adalah $100 \times 305/439 \approx 69{,}48$ kejadian, sedangkan cache memuat 73 kejadian. Kelebihan sekitar 3,52 kejadian pada 100 percobaan masih berada dalam skala fluktuasi $0{,}0461$ yang dibahas pada bagian intuisi.
 
 <Gambar src="/materi-berbayar/msp/praktikum-empiris-teoritis.png" alt="Diagram batang per kategori: peluang empiris 100 percobaan (0,22; 0,35; 0,16; 0,27) dibandingkan peluang teoritis tabel 439 (0,1913; 0,3303; 0,1731; 0,3052)." width={1280} height={672} caption="Simulasi A: peluang empiris dari cache 100 percobaan melawan peluang teoritis tabel 439. Keduanya berdekatan, tidak identik." />
 
 </Langkah>
 <Langkah judul="Cek dan jawaban akhir">
 
-**Cek.** Keempat frekuensi cache berjumlah $22 + 35 + 16 + 27 = 100$, dan keempat peluang teoritis berjumlah $1$.
+**Cek.** Keempat frekuensi cache berjumlah $22 + 35 + 16 + 27 = 100$. Keempat peluang teoritis eksak berjumlah $1$, walaupun jumlah tampilan empat desimalnya $0{,}9999$ karena pembulatan.
 
 **Jawaban akhir.** Teoritis $\boxed{0{,}6948}$, empiris $\boxed{0{,}73}$, selisih $\boxed{0{,}0352}$.
 
@@ -284,6 +361,8 @@ $$
 
 ## Kesalahan umum
 
+### Pilar 1 — Empat jebakan utama pada lembar praktikum
+
 <KesalahanUmum>
 
 <Salah>
@@ -332,6 +411,17 @@ $$
 
 </KesalahanUmum>
 
+### Pilar 2 — Tabel jebakan klasik
+
+| Jebakan Klasik | Mengapa Keliru | Cara Aman |
+| --- | --- | --- |
+| Menuntut empiris sama persis dengan teoritis | Satu run 100 percobaan mempunyai fluktuasi acak | Bandingkan selisih dengan skala $\sqrt{p(1-p)/n}$ dan perbesar $n$ |
+| Memakai penyebut 100 untuk $P(S\mid D)$ empiris | Syarat dites menyusutkan kelompok pembanding menjadi 43 sumur | Hitung $28/43=0{,}6512$ |
+| Menukar `RAND` dan `RANDBETWEEN` | Ruang hasil nomor mahasiswa dan potongan peluang berbeda | Pakai bilangan bulat 1–439 untuk nomor dan bilangan $[0,1)$ untuk potongan peluang |
+| Menyalin frekuensi run lain sebagai hasil sendiri | Fungsi acak Excel bersifat volatil | Bekukan nilai run sendiri dan catat $n$ serta rumusnya |
+| Mengubah batas kumulatif tanpa mengubah tabel asal | Peluang kategori simulasi tidak lagi sama dengan peluang tabel | Turunkan batas 84, 229, 305, dan 439 langsung dari frekuensi kumulatif |
+| Menjumlahkan tampilan desimal lalu menuntut total tepat 1 | Pembulatan empat desimal dapat memberi total $0{,}9999$ | Periksa total dari pecahan eksak sebelum pembulatan |
+
 ## Ringkasan
 
 <Ringkasan>
@@ -342,6 +432,19 @@ $$
 - **Peluang empiris** adalah frekuensi teramati dibagi banyaknya percobaan (`COUNTIF`/`COUNTIFS`). Pada 100 percobaan tersimpan, $P(L \text{ atau } S)$ empiris $0{,}73$ melawan teoritis $0{,}6948$, dan $P(S \mid D)$ empiris $0{,}6512$ melawan teoritis $0{,}6667$.
 
 </Ringkasan>
+
+### Pilar 1 — Frekuensi harapan melawan cache tersimpan
+
+Frekuensi harapan berikut adalah hitungan deterministik $n \times p$, bukan janji bahwa satu run harus menghasilkan angka tersebut. Cache boleh berada di atas atau di bawah frekuensi harapan selama selisihnya masuk akal untuk $n=100$.
+
+| Kejadian | Frekuensi harapan | Cache tersimpan |
+| --- | --- | --- |
+| Laki-laki atau Statistik | $100 \times 305/439 \approx 69{,}48$ | 73 |
+| Sumur berhasil | $100 \times 0{,}4=40$ | 44 |
+| Sumur dites | $100 \times 0{,}36=36$ | 43 |
+| Sumur berhasil dan dites | $100 \times 0{,}24=24$ | 28 |
+
+### Pilar 2 — Makna untuk materi berikutnya
 
 **Kenapa bab ini fondasi wajib UAS:** Simulasi dan hukum bilangan besar memberi intuisi di balik distribusi sampling dan standard error yang menopang selang kepercayaan pada UAS. Tanpa intuisi itu, rumus selang mudah terasa seperti hafalan tanpa gambaran kenapa rata-rata sampel berkumpul di sekitar nilai populasi.
 

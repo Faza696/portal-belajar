@@ -46,6 +46,23 @@ Bayangkan seorang manajer mutu mau memakai peluang normal untuk meramalkan propo
 
 Kalau datanya menceng tajam, peluang dari Tabel Z bakal meleset jauh. Bukan karena tabelnya salah — modelnya saja yang tidak cocok dengan datanya.
 
+### Geometri QQ-Plot: mengapa normal berarti lurus?
+
+Urutkan data menjadi $x_{(1)} \le x_{(2)} \le \cdots \le x_{(n)}$. Nilai urutan ke-$i$ mewakili posisi kumulatif $p_i = (i - 0{,}5)/n$ pada contoh-contoh halaman ini, lalu posisi yang sama pada normal baku adalah $z_i = \Phi^{-1}(p_i)$. Setiap titik QQ-Plot dengan demikian membandingkan dua nilai yang seharusnya sama-sama berada pada persentil $p_i$.
+
+| Unsur plot | Makna geometrisnya | Pada contoh $n = 20$ |
+| --- | --- | --- |
+| Sumbu horizontal $z_i$ | Posisi yang diramalkan normal baku | Dari $p_1 = 0{,}025$ sampai $p_{20} = 0{,}975$, jadi $z$ dari $-1{,}9600$ sampai $1{,}9600$ |
+| Sumbu vertikal $x_{(i)}$ | Nilai data pada posisi urutan yang sama | Data normal contoh membentang dari $30{,}6005$ sampai $89{,}3995$ |
+| Garis lurus acuan | Hubungan $x \approx \mu + \sigma z$ | Pusat sekitar $60$ dan kemiringan sekitar $15$ satuan data per $1$ satuan $z$ |
+| Lengkungan sistematis | Jarak antar-kuantil data tidak sebanding dengan normal | Ekor data terlalu panjang, terlalu pendek, atau tidak simetris |
+
+- **Ekor panjang meregang secara vertikal:** perubahan kecil pada $z$ di ujung ditemani lompatan besar pada data.
+- **Ekor pendek tertekan:** $z$ terus bergerak ke ujung, tetapi nilai data hampir berhenti bertambah atau berkurang.
+- **Pusat yang lurus belum cukup:** penyimpangan yang paling merusak peluang Tabel Z sering justru bersembunyi di kedua ekor.
+
+Garis acuan perangkat lunak bisa digambar melalui kuartil atau dari penyesuaian lain, jadi posisi persis titik terhadap garis dapat bergeser sedikit. Bentuk lengkungannya — bagian mana yang meregang dan bagian mana yang tertekan — adalah bukti yang lebih dapat dipercaya daripada hafalan semata soal di atas atau di bawah garis.
+
 Pemeriksaan normalitas pada dasarnya membandingkan data dengan tanda-tanda khas sebaran normal. Tandanya antara lain: bentuk lonceng yang simetris, rata-rata sama dengan median, IQR sekitar $1{,}33\sigma$ — dan yang paling gampang dilihat, titik-titik QQ-Plot yang membentuk garis lurus menanjak.
 
 <BahasaGampang judul="QQ-Plot itu membandingkan dua antrean">
@@ -53,6 +70,8 @@ Pemeriksaan normalitas pada dasarnya membandingkan data dengan tanda-tanda khas 
 Bayangkan dua antrean orang yang sama-sama diurutkan dari yang paling pendek ke yang paling tinggi. Antrean pertama berisi data kamu. Antrean kedua berisi "data ideal" yang benar-benar normal, diwakili nilai kuantil baku $Z$.
 
 Orang ke-1 di antrean data dipasangkan dengan orang ke-1 di antrean ideal, orang ke-2 dengan orang ke-2, dan seterusnya. Kalau data kamu memang normal, tinggi pasangan-pasangan itu naik sebanding — digambar, titik-titiknya membentuk garis lurus.
+
+> **Intinya:** QQ-Plot tidak menanyakan apakah kedua antrean sama tinggi, melainkan apakah jarak-jarak di dalam antrean data sebanding dengan jarak pada antrean normal.
 
 Kalau data kamu menceng, antrean data menyimpang dari antrean ideal dengan pola lengkungan yang khas. Arah lengkungan itu langsung menunjukkan ke mana data kamu menceng.
 
@@ -89,6 +108,19 @@ Data yang berdistribusi normal mendekati sebaran normal teoretis:
 
 </KamusSimbol>
 
+### Empat pemeriksaan, empat kekuatan berbeda
+
+Tidak ada satu pemeriksaan yang melihat semuanya. Gunakan tabel ini untuk memilih bukti yang relevan, bukan untuk mengumpulkan tanda cocok secara membabi buta.
+
+| Pemeriksaan | Paling peka terhadap | Kelemahannya |
+| --- | --- | --- |
+| Histogram, stem-and-leaf, boxplot | Kemencengan kasar, dua puncak, pencilan | Bentuknya mudah berubah pada sampel kecil atau pilihan kelas |
+| Rata-rata, median, modus | Ketidaksimetrisan pusat | Sebaran simetris yang bukan normal bisa lolos |
+| IQR, range, dan proporsi $\bar{x} \pm k s$ | Lebar tengah, nilai ekstrem, dan aturan empiris | Range dikuasai satu nilai ekstrem dan sangat bergantung pada $n$ |
+| QQ-Plot | Bentuk seluruh sebaran, terutama kedua ekor | Perlu dibaca polanya; goyangan acak sampel kecil jangan ditafsirkan berlebihan |
+
+Notasi pada data nyata juga perlu jujur: bila $\mu$ dan $\sigma$ populasi tidak diketahui, pemeriksaan sampel memakai $\bar{x}$ dan $s$ sebagai pengganti. Simbol $\mu \pm k\sigma$ pada deck adalah acuan teoretisnya, bukan klaim bahwa parameter populasi selalu diketahui.
+
 ## Rumus
 
 <Rumus judul="Tanda kuantitatif kenormalan (hlm. 28–30)" latex={'\\text{IQR} \\approx 1{,}33\\sigma, \\quad \\text{range} \\approx 6\\sigma'}>
@@ -97,11 +129,23 @@ $$
 \text{IQR} \approx 1{,}33\sigma, \qquad \text{range} \approx 6\sigma.
 $$
 
-**Cara membaca rumus ini.** Pada sebaran normal, kuartil pertama dan ketiga berjarak $1{,}33$ simpangan baku — nilai eksaknya $2 \times \Phi^{-1}(0{,}75) = 1{,}3490$, yang dibulatkan deck menjadi $1{,}33$. Seluruh rentang data normal biasanya membentang sekitar $6\sigma$ (dari $-3\sigma$ sampai $+3\sigma$).
+**Cara membaca rumus ini.** Pada sebaran normal, deck menandai jarak kuartil pertama dan ketiga sekitar $1{,}33$ simpangan baku — nilai eksaknya $2 \times \Phi^{-1}(0{,}75) = 1{,}3490$; angka $1{,}33$ pada deck adalah acuan kasar, bukan pembulatan dua desimalnya (pembulatan itu $1{,}35$). Sebaran normal teoretis sendiri tidak mempunyai range berhingga, tetapi $99{,}73\%$ luasnya berada dari $-3\sigma$ sampai $+3\sigma$, sehingga range sampel besar sering berorde $6\sigma$.
 
 Deck juga memberi tiga proporsi acuan (hlm. 30): sekitar $2/3$ pengamatan berada dalam $\mu \pm 1\sigma$, sekitar 80% dalam $\mu \pm 1{,}28\sigma$, dan sekitar 95% dalam $\mu \pm 2\sigma$. Pemeriksaan grafisnya: untuk data kecil–sedang, apakah stem-and-leaf dan boxplot tampak simetris; untuk data besar, apakah histogram atau poligonnya tampak berbentuk lonceng (hlm. 29).
 
 </Rumus>
+
+### Angka acuan eksak versus angka hafalan deck
+
+| Tanda normal | Nilai eksak model normal | Acuan deck | Cara membacanya |
+| --- | --- | --- | --- |
+| Dalam $\mu \pm 1\sigma$ | $0{,}6827$ | Sekitar $2/3 = 0{,}6667$ | $2/3$ adalah hafalan kasar, bukan nama lain $0{,}6827$ |
+| Dalam $\mu \pm 1{,}28\sigma$ | $0{,}7995$ | Sekitar $80\%$ | Sangat dekat dengan acuan |
+| Dalam $\mu \pm 2\sigma$ | $0{,}9545$ | Sekitar $95\%$ | Jangan kaget bila sampel memberi $96\%$ |
+| IQR$/\sigma$ | $1{,}3490$ | $1{,}33$ | Bandingkan secara kasar, jangan jadikan syarat lulus-gagal |
+| Range sampel$/s$ | Bergantung pada $n$ | Sekitar $6$ untuk sampel besar | Sampel kecil wajar belum menangkap nilai ekstrem |
+
+Semua angka ini adalah sifat model atau kecenderungan sampel, bukan janji untuk setiap kumpulan data. Semakin kecil $n$, semakin lebar goyangan wajar di sekitar acuan tersebut.
 
 <KapanDipakai judul="Sinyal kata kunci di soal">
 
@@ -118,6 +162,18 @@ Deck juga memberi tiga proporsi acuan (hlm. 30): sekitar $2/3$ pengamatan berada
 3. **Hitung proporsi dalam $\mu \pm 1\sigma$, $\mu \pm 1{,}28\sigma$, $\mu \pm 2\sigma$** dan bandingkan dengan $2/3$, 80%, 95% (hlm. 30). Kenapa: proporsi ini menguji aturan empiris langsung pada data.
 4. **Susun QQ-Plot:** urutkan data, cari kuantil baku $Z$ untuk tiap posisi, plot $(Z, X)$, lalu nilai linearitasnya (hlm. 31). Kenapa: QQ-Plot memeriksa seluruh bentuk sebaran sekaligus, bukan hanya ringkasannya.
 5. **Baca polanya:** lurus menanjak = normal; melengkung ke atas di ujung kanan = right-skewed; melengkung ke bawah di ujung kiri = left-skewed; melengkung S = rectangular (hlm. 32–33). Kenapa: tiap penyimpangan punya pola lengkungan yang berbeda dan bisa dikenali.
+
+### Dari pola QQ ke diagnosis dan tindakan
+
+| Pola pada QQ-Plot ($z$ horizontal, data vertikal) | Diagnosis | Tindakan yang masuk akal |
+| --- | --- | --- |
+| Titik mengikuti garis menanjak, goyangan kecil tak berpola | Konsisten dengan normal | Lanjutkan metode normal, tetap laporkan $n$ dan pencilan bila ada |
+| Lengkung membuka ke atas, kemiringannya membesar: kiri tertekan, kanan meregang naik | Right-skewed, ekor kanan panjang | Jangan pakai Tabel Z mentah; pertimbangkan transformasi log untuk data positif atau metode yang tidak menuntut normal |
+| Lengkung membuka ke bawah, kemiringannya mengecil: kiri meregang turun, kanan tertekan | Left-skewed, ekor kiri panjang | Periksa batas atas dan nilai rendah ekstrem; pilih model atau metode yang sesuai bentuknya |
+| Kedua ujung tertekan — kiri di atas dan kanan di bawah perpanjangan garis tengah | Ekor pendek, misalnya rectangular atau seragam | Jangan memaksakan ekor normal; model terbatas mungkin lebih jujur |
+| Kedua ujung meregang menjauhi pusat | Ekor lebih berat daripada normal atau pencilan di dua sisi | Telusuri nilai ekstrem dan pertimbangkan ringkasan atau metode yang tahan pencilan |
+| Hampir lurus, tetapi satu-dua titik meloncat jauh di ujung | Pencilan terpisah, bukan otomatis seluruh bentuk salah | Periksa sumber dan kemungkinan salah catat; jangan menghapus hanya agar plot tampak rapi |
+| Tangga atau pita mendatar berulang | Data diskret, dibulatkan kasar, atau banyak nilai kembar | Tafsirkan kelurusan dengan hati-hati dan periksa ketelitian alat ukur |
 
 <Gambar src="/materi-berbayar/msp/qq-plot-tiga-pola.png" alt="Tiga QQ-Plot: normal lurus, right-skewed melengkung ke atas di kanan, left-skewed melengkung ke bawah di kiri." width={1600} height={533} caption="Tiga pola QQ-Plot (hlm. 32–33): lurus menanjak untuk data normal; lengkungan di ujung kanan untuk right-skewed; lengkungan di ujung kiri untuk left-skewed." />
 
@@ -180,7 +236,7 @@ $$
 r = \text{korelasi}(Z_i, X_{(i)}) = \boxed{0{,}9243}
 $$
 
-Titik-titiknya melengkung: di ujung kiri berada di bawah garis, di ujung kanan melesat ke atas menjauhi garis. Inilah pola **right-skewed** hlm. 33.
+Titik-titiknya melengkung membuka ke atas: di ujung kiri nilai data tertekan dan berada di atas perpanjangan garis acuan tengah, sedangkan di ujung kanan titik melesat ke atas menjauhi garis itu. Inilah pola **right-skewed** hlm. 33.
 
 </Langkah>
 <Langkah judul="Cek dan jawaban akhir">
@@ -211,7 +267,7 @@ $$
 r = \text{korelasi}(Z_i, X_{(i)}) = \boxed{0{,}9243}
 $$
 
-Titik-titiknya melengkung ke bawah di ujung kiri dan mendatar di ujung kanan — pola **left-skewed** hlm. 33, cermin persis dari pola right-skewed.
+Titik-titiknya melengkung ke bawah di ujung kiri dan mendatar di bawah perpanjangan garis acuan tengah di ujung kanan — pola **left-skewed** hlm. 33, cermin persis dari pola right-skewed.
 
 </Langkah>
 <Langkah judul="Cek dan jawaban akhir">
@@ -247,10 +303,14 @@ $$
 \end{aligned}
 $$
 
+Angka antaranya, dengan interpolasi linear untuk kuartil, adalah $Q_1 = 50{,}4424$, $Q_3 = 69{,}5576$, IQR $= 19{,}1152$, data terkecil $30{,}6005$, data terbesar $89{,}3995$, range $= 58{,}7989$, dan $S = 14{,}9094$. Jadi kedua rasio di atas berasal dari $19{,}1152/14{,}9094$ dan $58{,}7989/14{,}9094$, bukan dari pembagian dengan $\sigma$ teoretis $15$.
+
 </Langkah>
 <Langkah judul="Cek dan jawaban akhir">
 
-**Cek.** Rasio IQR 1,2821 dekat dengan 1,33. Rasio range 3,9438 di bawah 6 karena hanya ada 20 pengamatan — nilai ekstrem $\pm 3\sigma$ jarang muncul pada sampel sekecil ini, jadi range sampel memang lebih pendek daripada range teoretis. Keduanya konsisten dengan data normal berukuran kecil.
+**Cek.** Rasio IQR 1,2821 dekat dengan 1,33. Rasio range 3,9438 di bawah 6 karena hanya ada 20 pengamatan — nilai ekstrem $\pm 3\sigma$ jarang muncul pada sampel sekecil ini, jadi range sampel memang lebih pendek daripada acuan sekitar $6S$ untuk sampel besar — normal teoretisnya sendiri tidak mempunyai range berhingga. Keduanya konsisten dengan data normal berukuran kecil.
+
+> **Kenapa angkanya persis segitu?** Dua puluh kuantil konstruksi ini berhenti pada $z = \pm 1{,}9600$, jadi lebar ujung-ke-ujungnya memang hanya $3{,}9199\sigma$ sebelum dibagi $S$ sampel. Sampel acak lain berukuran 20 akan bergoyang di sekitar gambaran ini, bukan menyalinnya persis.
 
 **Jawaban akhir.** IQR/$S$ = $\boxed{1{,}2821}$ dan range/$S$ = $\boxed{3{,}9438}$.
 
@@ -307,6 +367,20 @@ $$
 
 </KesalahanUmum>
 
+### Tabel jebakan klasik untuk dibawa ke ujian
+
+| Jebakan Klasik | Mengapa Keliru | Cara Aman di Ujian |
+| --- | --- | --- |
+| Rata-rata $\approx$ median, lalu langsung menyimpulkan normal | Seragam dan sebaran simetris lain juga dapat memenuhi tanda itu | Tambahkan IQR, proporsi, dan terutama QQ-Plot |
+| Menganggap korelasi QQ tinggi sebagai bukti pasti normal | Dua puluh kuantil seragam pada posisi halaman ini saja memberi $r \approx 0{,}9864$, padahal polanya melengkung | Baca lengkungan sistematisnya, jangan hanya besar $r$ |
+| Menuntut range sampel $n = 20$ sebesar $6s$ | Range tumbuh bersama $n$ dan dikuasai dua nilai ekstrem | Tanyakan dulu ukuran sampelnya; $6s$ adalah acuan sampel besar |
+| Memperlakukan $1{,}33$ sebagai nilai eksak IQR$/\sigma$ | Nilai normal eksaknya $1{,}3490$ dan sampel tetap bergoyang | Sebut $1{,}33$ acuan kasar deck, lalu nilai kedekatannya |
+| Menulis $2/3 = 0{,}6827$ | $2/3 = 0{,}6667$; $0{,}6827$ adalah luas eksak $\mu \pm 1\sigma$ | Pisahkan hafalan kasar dari angka eksak pada baris hitungan |
+| Menukar sumbu lalu membalik diagnosis kemencengan | Arah lengkungan bergantung pada sumbu yang dipilih | Tulis labelnya: $z$ horizontal, data terurut vertikal |
+| Menghapus pencilan sampai plot menjadi lurus | Plot rapi hasil buangan bukan bukti prosesnya normal | Telusuri sumber nilai ekstrem dan laporkan keputusan apa pun tentangnya |
+| Menolak normal karena titik sampel kecil tidak persis segaris | Data acak normal memang bergoyang di sekitar garis | Cari lengkungan berpola, bukan penyimpangan acak kecil |
+| Memakai $\mu$ dan $\sigma$ padahal yang ada data sampel | Parameter populasi tidak otomatis diketahui | Gunakan $\bar{x}$ dan $s$, lalu bandingkan dengan acuan teoretis |
+
 ## Ringkasan
 
 <Ringkasan>
@@ -350,9 +424,11 @@ Jelaskan dulu logika pemasangannya (posisi kuantil yang sama), lalu baca tiap po
 
 QQ-Plot mengurutkan data lalu memasangkan tiap nilai dengan kuantil normal baku pada posisi yang sama: nilai terkecil dengan kuantil terkecil, dan seterusnya, dengan data pada sumbu vertikal dan kuantil baku pada sumbu horizontal (hlm. 31). Bila data benar-benar normal, tiap nilai data sebanding dengan kuantil bakunya, sehingga titik-titiknya membentuk garis lurus menanjak (hlm. 32) — inilah pola **normal**.
 
-Bila data **menceng kanan (right-skewed)**, ekor kanannya lebih panjang daripada ekor normal: nilai-nilai terbesar jauh melampaui yang diramalkan kuantil bakunya, sehingga titik-titik di ujung kanan melengkung ke atas menjauhi garis, sementara ujung kirinya tertekan ke bawah garis. Sebaliknya, data **menceng kiri (left-skewed)** mempunyai ekor kiri yang panjang: nilai-nilai terkecil jatuh jauh di bawah ramalan normalnya, sehingga titik-titik di ujung kiri melengkung ke bawah dan ujung kanannya mendatar.
+Bila data **menceng kanan (right-skewed)**, ekor kanannya lebih panjang daripada ekor normal: nilai-nilai terbesar jauh melampaui yang diramalkan kuantil bakunya, sehingga titik-titik di ujung kanan melengkung ke atas menjauhi garis, sementara ujung kirinya tertekan dan berada di atas perpanjangan garis acuan tengah. Sebaliknya, data **menceng kiri (left-skewed)** mempunyai ekor kiri yang panjang: nilai-nilai terkecil jatuh jauh di bawah ramalan normalnya, sehingga titik-titik di ujung kiri melengkung ke bawah dan ujung kanannya mendatar di bawah perpanjangan garis acuan tengah.
 
-Kuncinya adalah membandingkan kedua ujung terhadap garis: ujung yang melengkung menjauhi garis adalah sisi ekor panjangnya. Pola keempat pada deck, **rectangular**, melengkung membentuk S karena data seragam tidak mempunyai ekor sama sekali (hlm. 33). Dalam semua kasus, plot yang tidak linear adalah bukti penyimpangan dari kenormalan.
+> **Kata kunci pembacaan:** ekor panjang *meregang*, ekor pendek *tertekan*. Sebutkan kedua ujung itu dalam jawaban esai, jangan hanya menulis nama polanya.
+
+Kuncinya adalah membandingkan kedua ujung terhadap garis: ujung yang melengkung menjauhi garis adalah sisi ekor panjangnya. Pola keempat pada deck, **rectangular**, melengkung membentuk S karena kedua ekor data seragam terbatas dan jauh lebih pendek daripada ekor normal (hlm. 33). Dalam semua kasus, plot yang tidak linear adalah bukti penyimpangan dari kenormalan.
 
 </Langkah>
 </Contoh>
@@ -367,13 +443,13 @@ Kuncinya adalah membandingkan kedua ujung terhadap garis: ujung yang melengkung 
 </Langkah>
 <Langkah judul="Ide/Strategi Pengerjaan">
 
-(a) Proporsi adalah cacah dibagi total, lalu bandingkan dengan $2/3 \approx 0{,}6827$ dari aturan empiris. (b) Kuartil normal baku adalah $\Phi^{-1}(0{,}75)$ dan $\Phi^{-1}(0{,}25)$ yang simetris, jadi IQR-nya dua kali nilai pertama.
+(a) Proporsi adalah cacah dibagi total, lalu bandingkan dengan luas eksak $0{,}6827$ dari aturan empiris — deck menghafalnya secara kasar sebagai $2/3 = 0{,}6667$. (b) Kuartil normal baku adalah $\Phi^{-1}(0{,}75)$ dan $\Phi^{-1}(0{,}25)$ yang simetris, jadi IQR-nya dua kali nilai pertama.
 
 </Langkah>
 <Langkah judul="Langkah 1 · Proporsi dalam satu simpangan baku">
 
 $$
-\text{Proporsi} = \frac{14}{20} = \boxed{0{,}7000} \approx \frac{2}{3} = 0{,}6827 \quad\text{(acuan hlm. 30)}.
+\text{Proporsi} = \frac{14}{20} = \boxed{0{,}7000}, \qquad \text{acuan eksak } 0{,}6827 \text{ (deck: sekitar } 2/3\text{, hlm. 30)}.
 $$
 
 Proporsi sampel 0,7000 dekat dengan acuan teoretis 0,6827 — konsisten dengan data normal.
@@ -384,14 +460,14 @@ Proporsi sampel 0,7000 dekat dengan acuan teoretis 0,6827 — konsisten dengan d
 $$
 \begin{aligned}
 \frac{\text{IQR}}{\sigma} &= \Phi^{-1}(0{,}75) - \Phi^{-1}(0{,}25) = 2 \times 0{,}6745 &&\text{(kuartil baku simetris)}\\
-&= \boxed{1{,}3490} &&\text{(deck membulatkan } 1{,}33\text{, hlm. 28)}.
+&= \boxed{1{,}3490} &&\text{(acuan kasar deck } 1{,}33\text{, hlm. 28)}.
 \end{aligned}
 $$
 
 </Langkah>
 <Langkah judul="Cek dan jawaban akhir">
 
-**Cek.** Kedua pemeriksaan sejalan: proporsi dalam $\mu \pm 1\sigma$ mendekati $2/3$ dan IQR teoretis 1,3490 adalah asal-usul angka 1,33 pada deck. Pemeriksaan lengkapnya tetap memerlukan QQ-Plot, tetapi tidak ada tanda yang menolak kenormalan.
+**Cek.** Kedua pemeriksaan sejalan: proporsi dalam $\mu \pm 1\sigma$ mendekati luas eksak 0,6827 dan IQR teoretis 1,3490 dekat dengan acuan kasar 1,33 pada deck. Pemeriksaan lengkapnya tetap memerlukan QQ-Plot, tetapi tidak ada tanda yang menolak kenormalan.
 
 **Jawaban akhir.** Proporsi $\boxed{0{,}7000}$ dan IQR teoretis $\boxed{1{,}3490}$.
 
