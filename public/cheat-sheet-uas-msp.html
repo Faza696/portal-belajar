@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat Sheet UAS MSP &mdash; 1 Lembar A4 Bolak-Balik</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
+<style>
+:root {
+  --desk: #1e293b;
+  --paper: #faf8f4;
+  --ink: #1e293b;
+  --muted: #475569;
+  --line: #d6d3cb;
+  --line-soft: #e7e5df;
+  --head-bg: #eeece6;
+  --head-ink: #0f172a;
+  --strip-bg: #f3f1eb;
+  --accent: #334155;
+  --bridge-bg: #f6f3e8;
+  --bridge-line: #d4c9a8;
+  --warn-bg: #f9efef;
+  --warn-line: #dec2c2;
+  --warn-ink: #7f1d1d;
+  --screen-zoom: 1;
+}
+body.dark-mode {
+  --desk: #09090b;
+  --paper: #18181b;
+  --ink: #e4e4e7;
+  --muted: #a1a1aa;
+  --line: #3f3f46;
+  --line-soft: #27272a;
+  --head-bg: #27272a;
+  --head-ink: #f4f4f5;
+  --strip-bg: #202024;
+  --accent: #94a3b8;
+  --bridge-bg: #222018;
+  --bridge-line: #524729;
+  --warn-bg: #2a1818;
+  --warn-line: #6b2c2c;
+  --warn-ink: #fca5a5;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background: var(--desk);
+  color: var(--ink);
+  font-size: 6.9pt;
+  line-height: 1.32;
+  -webkit-font-smoothing: antialiased;
+}
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 9pt;
+  border-bottom: 1px solid #334155;
+}
+.toolbar strong { color: #f8fafc; font-size: 10pt; margin-right: 4px; }
+.toolbar button {
+  background: #334155;
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-weight: 600;
+  font-size: 8.6pt;
+  cursor: pointer;
+}
+.toolbar button.primary { background: #e2e8f0; color: #0f172a; border-color: #e2e8f0; }
+.toolbar button:hover { opacity: .9; }
+.toolbar a { color: #93c5fd; text-decoration: none; font-size: 8.6pt; margin-left: 4px; }
+.toolbar a:hover { text-decoration: underline; }
+.badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 8.2pt;
+  font-weight: 600;
+  background: #166534;
+  color: #dcfce7;
+}
+.badge.warn { background: #991b1b; color: #fee2e2; }
+.hint { color: #94a3b8; font-size: 8pt; margin-left: auto; }
+
+.wrap { padding: 16px; overflow: auto; }
+.sheets-host { zoom: var(--screen-zoom); }
+.sheet {
+  width: 297mm;
+  height: 210mm;
+  padding: 5mm 5.5mm 6mm;
+  background: var(--paper);
+  color: var(--ink);
+  margin: 0 auto 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .35);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body.show-grid .sheet {
+  background-image:
+    linear-gradient(to right, rgba(100, 116, 139, .14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(100, 116, 139, .14) 1px, transparent 1px);
+  background-size: 9.9mm 10.5mm;
+}
+.sheet-inner { transform-origin: top left; width: 100%; }
+
+.banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: .55mm solid var(--accent);
+  padding-bottom: 1.2mm;
+  margin-bottom: 2.2mm;
+}
+.banner h1 { font-size: 9.6pt; font-weight: 700; color: var(--head-ink); letter-spacing: .15px; }
+.banner .sub { font-size: 6.7pt; color: var(--muted); }
+
+.dmap {
+  background: var(--strip-bg);
+  border: .25mm solid var(--line);
+  border-radius: 1.2mm;
+  padding: 1.2mm 1.8mm;
+  margin-bottom: 2.4mm;
+}
+.dmap-title {
+  font-size: 6.7pt;
+  font-weight: 700;
+  color: var(--head-ink);
+  text-transform: uppercase;
+  letter-spacing: .25px;
+  margin-bottom: .8mm;
+  display: flex;
+  justify-content: space-between;
+}
+.dmap-title span:last-child { color: var(--muted); font-weight: 600; }
+.dmap-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm; }
+.dmap table { margin: 0; }
+.dmap th { background: var(--head-bg); color: var(--head-ink); font-size: 6.3pt; padding: .4mm .7mm; }
+.dmap td { font-size: 6.3pt; padding: .4mm .7mm; background: var(--paper); }
+
+.cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.05fr;
+  gap: 3mm;
+  align-items: start;
+}
+.col { display: flex; flex-direction: column; gap: 2.4mm; min-width: 0; }
+
+.block {
+  border: .25mm solid var(--line);
+  border-radius: 1.2mm;
+  background: var(--paper);
+}
+.block.bridge { background: var(--bridge-bg); border-color: var(--bridge-line); }
+.block-h {
+  background: var(--head-bg);
+  border-bottom: .25mm solid var(--line);
+  border-left: .9mm solid var(--accent);
+  padding: .9mm 2mm;
+  font-size: 7.4pt;
+  font-weight: 700;
+  color: var(--head-ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.block.bridge .block-h { background: var(--bridge-bg); border-bottom-color: var(--bridge-line); }
+.block-h span { font-size: 6.2pt; font-weight: 500; color: var(--muted); }
+.block-b { padding: 1.4mm 2mm 1.6mm; }
+
+.item {
+  padding: 1mm 0;
+  border-bottom: .2mm solid var(--line-soft);
+}
+.item:first-child { padding-top: 0; }
+.item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.ilabel {
+  font-size: 6.5pt;
+  font-weight: 700;
+  color: var(--head-ink);
+  margin-bottom: .45mm;
+}
+.math-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1mm 4mm;
+  font-size: 7.2pt;
+  line-height: 1.45;
+  padding: .35mm 0;
+}
+.inote {
+  font-size: 6.3pt;
+  color: var(--muted);
+  margin-top: .35mm;
+}
+.two-up {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.2mm;
+}
+.two-up > div { min-width: 0; }
+
+ul.clean { list-style: none; margin: .35mm 0; }
+ul.clean li {
+  margin: .45mm 0;
+  padding-left: 2.3mm;
+  text-indent: -2.3mm;
+}
+ul.clean li::before { content: "\2022  "; color: var(--muted); }
+
+.note-warn {
+  background: var(--warn-bg);
+  border-left: .7mm solid var(--warn-line);
+  padding: .8mm 1.4mm;
+  margin-top: .9mm;
+  font-size: 6.35pt;
+  color: var(--warn-ink);
+  border-radius: .6mm;
+}
+.note-calm {
+  background: var(--strip-bg);
+  border-left: .7mm solid var(--line);
+  padding: .8mm 1.4mm;
+  margin-top: .9mm;
+  font-size: 6.35pt;
+  color: var(--ink);
+  border-radius: .6mm;
+}
+
+table { width: 100%; border-collapse: collapse; margin: .7mm 0; }
+th, td {
+  border: .2mm solid var(--line);
+  padding: .55mm .8mm;
+  vertical-align: middle;
+  text-align: left;
+  font-size: 6.4pt;
+}
+th { background: var(--head-bg); font-weight: 700; color: var(--head-ink); }
+td.c, th.c { text-align: center; }
+
+.katex { font-size: .95em; }
+.math-line .katex { font-size: .98em; }
+.foot {
+  position: absolute;
+  bottom: 2mm;
+  left: 5.5mm;
+  right: 5.5mm;
+  display: flex;
+  justify-content: space-between;
+  font-size: 6.1pt;
+  color: var(--muted);
+  border-top: .2mm solid var(--line-soft);
+  padding-top: .5mm;
+}
+
+@page { size: A4 landscape; margin: 0; }
+@media print {
+  :root, body.dark-mode {
+    --desk: #ffffff;
+    --paper: #ffffff;
+    --ink: #111827;
+    --muted: #374151;
+    --line: #9ca3af;
+    --line-soft: #d1d5db;
+    --head-bg: #f3f4f6;
+    --head-ink: #000000;
+    --strip-bg: #f9fafb;
+    --accent: #111827;
+    --bridge-bg: #fafafa;
+    --bridge-line: #9ca3af;
+    --warn-bg: #fef2f2;
+    --warn-line: #b91c1c;
+    --warn-ink: #7f1d1d;
+  }
+  body { background: #ffffff; }
+  .no-print { display: none !important; }
+  .wrap { padding: 0; overflow: visible; }
+  .sheets-host { zoom: 1 !important; }
+  .sheet {
+    margin: 0;
+    box-shadow: none;
+    break-after: page;
+    page-break-after: always;
+  }
+  .sheet:last-of-type { break-after: auto; page-break-after: auto; }
+}
+</style>
+</head>
+<body>
+
+<div class="toolbar no-print">
+  <strong>Cheat Sheet UAS MSP</strong>
+  <button class="primary" onclick="window.print()">Cetak / PDF (2 Hal A4)</button>
+  <button onclick="toggleDark()" id="btnDark">Mode Gelap (Nyaman Salin)</button>
+  <button onclick="cycleZoom()" id="btnZoom">Zoom Layar: 100%</button>
+  <button onclick="document.body.classList.toggle('show-grid')">Kisi Salin</button>
+  <button onclick="adjustManual(-0.02)">Skala -2%</button>
+  <button onclick="adjustManual(0.02)">Skala +2%</button>
+  <button onclick="resetFit()">Auto-Fit</button>
+  <a href="/belajar/msp/materi/14-persiapan-ujian/cheat-sheet-rumus-final">Kembali ke Portal</a>
+  <span class="badge" id="badge">Menghitung skala A4&hellip;</span>
+  <span class="hint">Ctrl+P &rarr; A4 Landscape &rarr; Margins: None</span>
+</div>
+
+<div class="wrap">
+<div class="sheets-host">
+
+<!-- ==================== SISI 1 (DEPAN) ==================== -->
+<section class="sheet" id="sisi1">
+<div class="sheet-inner" id="inner1">
+
+  <div class="banner">
+    <h1>CHEAT SHEET UAS MSP &mdash; SISI 1 (DEPAN): PETA PILIH UJI, BAB 7, BAB 8, BAB 9, BAB 10 &amp; JEMBATAN</h1>
+    <div class="sub">Alur: Target Parameter &rarr; Desain Sampel &rarr; Cek Syarat &rarr; Hitung &amp; db &rarr; Simpulan Konteks</div>
+  </div>
+
+  <div class="dmap">
+    <div class="dmap-title">
+      <span>Peta Pilih Alat Uji &amp; Selang dalam 10 Detik</span>
+      <span>Cakupan UAS: Bab 7&ndash;11 &amp; Bab 13</span>
+    </div>
+    <div class="dmap-grid">
+      <table>
+        <tr><th>Target di Soal</th><th>Alat &amp; Cabang Kritis</th></tr>
+        <tr><td><b>1 Rataan ($\mu$)</b></td><td>$\sigma$ tahu &rarr; <b>$Z$</b> &bull; $\sigma$ tak tahu &rarr; <b>$t_{n-1}$</b></td></tr>
+        <tr><td><b>1 Proporsi ($p$)</b></td><td><b>$Z$</b> (Selang pakai $\hat{p}$, Uji pakai $p_0$)</td></tr>
+        <tr><td><b>2 Rataan Indep.</b></td><td>$\sigma$ tahu &rarr; $Z$ &bull; $\sigma_1=\sigma_2$ &rarr; $t$ pooled &bull; beda &rarr; Welch</td></tr>
+      </table>
+      <table>
+        <tr><th>Target di Soal</th><th>Alat &amp; Cabang Kritis</th></tr>
+        <tr><td><b>2 Rataan Pasangan</b></td><td>Subjek sama &rarr; <b>$t$</b> pada $D_i=X_i-Y_i$ ($db=n-1$)</td></tr>
+        <tr><td><b>2 Proporsi</b></td><td><b>$Z$</b> (Uji pakai $\hat{p}_c$ gabungan, Selang terpisah)</td></tr>
+        <tr><td><b>2 Ragam ($\sigma_1^2, \sigma_2^2$)</b></td><td><b>Uji $F$</b> ($s^2$ besar di pembilang u/ 2 sisi)</td></tr>
+      </table>
+      <table>
+        <tr><th>Target di Soal</th><th>Alat &amp; Cabang Kritis</th></tr>
+        <tr><td><b>Frekuensi Kategori</b></td><td><b>Uji $\chi^2$</b> (Suai $k-1-m$ &bull; Kontingensi $(r-1)(c-1)$)</td></tr>
+        <tr><td><b>$\ge 3$ Rataan</b></td><td><b>ANOVA ($F$)</b> &rarr; jika tolak $H_0$ lanjut <b>Tukey</b></td></tr>
+        <tr><td><b>Hubungan $X \to Y$</b></td><td><b>Regresi OLS</b> &amp; Korelasi $r$ ($db=n-2$)</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="cols">
+
+    <!-- KOLOM 1: BAB 7 + JEMBATAN -->
+    <div class="col">
+      <div class="block">
+        <div class="block-h">BAB 7 &mdash; PENARIKAN SAMPEL &amp; TLP <span>Individu vs Rataan Sampel</span></div>
+        <div class="block-b">
+          <div class="item">
+            <div class="ilabel">Sebaran Rataan Sampel $\bar{X}$ &amp; Standardisasi</div>
+            <div class="math-line">
+              <span>$\mu_{\bar{X}} = \mu$</span>
+              <span>$\sigma_{\bar{X}} = \dfrac{\sigma}{\sqrt{n}}$</span>
+              <span>$Z = \dfrac{\bar{X} - \mu}{\sigma_{\bar{X}}}$</span>
+            </div>
+            <div class="inote"><b>Jebakan utama:</b> ditanya &ldquo;1 unit&rdquo; pakai $\sigma$; ditanya &ldquo;rata-rata $n$ unit&rdquo; pakai $\sigma_{\bar{X}}$.</div>
+          </div>
+
+          <div class="item two-up">
+            <div>
+              <div class="ilabel">Faktor Koreksi Terbatas (FKT)</div>
+              <div class="math-line">$\text{FKT} = \sqrt{\dfrac{N - n}{N - 1}}$</div>
+              <div class="inote">Kalikan ke SE jika tanpa balik &amp; $\dfrac{n}{N} \gt 0{,}05$</div>
+            </div>
+            <div>
+              <div class="ilabel">Sebaran Proporsi Sampel $\hat{P}$</div>
+              <div class="math-line">$\sigma_{\hat{P}} = \sqrt{\dfrac{p(1 - p)}{n}}$</div>
+              <div class="inote">Normal bila $np \ge 5$ &amp; $n(1 - p) \ge 5$</div>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="ilabel">Sebaran Ragam Sampel $S^2$ (Populasi Normal)</div>
+            <div class="math-line">
+              <span>$\chi^2 = \dfrac{(n - 1)S^2}{\sigma^2} \sim \chi^2_{n-1}$</span>
+              <span class="inote">Dasar selang &amp; uji 1 ragam</span>
+            </div>
+          </div>
+
+          <div class="item">
+            <ul class="clean">
+              <li><b>Syarat TLP:</b> $\bar{X}$ Normal eksak jika populasi Normal (sembarang $n$), atau mendekati Normal jika populasi menceng &amp; <b>$n \ge 30$</b>.</li>
+              <li><b>Stratified vs Cluster:</b> <i>Stratified</i> = homogen di dalam lapisan, ambil dari tiap lapisan. <i>Cluster</i> = heterogen di dalam klaster, pilih beberapa klaster utuh.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="block bridge">
+        <div class="block-h">JEMBATAN BAB 1&ndash;6 &mdash; ALAT HITUNG UAS <span>Fondasi &amp; Tabel Z</span></div>
+        <div class="block-b">
+          <div class="item">
+            <ul class="clean">
+              <li><b>Skala Data:</b> Nominal (label), Ordinal (urutan), Interval (nol konvensi, mis. &deg;C), Rasio (nol mutlak, rasio sah).</li>
+              <li><b>Tahan Pencilan:</b> <b>Median &amp; IQR</b> kebal pencilan; Mean &amp; SD mudah tertarik ekor menceng.</li>
+            </ul>
+          </div>
+
+          <div class="item">
+            <div class="ilabel">Ragam Sampel vs Populasi &amp; Sifat Linearitas Ragam</div>
+            <div class="math-line">
+              <span>$s^2 = \dfrac{\sum(x_i - \bar{x})^2}{n - 1}$</span>
+              <span>$\sigma^2 = \dfrac{\sum(x_i - \mu)^2}{N}$</span>
+            </div>
+            <div class="math-line">
+              <span>$\text{Var}(aX \pm bY) = a^2\text{Var}(X) + b^2\text{Var}(Y)$</span>
+              <span class="inote">($X, Y$ bebas)</span>
+            </div>
+            <div class="inote">Tanda minus ikut dikuadratkan &rarr; ragam selisih 2 sampel independen <b>selalu dijumlah</b>.</div>
+          </div>
+
+          <div class="item">
+            <ul class="clean">
+              <li><b>Diskrit:</b> <b>Binomial</b> ($n, p$ tetap, dgn balik) &bull; <b>Hipergeometrik</b> (tanpa balik, $N$ terbatas) &bull; <b>Poisson</b> (cacah per selang; skalakan $\lambda$ jika selang berubah).</li>
+              <li><b>Kontinu:</b> $P(X=c)=0$; peluang = luas kurva. <b>Koreksi kekontinuan:</b> ubah batang diskrit $k$ jadi rentang $[k-0{,}5,\; k+0{,}5]$.</li>
+            </ul>
+          </div>
+
+          <div class="item">
+            <div class="ilabel">Cara Baca Tabel Z (Maju, Mundur &amp; Konversi 0&ndash;z)</div>
+            <div class="math-line">
+              <span>Maju: $z = \dfrac{x - \mu}{\sigma} \to \Phi(z)$</span>
+              <span>Mundur: $x = \mu + z\sigma$</span>
+            </div>
+            <div class="inote">Tabel $0$&ndash;$z$ beri $A(z) \Rightarrow \Phi(z)=0{,}5+A(z)$ u/ $z \gt 0$. Luas kiri $\lt 0{,}5 \Rightarrow z$ negatif. Ekor kanan $= 1 - \Phi(z)$.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KOLOM 2: BAB 8 + BAB 9 -->
+    <div class="col">
+      <div class="block">
+        <div class="block-h">BAB 8 &mdash; SELANG KEPERCAYAAN (SK) <span>Penduga &plusmn; Kritis &times; SE</span></div>
+        <div class="block-b">
+          <div class="item">
+            <div class="ilabel">1. Rataan ($\sigma$ diketahui vs $\sigma$ tak diketahui)</div>
+            <div class="math-line">
+              <span>$\bar{x} \pm z_{\frac{\alpha}{2}}\dfrac{\sigma}{\sqrt{n}}$</span>
+              <span>$\bar{x} \pm t_{\frac{\alpha}{2};\,n-1}\dfrac{s}{\sqrt{n}}$</span>
+            </div>
+            <div class="inote">Makin besar $n$ &rarr; selang makin sempit. Makin besar $(1-\alpha)$ atau $s$ &rarr; selang makin lebar.</div>
+          </div>
+
+          <div class="item">
+            <div class="ilabel">2. Satu Proporsi &amp; Varian Khusus</div>
+            <div class="math-line">
+              <span>$\hat{p} \pm z_{\frac{\alpha}{2}}\sqrt{\dfrac{\hat{p}(1 - \hat{p})}{n}}$</span>
+              <span class="inote">(SK pakai $\hat{p}$ data)</span>
+            </div>
+            <div class="inote"><b>SK Satu Sisi:</b> ganti $\frac{\alpha}{2}$ jadi $\alpha$. <b>Populasi terbatas:</b> kalikan SE dgn FKT bila $\frac{n}{N} \gt 0{,}05$.</div>
+          </div>
+
+          <div class="item">
+            <div class="ilabel">3. Ukuran Sampel Minimum (Margin Galat $E$)</div>
+            <div class="math-line">
+              <span>Rataan: $n = \left(\dfrac{z_{\frac{\alpha}{2}}\,\sigma}{E}\right)^2$</span>
+              <span>Proporsi: $n = \dfrac{z_{\frac{\alpha}{2}}^2\,\hat{p}(1 - \hat{p})}{E^2}$</span>
+            </div>
+            <div class="inote">Tanpa pilot pakai $\hat{p}=0{,}5$ (paling aman). <b>WAJIB bulatkan ke atas $\lceil n \rceil$.</b></div>
+          </div>
+
+          <div class="note-warn">
+            <b>Tafsir Benar:</b> &ldquo;95% metode ini menangkap $\mu$ bila diulang banyak kali.&rdquo; <b>Salah:</b> &ldquo;peluang $\mu$ ada di selang ini 95%&rdquo; (karena $\mu$ konstan).
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-h">BAB 9 &mdash; UJI HIPOTESIS SATU SAMPEL <span>$H_0$ selalu tanda = &amp; parameter</span></div>
+        <div class="block-b">
+          <div class="item">
+            <div class="ilabel">1. Uji Rataan: $\sigma$ Diketahui ($Z$) vs Tak Diketahui ($t$)</div>
+            <div class="math-line">
+              <span>$Z = \dfrac{\bar{x} - \mu_0}{\text{SE}},\; \text{SE}=\dfrac{\sigma}{\sqrt{n}}$</span>
+              <span>$t = \dfrac{\bar{x} - \mu_0}{\text{SE}},\; \text{SE}=\dfrac{s}{\sqrt{n}}$</span>
+            </div>
+            <div class="inote">Uji $t$ memakai $db = n - 1$. Syarat: populasi Normal atau $n \ge 30$.</div>
+          </div>
+
+          <div class="item">
+            <div class="ilabel">2. Uji Satu Proporsi ($H_0: p = p_0$)</div>
+            <div class="math-line">
+              <span>$Z = \dfrac{\hat{p} - p_0}{\text{SE}_0}$</span>
+              <span>$\text{SE}_0 = \sqrt{\dfrac{p_0(1 - p_0)}{n}}$</span>
+            </div>
+            <div class="inote"><b>Kunci:</b> $\text{SE}_0$ memakai <b>$p_0$ dari $H_0$</b> (bukan $\hat{p}$). Syarat: $np_0 \ge 5$ &amp; $n(1-p_0) \ge 5$.</div>
+          </div>
+
+          <div class="item">
+            <ul class="clean">
+              <li><b>Arah Uji:</b> $H_1: \lt$ ekor kiri &bull; $H_1: \gt$ ekor kanan &bull; $H_1: \ne$ dua sisi (bagi $\alpha$ jadi $\frac{\alpha}{2}$, dan <b>nilai-p dikali 2</b>).</li>
+              <li><b>Aturan Tolak:</b> Tolak $H_0$ bila <b>nilai-p $\le \alpha$</b> atau statistik masuk daerah kritis.</li>
+            </ul>
+            <table>
+              <tr><th>Jenis Galat</th><th>Makna Nyata</th><th>Pengendali</th></tr>
+              <tr><td><b>Tipe I ($\alpha$)</b></td><td>Tolak $H_0$ padahal $H_0$ benar</td><td>Ditetapkan di awal</td></tr>
+              <tr><td><b>Tipe II ($\beta$)</b></td><td>Gagal tolak $H_0$ padahal salah</td><td>Turun bila $n$ naik</td></tr>
+              <tr><td><b>Kuasa ($1-\beta$)</b></td><td>Berhasil mendeteksi efek nyata</td><td>Naik bila $n$ / $\alpha$ naik</td></tr>
+            </table>
+          </div>
+
+          <div class="note-warn">
+            <b>Bahasa Keputusan:</b> HANYA tulis <b>&ldquo;Tolak $H_0$&rdquo;</b> atau <b>&ldquo;Gagal menolak $H_0$&rdquo;</b> + konteks soal. <b>Haram</b> menulis &ldquo;menerima $H_0$&rdquo;.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KOLOM 3: BAB 10 -->
+    <div class="col">
+      <div class="block">
+        <div class="block-h">BAB 10 &mdash; DUA SAMPEL &amp; UJI KHI-KUADRAT <span>Independen vs Pasangan</span></div>
+        <div class="block-b">
+          <div class="item">
+            <div class="ilabel">A1. Dua Rataan Independen &mdash; $\sigma_1, \sigma_2$ Diketahui ($Z$)</div>
+            <div class="math-line">
+              <span>$Z = \dfrac{(\bar{x}_1 - \bar{x}_2) - d_0}{\text{SE}_Z}$</span>
+              <span>$\text{SE}_Z = \sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}$</span>
+            </div>
+            <div class="inote">Selang: $(\bar{x}_1 - \bar{x}_2) \pm z_{\frac{\alpha}{2}}\,\text{SE}_Z$.</div>
+          </div>
+
+          <div class="item">
+            <div class="ilabel">A2. Dua Rataan Independen &mdash; Ragam Sama ($t$ Pooled)</div>
+            <div class="math-line">
+              <span>$s_p^2 = \dfrac{(n_1-1)s_1^2 + (n_2-1)s_2^2}{n_1 + n_2 - 2}$</span>
+              <span>$db = n_1 + n_2 - 2$</span>
+            </div>
+            <div class="math-line">
+              <span>$t = \dfrac{(\bar{x}_1 - \bar{x}_2) - d_0}{\text{SE}_p}$</span>
+              <span>$\text{SE}_p = \sqrt{s_p^2\left(\dfrac{1}{n_1} + \dfrac{1}{n_2}\right)}$</span>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="ilabel">A3. Dua Rataan Independen &mdash; Ragam Beda ($t$ Welch)</div>
+            <div class="math-line">
+              <span>$A = \dfrac{s_1^2}{n_1},\; B = \dfrac{s_2^2}{n_2}$</span>
+              <span>$t = \dfrac{(\bar{x}_1 - \bar{x}_2) - d_0}{\sqrt{A + B}}$</span>
+            </div>
+            <div class="math-line">
+              <span>$C = \dfrac{A^2}{n_1 - 1} + \dfrac{B^2}{n_2 - 1}$</span>
+              <span>$db = \left\lfloor \dfrac{(A + B)^2}{C} \right\rfloor$</span>
+            </div>
+            <div class="inote">Selang: $(\bar{x}_1 - \bar{x}_2) \pm t_{\frac{\alpha}{2};\,db}\sqrt{A + B}$. Bulatkan $db$ ke bawah.</div>
+          </div>
+
+          <div class="item">
+            <div class="ilabel">B. Data Berpasangan (Subjek Sama Diukur 2 Kali / Kembar)</div>
+            <div class="math-line">
+              <span>$D_i = X_i - Y_i$</span>
+              <span>$t = \dfrac{\bar{D} - \mu_{D0}}{\text{SE}_D}$</span>
+              <span>$\text{SE}_D = \dfrac{S_D}{\sqrt{n}}$</span>
+              <span>$db = n - 1$</span>
+            </div>
+            <div class="inote">Selang: $\bar{D} \pm t_{\frac{\alpha}{2};\,n-1}\,\text{SE}_D$. <b>Jangan</b> pakai $db = 2n - 2$.</div>
+          </div>
+
+          <div class="item">
+            <div class="ilabel">C. Dua Proporsi Independen (Beda Uji vs Selang!)</div>
+            <div class="math-line">
+              <span>Uji ($H_0: p_1=p_2$): $\hat{p}_c = \dfrac{x_1 + x_2}{n_1 + n_2}$</span>
+              <span>$Z = \dfrac{\hat{p}_1 - \hat{p}_2}{\sqrt{\hat{p}_c(1 - \hat{p}_c)\left(\dfrac{1}{n_1} + \dfrac{1}{n_2}\right)}}$</span>
+            </div>
+            <div class="math-line">
+              <span>Selang: $(\hat{p}_1 - \hat{p}_2) \pm z_{\frac{\alpha}{2}}\sqrt{\dfrac{\hat{p}_1(1 - \hat{p}_1)}{n_1} + \dfrac{\hat{p}_2(1 - \hat{p}_2)}{n_2}}$</span>
+            </div>
+          </div>
+
+          <div class="item two-up">
+            <div>
+              <div class="ilabel">D1. Uji 2 Ragam ($F$)</div>
+              <div class="math-line">$F = \dfrac{s_1^2}{s_2^2}$</div>
+              <div class="inote">$db_1=n_1-1,\; db_2=n_2-1$. Dua sisi: $s^2$ besar di atas.</div>
+            </div>
+            <div>
+              <div class="ilabel">D2. Uji Khi-Kuadrat ($\chi^2$)</div>
+              <div class="math-line">$\chi^2 = \sum \dfrac{(O - E)^2}{E}$</div>
+              <div class="inote">Syarat: semua $E \ge 5$.</div>
+            </div>
+          </div>
+          <ul class="clean" style="margin-top:.5mm">
+            <li><b>Kebaikan Suai:</b> $db = k - 1 - m$ ($m$ parameter ditaksir).</li>
+            <li><b>Kontingensi:</b> $E_{ij} = \dfrac{R_i C_j}{n}$, $db = (r - 1)(c - 1)$.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="foot"><span>Sisi 1 dari 2 &mdash; Peta Pilih Uji, Bab 7&ndash;10 &amp; Jembatan Bab 1&ndash;6</span><span>MSP UAS &bull; Portal Belajar</span></div>
+</section>
+
+<!-- ==================== SISI 2 (BELAKANG) ==================== -->
+<section class="sheet" id="sisi2">
+<div class="sheet-inner" id="inner2">
+
+  <div class="banner">
+    <h1>CHEAT SHEET UAS MSP &mdash; SISI 2 (BELAKANG): BAB 11 (ANOVA 1 &amp; 2 ARAH + TUKEY), TABEL KRITIS &amp; BAB 13 (REGRESI)</h1>
+    <div class="sub">Ingat: Tolak $H_0$ ANOVA = minimal sepasang berbeda (bukan semua) &bull; Regresi = hubungan linear (bukan sebab-akibat)</div>
+  </div>
+
+  <div class="cols">
+
+    <!-- KOLOM 1: BAB 11A -->
+    <div class="col">
+      <div class="block">
+        <div class="block-h">BAB 11A &mdash; ANOVA SATU ARAH &amp; TUKEY <span>Bandingkan $k \ge 3$ Rataan</span></div>
+        <div class="block-b">
+          <div class="item">
+            <ul class="clean">
+              <li><b>Mengapa bukan uji $t$ berulang?</b> Menguji $m$ pasangan menaikkan galat Tipe I total menjadi $\alpha_{\text{tot}} = 1 - (1 - \alpha)^m$.</li>
+              <li><b>Hipotesis:</b> $H_0: \mu_1 = \mu_2 = \dots = \mu_k$ vs $H_1:$ <b>minimal ada sepasang</b> rataan berbeda.</li>
+              <li><b>3 Asumsi:</b> (1) Pengamatan independen, (2) Tiap kelompok Normal, (3) Ragam antar kelompok homogen ($\sigma_1^2=\dots=\sigma_k^2$).</li>
+            </ul>
+          </div>
+
+          <div class="item">
+            <div class="ilabel">Tabel ANOVA Satu Arah &amp; Resep Isi Sel Bolong</div>
+            <table>
+              <tr><th>Sumber</th><th class="c">JK</th><th class="c">db</th><th class="c">KT</th><th class="c">F hitung</th></tr>
+              <tr><td><b>Perlakuan (P)</b></td><td class="c">$JK_P$</td><td class="c">$k - 1$</td><td class="c">$\dfrac{JK_P}{k - 1}$</td><td class="c">$\dfrac{KT_P}{KT_G}$</td></tr>
+              <tr><td><b>Galat (G)</b></td><td class="c">$JK_G$</td><td class="c">$N - k$</td><td class="c">$\dfrac{JK_G}{N - k}$</td><td class="c">&mdash;</td></tr>
+              <tr><td><b>Total (T)</b></td><td class="c">$JK_T$</td><td class="c">$N - 1$</td><td class="c">&mdash;</td><td class="c">&mdash;</td></tr>
+            </table>
+            <div class="math-line">
+              <span>$JK_P = \sum n_i(\bar{x}_i - \bar{x})^2$</span>
+              <span>$JK_G = \sum\sum (x_{ij} - \bar{x}_i)^2$</span>
+              <span>$JK_T = JK_P + JK_G$</span>
+            </div>
+            <div class="inote"><b>Langkah Sel Bolong:</b> (1) Lengkapi $db$ ($db_T=db_P+db_G$) &rarr; (2) Lengkapi $JK$ &rarr; (3) Hitung $KT = \dfrac{JK}{db}$ &rarr; (4) Hitung $F = \dfrac{KT_P}{KT_G}$. Tolak $H_0$ bila $F \gt F_{\alpha;\,k-1,\,N-k}$.</div>
+          </div>
+
+          <div class="item">
+            <div class="ilabel">Uji Lanjut Pasca-ANOVA (Tukey HSD &amp; Tukey&ndash;Kramer)</div>
+            <div class="math-line">
+              <span>Ukuran sama: $Q = q_{\alpha;\,k,\,N-k}\,\sqrt{\dfrac{KT_G}{n}}$</span>
+            </div>
+            <div class="math-line">
+              <span>Ukuran beda: $Q_{ij} = q_{\alpha;\,k,\,N-k}\,\sqrt{\dfrac{KT_G}{2}\left(\dfrac{1}{n_i} + \dfrac{1}{n_j}\right)}$</span>
+            </div>
+            <div class="inote"><b>Syarat:</b> HANYA sesudah ANOVA menolak $H_0$. Pasangan $(i,j)$ berbeda nyata bila $\lvert \bar{x}_i - \bar{x}_j \rvert \gt Q$ (atau $Q_{ij}$).</div>
+          </div>
+
+          <div class="note-calm">
+            <b>Intuisi Rasio $F$:</b> $KT_P$ mengukur variasi antar-kelompok, $KT_G$ mengukur derau acak dalam-kelompok. Jika $H_0$ benar, $F \approx 1$; jika $F$ jauh di atas $1$, selisih antar-kelompok melampaui derau acak.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KOLOM 2: BAB 11B + TABEL KRITIS + CEK AKHIR -->
+    <div class="col">
+      <div class="block">
+        <div class="block-h">BAB 11B &mdash; ANOVA DUA ARAH &amp; BLOK <span>Pisahkan r = 1 vs r &gt; 1</span></div>
+        <div class="block-b">
+          <div class="item">
+            <div class="ilabel">1. Tanpa Replikasi / Rancangan Blok ($r = 1$, Tanpa Interaksi)</div>
+            <table>
+              <tr><th>Sumber</th><th class="c">db</th><th class="c">KT</th><th class="c">F hitung</th></tr>
+              <tr><td>Perlakuan / Faktor A</td><td class="c">$a - 1$</td><td class="c">$\dfrac{JK_A}{a - 1}$</td><td class="c">$\dfrac{KT_A}{KT_G}$</td></tr>
+              <tr><td>Blok / Faktor B</td><td class="c">$b - 1$</td><td class="c">$\dfrac{JK_B}{b - 1}$</td><td class="c">$\dfrac{KT_B}{KT_G}$</td></tr>
+              <tr><td><b>Galat (G)</b></td><td class="c"><b>$(a - 1)(b - 1)$</b></td><td class="c">$\dfrac{JK_G}{db_G}$</td><td class="c">&mdash;</td></tr>
+              <tr><td>Total</td><td class="c">$ab - 1$</td><td class="c">&mdash;</td><td class="c">&mdash;</td></tr>
+            </table>
+            <div class="inote">Blok menyerap keragaman pengganggu (hari, mesin, kelas) agar $KT_G$ mengecil &amp; uji A lebih tajam.</div>
+          </div>
+
+          <div class="item">
+            <div class="ilabel">2. Dengan Replikasi ($r \gt 1$ per Sel, Ada Interaksi $A \times B$)</div>
+            <table>
+              <tr><th>Sumber</th><th class="c">db</th><th class="c">F hitung</th></tr>
+              <tr><td>Faktor A</td><td class="c">$a - 1$</td><td class="c">$\dfrac{KT_A}{KT_G}$</td></tr>
+              <tr><td>Faktor B</td><td class="c">$b - 1$</td><td class="c">$\dfrac{KT_B}{KT_G}$</td></tr>
+              <tr><td><b>Interaksi $A \times B$</b></td><td class="c">$(a - 1)(b - 1)$</td><td class="c">$\dfrac{KT_{AB}}{KT_G}$</td></tr>
+              <tr><td>Galat (G)</td><td class="c">$ab(r - 1)$</td><td class="c">&mdash;</td></tr>
+              <tr><td>Total ($N = abr$)</td><td class="c">$abr - 1$</td><td class="c">&mdash;</td></tr>
+            </table>
+            <div class="note-warn">
+              <b>Urutan Wajib:</b> Cek <b>Interaksi $A \times B$ lebih dulu.</b> Jika signifikan, efek A bergantung pada taraf B &rarr; jangan tafsirkan efek utama sendirian.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <div class="block-h">TABEL KRITIS &amp; CEK 30 DETIK <span>Nilai Langganan &amp; Anti-Salah</span></div>
+        <div class="block-b">
+          <div class="item">
+            <table>
+              <tr><th class="c">Taraf $\alpha$</th><th class="c">1 Sisi ($z_{\alpha}$)</th><th class="c">2 Sisi ($z_{\frac{\alpha}{2}}$)</th><th class="c">SK ($1-\alpha$)</th></tr>
+              <tr><td class="c">$0{,}10$</td><td class="c">$1{,}282$</td><td class="c">$1{,}645$</td><td class="c">$90\%$</td></tr>
+              <tr><td class="c">$0{,}05$</td><td class="c">$1{,}645$</td><td class="c">$1{,}960$</td><td class="c">$95\%$</td></tr>
+              <tr><td class="c">$0{,}01$</td><td class="c">$2{,}326$</td><td class="c">$2{,}576$</td><td class="c">$99\%$</td></tr>
+            </table>
+            <div class="math-line">
+              <span>Ekor kiri $F$: $F_{1-\alpha;\,db_1,\,db_2} = \dfrac{1}{F_{\alpha;\,db_2,\,db_1}}$</span>
+              <span class="inote">($db$ ikut ditukar)</span>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="ilabel">Daftar Periksa 30 Detik Sebelum Kumpul Lembar Jawab</div>
+            <ul class="clean">
+              <li><b>1.</b> $H_0, H_1$ memakai parameter ($\mu, p, \beta_1$), bukan $\bar{x}, \hat{p}$?</li>
+              <li><b>2.</b> Bedakan 1 individu ($\sigma$) vs rataan ($\frac{\sigma}{\sqrt{n}}$) &amp; cek FKT?</li>
+              <li><b>3.</b> Ukuran sampel $n$ sudah dibulatkan ke atas ($\lceil n \rceil$)?</li>
+              <li><b>4.</b> Uji proporsi pakai $p_0$ / $\hat{p}_c$; selang pakai $\hat{p}$ / $\hat{p}_1, \hat{p}_2$?</li>
+              <li><b>5.</b> Berpasangan pakai $db = n-1$; regresi pakai $db = n-2$?</li>
+              <li><b>6.</b> Tanda korelasi $r = \pm\sqrt{R^2}$ sudah mengikuti tanda $\hat{\beta}_1$?</li>
+              <li><b>7.</b> Kesimpulan bebas &ldquo;menerima $H_0$&rdquo; &amp; menyebut konteks soal?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KOLOM 3: BAB 13 -->
+    <div class="col">
+      <div class="block">
+        <div class="block-h">BAB 13 &mdash; REGRESI LINEAR SEDERHANA &amp; KORELASI <span>$db = n - 2$</span></div>
+        <div class="block-b">
+          <div class="item">
+            <div class="ilabel">A. Estimasi Kuadrat Terkecil (OLS) &amp; Rumus Cepat Kalkulator</div>
+            <div class="math-line">
+              <span>$\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$</span>
+              <span>$\hat{\beta}_1 = \dfrac{S_{xy}}{S_{xx}}$</span>
+              <span>$\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}$</span>
+            </div>
+            <div class="math-line">
+              <span>$S_{xx} = \sum x_i^2 - \dfrac{(\sum x_i)^2}{n}$</span>
+              <span>$S_{yy} = \sum y_i^2 - \dfrac{(\sum y_i)^2}{n}$</span>
+              <span>$S_{xy} = \sum x_i y_i - \dfrac{(\sum x_i)(\sum y_i)}{n}$</span>
+            </div>
+            <div class="inote"><b>$\hat{\beta}_1$:</b> perubahan rata-rata $Y$ tiap $X$ naik 1 satuan. <b>$\hat{\beta}_0$</b> bermakna hanya bila $x=0$ masuk akal &amp; di rentang data.</div>
+          </div>
+
+          <div class="item">
+            <div class="ilabel">B. Tabel ANOVA Regresi, Determinasi $R^2$ &amp; Korelasi $r$</div>
+            <table>
+              <tr><th>Sumber</th><th class="c">JK</th><th class="c">db</th><th class="c">KT &amp; Identitas Kunci</th></tr>
+              <tr><td><b>Regresi (R)</b></td><td class="c">$JK_R$</td><td class="c">$1$</td><td class="c">$KT_R = JK_R$, &nbsp; $F = \dfrac{KT_R}{KT_G} = t^2$</td></tr>
+              <tr><td><b>Galat (G)</b></td><td class="c">$JK_G$</td><td class="c">$n - 2$</td><td class="c">$KT_G = \dfrac{JK_G}{n - 2}$, &nbsp; $s_e = \sqrt{KT_G}$</td></tr>
+              <tr><td><b>Total (T)</b></td><td class="c">$JK_T$</td><td class="c">$n - 1$</td><td class="c">$JK_T = S_{yy} = JK_R + JK_G$</td></tr>
+            </table>
+            <div class="math-line">
+              <span>$JK_R = \hat{\beta}_1 S_{xy} = \dfrac{S_{xy}^2}{S_{xx}}$</span>
+              <span>$R^2 = \dfrac{JK_R}{JK_T} = r^2$</span>
+              <span>$r = \dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}} = \pm\sqrt{R^2}$</span>
+            </div>
+            <div class="inote"><b>$R^2$:</b> proporsi keragaman $Y$ yang dijelaskan $X$. <b>Tanda $r$ wajib mengikuti tanda $\hat{\beta}_1$.</b></div>
+          </div>
+
+          <div class="item">
+            <div class="ilabel">C. Uji &amp; Selang Slope ($\beta_1$) serta Uji Korelasi ($\rho$)</div>
+            <div class="math-line">
+              <span>$SE(\hat{\beta}_1) = \dfrac{s_e}{\sqrt{S_{xx}}}$</span>
+              <span>$t_{\text{slope}} = \dfrac{\hat{\beta}_1 - \beta_{10}}{SE(\hat{\beta}_1)}$</span>
+              <span>$t_{\text{kor}} = r\sqrt{\dfrac{n - 2}{1 - r^2}}$</span>
+            </div>
+            <div class="math-line">
+              <span>SK $\beta_1$: $\hat{\beta}_1 \pm t_{\frac{\alpha}{2};\,n-2}\,SE(\hat{\beta}_1)$</span>
+              <span class="inote">(semua memakai $db = n - 2$)</span>
+            </div>
+          </div>
+
+          <div class="item">
+            <div class="ilabel">D. Selang Kepercayaan Rataan $E(Y \mid x_0)$ vs Selang Prediksi $Y_0$</div>
+            <div class="math-line">Rataan: $\hat{y}_0 \pm t_{\frac{\alpha}{2};\,n-2}\,s_e\sqrt{\dfrac{1}{n} + \dfrac{(x_0 - \bar{x})^2}{S_{xx}}}$</div>
+            <div class="math-line">Prediksi: $\hat{y}_0 \pm t_{\frac{\alpha}{2};\,n-2}\,s_e\sqrt{\mathbf{1} + \dfrac{1}{n} + \dfrac{(x_0 - \bar{x})^2}{S_{xx}}}$</div>
+            <div class="inote">Tambahan <b>$1 +$</b> membuat selang prediksi <b>selalu lebih lebar</b>. Makin jauh $x_0$ dari $\bar{x}$, makin lebar.</div>
+          </div>
+
+          <div class="item">
+            <div class="ilabel">E. Diagnostik LINE &amp; Jebakan Ujian</div>
+            <ul class="clean">
+              <li><b>L</b>inearitas (plot sisaan acak) &bull; <b>I</b>ndependensi (tanpa pola urutan) &bull; <b>N</b>ormalitas sisaan (QQ lurus) &bull; <b>E</b>qual variance / Homoskedastisitas (bukan corong).</li>
+              <li><b>Pencilan</b> (jauh di $Y$), <b><i>Leverage</i></b> (jauh di $X$), <b>Titik Berpengaruh</b> (mengubah garis). Hindari <b>ekstrapolasi</b> di luar rentang data $X$.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="foot"><span>Sisi 2 dari 2 &mdash; Bab 11 (ANOVA 1 &amp; 2 Arah + Tukey), Tabel Kritis &amp; Bab 13 (Regresi &amp; Korelasi)</span><span>MSP UAS &bull; Portal Belajar</span></div>
+</section>
+
+</div>
+</div>
+
+<script>
+var manualOffset = 0;
+var zoomSteps = [1, 1.15, 1.3];
+var zoomIdx = 0;
+
+function fitSheets() {
+  var status = [];
+  var warn = false;
+  [['sisi1', 'inner1', 'Sisi 1'], ['sisi2', 'inner2', 'Sisi 2']].forEach(function (item) {
+    var sheet = document.getElementById(item[0]);
+    var inner = document.getElementById(item[1]);
+    inner.style.transform = 'none';
+    inner.style.width = '100%';
+
+    var cs = getComputedStyle(sheet);
+    var availH = sheet.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 18;
+    var naturalH = inner.scrollHeight;
+    var baseScale = naturalH > availH ? (availH / naturalH) : 1;
+    var scale = Math.min(1.06, Math.max(0.76, baseScale + manualOffset));
+
+    if (Math.abs(scale - 1) > 0.002) {
+      inner.style.transform = 'scale(' + scale.toFixed(4) + ')';
+      inner.style.width = (100 / scale).toFixed(3) + '%';
+    }
+
+    var usedPct = Math.round((naturalH * scale / availH) * 100);
+    var ok = usedPct <= 101;
+    if (!ok) warn = true;
+    status.push(item[2] + ': ' + usedPct + '% (' + (ok ? 'MUAT A4' : 'OVERFLOW') + ')');
+  });
+
+  var badge = document.getElementById('badge');
+  badge.textContent = status.join('  |  ');
+  badge.classList.toggle('warn', warn);
+}
+
+function adjustManual(delta) { manualOffset += delta; fitSheets(); }
+function resetFit() { manualOffset = 0; fitSheets(); }
+
+function toggleDark() {
+  var on = document.body.classList.toggle('dark-mode');
+  document.getElementById('btnDark').textContent = on ? 'Mode Kertas Hangat' : 'Mode Gelap (Nyaman Salin)';
+}
+
+function cycleZoom() {
+  zoomIdx = (zoomIdx + 1) % zoomSteps.length;
+  var z = zoomSteps[zoomIdx];
+  document.documentElement.style.setProperty('--screen-zoom', String(z));
+  document.getElementById('btnZoom').textContent = 'Zoom Layar: ' + Math.round(z * 100) + '%';
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+  if (typeof renderMathInElement === 'function') {
+    renderMathInElement(document.body, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ],
+      throwOnError: false
+    });
+  }
+  setTimeout(fitSheets, 120);
+  window.addEventListener('resize', fitSheets);
+});
+</script>
+</body>
+</html>
