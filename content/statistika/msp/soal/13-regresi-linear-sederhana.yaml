@@ -438,6 +438,46 @@
     Lihat rumusnya, $SSR/SST$. Itu rasio jumlah kuadrat, atau hasil menghitung titik?
   tag: [regresi-linear-sederhana, koefisien-determinasi, interpretasi, jebakan, fokus-uas]
 
+- id: msp-13-02-007
+  subbab: variasi-determinasi-dan-diagnostik
+  tipe: pg
+  tingkat: 3
+  sumber: "Adaptasi Chapter13 fix.ppt slide 24–31 & 48–54"
+  gratis: false
+  ujian: uas
+  hitungan: false
+  soal: |
+    Tabel ANOVA regresi linear sederhana pada $n = 15$ pengamatan masih bolong. Yang diketahui: $SST = 500$, $SSR = 320$, dan slope sampelnya negatif ($b_1 < 0$). Nilai **statistik uji $F$ beserta korelasi $r$** yang benar adalah...
+  pilihan:
+    - "$F = 23{,}11$ dan $r = -0{,}80$"
+    - "$F = 1{,}78$ dan $r = 0{,}80$"
+    - "$F = 13{,}85$ dan $r = 0{,}64$"
+    - "$F = 23{,}11$ dan $r = 0{,}80$"
+  jawaban: "A"
+  pembahasan: |
+    Kita punya $n = 15$ pengamatan, $SST = 500$, dan $SSR = 320$, dengan slope negatif. Tabel ANOVA yang bolong diisi sel demi sel, dari derajat bebas ke jumlah kuadrat, lalu ke kuadrat tengah.
+
+    Derajat bebasnya dulu. Regresi dengan satu prediktor memakai $db_R = 1$, residualnya $db_G = n - 2 = 13$, dan totalnya $db_T = n - 1 = 14$. Periksa: $1 + 13 = 14$, cocok.
+
+    Jumlah kuadrat yang belum ada adalah $SSE$. Karena variasi total terbelah dua, $SST = SSR + SSE$, maka $SSE = 500 - 320 = 180$.
+
+    Sekarang rata-ratakan keduanya menurut derajat bebasnya:
+
+    $$MSR = \frac{320}{1} = 320, \qquad MSE = \frac{180}{13} \approx 13{,}85.$$
+
+    Rasio inilah statistik ujinya:
+
+    $$F = \frac{MSR}{MSE} = \frac{320}{13{,}85} \approx 23{,}11.$$
+
+    Koefisien determinasinya $R^2 = SSR/SST = 320/500 = 0{,}64$. Korelasi $r$ adalah akarnya, tetapi tandanya mengikuti slope. Karena $b_1 < 0$, maka $r = -\sqrt{0{,}64} = -0{,}80$.
+
+    Pilihan B lupa membagi dengan derajat bebas ($320/180 = 1{,}78$) dan kehilangan tanda negatifnya. Pilihan C berhenti di $MSE$ dan membaca $R^2$ sebagai $r$. Pilihan D angkanya benar tetapi tandanya salah.
+
+    **Jawabannya A.** Sebagai cek silang, $t = \sqrt{F} \approx 4{,}81$, jadi uji $F$ dan uji $t$ slope di sini bercerita sama: hubungan linearnya nyata.
+  petunjuk: |
+    Isi tabelnya berurutan: derajat bebas dulu, lalu $SSE = SST - SSR$, baru $F = MSR/MSE$. Ingat, tanda $r$ mengikuti tanda slope.
+  tag: [regresi-linear-sederhana, anova-regresi, koefisien-determinasi, fokus-uas]
+
 - id: msp-13-03-001
   subbab: diagnostik-regresi
   tipe: pg
@@ -644,6 +684,40 @@
     Batas $d_L$ dan $d_U$ bergantung pada apa saja? Lalu bedakan gagal tolak $H_0$ dengan terbukti bersih.
   tag: [regresi-linear-sederhana, durbin-watson, interpretasi, jebakan, fokus-uas]
 
+- id: msp-13-03-007
+  subbab: diagnostik-regresi
+  tipe: pg
+  tingkat: 2
+  sumber: "Adaptasi Chapter13 fix.ppt slide 35–40"
+  gratis: false
+  ujian: uas
+  hitungan: false
+  soal: |
+    Sebuah regresi harga rumah memakai $n = 10$ rumah, dengan $\bar{x} = 50$ dan $S_{xx} = 5.000$. Satu rumah berluas $x = 110$ mempunyai residual yang kecil, hanya $e = 3$. Pernyataan yang benar tentang rumah ini adalah...
+  pilihan:
+    - "Rumah ini pasti sangat berpengaruh karena luasnya jauh dari rataan"
+    - "Rumah ini ber-leverage tinggi, tetapi belum tentu berpengaruh karena residualnya kecil"
+    - "Rumah ini adalah pencilan karena luasnya jauh dari rataan"
+    - "Rumah ini harus dibuang dari data karena $x$-nya ekstrem"
+  jawaban: "B"
+  pembahasan: |
+    Di sini $X$ adalah luas rumah dan $Y$ adalah harganya. Rumah yang dibicarakan luasnya $x = 110$, jauh dari rataan $\bar{x} = 50$, tetapi residualnya kecil, $e = 3$. Dua fakta itu menjawab dua pertanyaan yang berbeda, dan soal ini menguji apakah kita mencampurnya.
+
+    Pertanyaan pertama: seberapa jauh titik ini dari pusat data $X$? Itulah *leverage*, diukur $h_i = 1/n + (x_i - \bar{x})^2/S_{xx}$:
+
+    $$h = \frac{1}{10} + \frac{(110 - 50)^2}{5.000} = 0{,}10 + \frac{3.600}{5.000} = 0{,}10 + 0{,}72 = 0{,}82.$$
+
+    Nilai $0{,}82$ itu besar, dekat dengan batas maksimum $1$. Jadi rumah ini memang ber-*leverage* tinggi: posisinya di ujung $X$ memberinya tuas yang panjang untuk menarik garis.
+
+    Pertanyaan kedua: apakah tuas itu benar-benar menarik garis? Itulah pengaruh (*influential*). Garis hanya tertarik kalau titiknya juga menyimpang dari pola, yaitu residualnya besar. Di sini residualnya hanya $3$, titiknya duduk hampir persis pada garis. Tuasnya panjang, tetapi tidak ada yang ditarik.
+
+    Pilihan A mencampur keduanya: leverage tinggi bukan jaminan berpengaruh. Pilihan C juga keliru, karena pencilan (*outlier*) dinilai dari residual $Y$-nya yang besar, bukan dari $x$-nya yang jauh. Pilihan D salah langkah: titik ber-leverage tinggi yang residualnya kecil justru menstabilkan garis, bukan merusaknya.
+
+    **Jawabannya B.** Dalam praktik, rumah seperti ini diperiksa, lalu dipertahankan, karena ia memperkuat garis tanpa mengubahnya.
+  petunjuk: |
+    Hitung leverage-nya dari jarak $x$ ke rataan, lalu tanyakan terpisah: apakah residualnya besar sehingga garis benar-benar tertarik?
+  tag: [regresi-linear-sederhana, diagnostik, leverage, fokus-uas]
+
 - id: msp-13-04-001
   subbab: inferensi-slope-dan-korelasi
   tipe: pg
@@ -848,3 +922,72 @@
   petunjuk: |
     Bandingkan $t_{0{,}025}$ dan $t_{0{,}05}$ pada derajat bebas yang sama. Ada celah di antara keduanya?
   tag: [regresi-linear-sederhana, selang-kepercayaan-slope, uji-satu-sisi, jebakan, fokus-uas]
+- id: msp-13-04-007
+  subbab: inferensi-slope-dan-korelasi
+  tipe: pg
+  tingkat: 2
+  sumber: "Adaptasi Chapter13 fix.ppt slide 48–56"
+  gratis: false
+  ujian: uas
+  hitungan: false
+  soal: |
+    Pada $n = 12$ pasangan data diperoleh koefisien korelasi sampel $r = 0{,}60$. Statistik uji $t$ untuk menguji $H_0: \rho = 0$ melawan $H_1: \rho \ne 0$ adalah...
+  pilihan:
+    - "$t = 2{,}37$"
+    - "$t = 9{,}38$"
+    - "$t = 1{,}42$"
+    - "$t = 2{,}49$"
+  jawaban: "A"
+  pembahasan: |
+    Kita menguji korelasi populasi, $H_0: \rho = 0$ melawan $H_1: \rho \ne 0$, dari $r = 0{,}60$ pada $n = 12$ pasangan. Pertanyaan di balik uji ini sederhana: korelasi $0{,}60$ ini besar dibandingkan apa?
+
+    Rumusnya membandingkan $r$ dengan bagian yang belum diterangkan, $1 - r^2$:
+
+    $$t = r\sqrt{\frac{n-2}{1-r^2}} = 0{,}60\sqrt{\frac{10}{1-0{,}36}} = 0{,}60\sqrt{\frac{10}{0{,}64}} = 0{,}60\sqrt{15{,}625} \approx 0{,}60 \times 3{,}9528 \approx 2{,}37.$$
+
+    Derajat bebasnya $n - 2 = 10$, bukan $11$, karena garisnya menduga dua koefisien. Nilai kritis dua sisi pada $\alpha = 0{,}05$ adalah $t_{0{,}025;\, 10} = 2{,}2281$. Karena $2{,}37$ melewatinya, kita tolak $H_0$.
+
+    Tiga pengecohnya bisa dilacak asalnya. Nilai $9{,}38$ lupa mengakar pecahannya. Nilai $1{,}42$ memakai $r^2 = 0{,}36$ sebagai pengganti $r$. Nilai $2{,}49$ memakai derajat bebas $n - 1 = 11$.
+
+    **Jawabannya A.** Korelasi $0{,}60$ pada 12 pasangan sudah cukup kuat untuk menyatakan ada hubungan linear di populasinya, tetapi ingat: ini bukti hubungan, bukan bukti sebab-akibat.
+  petunjuk: |
+    Rumusnya $t = r\sqrt{(n-2)/(1-r^2)}$. Jangan lupa mengakar, dan derajat bebasnya $n-2$.
+  tag: [regresi-linear-sederhana, uji-korelasi, fokus-uas]
+
+- id: msp-13-04-008
+  subbab: inferensi-slope-dan-korelasi
+  tipe: pg
+  tingkat: 3
+  sumber: "Adaptasi Chapter13 fix.ppt slide 55–59"
+  gratis: false
+  ujian: uas
+  hitungan: false
+  soal: |
+    Sebuah regresi pada $n = 10$ pengamatan memberi $\bar{x} = 50$, $S_{xx} = 1.000$, $S_e = 4$, dan tebakan $\hat{y}_0 = 100$ pada $x_0 = 60$. Nilai kritisnya $t_{0{,}025;\, 8} = 2{,}306$. Pernyataan yang benar tentang kedua selang 95% di $x_0 = 60$ adalah...
+  pilihan:
+    - "Selang prediksi satu rumah baru lebih sempit daripada selang rataan, yaitu $(95{,}87; 104{,}13)$"
+    - "Selang rataan $E(Y | x_0 = 60)$ adalah $(95{,}87; 104{,}13)$, sedangkan selang prediksi satu rumah baru lebih lebar, $(89{,}90; 110{,}10)$"
+    - "Kedua selang sama lebarnya karena memakai $S_e$ dan $t$ yang sama"
+    - "Selang rataan memakai suku $1$ di dalam akar, sehingga lebih lebar daripada selang prediksi"
+  jawaban: "B"
+  pembahasan: |
+    Kita menebak di $x_0 = 60$, dengan $\bar{x} = 50$, $S_{xx} = 1.000$, $S_e = 4$, dan $\hat{y}_0 = 100$. Ada dua pertanyaan yang bunyinya mirip tetapi jawabannya berbeda: berapa rataan harga semua rumah seluas $60$, dan berapa harga satu rumah baru seluas $60$?
+
+    Selang rataan hanya menebak garisnya, jadi galat bakunya hanya ketidakpastian garis itu:
+
+    $$SE_{\text{rataan}} = 4\sqrt{\frac{1}{10} + \frac{(60-50)^2}{1.000}} = 4\sqrt{0{,}10 + 0{,}10} = 4\sqrt{0{,}20} \approx 1{,}79.$$
+
+    Kelonggarannya $2{,}306 \times 1{,}79 \approx 4{,}13$, sehingga selang rataannya $(100 - 4{,}13;\, 100 + 4{,}13) = (95{,}87; 104{,}13)$.
+
+    Selang prediksi menebak satu rumah baru, jadi selain ketidakpastian garis, ada pula perbedaan alami rumah itu sendiri. Itulah suku $1$ tambahan di dalam akar:
+
+    $$SE_{\text{prediksi}} = 4\sqrt{1 + \frac{1}{10} + \frac{(60-50)^2}{1.000}} = 4\sqrt{1{,}20} \approx 4{,}38.$$
+
+    Kelonggarannya $2{,}306 \times 4{,}38 \approx 10{,}10$, sehingga selang prediksinya $(89{,}90; 110{,}10)$, jelas lebih lebar.
+
+    Pilihan A menukar keduanya. Pilihan C lupa suku $1$ itu. Pilihan D menaruh suku $1$ di tempat yang salah: justru selang prediksi yang memakainya.
+
+    **Jawabannya B.** Menebak satu rumah baru selalu lebih tidak pasti daripada menebak rataan banyak rumah, karena rumah baru itu membawa keragaman individunya sendiri.
+  petunjuk: |
+    Bedakan dulu yang ditebak: rataan banyak rumah atau satu rumah baru. Suku $1$ di dalam akar hanya muncul pada yang kedua.
+  tag: [regresi-linear-sederhana, selang-prediksi, fokus-uas]
