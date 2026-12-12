@@ -23,15 +23,16 @@
   --hair: #dbe2ea;
   --fold: #94a3b8;
   --tbl-head: #f2f5fa;
+  --opt-bg: #f5f7fb;
   --font-main: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
-  --base-pt: 9.3pt;
-  --eq-pt: 9.8pt;
+  --base-pt: 8.65pt;
+  --eq-pt: 9.15pt;
   --screen-zoom: 1;
 }
 body.hand-font {
   --font-main: "Patrick Hand", "Segoe Print", cursive;
-  --base-pt: 10.9pt;
-  --eq-pt: 9.9pt;
+  --base-pt: 9.75pt;
+  --eq-pt: 9.1pt;
 }
 body.dark-mode {
   --desk: #090b0f;
@@ -45,6 +46,7 @@ body.dark-mode {
   --hair: #2b3342;
   --fold: #475569;
   --tbl-head: #1f2633;
+  --opt-bg: #1c222e;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
@@ -52,7 +54,7 @@ body {
   background: var(--desk);
   color: var(--ink);
   font-size: var(--base-pt);
-  line-height: 1.34;
+  line-height: 1.32;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -105,7 +107,7 @@ body {
 .sheet {
   width: 210mm;
   height: 297mm;
-  padding: 6.5mm 7.5mm 7mm;
+  padding: 6.2mm 7.5mm 6.8mm;
   background: var(--paper);
   color: var(--ink);
   margin: 0 auto 22px;
@@ -117,28 +119,47 @@ body {
 }
 .sheet-inner { transform-origin: top left; width: 100%; }
 
+/* Halfway 50% Fold Checkpoint Tick */
+.mid-tick {
+  position: absolute;
+  top: 148.5mm;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--paper);
+  color: var(--fold);
+  border: .22mm solid var(--fold);
+  border-radius: 999px;
+  padding: .25mm 1.5mm;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 5.8pt;
+  font-weight: 700;
+  letter-spacing: .2px;
+  z-index: 5;
+  pointer-events: none;
+}
+
 /* Clean Masthead */
 .top {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  border-bottom: .6mm solid var(--rule);
-  padding-bottom: 1.2mm;
-  margin-bottom: 3mm;
+  border-bottom: .58mm solid var(--rule);
+  padding-bottom: 1.05mm;
+  margin-bottom: 2.5mm;
 }
 .top h1 {
-  font-size: 11.4pt;
+  font-size: 10.9pt;
   font-weight: 700;
   color: var(--accent);
   letter-spacing: .2px;
 }
 .top .meta {
-  font-size: 7.9pt;
+  font-size: 7.5pt;
   color: var(--muted);
   font-weight: 600;
 }
 
-/* 2 Columns with One Intentional Center Fold Line */
+/* 2 Columns with One Intentional Center Line */
 .cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -155,116 +176,140 @@ body {
   border-left: .35mm solid var(--fold);
   pointer-events: none;
 }
-.col { display: flex; flex-direction: column; gap: 3.4mm; min-width: 0; }
+.col { display: flex; flex-direction: column; gap: 2.7mm; min-width: 0; }
 
-/* Clean Underlined Chapter Heading */
+/* Underlined Chapter Heading */
 .sec-h {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  border-bottom: .52mm solid var(--rule);
-  padding-bottom: .75mm;
-  margin-bottom: 1.5mm;
+  border-bottom: .48mm solid var(--rule);
+  padding-bottom: .6mm;
+  margin-bottom: 1.2mm;
 }
 .sec-h h2 {
-  font-size: 10.1pt;
+  font-size: 9.4pt;
   font-weight: 700;
   color: var(--accent);
   letter-spacing: .15px;
 }
 .sec-h span {
-  font-size: 7.6pt;
+  font-size: 7.1pt;
   color: var(--muted);
   font-weight: 600;
   white-space: nowrap;
 }
-
-/* Intentional Thin Row Dividers */
-.row {
-  padding: 1.35mm 0;
-  border-bottom: .22mm solid var(--hair);
+.sec.opt .sec-h {
+  border-bottom-style: dashed;
+  border-bottom-color: var(--fold);
 }
-.row:first-of-type { padding-top: .15mm; }
+.opt-badge {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 6.1pt;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .25px;
+  color: var(--muted);
+  background: var(--opt-bg);
+  border: .2mm solid var(--hair);
+  border-radius: .6mm;
+  padding: .2mm 1.15mm;
+}
+
+/* Thin Row Dividers */
+.row {
+  padding: 1mm 0;
+  border-bottom: .2mm solid var(--hair);
+}
+.row:first-of-type { padding-top: .1mm; }
 .row:last-child { border-bottom: 0; padding-bottom: 0; }
+
+/* Compact Zone for Bab 1-6 Bridge */
+.compact-sec .row { padding: .75mm 0; }
+.compact-sec .eq { font-size: calc(var(--eq-pt) - .45pt); line-height: 1.42; gap: .75mm 2.8mm; }
+.compact-sec .eq + .eq { margin-top: .4mm; }
+.compact-sec .note { font-size: calc(var(--base-pt) - 1pt); margin-top: .35mm; }
+.compact-sec table th, .compact-sec table td { padding: .42mm .55mm; font-size: calc(var(--base-pt) - 1.1pt); }
 
 /* Clean Aligned Side-by-Side Pair (No Boxes) */
 .pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2.8mm;
+  gap: 2.6mm;
   align-items: start;
 }
 .pair > div { min-width: 0; }
 .plbl {
-  font-size: calc(var(--base-pt) - .9pt);
+  font-size: calc(var(--base-pt) - .65pt);
   font-weight: 700;
   color: var(--accent);
-  margin-bottom: .35mm;
+  margin-bottom: .3mm;
 }
 
 .eq {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.1mm 3.4mm;
+  gap: .95mm 3.2mm;
   font-size: var(--eq-pt);
-  line-height: 1.52;
-  padding: .2mm 0;
+  line-height: 1.48;
+  padding: .15mm 0;
 }
-.eq + .eq { margin-top: .75mm; }
+.eq + .eq { margin-top: .55mm; }
 
 .tag {
   font-weight: 700;
   color: var(--accent);
-  font-size: calc(var(--base-pt) - .4pt);
+  font-size: calc(var(--base-pt) - .3pt);
   white-space: nowrap;
 }
 .note {
-  font-size: calc(var(--base-pt) - 1pt);
+  font-size: calc(var(--base-pt) - .8pt);
   color: var(--muted);
-  margin-top: .65mm;
-  line-height: 1.36;
+  margin-top: .48mm;
+  line-height: 1.32;
 }
-.note + .note { margin-top: .35mm; }
+.note + .note { margin-top: .25mm; }
 .note b { color: var(--ink-strong); }
 .warn { color: var(--red); font-weight: 700; }
 .nw { white-space: nowrap; }
 
-/* Clean Booktabs Tables */
-table { width: 100%; border-collapse: collapse; margin: .55mm 0; }
+/* Booktabs Tables */
+table { width: 100%; border-collapse: collapse; margin: .4mm 0; }
 th, td {
-  border-bottom: .22mm solid var(--hair);
-  padding: .85mm .9mm;
+  border-bottom: .2mm solid var(--hair);
+  padding: .65mm .8mm;
   text-align: left;
   vertical-align: middle;
-  font-size: calc(var(--base-pt) - .9pt);
+  font-size: calc(var(--base-pt) - .75pt);
 }
 th {
-  border-top: .42mm solid var(--rule);
-  border-bottom: .42mm solid var(--rule);
+  border-top: .4mm solid var(--rule);
+  border-bottom: .4mm solid var(--rule);
   background: var(--tbl-head);
   color: var(--accent);
   font-weight: 700;
 }
 td.c, th.c { text-align: center; }
-table.tight th, table.tight td { padding: .65mm .8mm; font-size: calc(var(--base-pt) - 1.1pt); }
+table.tight th, table.tight td { padding: .5mm .68mm; font-size: calc(var(--base-pt) - .9pt); }
 
-.katex { font-size: .98em; color: var(--ink-strong); }
-.eq .katex { font-size: 1.03em; }
-table .katex { font-size: .94em; }
+.katex { font-size: .97em; color: var(--ink-strong); }
+.eq .katex { font-size: 1.02em; }
+.compact-sec .katex { font-size: .94em; }
+table .katex { font-size: .92em; }
 
 .foot {
   position: absolute;
-  bottom: 2.2mm;
+  bottom: 2mm;
   left: 7.5mm;
   right: 7.5mm;
   display: flex;
   justify-content: space-between;
   font-family: "Segoe UI", sans-serif;
-  font-size: 6.8pt;
+  font-size: 6.6pt;
   color: var(--muted);
-  border-top: .22mm solid var(--hair);
-  padding-top: .5mm;
+  border-top: .2mm solid var(--hair);
+  padding-top: .45mm;
 }
 
 @page { size: A4 portrait; margin: 0; }
@@ -281,6 +326,7 @@ table .katex { font-size: .94em; }
     --hair: #cbd5e1;
     --fold: #64748b;
     --tbl-head: #f3f4f6;
+    --opt-bg: #f8fafc;
   }
   body { background: #ffffff; }
   .no-print { display: none !important; }
@@ -309,7 +355,7 @@ table .katex { font-size: .94em; }
   <button onclick="resetFit()">Reset Skala</button>
   <a href="/belajar/msp/materi/14-persiapan-ujian/cheat-sheet-rumus-final">Portal</a>
   <span class="badge" id="badge">Menghitung muatan A4&hellip;</span>
-  <span class="hint">HVS A4 polos &bull; ukuran realistis tulis tangan &bull; tinggal salin baris demi baris</span>
+  <span class="hint">Inti UAS di atas &bull; Bab 1&ndash;6 ringkas &bull; tanda 50% = cekpoin ruang tulis</span>
 </div>
 
 <div class="wrap">
@@ -317,84 +363,18 @@ table .katex { font-size: .94em; }
 
 <!-- ==================== SISI 1 (DEPAN) ==================== -->
 <section class="sheet" id="hal1">
+<div class="mid-tick">50%</div>
 <div class="sheet-inner" id="inner1">
 
   <div class="top">
     <h1>LEMBAR RUMUS UAS MSP &mdash; SISI 1 (DEPAN)</h1>
-    <div class="meta">Bab 1&ndash;6 &bull; Bab 7 &bull; Bab 8 &bull; Bab 9 &bull; Nilai Kritis</div>
+    <div class="meta">Inti Atas: Bab 7, Bab 8, Bab 9 &bull; Ringkas: Bab 1&ndash;6 &bull; Bawah: Kritis &amp; Peta Uji</div>
   </div>
 
   <div class="cols">
 
-    <!-- KOLOM KIRI: BAB 1-6 + BAB 7 -->
+    <!-- KOLOM KIRI: BAB 7 (INTI) + BAB 1-6 COMPACT + NILAI KRITIS (OPSIONAL) -->
     <div class="col">
-
-      <div class="sec">
-        <div class="sec-h"><h2>BAB 1&ndash;6 &bull; Data Mentah &amp; Peluang</h2><span>fondasi hitung</span></div>
-
-        <div class="row">
-          <div class="eq">
-            <span>$\bar{x} = \dfrac{\sum x_i}{n}$</span>
-            <span>$s^2 = \dfrac{1}{n - 1}\!\left(\sum x_i^2 - \dfrac{(\sum x_i)^2}{n}\right)$</span>
-          </div>
-          <div class="eq">
-            <span>$\text{CV} = \dfrac{s}{\bar{x}}\!\times\!100\%$</span>
-            <span>Pos $Q_k = \dfrac{k(n+1)}{4}$</span>
-          </div>
-          <div class="note">$\sigma^2$ pakai $\frac{1}{N}$ &bull; Pagar pencilan: <span class="nw">$[Q_1 - 1{,}5\,\text{IQR},\; Q_3 + 1{,}5\,\text{IQR}]$</span>.</div>
-          <div class="note">Empiris: $68\text{--}95\text{--}99{,}7\%$ &bull; Chebyshev: minimal <span class="nw">$1 - \frac{1}{k^2}$</span>.</div>
-        </div>
-
-        <div class="row">
-          <div class="eq">
-            <span>$P(A \cup B) = P(A) + P(B) - P(A \cap B)$</span>
-            <span>$P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$</span>
-          </div>
-          <div class="eq">
-            <span class="tag">Bayes:</span>
-            <span>$P(A_i \mid B) = \dfrac{P(B \mid A_i)P(A_i)}{\sum P(B \mid A_j)P(A_j)}$</span>
-          </div>
-          <div class="eq">
-            <span>$\text{Var}(X) = E(X^2) - [E(X)]^2$</span>
-            <span>$\text{Var}(aX \pm bY) = a^2\text{Var}(X) + b^2\text{Var}(Y)$</span>
-          </div>
-        </div>
-
-        <div class="row">
-          <table>
-            <tr><th>Diskrit</th><th>$P(X = x)$</th><th class="c">$\mu$</th><th class="c">$\sigma^2$</th></tr>
-            <tr><td><b>Binom</b></td><td>$\binom{n}{x}p^x(1-p)^{n-x}$</td><td class="c">$np$</td><td class="c">$np(1-p)$</td></tr>
-            <tr><td><b>Poiss</b></td><td>$\dfrac{e^{-\lambda}\lambda^x}{x!}$</td><td class="c">$\lambda$</td><td class="c">$\lambda$</td></tr>
-            <tr><td><b>Hiper</b></td><td>$\dfrac{\binom{K}{x}\binom{N-K}{n-x}}{\binom{N}{n}}$</td><td class="c">$np$</td><td class="c">$np(1-p)\dfrac{N-n}{N-1}$</td></tr>
-          </table>
-          <div class="note">Hipergeometrik: $p = \frac{K}{N}$ (tanpa pengembalian dari populasi $N$).</div>
-        </div>
-
-        <div class="row">
-          <div class="eq">
-            <span class="tag">Seragam $[a,b]$:</span>
-            <span>$\mu = \dfrac{a+b}{2},\; \sigma^2 = \dfrac{(b-a)^2}{12}$</span>
-          </div>
-          <div class="eq">
-            <span class="tag">Eksponensial:</span>
-            <span>$\mu = \dfrac{1}{\lambda},\; P(X \gt x) = e^{-\lambda x}$</span>
-          </div>
-        </div>
-
-        <div class="row">
-          <div class="eq">
-            <span class="tag">Tabel Z:</span>
-            <span>$Z = \dfrac{X-\mu}{\sigma}$</span>
-            <span>$x = \mu + z\sigma$</span>
-            <span>$\Phi(-z)=1-\Phi(z)$</span>
-          </div>
-          <div class="eq">
-            <span>$\Phi(z)=0{,}5+A(z)$ <small>($z\gt 0$)</small></span>
-            <span>Ekor kanan $=1-\Phi(z)$</span>
-          </div>
-          <div class="note">Luas kiri $\lt 0{,}5 \Rightarrow z\lt 0$ &bull; Koreksi kontinu: <span class="nw">$P(X\le k)\to k+0{,}5$</span>, <span class="nw">$P(X\ge k)\to k-0{,}5$</span>.</div>
-        </div>
-      </div>
 
       <div class="sec">
         <div class="sec-h"><h2>BAB 7 &bull; Penarikan Sampel &amp; TLP</h2><span>Normal / $n \ge 30$</span></div>
@@ -407,29 +387,97 @@ table .katex { font-size: .94em; }
           </div>
           <div class="eq">
             <span class="tag">FKT <small>($\frac{n}{N}\gt 0{,}05$)</small>:</span>
-            <span>kali SE dengan $\sqrt{\dfrac{N-n}{N-1}}$</span>
+            <span>kali SE dgn $\sqrt{\dfrac{N-n}{N-1}}$</span>
           </div>
-          <div class="note"><span class="warn">Jebakan: 1 unit pakai $\sigma$</span> vs <b>rataan $n$ unit pakai $\sigma_{\bar{X}}$</b>.</div>
-          <div class="note"><b>Stratified:</b> homogen dlm strata &bull; <b>Cluster:</b> heterogen dlm klaster.</div>
+          <div class="note"><span class="warn">Jebakan: 1 unit pakai $\sigma$</span> vs <b>rataan $n$ unit pakai $\sigma_{\bar{X}}$</b> &bull; <b>Stratified:</b> homogen dlm strata &bull; <b>Cluster:</b> heterogen dlm klaster.</div>
+        </div>
+
+        <div class="row pair">
+          <div>
+            <div class="plbl">Proporsi $\hat{P}$ ($np, nq \ge 5$)</div>
+            <div class="eq"><span>$\sigma_{\hat{P}}=\sqrt{\dfrac{p(1-p)}{n}}$</span></div>
+            <div class="eq"><span>$Z=\dfrac{\hat{P}-p}{\sigma_{\hat{P}}}$</span></div>
+          </div>
+          <div>
+            <div class="plbl">Ragam $S^2$ (Normal)</div>
+            <div class="eq"><span>$\chi^2=\dfrac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}$</span></div>
+            <div class="note">$E(S^2)=\sigma^2,\; db=n-1$.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec compact-sec">
+        <div class="sec-h"><h2>BAB 1&ndash;6 &bull; Ringkas Fondasi &amp; Data Mentah</h2><span>padat &amp; utuh</span></div>
+
+        <div class="row">
+          <div class="eq">
+            <span>$\bar{x} = \dfrac{\sum x_i}{n}$</span>
+            <span>$s^2 = \dfrac{1}{n - 1}\!\left(\sum x_i^2 - \dfrac{(\sum x_i)^2}{n}\right)$</span>
+            <span>$\text{CV} = \dfrac{s}{\bar{x}}\!\cdot\!100\%$</span>
+            <span>$Q_k = \dfrac{k(n+1)}{4}$</span>
+          </div>
+          <div class="note">$\sigma^2$ pakai $\frac{1}{N}$ &bull; Pagar: <span class="nw">$[Q_1 - 1{,}5\,\text{IQR},\; Q_3 + 1{,}5\,\text{IQR}]$</span> &bull; Empiris $68\text{--}95\text{--}99{,}7\%$; Chebyshev $\ge 1 - \frac{1}{k^2}$.</div>
         </div>
 
         <div class="row">
           <div class="eq">
-            <span class="tag">Proporsi $\hat{P}$:</span>
-            <span>$\sigma_{\hat{P}}=\sqrt{\dfrac{p(1-p)}{n}}$</span>
-            <span>$Z=\dfrac{\hat{P}-p}{\sigma_{\hat{P}}}$</span>
+            <span class="tag">Tabel Z:</span>
+            <span>$Z = \dfrac{X-\mu}{\sigma}$</span>
+            <span>$x = \mu + z\sigma$</span>
+            <span>$\Phi(-z)=1-\Phi(z)$</span>
+            <span>$\Phi(z)=0{,}5+A(z)$</span>
+          </div>
+          <div class="note">Kanan $=1-\Phi(z)$; kiri $\lt 0{,}5 \Rightarrow z\lt 0$ &bull; Kontinu: <span class="nw">$P(X\le k)\to k+0{,}5$</span>, <span class="nw">$P(X\ge k)\to k-0{,}5$</span>.</div>
+        </div>
+
+        <div class="row">
+          <div class="eq">
+            <span>$P(A\cup B)=P(A)+P(B)-P(A\cap B)$</span>
+            <span>$P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}$</span>
           </div>
           <div class="eq">
-            <span class="tag">Ragam $S^2$:</span>
-            <span>$\chi^2=\dfrac{(n-1)S^2}{\sigma^2} \sim \chi^2_{n-1}$</span>
+            <span class="tag">Bayes:</span>
+            <span>$P(A_i\mid B)=\dfrac{P(B\mid A_i)P(A_i)}{\sum P(B\mid A_j)P(A_j)}$</span>
           </div>
-          <div class="note">Syarat proporsi: $np, nq \ge 5$ &bull; Syarat ragam: populasi Normal.</div>
+          <div class="eq">
+            <span>$\text{Var}(X)=E(X^2)-[E(X)]^2$</span>
+            <span>$\text{Var}(aX\pm bY)=a^2\text{Var}(X)+b^2\text{Var}(Y)$</span>
+          </div>
+        </div>
+
+        <div class="row">
+          <table>
+            <tr><th>Sebaran</th><th>Fungsi Peluang</th><th class="c">$\mu$</th><th class="c">$\sigma^2$</th></tr>
+            <tr><td><b>Binom</b></td><td>$\binom{n}{x}p^x(1-p)^{n-x}$</td><td class="c">$np$</td><td class="c">$np(1-p)$</td></tr>
+            <tr><td><b>Poiss</b></td><td>$\dfrac{e^{-\lambda}\lambda^x}{x!}$</td><td class="c">$\lambda$</td><td class="c">$\lambda$</td></tr>
+            <tr><td><b>Hiper</b></td><td>$\dfrac{\binom{K}{x}\binom{N-K}{n-x}}{\binom{N}{n}}$</td><td class="c">$np$</td><td class="c">$np(1-p)\dfrac{N-n}{N-1}$</td></tr>
+            <tr><td><b>Serag.</b></td><td>$f=\dfrac{1}{b-a}$ di $[a,b]$</td><td class="c">$\dfrac{a+b}{2}$</td><td class="c">$\dfrac{(b-a)^2}{12}$</td></tr>
+            <tr><td><b>Eksp.</b></td><td>$P(X\gt x)=e^{-\lambda x}$</td><td class="c">$\dfrac{1}{\lambda}$</td><td class="c">$\dfrac{1}{\lambda^2}$</td></tr>
+          </table>
+          <div class="note">Hipergeometrik: $p=\frac{K}{N}$ (tanpa balik). Bebas: $P(A\cap B)=P(A)P(B)$.</div>
+        </div>
+      </div>
+
+      <div class="sec opt">
+        <div class="sec-h"><h2>NILAI KRITIS Z &amp; EKOR KIRI F</h2><span class="opt-badge">opsional (jaga-jaga)</span></div>
+        <div class="row">
+          <table class="tight">
+            <tr><th class="c">$\alpha$</th><th class="c">1 Sisi ($z_\alpha$)</th><th class="c">2 Sisi ($z_{\alpha/2}$)</th><th class="c">SK</th></tr>
+            <tr><td class="c">$0{,}10$</td><td class="c">$1{,}282$</td><td class="c">$1{,}645$</td><td class="c">$90\%$</td></tr>
+            <tr><td class="c">$0{,}05$</td><td class="c">$1{,}645$</td><td class="c">$1{,}960$</td><td class="c">$95\%$</td></tr>
+            <tr><td class="c">$0{,}01$</td><td class="c">$2{,}326$</td><td class="c">$2{,}576$</td><td class="c">$99\%$</td></tr>
+          </table>
+          <div class="eq" style="margin-top:.5mm">
+            <span class="tag">Ekor kiri $F$:</span>
+            <span>$F_{1-\alpha;\,db_1,\,db_2} = \dfrac{1}{F_{\alpha;\,db_2,\,db_1}}$</span>
+            <span class="note" style="margin:0">($db$ ikut ditukar)</span>
+          </div>
         </div>
       </div>
 
     </div>
 
-    <!-- KOLOM KANAN: BAB 8 + BAB 9 + KRITIS & PETA -->
+    <!-- KOLOM KANAN: BAB 8 + BAB 9 + PETA PILIH UJI (OPSIONAL) -->
     <div class="col">
 
       <div class="sec">
@@ -451,8 +499,7 @@ table .katex { font-size: .94em; }
             <span class="tag">1 Proporsi:</span>
             <span>$\hat{p} \pm z_{\alpha/2}\sqrt{\dfrac{\hat{p}(1-\hat{p})}{n}}$</span>
           </div>
-          <div class="note">SK pakai $\hat{p}$ sampel &bull; Dari $[a,b]$: titik $=\frac{a+b}{2}$, $E=\frac{b-a}{2}$.</div>
-          <div class="note">Populasi terbatas ($\frac{n}{N}\gt 0{,}05$): kalikan SE dengan FKT.</div>
+          <div class="note">SK pakai $\hat{p}$ sampel &bull; Dari $[a,b]$: titik $=\frac{a+b}{2}$, $E=\frac{b-a}{2}$ &bull; Jika $\frac{n}{N}\gt 0{,}05$: kali FKT.</div>
         </div>
 
         <div class="row">
@@ -474,7 +521,7 @@ table .katex { font-size: .94em; }
               <div class="eq"><span>$n = \dfrac{z_{\alpha/2}^2\,\hat{p}(1-\hat{p})}{E^2}$</span></div>
             </div>
           </div>
-          <div class="eq" style="margin-top:.8mm">
+          <div class="eq" style="margin-top:.6mm">
             <span class="tag">Populasi terbatas:</span>
             <span>$n_{\text{FKT}} = \dfrac{nN}{n+N-1}$</span>
             <span class="note" style="margin:0">(tanpa pilot: $\hat{p}=0{,}5$)</span>
@@ -520,29 +567,14 @@ table .katex { font-size: .94em; }
         </div>
       </div>
 
-      <div class="sec">
-        <div class="sec-h"><h2>NILAI KRITIS &amp; PETA PILIH UJI</h2><span>9 kasus UAS</span></div>
-
+      <div class="sec opt">
+        <div class="sec-h"><h2>PETA PILIH UJI (9 KASUS UAS)</h2><span class="opt-badge">opsional (ringkasan)</span></div>
         <div class="row">
           <table class="tight">
-            <tr><th class="c">$\alpha$</th><th class="c">1 Sisi ($z_\alpha$)</th><th class="c">2 Sisi ($z_{\alpha/2}$)</th><th class="c">SK</th></tr>
-            <tr><td class="c">$0{,}10$</td><td class="c">$1{,}282$</td><td class="c">$1{,}645$</td><td class="c">$90\%$</td></tr>
-            <tr><td class="c">$0{,}05$</td><td class="c">$1{,}645$</td><td class="c">$1{,}960$</td><td class="c">$95\%$</td></tr>
-            <tr><td class="c">$0{,}01$</td><td class="c">$2{,}326$</td><td class="c">$2{,}576$</td><td class="c">$99\%$</td></tr>
-          </table>
-          <div class="eq" style="margin-top:.6mm">
-            <span class="tag">Ekor kiri $F$:</span>
-            <span>$F_{1-\alpha;\,db_1,\,db_2} = \dfrac{1}{F_{\alpha;\,db_2,\,db_1}}$</span>
-            <span class="note" style="margin:0">($db$ ikut ditukar)</span>
-          </div>
-        </div>
-
-        <div class="row">
-          <table class="tight">
-            <tr><th style="width:24%">Kelompok</th><th>Alat Uji &amp; Selang</th></tr>
-            <tr><td><b>1 Sampel</b></td><td>Rataan: $Z$ / $t_{n-1}$ &bull; Proporsi: $Z$ &bull; Ragam: $\chi^2_{n-1}$</td></tr>
-            <tr><td><b>2 Sampel</b></td><td>Indep: $Z$/Pooled/Welch &bull; Pasang: $t_{n-1}$ &bull; Prop: $Z(\hat{p}_c)$ &bull; Ragam: $F$</td></tr>
-            <tr><td><b>Lainnya</b></td><td>Frekuensi: $\chi^2$ &bull; $\ge 3$ Rataan: ANOVA+Tukey &bull; $X\!\to\!Y$: OLS</td></tr>
+            <tr><th style="width:22%">Kelompok</th><th>Alat Uji &amp; Selang</th></tr>
+            <tr><td><b>1 Sampel</b></td><td>Rataan: $Z, t_{n-1}$ &bull; Proporsi: $Z$ &bull; Ragam: $\chi^2_{n-1}$</td></tr>
+            <tr><td><b>2 Sampel</b></td><td>Indep: $Z$, Pooled, Welch &bull; Pasang: $t_{n-1}$ &bull; Prop: $Z(\hat{p}_c)$ &bull; Ragam: $F$</td></tr>
+            <tr><td><b>Lainnya</b></td><td>Frekuensi: $\chi^2$ &bull; $\ge 3$ Rataan: ANOVA+Tukey &bull; $X\!\to\!Y$: Regresi OLS</td></tr>
           </table>
         </div>
       </div>
@@ -550,16 +582,17 @@ table .katex { font-size: .94em; }
     </div>
   </div>
 </div>
-<div class="foot"><span>Sisi 1 dari 2 &mdash; HVS A4 polos, lipat vertikal di tengah lalu salin kolom kiri &amp; kanan</span><span>Lembar Rumus UAS MSP</span></div>
+<div class="foot"><span>Sisi 1 dari 2 &mdash; Cek tanda 50% di tengah; blok bergaris putus-putus di bawah boleh dilewati jika kertas penuh</span><span>Lembar Rumus UAS MSP</span></div>
 </section>
 
 <!-- ==================== SISI 2 (BELAKANG) ==================== -->
 <section class="sheet" id="hal2">
+<div class="mid-tick">50%</div>
 <div class="sheet-inner" id="inner2">
 
   <div class="top">
     <h1>LEMBAR RUMUS UAS MSP &mdash; SISI 2 (BELAKANG)</h1>
-    <div class="meta">Bab 10 (Dua Sampel &amp; $\chi^2$) &bull; Bab 11 (ANOVA 1 &amp; 2 Arah + Tukey) &bull; Bab 13 (Regresi)</div>
+    <div class="meta">Inti: Bab 10 (2 Sampel &amp; $\chi^2$), Bab 11 (ANOVA 1 Arah + Tukey), Bab 13 (Regresi) &bull; Bawah: 2 Arah</div>
   </div>
 
   <div class="cols">
@@ -647,21 +680,21 @@ table .katex { font-size: .94em; }
             <span>$\chi^2 = \sum \dfrac{(O - E)^2}{E}$</span>
             <span>Kontingensi: $E_{ij} = \dfrac{R_i C_j}{n}$</span>
           </div>
-          <div class="note"><b>Kebaikan suai:</b> $db = k - 1 - m$ &bull; <b>Kontingensi:</b> $db = (r - 1)(c - 1)$.</div>
+          <div class="note"><b>Suai:</b> $db = k - 1 - m$ &bull; <b>Kontingensi:</b> $db = (r - 1)(c - 1)$ (Indep: 1 sampel 2 sifat; Homog: $k$ populasi 1 sifat).</div>
         </div>
       </div>
 
     </div>
 
-    <!-- KOLOM KANAN: BAB 11 + BAB 13 -->
+    <!-- KOLOM KANAN: BAB 11 1 ARAH + BAB 13 + BAB 11B 2 ARAH (OPSIONAL) -->
     <div class="col">
 
       <div class="sec">
-        <div class="sec-h"><h2>BAB 11 &bull; ANOVA 1 &amp; 2 Arah + Tukey</h2><span>$k \ge 3$ rataan</span></div>
+        <div class="sec-h"><h2>BAB 11 &bull; ANOVA Satu Arah &amp; Tukey</h2><span>$k \ge 3$ rataan</span></div>
 
         <div class="row">
-          <table>
-            <tr><th>Sumber (1 Arah)</th><th class="c">JK</th><th class="c">db</th><th class="c">KT</th><th class="c">F</th></tr>
+          <table class="tight">
+            <tr><th>Sumber</th><th class="c">JK</th><th class="c">db</th><th class="c">KT</th><th class="c">F</th></tr>
             <tr><td>Perlakuan</td><td class="c">$JK_P$</td><td class="c">$k - 1$</td><td class="c">$\dfrac{JK_P}{k - 1}$</td><td class="c">$\dfrac{KT_P}{KT_G}$</td></tr>
             <tr><td>Galat</td><td class="c">$JK_G$</td><td class="c">$N - k$</td><td class="c">$\dfrac{JK_G}{N - k}$</td><td class="c">&mdash;</td></tr>
             <tr><td>Total</td><td class="c">$JK_T$</td><td class="c">$N - 1$</td><td class="c">&mdash;</td><td class="c">&mdash;</td></tr>
@@ -681,19 +714,15 @@ table .katex { font-size: .94em; }
           <div class="note">Tolak $H_0$ ($F\gt F_{\alpha;\,k-1,\,N-k}$) $\Rightarrow$ <b>minimal sepasang</b> beda &bull; Inflasi uji-$t = 1 - (1-\alpha)^m$.</div>
         </div>
 
-        <div class="row">
-          <div class="pair">
-            <div>
-              <div class="plbl">Tukey HSD ($n_i = n$)</div>
-              <div class="eq"><span>$Q = q_{\alpha;\,k,\,N-k}\sqrt{\dfrac{KT_G}{n}}$</span></div>
-            </div>
-            <div>
-              <div class="plbl">Tukey&ndash;Kramer ($n_i \ne n_j$)</div>
-              <div class="eq"><span>$Q_{ij} = q\sqrt{\dfrac{KT_G}{2}\!\left(\dfrac{1}{n_i}+\dfrac{1}{n_j}\right)}$</span></div>
-            </div>
+        <div class="row pair">
+          <div>
+            <div class="plbl">Tukey HSD ($n_i = n$)</div>
+            <div class="eq"><span>$Q = q_{\alpha;\,k,\,N-k}\sqrt{\dfrac{KT_G}{n}}$</span></div>
           </div>
-          <div class="note"><b>2 Arah Blok ($r=1$):</b> $db_A=a-1$, $db_B=b-1$, <b>$db_G=(a-1)(b-1)$</b>, $db_T=ab-1$.</div>
-          <div class="note"><b>2 Arah Replikasi ($r\gt 1$):</b> tambah $db_{AB}=(a-1)(b-1)$ (<span class="warn">cek dulu!</span>), <b>$db_G=ab(r-1)$</b>, $db_T=abr-1$.</div>
+          <div>
+            <div class="plbl">Tukey&ndash;Kramer ($n_i \ne n_j$)</div>
+            <div class="eq"><span>$Q_{ij} = q\sqrt{\dfrac{KT_G}{2}\!\left(\dfrac{1}{n_i}+\dfrac{1}{n_j}\right)}$</span></div>
+          </div>
         </div>
       </div>
 
@@ -756,10 +785,19 @@ table .katex { font-size: .94em; }
         </div>
       </div>
 
+      <div class="sec opt">
+        <div class="sec-h"><h2>BAB 11B &bull; ANOVA 2 Arah &amp; Blok</h2><span class="opt-badge">opsional (jaga-jaga)</span></div>
+        <div class="row">
+          <div class="note" style="margin:0"><b>Blok ($r=1$, tanpa interaksi):</b> $db_A=a-1$, $db_B=b-1$, <b>$db_G=(a-1)(b-1)$</b>, $db_T=ab-1$.</div>
+          <div class="note"><b>Replikasi ($r\gt 1$):</b> tambah $db_{AB}=(a-1)(b-1)$ (<span class="warn">cek interaksi dulu!</span>), <b>$db_G=ab(r-1)$</b>, $db_T=abr-1$.</div>
+          <div class="note">Semua $KT = \frac{JK}{db}$ dan semua rasio $F = \frac{KT_{\text{sumber}}}{KT_G}$.</div>
+        </div>
+      </div>
+
     </div>
   </div>
 </div>
-<div class="foot"><span>Sisi 2 dari 2 &mdash; Jika tulisan asli lebih besar, salin Bab 7&ndash;13 dulu, lalu Bab 4&ndash;6 &amp; 2 Arah di sisa ruang</span><span>Lembar Rumus UAS MSP</span></div>
+<div class="foot"><span>Sisi 2 dari 2 &mdash; Blok bergaris putus-putus di bawah boleh dilewati jika tulisan tangan sudah penuh</span><span>Lembar Rumus UAS MSP</span></div>
 </section>
 
 </div>
@@ -792,7 +830,7 @@ function fitSheets() {
 
     var usedPct = Math.round((naturalH * scale / availH) * 100);
     var scalePct = Math.round(scale * 100);
-    var ok = usedPct <= 101 && scalePct >= 94;
+    var ok = usedPct <= 101 && scalePct >= 97;
     if (!ok) warn = true;
     status.push(item[2] + ': ' + usedPct + '% (Skala ' + scalePct + '%)');
   });
