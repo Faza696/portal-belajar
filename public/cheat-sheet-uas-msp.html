@@ -3,43 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lembar Rumus UAS MSP &mdash; Edisi Final Siap Tulis Tangan</title>
+<title>Simulasi Cheatsheet HVS A4 Tulis Tangan &mdash; UAS MSP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
 <style>
 :root {
-  --desk: #18202a;
-  --paper: #f9f8f4;
-  --surface: #ffffff;
-  --ink: #111827;
-  --muted: #4b5563;
-  --accent: #1b365d;
-  --accent-soft: #eef2f7;
-  --border: #d5dae2;
-  --hair: #e6e9ef;
-  --fold: #bfc9d8;
+  --desk: #1c222b;
+  --paper: #fcfbf7;
+  --ink: #172554;
+  --ink-strong: #0f172a;
+  --muted: #475569;
+  --red: #991b1b;
+  --hl-blue: #dbeafe;
+  --hl-yellow: #fef3c7;
+  --hl-green: #dcfce7;
+  --hl-rose: #ffe4e6;
+  --rule: #334155;
+  --hair: #cbd5e1;
+  --fold: #94a3b8;
+  --grid-line: rgba(100, 116, 139, .14);
+  --font-main: "Patrick Hand", "Segoe Print", "Comic Sans MS", cursive;
+  --font-size-base: 9.2pt;
+  --eq-size: 8.6pt;
   --screen-zoom: 1;
+}
+body.print-font {
+  --ink: #111827;
+  --font-main: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-size-base: 8.2pt;
+  --eq-size: 8.5pt;
 }
 body.dark-mode {
   --desk: #090b0f;
-  --paper: #13161c;
-  --surface: #1a1f28;
-  --ink: #edf0f5;
-  --muted: #9aa5b5;
-  --accent: #93b4e2;
-  --accent-soft: #202938;
-  --border: #2c3442;
-  --hair: #242c38;
-  --fold: #3a4557;
+  --paper: #16181f;
+  --ink: #dbe7ff;
+  --ink-strong: #f8fafc;
+  --muted: #94a3b8;
+  --red: #fca5a5;
+  --hl-blue: #1e3a5f;
+  --hl-yellow: #453411;
+  --hl-green: #143d2b;
+  --hl-rose: #4c1d28;
+  --rule: #94a3b8;
+  --hair: #2d3544;
+  --fold: #475569;
+  --grid-line: rgba(148, 163, 184, .10);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body {
-  font-family: "Segoe UI", Inter, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-main);
   background: var(--desk);
   color: var(--ink);
-  font-size: 8.5pt;
-  line-height: 1.36;
+  font-size: var(--font-size-base);
+  line-height: 1.28;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -49,94 +69,116 @@ body {
   z-index: 50;
   background: #0f172a;
   color: #e2e8f0;
-  padding: 8px 16px;
+  padding: 8px 14px;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
-  font-size: 9pt;
+  font-family: "Segoe UI", Inter, sans-serif;
+  font-size: 8.8pt;
   border-bottom: 1px solid #334155;
 }
-.toolbar strong { color: #fff; font-size: 9.8pt; margin-right: 4px; }
+.toolbar strong { color: #fff; font-size: 9.6pt; margin-right: 4px; }
 .toolbar button {
   background: #334155;
   color: #f8fafc;
   border: 1px solid #475569;
   border-radius: 6px;
-  padding: 5px 10px;
+  padding: 5px 9px;
   font-weight: 600;
-  font-size: 8.5pt;
+  font-size: 8.3pt;
   cursor: pointer;
 }
 .toolbar button.primary { background: #f8fafc; color: #0f172a; border-color: #f8fafc; }
-.toolbar button:hover { opacity: .9; }
-.toolbar a { color: #93c5fd; text-decoration: none; font-size: 8.5pt; margin-left: 4px; }
+.toolbar button.active { background: #2563eb; border-color: #3b82f6; color: #fff; }
+.toolbar button:hover { opacity: .92; }
+.toolbar a { color: #93c5fd; text-decoration: none; font-size: 8.3pt; margin-left: 2px; }
 .toolbar a:hover { text-decoration: underline; }
 .badge {
   padding: 3px 9px;
   border-radius: 999px;
-  font-size: 8.1pt;
+  font-size: 8pt;
   font-weight: 600;
   background: #166534;
   color: #dcfce7;
 }
 .badge.warn { background: #991b1b; color: #fee2e2; }
-.hint { color: #94a3b8; font-size: 7.9pt; margin-left: auto; }
+.hint { color: #94a3b8; font-size: 7.8pt; margin-left: auto; }
 
-.wrap { padding: 18px 14px 36px; overflow: auto; }
+.wrap { padding: 18px 14px 40px; overflow: auto; }
 .sheets-host { zoom: var(--screen-zoom); }
 
+/* True Physical HVS A4 Sheet */
 .sheet {
   width: 210mm;
   height: 297mm;
-  padding: 7mm 8mm 7.5mm;
-  background: var(--paper);
+  padding: 6.5mm 7mm 7mm;
+  background-color: var(--paper);
   color: var(--ink);
-  margin: 0 auto 20px;
+  margin: 0 auto 22px;
   position: relative;
   overflow: hidden;
-  box-shadow: 0 12px 34px rgba(0, 0, 0, .42);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .45);
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
 }
-body.show-grid .sheet {
+body.paper-grid5 .sheet {
   background-image:
-    linear-gradient(to right, rgba(148, 163, 184, .18) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, .18) 1px, transparent 1px);
-  background-size: 7mm 7mm;
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 5mm 5mm;
+}
+body.paper-ruled7 .sheet {
+  background-image: linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 100% 7mm;
 }
 .sheet-inner { transform-origin: top left; width: 100%; }
 
-/* Single-Line Clean Masthead */
+/* Physical 5cm Calibration Ruler on Top Margin */
+.ruler {
+  position: absolute;
+  top: 1.5mm;
+  right: 7mm;
+  width: 50mm;
+  height: 3.4mm;
+  border-bottom: .3mm solid var(--muted);
+  border-left: .3mm solid var(--muted);
+  border-right: .3mm solid var(--muted);
+  font-family: "Segoe UI", sans-serif;
+  font-size: 5.8pt;
+  color: var(--muted);
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  padding-bottom: .2mm;
+  background: repeating-linear-gradient(to right, transparent 0, transparent 9.7mm, var(--muted) 9.7mm, var(--muted) 10mm);
+}
+
+/* Handwritten-style Masthead */
 .top {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 4mm;
-  border-bottom: 1.6pt solid var(--accent);
-  padding-bottom: 1.5mm;
-  margin-bottom: 3.4mm;
+  border-bottom: .55mm solid var(--rule);
+  padding-bottom: 1mm;
+  margin-bottom: 2.2mm;
 }
 .top h1 {
-  font-family: Georgia, Cambria, "Times New Roman", serif;
-  font-size: 11.6pt;
+  font-size: 11.2pt;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--ink-strong);
   letter-spacing: .2px;
-  white-space: nowrap;
 }
 .top .meta {
-  font-size: 7.6pt;
+  font-size: 7.8pt;
   color: var(--muted);
-  font-weight: 600;
-  white-space: nowrap;
 }
 
-/* 2 Wide Handwriting-Ready Columns + Center Fold Line */
+/* 2 Columns with Center Paper Fold Crease */
 .cols {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6.5mm;
+  gap: 5.5mm;
   position: relative;
   align-items: start;
 }
@@ -149,146 +191,119 @@ body.show-grid .sheet {
   border-left: .35mm dashed var(--fold);
   pointer-events: none;
 }
-.col { display: flex; flex-direction: column; gap: 3.4mm; min-width: 0; }
+.col { display: flex; flex-direction: column; gap: 2.4mm; min-width: 0; }
 
-/* Chapter Header */
-.chap-h {
+/* Chapter Header = Highlighter Stroke (No Heavy Boxes!) */
+.sec-h {
   display: flex;
-  align-items: center;
-  gap: 1.8mm;
-  border-bottom: 1pt solid var(--accent);
-  padding-bottom: 1mm;
-  margin-bottom: 1.7mm;
+  justify-content: space-between;
+  align-items: baseline;
+  background: var(--hl-blue);
+  border-left: 1.1mm solid var(--ink-strong);
+  padding: .65mm 1.8mm;
+  margin-bottom: 1.1mm;
+  border-radius: .6mm;
 }
-.pill {
-  background: var(--accent);
-  color: #ffffff;
-  font-size: 6.7pt;
+.sec-h.y { background: var(--hl-yellow); }
+.sec-h.g { background: var(--hl-green); }
+.sec-h.r { background: var(--hl-rose); }
+.sec-h h2 {
+  font-size: 9.6pt;
   font-weight: 700;
-  letter-spacing: .45px;
-  padding: .5mm 1.7mm;
-  border-radius: .7mm;
-  flex-shrink: 0;
+  color: var(--ink-strong);
 }
-body.dark-mode .pill { color: #0f172a; }
-.chap-h h2 {
-  font-family: Georgia, Cambria, "Times New Roman", serif;
-  font-size: 9.5pt;
-  font-weight: 700;
-  color: var(--ink);
-  white-space: nowrap;
-}
-.chap-h .chip {
-  margin-left: auto;
-  font-size: 7pt;
+.sec-h span {
+  font-size: 7.4pt;
   color: var(--muted);
-  font-weight: 600;
   white-space: nowrap;
 }
 
-/* Formula Cards */
-.fgroup {
-  display: flex;
-  flex-direction: column;
-  gap: 1.75mm;
+/* Direct-on-Paper Lines (Zero Card Padding Waste!) */
+.line {
+  padding: .85mm 0;
+  border-bottom: .2mm dashed var(--hair);
 }
-.fgrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.75mm;
-  align-items: stretch;
-}
-.fcell {
-  background: var(--surface);
-  border: .25mm solid var(--border);
-  border-radius: 1.1mm;
-  padding: 1.45mm 1.9mm 1.55mm;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-.fcell.note-bar {
-  background: var(--accent-soft);
-  border-color: var(--fold);
-  padding: 1.25mm 1.8mm;
-}
-.fhead {
+.line:first-of-type { padding-top: .2mm; }
+.line:last-child { border-bottom: 0; padding-bottom: 0; }
+
+.lbl {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 1.5mm;
-  padding-bottom: .55mm;
-  margin-bottom: .75mm;
-  border-bottom: .2mm solid var(--hair);
+  margin-bottom: .35mm;
 }
-.ftitle {
-  font-size: 7.55pt;
-  font-weight: 700;
-  color: var(--accent);
-  white-space: nowrap;
+.lbl b {
+  color: var(--ink-strong);
+  font-size: 8.6pt;
 }
-.fcond {
-  font-size: 6.8pt;
-  font-weight: 500;
+.lbl small {
   color: var(--muted);
+  font-size: 7.3pt;
   white-space: nowrap;
-  flex-shrink: 0;
 }
 
 .eq {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 1.2mm 4mm;
-  font-size: 9.1pt;
-  line-height: 1.52;
-  padding: .25mm 0;
+  gap: .9mm 3.4mm;
+  font-size: var(--eq-size);
+  line-height: 1.48;
+  padding: .15mm 0;
 }
-.eq + .eq { margin-top: .8mm; }
+.eq + .eq { margin-top: .5mm; }
 
-.sub {
-  font-size: 7.15pt;
+.note {
+  font-size: 7.7pt;
   color: var(--muted);
-  margin-top: .7mm;
-  line-height: 1.38;
+  margin-top: .35mm;
+  line-height: 1.28;
 }
-.sub b { color: var(--ink); }
+.note b { color: var(--ink-strong); }
+.warn { color: var(--red); font-weight: 700; }
 .nw { white-space: nowrap; }
 
-/* Clean Booktabs Tables */
-table { width: 100%; border-collapse: collapse; background: var(--surface); }
+.split2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5mm;
+}
+.split2 > div { min-width: 0; }
+
+/* Minimal Hand-Drawn Style Tables */
+table { width: 100%; border-collapse: collapse; margin: .45mm 0; }
 th, td {
-  border-top: .22mm solid var(--hair);
   border-bottom: .22mm solid var(--hair);
-  padding: .8mm .95mm;
+  padding: .55mm .75mm;
   text-align: left;
   vertical-align: middle;
-  font-size: 7.35pt;
+  font-size: 7.7pt;
 }
 th {
-  border-top: .45mm solid var(--accent);
-  border-bottom: .45mm solid var(--accent);
-  background: var(--accent-soft);
-  color: var(--accent);
+  border-top: .4mm solid var(--rule);
+  border-bottom: .4mm solid var(--rule);
+  color: var(--ink-strong);
   font-weight: 700;
 }
 td.c, th.c { text-align: center; }
 
-.katex { font-size: 1em; }
-.eq .katex { font-size: 1.06em; }
-table .katex { font-size: .96em; }
+.katex { font-size: .96em; color: var(--ink); }
+.eq .katex { font-size: 1.02em; }
+table .katex { font-size: .92em; }
 
 .foot {
   position: absolute;
-  bottom: 2.3mm;
-  left: 8mm;
-  right: 8mm;
+  bottom: 2mm;
+  left: 7mm;
+  right: 7mm;
   display: flex;
   justify-content: space-between;
-  font-size: 6.9pt;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 6.4pt;
   color: var(--muted);
-  border-top: .22mm solid var(--hair);
-  padding-top: .6mm;
+  border-top: .2mm solid var(--hair);
+  padding-top: .45mm;
 }
 
 @page { size: A4 portrait; margin: 0; }
@@ -296,14 +311,18 @@ table .katex { font-size: .96em; }
   :root, body.dark-mode {
     --desk: #ffffff;
     --paper: #ffffff;
-    --surface: #ffffff;
-    --ink: #000000;
+    --ink: #0f172a;
+    --ink-strong: #000000;
     --muted: #374151;
-    --accent: #1b365d;
-    --accent-soft: #f3f6fa;
-    --border: #cbd5e1;
-    --hair: #e2e8f0;
+    --red: #991b1b;
+    --hl-blue: #eef2f7;
+    --hl-yellow: #fef9e7;
+    --hl-green: #eef8f1;
+    --hl-rose: #fdf2f2;
+    --rule: #111827;
+    --hair: #cbd5e1;
     --fold: #94a3b8;
+    --grid-line: rgba(148, 163, 184, .18);
   }
   body { background: #ffffff; }
   .no-print { display: none !important; }
@@ -319,20 +338,21 @@ table .katex { font-size: .96em; }
 }
 </style>
 </head>
-<body>
+<body class="paper-grid5">
 
 <div class="toolbar no-print">
-  <strong>Lembar Rumus UAS MSP (Final Siap Salin)</strong>
-  <button class="primary" onclick="window.print()">Cetak / PDF (2 Hal A4)</button>
-  <button onclick="toggleDark()" id="btnDark">Mode Gelap (Nyaman Salin)</button>
-  <button onclick="cycleZoom()" id="btnZoom">Zoom: 100%</button>
-  <button onclick="document.body.classList.toggle('show-grid')">Kisi 7mm (Patokan Tulisan)</button>
+  <strong>Simulasi HVS A4 Tulis Tangan</strong>
+  <button class="primary" onclick="window.print()">Cetak / PDF (A4)</button>
+  <button id="btnFont" class="active" onclick="toggleFont()">Gaya: Tulis Tangan</button>
+  <button id="btnPaper" onclick="cyclePaper()">Kertas: Kotak 5mm</button>
+  <button id="btnDark" onclick="toggleDark()">Mode Gelap</button>
+  <button id="btnZoom" onclick="cycleZoom()">Zoom: 100%</button>
   <button onclick="adjustManual(-0.02)">Skala -2%</button>
   <button onclick="adjustManual(0.02)">Skala +2%</button>
   <button onclick="resetFit()">Auto-Fit</button>
-  <a href="/belajar/msp/materi/14-persiapan-ujian/cheat-sheet-rumus-final">Kembali ke Portal</a>
-  <span class="badge" id="badge">Memeriksa A4&hellip;</span>
-  <span class="hint">Lipat HVS A4 vertikal di tengah &rarr; salin kolom kiri &amp; kanan</span>
+  <a href="/belajar/msp/materi/14-persiapan-ujian/cheat-sheet-rumus-final">Portal</a>
+  <span class="badge" id="badge">Menghitung skala A4&hellip;</span>
+  <span class="hint">1 kotak = 5mm &bull; 1 rumus pecahan = 2 kotak (10mm)</span>
 </div>
 
 <div class="wrap">
@@ -340,296 +360,228 @@ table .katex { font-size: .96em; }
 
 <!-- ==================== SISI 1 (DEPAN) ==================== -->
 <section class="sheet" id="hal1">
+<div class="ruler no-print">kalibrasi 5 cm</div>
 <div class="sheet-inner" id="inner1">
 
   <div class="top">
-    <h1>LEMBAR RUMUS UAS MSP &mdash; SISI 1</h1>
-    <div class="meta">Data Mentah &bull; Bab 7 (Sampling &amp; TLP) &bull; Bab 8 (SK) &bull; Bab 9 (Uji 1 Sampel) &bull; Nilai Kritis</div>
+    <h1>CHEATSHEET UAS MSP &mdash; SISI 1 (DEPAN)</h1>
+    <div class="meta">Lipat HVS A4 vertikal di tengah &bull; Bab 1&ndash;6, Bab 7, Bab 8, Bab 9 &amp; Kritis</div>
   </div>
 
   <div class="cols">
 
-    <!-- KOLOM KIRI: DATA MENTAH + BAB 7 + NILAI KRITIS -->
+    <!-- KOLOM KIRI: BAB 1-6 + BAB 7 + KRITIS -->
     <div class="col">
 
-      <div class="chap">
-        <div class="chap-h">
-          <span class="pill">DASAR</span>
-          <h2>Data Mentah &amp; Tabel Z</h2>
-          <span class="chip">Jembatan Bab 1&ndash;6</span>
+      <div class="sec">
+        <div class="sec-h y"><h2>BAB 1&ndash;6 &bull; Data Mentah, Peluang &amp; Sebaran</h2><span>fondasi hitung</span></div>
+
+        <div class="line">
+          <div class="lbl"><b>Data Mentah &amp; Pencilan</b><small>hitung cepat kalkulator</small></div>
+          <div class="eq">
+            <span>$\bar{x} = \dfrac{\sum x_i}{n}$</span>
+            <span>$s^2 = \dfrac{1}{n - 1}\!\left(\sum x_i^2 - \dfrac{(\sum x_i)^2}{n}\right)$</span>
+          </div>
+          <div class="eq">
+            <span>$\text{CV} = \dfrac{s}{\bar{x}}\!\times\!100\%$</span>
+            <span>Pos $Q_k = \dfrac{k(n+1)}{4}$</span>
+          </div>
+          <div class="note">$\sigma^2$ pakai $\frac{1}{N}$. Pagar: <span class="nw">$[Q_1 - 1{,}5\,\text{IQR},\; Q_3 + 1{,}5\,\text{IQR}]$</span>. Empiris $68\text{--}95\text{--}99{,}7\%$; Chebyshev $\ge 1 - \frac{1}{k^2}$.</div>
         </div>
 
-        <div class="fgroup">
-          <div class="fcell">
-            <div class="fhead">
-              <span class="ftitle">Rataan, Ragam &amp; Linearitas</span>
-              <span class="fcond">hitung cepat kalkulator</span>
-            </div>
-            <div class="eq">
-              <span>$\bar{x} = \dfrac{\sum x_i}{n}$</span>
-              <span>$s^2 = \dfrac{1}{n - 1}\!\left(\sum x_i^2 - \dfrac{(\sum x_i)^2}{n}\right)$</span>
-            </div>
-            <div class="eq">
-              <span>$\text{Var}(aX \pm bY) = a^2\text{Var}(X) + b^2\text{Var}(Y)$</span>
-              <span class="sub" style="margin:0">($X, Y$ bebas)</span>
-            </div>
-            <div class="sub">Populasi $\sigma^2$ pakai $\frac{1}{N}$. Simpangan baku $s = \sqrt{s^2}$.</div>
+        <div class="line">
+          <div class="lbl"><b>Peluang, Teorema Bayes &amp; Linearitas</b><small>$X, Y$ bebas</small></div>
+          <div class="eq">
+            <span>$P(A \cup B) = P(A) + P(B) - P(A \cap B)$</span>
+            <span>$P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$</span>
           </div>
-
-          <div class="fcell">
-            <div class="fhead">
-              <span class="ftitle">Normal Baku &amp; Konversi Tabel Z</span>
-              <span class="fcond">maju &amp; mundur</span>
-            </div>
-            <div class="eq">
-              <span>$Z = \dfrac{X - \mu}{\sigma}$</span>
-              <span>$x = \mu + z\sigma$</span>
-              <span>$\Phi(-z) = 1 - \Phi(z)$</span>
-            </div>
-            <div class="eq">
-              <span>$\Phi(z) = 0{,}5 + A(z)$ <small>($z \gt 0$)</small></span>
-              <span>Ekor kanan $= 1 - \Phi(z)$</span>
-            </div>
-            <div class="sub">Luas kiri $\lt 0{,}5 \Rightarrow z$ negatif. Koreksi kontinu: <span class="nw">$P(X \le k) \to k + 0{,}5$</span>, <span class="nw">$P(X \ge k) \to k - 0{,}5$</span>.</div>
+          <div class="eq">
+            <span>$P(A_i \mid B) = \dfrac{P(B \mid A_i)P(A_i)}{\sum P(B \mid A_j)P(A_j)}$</span>
+          </div>
+          <div class="eq">
+            <span>$\text{Var}(X) = E(X^2) - [E(X)]^2$</span>
+            <span>$\text{Var}(aX \pm bY) = a^2\text{Var}(X) + b^2\text{Var}(Y)$</span>
           </div>
         </div>
-      </div>
 
-      <div class="chap">
-        <div class="chap-h">
-          <span class="pill">BAB 7</span>
-          <h2>Penarikan Sampel &amp; TLP</h2>
-          <span class="chip">Normal / $n \ge 30$</span>
-        </div>
-
-        <div class="fgroup">
-          <div class="fcell">
-            <div class="fhead">
-              <span class="ftitle">Rataan Sampel ($\bar{X}$) &amp; FKT</span>
-              <span class="fcond">1 unit $\sigma$ vs rataan $\sigma_{\bar{X}}$</span>
-            </div>
-            <div class="eq">
-              <span>$\mu_{\bar{X}} = \mu$</span>
-              <span>$\sigma_{\bar{X}} = \dfrac{\sigma}{\sqrt{n}}$</span>
-              <span>$Z = \dfrac{(\bar{X} - \mu)\sqrt{n}}{\sigma}$</span>
-            </div>
-            <div class="eq">
-              <span><b>FKT</b> <small>($\frac{n}{N} \gt 0{,}05$)</small>: kali SE dgn $\sqrt{\dfrac{N - n}{N - 1}}$</span>
-            </div>
-            <div class="sub"><b>Stratified:</b> homogen di dalam strata &bull; <b>Cluster:</b> heterogen di dalam klaster.</div>
-          </div>
-
-          <div class="fgrid">
-            <div class="fcell">
-              <div class="fhead">
-                <span class="ftitle">Proporsi ($\hat{P}$)</span>
-                <span class="fcond">$np, nq \ge 5$</span>
-              </div>
-              <div class="eq">
-                <span>$\sigma_{\hat{P}} = \sqrt{\dfrac{p(1 - p)}{n}}$</span>
-              </div>
-              <div class="eq">
-                <span>$Z = \dfrac{\hat{P} - p}{\sigma_{\hat{P}}}$</span>
-              </div>
-            </div>
-            <div class="fcell">
-              <div class="fhead">
-                <span class="ftitle">Ragam ($S^2$)</span>
-                <span class="fcond">$db = n - 1$</span>
-              </div>
-              <div class="eq">
-                <span>$\chi^2 = \dfrac{(n - 1)S^2}{\sigma^2}$</span>
-              </div>
-              <div class="sub">Populasi Normal; $E(S^2) = \sigma^2$.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="chap">
-        <div class="chap-h">
-          <span class="pill">KRITIS</span>
-          <h2>Nilai Z &amp; Ekor Kiri F</h2>
-          <span class="chip">Langganan Ujian</span>
-        </div>
-
-        <div class="fcell" style="padding:1.25mm 1.6mm">
+        <div class="line">
+          <div class="lbl"><b>Sebaran Diskrit</b><small>Hipergeom.: $p = \frac{K}{N}$</small></div>
           <table>
-            <tr><th class="c">$\alpha$</th><th class="c">1 Sisi ($z_\alpha$)</th><th class="c">2 Sisi ($z_{\alpha/2}$)</th><th class="c">SK ($1-\alpha$)</th></tr>
-            <tr><td class="c">$0{,}10$</td><td class="c">$1{,}282$</td><td class="c">$1{,}645$</td><td class="c">$90\%$</td></tr>
-            <tr><td class="c">$0{,}05$</td><td class="c">$1{,}645$</td><td class="c">$1{,}960$</td><td class="c">$95\%$</td></tr>
-            <tr><td class="c">$0{,}01$</td><td class="c">$2{,}326$</td><td class="c">$2{,}576$</td><td class="c">$99\%$</td></tr>
+            <tr><th>Model</th><th>$P(X = x)$</th><th class="c">$\mu$</th><th class="c">$\sigma^2$</th></tr>
+            <tr><td><b>Binom</b></td><td>$\binom{n}{x}p^x(1-p)^{n-x}$</td><td class="c">$np$</td><td class="c">$np(1-p)$</td></tr>
+            <tr><td><b>Poiss</b></td><td>$\dfrac{e^{-\lambda}\lambda^x}{x!}$</td><td class="c">$\lambda$</td><td class="c">$\lambda$</td></tr>
+            <tr><td><b>Hiper</b></td><td>$\dfrac{\binom{K}{x}\binom{N-K}{n-x}}{\binom{N}{n}}$</td><td class="c">$np$</td><td class="c">$np(1-p)\dfrac{N-n}{N-1}$</td></tr>
           </table>
-          <div class="eq" style="margin-top:1mm">
-            <span>Ekor kiri $F$: $F_{1-\alpha;\,db_1,\,db_2} = \dfrac{1}{F_{\alpha;\,db_2,\,db_1}}$</span>
+        </div>
+
+        <div class="line">
+          <div class="lbl"><b>Kontinu &amp; Baca Tabel Z</b><small>maju &amp; mundur</small></div>
+          <div class="eq">
+            <span>Seragam $[a,b]$: $\mu=\dfrac{a+b}{2},\; \sigma^2=\dfrac{(b-a)^2}{12}$</span>
+            <span>Eksp.: $\mu=\dfrac{1}{\lambda},\; P(X\gt x)=e^{-\lambda x}$</span>
           </div>
+          <div class="eq">
+            <span>$Z = \dfrac{X-\mu}{\sigma}$</span>
+            <span>$x = \mu + z\sigma$</span>
+            <span>$\Phi(-z)=1-\Phi(z)$</span>
+            <span>$\Phi(z)=0{,}5+A(z)$</span>
+          </div>
+          <div class="note">Kanan $=1-\Phi(z)$; kiri $\lt 0{,}5 \Rightarrow z\lt 0$. Kontinu: <span class="nw">$P(X\le k)\to k+0{,}5$</span>, <span class="nw">$P(X\ge k)\to k-0{,}5$</span>.</div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h"><h2>BAB 7 &bull; Penarikan Sampel &amp; TLP</h2><span>Normal / $n \ge 30$</span></div>
+
+        <div class="line">
+          <div class="lbl"><b>Rataan Sampel ($\bar{X}$) &amp; FKT</b><small><span class="warn">1 unit $\sigma$ vs rataan $\sigma_{\bar{X}}$</span></small></div>
+          <div class="eq">
+            <span>$\sigma_{\bar{X}} = \dfrac{\sigma}{\sqrt{n}}$</span>
+            <span>$Z = \dfrac{(\bar{X}-\mu)\sqrt{n}}{\sigma}$</span>
+            <span><b>FKT</b> <small>($\frac{n}{N}\gt 0{,}05$)</small>: $\sqrt{\dfrac{N-n}{N-1}}$</span>
+          </div>
+          <div class="note"><b>Stratified:</b> homogen dlm strata &bull; <b>Cluster:</b> heterogen dlm klaster.</div>
+        </div>
+
+        <div class="line split2">
+          <div>
+            <div class="lbl"><b>Proporsi ($\hat{P}$)</b><small>$np,nq\ge 5$</small></div>
+            <div class="eq"><span>$\sigma_{\hat{P}}=\sqrt{\dfrac{p(1-p)}{n}}$</span></div>
+            <div class="eq"><span>$Z=\dfrac{\hat{P}-p}{\sigma_{\hat{P}}}$</span></div>
+          </div>
+          <div>
+            <div class="lbl"><b>Ragam ($S^2$)</b><small>$db=n-1$</small></div>
+            <div class="eq"><span>$\chi^2=\dfrac{(n-1)S^2}{\sigma^2}$</span></div>
+            <div class="note">Populasi Normal; $E(S^2)=\sigma^2$.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec">
+        <div class="sec-h g"><h2>KRITIS &bull; Nilai Z &amp; Ekor Kiri F</h2><span>hafalan cepat</span></div>
+        <table>
+          <tr><th class="c">$\alpha$</th><th class="c">1 Sisi ($z_\alpha$)</th><th class="c">2 Sisi ($z_{\alpha/2}$)</th><th class="c">SK</th></tr>
+          <tr><td class="c">$0{,}10$</td><td class="c">$1{,}282$</td><td class="c">$1{,}645$</td><td class="c">$90\%$</td></tr>
+          <tr><td class="c">$0{,}05$</td><td class="c">$1{,}645$</td><td class="c">$1{,}960$</td><td class="c">$95\%$</td></tr>
+          <tr><td class="c">$0{,}01$</td><td class="c">$2{,}326$</td><td class="c">$2{,}576$</td><td class="c">$99\%$</td></tr>
+        </table>
+        <div class="eq" style="margin-top:.5mm">
+          <span>Ekor kiri $F$: $F_{1-\alpha;\,db_1,\,db_2} = \dfrac{1}{F_{\alpha;\,db_2,\,db_1}}$</span>
+          <span class="note" style="margin:0">($db$ ikut ditukar)</span>
         </div>
       </div>
 
     </div>
 
-    <!-- KOLOM KANAN: BAB 8 + BAB 9 -->
+    <!-- KOLOM KANAN: BAB 8 + BAB 9 + PETA PILIH UJI -->
     <div class="col">
 
-      <div class="chap">
-        <div class="chap-h">
-          <span class="pill">BAB 8</span>
-          <h2>Selang Kepercayaan</h2>
-          <span class="chip">1 sisi: $\alpha/2 \to \alpha$</span>
+      <div class="sec">
+        <div class="sec-h"><h2>BAB 8 &bull; Selang Kepercayaan (1 Sampel)</h2><span>1 sisi: $\alpha/2 \to \alpha$</span></div>
+
+        <div class="line split2">
+          <div>
+            <div class="lbl"><b>Rataan ($\sigma$ tahu)</b><small>$Z$</small></div>
+            <div class="eq"><span>$\bar{x} \pm z_{\alpha/2}\dfrac{\sigma}{\sqrt{n}}$</span></div>
+          </div>
+          <div>
+            <div class="lbl"><b>Rataan ($\sigma$ tak tahu)</b><small>$db=n-1$</small></div>
+            <div class="eq"><span>$\bar{x} \pm t_{\alpha/2;\,n-1}\dfrac{s}{\sqrt{n}}$</span></div>
+          </div>
         </div>
 
-        <div class="fgroup">
-          <div class="fgrid">
-            <div class="fcell">
-              <div class="fhead">
-                <span class="ftitle">Rataan ($\sigma$ tahu)</span>
-                <span class="fcond">$Z$</span>
-              </div>
-              <div class="eq">
-                <span>$\bar{x} \pm z_{\alpha/2}\dfrac{\sigma}{\sqrt{n}}$</span>
-              </div>
-            </div>
-            <div class="fcell">
-              <div class="fhead">
-                <span class="ftitle">Rataan ($\sigma$ tak tahu)</span>
-                <span class="fcond">$db = n - 1$</span>
-              </div>
-              <div class="eq">
-                <span>$\bar{x} \pm t_{\alpha/2;\,n-1}\dfrac{s}{\sqrt{n}}$</span>
-              </div>
-            </div>
+        <div class="line">
+          <div class="lbl"><b>1 Proporsi ($p$)</b><small>SK pakai $\hat{p}$ sampel</small></div>
+          <div class="eq">
+            <span>$\hat{p} \pm z_{\alpha/2}\sqrt{\dfrac{\hat{p}(1-\hat{p})}{n}}$</span>
+            <span class="note" style="margin:0">Dari $[a,b]$: titik $=\frac{a+b}{2}$, $E=\frac{b-a}{2}$</span>
           </div>
+        </div>
 
-          <div class="fcell">
-            <div class="fhead">
-              <span class="ftitle">Satu Proporsi ($p$)</span>
-              <span class="fcond">SK pakai $\hat{p}$ sampel</span>
-            </div>
-            <div class="eq">
-              <span>$\hat{p} \pm z_{\alpha/2}\sqrt{\dfrac{\hat{p}(1 - \hat{p})}{n}}$</span>
-              <span class="sub" style="margin:0">Dari $[a,b]$: titik $= \frac{a+b}{2}$, $E = \frac{b-a}{2}$</span>
-            </div>
+        <div class="line">
+          <div class="lbl"><b>1 Ragam ($\sigma^2$)</b><small>Normal, $db=n-1$</small></div>
+          <div class="eq">
+            <span>$\dfrac{(n-1)s^2}{\chi^2_{\alpha/2;\,n-1}} \lt \sigma^2 \lt \dfrac{(n-1)s^2}{\chi^2_{1-\alpha/2;\,n-1}}$</span>
           </div>
+          <div class="note">Untuk $\sigma$: akarkan kedua batas. Jika $\frac{n}{N}\gt 0{,}05$: kali SE dengan FKT.</div>
+        </div>
 
-          <div class="fcell">
-            <div class="fhead">
-              <span class="ftitle">Satu Ragam ($\sigma^2$)</span>
-              <span class="fcond">Normal, $db = n - 1$</span>
-            </div>
-            <div class="eq">
-              <span>$\dfrac{(n - 1)s^2}{\chi^2_{\alpha/2;\,n-1}} \lt \sigma^2 \lt \dfrac{(n - 1)s^2}{\chi^2_{1-\alpha/2;\,n-1}}$</span>
-            </div>
-            <div class="sub">Untuk $\sigma$: akarkan kedua batas. Populasi terbatas: kali SE dgn FKT.</div>
+        <div class="line">
+          <div class="lbl"><b>Ukuran Sampel Minimum</b><small><span class="warn">WAJIB bulat ke atas $\lceil n \rceil$</span></small></div>
+          <div class="eq">
+            <span>$n = \left(\dfrac{z_{\alpha/2}\,\sigma}{E}\right)^2$</span>
+            <span>$n = \dfrac{z_{\alpha/2}^2\,\hat{p}(1-\hat{p})}{E^2}$</span>
+            <span>$n_{\text{FKT}} = \dfrac{nN}{n+N-1}$</span>
           </div>
-
-          <div class="fgrid">
-            <div class="fcell">
-              <div class="fhead">
-                <span class="ftitle">Sampel Min: $\mu$</span>
-                <span class="fcond">bulat $\lceil n \rceil$</span>
-              </div>
-              <div class="eq">
-                <span>$n = \left(\dfrac{z_{\alpha/2}\,\sigma}{E}\right)^2$</span>
-              </div>
-            </div>
-            <div class="fcell">
-              <div class="fhead">
-                <span class="ftitle">Sampel Min: $p$</span>
-                <span class="fcond">pilot $\hat{p}=0{,}5$</span>
-              </div>
-              <div class="eq">
-                <span>$n = \dfrac{z_{\alpha/2}^2\,\hat{p}(1 - \hat{p})}{E^2}$</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="fcell note-bar">
-            <div class="sub" style="margin-top:0"><b>Jika $N$ terbatas:</b> <span class="nw">$n_{\text{FKT}} = \dfrac{n N}{n + N - 1}$</span> &bull; Tafsir SK = keandalan prosedur, bukan peluang $\mu$.</div>
-          </div>
+          <div class="note">Tanpa pilot: $\hat{p}=0{,}5$. Tafsir SK = keandalan metode, <b>bukan</b> peluang $\mu$.</div>
         </div>
       </div>
 
-      <div class="chap">
-        <div class="chap-h">
-          <span class="pill">BAB 9</span>
-          <h2>Uji Hipotesis 1 Sampel</h2>
-          <span class="chip">$H_0$: tanda $=$</span>
+      <div class="sec">
+        <div class="sec-h r"><h2>BAB 9 &bull; Uji Hipotesis 1 Sampel</h2><span>$H_0$: tanda $=$ &amp; parameter</span></div>
+
+        <div class="line split2">
+          <div>
+            <div class="lbl"><b>Rataan ($\sigma$ tahu)</b><small>$Z$</small></div>
+            <div class="eq"><span>$Z = \dfrac{(\bar{x}-\mu_0)\sqrt{n}}{\sigma}$</span></div>
+          </div>
+          <div>
+            <div class="lbl"><b>Rataan ($\sigma$ tak tahu)</b><small>$db=n-1$</small></div>
+            <div class="eq"><span>$t = \dfrac{(\bar{x}-\mu_0)\sqrt{n}}{s}$</span></div>
+          </div>
         </div>
 
-        <div class="fgroup">
-          <div class="fgrid">
-            <div class="fcell">
-              <div class="fhead">
-                <span class="ftitle">Rataan ($\sigma$ tahu)</span>
-                <span class="fcond">$Z$</span>
-              </div>
-              <div class="eq">
-                <span>$Z = \dfrac{(\bar{x} - \mu_0)\sqrt{n}}{\sigma}$</span>
-              </div>
-            </div>
-            <div class="fcell">
-              <div class="fhead">
-                <span class="ftitle">Rataan ($\sigma$ tak tahu)</span>
-                <span class="fcond">$db = n - 1$</span>
-              </div>
-              <div class="eq">
-                <span>$t = \dfrac{(\bar{x} - \mu_0)\sqrt{n}}{s}$</span>
-              </div>
-            </div>
+        <div class="line split2">
+          <div>
+            <div class="lbl"><b>1 Proporsi</b><small><span class="warn">pakai $p_0$!</span></small></div>
+            <div class="eq"><span>$Z = \dfrac{(\hat{p}-p_0)\sqrt{n}}{\sqrt{p_0(1-p_0)}}$</span></div>
           </div>
+          <div>
+            <div class="lbl"><b>1 Ragam</b><small>$db=n-1$</small></div>
+            <div class="eq"><span>$\chi^2 = \dfrac{(n-1)s^2}{\sigma_0^2}$</span></div>
+          </div>
+        </div>
 
-          <div class="fgrid">
-            <div class="fcell">
-              <div class="fhead">
-                <span class="ftitle">Satu Proporsi</span>
-                <span class="fcond">pakai $p_0$!</span>
-              </div>
-              <div class="eq">
-                <span>$Z = \dfrac{(\hat{p} - p_0)\sqrt{n}}{\sqrt{p_0(1 - p_0)}}$</span>
-              </div>
-            </div>
-            <div class="fcell">
-              <div class="fhead">
-                <span class="ftitle">Satu Ragam</span>
-                <span class="fcond">$db = n - 1$</span>
-              </div>
-              <div class="eq">
-                <span>$\chi^2 = \dfrac{(n - 1)s^2}{\sigma_0^2}$</span>
-              </div>
-            </div>
-          </div>
+        <div class="line">
+          <div class="lbl"><b>Daerah Tolak, $p$-value &amp; Galat</b><small>tolak bila $p\text{-val} \le \alpha$</small></div>
+          <table>
+            <tr><th>Arah $H_1$</th><th class="c">Tolak $H_0$ ($Z$)</th><th class="c">$p$-value ($Z$)</th></tr>
+            <tr><td>Kiri ($\lt$)</td><td class="c">$Z \lt -z_\alpha$</td><td class="c">$P(Z \le z_{\text{hit}})$</td></tr>
+            <tr><td>Kanan ($\gt$)</td><td class="c">$Z \gt z_\alpha$</td><td class="c">$P(Z \ge z_{\text{hit}})$</td></tr>
+            <tr><td>Dua sisi ($\ne$)</td><td class="c">$\lvert Z \rvert \gt z_{\alpha/2}$</td><td class="c">$2\,P(Z \ge \lvert z_{\text{hit}} \rvert)$</td></tr>
+          </table>
+          <div class="note"><b>Tipe I ($\alpha$):</b> tolak $H_0$ benar &bull; <b>Tipe II ($\beta$):</b> gagal tolak $H_0$ salah &bull; <span class="nw"><b>Kuasa</b> $=1-\beta$</span>.</div>
+          <div class="note"><span class="warn">Keputusan:</span> tulis <b>Tolak $H_0$</b> / <b>Gagal menolak $H_0$</b> + konteks (haram &ldquo;menerima $H_0$&rdquo;).</div>
+        </div>
+      </div>
 
-          <div class="fcell" style="padding:1.15mm 1.5mm">
-            <div class="fhead" style="margin-bottom:.55mm">
-              <span class="ftitle">Daerah Tolak, $p$-value &amp; Galat</span>
-              <span class="fcond">tolak bila $p\text{-val} \le \alpha$</span>
-            </div>
-            <table>
-              <tr><th>Arah $H_1$</th><th class="c">Tolak $H_0$ ($Z$)</th><th class="c">$p$-value ($Z$)</th></tr>
-              <tr><td>Kiri ($\lt$)</td><td class="c">$Z \lt -z_\alpha$</td><td class="c">$P(Z \le z_{\text{hit}})$</td></tr>
-              <tr><td>Kanan ($\gt$)</td><td class="c">$Z \gt z_\alpha$</td><td class="c">$P(Z \ge z_{\text{hit}})$</td></tr>
-              <tr><td>Dua sisi ($\ne$)</td><td class="c">$\lvert Z \rvert \gt z_{\alpha/2}$</td><td class="c">$2\,P(Z \ge \lvert z_{\text{hit}} \rvert)$</td></tr>
-            </table>
-            <div class="sub"><b>Tipe I ($\alpha$):</b> tolak $H_0$ benar &bull; <b>Tipe II ($\beta$):</b> gagal tolak $H_0$ salah &bull; <span class="nw"><b>Kuasa</b> $= 1 - \beta$</span>.</div>
-            <div class="sub" style="margin-top:.3mm">Keputusan: <b>Tolak $H_0$</b> atau <b>Gagal menolak $H_0$</b> (jangan tulis &ldquo;menerima $H_0$&rdquo;).</div>
-          </div>
+      <div class="sec">
+        <div class="sec-h y"><h2>PETA PILIH UJI 10 DETIK</h2><span>9 kasus utama UAS</span></div>
+        <div class="line">
+          <div class="note" style="margin:0"><b>1 Sampel:</b> 1 Rataan $\to Z$ / $t_{n-1}$ &bull; 1 Proporsi $\to Z$ (SK $\hat{p}$, Uji $p_0$) &bull; 1 Ragam $\to \chi^2_{n-1}$</div>
+        </div>
+        <div class="line">
+          <div class="note" style="margin:0"><b>2 Sampel:</b> Indep $\to Z$/Pooled/Welch &bull; Pasangan $\to t_{n-1}(d_i)$ &bull; 2 Proporsi $\to Z(\hat{p}_c)$ &bull; 2 Ragam $\to F$</div>
+        </div>
+        <div class="line">
+          <div class="note" style="margin:0"><b>Lainnya:</b> Frekuensi $\to \chi^2$ &bull; $\ge 3$ Rataan $\to$ ANOVA + Tukey &bull; Hubungan $X \to Y \to$ Regresi OLS</div>
         </div>
       </div>
 
     </div>
   </div>
-
 </div>
-<div class="foot"><span>Sisi 1 dari 2 &mdash; Lipat HVS A4 vertikal di garis tengah</span><span>Lembar Rumus UAS MSP</span></div>
+<div class="foot"><span>Sisi 1 dari 2 &mdash; 1 kotak grid = 5 mm (1 baris pecahan = 2 kotak / 10 mm)</span><span>Simulasi HVS A4 Tulis Tangan</span></div>
 </section>
 
 <!-- ==================== SISI 2 (BELAKANG) ==================== -->
 <section class="sheet" id="hal2">
+<div class="ruler no-print">kalibrasi 5 cm</div>
 <div class="sheet-inner" id="inner2">
 
   <div class="top">
-    <h1>LEMBAR RUMUS UAS MSP &mdash; SISI 2</h1>
-    <div class="meta">Bab 10 (2 Sampel &amp; $\chi^2$) &bull; Bab 11 (ANOVA 1 Arah &amp; Tukey) &bull; Bab 13 (Regresi &amp; Korelasi)</div>
+    <h1>CHEATSHEET UAS MSP &mdash; SISI 2 (BELAKANG)</h1>
+    <div class="meta">Bab 10 (Dua Sampel &amp; $\chi^2$) &bull; Bab 11 (ANOVA 1 &amp; 2 Arah + Tukey) &bull; Bab 13 (Regresi &amp; Korelasi)</div>
   </div>
 
   <div class="cols">
@@ -637,108 +589,81 @@ table .katex { font-size: .96em; }
     <!-- KOLOM KIRI: BAB 10 -->
     <div class="col">
 
-      <div class="chap">
-        <div class="chap-h">
-          <span class="pill">BAB 10</span>
-          <h2>Dua Sampel &amp; Khi-Kuadrat</h2>
-          <span class="chip">Uji &amp; Selang</span>
+      <div class="sec">
+        <div class="sec-h"><h2>BAB 10 &bull; Dua Sampel &amp; Khi-Kuadrat</h2><span>Uji &amp; Selang</span></div>
+
+        <div class="line">
+          <div class="note" style="margin:0"><b>Pola Umum:</b> Uji $= \dfrac{\text{Penduga} - d_0}{\text{SE}}$ &nbsp;|&nbsp; SK $= \text{Penduga} \pm \text{Kritis}\cdot\text{SE}$</div>
         </div>
 
-        <div class="fgroup">
-          <div class="fcell note-bar">
-            <div class="sub" style="margin-top:0"><b>Pola Umum:</b> Uji $= \dfrac{\text{Penduga} - d_0}{\text{SE}}$ &nbsp;|&nbsp; SK $= \text{Penduga} \pm \text{Kritis} \cdot \text{SE}$</div>
+        <div class="line">
+          <div class="lbl"><b>1. Independen: $\sigma_1, \sigma_2$ Diketahui</b><small>pakai $Z$</small></div>
+          <div class="eq">
+            <span>$\text{SE}_Z = \sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}$</span>
+            <span class="note" style="margin:0">(Penduga: $\bar{x}_1 - \bar{x}_2$)</span>
           </div>
+        </div>
 
-          <div class="fcell">
-            <div class="fhead">
-              <span class="ftitle">1. Independen: $\sigma_1, \sigma_2$ Diketahui</span>
-              <span class="fcond">pakai $Z$</span>
-            </div>
-            <div class="eq">
-              <span>$\text{SE}_Z = \sqrt{\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}}$</span>
-              <span class="sub" style="margin:0">(Penduga: $\bar{x}_1 - \bar{x}_2$)</span>
-            </div>
+        <div class="line">
+          <div class="lbl"><b>2. Independen: Ragam Sama (Pooled)</b><small>$db = n_1 + n_2 - 2$</small></div>
+          <div class="eq">
+            <span>$s_p^2 = \dfrac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}$</span>
           </div>
+          <div class="eq">
+            <span>$\text{SE}_p = \sqrt{s_p^2\!\left(\dfrac{1}{n_1} + \dfrac{1}{n_2}\right)}$</span>
+          </div>
+        </div>
 
-          <div class="fcell">
-            <div class="fhead">
-              <span class="ftitle">2. Independen: Ragam Sama (Pooled)</span>
-              <span class="fcond">$db = n_1 + n_2 - 2$</span>
-            </div>
-            <div class="eq">
-              <span>$s_p^2 = \dfrac{(n_1 - 1)s_1^2 + (n_2 - 1)s_2^2}{n_1 + n_2 - 2}$</span>
-            </div>
-            <div class="eq">
-              <span>$\text{SE}_p = \sqrt{s_p^2\!\left(\dfrac{1}{n_1} + \dfrac{1}{n_2}\right)}$</span>
-            </div>
+        <div class="line">
+          <div class="lbl"><b>3. Independen: Ragam Beda (Welch)</b><small>bulat $\lfloor db \rfloor$</small></div>
+          <div class="eq">
+            <span>$v_1 = \dfrac{s_1^2}{n_1},\; v_2 = \dfrac{s_2^2}{n_2}$</span>
+            <span>$\text{SE}_W = \sqrt{v_1 + v_2}$</span>
           </div>
+          <div class="eq">
+            <span>$db = \left\lfloor \dfrac{(v_1 + v_2)^2}{\dfrac{v_1^2}{n_1 - 1} + \dfrac{v_2^2}{n_2 - 1}} \right\rfloor$</span>
+          </div>
+        </div>
 
-          <div class="fcell">
-            <div class="fhead">
-              <span class="ftitle">3. Independen: Ragam Beda (Welch)</span>
-              <span class="fcond">bulat $\lfloor db \rfloor$</span>
-            </div>
-            <div class="eq">
-              <span>$v_1 = \dfrac{s_1^2}{n_1},\; v_2 = \dfrac{s_2^2}{n_2}$</span>
-              <span>$\text{SE}_W = \sqrt{v_1 + v_2}$</span>
-            </div>
-            <div class="eq">
-              <span>$db = \left\lfloor \dfrac{(v_1 + v_2)^2}{\dfrac{v_1^2}{n_1 - 1} + \dfrac{v_2^2}{n_2 - 1}} \right\rfloor$</span>
-            </div>
+        <div class="line">
+          <div class="lbl"><b>4. Data Berpasangan ($d_i = x_i - y_i$)</b><small><span class="warn">$db = n - 1$</span></small></div>
+          <div class="eq">
+            <span>$\bar{d} = \dfrac{\sum d_i}{n}$</span>
+            <span>$s_d^2 = \dfrac{1}{n - 1}\!\left(\sum d_i^2 - \dfrac{(\sum d_i)^2}{n}\right)$</span>
           </div>
+          <div class="eq">
+            <span>$t = \dfrac{(\bar{d} - \mu_{d0})\sqrt{n}}{s_d}$</span>
+            <span>$\text{SE}_d = \dfrac{s_d}{\sqrt{n}}$</span>
+          </div>
+        </div>
 
-          <div class="fcell">
-            <div class="fhead">
-              <span class="ftitle">4. Data Berpasangan ($d_i = x_i - y_i$)</span>
-              <span class="fcond">$db = n - 1$</span>
-            </div>
-            <div class="eq">
-              <span>$\bar{d} = \dfrac{\sum d_i}{n}$</span>
-              <span>$s_d^2 = \dfrac{1}{n - 1}\!\left(\sum d_i^2 - \dfrac{(\sum d_i)^2}{n}\right)$</span>
-            </div>
-            <div class="eq">
-              <span>$t = \dfrac{(\bar{d} - \mu_{d0})\sqrt{n}}{s_d}$</span>
-              <span>$\text{SE}_d = \dfrac{s_d}{\sqrt{n}}$</span>
-            </div>
+        <div class="line">
+          <div class="lbl"><b>5. Dua Proporsi Independen</b><small><span class="warn">uji $\hat{p}_c$ vs SK terpisah</span></small></div>
+          <div class="eq">
+            <span>$\hat{p}_c = \dfrac{x_1 + x_2}{n_1 + n_2}$</span>
+            <span>$\text{SE}_{\text{uji}} = \sqrt{\hat{p}_c(1 - \hat{p}_c)\!\left(\dfrac{1}{n_1} + \dfrac{1}{n_2}\right)}$</span>
           </div>
+          <div class="eq">
+            <span>$\text{SE}_{\text{SK}} = \sqrt{\dfrac{\hat{p}_1(1 - \hat{p}_1)}{n_1} + \dfrac{\hat{p}_2(1 - \hat{p}_2)}{n_2}}$</span>
+          </div>
+        </div>
 
-          <div class="fcell">
-            <div class="fhead">
-              <span class="ftitle">5. Dua Proporsi Independen</span>
-              <span class="fcond">uji $\hat{p}_c$ vs SK terpisah</span>
-            </div>
-            <div class="eq">
-              <span>$\hat{p}_c = \dfrac{x_1 + x_2}{n_1 + n_2}$</span>
-              <span>$\text{SE}_{\text{uji}} = \sqrt{\hat{p}_c(1 - \hat{p}_c)\!\left(\dfrac{1}{n_1} + \dfrac{1}{n_2}\right)}$</span>
-            </div>
-            <div class="eq">
-              <span>$\text{SE}_{\text{SK}} = \sqrt{\dfrac{\hat{p}_1(1 - \hat{p}_1)}{n_1} + \dfrac{\hat{p}_2(1 - \hat{p}_2)}{n_2}}$</span>
-            </div>
+        <div class="line">
+          <div class="lbl"><b>6. Dua Ragam ($F$) &amp; SK Rasio Ragam</b><small>$db_1=n_1-1,\; db_2=n_2-1$</small></div>
+          <div class="eq">
+            <span>$F = \dfrac{s_1^2}{s_2^2}$</span>
+            <span>$\dfrac{s_1^2}{s_2^2}\dfrac{1}{F_{\alpha/2;\,db_1,\,db_2}} \lt \dfrac{\sigma_1^2}{\sigma_2^2} \lt \dfrac{s_1^2}{s_2^2}F_{\alpha/2;\,db_2,\,db_1}$</span>
           </div>
+          <div class="note">Uji 2 sisi: taruh ragam sampel lebih besar di pembilang.</div>
+        </div>
 
-          <div class="fcell">
-            <div class="fhead">
-              <span class="ftitle">6. Dua Ragam ($F$) &amp; SK Rasio</span>
-              <span class="fcond">$db_1=n_1-1,\; db_2=n_2-1$</span>
-            </div>
-            <div class="eq">
-              <span>$F = \dfrac{s_1^2}{s_2^2}$</span>
-              <span>$\dfrac{s_1^2}{s_2^2}\dfrac{1}{F_{\alpha/2;\,db_1,\,db_2}} \lt \dfrac{\sigma_1^2}{\sigma_2^2} \lt \dfrac{s_1^2}{s_2^2}F_{\alpha/2;\,db_2,\,db_1}$</span>
-            </div>
-            <div class="sub">Uji 2 sisi: taruh $s^2$ besar di pembilang.</div>
+        <div class="line">
+          <div class="lbl"><b>7. Uji Khi-Kuadrat ($\chi^2$)</b><small>syarat semua $E \ge 5$</small></div>
+          <div class="eq">
+            <span>$\chi^2 = \sum \dfrac{(O - E)^2}{E}$</span>
+            <span>Kontingensi: $E_{ij} = \dfrac{R_i C_j}{n}$</span>
           </div>
-
-          <div class="fcell">
-            <div class="fhead">
-              <span class="ftitle">7. Uji Khi-Kuadrat ($\chi^2$)</span>
-              <span class="fcond">syarat semua $E \ge 5$</span>
-            </div>
-            <div class="eq">
-              <span>$\chi^2 = \sum \dfrac{(O - E)^2}{E}$</span>
-              <span>Kontingensi: $E_{ij} = \dfrac{R_i C_j}{n}$</span>
-            </div>
-            <div class="sub">Suai: <span class="nw">$db = k - 1 - m$</span> &bull; Kontingensi: <span class="nw">$db = (r - 1)(c - 1)$</span>.</div>
-          </div>
+          <div class="note"><b>Suai:</b> <span class="nw">$db = k - 1 - m$</span> &bull; <b>Kontingensi:</b> <span class="nw">$db = (r - 1)(c - 1)$</span>.</div>
         </div>
       </div>
 
@@ -747,146 +672,111 @@ table .katex { font-size: .96em; }
     <!-- KOLOM KANAN: BAB 11 + BAB 13 -->
     <div class="col">
 
-      <div class="chap">
-        <div class="chap-h">
-          <span class="pill">BAB 11</span>
-          <h2>ANOVA 1 Arah &amp; Tukey</h2>
-          <span class="chip">$k \ge 3$ Rataan</span>
+      <div class="sec">
+        <div class="sec-h g"><h2>BAB 11 &bull; ANOVA 1 &amp; 2 Arah + Tukey</h2><span>$k \ge 3$ rataan</span></div>
+
+        <div class="line">
+          <table>
+            <tr><th>Sumber (1 Arah)</th><th class="c">JK</th><th class="c">db</th><th class="c">KT</th><th class="c">F</th></tr>
+            <tr><td>Perlakuan</td><td class="c">$JK_P$</td><td class="c">$k - 1$</td><td class="c">$\dfrac{JK_P}{k - 1}$</td><td class="c">$\dfrac{KT_P}{KT_G}$</td></tr>
+            <tr><td>Galat</td><td class="c">$JK_G$</td><td class="c">$N - k$</td><td class="c">$\dfrac{JK_G}{N - k}$</td><td class="c">&mdash;</td></tr>
+            <tr><td>Total</td><td class="c">$JK_T$</td><td class="c">$N - 1$</td><td class="c">&mdash;</td><td class="c">&mdash;</td></tr>
+          </table>
         </div>
 
-        <div class="fgroup">
-          <div class="fcell" style="padding:1.2mm 1.5mm">
-            <table>
-              <tr><th>Sumber</th><th class="c">JK</th><th class="c">db</th><th class="c">KT</th><th class="c">F</th></tr>
-              <tr><td>Perlakuan</td><td class="c">$JK_P$</td><td class="c">$k - 1$</td><td class="c">$\dfrac{JK_P}{k - 1}$</td><td class="c">$\dfrac{KT_P}{KT_G}$</td></tr>
-              <tr><td>Galat</td><td class="c">$JK_G$</td><td class="c">$N - k$</td><td class="c">$\dfrac{JK_G}{N - k}$</td><td class="c">&mdash;</td></tr>
-              <tr><td>Total</td><td class="c">$JK_T$</td><td class="c">$N - 1$</td><td class="c">&mdash;</td><td class="c">&mdash;</td></tr>
-            </table>
+        <div class="line">
+          <div class="lbl"><b>Hitung Cepat (Mentah &amp; Ringkasan)</b><small>$T_i = \sum x_{ij}$</small></div>
+          <div class="eq">
+            <span>$\text{FK} = \dfrac{T^2}{N}$</span>
+            <span>$JK_T = \sum\sum x_{ij}^2 - \text{FK}$</span>
+            <span>$JK_P = \sum \dfrac{T_i^2}{n_i} - \text{FK}$</span>
           </div>
+          <div class="eq">
+            <span>$JK_G = JK_T - JK_P = \sum(n_i - 1)s_i^2$</span>
+            <span>$\bar{x} = \dfrac{\sum n_i\bar{x}_i}{N}$</span>
+          </div>
+          <div class="note">Tolak $H_0$ ($F\gt F_{\alpha;\,k-1,\,N-k}$) $\Rightarrow$ <b>minimal sepasang</b> beda. Inflasi uji-$t = 1 - (1-\alpha)^m$.</div>
+        </div>
 
-          <div class="fcell">
-            <div class="fhead">
-              <span class="ftitle">Hitung Cepat (Mentah &amp; Ringkasan)</span>
-              <span class="fcond">$T_i = \sum x_{ij}$</span>
-            </div>
-            <div class="eq">
-              <span>$\text{FK} = \dfrac{T^2}{N}$</span>
-              <span>$JK_T = \sum\sum x_{ij}^2 - \text{FK}$</span>
-              <span>$JK_P = \sum \dfrac{T_i^2}{n_i} - \text{FK}$</span>
-            </div>
-            <div class="eq">
-              <span>$JK_G = JK_T - JK_P = \sum (n_i - 1)s_i^2$</span>
-              <span>$\bar{x} = \dfrac{\sum n_i\bar{x}_i}{N}$</span>
-            </div>
-            <div class="sub">Tolak $H_0$ ($F \gt F_{\alpha;\,k-1,\,N-k}$) $\Rightarrow$ <b>minimal sepasang</b> berbeda.</div>
+        <div class="line split2">
+          <div>
+            <div class="lbl"><b>Tukey HSD</b><small>$n_i = n$</small></div>
+            <div class="eq"><span>$Q = q_{\alpha;\,k,\,N-k}\sqrt{\dfrac{KT_G}{n}}$</span></div>
           </div>
+          <div>
+            <div class="lbl"><b>Tukey&ndash;Kramer</b><small>$n_i \ne n_j$</small></div>
+            <div class="eq"><span>$Q_{ij} = q\sqrt{\dfrac{KT_G}{2}\!\left(\dfrac{1}{n_i}+\dfrac{1}{n_j}\right)}$</span></div>
+          </div>
+        </div>
 
-          <div class="fgrid">
-            <div class="fcell">
-              <div class="fhead">
-                <span class="ftitle">Tukey HSD</span>
-                <span class="fcond">$n_i = n$</span>
-              </div>
-              <div class="eq">
-                <span>$Q = q_{\alpha;\,k,\,N-k}\sqrt{\dfrac{KT_G}{n}}$</span>
-              </div>
-            </div>
-            <div class="fcell">
-              <div class="fhead">
-                <span class="ftitle">Tukey&ndash;Kramer</span>
-                <span class="fcond">$n_i \ne n_j$</span>
-              </div>
-              <div class="eq">
-                <span>$Q_{ij} = q\sqrt{\dfrac{KT_G}{2}\!\left(\dfrac{1}{n_i} + \dfrac{1}{n_j}\right)}$</span>
-              </div>
-            </div>
-          </div>
+        <div class="line">
+          <div class="lbl"><b>ANOVA 2 Arah / Blok (Jaga-Jaga)</b><small>semua $F = \dfrac{KT}{KT_G}$</small></div>
+          <div class="note" style="margin:0"><b>Blok ($r=1$, tanpa interaksi):</b> $db_A=a-1$, $db_B=b-1$, <b>$db_G=(a-1)(b-1)$</b>, $db_T=ab-1$.</div>
+          <div class="note"><b>Replikasi ($r\gt 1$):</b> tambah $db_{AB}=(a-1)(b-1)$ (<span class="warn">cek dulu!</span>), <b>$db_G=ab(r-1)$</b>, $db_T=abr-1$.</div>
         </div>
       </div>
 
-      <div class="chap">
-        <div class="chap-h">
-          <span class="pill">BAB 13</span>
-          <h2>Regresi Linear &amp; Korelasi</h2>
-          <span class="chip">$db = n - 2$</span>
+      <div class="sec">
+        <div class="sec-h r"><h2>BAB 13 &bull; Regresi Linear &amp; Korelasi</h2><span>$db = n - 2$</span></div>
+
+        <div class="line">
+          <div class="lbl"><b>OLS &amp; Hitung Cepat Data Mentah</b><small>$\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$</small></div>
+          <div class="eq">
+            <span>$\hat{\beta}_1 = \dfrac{S_{xy}}{S_{xx}}$</span>
+            <span>$\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}$</span>
+          </div>
+          <div class="eq">
+            <span>$S_{xx} = \sum x_i^2 - \dfrac{(\sum x_i)^2}{n}$</span>
+            <span>$S_{yy} = \sum y_i^2 - \dfrac{(\sum y_i)^2}{n}$</span>
+          </div>
+          <div class="eq">
+            <span>$S_{xy} = \sum x_i y_i - \dfrac{(\sum x_i)(\sum y_i)}{n}$</span>
+          </div>
         </div>
 
-        <div class="fgroup">
-          <div class="fcell">
-            <div class="fhead">
-              <span class="ftitle">OLS &amp; Hitung Cepat Data Mentah</span>
-              <span class="fcond">$\hat{y} = \hat{\beta}_0 + \hat{\beta}_1 x$</span>
-            </div>
-            <div class="eq">
-              <span>$\hat{\beta}_1 = \dfrac{S_{xy}}{S_{xx}}$</span>
-              <span>$\hat{\beta}_0 = \bar{y} - \hat{\beta}_1\bar{x}$</span>
-            </div>
-            <div class="eq">
-              <span>$S_{xx} = \sum x_i^2 - \dfrac{(\sum x_i)^2}{n}$</span>
-              <span>$S_{yy} = \sum y_i^2 - \dfrac{(\sum y_i)^2}{n}$</span>
-            </div>
-            <div class="eq">
-              <span>$S_{xy} = \sum x_i y_i - \dfrac{(\sum x_i)(\sum y_i)}{n}$</span>
-            </div>
+        <div class="line">
+          <div class="lbl"><b>ANOVA Regresi, $R^2$ &amp; Korelasi $r$</b><small><span class="warn">tanda $r$ ikut $\hat{\beta}_1$</span></small></div>
+          <div class="eq">
+            <span>$JK_R = \dfrac{S_{xy}^2}{S_{xx}}$ <small>($db=1$)</small></span>
+            <span>$JK_G = S_{yy} - JK_R$ <small>($db=n-2$)</small></span>
+            <span>$s_e = \sqrt{\dfrac{JK_G}{n-2}}$</span>
           </div>
+          <div class="eq">
+            <span>$F = \dfrac{KT_R}{KT_G} = t^2$</span>
+            <span>$R^2 = \dfrac{JK_R}{S_{yy}} = r^2$</span>
+            <span>$r = \dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}} = \pm\sqrt{R^2}$</span>
+          </div>
+        </div>
 
-          <div class="fcell" style="padding:1.2mm 1.5mm">
-            <table>
-              <tr><th>Sumber</th><th class="c">JK</th><th class="c">db</th><th class="c">Identitas</th></tr>
-              <tr><td>Regresi</td><td class="c">$JK_R = \dfrac{S_{xy}^2}{S_{xx}}$</td><td class="c">$1$</td><td class="c">$F = \dfrac{KT_R}{KT_G} = t^2$</td></tr>
-              <tr><td>Galat</td><td class="c">$JK_G = S_{yy} - JK_R$</td><td class="c">$n - 2$</td><td class="c">$s_e = \sqrt{\dfrac{JK_G}{n - 2}}$</td></tr>
-            </table>
-            <div class="eq" style="margin-top:.85mm">
-              <span>$R^2 = \dfrac{JK_R}{S_{yy}} = r^2$</span>
-              <span>$r = \dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}} = \pm\sqrt{R^2}$</span>
-            </div>
+        <div class="line">
+          <div class="lbl"><b>Uji &amp; Selang Slope, Intersep &amp; Korelasi</b><small>$db = n - 2$</small></div>
+          <div class="eq">
+            <span>$SE(\hat{\beta}_1) = \dfrac{s_e}{\sqrt{S_{xx}}}$</span>
+            <span>$t = \dfrac{\hat{\beta}_1 - \beta_{10}}{SE(\hat{\beta}_1)}$</span>
+            <span>$t_{\text{kor}} = r\sqrt{\dfrac{n-2}{1-r^2}}$</span>
           </div>
+          <div class="eq">
+            <span>SK $\beta_1$: $\hat{\beta}_1 \pm t_{\alpha/2;\,n-2}\,SE(\hat{\beta}_1)$</span>
+            <span>$SE(\hat{\beta}_0) = s_e\sqrt{\dfrac{1}{n}+\dfrac{\bar{x}^2}{S_{xx}}}$</span>
+          </div>
+        </div>
 
-          <div class="fgrid">
-            <div class="fcell">
-              <div class="fhead">
-                <span class="ftitle">Slope ($\beta_1$)</span>
-                <span class="fcond">$db = n - 2$</span>
-              </div>
-              <div class="eq">
-                <span>$SE(\hat{\beta}_1) = \dfrac{s_e}{\sqrt{S_{xx}}}$</span>
-                <span>$t = \dfrac{\hat{\beta}_1 - \beta_{10}}{SE(\hat{\beta}_1)}$</span>
-              </div>
-              <div class="sub">SK: <span class="nw">$\hat{\beta}_1 \pm t_{\alpha/2;\,n-2}\,SE(\hat{\beta}_1)$</span></div>
-            </div>
-            <div class="fcell">
-              <div class="fhead">
-                <span class="ftitle">Korelasi ($\rho$)</span>
-                <span class="fcond">$db = n - 2$</span>
-              </div>
-              <div class="eq">
-                <span>$t_{\text{kor}} = r\sqrt{\dfrac{n - 2}{1 - r^2}}$</span>
-              </div>
-              <div class="sub">Tanda $r$ wajib ikut $\hat{\beta}_1$.</div>
-            </div>
+        <div class="line">
+          <div class="lbl"><b>Selang Rataan vs Prediksi</b><small>$x_0 = 0 \Rightarrow \text{SK }\beta_0$</small></div>
+          <div class="eq">
+            <span>$E(Y \mid x_0)$: $\hat{y}_0 \pm t_{\alpha/2;\,n-2}\,s_e\sqrt{\dfrac{1}{n} + \dfrac{(x_0 - \bar{x})^2}{S_{xx}}}$</span>
           </div>
-
-          <div class="fcell">
-            <div class="fhead">
-              <span class="ftitle">Selang Rataan vs Prediksi</span>
-              <span class="fcond">$x_0 = 0 \Rightarrow \text{SK }\beta_0$</span>
-            </div>
-            <div class="eq">
-              <span>$E(Y \mid x_0)$: $\hat{y}_0 \pm t_{\alpha/2;\,n-2}\,s_e\sqrt{\dfrac{1}{n} + \dfrac{(x_0 - \bar{x})^2}{S_{xx}}}$</span>
-            </div>
-            <div class="eq">
-              <span>$Y_0$: $\hat{y}_0 \pm t_{\alpha/2;\,n-2}\,s_e\sqrt{\mathbf{1} + \dfrac{1}{n} + \dfrac{(x_0 - \bar{x})^2}{S_{xx}}}$</span>
-            </div>
-            <div class="sub"><b>LINE:</b> Linear &bull; Independen &bull; Normal sisaan &bull; Homoskedastis. Hindari ekstrapolasi.</div>
+          <div class="eq">
+            <span>$Y_0$ (pred): $\hat{y}_0 \pm t_{\alpha/2;\,n-2}\,s_e\sqrt{\mathbf{1} + \dfrac{1}{n} + \dfrac{(x_0 - \bar{x})^2}{S_{xx}}}$</span>
           </div>
+          <div class="note"><b>LINE:</b> Linear &bull; Independen &bull; Normal sisaan &bull; Homoskedastis. Hindari ekstrapolasi.</div>
         </div>
       </div>
 
     </div>
   </div>
-
 </div>
-<div class="foot"><span>Sisi 2 dari 2 &mdash; Fokus murni rumus, siap salin tangan</span><span>Lembar Rumus UAS MSP</span></div>
+<div class="foot"><span>Sisi 2 dari 2 &mdash; Tempel penggaris ke &ldquo;kalibrasi 5 cm&rdquo; lalu atur Zoom u/ skala 1:1 nyata</span><span>Simulasi HVS A4 Tulis Tangan</span></div>
 </section>
 
 </div>
@@ -894,8 +784,11 @@ table .katex { font-size: .96em; }
 
 <script>
 var manualOffset = 0;
-var zoomSteps = [1, 1.15, 1.3];
+var zoomSteps = [1, 1.15, 1.3, 1.45];
 var zoomIdx = 0;
+var paperModes = ['paper-grid5', 'paper-ruled7', 'paper-plain'];
+var paperLabels = ['Kertas: Kotak 5mm', 'Kertas: Garis 7mm', 'Kertas: HVS Polos'];
+var paperIdx = 0;
 
 function fitSheets() {
   var status = [];
@@ -907,10 +800,10 @@ function fitSheets() {
     inner.style.width = '100%';
 
     var cs = getComputedStyle(sheet);
-    var availH = sheet.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 16;
+    var availH = sheet.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 14;
     var naturalH = inner.scrollHeight;
     var baseScale = naturalH > availH ? (availH / naturalH) : 1;
-    var scale = Math.min(1.06, Math.max(0.82, baseScale + manualOffset));
+    var scale = Math.min(1.06, Math.max(0.84, baseScale + manualOffset));
 
     if (Math.abs(scale - 1) > 0.002) {
       inner.style.transform = 'scale(' + scale.toFixed(4) + ')';
@@ -919,7 +812,7 @@ function fitSheets() {
 
     var usedPct = Math.round((naturalH * scale / availH) * 100);
     var scalePct = Math.round(scale * 100);
-    var ok = usedPct <= 101;
+    var ok = usedPct <= 101 && scalePct >= 94;
     if (!ok) warn = true;
     status.push(item[2] + ': ' + usedPct + '% (Skala ' + scalePct + '%)');
   });
@@ -932,9 +825,24 @@ function fitSheets() {
 function adjustManual(delta) { manualOffset += delta; fitSheets(); }
 function resetFit() { manualOffset = 0; fitSheets(); }
 
+function toggleFont() {
+  var isPrint = document.body.classList.toggle('print-font');
+  var btn = document.getElementById('btnFont');
+  btn.textContent = isPrint ? 'Gaya: Cetak Tajam' : 'Gaya: Tulis Tangan';
+  btn.classList.toggle('active', !isPrint);
+  setTimeout(fitSheets, 60);
+}
+
+function cyclePaper() {
+  document.body.classList.remove(paperModes[paperIdx]);
+  paperIdx = (paperIdx + 1) % paperModes.length;
+  document.body.classList.add(paperModes[paperIdx]);
+  document.getElementById('btnPaper').textContent = paperLabels[paperIdx];
+}
+
 function toggleDark() {
   var on = document.body.classList.toggle('dark-mode');
-  document.getElementById('btnDark').textContent = on ? 'Mode Kertas Hangat' : 'Mode Gelap (Nyaman Salin)';
+  document.getElementById('btnDark').textContent = on ? 'Mode Kertas HVS' : 'Mode Gelap';
 }
 
 function cycleZoom() {
@@ -954,7 +862,11 @@ document.addEventListener('DOMContentLoaded', function () {
       throwOnError: false
     });
   }
-  setTimeout(fitSheets, 150);
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { setTimeout(fitSheets, 120); });
+  } else {
+    setTimeout(fitSheets, 180);
+  }
   window.addEventListener('resize', fitSheets);
 });
 </script>
