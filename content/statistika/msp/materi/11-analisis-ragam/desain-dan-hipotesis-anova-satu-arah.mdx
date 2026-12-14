@@ -102,19 +102,19 @@ Pemeriksaan asumsi dibahas pada subbab tentang asumsi dan perbandingan lanjut. P
 
 <TabelGeser judul="Daftar simbol desain ANOVA satu arah">
 
-| Simbol | Arti | Contoh tiga club |
+| Simbol | Arti | Contoh tiga club (Subbab 11.2) |
 | --- | --- | --- |
-| $c$ | Banyak kelompok atau taraf faktor | $3$ club |
+| $c$ (atau $k$) | Banyak kelompok atau taraf faktor | $3$ club |
 | $n_j$ | Ukuran kelompok ke-$j$ | $5$ pukulan per club |
-| $n_T$ | Total observasi dari semua kelompok | $15$ pukulan |
+| $n_T$ (atau $N$) | Total observasi dari semua kelompok | $15$ pukulan |
 | $X_{ij}$ | Observasi ke-$i$ pada kelompok ke-$j$ | $X_{11} = 254$ |
-| $\bar{x}_j$ | Rataan sampel kelompok ke-$j$ | $249{,}2$ dan $226{,}0$ dan $205{,}8$ |
+| $\bar{x}_j$ | Rataan sampel kelompok ke-$j$ | $249{,}2$; $226{,}0$; $205{,}8$ |
 | $\bar{x}$ | Rataan keseluruhan atau *grand mean* | $227{,}0$ |
 | $\mu_j$ | Rataan populasi kelompok ke-$j$ | Rataan jarak sebenarnya tiap club |
 | $m = c(c-1)/2$ | Banyak pasangan kelompok | $3$ pasangan |
-| $\text{db}_{\text{antar}} = c - 1$ | Derajat bebas antar kelompok | $2$ |
-| $\text{db}_{\text{dalam}} = n_T - c$ | Derajat bebas dalam kelompok | $12$ |
-| $\text{db}_{\text{total}} = n_T - 1$ | Derajat bebas total | $14$ |
+| $df_{\text{among}} = c - 1$ | Derajat bebas antar kelompok (*Among*) | $2$ |
+| $df_{\text{within}} = n_T - c$ | Derajat bebas dalam kelompok (*Within*) | $12$ |
+| $df_{\text{total}} = n_T - 1$ | Derajat bebas total (*Total*) | $14$ |
 
 </TabelGeser>
 
@@ -122,19 +122,17 @@ Pemeriksaan asumsi dibahas pada subbab tentang asumsi dan perbandingan lanjut. P
 
 ### Kenapa keragaman total selalu bisa dipecah menjadi dua bagian?
 
-<Teorema judul="Jumlah kuadrat total terpecah menjadi bagian antar dan bagian dalam">
+<Teorema judul="Jumlah kuadrat total terpecah menjadi bagian Among dan bagian Within">
 
-Jumlah kuadrat mengukur besarnya keragaman dengan menjumlahkan kuadrat selisih dari suatu rataan. Keragaman total seluruh data selalu terpecah menjadi dua bagian yang tidak tumpang tindih. Pecahan itu ditulis sebagai berikut.
+Jumlah kuadrat (*Sum of Squares*, disingkat $SS$) mengukur besarnya keragaman dengan menjumlahkan kuadrat selisih dari suatu rataan. Keragaman total seluruh data selalu terpecah menjadi dua bagian yang tidak tumpang tindih:
 
-$$JK_T = JK_P + JK_G.$$
+$$SST = SSA + SSW.$$
 
-$JK_P$ adalah jumlah kuadrat antar kelompok, yang juga disebut jumlah kuadrat perlakuan. Bagian ini mengukur seberapa jauh rataan tiap kelompok dari rataan keseluruhan. Dalam notasi lain, bagian ini sering ditulis $SSA$.
+- **$SSA$ (*Sum of Squares Among*):** jumlah kuadrat antar kelompok (kadang ditulis $JK_P$ di buku Indonesia), yang mengukur seberapa jauh rataan tiap kelompok menyebar dari rataan keseluruhan.
+- **$SSW$ (*Sum of Squares Within*):** jumlah kuadrat di dalam kelompok (kadang ditulis $JK_G$), yang mengukur seberapa jauh tiap pengamatan menyimpang dari rataan kelompoknya sendiri.
+- **$SST$ (*Sum of Squares Total*):** jumlah kuadrat total (kadang ditulis $JK_T$), yang mengukur seberapa jauh tiap pengamatan menyimpang dari rataan keseluruhan. Karena setiap selisih total dapat dipecah menjadi selisih antar kelompok ditambah selisih di dalam kelompok, berlaku $SST = SSA + SSW$.
 
-$JK_G$ adalah jumlah kuadrat dalam kelompok, yang juga disebut jumlah kuadrat galat. Bagian ini mengukur seberapa jauh tiap observasi dari rataan kelompoknya sendiri. Dalam notasi lain, bagian ini sering ditulis $SSW$.
-
-$JK_T$ adalah jumlah kuadrat total, yang juga sering ditulis $SST$. Bagian ini mengukur seberapa jauh tiap observasi dari rataan keseluruhan. Karena setiap selisih total dapat diuraikan menjadi selisih antar kelompok ditambah selisih di dalam kelompok, berlaku $JK_T = JK_P + JK_G$.
-
-Pecahan ini adalah jantung ANOVA. Kita bertanya apakah bagian antar kelompok cukup besar dibandingkan bagian dalam kelompok. Jika bagian antar jauh melebihi keragaman acak di dalam kelompok, perbedaan rataan sulit dijelaskan oleh kebetulan saja.
+Pecahan ini adalah jantung ANOVA: jika bagian $SSA$ (antar kelompok) jauh melebihi $SSW$ (keragaman acak di dalam kelompok), perbedaan rataan sulit dijelaskan sebagai kebetulan sampel semata.
 
 </Teorema>
 
@@ -160,45 +158,44 @@ Kesimpulannya, peluang alarm palsu gabungan melampaui $\alpha$ yang dijanjikan. 
 
 ### Dari mana derajat bebas berasal?
 
-<Rumus judul="Derajat bebas dari desain dan batas kritis F_U" latex={'\\text{db}_{\\text{antar}} = c - 1, \\qquad \\text{db}_{\\text{dalam}} = n_T - c, \\qquad \\text{db}_{\\text{total}} = n_T - 1'}>
+<Rumus judul="Derajat bebas dari desain dan batas kritis F_U" latex={'df_{\\text{among}} = c - 1, \\qquad df_{\\text{within}} = n_T - c, \\qquad df_{\\text{total}} = n_T - 1'}>
 
-$$\text{db}_{\text{antar}} = c - 1, \qquad \text{db}_{\text{dalam}} = n_T - c, \qquad \text{db}_{\text{total}} = n_T - 1$$
+$$df_{\text{among}} = c - 1, \qquad df_{\text{within}} = n_T - c, \qquad df_{\text{total}} = n_T - 1$$
 
-Derajat bebas dapat dibayangkan sebagai banyaknya selisih yang masih bebas berubah. Setiap kali kita memakai data yang sama untuk menghitung satu rataan, satu derajat bebas terpakai. Sisa selisih yang bebas itulah yang menjadi penyebut ketika kita merata-ratakan jumlah kuadrat.
+Derajat bebas (*degrees of freedom*, $df$) dapat dibayangkan sebagai banyaknya selisih yang masih bebas berubah. Setiap kali kita memakai data yang sama untuk menghitung satu rataan, satu derajat bebas terpakai; sisa selisih yang bebas itulah yang menjadi penyebut ketika kita merata-ratakan jumlah kuadrat.
 
-Untuk bagian antar kelompok, ada $c$ rataan kelompok yang dibandingkan dengan satu rataan keseluruhan. Rataan keseluruhan itu dihitung dari data yang sama, sehingga satu derajat bebas terpakai. Tersisalah $c - 1$ selisih yang bebas.
+- **Untuk bagian *Among* (antar kelompok):** ada $c$ rataan kelompok yang dibandingkan dengan satu rataan keseluruhan ($\bar{x}$). Karena $\bar{x}$ dihitung dari data yang sama, satu derajat bebas terpakai dan tersisalah $c - 1$.
+- **Untuk bagian *Within* (dalam kelompok):** tiap kelompok menyumbang $n_j - 1$ derajat bebas (satu terpakai untuk rataan kelompoknya sendiri $\bar{x}_j$). Dijumlahkan dari semua kelompok, hasilnya $n_T - c$, dan rumus ini tetap berlaku bila ukuran kelompok tidak sama.
+- **Untuk bagian *Total*:** semua $n_T$ pengamatan dibandingkan dengan satu $\bar{x}$, sehingga $df_{\text{total}} = n_T - 1$. Selalu periksa bahwa $(c - 1) + (n_T - c) = n_T - 1$.
 
-Untuk bagian dalam kelompok, tiap kelompok menyumbang $n_j - 1$ derajat bebas. Satu derajat bebas pada tiap kelompok terpakai untuk rataan kelompoknya sendiri. Jika sumbangan semua kelompok dijumlahkan, hasilnya $n_T - c$, dan rumus ini tetap berlaku untuk ukuran kelompok yang tidak sama.
-
-Untuk keseluruhan data, semua observasi dibandingkan dengan satu rataan keseluruhan. Karena itu, derajat bebas total adalah $n_T - 1$. Selalu periksa bahwa $(c - 1) + (n_T - c) = n_T - 1$ sebagai tanda hitunganmu konsisten.
-
-Batas kritis $F_U$ dibaca dari ekor kanan tabel $F$. Kolomnya memakai $df_1 = c - 1$ dari bagian antar kelompok. Barisnya memakai $df_2 = n_T - c$ dari bagian dalam kelompok.
+Batas kritis $F_U$ dibaca dari ekor kanan tabel $F$, dengan kolom memakai $df_1 = c - 1$ (*Among*) dan baris memakai $df_2 = n_T - c$ (*Within*).
 
 </Rumus>
 
 ### Bagaimana membaca kerangka tabel ANOVA?
 
-Tabel ANOVA merangkum pecahan keragaman, derajat bebas, dan hasil bagi keduanya. Kolom $JK$ berisi jumlah kuadrat. Kolom $db$ berisi derajat bebas yang menyertai jumlah kuadrat itu.
+Tabel ANOVA merangkum pecahan keragaman ($SS$), derajat bebas ($df$), dan kuadrat tengah ($MS$, *Mean Square*, yaitu $SS/df$):
 
-Kolom $KT$ berisi kuadrat tengah, yaitu jumlah kuadrat yang sudah dirata-ratakan per derajat bebas. Kuadrat tengah antar kelompok ditulis $KT_P = JK_P/(c-1)$ dan dalam notasi lain disebut $MSA$. Kuadrat tengah dalam kelompok ditulis $KT_G = JK_G/(n_T-c)$ dan dalam notasi lain disebut $MSW$.
+- **$MSA = SSA/(c-1)$** (*Mean Square Among*): rata-rata keragaman antar kelompok per derajat bebas.
+- **$MSW = SSW/(n_T-c)$** (*Mean Square Within*): rata-rata keragaman acak di dalam kelompok per derajat bebas.
+- **$MST = SST/(n_T-1)$** (*Mean Square Total*): ragam total sampel seandainya seluruh data dianggap satu kelompok saja.
+- **$F_{\text{hit}} = MSA/MSW$**: perbandingan sinyal antar kelompok terhadap kebisingan acak di dalam kelompok.
 
-Statistik ujinya adalah $F_{\text{hit}} = KT_P/KT_G$. Pembilangnya memuat perbedaan antar kelompok. Penyebutnya memuat keragaman acak di dalam kelompok.
-
-Nilai $F$ yang besar berarti perbedaan antar kelompok jauh melebihi keragaman acak di dalam kelompok. Keadaan seperti itu sulit terjadi jika semua rataan populasi sebenarnya sama. Karena itu, keputusan menolak $H_0$ diambil di ekor kanan, yaitu ketika $F_{\text{hit}}$ melewati $F_U$.
+Nilai $F_{\text{hit}}$ yang besar berarti perbedaan antar kelompok jauh melampaui keragaman acak di dalam kelompok—keadaan yang sulit terjadi bila semua rataan populasi sama. Karena itu keputusan menolak $H_0$ selalu diambil di **ekor kanan** saat $F_{\text{hit}} > F_U$.
 
 <TabelGeser judul="Kerangka tabel ANOVA satu arah">
 
-| Sumber variasi | $JK$ | $db$ | $KT$ | $F_{\text{hit}}$ |
+| Sumber variasi | $SS$ | $df$ | $MS$ | $F_{\text{hit}}$ |
 | --- | --- | --- | --- | --- |
-| Antar kelompok atau perlakuan | $JK_P$ atau $SSA$ | $c - 1$ | $KT_P = JK_P/(c-1)$ atau $MSA$ | $KT_P/KT_G$ atau $MSA/MSW$ |
-| Dalam kelompok atau galat | $JK_G$ atau $SSW$ | $n_T - c$ | $KT_G = JK_G/(n_T-c)$ atau $MSW$ | — |
-| Total | $JK_T = JK_P + JK_G$ atau $SST$ | $n_T - 1$ | — | — |
+| *Among* (antar kelompok) | $SSA$ | $c - 1$ | $MSA = SSA/(c-1)$ | $MSA/MSW$ |
+| *Within* (dalam kelompok) | $SSW$ | $n_T - c$ | $MSW = SSW/(n_T-c)$ | — |
+| *Total* | $SST = SSA + SSW$ | $n_T - 1$ | $MST = SST/(n_T-1)$ | — |
 
 </TabelGeser>
 
-Kerangka ini juga membantumu melengkapi sel yang kosong pada soal. Jika $JK_T$ dan salah satu bagiannya diketahui, bagian lain diperoleh dengan pengurangan dari hubungan $JK_T = JK_P + JK_G$. Jika $JK$ dan $db$ pada satu baris diketahui, $KT$ pada baris itu diperoleh dengan membagi $JK$ oleh $db$.
+Kerangka ini juga membantumu melengkapi sel yang kosong pada soal. Jika $SST$ dan salah satu bagiannya diketahui, bagian lain diperoleh dari $SST = SSA + SSW$. Jika $SS$ dan $df$ pada satu baris diketahui, $MS$ pada baris itu adalah $SS/df$; sebaliknya $SS = MS \times df$.
 
-Setelah $KT_P$ dan $KT_G$ diketahui, nilai $F_{\text{hit}}$ diperoleh dengan membagi keduanya. Derajat bebas total juga harus sama dengan jumlah derajat bebas antar dan dalam. Jika jumlahnya tidak cocok, ada sel yang salah isi.
+Setelah $MSA$ dan $MSW$ diketahui, nilai $F_{\text{hit}} = MSA/MSW$ langsung didapat. Pastikan juga jumlah $df$ baris *Among* dan *Within* tepat sama dengan $df_{\text{total}}$.
 
 ### Uji mana yang cocok untuk pertanyaanmu?
 
@@ -245,7 +242,7 @@ Ikuti tujuh langkah berikut secara berurutan. Hitungan jumlah kuadratnya akan ka
 2. **Tetapkan $\alpha$** yang akan dipakai. Catat banyak kelompok $c$, ukuran $n_j$ tiap kelompok, dan total $n_T$.
 3. **Pilih ANOVA satu arah dengan uji $F$** karena satu faktor dengan tiga kelompok atau lebih dibandingkan sekaligus. Sampelnya harus saling bebas, dan derajat bebasnya adalah $(c - 1, n_T - c)$.
 4. **Tentukan nilai kritisnya** dari kurva $F$ yang miring ke kanan. Arsir daerah $\alpha$ di **ekor kanan saja**, lalu baca $F_U$ pada kolom $df_1 = c - 1$ dan baris $df_2 = n_T - c$.
-5. **Hitung statistik ujinya** melalui tabel ANOVA. Kamu akan menghitung $n_j$, total tiap kelompok, $\bar{x}_j$, dan rataan keseluruhan tertimbang, lalu $JK_P$, $JK_G$, $JK_T$, $KT_P$, $KT_G$, dan $F_{\text{hit}} = KT_P/KT_G$.
+5. **Hitung statistik ujinya** melalui tabel ANOVA. Kamu akan menghitung $n_j$, total tiap kelompok, $\bar{x}_j$, dan rataan keseluruhan tertimbang, lalu $SSA$, $SSW$, $SST$, $MSA$, $MSW$, dan $F_{\text{hit}} = MSA/MSW$.
 6. **Ambil keputusan** dengan membandingkan $F_{\text{hit}}$ dan $F_U$. Tolak $H_0$ bila $F_{\text{hit}} > F_U$, atau bila *p-value* ekor kanan lebih kecil dari $\alpha$.
 7. **Tulis kesimpulan dalam konteks soal.** $H_0$ yang ditolak berarti cukup bukti bahwa paling sedikit satu rataan berbeda, tanpa menunjuk pasangan mana pun sebelum uji lanjut. Gagal menolak $H_0$ berarti belum cukup bukti ada perbedaan, bukan bukti bahwa semua rataan sama.
 
@@ -259,21 +256,21 @@ Diketahui tiga club golf akan dibandingkan. Usul awalnya adalah tiga uji $t$ ber
 
 </Langkah>
 
-<Langkah judul="2 · Hipotesis parameter & db">
+<Langkah judul="2 · Hipotesis parameter & df">
 
-Tiap uji berpasangan menguji $H_0: \mu_j = \mu_{j'}$ melawan $H_1: \mu_j \neq \mu_{j'}$. Parameter $\mu_j$ adalah rataan jarak populasi club ke-$j$. Banyak pasangan adalah $m = c(c-1)/2$ dengan $c = 3$, dan belum ada derajat bebas $F$ karena kita belum masuk ke ANOVA.
+Tiap uji berpasangan menguji $H_0: \mu_j = \mu_{j'}$ melawan $H_1: \mu_j \neq \mu_{j'}$ ($j' \neq j$), dengan $\mu_j$ adalah rataan jarak populasi club ke-$j$. Banyak pasangan adalah $m = c(c-1)/2$ untuk $c = 3$, dan belum ada derajat bebas $F$ karena kita belum masuk ke ANOVA.
 
 </Langkah>
 
 <Langkah judul="3 · Jawab · hitung bertahap">
 
-Jawab dimulai dari banyak pasangan, yaitu $m = 3 \times 2 / 2 = 3$ pasangan. Peluang semua uji benar adalah $(1 - \alpha)^m = (0{,}95)^3 = 0{,}857375$. Peluang paling sedikit satu uji meleset adalah komplemennya, yaitu $1 - 0{,}857375 = \boxed{0{,}1426}$.
+Banyak pasangan dari $3$ kelompok adalah $m = 3 \times 2 / 2 = 3$ pasangan. Peluang semua uji mengambil keputusan benar adalah $(1 - \alpha)^m = (0{,}95)^3 = 0{,}857375$, sehingga peluang paling sedikit satu uji keliru menolak adalah komplemennya: $1 - 0{,}857375 = \boxed{0{,}1426}$.
 
 </Langkah>
 
 <Langkah judul="4 · Keputusan & interpretasi">
 
-**Tolak gagasan uji $t$ berulang** karena alarm palsu gabungannya mencapai $14{,}26\%$, hampir tiga kali janji $5\%$. Perhatikan bahwa $3 \times 0{,}05 = 0{,}15$ hanya pendekatan kasar, bukan rumus komplemen yang tepat. Makna nyatanya, membandingkan tiga club dengan tiga uji terpisah membuat kita terlalu mudah menyatakan ada club yang berbeda, sehingga satu uji $F$ menyeluruh adalah pilihan yang lebih aman.
+**Tolak gagasan uji $t$ berulang** karena risiko alarm palsu gabungannya mencapai $14{,}26\%$—hampir tiga kali janji $5\%$. Perhatikan bahwa $3 \times 0{,}05 = 0{,}15$ hanyalah pendekatan kasar, bukan rumus komplemen yang tepat. Menggunakan satu uji $F$ menyeluruh menjaga risiko salah tetap pada $5\%$.
 
 </Langkah>
 
@@ -287,21 +284,21 @@ Diketahui empat metode belajar dibandingkan dari nilai ujiannya. Tiap metode dii
 
 </Langkah>
 
-<Langkah judul="2 · Hipotesis parameter & db">
+<Langkah judul="2 · Hipotesis parameter & df">
 
-Hipotesisnya adalah $H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4$ melawan $H_1$ yang berbunyi tidak semua $\mu_j$ sama. Simbol $\mu_j$ menyatakan rataan nilai populasi metode ke-$j$. Di sini $c = 4$ dan $n_T = 4 \times 8 = 32$.
+Hipotesisnya adalah $H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4$ melawan $H_1$: tidak semua $\mu_j$ sama ($\mu_j$ = rataan nilai populasi metode ke-$j$). Di sini $c = 4$ dan $n_T = 4 \times 8 = 32$.
 
 </Langkah>
 
 <Langkah judul="3 · Jawab · hitung bertahap">
 
-Jawab untuk derajat bebas antar adalah $\text{db}_{\text{antar}} = 4 - 1 = 3$. Derajat bebas dalam adalah $\text{db}_{\text{dalam}} = 32 - 4 = 28$, dan derajat bebas total adalah $\text{db}_{\text{total}} = 31$, sehingga hasilnya $\boxed{3, 28, 31}$. Batas kritis ekor kanannya adalah $F_U = F_{0{,}05;\,3,28} = 2{,}9467$.
+Dari $c = 4$ dan $n_T = 32$, diperoleh $df_{\text{among}} = 4 - 1 = 3$, $df_{\text{within}} = 32 - 4 = 28$, dan $df_{\text{total}} = 32 - 1 = 31$, sehingga hasilnya $\boxed{3, 28, 31}$. Batas kritis ekor kanannya adalah $F_U = F_{0{,}05;\,3,28} = 2{,}9467$.
 
 </Langkah>
 
 <Langkah judul="4 · Keputusan & interpretasi">
 
-Aturan keputusannya adalah **tolak $H_0$** bila kelak $F_{\text{hit}} > 2{,}9467$, dan **gagal tolak $H_0$** bila tidak. Periksa kembali bahwa $3 + 28 = 31$, dan hindari mengisi derajat bebas dalam dengan $n_T - 1$ atau menukar kolom dan baris tabel $F$. Makna nyatanya, sekolah baru boleh menyatakan ada metode yang rataannya berbeda jika perbedaan antar metode cukup besar melewati ambang $2{,}9467$ setelah nilai ujian terkumpul.
+Aturan keputusannya adalah **tolak $H_0$** bila kelak $F_{\text{hit}} > 2{,}9467$, dan **gagal menolak $H_0$** bila tidak. Periksa kembali bahwa $3 + 28 = 31$, dan hindari mengisi $df_{\text{within}}$ dengan $n_T - 1$ atau menukar kolom dan baris tabel $F$.
 
 </Langkah>
 
@@ -311,25 +308,25 @@ Aturan keputusannya adalah **tolak $H_0$** bila kelak $F_{\text{hit}} > 2{,}9467
 
 <Langkah judul="1 · Diketahui & cek asumsi">
 
-Diketahui empat lini produksi dibandingkan rataan waktu prosesnya. Ukuran tiap kelompok adalah $n_1 = 5$, $n_2 = 6$, $n_3 = 7$, dan $n_4 = 6$, dengan $F_{\text{hit}} = 3{,}90$ pada $\alpha = 0{,}05$. Ditanya derajat bebas, $F_U$, dan keputusannya, dan ukuran yang tidak sama tetap sah selama normalitas, kesamaan ragam, dan kebebasan terpenuhi.
+Diketahui empat lini produksi dibandingkan rataan waktu prosesnya. Ukuran tiap kelompok adalah $n_1 = 5$, $n_2 = 6$, $n_3 = 7$, dan $n_4 = 6$, dengan $F_{\text{hit}} = 3{,}90$ pada $\alpha = 0{,}05$. Ditanya derajat bebas, $F_U$, dan keputusannya (ukuran tak sama tetap sah selama normalitas, kesamaan ragam, dan kebebasan terpenuhi).
 
 </Langkah>
 
-<Langkah judul="2 · Hipotesis parameter & db">
+<Langkah judul="2 · Hipotesis parameter & df">
 
-Hipotesisnya adalah $H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4$ melawan $H_1$ yang berbunyi tidak semua $\mu_j$ sama. Total observasinya $n_T = 5 + 6 + 7 + 6 = 24$ dengan $c = 4$. Jadi, derajat bebas antar adalah $3$, derajat bebas dalam adalah $20$, dan derajat bebas total adalah $23$.
+Hipotesisnya $H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4$ melawan $H_1$: tidak semua $\mu_j$ sama. Total observasinya $n_T = 5 + 6 + 7 + 6 = 24$ dengan $c = 4$, sehingga $df_{\text{among}} = 3$, $df_{\text{within}} = 20$, dan $df_{\text{total}} = 23$.
 
 </Langkah>
 
 <Langkah judul="3 · Jawab · hitung bertahap">
 
-Jawab untuk batas kritis ekor kanan adalah $F_U = F_{0{,}05;\,3,20} = \boxed{3{,}0984}$. Bandingkan dengan statistik ujinya, yaitu $F_{\text{hit}} = 3{,}90 > 3{,}0984$. Hasil ini setara dengan *p-value* $\approx 0{,}0241 < 0{,}05$.
+Batas kritis ekor kanan pada $df_1 = 3$ dan $df_2 = 20$ adalah $F_U = F_{0{,}05;\,3,20} = \boxed{3{,}0984}$. Karena $F_{\text{hit}} = 3{,}90 > 3{,}0984$ (*p-value* $\approx 0{,}0241 < 0{,}05$), hasilnya jatuh di daerah penolakan.
 
 </Langkah>
 
 <Langkah judul="4 · Keputusan & interpretasi">
 
-**Tolak $H_0$** karena pada taraf $5\%$ cukup bukti bahwa paling sedikit satu rataan waktu proses berbeda. Periksa bahwa $3 + 20 = 23$, dan ingat bahwa $n_j$ yang tidak sama tidak mengubah rumus $\text{db}_{\text{dalam}} = n_T - c$. Makna nyatanya, pabrik punya alasan untuk memeriksa lini produksinya lebih lanjut, tetapi belum boleh menunjuk lini tertentu sebagai yang paling lambat atau paling cepat sebelum perbandingan lanjut dilakukan.
+**Tolak $H_0$** karena pada taraf $5\%$ cukup bukti bahwa paling sedikit satu rataan waktu proses berbeda. Periksa bahwa $3 + 20 = 23$, dan ingat bahwa $n_j$ yang tidak sama tidak mengubah rumus $df_{\text{within}} = n_T - c$. Pabrik perlu melakukan uji lanjut sebelum menunjuk lini mana yang paling lambat atau paling cepat.
 
 </Langkah>
 
@@ -339,27 +336,27 @@ Jawab untuk batas kritis ekor kanan adalah $F_U = F_{0{,}05;\,3,20} = \boxed{3{,
 
 <Langkah judul="1 · Diketahui & cek asumsi">
 
-Diketahui 27 karyawan baru ditetapkan secara acak ke tiga metode pelatihan, masing-masing 9 orang. Skor keterampilan akhir mereka kemudian diukur, dengan $\alpha = 0{,}05$. Ditanya desain, hipotesis, derajat bebas, dan $F_U$.
+Diketahui 27 karyawan baru ditetapkan secara acak ke tiga metode pelatihan, masing-masing 9 orang, lalu diukur skor keterampilan akhirnya pada $\alpha = 0{,}05$. Ditanya desain, hipotesis, derajat bebas, dan $F_U$.
 
-Faktornya adalah metode pelatihan dengan $c = 3$. Unit percobaannya adalah karyawan, dan peubah hasilnya adalah skor keterampilan. Penetapan yang acak membentuk desain acak lengkap.
+Faktornya adalah metode pelatihan ($c = 3$), unit percobaannya karyawan, dan peubah hasilnya skor keterampilan. Penetapan acak membentuk desain acak lengkap.
 
 </Langkah>
 
-<Langkah judul="2 · Hipotesis parameter & db">
+<Langkah judul="2 · Hipotesis parameter & df">
 
-Hipotesisnya adalah $H_0: \mu_1 = \mu_2 = \mu_3$, yang berarti ketiga metode sama efektif. Lawannya adalah $H_1$ yang berbunyi tidak semua $\mu_j$ sama. Dengan $n_T = 27$, derajat bebas antar adalah $2$, derajat bebas dalam adalah $24$, dan derajat bebas total adalah $26$.
+Hipotesisnya $H_0: \mu_1 = \mu_2 = \mu_3$ melawan $H_1$: tidak semua $\mu_j$ sama. Dengan $n_T = 27$, diperoleh $df_{\text{among}} = 2$, $df_{\text{within}} = 24$, dan $df_{\text{total}} = 26$.
 
 </Langkah>
 
 <Langkah judul="3 · Jawab · hitung bertahap">
 
-Jawab untuk batas kritis ekor kanan adalah $F_U = F_{0{,}05;\,2,24} = \boxed{3{,}4028}$. Nilai ini adalah ambang kekuatan perbedaan antar metode dibandingkan keragaman skor di dalam metode yang sama. Ambang ini disiapkan sebelum skor dilihat, supaya keputusan tidak digeser mengikuti hasil.
+Batas kritis ekor kanan pada $df = (2, 24)$ dan $\alpha = 0{,}05$ adalah $F_U = F_{0{,}05;\,2,24} = \boxed{3{,}4028}$. Ambang ini ditetapkan sebelum skor dilihat agar keputusan tidak digeser mengikuti hasil.
 
 </Langkah>
 
 <Langkah judul="4 · Keputusan & interpretasi">
 
-**Tolak $H_0$** bila kelak $F_{\text{hit}} > 3{,}4028$, dan **gagal tolak $H_0$** bila tidak. Hindari menulis $H_1: \mu_1 \neq \mu_2 \neq \mu_3$ dan hindari menyebut metode terbaik tanpa perbandingan lanjut Tukey–Kramer. Makna nyatanya, perusahaan tidak perlu membayar lebih mahal untuk metode dengan rataan sampel tertinggi jika keunggulannya masih bisa berasal dari kebetulan penugasan karyawan.
+**Tolak $H_0$** bila kelak $F_{\text{hit}} > 3{,}4028$, dan **gagal menolak $H_0$** bila tidak. Hindari menulis $H_1: \mu_1 \neq \mu_2 \neq \mu_3$ dan hindari menunjuk metode terbaik tanpa uji lanjut Tukey–Kramer.
 
 </Langkah>
 
@@ -369,55 +366,55 @@ Jawab untuk batas kritis ekor kanan adalah $F_U = F_{0{,}05;\,2,24} = \boxed{3{,
 
 <Langkah judul="1 · Diketahui & cek asumsi">
 
-Diketahui ANOVA adalah singkatan dari *analysis of variance* atau analisis ragam. Hipotesisnya justru $H_0: \mu_1 = \dots = \mu_c$, yang berbicara tentang rataan populasi. Ditanya alasan nama tersebut, dengan catatan asumsi kesamaan ragam $\sigma_1^2 = \dots = \sigma_c^2$ tetap menjadi syarat alat ujinya.
+Diketahui ANOVA adalah singkatan dari *analysis of variance* (analisis ragam), namun hipotesisnya justru $H_0: \mu_1 = \dots = \mu_c$ tentang rataan populasi. Ditanya alasan penamaan tersebut, dengan catatan asumsi kesamaan ragam $\sigma_1^2 = \dots = \sigma_c^2$ tetap disyaratkan.
 
 </Langkah>
 
-<Langkah judul="2 · Hipotesis parameter & db">
+<Langkah judul="2 · Hipotesis parameter & df">
 
-Parameter yang diuji adalah $\mu_j$, yaitu rataan populasi tiap kelompok. Derajat bebas antar $c - 1$ melekat pada $KT_P$, sedangkan derajat bebas dalam $n_T - c$ melekat pada $KT_G$. Statistik ujinya adalah $F = KT_P/KT_G$, yaitu hasil bagi dua penduga ragam.
+Parameter yang diuji adalah $\mu_j$ (rataan populasi tiap kelompok). Derajat bebas *Among* $c - 1$ melekat pada $MSA$, sedangkan derajat bebas *Within* $n_T - c$ melekat pada $MSW$. Statistik ujinya $F = MSA/MSW$, yaitu rasio dua penduga ragam.
 
 </Langkah>
 
 <Langkah judul="3 · Jawab · hitung bertahap">
 
-Jawabnya terletak pada isi kedua kuadrat tengah itu. $KT_G$ menduga ragam murni di dalam kelompok, yaitu keragaman acak yang selalu ada. $KT_P$ menduga ragam yang sama ditambah pengaruh selisih rataan antar kelompok.
+Kuncinya ada pada isi kedua kuadrat tengah itu: $MSW$ menduga ragam murni di dalam kelompok (keragaman acak yang selalu ada), sedangkan $MSA$ menduga ragam yang sama ditambah pengaruh selisih rataan antar kelompok.
 
-Bila semua $\mu_j$ sama, kedua kuadrat tengah menduga ragam yang sama sehingga $F \approx 1$. Bila ada rataan yang berbeda, hanya $KT_P$ yang membesar. Akibatnya, nilai $F$ bergerak ke ekor kanan.
+Bila semua $\mu_j$ sama, kedua kuadrat tengah menduga ragam yang sama sehingga $F \approx 1$. Bila ada rataan yang berbeda, hanya $MSA$ yang membengkak sehingga $F$ bergeser ke ekor kanan.
 
 </Langkah>
 
 <Langkah judul="4 · Keputusan & interpretasi">
 
-Nilai $F$ yang besar melewati $F_U$ berarti **tolak $H_0$** tentang rataan, dan kesimpulan itu dicapai lewat perbandingan ragam. Nama analisis ragam merujuk pada alatnya, yaitu pemecahan keragaman menjadi bagian antar dan bagian dalam, bukan pada pertanyaannya. Makna nyatanya, ketika ditanya apakah rataan kelompok berbeda, kita menjawabnya dengan melihat apakah perbedaan antar kelompok cukup besar dibandingkan keragaman acak di dalam kelompok, sedangkan pertanyaan apakah ragamnya sama dijawab oleh uji kesamaan ragam seperti uji Levene.
+Nilai $F$ yang melampaui $F_U$ berarti **tolak $H_0$** tentang rataan, dan kesimpulan itu dicapai lewat pembandingan dua komponen ragam—itulah asal nama analisis ragam. (Untuk menguji apakah ragam antarkelompoknya homogen, alatnya adalah uji Levene, bukan uji $F$ ANOVA.)
 
 </Langkah>
 
 </Contoh>
 
-<Contoh judul="Bagian II · Studi kasus lima merek ban: keputusan uji F menyeluruh" tingkat="ujian" id="ex-msp-11-01-006" hasil="4.8000">
+<Contoh judul="Bagian II · Studi kasus lima merek ban: keputusan uji F menyeluruh" tingkat="ujian" id="ex-msp-11-01-006" hasil="4.8000" hitungan={true}>
 
 <Langkah judul="1 · Diketahui & cek asumsi">
 
-Diketahui lima merek ban dibandingkan jarak tempuhnya. Tiap merek diuji pada 10 ban yang ditetapkan secara acak ke kendaraan uji yang sama. Ditanya hipotesis, derajat bebas, $F_U$, dan keputusan dari $F_{\text{hit}} = 4{,}80$ pada $\alpha = 0{,}05$, dengan asumsi normal, ragam sama, dan bebas.
+Diketahui lima merek ban dibandingkan jarak tempuhnya, masing-masing diuji acak pada 10 ban ($\alpha = 0{,}05$). Ditanya hipotesis, derajat bebas, $F_U$, dan keputusan dari $F_{\text{hit}} = 4{,}80$ dengan asumsi normal, ragam sama, dan saling bebas.
 
 </Langkah>
 
-<Langkah judul="2 · Hipotesis parameter & db">
+<Langkah judul="2 · Hipotesis parameter & df">
 
-Hipotesisnya adalah $H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4 = \mu_5$ melawan $H_1$ yang berbunyi tidak semua $\mu_j$ sama. Di sini $c = 5$ dan $n_T = 50$. Jadi, derajat bebas antar adalah $4$, derajat bebas dalam adalah $45$, dan derajat bebas total adalah $49$.
+Hipotesisnya $H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4 = \mu_5$ melawan $H_1$: tidak semua $\mu_j$ sama. Dengan $c = 5$ dan $n_T = 50$, diperoleh $df_{\text{among}} = 4$, $df_{\text{within}} = 45$, dan $df_{\text{total}} = 49$.
 
 </Langkah>
 
 <Langkah judul="3 · Jawab · hitung bertahap">
 
-Jawab untuk batas kritisnya adalah $F_U = F_{0{,}05;\,4,45} = 2{,}5787$. Karena $F_{\text{hit}} = \boxed{4{,}8000} > 2{,}5787$, perbedaan antar merek melewati ambang yang ditetapkan. Hasil ini setara dengan *p-value* $\approx 0{,}0026 < 0{,}05$.
+Batas kritis ekor kanan adalah $F_U = F_{0{,}05;\,4,45} = 2{,}5787$. Karena $F_{\text{hit}} = \boxed{4{,}8000} > 2{,}5787$ (*p-value* $\approx 0{,}0026 < 0{,}05$), nilai ujinya melewati ambang penolakan.
 
 </Langkah>
 
 <Langkah judul="4 · Keputusan & interpretasi">
 
-**Tolak $H_0$** karena cukup bukti bahwa paling sedikit satu merek berbeda rataan jarak tempuhnya. Lanjutkan ke perbandingan Tukey–Kramer untuk menentukan merek mana yang benar-benar berbeda. Makna nyatanya, bagian pengadaan belum boleh mengunci kontrak pada merek dengan rataan sampel tertinggi sebelum pasangan yang berbeda diketahui, supaya negosiasi harga bertumpu pada keunggulan yang memang terbukti.
+**Tolak $H_0$** karena cukup bukti bahwa paling sedikit satu merek ban berbeda rataan jarak tempuhnya. Lanjutkan ke uji Tukey–Kramer sebelum mengunci kontrak pada merek dengan rataan sampel tertinggi, agar keputusan pengadaan bertumpu pada pasangan yang benar-benar berbeda secara statistik.
 
 </Langkah>
 
@@ -425,7 +422,7 @@ Jawab untuk batas kritisnya adalah $F_U = F_{0{,}05;\,4,45} = 2{,}5787$. Karena 
 
 ## Kesalahan umum
 
-Empat kekeliruan berikut paling sering membuat kesimpulan ANOVA satu arah menjadi keliru.
+Lima kekeliruan berikut paling sering membuat kesimpulan ANOVA satu arah menjadi keliru.
 
 <KesalahanUmum>
 
@@ -434,7 +431,7 @@ Empat kekeliruan berikut paling sering membuat kesimpulan ANOVA satu arah menjad
 | Menulis $H_1$ sebagai semua rataan saling berbeda | Keadaan $\mu_1 = \mu_2 \neq \mu_3$ sudah membuat $H_0$ salah, jadi $H_1$ tidak menuntut setiap pasangan berbeda | Tulis $H_1$ sebagai tidak semua $\mu_j$ sama |
 | Mengulang uji $t$ berpasangan untuk tiga kelompok atau lebih | Tiga uji pada $\alpha = 0{,}05$ memberi alarm palsu gabungan $\approx 0{,}1426$ dan sepuluh uji memberi $\approx 0{,}4013$ | Pakai satu uji $F$ menyeluruh, lalu perbandingan lanjut bila $H_0$ ditolak |
 | Menyebut pasangan yang berbeda sesudah menolak $H_0$ | Uji $F$ hanya menjawab bahwa ada perbedaan di suatu tempat, bukan pasangan mana yang berbeda | Jawab pertanyaan pasangan dengan perbandingan lanjut Tukey–Kramer sesudah $H_0$ ditolak |
-| Mengisi derajat bebas dalam dengan $n_T - 1$ | Tiap kelompok kehilangan satu derajat bebas untuk rataan kelompoknya sendiri | Pakai $\text{db}_{\text{dalam}} = n_T - c$ dan periksa jumlahnya dengan derajat bebas total |
+| Mengisi $df_{\text{within}}$ dengan $n_T - 1$ | Tiap kelompok kehilangan satu derajat bebas untuk rataan kelompoknya sendiri | Pakai $df_{\text{within}} = n_T - c$ dan periksa jumlahnya dengan $df_{\text{total}}$ |
 | Membaca gagal menolak $H_0$ sebagai bukti semua rataan sama | Bukti yang belum cukup berbeda dari bukti bahwa rataan memang sama | Tulis belum cukup bukti ada perbedaan rataan antar kelompok pada taraf yang dipakai |
 
 </KesalahanUmum>
@@ -443,12 +440,12 @@ Empat kekeliruan berikut paling sering membuat kesimpulan ANOVA satu arah menjad
 
 <Ringkasan>
 
-- **Ide inti:** ANOVA membandingkan keragaman antar kelompok dengan keragaman di dalam kelompok. Satu faktor dengan $c$ taraf membentuk $c$ kelompok bebas pada desain acak lengkap.
-- **Pemecahan keragaman:** jumlah kuadrat total selalu terpecah menjadi $JK_T = JK_P + JK_G$. Bagian antar memuat perbedaan perlakuan, sedangkan bagian dalam memuat keragaman acak.
-- **Hipotesis:** $H_0: \mu_1 = \dots = \mu_c$ melawan $H_1$ yang berbunyi tidak semua $\mu_j$ sama. Menolak $H_0$ hanya berarti paling sedikit satu rataan berbeda.
+- **Ide inti:** ANOVA membandingkan keragaman antar kelompok (*Among*) dengan keragaman di dalam kelompok (*Within*). Satu faktor dengan $c$ taraf membentuk $c$ kelompok bebas pada desain acak lengkap.
+- **Pemecahan keragaman:** jumlah kuadrat total selalu terpecah menjadi $SST = SSA + SSW$. Bagian *Among* memuat perbedaan perlakuan, sedangkan bagian *Within* memuat keragaman acak.
+- **Hipotesis:** $H_0: \mu_1 = \dots = \mu_c$ melawan $H_1$: tidak semua $\mu_j$ sama. Menolak $H_0$ hanya berarti paling sedikit satu rataan berbeda.
 - **Kapan dipakai:** satu faktor, tiga kelompok atau lebih, sampel bebas, dan hasil berupa angka. Dua kelompok tetap memakai uji $t$, sedangkan dua faktor memakai ANOVA dua arah.
 - **Kenapa bukan uji $t$ berulang:** $m = c(c-1)/2$ pasangan memberi peluang alarm palsu $1 - (1 - \alpha)^m$. ANOVA memakai satu uji $F$ pada taraf $\alpha$ yang ditetapkan.
-- **Derajat bebas dan tabel ANOVA:** derajat bebas antar $c - 1$, dalam $n_T - c$, dan total $n_T - 1$. Kuadrat tengah diperoleh dari $KT = JK/db$, statistik ujinya $F_{\text{hit}} = KT_P/KT_G$, dan $F_U$ dibaca di ekor kanan pada $(c - 1, n_T - c)$.
+- **Derajat bebas dan tabel ANOVA:** $df_{\text{among}} = c - 1$, $df_{\text{within}} = n_T - c$, dan $df_{\text{total}} = n_T - 1$. Kuadrat tengah adalah $MS = SS/df$ ($MSA, MSW, MST$), statistik ujinya $F_{\text{hit}} = MSA/MSW$, dan $F_U$ dibaca di ekor kanan pada $(c - 1, n_T - c)$.
 
 </Ringkasan>
 
