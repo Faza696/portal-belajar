@@ -49,19 +49,19 @@ Hanya dua hal yang berubah pada halaman ini. Galat bakunya menjadi $S/\sqrt{n}$.
 
 ## Gambaran dan intuisi
 
-Bayangkan sebuah pabrik ingin mengetahui rataan kadar zat aktif seluruh tablet yang diproduksinya. Menguji semua tablet tentu tidak mungkin, jadi petugas mengambil sebagian kecil tablet sebagai sampel. Rataan sampel itu memberi dugaan awal, tetapi rataan seluruh tablet tetap tidak diketahui persis.
+Kamu menguji kadar zat aktif pada beberapa tablet. Hasil antarbatch bisa berbeda, tetapi pabrik tidak memberi angka simpangan baku populasi. Seberapa lebar selang yang perlu kamu laporkan?
 
-Situasi seperti inilah yang dihadapi pada halaman ini. Kita ingin menduga rataan populasi $\mu$ dari rataan sampel $\bar{x}$. Bedanya dengan keadaan sebelumnya, simpangan baku populasi $\sigma$ juga tidak diketahui.
+Dari tablet yang sama, kita menaksir dua hal. Rataan sampel $\bar x$ menaksir rataan populasi $\mu$, sedangkan simpangan baku sampel $S$ menaksir simpangan baku populasi $\sigma$.
 
-### Kenapa mengganti sigma mengubah segalanya?
+### Kenapa kita beralih ke tabel t?
 
 Karena $\sigma$ tidak diketahui, kita menduganya dengan simpangan baku sampel $S$. Masalahnya, $S$ dihitung dari sampel yang sama dengan $\bar{x}$. Pada sampel lain, nilai $S$ bisa sedikit berbeda.
 
-Ketidakpastian tambahan inilah yang membuat distribusi normal baku tidak lagi tepat. Sebagai gantinya kita memakai distribusi $t$ berderajat bebas $n-1$. Ekor distribusi $t$ lebih tebal, sehingga nilai kritisnya lebih besar dan selangnya lebih lebar.
+Untuk sampel acak independen dari populasi normal, gunakan distribusi $t$ dengan derajat bebas $db=df=n-1$ (*degrees of freedom*). Saat membaca tabel, cari baris itu dulu. Ekor yang lebih tebal membuat pengali kritisnya lebih besar daripada pengali normal pada tingkat kepercayaan yang sama.
 
 <BahasaGampang judul="Kenapa selangnya harus lebih lebar">
 
-Anggap saja kamu mengukur dengan alat yang ketepatannya belum kamu kenal betul. Kamu tentu memberi ruang kelonggaran yang lebih besar daripada ketika alatnya sudah teruji pasti. Selang $t$ melakukan hal yang sama karena $S$ masih berupa dugaan.
+Bayangkan kamu menaksir lebar meja dengan jengkal tangan. Kalau ukuran jengkal juga harus kamu taksir, ada dua sumber ketidakpastian. Begitu pula saat kita menaksir rataan dan simpangan baku sekaligus.
 
 Kelonggaran itu menyusut ketika sampel membesar. Sampel yang besar membuat $S$ lebih stabil sebagai penduga $\sigma$. Akibatnya distribusi $t$ makin menyerupai distribusi normal baku.
 
@@ -84,7 +84,9 @@ Bila $\sigma$ **tidak diketahui**, nilai $\sigma$ diganti dengan simpangan baku 
 
 $$\bar{x} \pm t_{\alpha/2,\,n-1}\,\frac{S}{\sqrt{n}},$$
 
-Nilai $t_{\alpha/2,\,n-1}$ menyisakan luas $\alpha/2$ di tiap ekor distribusi. Nilai itu dibaca dari tabel $t$ menurut luas ekor atas pada kolom dan derajat bebas pada baris. Kurva $t$ berbentuk lonceng simetris seperti kurva normal baku, tetapi ekornya lebih tebal. Makin besar derajat bebasnya, makin mirip kurva $t$ dengan kurva normal.
+Nilai $t_{\alpha/2,\,n-1}$ menyisakan luas $\alpha/2$ di tiap ekor distribusi. Nilai itu dibaca dari tabel $t$ menurut luas ekor atas pada kolom dan derajat bebas pada baris.
+
+Kurva $t$ berbentuk lonceng simetris seperti kurva normal baku, tetapi ekornya lebih tebal. Makin besar derajat bebasnya, makin mirip kurva $t$ dengan kurva normal.
 
 Derajat bebas $n - 1$ muncul karena satu derajat sudah dipakai untuk menduga $\mu$ dengan $\bar{x}$. Setelah rataan ditetapkan, simpangan tiap pengamatan tidak lagi bebas semuanya. Contohnya, bila rataan tiga nilai adalah $8{,}0$ dan dua nilai pertama sudah diketahui, nilai ketiga terpaksa mengikuti.
 
@@ -144,7 +146,9 @@ Perhatikan peran pembilang dan penyebut pada galat baku. Pembilang $S$ menggamba
 
 <Teorema judul="Statistik pivot t untuk rataan populasi normal">
 
-Untuk sampel acak dari populasi normal berataan $\mu$ dengan $\sigma$ tidak diketahui, statistik $T = \dfrac{\bar X - \mu}{\frac{S}{\sqrt{n}}}$ bersebaran $t$ Student berderajat bebas $n - 1$. Hasil ini berlaku apa pun nilai $\mu$ dan $\sigma$ yang sebenarnya. Peluang $T$ berada di antara $-t_{\alpha/2,\,n-1}$ dan $t_{\alpha/2,\,n-1}$ tepat $1 - \alpha$. Membalik pertidaksamaan itu menghasilkan selang $\bar{x} \pm t_{\alpha/2,\,n-1}\,S/\sqrt{n}$.
+Untuk sampel acak dari populasi normal berataan $\mu$ dengan $\sigma$ tidak diketahui, statistik $T = \dfrac{\bar X - \mu}{\frac{S}{\sqrt{n}}}$ bersebaran $t$ Student berderajat bebas $n - 1$. Hasil ini berlaku apa pun nilai $\mu$ dan $\sigma$ yang sebenarnya.
+
+Peluang $T$ berada di antara $-t_{\alpha/2,\,n-1}$ dan $t_{\alpha/2,\,n-1}$ tepat $1 - \alpha$. Membalik pertidaksamaan itu menghasilkan selang $\bar{x} \pm t_{\alpha/2,\,n-1}\,S/\sqrt{n}$.
 
 </Teorema>
 
@@ -186,6 +190,20 @@ Di Excel, nilai kritis diperoleh dengan `T.INV.2T(alfa; db)`. Margin dapat dihit
 Hasil Excel dan hitungan tangan harus sama sampai pada pembulatan. Selisih yang besar biasanya berasal dari derajat bebas yang keliru. Kemungkinan lain adalah $\alpha$ yang belum dibagi dua.
 
 </KapanDipakai>
+
+### Kalau yang ditanyakan ragam satu populasi
+
+Pabrik bisa puas dengan rata-rata isi kemasan, tetapi khawatir berat tiap kemasan terlalu beragam. Sekarang sasaran kita adalah ragam populasi $\sigma^2$. Untuk sampel acak independen dari populasi normal, gunakan hubungan khi-kuadrat dari Bab 7.
+
+Tulis $\nu=n-1$ dan baca $\chi^2_{a;\nu}$ sebagai nilai yang menyisakan luas $a$ **di kanan**. Kurva khi-kuadrat tidak simetris. Saat kita membalik pecahan untuk mencari $\sigma^2$, pembagi yang lebih besar menghasilkan batas bawah.
+
+$$
+\text{SK}_{1-\alpha}(\sigma^2)=
+\left[\frac{\nu s^2}{\chi^2_{\alpha/2;\nu}},\quad
+\frac{\nu s^2}{\chi^2_{1-\alpha/2;\nu}}\right].
+$$
+
+Misalnya, $n=20$ dan $s^2=16$. Untuk kepercayaan 95%, gunakan 19 derajat bebas, pembagi kiri $32{,}8523$ dan pembagi kanan $8{,}9065$. Dengan nilai tabel presisi penuh, selangnya $[9{,}2535;\ 34{,}1323]$ dalam satuan kuadrat.
 
 ## Prosedur langkah demi langkah
 
@@ -416,14 +434,18 @@ Bagian I menguji alasan dan interpretasi dalam bentuk esai. Bagian II berupa stu
 <Contoh judul="Bagian I · Kenapa ekor t lebih gemuk, dan apa arti derajat bebas" tingkat="ujian" id="ex-msp-08-03-004" hitungan="false">
 <Langkah judul="Diketahui dan cek asumsi">
 
-Bayangkan kamu menduga rataan seluruh populasi dari sampel yang kamu ambil sendiri. **Diketahui.** Selang ketika $\sigma$ tidak diketahui memakai distribusi $t$ berderajat bebas $n-1$. Kurvanya berbentuk lonceng simetris seperti kurva normal baku, tetapi ekornya lebih tebal. Kurva itu makin menyerupai kurva normal ketika derajat bebas membesar.
+Bayangkan kamu menduga rataan seluruh populasi dari sampel yang kamu ambil sendiri. **Diketahui.** Selang ketika $\sigma$ tidak diketahui memakai distribusi $t$ berderajat bebas $n-1$.
+
+Kurvanya berbentuk lonceng simetris seperti kurva normal baku, tetapi ekornya lebih tebal. Kurva itu makin menyerupai kurva normal ketika derajat bebas membesar.
 
 **Ditanya.** (a) Mengapa ekor distribusi $t$ lebih tebal? (b) Apa arti derajat bebas $n-1$ pada contoh tiga nilai berataan $8{,}0$?
 
 </Langkah>
 <Langkah judul="Jawab bertahap">
 
-**Jawab.** (a) Statistiknya adalah $(\bar{x}-\mu)/(S/\sqrt{n})$, dan sampel yang $S$-nya kebetulan terlalu kecil membuat penyebutnya menyusut. Akibatnya nilai statistik membesar melampaui yang diperkirakan distribusi normal baku, dan di situlah ekor tebal muncul. Ketika $n$ membesar, $S$ menjadi lebih stabil dan mendekati $\sigma$ sehingga ekor distribusi $t$ menyusut mendekati ekor distribusi normal. Inilah sebabnya nilai kritis $t$ mendekati $1{,}96$ pada sampel besar untuk kepercayaan 95%.
+**Jawab.** (a) Statistiknya adalah $(\bar{x}-\mu)/(S/\sqrt{n})$, dan sampel yang $S$-nya kebetulan terlalu kecil membuat penyebutnya menyusut. Akibatnya nilai statistik membesar melampaui yang diperkirakan distribusi normal baku, dan di situlah ekor tebal muncul.
+
+Ketika $n$ membesar, $S$ menjadi lebih stabil dan mendekati $\sigma$ sehingga ekor distribusi $t$ menyusut mendekati ekor distribusi normal. Inilah sebabnya nilai kritis $t$ mendekati $1{,}96$ pada sampel besar untuk kepercayaan 95%.
 
 (b) Derajat bebas adalah banyaknya nilai yang **bebas berubah** setelah rataan ditetapkan. Rataan tiga nilai adalah $8{,}0$ dan dua nilai pertamanya $7$ dan $9$. Nilai ketiga terpaksa $24 - 7 - 9 = 8$, sehingga derajat bebasnya $3 - 1 = 2$.
 
@@ -440,7 +462,9 @@ Makna nyatanya sederhana. Semakin sedikit data yang kamu miliki, semakin besar k
 <Contoh judul="Bagian II · Studi kasus kadar obat laboratorium farmasi" tingkat="ujian" id="ex-msp-08-03-005" hasil="2.29, 96.21, 100.79">
 <Langkah judul="Diketahui dan cek asumsi">
 
-Sebuah laboratorium memeriksa kadar zat aktif tablet dari satu lot produksi yang besar. **Diketahui.** Tablet berlabel $100$ mg dan $\sigma$ tidak diketahui. Sampel acak $n = 12$ memberi $\bar{x} = 98{,}5$ mg dan $S = 3{,}6$ mg. Kadar satu tablet dapat dianggap normal.
+Sebuah laboratorium memeriksa kadar zat aktif tablet dari satu lot produksi yang besar. **Diketahui.** Tablet berlabel $100$ mg dan $\sigma$ tidak diketahui.
+
+Sampel acak $n = 12$ memberi $\bar{x} = 98{,}5$ mg dan $S = 3{,}6$ mg. Kadar satu tablet dapat dianggap normal.
 
 **Cek asumsi.** Sampelnya acak dan populasinya normal, sehingga selang $t$ dapat dipakai. Nilai $\sigma$ diduga oleh $S$ dari $12$ tablet yang sama. **Ditanya.** (a) margin galat 95%, (b) batas bawah dan atas, dan (c) apakah label $100$ mg masih masuk akal?
 
