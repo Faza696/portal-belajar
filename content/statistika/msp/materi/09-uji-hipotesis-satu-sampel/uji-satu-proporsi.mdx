@@ -38,7 +38,7 @@ Kamu perlu menguasai alur pada [Konsep dan prosedur pengujian hipotesis](./konse
 
 - **Alur pengujian:** menyusun $H_0$ dan $H_1$ dari kata arah, lalu membandingkan statistik uji dengan nilai kritis atau *p-value*.
 - **Tabel Normal baku:** menentukan batas $Z_{\alpha}$ untuk uji satu sisi dan $Z_{\alpha/2}$ untuk uji dua sisi.
-- **Distribusi binomial:** memahami cacah sukses $X$ dari $n$ pengamatan bebas, yang menjadi asal ragam $\pi(1 - \pi)$.
+- **Distribusi binomial.** Jika peluang sukses tiap percobaan bebas adalah $\pi$, ragam satu indikator sukses adalah $\pi(1-\pi)$ dan ragam jumlah sukses $X$ adalah $n\pi(1-\pi)$.
 
 Uji satu proporsi adalah pintu masuk untuk pengujian data kategorik. Setelah memahami satu proporsi, kamu akan lebih mudah memahami perbandingan dua proporsi. Gagasan dasarnya tetap sama, yaitu membandingkan bukti dari sampel dengan perubahan acak yang masih wajar.
 
@@ -46,15 +46,15 @@ Uji satu proporsi adalah pintu masuk untuk pengujian data kategorik. Setelah mem
 
 ### Ketika jawaban hanya terbagi menjadi dua kelompok
 
-Perusahaan mengklaim tingkat respons promosinya adalah $8\%$, tetapi dari $500$ penerima hanya $30$ orang atau $6\%$ yang membalas. Populasinya adalah semua penerima yang dimaksud oleh klaim, sedangkan sampelnya adalah $500$ penerima yang diamati. Selisih sebesar $2$ poin persentase itu mungkin menunjukkan klaim yang keliru, tetapi mungkin juga hanya perubahan acak antar-sampel.
+Perusahaan mengklaim 8% penerima membalas pesan promosi. Dari 500 penerima yang kamu undi, hanya 30 yang membalas. Apakah selisih antara 6% dan 8% cukup besar untuk meragukan klaim?
 
-Untuk menilai selisih tersebut, kita membayangkan keadaan ketika klaim $8\%$ benar. Dalam keadaan itu, proporsi sampel tetap berubah dari satu sampel ke sampel lain karena orang yang terpilih berbeda-beda. Uji statistik menilai apakah selisih yang teramati masih wajar dalam keadaan tersebut.
+Kalau klaim benar, kita mengharapkan sekitar 40 balasan. Untuk menilai apakah 30 tergolong jauh, kita perlu mengukur variasi yang wajar **saat patokan 8% berlaku**.
 
 <BahasaGampang judul="Mengapa uji proporsi memakai tabel Z">
 
-Setiap pengamatan pada uji proporsi hanya mempunyai dua kemungkinan hasil, misalnya membalas atau tidak membalas. Begitu patokan $\pi_0$ ditetapkan pada $H_0$, ragam proporsi sampel ikut ditentukan oleh $\pi_0(1 - \pi_0)$. Tidak ada parameter ragam terpisah yang harus ditaksir seperti $S$ pada uji $t$.
+Bayangkan tiap penerima menyalakan satu lampu saat membalas. Kalau peluang lampu menyala menurut klaim adalah $p_0=\pi_0$, ragam status satu lampu adalah $p_0(1-p_0)$. Untuk proporsi lampu menyala dari $n$ penerima independen, ragamnya menjadi $p_0(1-p_0)/n$.
 
-Karena galat bakunya dapat dihitung langsung dari patokan pada $H_0$, pendekatan Normal baku dapat dipakai apabila syaratnya terpenuhi. Oleh karena itu, uji satu proporsi memakai tabel $Z$ dan tidak mempunyai derajat bebas. Tabel $t$ tidak digunakan pada pengujian ini.
+Klaim sudah memberi angka yang kita perlukan untuk menghitung galat baku. Kalau $np_0\ge 5$ dan $n(1-p_0)\ge 5$, kita bisa memakai pendekatan normal baku dan membaca tabel $Z$.
 
 </BahasaGampang>
 
@@ -144,9 +144,10 @@ Soal ujian dapat memberikan data biner dan menanyakan apakah proporsinya melebih
 
 ### Membaca statistik uji sebagai jarak
 
-Rumus uji satu proporsi mengukur jarak antara proporsi sampel dan patokan pada $H_0$. Jarak mentah itu belum cukup karena proporsi sampel memang berubah secara acak dari satu sampel ke sampel lain. Karena itu, jarak mentah dibagi dengan galat baku yang menggambarkan perubahan wajar tersebut.
+Bandingkan hasil sampel $\hat{p}=X/n$ dengan patokan $p_0$. Untuk selang Wald, kita menduga galat baku dari $\hat{p}$. Untuk uji ini, kita mengukur jarak dengan galat baku yang berlaku saat $p_0$ benar.
 
-<Rumus judul="Statistik uji Z satu proporsi" latex={'Z_{\\text{hit}} = \\frac{p - \\pi_0}{\\sqrt{\\frac{\\pi_0(1 - \\pi_0)}{n}}}, \\quad \\text{dengan } p = \\frac{X}{n}'}>
+<Rumus judul="Statistik uji Z satu proporsi" latex={'Z_{\\text{hit}} = \\frac{\\hat{p}-p_0}{\\sqrt{p_0(1-p_0)/n}}'}>
+Dalam notasi slide, rumus yang sama ditulis sebagai berikut.
 
 $$Z_{\text{hit}} = \frac{p - \pi_0}{\sqrt{\dfrac{\pi_0(1 - \pi_0)}{n}}}, \qquad \text{dengan } p = \frac{X}{n}$$
 
@@ -441,7 +442,9 @@ Yang diketahui adalah penyebut uji satu proporsi memakai $\pi_0$, sedangkan sela
 
 Pada langkah 1, ingat pertanyaan yang dijawab oleh pengujian hipotesis. Uji bertanya seberapa langka sampel ini apabila proporsi populasi sungguh sama dengan $\pi_0$. Dalam keadaan yang diandaikan itu, galat bakunya adalah $\sqrt{\frac{\pi_0(1 - \pi_0)}{n}}$ dan nilainya sudah tetap sebelum data dilihat.
 
-Memakai $p$ pada galat baku uji berarti membiarkan data menentukan ukuran perubahan wajarnya sendiri, sehingga *p-value* tidak lagi menyatakan peluang dengan mengandaikan $H_0$ benar secara tetap. Selang kepercayaan menjawab pertanyaan yang berbeda karena tidak ada patokan yang diandaikan benar, sehingga ragamnya ditaksir dari $p(1 - p)$. Tertukar berarti uji kehilangan andaian awalnya, sedangkan selang bergantung pada klaim yang belum terbukti. Artinya, pada taraf nyata 5% kita menilai kelangkaan data dengan galat baku dari patokan yang sedang diuji, bukan dari proporsi sampel.
+Memakai $p$ pada galat baku uji berarti membiarkan data menentukan ukuran perubahan wajarnya sendiri, sehingga *p-value* tidak lagi menyatakan peluang dengan mengandaikan $H_0$ benar secara tetap. Selang kepercayaan menjawab pertanyaan yang berbeda karena tidak ada patokan yang diandaikan benar, sehingga ragamnya ditaksir dari $p(1 - p)$.
+
+Tertukar berarti uji kehilangan andaian awalnya, sedangkan selang bergantung pada klaim yang belum terbukti. Artinya, pada taraf nyata 5% kita menilai kelangkaan data dengan galat baku dari patokan yang sedang diuji, bukan dari proporsi sampel.
 
 </Langkah>
 
