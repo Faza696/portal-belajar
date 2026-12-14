@@ -57,8 +57,8 @@ Uji bersama ini membandingkan variasi antar kelompok dengan variasi dalam kelomp
   judul="Alur Cepat ANOVA Satu Arah"
   langkah={[
     { label: "1. Cek Desain", judul: "Satu Faktor, c Kelompok", ringkas: "Satu faktor dengan c taraf membentuk c kelompok independen. Tulis H0: semua rataan populasi sama. Tulis H1: tidak semua rataan populasi sama.", warna: "sky" },
-    { label: "2. Partisi Variasi", judul: "JK Total Sama dengan JK Antar Ditambah JK Dalam", ringkas: "Variasi total dipecah menjadi bagian antar kelompok dan bagian dalam kelompok. Bagian antar membandingkan rataan kelompok dengan rataan keseluruhan. Bagian dalam membandingkan tiap data dengan rataan kelompoknya.", warna: "teal" },
-    { label: "3. Uji Ekor Kanan", judul: "F Sama dengan KT Antar Dibagi KT Dalam", ringkas: "Tiap jumlah kuadrat dibagi derajat bebasnya. Hasil bagi itu disebut kuadrat tengah. Tolak H0 bila F hitung melewati batas kritis di ekor kanan.", warna: "emerald" },
+    { label: "2. Partisi Variasi", judul: "SST = SSA + SSW", ringkas: "Variasi total (SST) dipecah menjadi variasi antar kelompok (SSA / Among) dan dalam kelompok (SSW / Within).", warna: "teal" },
+    { label: "3. Uji Ekor Kanan", judul: "F = MSA / MSW", ringkas: "Tiap SS dibagi derajat bebas (df) menjadi MS (MSA, MSW, MST). Tolak H0 bila F hitung melewati batas kritis di ekor kanan.", warna: "emerald" },
   ]}
 />
 
@@ -88,9 +88,7 @@ Hipotesis nol menyatakan semua rataan populasi sama. Hipotesis alternatifnya leb
 
 Misalkan dua rataan sama dan satu rataan lain berbeda. Keadaan itu sudah membuat hipotesis nol salah. Karena itu penolakan hipotesis nol hanya berarti paling sedikit satu rataan berbeda. Kita belum tahu pasangan mana yang berbeda.
 
-Ada dua nama notasi yang akan kamu temui. Buku berbahasa Inggris memakai $SST$, $SSA$, dan $SSW$. Tulisan berbahasa Indonesia sering memakai $JK_T$, $JK_P$, dan $JK_G$. Keduanya menyatakan besaran yang sama.
-
-Simbol $JK_T$ berarti jumlah kuadrat total. Simbol $JK_P$ berarti jumlah kuadrat perlakuan atau antar kelompok. Simbol $JK_G$ berarti jumlah kuadrat galat atau dalam kelompok. Hubungan pokoknya adalah $JK_T = JK_P + JK_G$.
+Untuk notasi, di kelas kita memakai standar Inggris: $SST$ (*Total*), $SSA$ (*Among*, antar kelompok), dan $SSW$ (*Within*, dalam kelompok), beserta kuadrat tengahnya $MSA$, $MSW$, dan $MST$. (Pada beberapa buku Indonesia, ketiganya disebut $JK_T, JK_P, JK_G$ dan $KT_P, KT_G$.) Hubungan pokoknya adalah $SST = SSA + SSW$.
 
 <KamusSimbol judul="Simbol-simbol kunci pada ANOVA satu arah">
 
@@ -98,11 +96,11 @@ Simbol $JK_T$ berarti jumlah kuadrat total. Simbol $JK_P$ berarti jumlah kuadrat
 
 | Simbol | Arti | Contoh tiga club (Contoh 2) |
 | --- | --- | --- |
-| $c$; $n_j$; $n_T$ | Banyak kelompok; ukuran kelompok ke-$j$; total observasi | $3$; $5$ per club; $15$ |
-| $X_{ij}$; $\bar{x}_j$; $\bar{x}$ | Observasi ke-$i$ kelompok ke-$j$; rataan kelompok; grand mean | $X_{11} = 254$; $249{,}2$; $226{,}0$; $205{,}8$; $227{,}0$ |
+| $c$ (atau $k$); $n_j$; $n_T$ (atau $N$) | Banyak kelompok; ukuran kelompok ke-$j$; total observasi | $3$; $5$ per club; $15$ |
+| $X_{ij}$; $\bar{x}_j$; $\bar{x}$ | Observasi ke-$i$ kelompok ke-$j$; rataan kelompok; *grand mean* | $X_{11} = 254$; $249{,}2$; $226{,}0$; $205{,}8$; $227{,}0$ |
 | $\mu_j$ | Rataan populasi kelompok ke-$j$ (parameter) | Rataan jarak sebenarnya tiap club |
-| $SST$; $SSA$; $SSW$ | JK total; antar kelompok; dalam kelompok | $5836{,}0$; $4716{,}4$; $1119{,}6$ |
-| $MSA$; $MSW$ | KT antar $SSA/(c-1)$; KT dalam $SSW/(n_T-c)$ | $2358{,}2$; $93{,}3$ |
+| $SST$; $SSA$; $SSW$ | Jumlah kuadrat total; antar kelompok (*Among*); dalam kelompok (*Within*) | $5836{,}0$; $4716{,}4$; $1119{,}6$ |
+| $MSA$; $MSW$; $MST$ | Kuadrat tengah *Among* $SSA/(c-1)$; *Within* $SSW/(n_T-c)$; *Total* $SST/(n_T-1)$ | $2358{,}2$; $93{,}3$; $416{,}86$ |
 | $F_{\text{hit}}$; $F_U$ | Statistik uji $MSA/MSW$; batas kritis ekor kanan | $25{,}2755$; $3{,}8853$ (sumber: $3{,}89$) |
 
 </TabelGeser>
@@ -121,65 +119,55 @@ Jumlah kuadrat total mengukur jarak semua data dari grand mean. Jarak itu dikuad
 
 $$SST = \sum_{j=1}^{c} \sum_{i=1}^{n_j} (X_{ij} - \bar{x})^2, \qquad SSA = \sum_{j=1}^{c} n_j (\bar{x}_j - \bar{x})^2, \qquad SSW = \sum_{j=1}^{c} \sum_{i=1}^{n_j} (X_{ij} - \bar{x}_j)^2$$
 
-Dalam notasi Indonesia hubungan itu ditulis $JK_T = JK_P + JK_G$. Nilai $JK_T$ sama dengan $SST$. Nilai $JK_P$ sama dengan $SSA$. Nilai $JK_G$ sama dengan $SSW$.
+Bagian antar kelompok (*Among*, $SSA$) membandingkan rataan tiap kelompok dengan *grand mean*, lalu mengalikannya dengan $n_j$ karena satu rataan kelompok mewakili $n_j$ pengamatan. Bagian dalam kelompok (*Within*, $SSW$) membandingkan tiap data dengan rataan kelompoknya sendiri sehingga menjadi ukuran keragaman acak yang wajar.
 
-Bagian antar kelompok membandingkan rataan tiap kelompok dengan grand mean. Selisihnya dikuadratkan terlebih dahulu. Hasil kuadrat itu dikalikan $n_j$. Perkalian ini perlu karena satu rataan kelompok mewakili $n_j$ pengamatan.
+Hasil kedua bagian wajib memenuhi identitas $SST = SSA + SSW$. Bila tidak cocok, periksa kembali *grand mean* $\bar{x}$ dan rataan kelompok $\bar{x}_j$. Ingat, jika ukuran kelompok berbeda ($n_j$ tak sama), *grand mean* harus dihitung tertimbang dari total semua data—bukan rata-rata biasa dari $\bar{x}_j$:
 
-Bagian dalam kelompok membandingkan tiap data dengan rataan kelompoknya sendiri. Bagian ini tetap ada walaupun semua rataan populasi sama. Penyebabnya adalah pengamatan di dalam kelompok memang beragam. Karena itu bagian dalam menjadi ukuran keragaman acak yang wajar.
-
-Hasil kedua bagian harus menjumlah ke total. Persamaan $SST = SSA + SSW$ adalah pemeriksaan hitungan yang wajib. Bila kedua sisi tidak sama, ada kesalahan hitung. Periksa kembali grand mean dan rataan kelompok terlebih dahulu.
-
-Grand mean adalah rataan semua data. Kelompok yang lebih besar memberi sumbangan data yang lebih banyak. Karena itu grand mean harus dihitung dari total semua data. Grand mean tidak boleh diganti rata-rata sederhana dari rataan kelompok bila ukuran kelompok berbeda.
-
-$$\bar{x} = \frac{\sum_{j=1}^{c} \sum_{i=1}^{n_j} X_{ij}}{n_T}.$$
+$$\bar{x} = \frac{\sum_{j=1}^{c} \sum_{i=1}^{n_j} X_{ij}}{n_T} = \frac{\sum_{j=1}^{c} n_j \bar{x}_j}{n_T}.$$
 
 </Rumus>
 
-### Cara hitung yang lebih ringkas
+### Cara hitung yang lebih ringkas (dan dari data ringkasan $n_j, \bar{x}_j, s_j$)
 
-Rumus definisi mudah dipahami tetapi dapat melelahkan. Setiap data harus dikurangi grand mean satu per satu. Rumus hitung memberi hasil yang sama dengan pekerjaan yang lebih ringkas. Rumus ini terutama membantu bila data cukup banyak.
+Rumus definisi mudah dipahami tetapi melelahkan untuk data mentah yang banyak karena setiap data harus dikurangi $\bar{x}$ satu per satu. Rumus hitung berikut memberi hasil persis sama dengan pekerjaan lebih ringkas.
 
 <Rumus judul="Rumus hitung jumlah kuadrat (setara dengan definisi)" latex={'SST = \\sum_j \\sum_i X_{ij}^2 - \\frac{(\\sum_j \\sum_i X_{ij})^2}{n_T}, \\qquad SSA = \\sum_j \\frac{T_j^2}{n_j} - \\frac{(\\sum_j \\sum_i X_{ij})^2}{n_T}'}>
 
 $$SST = \sum_{j=1}^{c} \sum_{i=1}^{n_j} X_{ij}^2 - \frac{\left(\sum_{j=1}^{c} \sum_{i=1}^{n_j} X_{ij}\right)^2}{n_T}, \qquad SSA = \sum_{j=1}^{c} \frac{T_j^2}{n_j} - \frac{\left(\sum_{j=1}^{c} \sum_{i=1}^{n_j} X_{ij}\right)^2}{n_T}$$
 
-Simbol $T_j$ berarti total data pada kelompok ke-$j$. Suku pengurang yang sama pada kedua rumus disebut faktor koreksi. Faktor koreksi ditulis $FK = (\sum_j\sum_i X_{ij})^2/n_T$. Suku ini menyesuaikan jumlah kuadrat mentah agar terpusat pada grand mean.
+Simbol $T_j$ berarti total data kelompok ke-$j$, sedangkan suku pengurangnya disebut **faktor koreksi** ($\text{CF} = T^2/n_T$). Bagian dalam kelompok cukup dicari lewat pengurangan $SSW = SST - SSA$.
 
-Bagian dalam kelompok diperoleh dari selisih total dan antar kelompok. Rumusnya adalah $SSW = SST - SSA$. Cara ini sah karena ketiga jumlah kuadrat memenuhi hubungan partisi. Hasilnya harus sama dengan hitungan langsung dari rumus definisi.
+**Bagaimana jika soal hanya memberi ringkasan $(n_j, \bar{x}_j, s_j)$ tanpa data mentah?** Pola ini sangat sering muncul di UAS:
 
-Pada Contoh 1 rumus hitung memberi $SST = 789 - 81^2/9$. Hasilnya adalah $789 - 729 = 60$. Angka itu sama dengan hasil rumus definisi. Kesamaan ini menunjukkan kedua rumus hanya berbeda cara menghitung.
+1. Hitung *grand mean* tertimbang: $\bar{x} = \dfrac{\sum n_j \bar{x}_j}{n_T}$.
+2. Hitung $SSA = \sum_{j=1}^{c} n_j (\bar{x}_j - \bar{x})^2$.
+3. Hitung $SSW = \sum_{j=1}^{c} (n_j - 1)s_j^2$ (karena $(n_j-1)s_j^2$ persis sama dengan jumlah kuadrat simpangan dalam kelompok ke-$j$), lalu $SST = SSA + SSW$.
 
-Ada satu jalan pintas lain yang sering berguna. Bila ragam sampel tiap kelompok $s_j^2$ sudah diketahui, gunakan $SSW = \sum_{j=1}^{c} (n_j - 1)s_j^2$. Alasannya adalah $(n_j-1)s_j^2$ sama dengan jumlah kuadrat penyimpangan di dalam kelompok ke-$j$. Jumlahkan nilai itu dari semua kelompok.
+*Mini-contoh ringkasan:* tiga kelompok berukuran $n = (4, 5, 6)$ memiliki $\bar{x} = (70, 76, 82)$ dan simpangan baku $s = (4, 5, 3)$ ($\alpha = 0{,}05$). Total $n_T = 15$, $\bar{x} = \frac{4(70)+5(76)+6(82)}{15} = \frac{1152}{15} = 76{,}8$. Maka $SSA = 4(70-76{,}8)^2 + 5(76-76{,}8)^2 + 6(82-76{,}8)^2 = 184{,}96 + 3{,}20 + 162{,}24 = 350{,}4$, dan $SSW = 3(4^2) + 4(5^2) + 5(3^2) = 48 + 100 + 45 = 193{,}0$, sehingga $SST = 543{,}4$. Dengan $df = (2, 12, 14)$, diperoleh $MSA = 175{,}2$, $MSW = 16{,}0833$, $MST = 38{,}8143$, dan $F_{\text{hit}} = 175{,}2/16{,}0833 = 10{,}8933 > F_{0{,}05;\,2,\,12} = 3{,}8853$ (*p-value* $= 0{,}0020$) → **tolak $H_0$**.
 
 </Rumus>
 
 ### Mengubah jumlah kuadrat menjadi kuadrat tengah
 
-Jumlah kuadrat belum dapat dibandingkan secara langsung. Bagian antar dan bagian dalam berasal dari banyak potong informasi yang berbeda. Karena itu tiap jumlah kuadrat dibagi derajat bebasnya. Hasil bagi itu disebut kuadrat tengah.
+Jumlah kuadrat belum dapat dibandingkan langsung karena berasal dari banyaknya potongan informasi ($df$) yang berbeda. Karena itu setiap $SS$ dibagi $df$-nya untuk menghasilkan **kuadrat tengah** (*Mean Square*, $MS$): $MSA$, $MSW$, dan $MST$. Statistik ujinya adalah $F_{\text{hit}} = MSA/MSW$.
 
-Kuadrat tengah antar ditulis $KT_P$ atau $MSA$. Kuadrat tengah dalam ditulis $KT_G$ atau $MSW$. Statistik uji adalah $F = KT_P/KT_G$. Bentuk yang sama ditulis $F_{\text{hit}} = MSA/MSW$.
+<Rumus judul="Kuadrat tengah, statistik F, dan derajat bebas" latex={'MSA = \\frac{SSA}{c - 1}, \\qquad MSW = \\frac{SSW}{n_T - c}, \\qquad MST = \\frac{SST}{n_T - 1}, \\qquad F_{\\text{hit}} = \\frac{MSA}{MSW}'}>
 
-<Rumus judul="Kuadrat tengah, statistik F, dan derajat bebas" latex={'MSA = \\frac{SSA}{c - 1}, \\qquad MSW = \\frac{SSW}{n_T - c}, \\qquad F_{\\text{hit}} = \\frac{MSA}{MSW}'}>
+$$MSA = \frac{SSA}{c - 1}, \qquad MSW = \frac{SSW}{n_T - c}, \qquad MST = \frac{SST}{n_T - 1}, \qquad F_{\text{hit}} = \frac{MSA}{MSW}$$
 
-$$MSA = \frac{SSA}{c - 1}, \qquad MSW = \frac{SSW}{n_T - c}, \qquad F_{\text{hit}} = \frac{MSA}{MSW}$$
+- **Derajat bebas *Among* ($df_A = c - 1$):** ada $c$ rataan kelompok dibandingkan terhadap satu $\bar{x}$, sehingga hilang satu $df$.
+- **Derajat bebas *Within* ($df_W = n_T - c$):** tiap kelompok kehilangan satu $df$ untuk rataannya sendiri ($\sum(n_j - 1) = n_T - c$).
+- **Derajat bebas *Total* ($df_T = n_T - 1$):** cek selalu bahwa $(c - 1) + (n_T - c) = n_T - 1$.
 
-Derajat bebas antar kelompok adalah $c-1$. Ada $c$ rataan kelompok yang dibandingkan dengan satu grand mean. Grand mean itu dihitung dari data yang sama. Satu derajat bebas terpakai untuk grand mean tersebut.
-
-Derajat bebas dalam kelompok adalah $n_T-c$. Setiap kelompok memakai satu derajat bebas untuk rataannya sendiri. Kelompok ke-$j$ menyisakan $n_j-1$ derajat bebas. Penjumlahan sisa dari semua kelompok menghasilkan $n_T-c$.
-
-Derajat bebas total adalah $n_T-1$. Ada $n_T$ pengamatan dan satu grand mean. Hubungan $(c-1) + (n_T-c) = n_T-1$ harus selalu terpenuhi. Hubungan ini menjadi pemeriksaan kedua setelah pemeriksaan jumlah kuadrat.
-
-Nilai $MSW$ menduga ragam bersama di dalam kelompok. Nilai $MSA$ juga menduga ragam yang sama bila hipotesis nol benar. Karena itu $F_{\text{hit}}$ biasanya berada di sekitar $1$ bila hipotesis nol benar. Nilai yang jauh lebih besar menunjukkan rataan kelompok terlalu berjauhan untuk dijelaskan keragaman dalam kelompok saja.
-
-Penolakan selalu terjadi di ekor kanan. Selisih rataan ke arah mana pun dikuadratkan pada $SSA$. Pengkuadratan menghapus tanda positif dan negatif. Akibatnya bukti melawan hipotesis nol selalu membuat $MSA$ dan $F$ membesar.
+Bila $H_0$ benar, $MSA$ dan $MSW$ sama-sama menduga ragam acak di dalam kelompok sehingga $F_{\text{hit}} \approx 1$. Bila rataan populasi berbeda, hanya $MSA$ yang membengkak (karena selisih dikuadratkan tanpa memandang tanda), sehingga penolakan selalu di **ekor kanan**.
 
 <TabelGeser judul="Bentuk baku tabel ANOVA satu arah">
 
-| Sumber variasi | Jumlah kuadrat (JK) | Derajat bebas (db) | Kuadrat tengah (KT) | $F$ |
+| Sumber variasi | $SS$ | $df$ | $MS$ | $F$ |
 | :--- | :---: | :---: | :---: | :---: |
-| Antar kelompok (*Between*) | $SSA$ | $c - 1$ | $MSA = SSA/(c-1)$ | $F_{\text{hit}} = MSA/MSW$ |
-| Dalam kelompok (*Within*) | $SSW$ | $n_T - c$ | $MSW = SSW/(n_T-c)$ | |
-| Total | $SST$ | $n_T - 1$ | | |
+| *Among* (antar kelompok) | $SSA$ | $c - 1$ | $MSA = SSA/(c-1)$ | $F_{\text{hit}} = MSA/MSW$ |
+| *Within* (dalam kelompok) | $SSW$ | $n_T - c$ | $MSW = SSW/(n_T-c)$ | |
+| *Total* | $SST$ | $n_T - 1$ | $MST = SST/(n_T-1)$ | |
 
 </TabelGeser>
 
@@ -187,25 +175,13 @@ Penolakan selalu terjadi di ekor kanan. Selisih rataan ke arah mana pun dikuadra
 
 ### Membaca dan melengkapi tabel ANOVA
 
-Tabel ANOVA merangkum partisi variasi dalam tiga baris. Baris antar kelompok memuat $JK_P$ atau $SSA$. Baris dalam kelompok memuat $JK_G$ atau $SSW$. Baris total memuat $JK_T$ atau $SST$.
+Tabel ANOVA merangkum partisi variasi dalam tiga baris: *Among* ($SSA$), *Within* ($SSW$), dan *Total* ($SST$). Kolom $SS$ dan kolom $df$ sama-sama mengikuti aturan penjumlahan ke baris *Total* ($SST = SSA + SSW$ dan $df_T = df_A + df_W$).
 
-Kolom jumlah kuadrat mengikuti hubungan $JK_T = JK_P + JK_G$. Kolom derajat bebas mengikuti hubungan yang sejajar. Derajat bebas total sama dengan derajat bebas antar ditambah derajat bebas dalam. Dua hubungan ini membantu menemukan satu sel kosong pada kolom yang sama.
-
-Kolom kuadrat tengah memakai hubungan $KT = JK/db$. Jadi $KT_P = JK_P/(c-1)$. Jadi pula $KT_G = JK_G/(n_T-c)$. Bila kuadrat tengah dan derajat bebas diketahui, jumlah kuadrat diperoleh dengan mengalikan keduanya.
-
-Kolom $F$ hanya diisi pada baris antar kelompok. Nilainya adalah $F = KT_P/KT_G$. Nilai $F$ yang besar berarti variasi antar kelompok jauh melampaui variasi acak di dalam kelompok. Nilai $F$ yang dekat dengan $1$ berarti kedua variasi itu sebanding.
-
-Urutan melengkapi sel kosong dapat dibuat sederhana. Pertama lengkapi kolom jumlah kuadrat dengan hubungan penjumlahan. Kedua lengkapi kolom derajat bebas dengan hubungan penjumlahan.
-
-Ketiga hitung kuadrat tengah dari jumlah kuadrat dibagi derajat bebas. Terakhir hitung $F$ dari kuadrat tengah antar dibagi kuadrat tengah dalam.
+Kolom kuadrat tengah selalu memenuhi $MS = SS/df$ untuk setiap baris ($MSA = SSA/(c-1)$, $MSW = SSW/(n_T-c)$, $MST = SST/(n_T-1)$). Sebaliknya, jika $MS$ dan $df$ diketahui, $SS = MS \times df$. Terakhir, $F_{\text{hit}} = MSA/MSW$ diisi pada baris *Among*.
 
 <KapanDipakai judul="Kapan ANOVA satu arah dipakai, dan kapan bukan">
 
-Pakai ANOVA satu arah bila satu faktor membentuk tiga kelompok atau lebih. Kelompok-kelompok itu harus saling bebas. Hasil yang dibandingkan harus berupa pengukuran numerik. Pertanyaannya adalah apakah rataan populasi kelompok sama.
-
-Jangan memakai cara ini untuk dua kelompok. Dua kelompok cukup diuji dengan uji $t$ dua rataan. Jangan memakainya untuk data berpasangan. Jangan memakainya untuk membandingkan proporsi.
-
-Jangan pula memakainya bila ada dua faktor yang bekerja bersama. Keadaan itu memerlukan ANOVA dua arah. Pasangan kelompok yang berbeda dicari sesudah hipotesis nol ditolak. Uji lanjutnya adalah Tukey–Kramer.
+Pakai ANOVA satu arah bila satu faktor membentuk tiga kelompok atau lebih yang saling bebas dengan peubah hasil numerik. Untuk dua kelompok, cukup pakai uji $t$ dua rataan; untuk data berpasangan, pakai uji $t$ berpasangan; untuk proporsi, pakai uji proporsi atau $\chi^2$; dan untuk dua faktor sekaligus, pakai ANOVA dua arah. Setelah $H_0$ ditolak, cari pasangan yang berbeda lewat uji lanjut Tukey–Kramer / Tukey HSD.
 
 </KapanDipakai>
 
@@ -213,13 +189,9 @@ Jangan pula memakainya bila ada dua faktor yang bekerja bersama. Keadaan itu mem
 
 <Catatan judul="Cara cek cepat di Microsoft Excel (Anova: Single Factor)">
 
-Menu yang dipakai adalah **Data Analysis → Anova: Single Factor**. Data tiap kelompok diletakkan pada satu kolom. Bagian **SUMMARY** memuat *Count* untuk $n_j$. Bagian itu juga memuat *Sum* untuk $T_j$ dan *Average* untuk $\bar{x}_j$.
+Menu yang dipakai adalah **Data Analysis → Anova: Single Factor**. Letakkan tiap kelompok pada satu kolom. Bagian **SUMMARY** menampilkan *Count* ($n_j$), *Sum* ($T_j$), *Average* ($\bar{x}_j$), dan *Variance* ($s_j^2$: pada contoh club nilainya $108{,}2$; $77{,}5$; dan $94{,}2$, yang bisa langsung dipakai mengecek $SSW = \sum (n_j-1)s_j^2$).
 
-Kolom *Variance* pada bagian **SUMMARY** memuat $s_j^2$. Pada contoh club nilainya adalah $108{,}2$ dan $77{,}5$ dan $94{,}2$. Nilai itu dapat dipakai memeriksa $SSW = \sum (n_j-1)s_j^2$. Pemeriksaan ini berguna sebelum membaca kesimpulan.
-
-Bagian **ANOVA** memuat baris *Between* dan *Within* dan *Total*. Pada contoh club nilai $F$ adalah $25{,}275$. Nilai *P-value* adalah $4{,}99 \times 10^{-5}$. Nilai *F crit* adalah $3{,}89$.
-
-Hipotesis nol ditolak bila $F_{\text{hit}}$ melewati *F crit*. Hipotesis nol juga ditolak bila *P-value* lebih kecil daripada $\alpha$. Fungsi `=F.INV.RT(alpha, c-1, nT-c)` memberi batas kritis. Fungsi `=F.DIST.RT(Fhit, c-1, nT-c)` memberi *p-value* ekor kanan.
+Bagian **ANOVA** memuat baris *Between Groups* (sebutan Excel untuk *Among*), *Within Groups*, dan *Total*. Pada contoh club nilai $F = 25{,}275$, *P-value* $= 4{,}99 \times 10^{-5}$, dan *F crit* $= 3{,}89$. Kamu juga dapat mengecek langsung lewat fungsi `=F.INV.RT(alpha, c-1, nT-c)` untuk batas kritis dan `=F.DIST.RT(Fhit, c-1, nT-c)` untuk *p-value*.
 
 </Catatan>
 
@@ -231,17 +203,17 @@ Hipotesis nol ditolak bila $F_{\text{hit}}$ melewati *F crit*. Hipotesis nol jug
   caption="Sebaran Contoh 2: rataan club (249,2; 226,0; 205,8) berjauhan terhadap grand mean 227,0, sedangkan sebaran di dalam tiap club rapat — pola yang membuat SSA jauh lebih besar daripada SSW."
 />
 
-Gambar itu memperlihatkan dua hal sekaligus. Rataan ketiga club saling berjauhan. Sebaran pukulan di dalam tiap club relatif rapat. Gabungan kedua pola itu membuat bagian antar kelompok jauh lebih besar daripada bagian dalam kelompok.
+Gambar itu memperlihatkan dua hal sekaligus: rataan ketiga club saling berjauhan, sementara sebaran pukulan di dalam tiap club relatif rapat. Akibatnya bagian *Among* jauh melampaui bagian *Within*.
 
 ## Prosedur langkah demi langkah
 
-1. **Tulis hipotesis dalam parameter.** Tulis $H_0: \mu_1 = \dots = \mu_c$. Tulis $H_1$ sebagai tidak semua $\mu_j$ sama. Sebutkan faktor dan kelompok dan peubah hasil dengan jelas.
-2. **Tetapkan taraf dan ukuran data.** Tulis nilai $\alpha$ yang diminta soal. Tulis banyak kelompok $c$. Tulis ukuran tiap kelompok $n_j$ dan totalnya $n_T$.
-3. **Pilih uji $F$ ANOVA satu arah.** Pilihan ini tepat untuk satu faktor dengan tiga kelompok atau lebih. Derajat bebas pembilang adalah $c-1$. Derajat bebas penyebut adalah $n_T-c$.
-4. **Tentukan daerah penolakan di ekor kanan.** Cari batas $F_U$ dari tabel $F$. Kolom tabel memakai $df_1 = c-1$. Baris tabel memakai $df_2 = n_T-c$. Tolak $H_0$ bila $F_{\text{hit}} > F_U$.
-5. **Hitung dari ringkasan tiap kelompok.** Hitung $T_j$ dan $\bar{x}_j$ untuk tiap kelompok. Hitung grand mean tertimbang dari semua data. Lanjutkan ke $SSA$ dan $SSW$ dan $SST$.
-6. **Susun tabel ANOVA.** Bagi tiap jumlah kuadrat dengan derajat bebasnya. Hitung $F_{\text{hit}} = MSA/MSW$. Periksa $SST = SSA + SSW$. Periksa pula jumlah derajat bebasnya.
-7. **Ambil keputusan dan tulis maknanya.** Bandingkan $F_{\text{hit}}$ dengan $F_U$. Kamu juga dapat membandingkan *p-value* ekor kanan dengan $\alpha$. Penolakan berarti paling sedikit satu rataan berbeda. Pasangan yang berbeda masih harus dicari dengan uji Tukey.
+1. **Tulis hipotesis dalam parameter.** Tulis $H_0: \mu_1 = \dots = \mu_c$ melawan $H_1$: tidak semua $\mu_j$ sama, lalu sebutkan faktor, kelompok, dan peubah hasilnya.
+2. **Tetapkan taraf dan ukuran data.** Catat $\alpha$, banyak kelompok $c$, ukuran tiap kelompok $n_j$, dan total $n_T$.
+3. **Pilih uji $F$ ANOVA satu arah** dengan derajat bebas pembilang $c-1$ dan penyebut $n_T-c$.
+4. **Tentukan daerah penolakan di ekor kanan.** Cari $F_U$ pada kolom $df_1 = c-1$ dan baris $df_2 = n_T-c$, lalu tolak $H_0$ bila $F_{\text{hit}} > F_U$.
+5. **Hitung dari ringkasan tiap kelompok.** Cari $T_j$, $\bar{x}_j$, dan *grand mean* tertimbang $\bar{x}$, lalu lanjutkan ke $SSA$, $SSW$, dan $SST$.
+6. **Susun tabel ANOVA.** Bagi tiap $SS$ dengan $df$-nya untuk memperoleh $MSA$, $MSW$, $MST$, lalu hitung $F_{\text{hit}} = MSA/MSW$ dan periksa penjumlahan $SST = SSA + SSW$ serta $df$.
+7. **Ambil keputusan dan tulis maknanya.** Bandingkan $F_{\text{hit}}$ dengan $F_U$ (atau *p-value* dengan $\alpha$). Menolak $H_0$ berarti paling sedikit satu rataan berbeda; pasangan spesifiknya masih harus dicari lewat uji Tukey.
 
 ## Contoh soal
 
@@ -259,9 +231,7 @@ Enam contoh berikut bergerak dari data kecil ke tabel yang selnya kosong. Contoh
 
 <Langkah judul="1 · Diketahui dan asumsi">
 
-*Sumber: Adaptasi (angka buatan kecil untuk melatih partisi $SST = SSA + SSW$).* Tiga metode belajar dibandingkan melalui skor kuis. Setiap metode diikuti tiga siswa. Taraf yang dipakai adalah $\alpha = 0{,}05$. Batas kritisnya adalah $F_U = F_{0{,}05;\,2,\,6} = 5{,}1433$.
-
-Asumsi yang dipakai adalah populasi skor berdistribusi normal. Ragam ketiga populasi dianggap sama. Sampel diambil secara acak dan saling bebas.
+*Sumber: Adaptasi (angka buatan kecil untuk melatih partisi $SST = SSA + SSW$).* **Diketahui:** Tiga metode belajar dibandingkan melalui skor kuis, masing-masing $3$ siswa, pada $\alpha = 0{,}05$ ($F_U = F_{0{,}05;\,2,\,6} = 5{,}1433$). Populasi skor diasumsikan normal, beragam sama, acak, dan saling bebas.
 
 | Metode | Data skor | $n_j$ | $T_j$ | $\bar{x}_j$ |
 | :--- | :--- | :---: | :---: | :---: |
@@ -269,55 +239,47 @@ Asumsi yang dipakai adalah populasi skor berdistribusi normal. Ragam ketiga popu
 | B | $8, 9, 10$ | $3$ | $27$ | $9$ |
 | C | $11, 12, 13$ | $3$ | $36$ | $12$ |
 
-Total siswa adalah $n_T = 9$. Banyak metode adalah $c = 3$. Ditanya: apakah rataan skor ketiga metode berbeda?
+Total siswa $n_T = 9$ dan banyak metode $c = 3$. **Ditanya:** Apakah cukup bukti rataan skor ketiga metode berbeda?
 
 </Langkah>
-
-**Jawab.**
 
 <Langkah judul="2 · Hipotesis parameter dan derajat bebas">
 
-**Ide:** Tiga kelompok dari satu faktor diuji bersama dengan ANOVA satu arah. Variasi total dipecah menjadi bagian antar metode dan bagian dalam metode. Perbandingan kuadrat tengahnya menghasilkan statistik $F$.
+**Jawab:** Tiga kelompok dari satu faktor diuji bersama dengan ANOVA satu arah:
 
 $$H_0: \mu_A = \mu_B = \mu_C \qquad \text{vs.} \qquad H_1: \text{tidak semua } \mu_j \text{ sama}.$$
 
-Derajat bebas pembilang adalah $db_1 = c-1 = 2$. Derajat bebas penyebut adalah $db_2 = n_T-c = 6$. Hipotesis nol ditolak bila $F_{\text{hit}} > 5{,}1433$.
+Derajat bebas pembilang $df_1 = c-1 = 2$ dan penyebut $df_2 = n_T-c = 6$ ($df_{\text{total}} = 8$). Tolak $H_0$ bila $F_{\text{hit}} > 5{,}1433$.
 
 </Langkah>
 
-<Langkah judul="3 · Hitung bertahap JK, KT, dan F">
+<Langkah judul="3 · Hitung bertahap SS, MS, dan F">
 
-Grand mean dihitung dari total semua skor. Hasilnya adalah $\bar{x} = (18+27+36)/9 = 9$. Rataan metode A berada di bawah grand mean.
+*Grand mean* dihitung dari total semua skor: $\bar{x} = (18+27+36)/9 = 9$.
 
-Rataan metode C berada di atas grand mean. Rataan metode B tepat sama dengan grand mean.
-
-Bagian antar kelompok membandingkan rataan metode dengan grand mean. Setiap selisih dikuadratkan dan dikalikan tiga siswa.
+Bagian antar kelompok ($SSA$) menimbang jarak rataan tiap metode terhadap $\bar{x} = 9$ dengan bobot $n_j = 3$:
 
 $$SSA = 3(6-9)^2 + 3(9-9)^2 + 3(12-9)^2 = 27 + 0 + 27 = 54.$$
 
-Bagian dalam kelompok membandingkan skor siswa dengan rataan metodenya. Setiap metode menyumbang $(1+0+1) = 2$. Jumlahnya adalah $SSW = 2+2+2 = 6$.
+Bagian dalam kelompok ($SSW$) menjumlahkan kuadrat simpangan skor tiap siswa dari rataan metodenya:
 
-Pemeriksaan total memberi $SST = 54+6 = 60$. Hasil yang sama diperoleh dari $789 - 81^2/9$.
+$$SSW = \big[(5-6)^2+(6-6)^2+(7-6)^2\big] + \big[(8-9)^2+(9-9)^2+(10-9)^2\big] + \big[(11-12)^2+(12-12)^2+(13-12)^2\big] = 2 + 2 + 2 = 6.$$
 
-Kuadrat tengah antar adalah $54$ dibagi $2$. Kuadrat tengah dalam adalah $6$ dibagi $6$. Statistik ujinya adalah hasil bagi kedua kuadrat tengah itu.
+Jadi $SST = 54 + 6 = 60$ (cek rumus hitung: $\sum X_{ij}^2 = 25+36+49+64+81+100+121+144+169 = 789$, sehingga $789 - 81^2/9 = 789 - 729 = 60$). Selanjutnya hitung kuadrat tengah dan $F_{\text{hit}}$:
 
-$$MSA = \frac{54}{2} = 27, \qquad MSW = \frac{6}{6} = 1, \qquad F_{\text{hit}} = \frac{27}{1} = \boxed{27{,}0000}.$$
+$$MSA = \frac{54}{2} = 27, \qquad MSW = \frac{6}{6} = 1, \qquad MST = \frac{60}{8} = 7{,}5, \qquad F_{\text{hit}} = \frac{27}{1} = \boxed{27{,}0000}.$$
 
-| Sumber variasi | JK | db | KT | $F$ |
+| Sumber variasi | $SS$ | $df$ | $MS$ | $F$ |
 | :--- | :---: | :---: | :---: | :---: |
-| Antar kelompok | $54$ | $2$ | $27$ | $27{,}0000$ |
-| Dalam kelompok | $6$ | $6$ | $1$ | |
-| Total | $60$ | $8$ | | |
+| *Among* | $54$ | $2$ | $27$ | $27{,}0000$ |
+| *Within* | $6$ | $6$ | $1$ | |
+| *Total* | $60$ | $8$ | $7{,}5$ | |
 
 </Langkah>
 
 <Langkah judul="4 · Keputusan dan interpretasi">
 
-Nilai $F_{\text{hit}} = \mathbf{27{,}0000}$ melewati $F_U = 5{,}1433$. Nilai *p-value* sekitar $0{,}0010$ juga lebih kecil daripada $0{,}05$. Karena itu kita **menolak $H_0$**. Ada cukup bukti bahwa paling sedikit satu rataan skor metode berbeda.
-
-Pemeriksaan derajat bebas memberi $2+6 = 8$. Hasil ini belum menyatakan semua metode saling berbeda. Hasil ini juga belum membuktikan metode C lebih baik daripada metode B. Pasangan yang berbeda perlu diperiksa dengan uji Tukey.
-
-Makna nyatanya adalah pilihan metode belajar tampak berpengaruh pada skor. Guru mempunyai alasan untuk meneliti metode mana yang paling membantu. Keputusan memilih satu metode tetap menunggu perbandingan pasangan.
+Karena $F_{\text{hit}} = \mathbf{27{,}0000} > 5{,}1433$ (*p-value* $\approx 0{,}0010 < 0{,}05$), kita **menolak $H_0$**. Pada taraf $5\%$, cukup bukti bahwa paling sedikit satu rataan skor metode berbeda. Hasil ini belum menunjuk pasangan metode mana yang berbeda—untuk itu perlu uji lanjut Tukey.
 
 </Langkah>
 
@@ -327,11 +289,7 @@ Makna nyatanya adalah pilihan metode belajar tampak berpengaruh pada skor. Guru 
 
 <Langkah judul="1 · Diketahui dan asumsi">
 
-*Sumber: Chapter 11.pdf hlm. 23–28.* Sebuah mesin memukul bola dengan tiga club. Setiap club dipakai lima kali.
-
-Taraf yang dipakai adalah $\alpha = 0{,}05$. Buku sumber memberi batas $F_U = F_{0{,}05;\,2,\,12} = 3{,}89$.
-
-Asumsi yang dipakai adalah jarak pukulan berdistribusi normal. Ragam ketiga club dianggap sama. Pukulan dianggap saling bebas.
+*Sumber: Chapter 11.pdf hlm. 23–28.* **Diketahui:** Sebuah mesin memukul bola dengan tiga club, masing-masing $5$ kali ($n_T = 15, c = 3$), pada $\alpha = 0{,}05$ (buku sumber: $F_U = 3{,}89$; eksak: $F_{0{,}05;\,2,\,12} = 3{,}8853$). Asumsi normalitas, kesamaan ragam, dan kebebasan antar pukulan terpenuhi.
 
 | Club | Data jarak | $n_j$ | $T_j$ | $\bar{x}_j$ |
 | :--- | :--- | :---: | :---: | :---: |
@@ -339,29 +297,23 @@ Asumsi yang dipakai adalah jarak pukulan berdistribusi normal. Ragam ketiga club
 | Club 2 | $234, 218, 235, 227, 216$ | $5$ | $1130$ | $226{,}0$ |
 | Club 3 | $200, 222, 197, 206, 204$ | $5$ | $1029$ | $205{,}8$ |
 
-Total pukulan adalah $n_T = 15$. Banyak club adalah $c = 3$. Ditanya: apakah jarak rata-rata ketiga club berbeda?
+**Ditanya:** Apakah cukup bukti jarak rata-rata ketiga club berbeda?
 
 </Langkah>
-
-**Jawab.**
 
 <Langkah judul="2 · Hipotesis parameter dan derajat bebas">
 
-**Ide:** Satu faktor berupa jenis club membentuk tiga kelompok. ANOVA menguji ketiga rataan dalam satu pengujian. Batas ekor kanan yang lebih teliti adalah $F_U = 3{,}8853$.
+**Jawab:** Satu faktor jenis club membentuk tiga kelompok independen, diuji dengan ANOVA satu arah:
 
 $$H_0: \mu_1 = \mu_2 = \mu_3 \qquad \text{vs.} \qquad H_1: \text{tidak semua } \mu_j \text{ sama}.$$
 
-Derajat bebas pembilang adalah $db_1 = 2$. Derajat bebas penyebut adalah $db_2 = 12$. Hipotesis nol ditolak bila $F_{\text{hit}} > 3{,}8853$.
+Dengan $df_1 = 2$ dan $df_2 = 12$ ($df_{\text{total}} = 14$), tolak $H_0$ bila $F_{\text{hit}} > 3{,}8853$.
 
 </Langkah>
 
-<Langkah judul="3 · Hitung bertahap JK, KT, dan F">
+<Langkah judul="3 · Hitung bertahap SS, MS, dan F">
 
-Grand mean dihitung dari total jarak semua pukulan. Hasilnya adalah $\bar{x} = (1246+1130+1029)/15 = 227{,}0$. Rataan Club 1 jauh di atas grand mean.
-
-Rataan Club 3 jauh di bawah grand mean. Rataan Club 2 sangat dekat dengan grand mean.
-
-Bagian antar kelompok memberi bobot lima pukulan pada tiap rataan club. Perhitungannya adalah sebagai berikut.
+*Grand mean* seluruh pukulan adalah $\bar{x} = (1246+1130+1029)/15 = 227{,}0$.
 
 $$
 \begin{aligned}
@@ -370,29 +322,30 @@ SSA &= 5(249{,}2-227{,}0)^2 + 5(226{,}0-227{,}0)^2 + 5(205{,}8-227{,}0)^2 \\
 \end{aligned}
 $$
 
-Bagian dalam kelompok mengukur penyimpangan pukulan dari rataan clubnya. Club 1 menyumbang $(254-249{,}2)^2 + \dots + (251-249{,}2)^2 = 432{,}8$. Club 2 menyumbang $310{,}0$.
+Selanjutnya hitung jumlah kuadrat penyimpangan di dalam masing-masing club ($SSW$):
 
-Club 3 menyumbang $376{,}8$. Jumlahnya adalah $SSW = 432{,}8 + 310{,}0 + 376{,}8 = 1119{,}6$.
+$$
+\begin{aligned}
+SS_1 &= (254-249{,}2)^2 + (263-249{,}2)^2 + (241-249{,}2)^2 + (237-249{,}2)^2 + (251-249{,}2)^2 = 432{,}8, \\
+SS_2 &= (234-226{,}0)^2 + (218-226{,}0)^2 + (235-226{,}0)^2 + (227-226{,}0)^2 + (216-226{,}0)^2 = 310{,}0, \\
+SS_3 &= (200-205{,}8)^2 + (222-205{,}8)^2 + (197-205{,}8)^2 + (206-205{,}8)^2 + (204-205{,}8)^2 = 376{,}8, \\
+SSW &= 432{,}8 + 310{,}0 + 376{,}8 = 1119{,}6, \qquad SST = 4716{,}4 + 1119{,}6 = 5836{,}0.
+\end{aligned}
+$$
 
-Jumlah kuadrat total adalah $SST = 4716{,}4 + 1119{,}6 = 5836{,}0$. Kuadrat tengah antar diperoleh dari $4716{,}4$ dibagi $2$. Kuadrat tengah dalam diperoleh dari $1119{,}6$ dibagi $12$.
+$$MSA = \frac{4716{,}4}{2} = 2358{,}2, \qquad MSW = \frac{1119{,}6}{12} = 93{,}3, \qquad MST = \frac{5836{,}0}{14} \approx 416{,}8571, \qquad F_{\text{hit}} = \frac{2358{,}2}{93{,}3} \approx \boxed{25{,}2755}.$$
 
-$$MSA = \frac{4716{,}4}{2} = 2358{,}2, \qquad MSW = \frac{1119{,}6}{12} = 93{,}3, \qquad F_{\text{hit}} = \frac{2358{,}2}{93{,}3} \approx \boxed{25{,}2755}.$$
-
-| Sumber variasi | JK | db | KT | $F$ | *P-value* | $F$ kritis |
+| Sumber variasi | $SS$ | $df$ | $MS$ | $F$ | *P-value* | $F$ kritis |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Antar (*Between*) | $4716{,}4$ | $2$ | $2358{,}2$ | $25{,}2755$ | $4{,}99 \times 10^{-5}$ | $3{,}8853$ |
-| Dalam (*Within*) | $1119{,}6$ | $12$ | $93{,}3$ | | | |
-| Total | $5836{,}0$ | $14$ | | | | |
+| *Among* | $4716{,}4$ | $2$ | $2358{,}2$ | $25{,}2755$ | $4{,}99 \times 10^{-5}$ | $3{,}8853$ |
+| *Within* | $1119{,}6$ | $12$ | $93{,}3$ | | | |
+| *Total* | $5836{,}0$ | $14$ | $416{,}8571$ | | | |
 
 </Langkah>
 
 <Langkah judul="4 · Keputusan dan interpretasi">
 
-Nilai $F_{\text{hit}} = \mathbf{25{,}2755}$ jauh melewati $3{,}8853$. Nilai *p-value* sekitar $4{,}99 \times 10^{-5}$ juga jauh lebih kecil daripada $0{,}05$. Karena itu kita **menolak $H_0$**. Ada cukup bukti bahwa paling sedikit satu rataan jarak club berbeda.
-
-Pemeriksaan dari ragam kelompok memberi $4(108{,}2)+4(77{,}5)+4(94{,}2) = 1119{,}6$. Hasil itu sama dengan $SSW$. Pemeriksaan derajat bebas memberi $2+12 = 14$. Pasangan club yang berbeda belum ditunjuk oleh uji ini.
-
-Makna nyatanya adalah jenis club memang berkaitan dengan jarak pukulan. Perbedaan rataan terlalu besar untuk dianggap keragaman pukulan biasa. Pemain masih perlu uji lanjut untuk tahu pasangan club mana yang benar-benar berbeda.
+Karena $F_{\text{hit}} = \mathbf{25{,}2755} > 3{,}8853$ (*p-value* $= 4{,}99 \times 10^{-5} < 0{,}05$), kita **menolak $H_0$**. Pada taraf $5\%$, cukup bukti bahwa paling sedikit satu rataan jarak pukulan club berbeda. (Cek dari ragam kelompok: $4(108{,}2)+4(77{,}5)+4(94{,}2) = 1119{,}6 = SSW$.) Untuk tahu pasangan club mana yang berbeda, lanjutkan ke uji Tukey pada subbab berikutnya.
 
 </Langkah>
 
@@ -402,51 +355,39 @@ Makna nyatanya adalah jenis club memang berkaitan dengan jarak pukulan. Perbedaa
 
 <Langkah judul="1 · Diketahui dan asumsi">
 
-*Sumber: Adaptasi (tabel ringkasan bergaya Excel, tanpa data mentah).* Empat merek ban dibandingkan jarak tempuh rata-ratanya. Banyak kelompok adalah $c = 4$. Total pengamatan adalah $n_T = 20$. Taraf yang dipakai adalah $\alpha = 0{,}05$ dengan batas $F_U = F_{0{,}05;\,3,\,16} = 3{,}2389$.
+*Sumber: Adaptasi (tabel ringkasan bergaya Excel, tanpa data mentah).* **Diketahui:** Empat merek ban ($c = 4$) dibandingkan jarak tempuhnya dengan total pengamatan $n_T = 20$ pada $\alpha = 0{,}05$ ($F_U = F_{0{,}05;\,3,\,16} = 3{,}2389$). Asumsi normalitas, kesamaan ragam, dan kebebasan tetap berlaku.
 
-Data mentah tidak diberikan. Tabel ringkasan menjadi sumber hitungan. Asumsi normal dan ragam sama dan kebebasan pengamatan tetap harus berlaku.
-
-| Sumber variasi | JK | db | KT | $F$ |
+| Sumber variasi | $SS$ | $df$ | $MS$ | $F$ |
 | :--- | :---: | :---: | :---: | :---: |
-| Antar (*Between*) | $180$ | $3$ | ? | ? |
-| Dalam (*Within*) | $320$ | $16$ | ? | |
-| Total | $500$ | $19$ | | |
+| *Among* | $180$ | $3$ | ? | ? |
+| *Within* | $320$ | $16$ | ? | |
+| *Total* | $500$ | $19$ | ? | |
 
-Ditanya: lengkapi sel kosong pada tabel itu. Setelah itu uji apakah rataan jarak tempuh keempat merek berbeda.
+**Ditanya:** Lengkapi sel kosong pada tabel tersebut, lalu ujilah apakah rataan jarak tempuh keempat merek ban berbeda.
 
 </Langkah>
-
-**Jawab.**
 
 <Langkah judul="2 · Hipotesis parameter dan derajat bebas">
 
-**Ide:** Sel kuadrat tengah diisi dengan membagi jumlah kuadrat oleh derajat bebasnya. Statistik $F$ kemudian diperoleh dari kuadrat tengah antar dibagi kuadrat tengah dalam. Perbandingan yang diuji adalah perbandingan kuadrat tengah. Perbandingan itu bukan perbandingan jumlah kuadrat mentah.
+**Jawab:** Sel $MS$ diisi dari $SS/df$, lalu $F_{\text{hit}} = MSA/MSW$.
 
 $$H_0: \mu_1 = \mu_2 = \mu_3 = \mu_4 \qquad \text{vs.} \qquad H_1: \text{tidak semua } \mu_j \text{ sama}.$$
 
-Derajat bebas pembilang adalah $db_1 = 3$. Derajat bebas penyebut adalah $db_2 = 16$. Jumlahnya adalah $3+16 = 19$. Hipotesis nol ditolak bila $F_{\text{hit}} > 3{,}2389$.
+Derajat bebasnya $df_1 = 3$ dan $df_2 = 16$ ($3 + 16 = 19$), dengan aturan tolak $H_0$ bila $F_{\text{hit}} > 3{,}2389$.
 
 </Langkah>
 
-<Langkah judul="3 · Hitung bertahap JK, KT, dan F">
+<Langkah judul="3 · Hitung bertahap SS, MS, dan F">
 
-Kuadrat tengah antar adalah $180$ dibagi $3$. Kuadrat tengah dalam adalah $320$ dibagi $16$. Statistik $F$ adalah $60$ dibagi $20$.
+$$MSA = \frac{180}{3} = 60, \qquad MSW = \frac{320}{16} = 20, \qquad MST = \frac{500}{19} \approx 26{,}3158, \qquad F_{\text{hit}} = \frac{60}{20} = \boxed{3{,}0000}.$$
 
-$$MSA = \frac{180}{3} = 60, \qquad MSW = \frac{320}{16} = 20, \qquad F_{\text{hit}} = \frac{60}{20} = \boxed{3{,}0000}.$$
-
-Pemeriksaan jumlah kuadrat memberi $180 + 320 = 500$. Hasil itu sama dengan $SST$ pada baris total. Tabel yang dilengkapi memuat $MSA = 60$ dan $MSW = 20$. Sel $F$ terisi $3{,}0000$.
-
-Perhatikan bahwa $SSA = 180$ lebih kecil daripada $SSW = 320$. Keadaan itu tidak langsung berarti $F$ kecil. Kedua jumlah kuadrat mempunyai derajat bebas yang berbeda. Setelah dibagi derajat bebasnya, kuadrat tengah antar tetap tiga kali kuadrat tengah dalam.
+Cek penjumlahan: $180 + 320 = 500 = SST$. Perhatikan bahwa meskipun $SSA = 180$ lebih kecil daripada $SSW = 320$, setelah dibagi derajat bebasnya masing-masing, $MSA = 60$ ternyata tiga kali lebih besar daripada $MSW = 20$.
 
 </Langkah>
 
 <Langkah judul="4 · Keputusan dan interpretasi">
 
-Nilai $F_{\text{hit}} = \mathbf{3{,}0000}$ masih berada di bawah $F_U = 3{,}2389$. Nilai *p-value* sekitar $0{,}0615$ juga lebih besar daripada $0{,}05$. Karena itu kita **gagal menolak $H_0$**. Belum ada cukup bukti bahwa rataan jarak tempuh keempat merek berbeda.
-
-Kesimpulan itu tidak menyatakan keempat merek terbukti sama. Data yang tersedia hanya belum cukup kuat untuk membedakan rataannya. Uji lanjut pasangan tidak dilakukan karena uji bersama belum menolak hipotesis nol.
-
-Makna nyatanya adalah pembeli belum mempunyai dasar statistik untuk menyatakan satu merek lebih awet. Selisih rataan sampel masih dapat dijelaskan keragaman jarak tempuh ban. Pilihan merek perlu mempertimbangkan keterangan lain di luar uji ini.
+Karena $F_{\text{hit}} = \mathbf{3{,}0000} \le 3{,}2389$ (*p-value* $\approx 0{,}0615 > 0{,}05$), kita **gagal menolak $H_0$**. Pada taraf $5\%$, belum cukup bukti bahwa rataan jarak tempuh keempat merek ban berbeda. Kesimpulan ini tidak menyatakan keempat merek pasti sama, dan uji lanjut Tukey tidak dijalankan karena uji $F$ gagal menolak $H_0$.
 
 </Langkah>
 
@@ -456,9 +397,7 @@ Makna nyatanya adalah pembeli belum mempunyai dasar statistik untuk menyatakan s
 
 <Langkah judul="1 · Diketahui dan asumsi">
 
-Tiga metode pelatihan dibandingkan melalui skor akhir. Ukuran kelompoknya **tidak sama**. Taraf yang dipakai adalah $\alpha = 0{,}05$. Batas kritisnya adalah $F_U = F_{0{,}05;\,2,\,12} = 3{,}8853$.
-
-Asumsi yang dipakai adalah skor berdistribusi normal. Ragam ketiga populasi dianggap sama. Sampel dianggap acak dan saling bebas.
+**Diketahui:** Tiga metode pelatihan ($c = 3$) dibandingkan melalui skor akhir dengan ukuran kelompok **tidak sama** ($n_T = 15$) pada $\alpha = 0{,}05$ ($F_U = F_{0{,}05;\,2,\,12} = 3{,}8853$). Asumsi normalitas, kesamaan ragam, dan kebebasan terpenuhi.
 
 | Metode | Data skor | $n_j$ | $T_j$ | $\bar{x}_j$ |
 | :--- | :--- | :---: | :---: | :---: |
@@ -466,27 +405,23 @@ Asumsi yang dipakai adalah skor berdistribusi normal. Ragam ketiga populasi dian
 | B | $16, 18, 17, 19, 15$ | $5$ | $85$ | $17{,}0$ |
 | C | $20, 22, 21, 19, 23, 21$ | $6$ | $126$ | $21{,}0$ |
 
-Total peserta adalah $n_T = 15$. Banyak metode adalah $c = 3$. Ditanya: uji perbedaan rataan ketiga metode. Tulis juga kesimpulan yang boleh diambil dan kesimpulan yang belum boleh diambil.
+**Ditanya:** Uji perbedaan rataan ketiga metode, lalu tulis kesimpulan yang boleh dan belum boleh diambil.
 
 </Langkah>
-
-**Jawab.**
 
 <Langkah judul="2 · Hipotesis parameter dan derajat bebas">
 
-**Ide:** Ukuran kelompok yang berbeda membuat grand mean harus tertimbang. Total semua skor menjadi pembilangnya. Bobot pada bagian antar kelompok memakai ukuran tiap metode.
+**Jawab:** Karena $n_j$ tidak sama, *grand mean* wajib dihitung tertimbang dan setiap suku $SSA$ diberi bobot $n_j$:
 
 $$H_0: \mu_A = \mu_B = \mu_C \qquad \text{vs.} \qquad H_1: \text{tidak semua } \mu_j \text{ sama}.$$
 
-Derajat bebas pembilang adalah $db_1 = 2$. Derajat bebas penyebut adalah $db_2 = 12$. Hipotesis nol ditolak bila $F_{\text{hit}} > 3{,}8853$.
+Dengan $df_1 = 2$ dan $df_2 = 12$ ($df_{\text{total}} = 14$), tolak $H_0$ bila $F_{\text{hit}} > 3{,}8853$.
 
 </Langkah>
 
-<Langkah judul="3 · Hitung bertahap JK, KT, dan F">
+<Langkah judul="3 · Hitung bertahap SS, MS, dan F">
 
-Grand mean tertimbang dihitung dari total semua skor. Hasilnya adalah $\bar{x} = (54+85+126)/15 = 265/15 \approx 17{,}6667$. Metode C memberi sumbangan peserta paling banyak. Karena itu grand mean lebih dekat ke rataan metode C daripada rata-rata sederhana ketiga rataan.
-
-Bagian antar kelompok memakai bobot $4$ untuk metode A. Bobotnya adalah $5$ untuk metode B. Bobotnya adalah $6$ untuk metode C.
+*Grand mean* tertimbangnya $\bar{x} = (54+85+126)/15 = 265/15 \approx 17{,}6667$ (bukan rata-rata tak tertimbang $(13{,}5+17{,}0+21{,}0)/3 \approx 17{,}1667$).
 
 $$
 \begin{aligned}
@@ -495,29 +430,32 @@ SSA &= 4(13{,}5-17{,}6667)^2 + 5(17{,}0-17{,}6667)^2 + 6(21{,}0-17{,}6667)^2 \\
 \end{aligned}
 $$
 
-Bagian dalam kelompok dihitung dari penyimpangan skor terhadap rataan metodenya. Metode A menyumbang $5$. Metode B menyumbang $10$.
+Selanjutnya hitung $SSW$ dari simpangan tiap skor terhadap rataan metodenya:
 
-Metode C menyumbang $10$. Jumlahnya adalah $SSW = 25$ dan totalnya adalah $SST = 138{,}3333 + 25 = 163{,}3333$.
+$$
+\begin{aligned}
+SS_A &= (-1{,}5)^2 + (0{,}5)^2 + (-0{,}5)^2 + (1{,}5)^2 = 5, \\
+SS_B &= (-1)^2 + (1)^2 + 0^2 + (2)^2 + (-2)^2 = 10, \\
+SS_C &= (-1)^2 + (1)^2 + 0^2 + (-2)^2 + (2)^2 + 0^2 = 10, \\
+SSW &= 5 + 10 + 10 = 25, \qquad SST = 138{,}3333 + 25 = 163{,}3333.
+\end{aligned}
+$$
 
-$$MSA = \frac{138{,}3333}{2} \approx 69{,}1667, \qquad MSW = \frac{25}{12} \approx 2{,}0833, \qquad F_{\text{hit}} \approx \boxed{33{,}2000}.$$
+$$MSA = \frac{138{,}3333}{2} \approx 69{,}1667, \qquad MSW = \frac{25}{12} \approx 2{,}0833, \qquad MST = \frac{163{,}3333}{14} \approx 11{,}6667, \qquad F_{\text{hit}} \approx \boxed{33{,}2000}.$$
 
-| Sumber variasi | JK | db | KT | $F$ |
+| Sumber variasi | $SS$ | $df$ | $MS$ | $F$ |
 | :--- | :---: | :---: | :---: | :---: |
-| Antar kelompok | $138{,}3333$ | $2$ | $69{,}1667$ | $33{,}2000$ |
-| Dalam kelompok | $25$ | $12$ | $2{,}0833$ | |
-| Total | $163{,}3333$ | $14$ | | |
+| *Among* | $138{,}3333$ | $2$ | $69{,}1667$ | $33{,}2000$ |
+| *Within* | $25$ | $12$ | $2{,}0833$ | |
+| *Total* | $163{,}3333$ | $14$ | $11{,}6667$ | |
 
 </Langkah>
 
 <Langkah judul="4 · Keputusan dan interpretasi">
 
-Nilai $F_{\text{hit}} = \mathbf{33{,}2000}$ jauh melewati $3{,}8853$. Nilai *p-value* sekitar $1{,}29 \times 10^{-5}$ juga sangat kecil. Karena itu kita **menolak $H_0$**. Paling sedikit satu metode berbeda efektivitas rata-ratanya.
+Karena $F_{\text{hit}} = \mathbf{33{,}2000} > 3{,}8853$ (*p-value* $\approx 1{,}29 \times 10^{-5} < 0{,}05$), kita **menolak $H_0$**. Pada taraf $5\%$, cukup bukti bahwa paling sedikit satu metode pelatihan berbeda efektivitas rata-ratanya.
 
-Manajemen belum boleh langsung memilih Metode C. Rataan sampel Metode C memang tertinggi pada $21{,}0$. Namun uji bersama belum membuktikan Metode C mengalahkan setiap metode lain. Uji Tukey perlu dilakukan untuk memeriksa pasangan metode.
-
-Kesalahan yang harus dihindari adalah grand mean tak tertimbang. Nilai $(13{,}5+17{,}0+21{,}0)/3 \approx 17{,}1667$ mengabaikan perbedaan ukuran kelompok. Nilai yang benar adalah $17{,}6667$. Grand mean yang salah akan mengubah $SSA$ dan $F$.
-
-Makna nyatanya adalah program pelatihan tidak memberi hasil rata-rata yang sama. Manajemen mempunyai alasan kuat untuk meneliti metode yang unggul. Keputusan akhir tetap memerlukan bukti pasangan dan pertimbangan biaya pelatihan.
+Yang **belum boleh** disimpulkan adalah langsung mengklaim Metode C mengalahkan kedua metode lain sebelum menjalankan uji lanjut Tukey–Kramer.
 
 </Langkah>
 
@@ -527,95 +465,76 @@ Makna nyatanya adalah program pelatihan tidak memberi hasil rata-rata yang sama.
 
 <Langkah judul="1 · Diketahui dan asumsi">
 
-Uji $F$ ANOVA selalu memakai daerah penolakan di ekor kanan. Hipotesis nol ditolak bila $F_{\text{hit}} > F_U$. Tidak ada batas penolakan di sisi kiri. Padahal hipotesis alternatif berbunyi tidak semua $\mu_j$ sama.
+**Diketahui:** Uji $F$ ANOVA selalu memakai daerah penolakan ekor kanan saja ($F_{\text{hit}} > F_U$), tanpa batas penolakan di sisi kiri, meskipun $H_1$ berbunyi tidak semua $\mu_j$ sama.
 
-Ditanya: kenapa daerah penolakannya hanya di kanan? Ditanya pula arti nilai $F$ yang sangat kecil. Nilai itu dapat berada jauh di bawah $1$.
+**Ditanya:** Mengapa daerah penolakannya hanya di kanan, dan apa arti nilai $F$ yang sangat kecil (jauh di bawah $1$)?
 
 </Langkah>
-
-**Jawab.**
 
 <Langkah judul="2 · Hipotesis parameter dan derajat bebas">
 
-**Ide:** Statistik $F$ adalah perbandingan dua kuadrat tengah. Kedua kuadrat tengah tidak pernah negatif. Selisih rataan ke arah mana pun dikuadratkan pada bagian antar kelompok. Karena itu perbedaan rataan hanya dapat memperbesar pembilang.
-
-$$H_0: \mu_1 = \dots = \mu_c \qquad \text{vs.} \qquad H_1: \text{tidak semua } \mu_j \text{ sama}.$$
-
-Derajat bebas statistik ini adalah $(c-1, n_T-c)$. Pembilang berasal dari variasi antar kelompok. Penyebut berasal dari variasi dalam kelompok.
+**Jawab:** Statistik $F = MSA/MSW$ adalah rasio dua kuadrat tengah yang tak-negatif dengan $df = (c-1, n_T-c)$, untuk menguji $H_0: \mu_1 = \dots = \mu_c$ melawan $H_1$: tidak semua $\mu_j$ sama.
 
 </Langkah>
 
-<Langkah judul="3 · Hitung bertahap JK, KT, dan F">
+<Langkah judul="3 · Cara kerja pembilang dan penyebut">
 
-Bila hipotesis nol benar, $MSA$ dan $MSW$ menduga ragam bersama yang sama. Perbandingan keduanya cenderung berada di sekitar $1$. Bila rataan populasi berbeda, rataan kelompok menyebar lebih jauh dari grand mean. Penyebaran itu memperbesar $SSA$ dan $MSA$.
+Bila $H_0$ benar, $MSA$ dan $MSW$ sama-sama menduga ragam acak $\sigma^2$ sehingga $F \approx 1$. Bila rataan populasi berbeda ke arah mana pun, selisihnya dikuadratkan di $SSA$ sehingga **hanya $MSA$** yang membengkak sementara $MSW$ tetap mengukur keragaman dalam kelompok—akibatnya $F_{\text{hit}}$ selalu bergeser ke ekor kanan.
 
-Nilai $MSW$ tidak ikut membesar oleh perbedaan rataan populasi. Nilai itu hanya mengukur keragaman di dalam kelompok. Akibatnya $F = MSA/MSW$ bergerak membesar. Gerakan membesar inilah yang menjadi bukti melawan hipotesis nol.
-
-Nilai $F$ yang sangat kecil memberi pesan sebaliknya. Contohnya adalah $F = 0{,}05$. Rataan kelompok pada keadaan itu sangat rapat dibandingkan keragaman di dalam kelompok. Pola tersebut sejalan dengan hipotesis nol.
+Sebaliknya, nilai $F$ yang sangat kecil (misalnya $0{,}05$) berarti rataan sampel antarkelompok kebetulan sangat berdekatan dibanding variasi internalnya, yang justru sejalan dengan $H_0$.
 
 </Langkah>
 
 <Langkah judul="4 · Keputusan dan interpretasi">
 
-Pengkuadratan menghapus arah selisih rataan. Rataan yang lebih tinggi dan rataan yang lebih rendah sama-sama memperbesar $SSA$. Karena itu bukti melawan hipotesis nol terkumpul di ekor kanan. Nilai $F$ yang kecil tidak pernah menjadi alasan menolak hipotesis nol.
-
-Keadaan ini berbeda dari uji $F$ untuk dua ragam. Uji dua ragam membandingkan $s_1^2/s_2^2$ dari dua kelompok yang tetap. Ragam pertama dapat lebih besar atau lebih kecil daripada ragam kedua. Pada ANOVA pembilang dan penyebut mempunyai peran yang berbeda.
-
-Makna nyatanya adalah kita hanya curiga bila perbedaan antar kelompok terlalu besar. Perbedaan yang sangat kecil justru menenangkan. Kecurigaan tidak muncul hanya karena rataan kelompok tampak terlalu rapat.
+Pengkuadratan di $SSA$ menghapus arah selisih sehingga seluruh bukti melawan $H_0$ terkumpul di ekor kanan. Ini berbeda dari uji $F$ dua ragam ($s_1^2/s_2^2$) yang bersifat dua sisi karena kedua populasi dapat bertukar lebih besar atau lebih kecil.
 
 </Langkah>
 
 </Contoh>
 
-<Contoh judul="Bagian II · Studi kasus tiga lini produksi: tabel ANOVA dari data mentah" tingkat="ujian" id="ex-msp-11-02-006" hasil="21.6000">
+<Contoh judul="Bagian II · Studi kasus tiga lini produksi: tabel ANOVA dari data mentah" tingkat="ujian" id="ex-msp-11-02-006" hasil="21.6000" hitungan={true}>
 
 <Langkah judul="1 · Diketahui dan asumsi">
 
-Waktu siklus tiga lini produksi diukur dalam detik. Setiap lini diamati empat kali. Taraf yang dipakai adalah $\alpha = 0{,}05$. Data lini A adalah $20, 22, 24, 26$.
+**Diketahui:** Waktu siklus (detik) tiga lini produksi diamati masing-masing $4$ kali pada $\alpha = 0{,}05$: Lini A ($20, 22, 24, 26$), Lini B ($26, 28, 30, 32$), dan Lini C ($32, 34, 36, 38$). Asumsi normalitas, kesamaan ragam, dan kebebasan terpenuhi.
 
-Data lini B adalah $26, 28, 30, 32$. Data lini C adalah $32, 34, 36, 38$. Asumsi yang dipakai adalah waktu siklus berdistribusi normal. Ragam ketiga lini dianggap sama dan pengamatan dianggap bebas.
-
-Ditanya: susun tabel ANOVA dari data itu. Uji perbedaan rataan waktu siklus ketiga lini. Tulis kesimpulan operasional yang tepat.
+**Ditanya:** Susun tabel ANOVA lengkap dari data tersebut, uji perbedaan rataan ketiga lini, dan tulis kesimpulan operasionalnya.
 
 </Langkah>
-
-**Jawab.**
 
 <Langkah judul="2 · Hipotesis parameter dan derajat bebas">
 
-**Ide:** Rataan lini A adalah $23$ detik. Rataan lini B adalah $29$ detik. Rataan lini C adalah $35$ detik. Grand mean ketiga lini adalah $29$ detik.
+**Jawab:** Rataan sampelnya $\bar{x}_A = 23$, $\bar{x}_B = 29$, $\bar{x}_C = 35$, dan *grand mean* $\bar{x} = 29$:
 
 $$H_0: \mu_1 = \mu_2 = \mu_3 \qquad \text{vs.} \qquad H_1: \text{tidak semua } \mu_j \text{ sama}.$$
 
-Derajat bebas pembilang adalah $db_1 = 2$. Derajat bebas penyebut adalah $db_2 = 9$. Batas kritisnya adalah $F_U = 4{,}2565$. Hipotesis nol ditolak bila $F_{\text{hit}} > 4{,}2565$.
+Dengan $df_1 = 2$ dan $df_2 = 9$ ($df_{\text{total}} = 11$), batas kritis ekor kanannya $F_U = 4{,}2565$.
 
 </Langkah>
 
-<Langkah judul="3 · Hitung bertahap JK, KT, dan F">
+<Langkah judul="3 · Hitung bertahap SS, MS, dan F">
 
-Bagian antar kelompok membandingkan rataan tiap lini dengan grand mean $29$. Setiap rataan mewakili empat pengamatan. Rataan lini B tepat sama dengan grand mean. Karena itu lini B tidak menyumbang bagian antar kelompok.
+$$
+\begin{aligned}
+SSA &= 4(23-29)^2 + 4(29-29)^2 + 4(35-29)^2 = 144 + 0 + 144 = 288, \\
+SSW &= (9+1+1+9) + (9+1+1+9) + (9+1+1+9) = 20 + 20 + 20 = 60, \\
+SST &= 288 + 60 = 348, \\
+MSA &= \frac{288}{2} = 144, \qquad MSW = \frac{60}{9} \approx 6{,}6667, \qquad MST = \frac{348}{11} \approx 31{,}6364, \qquad F_{\text{hit}} = \frac{144}{6{,}6667} = \boxed{21{,}6000}.
+\end{aligned}
+$$
 
-$$SSA = 4(23-29)^2 + 4(29-29)^2 + 4(35-29)^2 = 144 + 0 + 144 = 288.$$
-
-Bagian dalam kelompok mengukur penyimpangan pengamatan dari rataan lininya. Setiap lini menyumbang $9+1+1+9 = 20$. Jumlahnya adalah $SSW = 60$. Jumlah kuadrat total adalah $SST = 288 + 60 = 348$.
-
-$$MSA = \frac{288}{2} = 144, \qquad MSW = \frac{60}{9} = 6{,}6667, \qquad F_{\text{hit}} = \frac{144}{6{,}6667} = \boxed{21{,}6000}.$$
-
-| Sumber variasi | Jumlah kuadrat | Derajat bebas | Kuadrat tengah | $F$ |
+| Sumber variasi | $SS$ | $df$ | $MS$ | $F$ |
 | :--- | :---: | :---: | :---: | :---: |
-| Antar kelompok | $288$ | $2$ | $144$ | $21{,}6000$ |
-| Dalam kelompok | $60$ | $9$ | $6{,}6667$ | |
-| Total | $348$ | $11$ | | |
+| *Among* | $288$ | $2$ | $144$ | $21{,}6000$ |
+| *Within* | $60$ | $9$ | $6{,}6667$ | |
+| *Total* | $348$ | $11$ | $31{,}6364$ | |
 
 </Langkah>
 
 <Langkah judul="4 · Keputusan dan interpretasi">
 
-Nilai $F_{\text{hit}} = 21{,}6000$ melewati $F_U = 4{,}2565$. Nilai *p-value* sekitar $0{,}0004$ juga lebih kecil daripada $0{,}05$. Karena itu kita **menolak $H_0$**. Ada cukup bukti bahwa paling sedikit satu lini berbeda rataan waktu siklusnya.
-
-Pemeriksaan derajat bebas memberi $2+9 = 11$. Uji Tukey perlu dilakukan sebelum target lini tertentu diubah. Hasil uji bersama belum membuktikan lini A paling cepat. Rataan sampel lini A memang paling kecil, tetapi pasangan lini belum diuji.
-
-Makna nyatanya adalah kecepatan produksi ketiga lini tidak dapat dianggap sama. Manajemen perlu mencari lini yang menjadi sumber perbedaan. Perbaikan proses dapat diarahkan setelah pasangan yang berbeda diketahui.
+Karena $F_{\text{hit}} = 21{,}6000 > 4{,}2565$ (*p-value* $\approx 0{,}0004 < 0{,}05$), kita **menolak $H_0$**. Pada taraf $5\%$, cukup bukti bahwa paling sedikit satu lini berbeda rataan waktu siklusnya. Lanjutkan ke uji Tukey sebelum mengubah target Lini A, B, atau C.
 
 </Langkah>
 
@@ -645,11 +564,11 @@ Enam kesalahan berikut paling sering mengubah kesimpulan ANOVA satu arah.
 - ANOVA satu arah membandingkan rataan tiga kelompok atau lebih dari satu faktor.
 - Hipotesis nol menyatakan semua rataan populasi sama.
 - Hipotesis alternatif menyatakan tidak semua rataan populasi sama.
-- Variasi total memenuhi $JK_T = JK_P + JK_G$ atau $SST = SSA + SSW$.
-- Grand mean harus dihitung dari semua data dengan bobot ukuran kelompok.
-- Kuadrat tengah memenuhi $KT = JK/db$ untuk baris antar dan baris dalam.
-- Statistik uji adalah $F = KT_P/KT_G$ atau $F_{\text{hit}} = MSA/MSW$.
-- Derajat bebasnya adalah $(c-1, n_T-c)$ dan daerah penolakan berada di ekor kanan.
+- Variasi total memenuhi $SST = SSA + SSW$ (*Among* + *Within*).
+- *Grand mean* harus dihitung dari semua data dengan bobot ukuran kelompok ($\bar{x} = \sum n_j \bar{x}_j / n_T$).
+- Kuadrat tengah memenuhi $MS = SS/df$ untuk *Among* ($MSA$), *Within* ($MSW$), dan *Total* ($MST$).
+- Statistik uji adalah $F_{\text{hit}} = MSA/MSW$.
+- Derajat bebasnya adalah $(c-1, n_T-c)$ dan daerah penolakan selalu di ekor kanan.
 - Nilai $F$ yang besar berarti variasi antar kelompok jauh melampaui variasi acak dalam kelompok.
 - Menolak $H_0$ berarti paling sedikit satu rataan berbeda dan pasangan yang berbeda perlu uji Tukey.
 - Gagal menolak $H_0$ berarti bukti belum cukup dan bukan bukti semua rataan sama.
